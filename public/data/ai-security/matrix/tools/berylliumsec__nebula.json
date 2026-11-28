@@ -7,8 +7,8 @@
   "description": "Cybersecurity Harness",
   "homepage": "https://www.berylliumsec.com",
   "added": "2026-09-12",
-  "checkedAt": "2026-11-27T03:17:35Z",
-  "pushedAt": "2026-11-27",
+  "checkedAt": "2026-11-28T03:17:32Z",
+  "pushedAt": "2026-11-28",
   "daysIdle": 0,
   "archived": false,
   "license": "BSD-2-Clause",
@@ -23,21 +23,21 @@
       "description": "A desktop workspace holding the terminal, notes, findings and report in one place, with an approval pause between what the model proposes and what actually runs."
     },
     "derived": {
-      "checked_at": "2026-11-27T03:17:35Z",
+      "checked_at": "2026-11-28T03:17:32Z",
       "cloned": true,
       "alive": {
         "archived": false,
-        "pushed_at": "2026-11-27",
+        "pushed_at": "2026-11-28",
         "days_since_push": 0,
-        "total_commits": 2754,
+        "total_commits": 2769,
         "last100_span_days": 7,
-        "last100_authors": 2,
-        "last_commit_sha": "d271527",
-        "last_commit_message": "Spawn harness CLIs in their own process group under uvloop (#1343)\n\nThe Codex app-server and Grok ACP spawns passed process_group=0 so close\ncould reap the CLI's whole tree. Core runs on uvloop, which rejects that\nkeyword (\"unexpected kwargs: process_group\") before the child starts, so\nevery Codex harness start failed. Keep process_group=0 on the stdlib loop\nand use preexec_fn=os.setpgrp on uvloop: the child still gets its own\ngroup inside the worker's session.\n\nCo-authored-by: berylliumsec-handler <41898282+github-actions[bot]@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-        "last_commit_at": "2026-11-27",
+        "last100_authors": 3,
+        "last_commit_sha": "bcc3308",
+        "last_commit_message": "Let Butler harness sessions run unrestricted when its guardrails are off (#1358)\n\n* Let Butler harness sessions run unrestricted when its guardrails are off\n\nButler sessions never ran in unrestricted harness mode and always lost the\nvendor's native shell, even when the operator set\nNEBULA_BUTLER_SUPERVISOR_UNRESTRICTED, which already gives Butler a raw,\nunscreened shell through its supervisor tools.\n\nWith that switch on, Butler sessions follow the same rules as every other\nsession: a Host-mode Butler session keeps the native shell and Host workspace\ngrant (including sessions created before the switch), runs unrestricted\nwhen its profile is unrestricted and its project has Allow all, and follows\nprofile permission changes at the next turn. Without the switch nothing\nchanges.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* Test Butler sessions with and without the unrestricted switch\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* Document that Butler harness sessions follow the unrestricted switch\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: berylliumsec-handler <41898282+github-actions[bot]@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+        "last_commit_at": "2026-11-28",
         "releases": 26,
         "latest_release_at": "2026-11-09",
-        "days_since_release": 18,
+        "days_since_release": 19,
         "days_idle": 0,
         "relocated": false
       },
@@ -47,7 +47,7 @@
         "forks": 182,
         "created_at": "2023-09-30",
         "is_fork": false,
-        "contributors": 10,
+        "contributors": 11,
         "top_contributor_share": 0.55,
         "homepage": "https://www.berylliumsec.com",
         "description": "Cybersecurity Harness",
@@ -69,9 +69,9 @@
       },
       "licence": { "file": "BSD-2", "api_spdx": "BSD-2-Clause", "readme_claim": null, "conflict": null },
       "shape": {
-        "loc": 846107,
-        "code_files": 1975,
-        "files": 2587,
+        "loc": 847214,
+        "code_files": 1982,
+        "files": 2592,
         "has_ci": true,
         "has_tests": true,
         "has_dockerfile": true,
@@ -86,7 +86,7 @@
       "substrate": { "bundled": [], "manifests": [] },
       "rebadge": [],
       "risk": { "licence": false, "install": false, "phones_home": true, "opaque": false, "host_access": false },
-      "risk_where": { "phones_home": "scripts/build_nebula_core.py:261" }
+      "risk_where": { "phones_home": "ui/src/components/NebulaVoice.tsx:206" }
     }
   }
 }
