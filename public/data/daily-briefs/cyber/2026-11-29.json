@@ -1,0 +1,117 @@
+{
+  "type": "cyber",
+  "date": "2026-11-29",
+  "threatLevel": "",
+  "executiveSummary": "CISA and partners warn of active targeting of Siemens S7 PLCs with AI-assisted exploitation scripts leveraging S7comm; immediate segmentation and protocol-hardening are advised. Security Advisory Critical unauthenticated overflow in Danfoss AK-SM 8xxA refrigeration controllers risks remote setpoint manipulation and cold-chain disruption; KEV inclusion confirms active exploitation pressure. ICS Advisory KEV Notice RealVNC UDP transport flaw enables unauthenticated RCE/DoS across Viewer/Server/Assist products-high risk where used for HMI/engineering remote access; disable UDP and patch now. View Article Node-RED admin exposure (CVE-2026-58115) is being exploited to register malicious flows and execute OS commands-urgently enable adminAuth, remove internet exposure, and audit flows. Weekly Report Multiple CISA bulletins highlight remotely exploitable issues in ICS protocol gateways, EV chargers, message brokers, and IIoT stacks (e.g., Advantech EKI-1242EIMS/EIMS, ActiveMQ, EVSE)-prioritize patching and segmentation. CISA SB26-264 CISA SB26-215 Governments report increased adversary adoption of agentic offensive frameworks (e.g., ARTEX) to accelerate intrusion chains; treat identity, web apps, and exposure management as top priorities. View Article Bottom line: The most immediate OT/ICS risks stem from internet exposure of control gateways/management interfaces, remote access tooling, and unauthenticated service flaws. Reduce exposure, enforce strong auth, and monitor for protocol abuse (S7comm, OPC UA, MQTT) and cloud C2 patterns.",
+  "keyFindings": [
+    {
+      "title": "AI assistance is credibly observed in scripting against Siemens S7 PLCs; defende",
+      "summary": "AI assistance is credibly observed in scripting against Siemens S7 PLCs; defenders should baseline and alert on unauthorized PUT/GET and off-hours S7comm activity. Security Advisory"
+    },
+    {
+      "title": "Danfoss AK-SM 8xxA",
+      "summary": "unauthenticated POST to CGI handlers can crash or enable code execution; move devices to Strict Mode and remove any internet exposure. ICS Advisory"
+    },
+    {
+      "title": "RealVNC UDP RCE",
+      "summary": "force TCP-only and patch (Viewer 8.6.2 / Server 7.19.1 / Assist 3.5.0) where RealVNC supports OT remote operations. View Article"
+    },
+    {
+      "title": "Node-RED RCE (CVE-2026-58115) is exploited in the wild when adminAuth is disable",
+      "summary": "Node-RED RCE (CVE-2026-58115) is exploited in the wild when adminAuth is disabled-especially risky on IIoT/OT gateways. Weekly Report"
+    },
+    {
+      "title": "libumqtt (≤1.1.1) MQTT client flaw risks OT telemetry disruptions; no vendor fix",
+      "summary": "libumqtt (≤1.1.1) MQTT client flaw risks OT telemetry disruptions; no vendor fix-enforce mTLS/ACLs and protocol validation. ICS Advisory"
+    }
+  ],
+  "dashboard": {
+    "kpis": [
+      {
+        "value": "HIGH",
+        "label": "Overall OT/ICS Cyber Threat Level"
+      },
+      {
+        "value": "8",
+        "label": "Active Exploitation Items Highlighted"
+      },
+      {
+        "value": "12",
+        "label": "ESCALATE Events in Brief"
+      },
+      {
+        "value": "5",
+        "label": "AI-Related Threat Notes"
+      },
+      {
+        "value": "Gateways, EVSE, PLCs",
+        "label": "Internet-Exposed OT Interfaces Observed (focus)"
+      },
+      {
+        "value": "Web RCE • Remote Access • Supply Chain",
+        "label": "Primary Entry Vectors"
+      },
+      {
+        "value": "Cloud C2 • Living-off-the-land • KEV Web",
+        "label": "Active Campaign Themes"
+      },
+      {
+        "value": "Next 72 hours",
+        "label": "Patching Priority Window"
+      }
+    ],
+    "activelyExploited": [],
+    "vendors": [
+      "Siemens (S7-200/300/400/1200/1500), Danfoss AK-SM 8xxA, RealVNC Viewer/Server/Assist, Node-RED (OpenJS), Advantech EKI-1242EIMS/EIMS, ActiveMQ (AMQP), EVSE/MaxiCharger, AutomationDirect C-More EA9, Schneider Electric Rapsody, MQTT/libumqtt, Zimbra, GitHub/SharePoint/Ably (cloud C2), Drupal/GeoServer/Optimizely web stacks."
+    ],
+    "sectors": [
+      "Water and Wastewater; Energy and Utilities; Retail Food Cold Chain and Healthcare Cold Storage; Transportation (rail diagnostics); Government Services; Manufacturing; Commercial Facilities; Telecommunications (remote access/support)."
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "Operation ShadowCloud: Cloud-based backdoors (GraphDoor/GitDoor) abusing SharePoint, GitHub, Ably; potential for IT-to-OT pivot. Part 1 Part 2",
+        "China-nexus covert operations leveraging compromised SOHO/IoT infrastructure to mask activity against CI. Advisory",
+        "Zimbra 0-day exploitation (LAUNDRY BEAR/Void Blizzard) for mass mailbox/GAL theft and persistent access. Advisory",
+        "Gunra RaaS: Fortinet/VPN exposure, Impacket-based lateral movement; Linux variant PRNG weak point may permit recovery. #StopRansomware",
+        "PolinRider supply-chain poisoning of 7,600+ GitHub repos-risks downstream contamination in vendor pipelines. View Article",
+        "Residential proxy SDKs on enterprise/government devices enable stealthy pivoting. KrebsOnSecurity"
+      ]
+    }
+  ],
+  "relevance": "- Direct OT impact: Siemens S7 PLC scripting (read/write), Danfoss refrigeration controllers (unauth POST RCE/DoS), MQTT client disruptions (libumqtt), and remote-access tooling (RealVNC) used on HMIs/engineering stations. - OT-adjacent exposure: Node-RED on IIoT gateways, protocol gateways (OPC UA/Modbus), EV chargers (OCPP), brokers (ActiveMQ), and cloud C2 campaigns that can pivot from IT to OT. - Primary risk pathways: internet-exposed services; identity/remote access weaknesses; protocol abuse; supply-chain poisoning of developer or monitoring components.",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "RealVNC UDP RCE across Viewer/Server/Assist-patch and force TCP. View Article",
+        "Danfoss AK-SM 8xxA HTTP(S) POST stack overflow-Strict Mode and isolation now; firmware 5.5.x planned. ICS Advisory",
+        "Node-RED CVE-2026-58115 (active exploitation when adminAuth disabled)-enable auth, remove exposure, patch. Weekly Report",
+        "libumqtt ≤1.1.1 integer underflow-MQTT client DoS/memory corruption; no fix-enforce broker mTLS/ACLs. ICS Advisory",
+        "Advantech EKI gateways: unauth mgmt & command execution-block TCP/5058; isolate in OT DMZ. CISA SB26-264",
+        "EVSE/ActiveMQ high-impact issues-segment EV chargers; upgrade brokers and tighten AMQP ACLs. CISA SB26-215",
+        "AutomationDirect C-More EA9 programming tool-crafted project file RCE on EWS; update to V6.81. ICS Advisory",
+        "Schneider Electric Rapsody-.SSD file UAF/Code Exec on engineering workstations; patch localized builds. ICS Advisory",
+        "Confirmed exploited web stack items (Drupal/GeoServer/Optimizely/Idunno AntiCsrf)-treat as KEV patch priority. KEV 11/27"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [],
+    "mitreIds": []
+  },
+  "outlook72h": "- Complete external exposure review; immediately remove public access to Danfoss AK-SM, Node-RED editor/admin APIs, RealVNC, and protocol gateways. - Push emergency patches/mitigations for RealVNC, Node-RED, ActiveMQ/EVSE, and any KEV-listed web components; validate no pre-patch compromise. - Enforce MFA + jump-host controls for all OT remote access; disable nonessential services (SSH/TSM on ESXi, unused web servers on PLCs/controllers). - Stand up enhanced monitoring for S7comm anomalies, unusual HTTP POSTs to device CGI handlers, and cloud API abuse (SharePoint/GitHub/Ably). - Prepare maintenance windows for Danfoss firmware 5.5.x and any OT device updates released mid-week; pre-validate rollback and integrity checks.",
+  "relatedCves": [
+    "CVE-2026-58115",
+    "CVE-2026-129713",
+    "CVE-2026-111497",
+    "CVE-2026-127118",
+    "CVE-2026-110699",
+    "CVE-2026-127027",
+    "CVE-2026-107189"
+  ]
+}
