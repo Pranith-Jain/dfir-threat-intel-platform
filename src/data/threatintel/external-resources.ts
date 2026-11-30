@@ -1790,7 +1790,7 @@ export const RESOURCES: ExternalResource[] = [
     tags: ['vulnerability', 'threat-intel'],
     description:
       'Ranks CVEs by attention and momentum rather than CVSS — mention volume and trend across researchers, advisories, exploit references and community discussion, with vendor/product (CPE) scoping and exploitation / PoC / patch indicators.',
-    why: 'REA-verified: content signals are ai-train=no, search=yes, ai-input=yes — factual metadata may be mirrored and cited but must never be used for training. We therefore mirror only public decision fields (urgency/SLA/directive/CVSS/attributed vendors and links) parsed from server-rendered pages into public/data/vulnsocial/, expose them in the VulnSocial decision view on /threatintel/cve/:id, and never vendor upstream code, CSS or article prose.',
+    why: 'REA-verified: content signals are ai-train=no, search=yes, ai-input=yes — factual metadata may be mirrored and cited but must never be used for training. We parse the server-rendered RSC payloads (no private API) into public/data/vulnsocial/: radar/PoC/exploited hubs, the full sitemap CVE permalink catalog, brief/vendor/industry directories and per-CVE decision bodies (urgency/SLA/directive/CVSS, timeline, CPE, artifacts, references). Exposed as the seven-tab radar on /threatintel/cves/cves?tab=vulnsocial and the decision view on /threatintel/cve/:id. No upstream code, CSS, images or article prose is vendored.',
   },
   {
     id: 'marginalia-search',

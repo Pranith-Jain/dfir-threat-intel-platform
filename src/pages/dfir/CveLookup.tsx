@@ -68,12 +68,15 @@ interface CveVerdict {
   summary: string;
   verdict: string | null;
   recommendation: string;
+  analysis?: Array<{ kind: string; text: string; source: string }>;
   sources: VerdictSource[];
   signals: {
     cvss: number | null;
     severity: string | null;
     kev: boolean;
     poc: number;
+    exploitCode?: number;
+    exploitReferences?: number;
     threatScore: number | null;
     signals24h: number | null;
     trend: number | null;
@@ -377,6 +380,17 @@ export default function CveLookup(): JSX.Element {
               <p className="text-sm leading-relaxed text-muted mb-3">{result.verdict.summary}</p>
               <p className="text-sm font-mono text-body mb-4">{result.verdict.recommendation}</p>
 
+              {result.verdict.analysis && result.verdict.analysis.length > 0 && (
+                <ul className="mb-4 space-y-1.5 rounded-lg border border-line-1 bg-surface-100/60 p-3">
+                  {result.verdict.analysis!.map((a, i) => (
+                    <li key={i} className="flex gap-2 text-xs leading-relaxed text-body">
+                      <span className="shrink-0 font-mono text-[10px] uppercase tracking-wide text-muted">{a.source}</span>
+                      <span>{a.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
               <div className="flex flex-wrap gap-2 mb-4">
                 {result.verdict.signals.cvss != null && (
                   <span className="rounded border border-line-1 px-2 py-0.5 font-mono text-[11px] text-muted">
@@ -390,7 +404,12 @@ export default function CveLookup(): JSX.Element {
                 )}
                 {result.verdict.signals.poc > 0 && (
                   <span className="rounded border border-line-1 px-2 py-0.5 font-mono text-[11px] text-muted">
-                    {result.verdict.signals.poc} PoC
+                    {result.verdict.signals.poc} PoC mentions
+                  </span>
+                )}
+                {result.verdict.signals.exploitCode != null && result.verdict.signals.exploitCode > 0 && (
+                  <span className="rounded border border-orange-500/40 px-2 py-0.5 font-mono text-[11px] text-orange-700 dark:text-orange-300">
+                    {result.verdict.signals.exploitCode} exploit-code links
                   </span>
                 )}
                 {result.verdict.signals.signals24h != null && (

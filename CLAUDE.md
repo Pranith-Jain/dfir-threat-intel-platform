@@ -247,7 +247,7 @@ checkout never needs the folder until someone rebuilds locally.
 
 **Weekly sync**: `.github/workflows/si-upstream-sync.yml` re-runs sync + build every Monday 06:00 UTC; opens a PR if `public/data/si/` changed.
 
-**MCP tool inventory**: 470 tools total across the `DFIR_MCP` Durable Object — DFIR/threat-intel tools (`check_ioc`, `lookup_cve`, `enrich_actor`, `lookup_domain`, etc.) + SI tools (`si_*`) + threat-intel vertical (`ti_*`) + NHI scanner (`nhi_*`) + depx (`depx_*`) + winreg (`winreg_*`) + HudsonRock (`hr_*`) + Telegram (`tg_*`) + workspace/notebook (`ws_*`, `notebook_*`) + passive DNS + IOC watchlist + report analysis + more. Regenerate `public/mcp-manifest.json` + `public/mcp/README.md` + `public/llms-full.txt` with `node scripts/build-mcp-manifest.mjs && node scripts/build-llms-full.mjs`.
+**MCP tool inventory**: 479 tools total across the `DFIR_MCP` Durable Object — DFIR/threat-intel tools (`check_ioc`, `lookup_cve`, `enrich_actor`, `lookup_domain`, etc.) + SI tools (`si_*`) + threat-intel vertical (`ti_*`) + NHI scanner (`nhi_*`) + depx (`depx_*`) + winreg (`winreg_*`) + HudsonRock (`hr_*`) + Telegram (`tg_*`) + workspace/notebook (`ws_*`, `notebook_*`) + passive DNS + IOC watchlist + report analysis + more. Regenerate `public/mcp-manifest.json` + `public/mcp/README.md` + `public/llms-full.txt` with `node scripts/build-mcp-manifest.mjs && node scripts/build-llms-full.mjs`.
 
 ## Threat Intel vertical — CVE/KEV/IOC/sector brief (v1)
 
@@ -561,8 +561,7 @@ Two replicated verticals added 2026-10-17, plus live integrations:
 for the digest) reused; `offseq-radar` RSS entry already in `src/data/rssFeeds.ts`.
 
 **CTIWatch rides** `.github/workflows/threat-intel-sync.yml`; OffSeq has its own active
-30-minute `.github/workflows/offseq-sync.yml`. Both regenerate `public/mcp-manifest.json`
-(now 470 tools).
+30-minute `.github/workflows/offseq-sync.yml`. Both regenerate `public/mcp-manifest.json` (now 479 tools).
 
 ## Content-generation system (/admin)
 
@@ -1273,15 +1272,25 @@ cards and tldrcve verdicts. Robots allows the feed; only factual metadata and
 short summaries are stored, with links to upstream.
 
 `api/src/lib/cve-verdict.ts` composes one `verdict` block for
-`/api/v1/cve/search?id=…`: plain-English headline/summary/verdict, derived
-urgency when tldrcve has no entry (KEV, VulnCheck, public exploit evidence),
-signals, and a source list. `src/pages/dfir/CveLookup.tsx` renders it as one
-consolidated panel above the patch-priority section. HexBrain and VulnCheck
-enrichments already fetched by the route feed the same panel, so Exploit-DB
-links appear there too.
+`/api/v1/cve/search?id=…`: plain-English headline/summary/verdict when tldrcve
+has an entry, otherwise a **derived** verdict from the base CVE record's own
+description/CVSS/KEV plus RD Intel, cves.io, Kitploit, HexBrain and VulnCheck.
+Every verdict carries an `analysis[]` of attributed observations (KEV due date,
+"actively exploited" in the NVD text, fixed versions quoted from the advisory,
+exploit-code links vs. advisory/fix links, PoC *mentions* explicitly not treated
+as published code, EPSS as a probability, and explicit limitations). The
+recommendation is built from those facts — e.g. "CISA KEV due 2026-11-28 …
+Advisory states the fix is in 6.9.2 and 6.10.1" — never the old generic
+"Public exploit code exists … next available window" sentence for every CVE.
+GitHub commit / pull-request / GHSA links are classified as patch/advisory
+references, not exploit code; only explicit exploit/PoC artifacts set the
+`exploitCode` signal. `src/pages/dfir/CveLookup.tsx` and
+`src/components/threatintel/VulnSocialBrief.tsx` render the analysis bullets and
+attributed source list. `derived` verdicts are labelled as derived, not editorial.
 
 Tests: `scripts/sync-cve-intel.test.mjs` (feed/verdict parsers) and
-`api/test/lib/cve-verdict.test.ts` (composer).
+`api/test/lib/cve-verdict.test.ts` (composer, including a regression test for
+CVE-2026-133469's generic-advice bug).
 
 ## Global Pulse — external cache/warm (Upstash)
 
@@ -1510,16 +1519,29 @@ No upstream code or CSS is vendored. Weekly sync rides `cti-verticals-sync.yml`.
 
 #### VulnSocial decision view (CVE detail)
 
-REA verified `https://vulnsocial.com/cve/<id>` is server-rendered with a compact
-triage object embedded in the Next.js RSC flight stream. `scripts/sync-vulnsocial.mjs`
-parses that stream as **data** with a balanced-brace scanner (never `eval`),
-mirroring 20 radar CVEs' urgency/SLA/directive/CVSS/vendors/PoC + patch links
-into `public/data/vulnsocial/`. robots.txt content signals: `ai-train=no,
-search=yes, ai-input=yes` — no training, and no upstream code/CSS/prose is
-vendored (`src/data/threatintel/external-resources.ts` updated accordingly).
+REA-verified upstream surfaces (Chrome DOM + network, 2026-11-30): the site is
+server-rendered and every page embeds its data in the Next.js RSC flight stream;
+there is **no private JSON API**. Hub pages carry full CVE row arrays — `/`
+(20), `/poc` (94), `/exploited` (95) — plus `/blog` (126 briefs), `/vendors`
+(150) and `/industries` (42); `/sitemap.xml` lists the whole **52,067-CVE**
+catalog. `scripts/sync-vulnsocial.mjs` parses all of that as **data** with a
+balanced-brace scanner (never `eval`) into `public/data/vulnsocial/`:
+`index.json` (slim decision rows), `hubs.json`, `catalog.json`, `briefs.json`,
+`vendors.json`, `industries.json`, and `cves/<id>.json` bodies (decision object,
+daily timeline, CPE, URL indicators, NVD references, FAQ). Discovery comes from
+the hubs + brief CVE ids, not just the homepage (which was why the old mirror
+showed only 21). Detail bodies are refreshed on a 12h TTL with a 200-page cold
+cap so the 30-minute sync stays cheap; a failed hub/sitemap step never discards
+the others and unchanged files are skipped by `writeJsonIfChanged`.
+robots.txt content signals: `ai-train=no, search=yes, ai-input=yes` — no
+training, and no upstream code/CSS/images/article bodies vendored
+(`src/data/threatintel/external-resources.ts` updated accordingly).
+`src/pages/threatintel/VulnSocial.tsx` replicates the seven upstream surfaces
+(Radar / PoC / Exploited / Briefs / Vendors / Industries / Catalog) with filters,
+sorting and per-card quick triage on `/threatintel/cves/cves?tab=vulnsocial`.
 `src/components/threatintel/VulnSocialBrief.tsx` re-implements the verified
-layout (decision header, plain-English verdict, telemetry, triage directive,
-CVSS attribution, CWE, artifact links, CPE/vendor matrix) on
+detail layout (decision header, plain-English verdict, telemetry, triage
+directive, CVSS attribution, CWE, artifact links, CPE/vendor matrix) on
 `/threatintel/cve/:id`; `CveDetail.tsx` now defaults to that view and maps the
 previously dropped `verdict` from `/api/v1/cve/search`, with a toggle back to
 the platform view. Sync rides `cve-intel-sync.yml` (30 min).

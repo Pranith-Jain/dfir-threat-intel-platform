@@ -48,10 +48,30 @@ export async function cveSearchHandler(c: Context<{ Bindings: Env }>) {
       if (hb) data.hexbrain = hb;
 
       // Consolidated verdict: plain-English tldrcve guidance + RD Intel /
-      // cves.io signals + public exploit evidence + live enrichments.
+      // cves.io signals + public exploit evidence + live enrichments + the
+      // base advisory's own description, CVSS and KEV status. Without the last
+      // of these the composer can only emit generic advice, which reads as an
+      // "analysis" even when the sources say nothing CVE-specific.
+      const obj = (v: unknown): Record<string, unknown> | null =>
+        v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
+      const cvss = obj(data.cvss);
+      const epss = obj(data.epss);
+      const kevObj = obj(data.kev);
       data.verdict = await composeCveVerdict(c.env.ASSETS, id, {
         hexbrain: hb as NonNullable<Parameters<typeof composeCveVerdict>[2]>['hexbrain'],
         vulncheck: vc as NonNullable<Parameters<typeof composeCveVerdict>[2]>['vulncheck'],
+        cve: {
+          description: typeof data.description === 'string' ? data.description : undefined,
+          severity: typeof data.severity === 'string' ? data.severity : undefined,
+          cvssScore: typeof cvss?.score === 'number' ? cvss.score : undefined,
+          cvssVector: typeof cvss?.vector === 'string' ? cvss.vector : undefined,
+          kev: data.kev === true || kevObj?.in_kev === true || typeof kevObj?.due_date === 'string',
+          kevDueDate:
+            (typeof kevObj?.due_date === 'string' ? kevObj.due_date : undefined) ??
+            (typeof data.kev_due_date === 'string' ? data.kev_due_date : undefined),
+          epss: typeof epss?.score === 'number' ? epss.score : undefined,
+          exploitAvailable: typeof data.exploit_available === 'boolean' ? data.exploit_available : undefined,
+        },
       });
 
       // SSVC-V decision engine enrichment

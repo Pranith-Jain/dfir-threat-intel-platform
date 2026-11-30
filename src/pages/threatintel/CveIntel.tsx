@@ -100,7 +100,7 @@ const TABS: Array<{ id: TabId; label: string; desc: string }> = [
   {
     id: 'vulnsocial',
     label: 'VulnSocial',
-    desc: 'Mirrored CVE triage decisions from vulnsocial.com — urgency, remediation SLA, plain-English verdict, CVSS, exploitation/PoC/patch signals and artifact links.',
+    desc: 'Working replication of vulnsocial.com — radar/PoC/exploited hubs, 52k-CVE catalog, technical briefs, vendor and industry directories, plus per-CVE triage decisions, SLA, CVSS and artifact links.',
   },
   {
     id: 'zero-wire',

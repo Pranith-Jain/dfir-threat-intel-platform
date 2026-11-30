@@ -44,6 +44,8 @@ export interface PlatformCve {
     summary?: string;
     recommendation?: string;
     verdict?: string;
+    derived?: boolean;
+    analysis?: Array<{ kind: string; text: string; source: string }>;
     sources?: Array<{ id: string; label: string; url?: string }>;
     signals?: Record<string, unknown>;
   };
@@ -73,7 +75,13 @@ interface VsBody {
   directive: string;
   pocUrls: string[];
   patchUrls: string[];
+  timeline?: Array<{ date: string; mentions: number; poc: number; exploit: number; active: number; patch: number }>;
+  cpe?: Array<{ uri?: string; vendor?: string; product?: string; version?: string }>;
+  artifacts?: Array<{ url: string; indicators?: Record<string, number> | null }>;
+  references?: Array<{ url: string; source?: string; tags?: string[] }>;
+  faq?: Array<{ question: string; answer: string | null }>;
   fetchedAt?: string;
+  mirroredAt?: string;
 }
 
 function Chip({
@@ -171,15 +179,21 @@ export default function VulnSocialBrief({ cveId, platform }: { cveId: string; pl
   }, [platform.references]);
 
   const artifacts = useMemo(() => {
-    const classify = (u: string) =>
-      /github\.com|exploit-db|metasploit|poc/i.test(u)
-        ? 'poc'
-        : /nvd\.nist|cisa\.gov|cve\.org/i.test(u)
-          ? 'official'
-          : /patch|advisory|update|security/i.test(u)
-            ? 'patch'
-            : 'research';
-    const all = [...new Set([...(data?.pocUrls ?? []), ...(data?.patchUrls ?? []), ...refs])];
+    // A GitHub commit, pull request or security advisory is NOT exploit code.
+    // Only explicit exploit/poc artifacts get the "poc" bucket.
+    const classify = (u: string) => {
+      const s = u.toLowerCase();
+      if (/exploit-db|metasploit|kitploit|(?:^|[\/_.-])poc(?:[\/_.-]|$)|(?:^|[\/_.-])exploit(?:[\/_.-]|$)/.test(s)) return 'poc';
+      if (/nvd\.nist|cisa\.gov|cve\.org/i.test(s)) return 'official';
+      if (/patch|advisory|update|security|github\.com\/.+\/(?:commit|pull)|ghsa/i.test(s)) return 'patch';
+      return 'research';
+    };
+    const all = [...new Set([
+      ...(data?.pocUrls ?? []),
+      ...(data?.patchUrls ?? []),
+      ...(data?.references ?? []).map((r) => r.url),
+      ...refs,
+    ])];
     return {
       all,
       poc: all.filter((u) => classify(u) === 'poc'),
@@ -187,12 +201,15 @@ export default function VulnSocialBrief({ cveId, platform }: { cveId: string; pl
       official: all.filter((u) => classify(u) === 'official'),
       research: all.filter((u) => classify(u) === 'research'),
     };
-  }, [data?.pocUrls, data?.patchUrls, refs]);
+  }, [data?.pocUrls, data?.patchUrls, data?.references, refs]);
 
   const shown = artifacts[artifactTab];
-  const plain = data?.plainEnglish ?? platform.verdict?.summary ?? platform.verdict?.headline ?? null;
+  // The derived verdict summary is NOT a plain-English write-up — never
+  // present it as one. Show it in its own evidence-backed panel below.
+  const plain = data?.plainEnglish ?? null;
   const urgency = data?.urgency ?? platform.verdict?.urgency ?? (platform.cvss?.severity ?? 'unknown').toUpperCase();
-  const sla = data?.sla ?? platform.kev?.due_date ?? 'not stated';
+  const sla = data?.sla ?? null;
+  const kevDue = platform.kev?.due_date ?? null;
   const directive =
     data?.directive ??
     platform.verdict?.recommendation ??
@@ -203,14 +220,23 @@ export default function VulnSocialBrief({ cveId, platform }: { cveId: string; pl
     <div className="space-y-4">
       <section className="rounded-2xl border border-line-1 bg-surface-100 p-4">
         <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-          {data?.activeExploitation || platform.kev?.in_kev ? <Chip tone="critical">Active exploitation</Chip> : null}
-          {data?.exploitCode ? <Chip tone="active">Weaponized</Chip> : null}
-          {data?.poc || (platform.poc?.count ?? 0) > 0 ? <Chip tone="poc">Public PoC</Chip> : null}
+          {(data?.activeExploitation || platform.kev?.in_kev || platform.verdict?.signals?.kev === true) ? (
+            <Chip tone="critical">Active exploitation</Chip>
+          ) : null}
+          {(data?.exploitCode || Number(platform.verdict?.signals?.exploitCode ?? 0) > 0) ? (
+            <Chip tone="active">Weaponized</Chip>
+          ) : null}
+          {(data?.poc || Number(platform.verdict?.signals?.exploitCode ?? 0) > 0) ? (
+            <Chip tone="poc">Public exploit code</Chip>
+          ) : null}
           {data?.patch ? <Chip tone="good">Patch available</Chip> : null}
+          {kevDue ? <Chip tone="critical">KEV due {kevDue}</Chip> : null}
           <Chip>
             Dominant:{' '}
             {data?.topClassification ??
-              (platform.verdict?.signals?.trend ? String(platform.verdict.signals.trend) : 'Disclosure')}
+              (typeof platform.verdict?.signals?.classification === 'string'
+                ? platform.verdict.signals.classification
+                : 'Disclosure')}
           </Chip>
         </div>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
@@ -228,7 +254,9 @@ export default function VulnSocialBrief({ cveId, platform }: { cveId: string; pl
           <div className="text-right">
             <div className="font-mono text-[11px] uppercase tracking-wider text-muted">Triage Priority</div>
             <div className="text-2xl font-semibold text-rose-600 dark:text-rose-400">{urgency}</div>
-            <div className="font-mono text-[11px] text-muted">SLA: {sla}</div>
+            <div className="font-mono text-[11px] text-muted">
+              {sla ? `SLA: ${sla}` : kevDue ? `CISA KEV due: ${kevDue}` : 'SLA: not stated'}
+            </div>
           </div>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-body">
@@ -241,8 +269,51 @@ export default function VulnSocialBrief({ cveId, platform }: { cveId: string; pl
               <AlertTriangle size={12} /> Plain-English verdict
             </div>
             <p className="mt-1.5 text-sm leading-relaxed text-body">{plain}</p>
-            {platform.verdict?.recommendation && (
-              <p className="mt-2 text-mini text-muted">{platform.verdict.recommendation}</p>
+          </div>
+        )}
+
+        {platform.verdict && (
+          <div className="mt-3 rounded-xl border border-line-1 bg-surface-100/60 p-3">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+              <ShieldAlert size={12} />
+              {plain ? 'Consolidated verdict' : 'Derived verdict — evidence-backed'}
+              {platform.verdict.urgency && <Chip tone="critical">{platform.verdict.urgency}</Chip>}
+              {platform.verdict.derived && <Chip>derived, not editorial</Chip>}
+            </div>
+            <p className="mt-2 text-mini leading-relaxed text-body">{platform.verdict.summary}</p>
+            {platform.verdict.verdict && (
+              <p className="mt-1 text-mini font-semibold text-heading">{platform.verdict.verdict}</p>
+            )}
+            {(platform.verdict.analysis?.length ?? 0) > 0 && (
+              <ul className="mt-3 space-y-1.5 border-t border-line-1 pt-2">
+                {platform.verdict.analysis!.map((a, i) => (
+                  <li key={i} className="flex gap-2 text-mini leading-relaxed text-body">
+                    <span className="shrink-0 font-mono text-micro uppercase text-muted">{a.source}</span>
+                    <span>{a.text}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {platform.verdict.recommendation && (
+              <p className="mt-3 rounded-lg border border-line-1 bg-surface-100 p-2 text-mini leading-relaxed text-body">
+                <span className="font-mono text-micro uppercase text-muted">Action: </span>
+                {platform.verdict.recommendation}
+              </p>
+            )}
+            {(platform.verdict.sources?.length ?? 0) > 0 && (
+              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-micro">
+                {platform.verdict.sources!.map((s) => (
+                  <a
+                    key={s.id}
+                    href={sanitizeUrl(s.url) ?? undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sky-600 hover:underline dark:text-sky-400"
+                  >
+                    {s.label} ↗
+                  </a>
+                ))}
+              </div>
             )}
           </div>
         )}
@@ -286,14 +357,14 @@ export default function VulnSocialBrief({ cveId, platform }: { cveId: string; pl
           {
             icon: AlertTriangle,
             label: 'Exploitation',
-            value: data?.activeExploitation ? 'In the wild' : 'Not confirmed',
-            sub: `${data?.totalMentions ?? 0} monitored reports`,
+            value: data?.activeExploitation || platform.kev?.in_kev || platform.verdict?.signals?.kev === true ? 'In the wild' : 'Not confirmed',
+            sub: `${data?.totalMentions ?? 0} monitored reports${platform.kev?.in_kev ? ' · CISA KEV' : ''}`,
           },
           {
             icon: FileCode,
             label: 'PoC / Tooling',
-            value: data?.poc ? 'Available' : 'Unknown',
-            sub: `${artifacts.poc.length} repos / signals`,
+            value: data?.poc || Number(platform.verdict?.signals?.exploitCode ?? 0) > 0 ? 'Code referenced' : 'Unknown',
+            sub: `${artifacts.poc.length} exploit-code links`,
           },
           {
             icon: Wrench,
@@ -304,8 +375,8 @@ export default function VulnSocialBrief({ cveId, platform }: { cveId: string; pl
           {
             icon: Activity,
             label: 'Momentum',
-            value: data?.totalDays ? 'Observed' : 'Cooling',
-            sub: `${data?.totalDays ?? 0} tracked days`,
+            value: data?.totalDays ? 'Observed' : 'No timeline',
+            sub: data?.totalDays ? `${data.totalDays} tracked days` : 'mirrored timeline unavailable',
           },
           {
             icon: Megaphone,
@@ -324,10 +395,35 @@ export default function VulnSocialBrief({ cveId, platform }: { cveId: string; pl
         ))}
       </div>
 
+      {(data?.timeline?.length ?? 0) > 0 && (
+        <Section
+          title="Daily signal velocity"
+          subtitle="Mirrored daily mention counts from the upstream activity timeline."
+          right={<span className="font-mono text-mini text-muted">{data!.timeline!.length} days</span>}
+        >
+          {(() => {
+            const points = data?.timeline ?? [];
+            const max = Math.max(1, ...points.map((p) => p.mentions));
+            const path = points.map((p, i) => `${(i / Math.max(1, points.length - 1)) * 100},${34 - (p.mentions / max) * 30}`).join(' ');
+            const peak = points.reduce((a, b) => (b.mentions > a.mentions ? b : a), points[0] ?? { date: '', mentions: 0 });
+            return (
+              <div>
+                <svg viewBox="0 0 100 36" preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label={`Daily mentions, peak ${peak.mentions} on ${peak.date}`}>
+                  <polyline points={path} fill="none" stroke="currentColor" strokeWidth="0.8" vectorEffect="non-scaling-stroke" className="text-rose-500" />
+                </svg>
+                <p className="mt-1 text-micro text-muted">
+                  Peak {peak.mentions} mentions on {peak.date} · {data!.totalMentions.toLocaleString()} total across {data!.totalDays} days
+                </p>
+              </div>
+            );
+          })()}
+        </Section>
+      )}
+
       <Section
         title="Triage Directive, CVSS Attribution & Weakness Profile"
         subtitle="Operational remediation guidance paired with multi-source scoring and CWE mappings."
-        right={<Chip tone="critical">{sla}</Chip>}
+        right={<Chip tone="critical">{sla ?? kevDue ?? 'no SLA published'}</Chip>}
       >
         <div className="rounded-xl border border-line-1 bg-surface-100/60 p-3">
           <div className="font-mono text-[11px] uppercase tracking-wider text-muted">Recommended SOC / VM Action</div>
@@ -432,11 +528,33 @@ export default function VulnSocialBrief({ cveId, platform }: { cveId: string; pl
             {data!.versions.join(', ')}
           </p>
         )}
+        {(data?.cpe?.length ?? 0) > 0 && (
+          <ul className="mt-3 grid gap-1 border-t border-line-1 pt-2 md:grid-cols-2">
+            {data!.cpe!.slice(0, 10).map((c, i) => (
+              <li key={`${c.uri}-${i}`} className="truncate font-mono text-micro text-muted" title={c.uri}>
+                {c.vendor}/{c.product} {c.version !== '*' ? c.version : ''}
+              </li>
+            ))}
+          </ul>
+        )}
       </Section>
+
+      {(data?.faq?.length ?? 0) > 0 && (
+        <Section title="Upstream decision FAQ" subtitle="Questions and answers published on the upstream decision page.">
+          <dl className="space-y-3">
+            {data!.faq!.map((f, i) => (
+              <div key={i}>
+                <dt className="text-mini font-semibold text-heading">{f.question}</dt>
+                <dd className="mt-0.5 text-mini leading-relaxed text-body">{f.answer ?? '—'}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+      )}
 
       {data && (
         <div className="flex flex-wrap items-center gap-3 text-mini text-muted">
-          <Clock3 size={12} /> Mirrored {relativeAgo(data.fetchedAt)} ·{' '}
+          <Clock3 size={12} /> Mirrored {relativeAgo(data.mirroredAt ?? data.fetchedAt)} ·{' '}
           <a
             href={sanitizeUrl(data.shareUrl) ?? undefined}
             target="_blank"
