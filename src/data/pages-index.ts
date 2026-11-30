@@ -3668,6 +3668,24 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
     ],
   },
   {
+    path: '/threatintel/darknyx',
+    label: 'DarkNyx Replica',
+    description:
+      'Working in-site replica of darknyx.com - dark web search, ransomware leak tracking, public Telegram channels, marketplace price signals, onion directory, safety checkers and crypto address screening, built from a bounded factual sample with every record deep-linked upstream.',
+    sectionLabel: 'Threat Intel · OSINT',
+    group: 'threatintel',
+    keywords: [
+      'darknyx',
+      'dark web search',
+      'onion directory',
+      'ransomware victims',
+      'telegram channels',
+      'marketplace trends',
+      'safety guide',
+      'sanctions address check',
+    ],
+  },
+  {
     path: '/threatintel/nova',
     label: 'NOVA Prompt Hunting',
     description:

@@ -278,6 +278,7 @@ const DphishFeeds = lazy(() => import('./pages/threatintel/Dphish'));
 const OffseqFeeds = lazy(() => import('./pages/threatintel/Offseq'));
 const CtiwatchFeeds = lazy(() => import('./pages/threatintel/Ctiwatch'));
 const DestroylistFeeds = lazy(() => import('./pages/threatintel/Destroylist'));
+const DarkNyx = lazy(() => import('./pages/threatintel/DarkNyx'));
 const LivingThreatFeeds = lazy(() => import('./pages/threatintel/LivingThreat'));
 const MalwareAnalyzerFeeds = lazy(() => import('./pages/threatintel/MalwareAnalyzer'));
 const CveNowFeeds = lazy(() => import('./pages/threatintel/CveNow'));
@@ -668,6 +669,7 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/mmd', Component: MmdToolkit },
   { path: '/threatintel/ai-playbook', Component: AiSecurityPlaybook },
   { path: '/threatintel/feeds/destroylist', Component: DestroylistFeeds },
+  { path: '/threatintel/darknyx', Component: DarkNyx },
   { path: '/threatintel/feeds/living-threat', Component: LivingThreatFeeds },
   { path: '/threatintel/feeds/malwareanalyzer', Component: MalwareAnalyzerFeeds },
   { path: '/threatintel/feeds/cve-now', Component: CveNowFeeds },

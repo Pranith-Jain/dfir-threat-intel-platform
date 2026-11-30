@@ -1546,6 +1546,29 @@ directive, CVSS attribution, CWE, artifact links, CPE/vendor matrix) on
 previously dropped `verdict` from `/api/v1/cve/search`, with a toggle back to
 the platform view. Sync rides `cve-intel-sync.yml` (30 min).
 
+#### DarkNyx replica (/threatintel/darknyx)
+
+REA-verified (Chrome DOM + network, 2026-11-30): darknyx.com is server-rendered
+with a tab shell and **keyless public GET APIs** — `/api/stats`,
+`/api/tools/status`, `/api/ransomware/victims`, `/api/telegram/channels`,
+`/api/telegram/posts`, `/api/marketplace/trends`, `/api/marketplace/history`,
+`/api/onions` and `/api/search?q=`. The earlier "no public API" note was wrong;
+Pro gates alerts and higher quotas, not these reads. robots.txt disallows
+`/previews/` and `/api/preview/` only — never called. **Terms prohibit
+republishing the data at scale**, so this is a compliant working replica, not a
+bulk mirror: `scripts/sync-darknyx.mjs` samples ≤50 rows per surface into
+`public/data/darknyx/` (`index`, `ransomware`, `telegram`, `marketplace`,
+`onions`), no page bodies, screenshots, images, upstream code/CSS or prose;
+adult-type onion rows are excluded; addresses are stored as text and rendered
+as text, never links. `src/pages/threatintel/DarkNyx.tsx` re-implements the
+eight surfaces (Search / Ransomware / Telegram / Marketplace / Onion Directory /
+Tools / Crypto Tracer / Safety Guide) with local filters and upstream deep
+links — the live checkers and sanctions lookups stay upstream. Original
+one-line tool descriptions and original safety notes only. Registered in
+`App.tsx`, `src/data/pages-index.ts` and `src/data/threatintel-hubs.ts`; sync
+rides `cve-intel-sync.yml`. Tests: `scripts/sync-darknyx.test.mjs`
+(`npm run test:darknyx`).
+
 #### ThreatFeed curated subscriptions
 
 `scripts/build-threatfeed.mjs` also emits the four public 7-day RSS feeds

@@ -1780,7 +1780,7 @@ export const RESOURCES: ExternalResource[] = [
     tags: ['darkweb', 'osint', 'threat-intel'],
     description:
       'Onion search engine with a safety-rated directory (Verified / Unrated / Suspicious / Dangerous), ransomware-activity and Telegram monitoring, marketplace trends, and free checkers for fake shops, scam messages, phishing mail and crypto sanctions addresses. Operated by NexVision Lab.',
-    why: 'No public API — API access sits behind a paid Pro tier, and the free crawl is Tor-only, which Workers cannot reach (the same constraint that makes OnionWatch reachability probes unavailable here). Its directory and ransomware-victim content would also duplicate the darknetlist and breach-watch verticals already running. robots.txt additionally disallows /previews/ and /api/preview/.',
+    why: 'REA (2026-11-30) found keyless public GET APIs — /api/stats, /api/tools/status, /api/ransomware/victims, /api/telegram/{channels,posts}, /api/marketplace/{trends,history}, /api/onions and /api/search?q= — so the old "no public API" note was wrong; Pro only gates alerts and higher quotas. robots.txt disallows /previews/ and /api/preview/, which are never called. The Terms prohibit republishing the data at scale, so /threatintel/darknyx ships a bounded sample (≤50 rows/surface), no page bodies, screenshots or upstream prose/code/CSS, and deep-links every record upstream. Onion addresses are text, never links.',
   },
   {
     id: 'vulnsocial',

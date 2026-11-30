@@ -949,6 +949,15 @@ export const HUB_META: readonly HubMeta[] = [
         badge: 'new',
       },
       {
+        path: '/threatintel/darknyx',
+        tabId: 'darknyx',
+        label: 'DarkNyx Replica',
+        desc: 'darknyx.com — dark web search shell with ransomware leak tracking, public Telegram posts, marketplace price signals, an onion directory and safety checkers. Bounded sample; every surface deep-links upstream.',
+        compVar: 'DarkNyx',
+        keywords: ['darknyx', 'dark web search', 'onion directory', 'ransomware victims', 'telegram', 'marketplace trends', 'safety guide'],
+        badge: 'new',
+      },
+      {
         path: '/threatintel/nova',
         tabId: 'nova',
         label: 'NOVA Prompt Hunting',
