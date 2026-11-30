@@ -96,6 +96,13 @@ jobs:
         continue-on-error: true
         run: node scripts/build-mmd-manifest.mjs
 
+      - name: Build Rulehound detection-rule catalog
+        # Public Google Sheet (Rulehound MITRE ATT&CK Detection Rules Catalog).
+        # 17 CSV exports de-duplicated by Rule ID; metadata + upstream links
+        # only. Fails loudly if the merged count diverges from the Summary tab.
+        continue-on-error: true
+        run: node scripts/build-rulehound.mjs
+
       - name: Build BlueTeam-Tools metadata catalog
         # A-poc/BlueTeam-Tools has no reuse licence; the build reads only the
         # public README list and emits metadata + deep links, never article text.
@@ -120,7 +127,7 @@ jobs:
       - name: Show diff stat
         run: |
           echo "=== public/data changed files ==="
-          git status --short public/data/cti-bookmarks/ public/data/lots/ public/data/malapi/ public/data/car/ public/data/capec/ public/data/hijacklibs/ public/data/veris/ public/data/engage/ public/data/mmd/ public/data/blue-team-tools/ public/data/research-projects/ public/data/threatfeed/ public/data/threatfeed-reader/ | head -40
+          git status --short public/data/cti-bookmarks/ public/data/lots/ public/data/malapi/ public/data/car/ public/data/capec/ public/data/hijacklibs/ public/data/veris/ public/data/engage/ public/data/mmd/ public/data/rulehound/ public/data/blue-team-tools/ public/data/research-projects/ public/data/threatfeed/ public/data/threatfeed-reader/ | head -40
 
       - name: Open PR if data changed
         id: pr
@@ -145,6 +152,7 @@ jobs:
             - vz-risk/VERIS (incident taxonomy, CC BY-SA 4.0)
             - engage.mitre.org (adversary engagement matrix)
             - unixfreaxjp/malwaremustdie (MMD shared codes & tools)
+            - Rulehound MITRE ATT&CK Detection Rules Catalog (public Google Sheet)
 
             Trigger: `${{ github.event_name }}`
             Run:     `${{ github.run_id }}`
@@ -160,6 +168,7 @@ jobs:
             public/data/veris/
             public/data/engage/
             public/data/mmd/
+            public/data/rulehound/
             public/data/blue-team-tools/
             public/data/research-projects/
             public/data/threatfeed/

@@ -136,6 +136,8 @@ import { filterKpExploits, filterKpTools, getKpFeed, kpCacheStats, loadKpIndex }
 
 // MMD — MalwareMustDie shared codes & tools catalog (public share).
 import { loadMmdIndex, listMmdTools, getMmdCategory, loadMmdCommits, mmdCacheStats } from '../mmd-manifest';
+import { loadRulehoundIndex, filterRulehoundRules, getRulehoundRule, rulehoundCacheStats } from '../rulehound-manifest';
+import { securityContextQuery, securityContextCacheStats } from '../securitycontext';
 import { loadBttIndex, filterBttTools, bttCacheStats } from '../blue-team-tools-manifest';
 import { loadPrtfIndex, filterPrtfTechniques, getPrtfTechnique } from '../prtf-manifest';
 import { loadAiCtiIndex, filterAiCtiRows } from '../ai-cti-feed-manifest';
@@ -4321,6 +4323,188 @@ export function bridgeMcpTools(
         cache: mmdCacheStats(),
       };
     },
+  });
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  Rulehound — MITRE ATT&CK detection-rule catalog (rh_*)
+  // ══════════════════════════════════════════════════════════════════════
+  add({
+    name: 'rh_search_rules',
+    description:
+      'Search ~12k MITRE ATT&CK detection rules from Sigma, Splunk, Elastic, Sublime, Panther and Anvilogic. Filter by text, source, severity, tactic/technique ID or platform. Returns slim rules with upstream URLs.',
+    params: [
+      {
+        name: 'q',
+        type: 'string',
+        description: 'Free-text search over title, ID, techniques, source and platform',
+        required: false,
+      },
+      { name: 'source', type: 'string', description: 'Rule repository name', required: false },
+      { name: 'severity', type: 'string', description: 'critical/high/medium/low/info', required: false },
+      { name: 'tactic', type: 'string', description: 'ATT&CK tactic name or TA id', required: false },
+      { name: 'technique', type: 'string', description: 'ATT&CK technique ID, e.g. T1055.009', required: false },
+      { name: 'platform', type: 'string', description: 'Platform / log source substring', required: false },
+      { name: 'limit', type: 'number', description: 'Page size (default 25, max 200)', required: false },
+      { name: 'offset', type: 'number', description: 'Result offset', required: false },
+    ],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const idx = await loadRulehoundIndex(assets);
+      const res = filterRulehoundRules(idx, {
+        q: args.q as string | undefined,
+        source: args.source as string | undefined,
+        severity: args.severity as string | undefined,
+        tactic: args.tactic as string | undefined,
+        technique: args.technique as string | undefined,
+        platform: args.platform as string | undefined,
+        limit: Math.min((args.limit as number) ?? 25, 200),
+        offset: (args.offset as number) ?? 0,
+      });
+      return { total: res.total, returned: res.returned, offset: res.offset, syncedAt: idx.syncedAt, rules: res.rules };
+    },
+  });
+
+  add({
+    name: 'rh_get_rule',
+    description:
+      'Return one Rulehound detection rule by Rule ID (UUID), including all mapped ATT&CK tactics/techniques and its upstream repository URL.',
+    params: [{ name: 'id', type: 'string', description: 'Rule ID (UUID)', required: true }],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const idx = await loadRulehoundIndex(assets);
+      const rule = getRulehoundRule(idx, args.id as string);
+      return rule ? { rule, sourceUrl: idx.sourceUrl } : { error: 'rule_not_found', id: args.id };
+    },
+  });
+
+  add({
+    name: 'rh_stats',
+    description:
+      'Rulehound catalog stats: unique rules, per-tactic tab counts, rule-source and severity breakdowns, sync time and cache state.',
+    params: [],
+    execute: async () => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const idx = await loadRulehoundIndex(assets);
+      return {
+        counts: idx.counts,
+        tabs: idx.tabs,
+        ruleSources: idx.ruleSources,
+        syncedAt: idx.syncedAt,
+        sourceUrl: idx.sourceUrl,
+        cache: rulehoundCacheStats(),
+      };
+    },
+  });
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  SecurityContext — keyless open-source supply-chain / CVE API (sc_*)
+  // ══════════════════════════════════════════════════════════════════════
+  add({
+    name: 'sc_index',
+    description:
+      'SecurityContext dataset index: counts, finding totals, source freshness and the last 7 days of changes (newly exploited CVEs, new public exploits, severity raises). Call first before other sc_* tools.',
+    params: [{ name: 'signal', type: 'string', description: 'all (default) or high', required: false }],
+    execute: async (args) => {
+      const res = await securityContextQuery('index', {
+        params: args.signal ? { signal: args.signal as string } : undefined,
+      });
+      return { data: res.data, upstream: res.url, cached: res.cached };
+    },
+  });
+
+  add({
+    name: 'sc_search',
+    description:
+      'Search SecurityContext repositories, CVEs, packages, libraries, products or organizations with REST-equivalent filters (q, severity, finding, exploit, cve, package, organization, ecosystem, vendor, product, sort, limit, cursor).',
+    params: [
+      {
+        name: 'type',
+        type: 'string',
+        description: 'repositories|cves|packages|libraries|products|organizations',
+        required: true,
+      },
+      { name: 'q', type: 'string', description: 'Keywords', required: false },
+      { name: 'severity', type: 'string', description: 'critical/high/medium/low/none', required: false },
+      { name: 'finding', type: 'string', description: 'Finding type', required: false },
+      { name: 'exploit', type: 'string', description: 'Exploit type', required: false },
+      { name: 'cve', type: 'string', description: 'CVE id', required: false },
+      { name: 'package', type: 'string', description: 'ecosystem/name', required: false },
+      { name: 'organization', type: 'string', description: 'GitHub owner', required: false },
+      { name: 'limit', type: 'number', description: 'Page size 1-100', required: false },
+      { name: 'cursor', type: 'string', description: 'Pagination cursor', required: false },
+    ],
+    execute: async (args) => {
+      const type = args.type as 'repositories' | 'cves' | 'packages' | 'libraries' | 'products' | 'organizations';
+      if (!['repositories', 'cves', 'packages', 'libraries', 'products', 'organizations'].includes(type)) {
+        throw new Error(`unsupported sc_search type: ${type}`);
+      }
+      const params: Record<string, string | number> = {};
+      for (const k of ['q', 'severity', 'finding', 'exploit', 'cve', 'package', 'organization', 'limit', 'cursor']) {
+        if (args[k] !== undefined) params[k] = args[k] as string | number;
+      }
+      const res = await securityContextQuery(type, { params });
+      return { data: res.data, upstream: res.url, cached: res.cached };
+    },
+  });
+
+  add({
+    name: 'sc_get',
+    description:
+      'Get one SecurityContext object: repository (owner/name), CVE, package (ecosystem/name), organization, library, or a product version (value=vendor/product + version).',
+    params: [
+      {
+        name: 'type',
+        type: 'string',
+        description: 'repository|cve|package|organization|library|product',
+        required: true,
+      },
+      { name: 'value', type: 'string', description: 'Object key', required: true },
+      { name: 'version', type: 'string', description: 'Product version (type=product only)', required: false },
+    ],
+    execute: async (args) => {
+      const type = args.type as string;
+      const value = args.value as string;
+      if (type === 'product') {
+        const parts = value.split('/');
+        if (parts.length !== 2 || !args.version)
+          throw new Error('type=product needs value="vendor/product" and version');
+        const res = await securityContextQuery('productVersion', { value, version: args.version as string });
+        return { data: res.data, upstream: res.url, cached: res.cached };
+      }
+      if (!['repository', 'cve', 'package', 'organization', 'library'].includes(type)) {
+        throw new Error(`unsupported sc_get type: ${type}`);
+      }
+      const res = await securityContextQuery(type as 'repository' | 'cve' | 'package' | 'organization' | 'library', {
+        value,
+      });
+      return { data: res.data, upstream: res.url, cached: res.cached };
+    },
+  });
+
+  add({
+    name: 'sc_stack',
+    description:
+      'Check up to 50 software package versions (ecosystem/name@version, purl or CPE) in one call: affected/clean/undetermined verdicts with advisories, fixed versions and exploitation signals.',
+    params: [
+      { name: 'packages', type: 'string', description: 'Comma-separated package versions (max 50)', required: true },
+    ],
+    execute: async (args) => {
+      const p = String(args.packages ?? '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .slice(0, 50);
+      if (!p.length) throw new Error('packages must contain at least one entry');
+      const res = await securityContextQuery('stack', { params: { p: p.join(',') } });
+      return { data: res.data, upstream: res.url, cached: res.cached };
+    },
+  });
+
+  add({
+    name: 'sc_stats',
+    description: 'SecurityContext client cache stats (L1 entries/hits/misses, keyless 60 req/min upstream).',
+    params: [],
+    execute: async () => securityContextCacheStats(),
   });
 
   // ══════════════════════════════════════════════════════════════════════

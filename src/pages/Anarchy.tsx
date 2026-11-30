@@ -18,6 +18,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { DataPageLayout } from '../components/DataPageLayout';
+import { ArchivedMirrorNotice } from '../components/threatintel/ArchivedMirrorNotice';
 import {
   courseUrl,
   loadBookmarks,
@@ -148,7 +149,7 @@ const ALL_FILTERS = [
 
 // Shared input styling — identical to the threat-intel pages.
 const inputCls =
-  'w-full px-3 py-2 bg-white dark:bg-surface-200 border border-line-1 rounded-xl text-sm text-heading placeholder:text-slate-400 focus:outline-none focus:border-brand-400';
+  'w-full px-3 py-2 bg-input-200 border border-line-input rounded-control text-sm text-heading placeholder:text-muted focus:border-accent-text';
 
 function sanitizeUrl(url: string): string {
   try {
@@ -499,7 +500,7 @@ export default function Anarchy() {
       title="Anarchy Course Catalog"
       description={
         <>
-          A daily-synced mirror of the{' '}
+          An archived mirror of the{' '}
           <a
             href={UPSTREAM}
             target="_blank"
@@ -537,10 +538,18 @@ export default function Anarchy() {
           </a>
         </div>
       }
-      metaDescription="Anarchy course catalog mirror (1,708 courses, 20 tracks) with deep links, saved library, and progress - daily sync."
+      metaDescription="Archived Anarchy course catalog mirror (1,708 courses, 20 tracks) with deep links, saved library, and progress tracking."
     >
       {idx && (
         <>
+          <ArchivedMirrorNotice
+            mirroredAt={new Date(idx.syncedAt).toLocaleDateString()}
+            reason="The upstream course portal is no longer reachable. This is the last complete snapshot, kept for the saved library and progress features."
+            alternatives={[
+              { href: '/dfir/blue-team-tools', label: 'BlueTeam-Tools catalog' },
+              { href: '/threatintel/cti-bookmarks', label: 'CTI bookmarks' },
+            ]}
+          />
           {/* Stats strip */}
           <div className="surface-card p-4 mb-4 flex flex-wrap items-center gap-x-8 gap-y-3">
             {[

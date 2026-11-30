@@ -85,6 +85,11 @@ jobs:
           fi
 
       # ── Deploy (only when manifests changed) ────────────────────────
+      - name: Install api dependencies for typecheck
+        if: steps.changes.outputs.changed == 'true'
+        working-directory: api
+        run: npm ci --legacy-peer-deps
+
       - name: Typecheck
         if: steps.changes.outputs.changed == 'true'
         run: |

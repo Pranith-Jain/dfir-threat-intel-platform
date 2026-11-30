@@ -28,8 +28,8 @@ const TOOLS = [
     desc: 'Monitor active ransomware leak sites in real-time.',
   },
   {
-    path: '/threatintel/predictive/global-pulse',
-    name: 'Global Pulse',
+    path: '/threatintel/globe',
+    name: 'Unified Globe',
     desc: 'Interactive 3D globe showing global threat activity.',
   },
   { path: '/dfir/yara-workbench', name: 'YARA Workbench', desc: 'Author, test, and refine YARA detection rules.' },

@@ -20,6 +20,17 @@
 # Usage: automerge-sync-pr.sh <pr-number>
 set -uo pipefail
 
+# Merges made with GITHUB_TOKEN do not trigger `on: push` workflows, so the
+# data can land on main while the Worker keeps serving the previous build.
+# Fire the deploy workflow explicitly after every successful merge.
+trigger_deploy() {
+  if gh workflow run deploy.yml --ref main >/dev/null 2>&1; then
+    echo "Triggered deploy.yml for the merged data."
+  else
+    echo "Could not trigger deploy.yml; breach-watch/offseq self-deploys will pick it up." >&2
+  fi
+}
+
 pr="${1:-}"
 [ -z "$pr" ] && { echo "usage: automerge-sync-pr.sh <pr-number>" >&2; exit 1; }
 
@@ -32,6 +43,7 @@ fi
 
 if gh pr merge "$pr" --merge --delete-branch >/dev/null 2>&1; then
   echo "PR #$pr merged"
+  trigger_deploy
   exit 0
 fi
 
@@ -48,6 +60,7 @@ if [ -z "$non_build_fails" ]; then
   sleep 5
   if gh pr merge "$pr" --merge --delete-branch >/dev/null 2>&1; then
     echo "PR #$pr merged (retry after tolerating the non-required Workers Builds check)"
+    trigger_deploy
     exit 0
   fi
   echo "PR #$pr could not be merged; the only failing check is the non-required Workers Builds watcher. Retrying later via daily-automerge." >&2

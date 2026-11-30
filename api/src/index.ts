@@ -1178,6 +1178,8 @@ import { hiRouter } from './routes/hi-edge-tools';
 import { ohRouter } from './routes/oh-edge-tools';
 import { kpRouter } from './routes/kp-edge-tools';
 import { mmdRouter } from './routes/mmd-edge-tools';
+import { rulehoundRouter } from './routes/rulehound-edge-tools';
+import { securityContextRouter } from './routes/securitycontext';
 import { blueTeamToolsRouter } from './routes/blue-team-tools-edge-tools';
 import { prtfRouter } from './routes/prtf-edge-tools';
 import { aiCtiRouter } from './routes/ai-cti-feed-edge-tools';
@@ -2373,6 +2375,10 @@ app.route('/api/v1', kpRouter);
 // categories + recent commit activity feed. Data ships in public/data/mmd/
 // built by scripts/build-mmd-manifest.mjs.
 app.route('/api/v1', mmdRouter);
+// Rulehound — MITRE ATT&CK detection-rule catalog mirrored from a public Google Sheet.
+app.route('/api/v1', rulehoundRouter);
+// SecurityContext — keyless open-source supply-chain / CVE enrichment (cached).
+app.route('/api/v1', securityContextRouter);
 // BlueTeam-Tools — metadata-only catalog (no upstream licence).
 app.route('/api/v1', blueTeamToolsRouter);
 // PRTF — Physical Red Team Framework (CC BY 4.0 metadata mirror).

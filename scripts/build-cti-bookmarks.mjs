@@ -201,9 +201,17 @@ function hostnameOf(url) {
   }
 }
 
+/** Confirmed offline as of 2026-11-30. Checked by the sync audit: two are
+ * NXDOMAIN and engage.mitre.org 403s datacenter requests. Never label these
+ * "live" just because they appear in the curated bookmark HTML. */
+const OFFLINE_HOSTS = new Set(['lots-project.com', 'malapi.io', 'engage.mitre.org', 'kazamadono.github.io']);
+
 function platformStatusFor(url) {
   const host = hostnameOf(url);
   if (!host) return { status: 'reference', platformRef: null };
+  if (OFFLINE_HOSTS.has(host) || [...OFFLINE_HOSTS].some((h) => host.endsWith(`.${h}`))) {
+    return { status: 'offline', platformRef: null };
+  }
   for (const [key, ref] of LIVE_HOSTS) {
     if (host === key || host.endsWith(`.${key}`)) {
       // null ref + explicit reference host = curated link surface only
@@ -312,6 +320,7 @@ const index = {
     live: entries.filter((e) => e.status === 'live').length,
     reference: entries.filter((e) => e.status === 'reference').length,
     missing: entries.filter((e) => e.status === 'missing').length,
+    offline: entries.filter((e) => e.status === 'offline').length,
   },
   entries,
 };
@@ -319,5 +328,5 @@ writeFileSync(join(OUT, 'index.json'), JSON.stringify(index, null, 2));
 console.log('✔ Built CTI bookmarks manifest:');
 console.log(`    ${entries.length} bookmarks, ${categories.length} categories`);
 console.log(
-  `    live=${index.statusCounts.live} reference=${index.statusCounts.reference} missing=${index.statusCounts.missing}`,
+  `    live=${index.statusCounts.live} reference=${index.statusCounts.reference} missing=${index.statusCounts.missing} offline=${index.statusCounts.offline}`,
 );

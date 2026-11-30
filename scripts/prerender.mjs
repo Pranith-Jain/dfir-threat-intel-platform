@@ -64,11 +64,6 @@ const ROUTES = [
   '/threatintel/cves/cves',
   '/threatintel/cves/resources',
   // ── CyberView replication (5 separate pages) ──────────────────
-  '/threatintel/cyberview',
-  '/threatintel/cyberview/vulnerabilities',
-  '/threatintel/cyberview/archive',
-  '/threatintel/cyberview/trends',
-  '/threatintel/cyberview/tabletop',
   // ── OSINT / dark-web verticals (added with the external-tool
   // integrations) ─────────────────────────────────────────────────
   '/threatintel/cve-triage',
@@ -127,8 +122,6 @@ const ROUTES = [
   '/threatintel/phishing/urls',
   '/threatintel/predictive/certstream',
   '/threatintel/predictive/dashboard',
-  '/threatintel/predictive/global-pulse',
-  '/threatintel/global-hack-map',
   '/threatintel/predictive/metrics',
   '/threatintel/predictive/predictions',
   '/threatintel/predictive/predictive',

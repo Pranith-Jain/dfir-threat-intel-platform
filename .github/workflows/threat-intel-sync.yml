@@ -171,6 +171,13 @@ jobs:
         continue-on-error: true
         run: node scripts/build-incident-desk.mjs
 
+      - name: Build ThreatFeed Reader snapshot
+        # jozeta/ThreatFeed publishes a fresh snapshot.json daily. This mirror
+        # used to sit in the weekly cti-verticals-sync workflow, which had
+        # never run since the reader was added — hence a "2 days old" page.
+        continue-on-error: true
+        run: node scripts/build-threatfeed-reader.mjs
+
       - name: Build Threaticon manifest
         continue-on-error: true
         run: node scripts/build-threaticon.mjs
@@ -250,6 +257,7 @@ jobs:
           delete-branch: true
           add-paths: |
             public/data/threat-intel/
+            public/data/threatfeed-reader/
             public/data/detection-wiki/
             threat-intel-staging/
             detection-wiki-staging/
@@ -336,3 +344,17 @@ jobs:
               echo "::error::the manifest returned HTTP $code"; exit 1
             fi
           done
+
+      - name: Smoke test ThreatFeed Reader freshness
+        if: steps.pr.outputs.pull-request-number != '' && env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          sleep 4
+          json=$(curl -sS -A "Mozilla/5.0 (compatible; smoke/1.0)" "https://pranithjain.qzz.io/data/threatfeed-reader/index.json")
+          node -e '
+            const j = JSON.parse(process.argv[1]);
+            const n = j.counts?.articles ?? 0;
+            const ageH = (Date.now() - Date.parse(j.generatedAt ?? "")) / 3600000;
+            console.log(`threatfeed-reader: ${n} articles, upstream snapshot ${ageH.toFixed(1)}h old`);
+            if (n < 2000) { console.error("::error::reader mirror lost its articles"); process.exit(1); }
+            if (ageH > 36) { console.error("::error::reader upstream snapshot is over 36h old"); process.exit(1); }
+          ' "$json"

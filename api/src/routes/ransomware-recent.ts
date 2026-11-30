@@ -28,7 +28,7 @@ import { readLastGood, writeLastGood } from '../lib/lastgood';
  */
 
 /** Exported so /api/v1/snapshot can read the same cached payload directly. */
-export const RANSOMWARE_RECENT_CACHE_KEY = 'https://ransomware-recent-cache.internal/v11-tz-abbrev-fix';
+export const RANSOMWARE_RECENT_CACHE_KEY = 'https://ransomware-recent-cache.internal/v12-threatcluster-darkweb';
 const CACHE_KEY = RANSOMWARE_RECENT_CACHE_KEY;
 /**
  * Edge-cache TTL on the merged ransomware feed. Was 1 hour, which made
@@ -94,7 +94,15 @@ interface RansomlookEntry {
  * origin-pill per row.
  */
 export type RansomwareOrigin =
-  'ransomlook' | 'mti' | 'ransomfeed' | 'ransomwatch' | 'ransomwarelive' | 'andreafortuna' | 'ctifyi' | 'x';
+  | 'ransomlook'
+  | 'mti'
+  | 'ransomfeed'
+  | 'ransomwatch'
+  | 'ransomwarelive'
+  | 'andreafortuna'
+  | 'ctifyi'
+  | 'x'
+  | 'threatcluster';
 
 export interface RansomwareVictim {
   victim: string;
@@ -404,6 +412,79 @@ async function fetchRansomwareLiveVictims(): Promise<RansomwareVictim[]> {
 }
 
 /**
+ * Pure mapper for one slim threatcluster.io/dark-web victim row. Exported for
+ * the route test so the origin/country/sector mapping is pinned without a
+ * live ASSETS fetch.
+ */
+export function threatClusterVictimToVictim(
+  v: {
+    victim?: string;
+    group?: string | null;
+    sector?: string | null;
+    country?: string | null;
+    pubDate?: string;
+    link?: string;
+  },
+  cutoffMs: number = Date.now() - 7 * 24 * 3600 * 1000
+): RansomwareVictim | null {
+  if (!v?.victim || !v.group || !v.pubDate) return null;
+  const ts = Date.parse(v.pubDate);
+  if (!Number.isFinite(ts) || ts < cutoffMs) return null;
+  const victim = String(v.victim).trim();
+  const description = v.sector ? `${v.sector} sector victim (threatcluster.io dark-web feed)` : undefined;
+  return {
+    victim,
+    group: normalizeGroup(v.group),
+    discovered: new Date(ts).toISOString(),
+    description,
+    source_url: v.link || 'https://threatcluster.io/dark-web',
+    sector: classifySector(victim, description),
+    origin: 'threatcluster' as const,
+    country: v.country?.trim() || undefined,
+  };
+}
+
+/**
+ * threatcluster.io/dark-web victims, read from the already-mirrored
+ * `public/data/threat-intel/threatcluster/index.json` asset. The dark-web HTML
+ * page is behind a Cloudflare challenge; its public `/dark-web/feed.xml` is
+ * mirrored daily by scripts/sync-threatcluster.mjs, so this source costs no
+ * upstream request and no key. Only rows in the rolling 7-day window are
+ * surfaced, matching the other trackers.
+ */
+async function fetchThreatClusterVictims(env?: Env): Promise<RansomwareVictim[]> {
+  if (!env?.ASSETS) return [];
+  try {
+    const res = await env.ASSETS.fetch(
+      new Request('https://threatcluster.local/data/threat-intel/threatcluster/index.json')
+    );
+    if (!res.ok) return [];
+    const idx = (await res.json()) as {
+      victims?: Array<{
+        id?: string;
+        victim?: string;
+        group?: string | null;
+        sector?: string | null;
+        country?: string | null;
+        pubDate?: string;
+        link?: string;
+      }>;
+    };
+    const out: RansomwareVictim[] = [];
+    for (const v of Array.isArray(idx.victims) ? idx.victims : []) {
+      const mapped = threatClusterVictimToVictim(v);
+      if (!mapped) continue;
+      out.push(mapped);
+      if (out.length >= MAX_ITEMS) break;
+    }
+    return out;
+  } catch (e) {
+    logError('threatcluster dark-web victims fetch failed', e);
+    return [];
+  }
+}
+
+/**
  * cti.fyi leak-site post tracker. Free public JSON API (`/api/v1/posts/recent`)
  * returning `{ post_title, group_name, discovered, post_url, screenshot_path }`.
  * Like Ransomlook it captures a clearnet-rehosted `.webp` screenshot of each
@@ -571,7 +652,8 @@ export async function fetchRansomwareRecent(env?: Env): Promise<{
   let upstreamOk = false;
   let rateLimited: { retryAfter: string } | undefined;
 
-  // Four trackers fetched in parallel. Dedupe by (group + victim + day);
+  // Trackers fetched in parallel (plus the local threatcluster dark-web
+  // mirror). Dedupe by (group + victim + day);
   // priority order at tie-break:
   //   1. Ransomlook        — carries .onion screenshot URLs the UI inlines
   //   2. mythreatintel     — Spanish CTI channel, real-time, has descriptions
@@ -587,6 +669,7 @@ export async function fetchRansomwareRecent(env?: Env): Promise<{
     afVictims,
     ctiFyiVictims,
     xVictims,
+    tcDarkWebVictims,
   ] = await Promise.all([
     (async () => {
       try {
@@ -621,6 +704,8 @@ export async function fetchRansomwareRecent(env?: Env): Promise<{
     fetchCtiFyiVictims().catch(() => []),
     // X channels (FalconFeeds, @DailyDarkWeb) — cache-only, best-effort.
     fetchXVictims().catch(() => []),
+    // threatcluster.io/dark-web — local mirror, no upstream hop.
+    fetchThreatClusterVictims(env).catch(() => []),
   ]);
 
   try {
@@ -667,7 +752,8 @@ export async function fetchRansomwareRecent(env?: Env): Promise<{
       rlVictims.length > 0 ||
       afVictims.length > 0 ||
       ctiFyiVictims.length > 0 ||
-      xVictims.length > 0)
+      xVictims.length > 0 ||
+      tcDarkWebVictims.length > 0)
   ) {
     upstreamOk = true;
   }
@@ -690,6 +776,10 @@ export async function fetchRansomwareRecent(env?: Env): Promise<{
     rlVictims,
     tertiaryVictims,
     afVictims,
+    // threatcluster.io/dark-web — structured leak-site victim feed from the
+    // daily mirror. Ahead of X (free text) but behind the richer trackers that
+    // carry screenshots or country data.
+    tcDarkWebVictims,
     // X channels last — free-text parsed, so any structured tracker wins ties.
     xVictims
   ).slice(0, MAX_ITEMS);

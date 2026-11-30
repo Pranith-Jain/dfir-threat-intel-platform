@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Cpu, ExternalLink, RefreshCw } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { ArchivedMirrorNotice } from '../../components/threatintel/ArchivedMirrorNotice';
 
 interface MalapiEntry {
   slug: string;
@@ -99,6 +100,14 @@ export default function Malapi(): JSX.Element {
     >
       {data && (
         <>
+          <ArchivedMirrorNotice
+            mirroredAt="2026-10-19"
+            reason="malapi.io no longer resolves, so weekly syncs cannot refresh this catalog. The 370 API entries below are the last complete snapshot."
+            alternatives={[
+              { href: '/dfir/hijacklibs', label: 'HijackLibs, 608 DLLs' },
+              { href: '/threatintel/cti-bookmarks', label: 'CTI bookmarks' },
+            ]}
+          />
           <section className="surface-card p-4 mb-4">
             <div className="relative">
               <Cpu className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
@@ -106,7 +115,7 @@ export default function Malapi(): JSX.Element {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={`Search ${data.total} APIs (try “CreateRemoteThread”)…`}
-                className="w-full rounded-xl border border-line-2 bg-surface-100 py-2 pl-9 pr-3 text-sm text-heading placeholder:text-muted focus:border-rose-500/60 focus:outline-none"
+                className="w-full rounded-control border border-line-input bg-input-200 py-2 pl-9 pr-3 text-sm text-heading placeholder:text-muted focus:border-accent-text"
               />
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5">

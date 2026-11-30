@@ -251,44 +251,14 @@ export async function fetchBotnetC2(): Promise<PulseEvent[]> {
   const events: PulseEvent[] = [];
   const seen = new Set<string>();
 
-  // 1) Feodo Tracker — geo-located → globe markers.
-  try {
-    const res = await get('https://feodotracker.abuse.ch/downloads/ipblocklist.json');
-    if (res.ok) {
-      const data = (await res.json()) as Array<{
-        ip_address: string;
-        port: number;
-        status: string;
-        hostname: string | null;
-        as_name: string;
-        country: string;
-        first_seen: string;
-        last_online: string;
-        malware: string;
-      }>;
-      for (const c of data.filter((c) => c.status === 'online').slice(0, 25)) {
-        const coords = COUNTRY_COORDS[c.country];
-        if (!coords || seen.has(c.ip_address)) continue;
-        seen.add(c.ip_address);
-        events.push({
-          id: `c2-feodo-${c.ip_address}-${c.port}`,
-          kind: 'c2_tracker' as const,
-          title: `${c.malware} C2 — ${c.ip_address}:${c.port}`,
-          description: `${c.as_name} · ${c.country} · ${c.hostname || 'No hostname'}`,
-          lat: coords[0] + (Math.random() - 0.5) * 2,
-          lng: coords[1] + (Math.random() - 0.5) * 3,
-          timestamp: c.last_online || c.first_seen || new Date().toISOString(),
-          severity: 'critical' as const,
-          source: 'Feodo Tracker',
-          url: `https://feodotracker.abuse.ch/host/${c.ip_address}/`,
-          country: c.country,
-        });
-      }
-    }
-  } catch (_catchErr) {
-    logError('handler failed', _catchErr);
-    /* skip source */
-  }
+  // Feodo Tracker's anonymous bulk download retired on 2026-10-21 (all legacy
+  // abuse.ch downloads/export URLs now 410 — see CLAUDE.md and
+  // scripts/abusech-auth-guard.test.mjs). It was the only geo-tagged C2 feed
+  // here, so this layer is now feed-only: the two active GitHub C2 feeds below
+  // carry IPs but no country, and must not be invented from COUNTRY_COORDS.
+  // If ABUSECH_AUTH_KEY is configured, use abuseChFeedRequestForEnv() from
+  // api/src/lib/abusech.ts for authenticated ThreatFox IOC data instead.
+  // Never hand-roll an abuse.ch URL here.
 
   // 2) CriticalPathSecurity — live Cobalt Strike beacon IPs (non-geo → feed).
   try {

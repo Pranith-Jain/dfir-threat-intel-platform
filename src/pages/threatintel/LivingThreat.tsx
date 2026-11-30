@@ -3,6 +3,7 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { errMessage } from '../../lib/log';
+import { useDataFetch } from '../../hooks/useDataFetch';
 import {
   AlertTriangle,
   ChevronDown,
@@ -46,6 +47,9 @@ interface LtIndex {
   description: string;
   license: string;
   syncedAt: string;
+  /** Upstream state at mirror-build time. The daily pipeline is healthy but
+   *  the source itself stopped ingesting on 2026-11-27 — show both stamps. */
+  meta?: { latestTs?: string | null; latestSeq?: number | null; fetchedAt?: string | null };
   counts: {
     incidents: number;
     bySeverity: Record<string, number>;
@@ -56,6 +60,12 @@ interface LtIndex {
   topTechniques: { id: string; count: number }[];
   topActors: { name: string; count: number }[];
   topTools: { name: string; count: number }[];
+}
+
+/** Slim ThreatCluster dark-web mirror — refreshed daily, used as a fresh-signal overlay. */
+interface TcMirror {
+  syncedAt?: string;
+  victims?: Array<{ id: string; victim: string; group: string | null; pubDate: string; link?: string }>;
 }
 
 interface LtIncidentBody {
@@ -331,14 +341,31 @@ export default function LivingThreat(): JSX.Element {
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(100);
   const debounceRef = useRef<number | null>(null);
+  const { data: tcMirror } = useDataFetch<TcMirror>({
+    url: '/data/threat-intel/threatcluster/index.json',
+    ttl: 600_000,
+  });
 
   const loadIndex = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/v1/threat-intel/living-threat');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      setData((await res.json()) as LtIndex);
+      // Key-gated API first (always current), then the committed public mirror
+      // as a read-only fallback. The mirror has the same shape and is what the
+      // Worker itself reads via env.ASSETS.
+      let loaded = false;
+      for (const url of ['/api/v1/threat-intel/living-threat', '/data/threat-intel/living-threat/index.json']) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          setData((await res.json()) as LtIndex);
+          loaded = true;
+          break;
+        } catch {
+          /* try the next source */
+        }
+      }
+      if (!loaded) throw new Error('index unavailable from API and static mirror');
     } catch (e) {
       setError(errMessage(e));
     } finally {
@@ -381,6 +408,10 @@ export default function LivingThreat(): JSX.Element {
   }, [loadIncidents]);
 
   const tactics = useMemo(() => (data ? Object.entries(data.counts.byTactic).sort((a, b) => b[1] - a[1]) : []), [data]);
+  const upstreamTs = data?.meta?.latestTs ?? null;
+  const upstreamAgeH = upstreamTs ? (Date.now() - Date.parse(upstreamTs)) / 3600_000 : 0;
+  const upstreamStale = upstreamAgeH > 48;
+  const freshVictims = (tcMirror?.victims ?? []).slice(0, 4);
 
   return (
     <DataPageLayout
@@ -431,13 +462,18 @@ export default function LivingThreat(): JSX.Element {
     >
       {data && (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5">
+          <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 mb-3">
             {[
               { label: 'Incidents', value: data.counts.incidents, cls: 'text-slate-500' },
               { label: 'Techniques', value: data.counts.uniqueTechniques, cls: 'text-rose-600 dark:text-rose-400' },
               { label: 'CVEs', value: data.counts.uniqueCves, cls: 'text-amber-600 dark:text-amber-400' },
               { label: 'Actors', value: data.topActors.length, cls: 'text-violet-600 dark:text-violet-400' },
-              { label: 'Synced', value: fmtDate(data.syncedAt), cls: 'text-slate-500' },
+              { label: 'Mirror synced', value: fmtDate(data.syncedAt), cls: 'text-slate-500' },
+              {
+                label: 'Incidents through',
+                value: fmtDate(upstreamTs),
+                cls: upstreamStale ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400',
+              },
             ].map(({ label, value, cls }) => (
               <div key={label} className="surface-card/50 shadow-e1 p-2.5">
                 <div className="text-mini uppercase tracking-wider mb-0.5 text-muted">{label}</div>
@@ -445,6 +481,46 @@ export default function LivingThreat(): JSX.Element {
               </div>
             ))}
           </div>
+
+          {upstreamStale && (
+            <div className="mb-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-mini text-amber-700 dark:text-amber-300">
+              <AlertTriangle className="inline w-3.5 h-3.5 mr-1 -mt-0.5" />
+              <strong>Upstream is stale:</strong> the newest incident is from {fmtDate(upstreamTs)} (
+              {Math.round(upstreamAgeH)}h old). The daily mirror pipeline is healthy but living-threat.rabitanoor.com
+              reports no new ingestions. Fresh signals from active feeds are shown below.
+            </div>
+          )}
+
+          {freshVictims.length > 0 && (
+            <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-3 py-2.5">
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <p className="text-mini font-semibold text-emerald-700 dark:text-emerald-300">
+                  Fresh signals · ThreatCluster dark-web mirror
+                </p>
+                <a
+                  href="/threatintel/feeds/threatcluster"
+                  className="text-micro text-emerald-600 dark:text-emerald-400 hover:underline"
+                >
+                  Open ThreatCluster ↗
+                </a>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {freshVictims.map((v) => (
+                  <a
+                    key={v.id}
+                    href={v.link || 'https://threatcluster.io/dark-web'}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-lg border border-line-1 bg-surface-100 px-2 py-1 text-micro text-muted hover:border-emerald-400"
+                  >
+                    {v.victim}{' '}
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400">{v.group ?? 'unknown'}</span>
+                    <span className="ml-1 opacity-70">{v.pubDate.slice(0, 10)}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="flex flex-col lg:flex-row gap-3 mb-4">
             <div className="relative flex-1">
@@ -454,13 +530,13 @@ export default function LivingThreat(): JSX.Element {
                 placeholder="Search title, source, actor, or technique…"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 bg-surface-100 border border-line-1 rounded-xl text-sm text-heading placeholder:text-muted focus:outline-none focus:border-rose-500"
+                className="w-full pl-9 pr-3 py-2 bg-input-200 border border-line-input rounded-control text-sm text-heading placeholder:text-muted"
               />
             </div>
             <select
               value={tactic}
               onChange={(e) => setTactic(e.target.value)}
-              className="px-3 py-2 bg-surface-100 border border-line-1 rounded-xl text-sm text-body focus:outline-none focus:border-rose-500"
+              className="px-3 py-2 bg-input-200 border border-line-input rounded-control text-sm text-body"
             >
               <option value="all">All tactics</option>
               {tactics.map(([t, n]) => (
@@ -472,7 +548,7 @@ export default function LivingThreat(): JSX.Element {
             <select
               value={severity}
               onChange={(e) => setSeverity(e.target.value)}
-              className="px-3 py-2 bg-surface-100 border border-line-1 rounded-xl text-sm text-body focus:outline-none focus:border-rose-500"
+              className="px-3 py-2 bg-input-200 border border-line-input rounded-control text-sm text-body"
             >
               <option value="all">All severities</option>
               {Object.entries(data.counts.bySeverity)
@@ -488,12 +564,12 @@ export default function LivingThreat(): JSX.Element {
               placeholder="Technique ID (T1190)…"
               value={technique}
               onChange={(e) => setTechnique(e.target.value)}
-              className="px-3 py-2 bg-surface-100 border border-line-1 rounded-xl text-sm font-mono text-heading placeholder:text-muted focus:outline-none focus:border-rose-500 w-full lg:w-44"
+              className="px-3 py-2 bg-input-200 border border-line-input rounded-control text-sm font-mono text-heading placeholder:text-muted w-full lg:w-44"
             />
             <select
               value={limit}
               onChange={(e) => setLimit(Number(e.target.value))}
-              className="px-3 py-2 bg-surface-100 border border-line-1 rounded-xl text-sm text-body focus:outline-none focus:border-rose-500"
+              className="px-3 py-2 bg-input-200 border border-line-input rounded-control text-sm text-body"
             >
               {[50, 100, 250, 500].map((n) => (
                 <option key={n} value={n}>

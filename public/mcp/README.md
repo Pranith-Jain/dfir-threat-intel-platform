@@ -1,6 +1,6 @@
 # DFIR-ThreatIntel MCP - tool catalog
 
-**470 tools** | live at `https://pranithjain.qzz.io/api/mcp` (streamable HTTP).
+**479 tools** | live at `https://pranithjain.qzz.io/api/mcp` (streamable HTTP).
 
 ## Quick start
 
@@ -14,7 +14,7 @@
 
 ## Tools by category
 
-### other (353)
+### other (362)
 
 - `aad_attack_coverage` - Return the consolidated ATT&CK Navigator layer: 124 techniques scored by how many rules name each one, with the rule descriptions in the comments. Identifies which attacker techniques are best covered by agentic attack detections.
 - `aad_get_framework` - Return one agentic attack framework: coverage counts, ATT&CK techniques with rule-count scores, sourced indicators (value, confidence, context, publication) and an upstream deep link. Use aad_list_frameworks first to discover slugs.
@@ -254,6 +254,15 @@
 - `reports_list` - List reports and reading resources from the curated library. Filter by category (annual-threat-report, reference, framework, standard, learning, whitepaper, research), keyword, year, or publisher.
 - `reports_stats` - Return cache + manifest stats for the Reports & Reading Library: total entries, categories, and index cache status.
 - `reverse_image_search` - Generate reverse image search URLs across 8+ engines (Google Lens, Yandex, TinEye, Bing, Baidu, SauceNAO, IQDB, KarmaDecay). Validates image reachability and returns categorized deep links for manual investigation.
+- `rh_get_rule` - Return one Rulehound detection rule by its Rule ID (UUID), including all MITRE ATT&CK tactics and techniques it maps to and its upstream repository URL.
+- `rh_search_rules` - Search the Rulehound catalog of ~12k MITRE ATT&CK detection rules from Sigma, Splunk, Elastic, Sublime, Panther and Anvilogic. Filter by free text, rule source, severity, ATT&CK tactic/technique ID, or platform/log source. Returns slim rules with upstream source URLs — the rule body itself stays at its repository.
+- `rh_stats` - Rulehound catalog stats: unique rule count, per-tactic tab counts, rule-source breakdown, severity distribution and edge cache state.
+- `sc_feed` - SecurityContext 30-day escalation feed: newly known exploited CVEs, first public exploits/nuclei templates, severity raises and NVD rejections. Filter by changed, severity, exploit, ecosystem, vendor or product.
+- `sc_get` - Get one SecurityContext object: a repository (owner/name, its whole security report), CVE, package (ecosystem/name), organization, library or NVD product. Use sc_search first to discover exact keys.
+- `sc_index` - SecurityContext dataset index: provenance, scope, counts (repositories, packages, CVEs, advisories), finding totals, source freshness and what changed in the last 7 days. Call this first to orient before other sc_* tools.
+- `sc_search` - Search SecurityContext repositories, CVEs, packages, libraries, products or organizations. Use the same filters as the REST lists (q, severity, finding, exploit, cve, package, organization, ecosystem, vendor, product, sort, limit, cursor). Paginate with the returned cursor.
+- `sc_stack` - Check a software stack: each package version receives an affected/clean/undetermined verdict with advisories, fixed versions, exploitation signals and how many indexed repositories run it. GET accepts up to 50 entries; POST up to 500.
+- `sc_stats` - SecurityContext client stats: L1 cache entries/hits/misses, upstream base URL and the anonymous rate limit. Also reports the dataset index counts.
 - `soc_cve_report` - Generate a SOC CVE intelligence report. Takes a list of up to 50 CVE IDs and bundles CVE lookup + PoC scan + health check into a downloadable CSV or Markdown report. Returns executive summary, CVSS/EPSS/KEV details, PoC repos, and pipeline health.
 - `static_triage_file` - Static file triage from base64 bytes (max ~6MB decoded): magic-byte family detection, hashes, entropy analysis, PE header parse, packer signals (UPX etc.), embedded artifacts (embedded PE/nested zip/OLE). No execution — pure structural analysis.
 - `stix_query_bundles` - Query the STIX 2.1 intelligence bundle store with PostgREST-style filters. Returns threat intelligence bundles matching your criteria. Use stix_translate first to convert natural language to structured filter parameters. Supports filters: source_type (eq.osint/eq.darknet), threat_actors (cs.{APT29}), malware_names, sectors, countries_target, vulnerabilities, date ranges (stix_published_at=gte.), and more. Supports select, order, limit, offset.

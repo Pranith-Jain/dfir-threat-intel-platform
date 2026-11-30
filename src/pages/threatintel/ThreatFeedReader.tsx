@@ -378,6 +378,16 @@ export default function ThreatFeedReader(): JSX.Element {
 
       {data && (
         <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-mini text-muted">
+          <span
+            className={
+              Date.now() - Date.parse(data.generatedAt ?? '') > 36 * 3600_000
+                ? 'text-amber-600 dark:text-amber-400'
+                : 'text-emerald-600 dark:text-emerald-400'
+            }
+          >
+            Snapshot <span className="font-mono">{(data.generatedAt ?? '').slice(0, 16).replace('T', ' ')} UTC</span>
+            {Date.now() - Date.parse(data.generatedAt ?? '') > 36 * 3600_000 ? ' · upstream stale' : ''}
+          </span>
           <span>
             <span className="font-mono font-semibold text-fg">{data.counts.articles.toLocaleString()}</span> dispatches
           </span>

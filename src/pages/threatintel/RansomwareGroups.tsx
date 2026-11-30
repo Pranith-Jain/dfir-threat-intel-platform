@@ -166,7 +166,7 @@ function GroupCard({ row, recent }: { row: GroupRow; recent: boolean }) {
           <PostAnalysisButton
             title={`${row.name} ransomware group`}
             description={`${row.name}: ${row.victims_7d} victims in the last 7d, ${row.victims_total} tracked. Leak site ${row.online === true ? 'reachable' : row.online === false ? 'offline' : 'unprobed'}. ${row.blurb}`}
-            source="ransomlook.io + ransomware.live"
+            source="ransomlook.io + ransomware.live + threatcluster.io/dark-web"
             compact
           />
         </div>
@@ -360,7 +360,7 @@ export default function RansomwareGroups(): JSX.Element {
                 items={filtered.slice(0, 30).map((g) => ({
                   title: g.name,
                   body: `${g.victims_7d} victims/7d · leak site ${g.online === true ? 'up' : g.online === false ? 'offline' : 'unprobed'} · ${g.blurb}`,
-                  source: 'ransomlook.io + ransomware.live',
+                  source: 'ransomlook.io + ransomware.live + threatcluster.io/dark-web',
                 }))}
                 requireAdmin={false}
               />
@@ -375,7 +375,7 @@ export default function RansomwareGroups(): JSX.Element {
           <div className="mt-6 pt-4 border-t border-line-1 text-xs text-muted font-mono flex items-center gap-2">
             <Globe className="w-3.5 h-3.5" />
             <span>
-              Source: Ransomlook.io + ransomware.live ·{' '}
+              Source: Ransomlook.io + ransomware.live + threatcluster.io/dark-web ·{' '}
               <a
                 href={sanitizeUrl(idx.sourceUrl) ?? undefined}
                 target="_blank"

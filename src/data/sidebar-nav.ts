@@ -249,7 +249,7 @@ const PAGE_ICON_OVERRIDES: Record<string, LucideIcon> = {
   '/threatintel/external/awesome': StarIcon,
   // Predictive
   '/threatintel/predictive/dashboard': LayoutDashboard,
-  '/threatintel/predictive/global-pulse': Globe,
+  '/threatintel/globe': Globe,
   '/threatintel/cyberpulse': ShieldAlert,
   '/threatintel/predictive/threat-pulse': ActivityIcon,
   '/threatintel/predictive/certstream': ShieldCheck,

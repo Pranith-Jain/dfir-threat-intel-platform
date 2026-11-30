@@ -120,6 +120,8 @@ const HackingIncidents = lazy(() => import('./pages/threatintel/HackingIncidents
 const OffsecHarnesses = lazy(() => import('./pages/threatintel/OffsecHarnesses'));
 const Kitploit = lazy(() => import('./pages/threatintel/Kitploit'));
 const MmdToolkit = lazy(() => import('./pages/threatintel/MmdToolkit'));
+const RulehoundCatalog = lazy(() => import('./pages/threatintel/RulehoundCatalog'));
+const SecurityContext = lazy(() => import('./pages/threatintel/SecurityContext'));
 const AiSecurityPlaybook = lazy(() => import('./pages/threatintel/AiSecurityPlaybook'));
 const Breach = lazy(() => import('./pages/dfir/Breach'));
 const ExifParse = lazy(() => import('./pages/dfir/ExifParse'));
@@ -238,12 +240,15 @@ const OsintGithubRepos = lazy(() => import('./pages/threatintel/OsintGithubRepos
 const Cheyenne = lazy(() => import('./pages/threatintel/Cheyenne'));
 const CtiBookmarks = lazy(() => import('./pages/threatintel/CtiBookmarks'));
 const CveIntel = lazy(() => import('./pages/threatintel/CveIntel'));
-// CyberView replication (https://xanderhutch.github.io/CyberView/) — five separate routes.
-const CyberViewHome = lazy(() => import('./pages/threatintel/cyberview/CyberViewHome'));
-const CyberViewVulnerabilities = lazy(() => import('./pages/threatintel/cyberview/CyberViewVulnerabilities'));
-const CyberViewArchive = lazy(() => import('./pages/threatintel/cyberview/CyberViewArchive'));
-const CyberViewTrends = lazy(() => import('./pages/threatintel/cyberview/CyberViewTrends'));
-const CyberViewTabletop = lazy(() => import('./pages/threatintel/cyberview/CyberViewTabletop'));
+// CyberView, Global Pulse and Global Hack Map are now modules of the single
+// /threatintel/globe page. Old URLs are compatibility redirects, not pages.
+const PulseAlias = () => <Navigate to="/threatintel/globe?module=pulse" replace />;
+const SituationAlias = () => <Navigate to="/threatintel/globe?module=situation" replace />;
+const CyberViewAlias = () => <Navigate to="/threatintel/globe?module=cyberview&view=map" replace />;
+const CyberViewVulnAlias = () => <Navigate to="/threatintel/globe?module=cyberview&view=vulnerabilities" replace />;
+const CyberViewArchiveAlias = () => <Navigate to="/threatintel/globe?module=cyberview&view=archive" replace />;
+const CyberViewTrendsAlias = () => <Navigate to="/threatintel/globe?module=cyberview&view=trends" replace />;
+const CyberViewExerciseAlias = () => <Navigate to="/threatintel/globe?module=cyberview&view=exercise" replace />;
 const CveTriage = lazy(() => import('./pages/threatintel/CveTriage'));
 const LeakScope = lazy(() => import('./pages/threatintel/LeakScope'));
 const DarkforumsMap = lazy(() => import('./pages/threatintel/DarkforumsMap'));
@@ -288,8 +293,7 @@ const FlowViz = lazy(() => import('./pages/threatintel/FlowViz'));
 const TiMindmap = lazy(() => import('./pages/threatintel/TiMindmap'));
 
 const GithubAdvisories = lazy(() => import('./pages/threatintel/GithubAdvisories'));
-const GlobalPulse = lazy(() => import('./pages/threatintel/GlobalPulse'));
-const GlobalHackMap = lazy(() => import('./pages/threatintel/GlobalHackMap'));
+const UnifiedGlobe = lazy(() => import('./pages/threatintel/UnifiedGlobe'));
 const Infostealer = lazy(() => import('./pages/threatintel/Infostealer'));
 const InfraIntel = lazy(() => import('./pages/threatintel/InfraIntel'));
 const InsiderThreatMatrix = lazy(() => import('./pages/threatintel/InsiderThreatMatrix'));
@@ -628,8 +632,10 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/darkweb/playbook', Component: DarkWebPlaybook },
   { path: '/threatintel/onion-watch', Component: OnionWatch },
   { path: '/threatintel/predictive/dashboard', Component: IntelDashboard },
-  { path: '/threatintel/predictive/global-pulse', Component: GlobalPulse },
-  { path: '/threatintel/global-hack-map', Component: GlobalHackMap },
+  { path: '/threatintel/globe', Component: UnifiedGlobe },
+  // Legacy URLs — redirects into the one page (no separate legacy UIs).
+  { path: '/threatintel/predictive/global-pulse', Component: PulseAlias },
+  { path: '/threatintel/global-hack-map', Component: SituationAlias },
   { path: '/threatintel/predictive/threat-pulse', Component: ThreatPulse },
   { path: '/threatintel/predictive/certstream', Component: CertStreamLive },
   { path: '/threatintel/predictive/metrics', Component: Metrics },
@@ -667,6 +673,8 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/offsec-harnesses', Component: OffsecHarnesses },
   { path: '/threatintel/kitploit', Component: Kitploit },
   { path: '/threatintel/mmd', Component: MmdToolkit },
+  { path: '/threatintel/rulehound', Component: RulehoundCatalog },
+  { path: '/threatintel/security-context', Component: SecurityContext },
   { path: '/threatintel/ai-playbook', Component: AiSecurityPlaybook },
   { path: '/threatintel/feeds/destroylist', Component: DestroylistFeeds },
   { path: '/threatintel/darknyx', Component: DarkNyx },
@@ -745,11 +753,11 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/tools/unified-search', Component: UnifiedSearch },
   { path: '/threatintel/tools/stix-bundles', Component: ThreatLandscapeStix },
   { path: '/threatintel/cves/cves', Component: CveIntel },
-  { path: '/threatintel/cyberview', Component: CyberViewHome },
-  { path: '/threatintel/cyberview/vulnerabilities', Component: CyberViewVulnerabilities },
-  { path: '/threatintel/cyberview/archive', Component: CyberViewArchive },
-  { path: '/threatintel/cyberview/trends', Component: CyberViewTrends },
-  { path: '/threatintel/cyberview/tabletop', Component: CyberViewTabletop },
+  { path: '/threatintel/cyberview', Component: CyberViewAlias },
+  { path: '/threatintel/cyberview/vulnerabilities', Component: CyberViewVulnAlias },
+  { path: '/threatintel/cyberview/archive', Component: CyberViewArchiveAlias },
+  { path: '/threatintel/cyberview/trends', Component: CyberViewTrendsAlias },
+  { path: '/threatintel/cyberview/tabletop', Component: CyberViewExerciseAlias },
   { path: '/threatintel/cves/advisories', Component: GithubAdvisories },
   { path: '/threatintel/cves/resources', Component: CveResourcesCatalog },
   { path: '/dfir/blocklists', Component: Blocklists },

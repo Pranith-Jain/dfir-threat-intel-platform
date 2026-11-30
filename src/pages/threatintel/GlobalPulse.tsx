@@ -511,7 +511,7 @@ export default function GlobalPulse(): JSX.Element {
       backToOverride="/"
       icon={<Globe size={28} />}
       title="Global Pulse"
-      description="A live map of worldwide cyber-threat activity - aggregating 20+ real-time intelligence feeds (ransomware, breaches, CVEs, dark-web chatter) and refreshing every minute."
+      description="A live map of worldwide cyber-threat activity - aggregating 20+ real-time intelligence feeds (ransomware, breaches, CVEs, dark-web chatter) and refreshing every minute. Now a module of the Unified Globe."
       loading={loading && !data}
       error={error}
       onRetry={load}

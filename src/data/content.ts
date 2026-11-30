@@ -668,7 +668,7 @@ const PANOPTICON_NAV: NavLinkExt = {
     { label: 'Catalog', href: '/threatintel/catalog' },
     { label: 'Briefings', href: '/threatintel/briefings' },
     { label: 'Live IOCs', href: '/threatintel/iocs/live' },
-    { label: 'Global Pulse', href: '/threatintel/predictive/global-pulse' },
+    { label: 'Unified Globe', href: '/threatintel/globe' },
     { label: 'Intel Dashboard', href: '/threatintel/predictive/dashboard' },
     { label: 'Most Wanted', href: '/threatintel/most-wanted' },
     { label: 'Actor KB', href: '/threatintel/actors/hub' },

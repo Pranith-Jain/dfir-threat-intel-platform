@@ -132,6 +132,6 @@ jobs:
             elif [ "$code" != "200" ]; then
               echo "::error::the manifest returned HTTP $code"; exit 1
             fi
-          briefs=$(curl -s "https://pranithjain.qzz.io/data/webamon-dtb/index.json" | python3 -c "import json,sys; print(json.load(sys.stdin)['counts']['briefs'])" 2>/dev/null || echo 0)
+          briefs=$(curl -sS -A "Mozilla/5.0 (compatible; smoke/1.0)" "https://pranithjain.qzz.io/data/webamon-dtb/index.json" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{process.stdout.write(String(JSON.parse(s).counts.briefs||0))}catch{process.stdout.write('0')}})")
           echo "briefs on live site: $briefs"
           test "$briefs" -ge 3 || { echo "::error::expected at least 3 briefs, got $briefs"; exit 1; }

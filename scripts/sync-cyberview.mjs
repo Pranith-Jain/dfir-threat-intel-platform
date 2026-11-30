@@ -29,6 +29,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, cpSync, mkd
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { writeJsonIfChanged } from './lib/write-if-changed.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const OUT = join(ROOT, 'public', 'data', 'cyberview');
@@ -176,14 +177,15 @@ async function main() {
     const index = JSON.parse(readFileSync(join(OUT, 'data', 'archive', 'index.json'), 'utf8'));
     for (const m of (index.months ?? []).map((x) => x.month).filter((m) => /^\d{4}-\d{2}$/.test(m))) {
       const rel = `data/archive/${m}.json`;
-      if (!existsSync(join(OUT, rel))) {
-        try {
-          const body = await fetchText(`${PAGES}/${rel}`);
-          JSON.parse(body);
-          writeFileSync(join(OUT, rel), `${body.trimEnd()}\n`);
-          written.push(rel);
-        } catch { /* month already present in repo build or unavailable */ }
-      }
+      // Refresh every month shard, not just missing ones: the archive search
+      // index grows daily while shards used to be written once, leaving most
+      // expanded rows with no detail body. writeJsonIfChanged keeps quiet ticks
+      // diff-free, so this costs a fetch but no PR noise.
+      try {
+        const body = await fetchText(`${PAGES}/${rel}`);
+        const parsed = JSON.parse(body);
+        if (writeJsonIfChanged(join(OUT, rel), parsed)) written.push(rel);
+      } catch { /* upstream month unavailable — keep the committed shard */ }
     }
   } catch { /* index optional */ }
 

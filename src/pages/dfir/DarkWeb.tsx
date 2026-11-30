@@ -641,7 +641,15 @@ export function BreachDisclosuresPanel(): JSX.Element {
 // ─────────────────────────────────────────────────────────────────────────
 
 type RansomwareOrigin =
-  'ransomlook' | 'mti' | 'ransomfeed' | 'ransomwatch' | 'ransomwarelive' | 'andreafortuna' | 'ctifyi' | 'x';
+  | 'ransomlook'
+  | 'mti'
+  | 'ransomfeed'
+  | 'ransomwatch'
+  | 'ransomwarelive'
+  | 'andreafortuna'
+  | 'ctifyi'
+  | 'x'
+  | 'threatcluster';
 
 interface RansomwareVictim {
   victim: string;
@@ -694,6 +702,11 @@ const ORIGIN_PILL: Record<RansomwareOrigin, { label: string; cls: string; toolti
     label: 'CTI',
     cls: 'border-teal-500/40 bg-teal-500/10 text-teal-700 dark:text-teal-300',
     tooltip: 'cti.fyi - leak-site post tracker with .onion screenshots',
+  },
+  threatcluster: {
+    label: 'TC',
+    cls: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300',
+    tooltip: 'threatcluster.io/dark-web - leak-site victims from the daily feed mirror',
   },
   x: {
     label: 'X',

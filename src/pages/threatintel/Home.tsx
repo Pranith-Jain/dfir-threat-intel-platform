@@ -261,9 +261,9 @@ export default function ThreatIntelHome(): JSX.Element {
                   badge: 'live',
                 },
                 {
-                  label: 'Global Pulse',
+                  label: 'Unified Globe',
                   desc: 'Live 3D threat map',
-                  href: '/threatintel/predictive/global-pulse',
+                  href: '/threatintel/globe',
                   icon: Globe,
                   badge: 'live',
                 },

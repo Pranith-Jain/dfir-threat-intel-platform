@@ -10,7 +10,7 @@ interface CtiBookmark {
   level: string;
   category: string;
   description: string;
-  status: 'live' | 'reference' | 'missing';
+  status: 'live' | 'reference' | 'missing' | 'offline';
   platformRef: string | null;
   tags: string[];
 }
@@ -35,6 +35,7 @@ const STATUS_BADGE: Record<string, string> = {
     'bg-slate-100 dark:bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700',
   missing:
     'bg-amber-100 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-300 dark:border-amber-700',
+  offline: 'bg-rose-100 dark:bg-rose-500/10 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-700',
 };
 
 export default function CtiBookmarks(): JSX.Element {
@@ -44,7 +45,7 @@ export default function CtiBookmarks(): JSX.Element {
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
   const [levelFilter, setLevelFilter] = useState<string | null>(null);
-  const [statusFilter, setStatusFilter] = useState<'all' | 'live' | 'reference' | 'missing'>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'live' | 'reference' | 'missing' | 'offline'>('all');
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
 
@@ -130,6 +131,9 @@ export default function CtiBookmarks(): JSX.Element {
               <span className="rounded border border-amber-300 dark:border-amber-700 px-2 py-1 font-mono text-amber-700 dark:text-amber-400">
                 missing {stats.statusCounts.missing ?? 0}
               </span>
+              <span className="rounded border border-rose-300 dark:border-rose-700 px-2 py-1 font-mono text-rose-800 dark:text-rose-300">
+                offline {stats.statusCounts.offline ?? 0}
+              </span>
             </>
           )}
         </div>
@@ -155,7 +159,7 @@ export default function CtiBookmarks(): JSX.Element {
                 />
               </div>
               <div className="flex gap-2">
-                {(['all', 'live', 'missing', 'reference'] as const).map((v) => (
+                {(['all', 'live', 'missing', 'reference', 'offline'] as const).map((v) => (
                   <button
                     key={v}
                     type="button"

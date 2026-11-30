@@ -56,8 +56,7 @@ export const routePreloaders: Record<string, Preloader> = {
   // Live-snap cards on the portfolio home (highest-traffic entry points).
   // Warming these on hover/focus removes the chunk-load round-trip the user
   // would otherwise see between click and first paint.
-  '/threatintel/predictive/global-pulse': () => import('../pages/threatintel/GlobalPulse'),
-  '/threatintel/global-hack-map': () => import('../pages/threatintel/GlobalHackMap'),
+  '/threatintel/globe': () => import('../pages/threatintel/UnifiedGlobe'),
   '/threatintel/detections/detections': () => import('../pages/threatintel/Detections'),
   // /threatintel/briefings reuses the DFIR Briefings component, so its
   // lazy chunk lives in pages/dfir/. Warm that chunk on hover.

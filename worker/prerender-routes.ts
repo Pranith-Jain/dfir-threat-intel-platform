@@ -47,8 +47,8 @@ export const PRERENDERED_ROUTES = new Map<string, string>([
   ['/threatintel/ransomware-hub', '/__prerendered/threatintel__ransomware-hub'],
   ['/threatintel/darkweb/recon', '/__prerendered/threatintel__darkweb__recon'],
   ['/threatintel/predictive/dashboard', '/__prerendered/threatintel__predictive__dashboard'],
-  ['/threatintel/predictive/global-pulse', '/__prerendered/threatintel__predictive__global-pulse'],
-  ['/threatintel/global-hack-map', '/__prerendered/threatintel__global-hack-map'],
+  // Global Pulse / Global Hack Map / CyberView are now modules of /threatintel/globe,
+  // which fetches live data on mount and is deliberately not prerendered.
   ['/threatintel/predictive/threat-pulse', '/__prerendered/threatintel__predictive__threat-pulse'],
   ['/threatintel/predictive/certstream', '/__prerendered/threatintel__predictive__certstream'],
   ['/threatintel/predictive/metrics', '/__prerendered/threatintel__predictive__metrics'],
@@ -132,11 +132,6 @@ export const PRERENDERED_ROUTES = new Map<string, string>([
   ['/threatintel/cves/advisories', '/__prerendered/threatintel__cves__advisories'],
   ['/threatintel/cves/resources', '/__prerendered/threatintel__cves__resources'],
   // ── CyberView replication (5 separate pages) ──────────────────
-  ['/threatintel/cyberview', '/__prerendered/threatintel__cyberview'],
-  ['/threatintel/cyberview/vulnerabilities', '/__prerendered/threatintel__cyberview__vulnerabilities'],
-  ['/threatintel/cyberview/archive', '/__prerendered/threatintel__cyberview__archive'],
-  ['/threatintel/cyberview/trends', '/__prerendered/threatintel__cyberview__trends'],
-  ['/threatintel/cyberview/tabletop', '/__prerendered/threatintel__cyberview__tabletop'],
   // ── ThreatIntel: external-tool integrations (2026-10-21) ──────
   // CVE triage, the breach/dark-forum leak index, the forum IP map, the
   // newly-registered domain monitor and the forum actor directory.

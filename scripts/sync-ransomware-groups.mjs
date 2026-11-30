@@ -6,6 +6,10 @@
  *   1. https://www.ransomlook.io/api/groups          — canonical group list (~621 names)
  *   2. https://www.ransomlook.io/api/recent/500      — deep recent victims (activity window)
  *   3. https://data.ransomware.live/posts.json       — full victim dump (totals + last seen)
+ *   4. public/data/threat-intel/threatcluster/index.json — already-mirrored
+ *      threatcluster.io/dark-web victims (no extra upstream request; the HTML
+ *      page is Cloudflare-challenged, but its /dark-web/feed.xml is mirrored
+ *      daily by sync-threatcluster.mjs).
  *
  * Writes threat-intel-staging/ransomware-groups/:
  *   groups.json    — [{ name, slug }]
@@ -31,6 +35,7 @@ const PROFILES = join(STAGING, 'profiles');
 const GROUPS_URL = 'https://www.ransomlook.io/api/groups';
 const RECENT_DEEP_URL = 'https://www.ransomlook.io/api/recent/500';
 const RLIVE_POSTS_URL = 'https://data.ransomware.live/posts.json';
+const TC_DARKWEB_INDEX = join(ROOT, 'public', 'data', 'threat-intel', 'threatcluster', 'index.json');
 const UA = { 'User-Agent': 'pranithjain.qzz.io ransomware-groups sync (free, read-only)' };
 const FETCH_TIMEOUT_MS = 30_000;
 
@@ -152,6 +157,44 @@ try {
   console.log(`  → ransomware.live merged (${n} rows)`);
 } catch (e) {
   console.warn(`  ⚠ ransomware.live failed (${e instanceof Error ? e.message : e}) — continuing`);
+}
+
+// ── 4. threatcluster.io/dark-web victims (read the local mirror) ────────────
+// The dark-web HTML page is behind a Cloudflare challenge, so we never scrape
+// it here. sync-threatcluster.mjs already mirrors /dark-web/feed.xml daily;
+// reusing that mirror keeps this a zero-extra-request source.
+if (existsSync(TC_DARKWEB_INDEX)) {
+  try {
+    const tc = JSON.parse(readFileSync(TC_DARKWEB_INDEX, 'utf8'));
+    let n = 0;
+    for (const v of Array.isArray(tc.victims) ? tc.victims : []) {
+      if (!v?.victim || !v?.group || !v?.pubDate) continue;
+      const iso = String(v.pubDate).endsWith('Z')
+        ? new Date(v.pubDate).toISOString()
+        : toIso(v.pubDate);
+      if (!iso || !Number.isFinite(Date.parse(iso))) continue;
+      const slug = slugify(v.group);
+      const g = touch(slug, String(v.group).trim());
+      g.victims_total += 1;
+      if (Date.parse(iso) >= cutoff7d) g.victims_7d += 1;
+      if (!g.last_seen || iso > g.last_seen) g.last_seen = iso;
+      g.origins.add('threatcluster');
+      if (g.samples.length < 10) {
+        g.samples.push({
+          victim: String(v.victim).trim(),
+          discovered: iso,
+          origin: 'threatcluster',
+          source_url: v.link || 'https://threatcluster.io/dark-web',
+        });
+      }
+      n++;
+    }
+    console.log(`  → threatcluster.io/dark-web mirror merged (${n} rows)`);
+  } catch (e) {
+    console.warn(`  ⚠ threatcluster mirror unreadable (${e instanceof Error ? e.message : e}) — continuing`);
+  }
+} else {
+  console.warn('  ⚠ threatcluster mirror missing — run scripts/sync-threatcluster.mjs first');
 }
 
 const activity = { builtAt: new Date().toISOString(), perGroup: {}, samples: {} };

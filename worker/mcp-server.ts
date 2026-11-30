@@ -7,6 +7,8 @@ import { type Env, type McpToolHost } from './mcp-tools/host';
 import { registerApiProxyTools } from './mcp-tools/api-proxy';
 import { registerSiSkillsTools } from './mcp-tools/si-skills';
 import { registerDfirManifestsTools } from './mcp-tools/dfir-manifests';
+import { registerRulehoundTools } from './mcp-tools/rulehound';
+import { registerSecurityContextTools } from './mcp-tools/securitycontext';
 import { registerDetectionManifestsTools } from './mcp-tools/detection-manifests';
 import { registerReferenceManifestsTools } from './mcp-tools/reference-manifests';
 import { registerTiManifestsTools } from './mcp-tools/ti-manifests';
@@ -178,6 +180,8 @@ export class DfirMcpServer extends McpAgent<McpAgentEnv, Record<string, never>, 
     registerApiProxyTools(h);
     registerSiSkillsTools(h);
     registerDfirManifestsTools(h);
+    registerRulehoundTools(h);
+    registerSecurityContextTools(h);
     registerDetectionManifestsTools(h);
     registerReferenceManifestsTools(h);
     await registerTiManifestsTools(h);

@@ -139,6 +139,7 @@ for (const r of bodySlugs) {
     source_urls: {
       ransomlook: `https://www.ransomlook.io/api/group/${encodeURIComponent(r.name)}`,
       ransomware_live: 'https://www.ransomware.live/',
+      threatcluster: 'https://threatcluster.io/dark-web',
     },
   };
   const idx = Math.floor(shardCount / SHARD_SIZE);
@@ -152,7 +153,7 @@ for (const r of bodySlugs) {
 }
 
 const index = {
-  source: 'Ransomlook.io + ransomware.live (merged, clearnet aggregation — no Tor egress)',
+  source: 'Ransomlook.io + ransomware.live + threatcluster.io/dark-web (merged, clearnet aggregation — no Tor egress)',
   sourceUrl: 'https://www.ransomlook.io/',
   license: 'reference/directory use — per-group blurbs via Ransomlook meta (attributed) or computed',
   syncedAt: syncedAt ?? null,

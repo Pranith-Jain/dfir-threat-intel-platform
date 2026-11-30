@@ -15,8 +15,8 @@ const PAGES = [
     desc: 'Live CTI from 30+ feeds - ransomware, CVEs, dark web, and social.',
   },
   {
-    path: '/threatintel/predictive/global-pulse',
-    name: 'Global Pulse',
+    path: '/threatintel/globe',
+    name: 'Unified Globe',
     desc: 'Interactive 3D globe showing global threat activity in real-time.',
   },
   {

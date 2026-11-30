@@ -3263,15 +3263,36 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
   },
   {
     path: '/threatintel/predictive/global-pulse',
-    label: 'Global Pulse',
-    description: 'Global threat pulse monitoring.',
+    label: 'Global Pulse (shortcut)',
+    description:
+      "Shortcut into the Unified Globe's Global Pulse module — the live feed, layers and 3D/2D workbench now live on one page.",
     sectionLabel: 'Threat Intel · Predictive',
     group: 'threatintel',
   },
   {
+    path: '/threatintel/globe',
+    label: 'PANOPTICON Globe',
+    description:
+      'One unified situation room merging Global Pulse live events, Global Hack Map breach victims and CyberView verified events on a single 3D/2D globe with a corroborated feed, evidence filters, patch layer and AI brief.',
+    sectionLabel: 'Threat Intel · Predictive',
+    group: 'threatintel',
+    keywords: [
+      'globe',
+      'unified',
+      'situation room',
+      'pulse',
+      'hack map',
+      'cyberview',
+      'corroboration',
+      'dashboard',
+      'map',
+    ],
+  },
+  {
     path: '/threatintel/global-hack-map',
-    label: 'Global Hack Map',
-    description: 'Full-screen situation room: live exploits, breaches and one-click fixes on a globe.',
+    label: 'Situation Room (shortcut)',
+    description:
+      "Shortcut into the Unified Globe's situation-room module — breaches, evidence statuses, patch-now dock and stack checker.",
     sectionLabel: 'Threat Intel · Predictive',
     group: 'threatintel',
     keywords: ['hack', 'map', 'globe', 'breach', 'exploit', 'patch', 'status'],
@@ -3668,6 +3689,25 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
     ],
   },
   {
+    path: '/threatintel/rulehound',
+    label: 'Rulehound Detection Catalog',
+    description:
+      'Searchable catalog of ~12,000 MITRE ATT&CK detection rules from Sigma, Splunk, Elastic, Sublime, Panther and Anvilogic, mirrored from a public Google Sheet. Filter by tactic, technique, severity, source or platform; every rule deep-links upstream.',
+    sectionLabel: 'Threat Intel · Detection',
+    group: 'threatintel',
+    keywords: [
+      'rulehound',
+      'detection rules',
+      'sigma rules',
+      'mitre attack',
+      'attack catalog',
+      'technique',
+      'tactic',
+      'blue team',
+      'searchable catalog',
+    ],
+  },
+  {
     path: '/threatintel/darknyx',
     label: 'DarkNyx Replica',
     description:
@@ -3683,6 +3723,23 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
       'marketplace trends',
       'safety guide',
       'sanctions address check',
+    ],
+  },
+  {
+    path: '/threatintel/security-context',
+    label: 'SecurityContext',
+    description:
+      'Keyless live security context for open-source repositories, packages, NVD products, CVEs and software stacks — dependencies, advisories, exploitation signals, security-fix history and leaked secrets. Cached behind the platform API.',
+    sectionLabel: 'Threat Intel · Supply Chain',
+    group: 'threatintel',
+    keywords: [
+      'securitycontext',
+      'supply chain',
+      'software composition',
+      'package advisories',
+      'repository risk',
+      'stack check',
+      'cve enrichment',
     ],
   },
   {
@@ -4387,41 +4444,45 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
   },
   {
     path: '/threatintel/cyberview',
-    label: 'CyberView — Event Map',
+    label: 'CyberView — Event Map (shortcut)',
     description:
-      'Replication of CyberView: a verified seven-day globe of cyber events, live wire and severity/type filters.',
+      "Shortcut into the Unified Globe's CyberView module: the verified seven-day event map, live wire and filters.",
     sectionLabel: 'Threat Intel · CyberView',
     group: 'threatintel',
     keywords: ['cyberview', 'globe', 'map', 'events', 'wire', 'outages'],
   },
   {
     path: '/threatintel/cyberview/vulnerabilities',
-    label: 'CyberView — Vulnerabilities',
-    description: "CyberView's patch workbench: KEV queue ranked by deadline and EPSS, check/fix steps and a hunt pack.",
+    label: 'CyberView — Vulnerabilities (shortcut)',
+    description:
+      "Shortcut into the Unified Globe's CyberView workbench: KEV queue ranked by deadline and EPSS, check/fix steps and a hunt pack.",
     sectionLabel: 'Threat Intel · CyberView',
     group: 'threatintel',
     keywords: ['cyberview', 'kev', 'patch', 'deadline', 'epss', 'hunt'],
   },
   {
     path: '/threatintel/cyberview/archive',
-    label: 'CyberView — Archive',
-    description: 'CyberView archive: every checked cyber event with month, category and severity filters.',
+    label: 'CyberView — Archive (shortcut)',
+    description:
+      "Shortcut into the Unified Globe's CyberView archive: every checked cyber event with month, category and severity filters.",
     sectionLabel: 'Threat Intel · CyberView',
     group: 'threatintel',
     keywords: ['cyberview', 'archive', 'events', 'history'],
   },
   {
     path: '/threatintel/cyberview/trends',
-    label: 'CyberView — Trends',
-    description: "CyberView's weekly trends: events per day and changes by type, sector, country and product.",
+    label: 'CyberView — Trends (shortcut)',
+    description:
+      "Shortcut into the Unified Globe's CyberView trends: events per day and changes by type, sector, country and product.",
     sectionLabel: 'Threat Intel · CyberView',
     group: 'threatintel',
     keywords: ['cyberview', 'trends', 'weekly', 'charts'],
   },
   {
     path: '/threatintel/cyberview/tabletop',
-    label: 'CyberView — Tabletop Exercise',
-    description: 'CyberView weekly tabletop: real event, invented scenario, timed injects and a facilitator clock.',
+    label: 'CyberView — Tabletop Exercise (shortcut)',
+    description:
+      "Shortcut into the Unified Globe's CyberView tabletop: real event, invented scenario, timed injects and a facilitator clock.",
     sectionLabel: 'Threat Intel · CyberView',
     group: 'threatintel',
     keywords: ['cyberview', 'tabletop', 'exercise', 'incident response', 'injects'],

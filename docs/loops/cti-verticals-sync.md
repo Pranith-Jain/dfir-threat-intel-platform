@@ -41,7 +41,9 @@ output, fix the parser/fetcher at the source, and re-run.
 
 Count floors: bookmarks ≥350 entries, lots ≥150, malapi ≥300, car ≥80,
 capec ≥500, hijacklibs ≥400, veris ≥50 fields, engage ≥40 approaches,
-mmd ≥220 files across ≥12 categories.
+mmd ≥220 files across ≥12 categories, rulehound ≥10,000 unique rules across
+≥16 tactic tabs (de-duplicated by Rule ID; merged count must be within 2% of
+the Google Sheet Summary tab's "Total Unique Rules").
 
 Self-pace this loop. After each iteration, run the check command, read the
 output, and only continue if any vertical is still failing. Stop when green

@@ -27,10 +27,18 @@ export function CyberViewPage({
   onRetry?: () => void;
   children: ReactNode;
 }): JSX.Element {
+  // The unified globe shell already renders the CyberView sub-tabs, so the
+  // embedded copy of the nav would be a duplicate. Standalone renders keep it.
   const body = (
     <>
-      <CyberViewNav />
-      {children}
+      {bare ? (
+        children
+      ) : (
+        <>
+          <CyberViewNav />
+          {children}
+        </>
+      )}
     </>
   );
   return bare ? (

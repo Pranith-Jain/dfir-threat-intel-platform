@@ -21,6 +21,14 @@ const SOURCES = [
     desc: 'Authenticated API - ransom notes, negotiation logs, victim claims',
   },
   {
+    id: 'threatcluster',
+    name: 'threatcluster.io/dark-web',
+    grade: 'C',
+    risk: 'medium',
+    desc: 'Leak-site victim claims from the public dark-web RSS feed (mirrored daily)',
+    bias: 'Only claims posted to tracked leak sites; feed is AI-enriched upstream',
+  },
+  {
     id: 'ctifyi',
     name: 'cti.fyi',
     grade: 'B',

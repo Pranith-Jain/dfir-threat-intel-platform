@@ -2,7 +2,7 @@
   "$schema": "https://modelcontextprotocol.io/schemas/manifest/v1.json",
   "name": "DFIR-ThreatIntel-MCP",
   "version": "1.0.0",
-  "description": "DFIR + Threat Intel MCP server. 470 tools across IOC check, CVE/KEV, actor enrichment, domain/ASN/WHOIS pivots, ransomware + breach monitoring, phishing analysis, supply-chain attacks, YARA/Sigma authoring, MITRE ATT&CK extraction, Hudson Rock infostealer search, passive DNS, IOC watchlists, investigation notebooks, shift handover, prompt vault, and the full SCStelz/security-investigator playbook library (KQL queries, skills, automations, knowledge-base docs).",
+  "description": "DFIR + Threat Intel MCP server. 479 tools across IOC check, CVE/KEV, actor enrichment, domain/ASN/WHOIS pivots, ransomware + breach monitoring, phishing analysis, supply-chain attacks, YARA/Sigma authoring, MITRE ATT&CK extraction, Hudson Rock infostealer search, passive DNS, IOC watchlists, investigation notebooks, shift handover, prompt vault, and the full SCStelz/security-investigator playbook library (KQL queries, skills, automations, knowledge-base docs).",
   "transport": "streamable-http",
   "endpoint": "https://pranithjain.qzz.io/api/mcp",
   "auth": {
@@ -16,7 +16,7 @@
       "listChanged": false
     }
   },
-  "toolCount": 470,
+  "toolCount": 479,
   "generatedAt": "2026-10-21T14:31:05+05:30",
   "tools": [
     {
@@ -1512,6 +1512,51 @@
     {
       "name": "reverse_image_search",
       "description": "Generate reverse image search URLs across 8+ engines (Google Lens, Yandex, TinEye, Bing, Baidu, SauceNAO, IQDB, KarmaDecay). Validates image reachability and returns categorized deep links for manual investigation.",
+      "category": "other"
+    },
+    {
+      "name": "rh_get_rule",
+      "description": "Return one Rulehound detection rule by its Rule ID (UUID), including all MITRE ATT&CK tactics and techniques it maps to and its upstream repository URL.",
+      "category": "other"
+    },
+    {
+      "name": "rh_search_rules",
+      "description": "Search the Rulehound catalog of ~12k MITRE ATT&CK detection rules from Sigma, Splunk, Elastic, Sublime, Panther and Anvilogic. Filter by free text, rule source, severity, ATT&CK tactic/technique ID, or platform/log source. Returns slim rules with upstream source URLs — the rule body itself stays at its repository.",
+      "category": "other"
+    },
+    {
+      "name": "rh_stats",
+      "description": "Rulehound catalog stats: unique rule count, per-tactic tab counts, rule-source breakdown, severity distribution and edge cache state.",
+      "category": "other"
+    },
+    {
+      "name": "sc_feed",
+      "description": "SecurityContext 30-day escalation feed: newly known exploited CVEs, first public exploits/nuclei templates, severity raises and NVD rejections. Filter by changed, severity, exploit, ecosystem, vendor or product.",
+      "category": "other"
+    },
+    {
+      "name": "sc_get",
+      "description": "Get one SecurityContext object: a repository (owner/name, its whole security report), CVE, package (ecosystem/name), organization, library or NVD product. Use sc_search first to discover exact keys.",
+      "category": "other"
+    },
+    {
+      "name": "sc_index",
+      "description": "SecurityContext dataset index: provenance, scope, counts (repositories, packages, CVEs, advisories), finding totals, source freshness and what changed in the last 7 days. Call this first to orient before other sc_* tools.",
+      "category": "other"
+    },
+    {
+      "name": "sc_search",
+      "description": "Search SecurityContext repositories, CVEs, packages, libraries, products or organizations. Use the same filters as the REST lists (q, severity, finding, exploit, cve, package, organization, ecosystem, vendor, product, sort, limit, cursor). Paginate with the returned cursor.",
+      "category": "other"
+    },
+    {
+      "name": "sc_stack",
+      "description": "Check a software stack: each package version receives an affected/clean/undetermined verdict with advisories, fixed versions, exploitation signals and how many indexed repositories run it. GET accepts up to 50 entries; POST up to 500.",
+      "category": "other"
+    },
+    {
+      "name": "sc_stats",
+      "description": "SecurityContext client stats: L1 cache entries/hits/misses, upstream base URL and the anonymous rate limit. Also reports the dataset index counts.",
       "category": "other"
     },
     {

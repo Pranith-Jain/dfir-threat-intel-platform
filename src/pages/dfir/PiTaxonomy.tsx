@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Shield, Search, X, ExternalLink, Lock, ChevronDown, ChevronUp } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { ArchivedMirrorNotice } from '../../components/threatintel/ArchivedMirrorNotice';
 
 interface TaxonomyNode {
   id: string;
@@ -153,6 +154,11 @@ export default function PiTaxonomy() {
       description="Arcanum Prompt Injection Taxonomy - 172 classified attack nodes for AI red teaming. Based on the work by Jason Haddix, Arcanum Information Security."
       maxWidthClass="max-w-7xl"
     >
+      <ArchivedMirrorNotice
+        mirroredAt="2026-06-30"
+        reason="This taxonomy has no owning sync workflow and has not been refreshed in months. PromptIntel's IoPC taxonomy is the actively maintained equivalent."
+        alternatives={[{ href: '/threatintel/promptintel', label: 'PromptIntel IoPC taxonomy, synced weekly' }]}
+      />
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
         <div className="surface-card p-3 text-center">

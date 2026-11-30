@@ -78,7 +78,7 @@ function loadStack(): string[] {
   }
 }
 
-export default function GlobalHackMap(): JSX.Element {
+export default function GlobalHackMap({ bare = false }: { bare?: boolean } = {}): JSX.Element {
   const { data: pulse, error } = useDataFetch<GlobalPulseResponse>({ url: '/api/v1/global-pulse', ttl: 60_000 });
   const { data: cveFeed } = useDataFetch<GhmCveFeed>({ url: '/api/v1/cve-recent?limit=150', ttl: 5 * 60_000 });
   const { data: trending } = useDataFetch<GhmTrending>({
@@ -451,15 +451,25 @@ export default function GlobalHackMap(): JSX.Element {
 
   return (
     <main
-      className="relative h-dvh w-full overflow-hidden bg-surface-300 dark:bg-[#080c14]"
+      className={`relative w-full overflow-hidden bg-surface-300 dark:bg-[#080c14] ${bare ? 'h-full' : 'h-dvh'}`}
       aria-label="Global Hack Map situation room"
     >
-      <PageMeta
-        title="Global Hack Map"
-        description="Live exploits, breaches and vulnerabilities on one globe - honest evidence statuses, patch-now cards, one-click agent fixes and an opt-in AI brief."
-        section="Threat Intel"
-        canonicalPath="/threatintel/global-hack-map"
-      />
+      {!bare && (
+        <>
+          <PageMeta
+            title="Global Hack Map"
+            description="Live exploits, breaches and vulnerabilities on one globe - honest evidence statuses, patch-now cards, one-click agent fixes and an opt-in AI brief."
+            section="Threat Intel"
+            canonicalPath="/threatintel/global-hack-map"
+          />
+          <a
+            href="/threatintel/globe"
+            className="absolute right-3 top-[76px] z-30 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[11px] text-cyan-600 dark:text-cyan-300 hover:border-cyan-400"
+          >
+            Unified Globe ↗
+          </a>
+        </>
+      )}
       {/* Globe fills the space left between the HUD panels. */}
       <div className="absolute transition-[left,right] duration-300" style={globeStyle}>
         {points.length ? (

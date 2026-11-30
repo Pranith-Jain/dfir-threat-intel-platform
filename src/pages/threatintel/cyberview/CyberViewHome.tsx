@@ -1155,8 +1155,14 @@ export default function CyberViewHome({ bare = false }: { bare?: boolean }): JSX
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="text-lg font-bold text-heading">CyberView</h2>
-                  <Badge tone="good" className="items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Live data connection
+                  <Badge
+                    tone={Date.now() - builtTime > 48 * 3600_000 ? 'medium' : 'good'}
+                    className="items-center gap-1.5"
+                  >
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${Date.now() - builtTime > 48 * 3600_000 ? 'bg-amber-500' : 'bg-emerald-500'}`}
+                    />
+                    {Date.now() - builtTime > 48 * 3600_000 ? 'Stale mirror' : 'Mirror current'} · {builtLabel}
                   </Badge>
                 </div>
                 <p className="mt-1 font-mono text-[11px] text-muted">

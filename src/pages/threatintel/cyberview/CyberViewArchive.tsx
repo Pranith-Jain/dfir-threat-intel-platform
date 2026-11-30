@@ -255,6 +255,11 @@ const mod = (() => {
     const index = useDataFetch<ArchiveIndex>({ url: `${BASE}/index.json`, ttl: 600_000 });
     const search = useDataFetch<SearchDoc>({ url: `${BASE}/search.json`, ttl: 600_000 });
     const kev = useDataFetch<KevEntry[]>({ url: `${BASE}/kev.json`, ttl: 600_000 });
+    // Month shards are written once by the sync script and can lag behind the
+    // search index by weeks (837 of 1233 rows had no body). The events mirror
+    // is refreshed on every sync and carries all the same body fields, so use
+    // it as the primary detail source; month shards remain a fallback.
+    const eventBodies = useDataFetch<FullEvent[]>({ url: '/data/cyberview/data/events.json', ttl: 600_000 });
     const [months, setMonths] = useState<Record<string, FullEvent[]>>({});
     const [filters, setFilters] = useState(readHash);
     const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
@@ -264,6 +269,7 @@ const mod = (() => {
     const derived = useMemo(() => {
       const rows = mapRows(search.data);
       const fullById: Record<string, FullEvent> = {};
+      for (const e of asArray(eventBodies.data)) fullById[e.id] = e;
       for (const e of Object.values(months).flat()) fullById[e.id] = e;
       const kevIds = new Set(asArray(kev.data).flatMap((k) => [k.cve, k.id]).filter(Boolean) as string[]);
       const unverified = (r: Row): boolean => r.status === 'claimed' ||
@@ -289,7 +295,7 @@ const mod = (() => {
       const recentRows = recents.sort((a, b) => ms(b.first_seen) - ms(a.first_seen)).slice(0, RECENT_CAP);
       const monthKeys = asArray(index.data?.months).map((m) => m.month).sort().reverse();
       return { rows, fullById, kevIds, refMs, earliest, claimCount, filtered, recentRows, monthKeys };
-    }, [index.data, search.data, months, kev.data, filters]);
+    }, [index.data, search.data, months, kev.data, eventBodies.data, filters]);
     const { rows, fullById, kevIds, refMs, earliest, claimCount, filtered, recentRows, monthKeys } = derived;
 
     const addMonth = useCallback((m: string, d: MonthDoc) => setMonths((p) => (p[m] ? p : { ...p, [m]: asArray(d.events) })), []);

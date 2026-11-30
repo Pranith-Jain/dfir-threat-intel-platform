@@ -1,0 +1,1 @@
+../../../worker/lib/rulehound-manifest.ts

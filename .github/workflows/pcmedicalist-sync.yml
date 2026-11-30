@@ -133,6 +133,6 @@ jobs:
             elif [ "$code" != "200" ]; then
               echo "::error::the manifest returned HTTP $code"; exit 1
             fi
-          digests=$(curl -s "https://pranithjain.qzz.io/data/pcmedicalist/index.json" | python3 -c "import json,sys; print(json.load(sys.stdin)['counts']['digests'])" 2>/dev/null || echo 0)
+          digests=$(curl -sS -A "Mozilla/5.0 (compatible; smoke/1.0)" "https://pranithjain.qzz.io/data/pcmedicalist/index.json" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{process.stdout.write(String(JSON.parse(s).counts.digests||0))}catch{process.stdout.write('0')}})")
           echo "digests on live site: $digests"
           test "$digests" -ge 1 || { echo "::error::expected at least 1 digest, got $digests"; exit 1; }

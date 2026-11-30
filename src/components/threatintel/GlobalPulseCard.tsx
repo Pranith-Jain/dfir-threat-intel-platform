@@ -52,9 +52,9 @@ export function GlobalPulseCard(): JSX.Element | null {
 
   return (
     <Link
-      to="/threatintel/predictive/global-pulse"
-      onMouseEnter={() => preloadRoute('/threatintel/predictive/global-pulse')}
-      onFocus={() => preloadRoute('/threatintel/predictive/global-pulse')}
+      to="/threatintel/globe?module=pulse"
+      onMouseEnter={() => preloadRoute('/threatintel/globe')}
+      onFocus={() => preloadRoute('/threatintel/globe')}
       className="group mb-6 flex items-center gap-4 rounded-xl border border-line-1 bg-surface-100 px-4 py-3 transition-colors hover:border-brand-400 dark:hover:border-brand-500"
     >
       <Globe className="h-5 w-5 shrink-0 text-brand-600 dark:text-brand-400" />

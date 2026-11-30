@@ -69,6 +69,12 @@ jobs:
       - name: Rebuild the actor knowledge base
         run: node scripts/build-actor-kb.mjs
 
+      - name: Rebuild detection coverage stats
+        # /threatintel/detection-coverage reads this mirror; it had no owner
+        # workflow and had been frozen since 2026-10-12.
+        continue-on-error: true
+        run: node scripts/build-detection-coverage.mjs
+
       - name: Verify the tactic list still matches the matrix
         # The guard that catches a taxonomy change the API has not caught up
         # with. Fails the sync rather than opening a broken PR.
@@ -78,7 +84,7 @@ jobs:
         run: |
           echo "=== ATT&CK artifacts changed ==="
           git status --short src/data/dfir/mitre-matrix.ts api/src/lib/mitre-tactics.ts \
-            public/data/attack-id-index.json public/data/actor-kb.json
+            public/data/attack-id-index.json public/data/actor-kb.json public/data/detection-coverage/
           echo "=== tactic count ==="
           grep -c 'short_name:' api/src/lib/mitre-tactics.ts || true
 
@@ -97,6 +103,7 @@ jobs:
             - `api/src/lib/mitre-tactics.ts` — the canonical ordered tactic list
             - `public/data/attack-id-index.json` — the id → name index
             - `public/data/actor-kb.json` — the actor knowledge base
+            - `public/data/detection-coverage/` — rule-coverage stats
 
             Review the diff before merging: an ATT&CK release is a real
             change to the taxonomy the platform reasons over, and the tactic
@@ -112,6 +119,7 @@ jobs:
             api/src/lib/mitre-tactics.ts
             public/data/attack-id-index.json
             public/data/actor-kb.json
+            public/data/detection-coverage/
 
       - name: Auto-merge sync PR
         # The sync output is data-only and main is unprotected, so the PR

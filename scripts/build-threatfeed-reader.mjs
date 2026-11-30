@@ -128,13 +128,18 @@ async function main() {
   const parsed = parseSnapshot(snapshot, entities, feeds);
   if (!parsed.articles.length) throw new Error('no articles parsed — upstream snapshot shape changed');
   writeJsonIfChanged(OUT, {
-    generatedAt: new Date().toISOString(),
     source: 'ThreatFeed',
     sourceUrl: SITE,
     repoUrl: REPO,
     license: 'MIT — https://github.com/jozeta/ThreatFeed/blob/main/LICENSE',
     note: 'Article metadata + short descriptions mirrored from the public snapshot. No upstream code, CORS proxies or article bodies are vendored; visitor state is browser-local.',
     ...parsed,
+    // `generatedAt` is the UPSTREAM snapshot's stamp (parsed.generatedAt), not
+    // the local build time. Keeping it distinct from any local clock means the
+    // visible age reflects the source, and writeJsonIfChanged's generatedAt
+    // exclusion cannot silently suppress an upstream-only refresh: the
+    // upstream stamp is also carried here and is part of the data comparison.
+    upstreamGeneratedAt: parsed.generatedAt ?? null,
   });
   console.log(`  ✓ ThreatFeed reader: ${parsed.counts.articles} articles / ${parsed.counts.sources} sources → ${OUT}\n`);
 }

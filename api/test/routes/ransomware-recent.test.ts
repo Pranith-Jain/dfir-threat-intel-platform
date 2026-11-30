@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ctiFyiPostToVictim } from '../../src/routes/ransomware-recent';
+import { ctiFyiPostToVictim, threatClusterVictimToVictim } from '../../src/routes/ransomware-recent';
 
 describe('ctiFyiPostToVictim', () => {
   const base = {
@@ -38,5 +38,45 @@ describe('ctiFyiPostToVictim', () => {
 
   it('returns null on an unparseable date', () => {
     expect(ctiFyiPostToVictim({ ...base, discovered: 'not-a-date' })).toBeNull();
+  });
+});
+
+describe('threatClusterVictimToVictim (dark-web → ransomware live)', () => {
+  const base = {
+    victim: 'Garcia Law, LLC',
+    group: 'rhysida',
+    sector: 'Professional Services',
+    country: 'US',
+    pubDate: '2026-11-29T13:19:04.000Z',
+    link: 'https://threatcluster.io/dark-web/victim/garcia-law-llc',
+  };
+
+  it('maps a mirrored dark-web victim to a ransomware.live row', () => {
+    const v = threatClusterVictimToVictim(base, 0)!;
+    expect(v.victim).toBe('Garcia Law, LLC');
+    expect(v.group).toBe('rhysida');
+    expect(v.origin).toBe('threatcluster');
+    expect(v.discovered).toBe('2026-11-29T13:19:04.000Z');
+    expect(v.country).toBe('US');
+    expect(v.source_url).toBe(base.link);
+  });
+
+  it('falls back to the dark-web hub URL and drops rows without group/date', () => {
+    const v = threatClusterVictimToVictim(
+      { victim: 'Acme', group: 'Qilin', pubDate: base.pubDate, link: undefined },
+      0
+    )!;
+    expect(v.source_url).toBe('https://threatcluster.io/dark-web');
+    expect(v.country).toBeUndefined();
+    expect(threatClusterVictimToVictim({ victim: 'Acme', group: undefined, pubDate: base.pubDate }, 0)).toBeNull();
+    expect(threatClusterVictimToVictim({ ...base, pubDate: 'not-a-date' }, 0)).toBeNull();
+  });
+
+  it('excludes rows older than the rolling 7-day cutoff', () => {
+    const now = Date.parse('2026-11-30T00:00:00.000Z');
+    expect(threatClusterVictimToVictim(base, now - 7 * 24 * 3600 * 1000)).not.toBeNull();
+    expect(
+      threatClusterVictimToVictim({ ...base, pubDate: '2026-11-01T00:00:00.000Z' }, now - 7 * 24 * 3600 * 1000)
+    ).toBeNull();
   });
 });

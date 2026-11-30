@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Swords, ExternalLink, RefreshCw } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { ArchivedMirrorNotice } from '../../components/threatintel/ArchivedMirrorNotice';
 
 interface EngageApproach {
   slug: string;
@@ -115,6 +116,14 @@ export default function Engage(): JSX.Element {
     >
       {data && stats && (
         <>
+          <ArchivedMirrorNotice
+            mirroredAt="2026-11-09"
+            reason="engage.mitre.org now returns 403 to datacenter requests, so this mirror cannot advance. All 53 approaches are intact and still browsable."
+            alternatives={[
+              { href: '/dfir/capec', label: 'CAPEC attack patterns' },
+              { href: '/dfir/car', label: 'Cyber Analytics Repository' },
+            ]}
+          />
           <section className="surface-card p-4 mb-4">
             <div className="relative">
               <Swords className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
@@ -122,7 +131,7 @@ export default function Engage(): JSX.Element {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={`Search ${stats.total} approaches (try “lures”)…`}
-                className="w-full rounded-xl border border-line-2 bg-surface-100 py-2 pl-9 pr-3 text-sm text-heading placeholder:text-muted focus:border-rose-500/60 focus:outline-none"
+                className="w-full rounded-control border border-line-input bg-input-200 py-2 pl-9 pr-3 text-sm text-heading placeholder:text-muted focus:border-accent-text"
               />
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
