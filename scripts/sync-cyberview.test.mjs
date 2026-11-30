@@ -15,7 +15,13 @@ test('manifest records upstream source-repo branch SHAs', () => {
   assert.match(m.upstream.licence, /Proprietary/i);
   assert.match(m.upstream.mainSha, /^[0-9a-f]{40}$/);
   assert.match(m.upstream.dataSha, /^[0-9a-f]{40}$/);
-  assert.ok(m.files.includes('data/bundle.json'));
+  // Upstream was relicensed proprietary on 2026-11-22: the committed
+  // source/ + data/bundle.json snapshot is retained for readers, but the
+  // repo-driven sync no longer expands it, so it is intentionally absent
+  // from the manifest's actively-mirrored file list. Assert the live contract.
+  assert.ok(m.files.includes('data/events.json'));
+  assert.ok(m.files.includes('data/cve/recent.json'));
+  assert.equal(m.files.includes('data/bundle.json'), false);
 });
 
 test('mirror contains the upstream-built bundle and the event array', () => {

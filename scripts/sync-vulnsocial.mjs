@@ -24,7 +24,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { writeJsonIfChanged } from './lib/write-if-changed.mjs';
+import { writeCompactJsonIfChanged, writeJsonIfChanged } from './lib/write-if-changed.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const OUT = join(ROOT, 'public', 'data', 'vulnsocial');
@@ -456,7 +456,9 @@ async function main() {
     ...Object.fromEntries(HUBS.map((h) => [h.key, hubRows[h.key] ?? []])),
   });
 
-  writeJsonIfChanged(join(OUT, 'catalog.json'), {
+  // 52k rows: compact serialization keeps the asset ~1 MB instead of ~4 MB
+  // (same data, same change guard — only whitespace differs).
+  writeCompactJsonIfChanged(join(OUT, 'catalog.json'), {
     generatedAt: new Date().toISOString(),
     sourceUrl: `${SITE}/sitemap.xml`,
     note: 'Public CVE permalinks from the upstream sitemap. Catalog-only ids have no mirrored decision body.',

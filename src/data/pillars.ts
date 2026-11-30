@@ -87,7 +87,9 @@ export const HUB_PILLAR: Readonly<Record<string, string>> = {
   // ── Threat Landscape ──────────────────────────────────────────────
   'threatintel:actors': 'threat-landscape',
   'threatintel:campaigns': 'threat-landscape',
-  'threatintel:cyberview': 'threat-landscape',
+  // CyberView was folded into the unified Globe hub — its old hub id no
+  // longer exists, so a mapping here would be a stale entry (the taxonomy
+  // test asserts one-to-one coverage with the live hub registry).
   'threatintel:monitoring-estate': 'threat-landscape',
   'threatintel:predictive': 'threat-landscape',
   'threatintel:social': 'threat-landscape',

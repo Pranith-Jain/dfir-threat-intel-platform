@@ -50,6 +50,9 @@ const rlSrc = read('api/src/lib/ratelimit.ts');
  * mistake this guard made on its first run, so the expansion is load-bearing,
  * not a nicety.
  */
+/** Full paths whose handler body calls `requireAdmin(c)` directly. */
+const INLINE_ADMIN_PATHS = new Set<string>();
+
 function parseRoutes(): Array<{ line: number; method: string; path: string }> {
   const out: Array<{ line: number; method: string; path: string }> = [];
   indexSrc.split('\n').forEach((l, i) => {
@@ -72,12 +75,25 @@ function parseRoutes(): Array<{ line: number; method: string; path: string }> {
     } catch {
       return; // directory-style router; the direct list still covers most routes
     }
-    for (const sub of src.split('\n')) {
+    const subLines = src.split('\n');
+    for (let i = 0; i < subLines.length; i++) {
       // Receiver-agnostic on purpose: the exported const a sub-router is
       // imported as is often not the name it declares internally
       // (`import authRoutes from './routes/auth'` → `auth.post(...)`).
-      const m = /^\s*\w+\.(get|post|put|patch|delete)\(\s*['"`]([^'"`]+)['"`]/.exec(sub);
-      if (m) out.push({ line: 0, method: m[1].toUpperCase(), path: `${base.replace(/\/$/, '')}${m[2]}` });
+      const m = /^\s*\w+\.(get|post|put|patch|delete)\(\s*['"`]([^'"`]+)['"`]/.exec(subLines[i]!);
+      if (!m) continue;
+      const path = `${base.replace(/\/$/, '')}${m[2]}`;
+      out.push({ line: 0, method: m[1].toUpperCase(), path });
+      // Some routers gate individual handlers with `requireAdmin(c)` instead
+      // of an `app.use()` prefix (e.g. securitycontext's quota-spending
+      // POSTs). Read only this handler's body — stop at the next registration
+      // so a neighbouring gate is never attributed to the wrong path.
+      let body = '';
+      for (let j = i + 1; j < Math.min(subLines.length, i + 20); j++) {
+        if (/^\s*\w+\.(get|post|put|patch|delete)\(/.test(subLines[j]!)) break;
+        body += `${subLines[j]}\n`;
+      }
+      if (/\brequireAdmin\s*\(/.test(body)) INLINE_ADMIN_PATHS.add(path);
     }
   });
   return out;
@@ -178,6 +194,7 @@ function classified(path: string, adminPrefixes: string[]): boolean {
   ) {
     return true;
   }
+  if (INLINE_ADMIN_PATHS.has(path)) return true;
   if (AI_STRICT_EXACT.has(path)) return true;
   // Mirrors isAiStrict(): an exact entry also covers its sub-paths, so
   // `DELETE /api/v1/campaigns/:id` is classified by `/api/v1/campaigns`.
