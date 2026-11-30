@@ -129,7 +129,8 @@ test('parseHubRows extracts the full row array from a hub flight stream', () => 
 test('parseDirectory extracts briefs, vendors and industries metadata', () => {
   const posts = [{ slug: 'cve-2026-1001-example', title: 'Example', cveId: 'CVE-2026-1001', cveIds: [], tags: ['RCE'] }];
   const vendors = [{ vendor: 'oracle', displayName: 'Oracle', cve_count: 12, mention_count: 300 }];
-  const industries = [{ industry: 'Healthcare', slug: 'healthcare', trending_cves_30d: ['CVE-2026-1001'] }];
+  // Upstream publishes a count here (e.g. 42), not an array of CVE ids.
+  const industries = [{ industry: 'Healthcare', slug: 'healthcare', trending_cves_30d: 42 }];
   assert.deepEqual(parseDirectory(rsc(`["$","$L1",null,{"posts":${JSON.stringify(posts)}}]`), 'posts'), posts);
   assert.deepEqual(parseDirectory(rsc(`["$","$L1",null,{"vendors":${JSON.stringify(vendors)}}]`), 'vendors'), vendors);
   assert.deepEqual(parseDirectory(rsc(`["$","$L1",null,{"industries":${JSON.stringify(industries)}}]`), 'industries'), industries);

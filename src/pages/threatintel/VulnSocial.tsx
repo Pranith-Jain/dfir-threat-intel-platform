@@ -97,7 +97,8 @@ interface VendorRow {
 interface IndustryRow {
   industry: string;
   slug: string;
-  trending_cves_30d?: string[];
+  /** Upstream publishes a COUNT here, not an array of CVE ids. */
+  trending_cves_30d?: number | string[] | null;
 }
 
 interface Directory<T> {
@@ -406,11 +407,17 @@ export default function VulnSocial({ bare = false }: { bare?: boolean }): JSX.El
                 <Factory size={14} className="text-muted" />
                 <External href={`${sourceUrl}/industries/${i.slug}`} className="font-semibold text-heading">{i.industry}</External>
               </div>
-              <div className="mt-2 flex flex-wrap gap-1">
-                {(i.trending_cves_30d ?? []).slice(0, 10).map((id) => (
-                  <Link key={id} to={`/threatintel/cve/${encodeURIComponent(id)}`} className="font-mono text-micro text-sky-600 hover:underline dark:text-sky-400">{id}</Link>
-                ))}
-              </div>
+              {Array.isArray(i.trending_cves_30d) ? (
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {i.trending_cves_30d.slice(0, 10).map((id) => (
+                    <Link key={id} to={`/threatintel/cve/${encodeURIComponent(id)}`} className="font-mono text-micro text-sky-600 hover:underline dark:text-sky-400">{id}</Link>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-2 text-micro text-muted">
+                  {typeof i.trending_cves_30d === 'number' ? `${i.trending_cves_30d} trending CVEs in 30d` : 'No activity count published'}
+                </p>
+              )}
             </article>
           ))}
           {!industries.data && <p className="text-mini font-mono text-muted">loading industries…</p>}
