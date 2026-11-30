@@ -11,7 +11,7 @@ import {
 } from './copywriting';
 import { familyForType } from './templates';
 import { stripUntrustedUrls, findUngroundedCves } from '../../lib/ai-output-validator';
-import { slugify } from '../stable-keys';
+import { postSlug } from '../stable-keys';
 import type { ContentSlide } from '../social/slide-spec';
 import { buildCarouselSlides } from '../social/carousel-build';
 import { buildHashtags } from './hashtags';
@@ -507,7 +507,7 @@ export async function generateSocialFromCandidate(
   nvidiaKey?: string,
   infronKey?: string
 ): Promise<SocialContent> {
-  const slug = `${candidate.key}-${slugify(candidate.title).slice(0, 40)}`.replace(/-+/g, '-');
+  const slug = postSlug(candidate.key, candidate.title);
   const src: SocialSource = {
     slug,
     title: candidate.title,
@@ -527,7 +527,7 @@ export async function generateTwitterFromCandidate(
   nvidiaKey?: string,
   infronKey?: string
 ): Promise<{ twitter: string; generatedAt: string; _validation?: { check: SocialCheck } }> {
-  const slug = `${candidate.key}-${slugify(candidate.title).slice(0, 40)}`.replace(/-+/g, '-');
+  const slug = postSlug(candidate.key, candidate.title);
   const src: SocialSource = {
     slug,
     title: candidate.title,
@@ -553,7 +553,7 @@ export async function generateLinkedinFromCandidate(
   nvidiaKey?: string,
   infronKey?: string
 ): Promise<{ linkedin: string; generatedAt: string; _validation?: { check: SocialCheck } }> {
-  const slug = `${candidate.key}-${slugify(candidate.title).slice(0, 40)}`.replace(/-+/g, '-');
+  const slug = postSlug(candidate.key, candidate.title);
   const src: SocialSource = {
     slug,
     title: candidate.title,

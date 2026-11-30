@@ -14,6 +14,7 @@ import { renderRss } from '../../case-study/rendering/rss';
 import { getSiteUrl } from '../../lib/site-config';
 import type { CaseStudyType, Post, PostIOC, PostSource } from '../../case-study/types';
 import { validSlug, TYPES } from './shared';
+import { canonicalSlug } from '../../case-study/stable-keys';
 
 export const postsRouter = new Hono<{ Bindings: Env }>();
 
@@ -80,18 +81,15 @@ postsRouter.post('/posts/manual', async (c) => {
     }
   }
 
-  const baseSlug = title
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .slice(0, 80);
+  const baseSlug = canonicalSlug(title).slice(0, 80).replace(/-+$/, '') || 'post';
   // Manual titles previously silently overwrote any existing post with the
   // same slug. Append `-2`, `-3`, … until we find a free slug instead.
   let slug = baseSlug;
   let suffix = 2;
   while ((await c.env.CASE_STUDIES.get(csKvKeys.post(slug))) !== null) {
-    slug = `${baseSlug}-${suffix}`.slice(0, 80);
+    // Reserve room for the suffix: slicing the concatenated string at 80 used
+    // to cut `-2` straight back off, looping until the collision guard fired.
+    slug = `${baseSlug.slice(0, 76)}-${suffix}`;
     suffix += 1;
     if (suffix > 50) return conflict(c, 'too many slug collisions');
   }

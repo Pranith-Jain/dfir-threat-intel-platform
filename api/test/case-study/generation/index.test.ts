@@ -98,14 +98,35 @@ describe('generatePost', () => {
       now: new Date('2026-05-19T15:05:00Z'),
       verifyRefs: allOk,
     });
-    // slug = candidate.key + slugified title
-    expect(post.slug.startsWith(`cve-${SYNTHETIC_CVE}`)).toBe(true);
+    // slug = candidate.key + slugified title, canonicalised to lowercase
+    expect(post.slug.startsWith(`cve-${SYNTHETIC_CVE}`.toLowerCase())).toBe(true);
     expect(post.type).toBe('cve');
     expect(post.publishedAt).toBe('2026-05-19T15:05:00.000Z');
     expect(post.body).toContain('## Summary');
     expect(post.hero).toContain('<svg');
     expect(post.excerpt.length).toBeGreaterThan(0);
     expect(post.candidateId).toBe(`cve-${SYNTHETIC_CVE}`);
+  });
+
+  it('produces a canonical [a-z0-9-] slug from a legacy underscore candidate', async () => {
+    const { runCompletion } = await import('../../../src/case-study/generation/ai-client');
+    (runCompletion as any).mockResolvedValue({ text: goodMd, modelUsed: 'mock' });
+    const { generatePost } = await import('../../../src/case-study/generation/index');
+    const post = await generatePost({
+      candidate: {
+        ...candidate,
+        key: 'living-threat-polinrider_campaign__north_korean',
+        title: 'PolinRider_Campaign: North Korean threat actors',
+      },
+      ai: { run: vi.fn() } as never,
+      now: new Date('2026-05-19T15:05:00Z'),
+      verifyRefs: allOk,
+    });
+    // Regression: `_` used to survive slugification, so the admin approve
+    // endpoint rejected its own drafts with `bad_request: invalid slug`.
+    expect(post.slug).toMatch(/^[a-z0-9-]+$/);
+    expect(post.slug.startsWith('living-threat-polinrider-campaign-north-korean')).toBe(true);
+    expect(post.slug.endsWith('-')).toBe(false);
   });
 
   it('runs the research stage before the writer', async () => {

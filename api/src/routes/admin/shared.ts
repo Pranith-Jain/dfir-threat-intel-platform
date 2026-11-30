@@ -7,10 +7,22 @@ import { kv as csKvKeys } from '../../case-study/kv-keys';
 import { CANDIDATE_TYPES } from '../../case-study/storage/candidates';
 
 export const SLUG_RE = /^[a-z0-9-]+$/;
+/**
+ * Drafts may also contain `_`. Drafts generated before the slugifier fix were
+ * stored under slugs derived from upstream identifiers that used underscores
+ * (e.g. `living-threat-polinrider_campaign__…`); they must stay previewable,
+ * editable, rejectable and approvable. Approval canonicalises the slug before
+ * writing the public post, so nothing with `_` reaches `/blog`.
+ */
+const DRAFT_SLUG_RE = /^[a-z0-9_-]+$/;
 export const TYPES = CANDIDATE_TYPES;
 
 export function validSlug(slug: string | undefined): slug is string {
   return !!slug && slug.length <= 200 && slug !== 'index' && SLUG_RE.test(slug);
+}
+
+export function validDraftSlug(slug: string | undefined): slug is string {
+  return !!slug && slug.length <= 200 && slug !== 'index' && DRAFT_SLUG_RE.test(slug);
 }
 
 export async function getPostOrDraft(env: Env, slug: string): Promise<Post | null> {

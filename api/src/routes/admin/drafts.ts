@@ -7,7 +7,8 @@ import { safeJsonBody } from '../../lib/safe-body';
 import { getAi } from '../../lib/ai-binding';
 import { listDraftIndex, getDraft, approveDraft, rejectDraft, putDraft } from '../../case-study/storage/drafts';
 import { getCandidate } from '../../case-study/storage/candidates';
-import { removeSlot } from '../../case-study/storage/schedule';
+import { removeSlot, markSlotStatus } from '../../case-study/storage/schedule';
+import { touchDedup } from '../../case-study/storage/dedup';
 import { renderMarkdown } from '../../case-study/rendering/markdown';
 import { postProcess } from '../../case-study/generation/post-process';
 import { generatePost } from '../../case-study/generation';
@@ -19,7 +20,7 @@ import { kv as csKvKeys } from '../../case-study/kv-keys';
 import { renderRss } from '../../case-study/rendering/rss';
 import { getSiteUrl } from '../../lib/site-config';
 import type { Candidate, Post } from '../../case-study/types';
-import { validSlug } from './shared';
+import { validDraftSlug } from './shared';
 
 export const draftsRouter = new Hono<{ Bindings: Env }>();
 
@@ -32,7 +33,7 @@ draftsRouter.get('/drafts', async (c) => {
 
 draftsRouter.get('/drafts/:slug', async (c) => {
   const slug = c.req.param('slug');
-  if (!validSlug(slug)) return badRequest(c, 'invalid slug');
+  if (!validDraftSlug(slug)) return badRequest(c, 'invalid slug');
   const draft = await getDraft(c.env.CASE_STUDIES, slug);
   if (!draft) return notFound(c, 'not found');
   // Render markdown server-side so the admin preview matches exactly
@@ -43,10 +44,21 @@ draftsRouter.get('/drafts/:slug', async (c) => {
 
 draftsRouter.post('/drafts/:slug/approve', async (c) => {
   const slug = c.req.param('slug');
-  if (!validSlug(slug)) return badRequest(c, 'invalid slug');
+  if (!validDraftSlug(slug)) return badRequest(c, 'invalid slug');
   const now = new Date();
   const promoted = await approveDraft(c.env.CASE_STUDIES, slug, now);
   if (!promoted) return notFound(c, 'not found');
+  // Legacy drafts are stored under a non-canonical slug (the `_` case) and
+  // approveDraft() publishes under the repaired one. Keep the schedule slot
+  // and dedup pointer on the URL that actually exists, otherwise the calendar
+  // loses the slot's title/type and a later publish check looks for a
+  // `posts:<old-slug>` key that was never written.
+  if (promoted.candidateId && promoted.slug !== slug) {
+    await markSlotStatus(c.env.CASE_STUDIES, promoted.candidateId, 'published', {
+      publishedSlug: promoted.slug,
+    });
+    await touchDedup(c.env.CASE_STUDIES, promoted.candidateId, now, promoted.slug);
+  }
   // Refresh RSS so the new post shows up in the feed immediately, same
   // as the auto-publish flow does.
   const rss = renderRss(await listPostIndex(c.env.CASE_STUDIES), { siteUrl: getSiteUrl(c.env) });
@@ -73,7 +85,7 @@ draftsRouter.post('/drafts/:slug/approve', async (c) => {
 
 draftsRouter.post('/drafts/:slug/reject', async (c) => {
   const slug = c.req.param('slug');
-  if (!validSlug(slug)) return badRequest(c, 'invalid slug');
+  if (!validDraftSlug(slug)) return badRequest(c, 'invalid slug');
   // Clean up the schedule slot the publisher parked this draft under.
   // The draft Post carries the original candidateId; without this the
   // slot stays `status: 'draft'` pointing at nothing, and the next
@@ -95,7 +107,7 @@ draftsRouter.post('/drafts/:slug/reject', async (c) => {
  */
 draftsRouter.post('/drafts/:slug/edit', async (c) => {
   const slug = c.req.param('slug');
-  if (!validSlug(slug)) return badRequest(c, 'invalid slug');
+  if (!validDraftSlug(slug)) return badRequest(c, 'invalid slug');
   const draft = await getDraft(c.env.CASE_STUDIES, slug);
   if (!draft) return notFound(c, 'draft not found');
 
@@ -156,7 +168,7 @@ draftsRouter.post('/drafts/:slug/edit', async (c) => {
  */
 draftsRouter.post('/drafts/:slug/regenerate', async (c) => {
   const slug = c.req.param('slug');
-  if (!validSlug(slug)) return badRequest(c, 'invalid slug');
+  if (!validDraftSlug(slug)) return badRequest(c, 'invalid slug');
   const draft = await getDraft(c.env.CASE_STUDIES, slug);
   if (!draft) return notFound(c, 'draft not found');
 

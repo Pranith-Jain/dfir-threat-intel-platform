@@ -1,6 +1,7 @@
 import type { KVNamespace } from '@cloudflare/workers-types';
 import type { Post, PostIndexEntry } from '../types';
 import { kv } from '../kv-keys';
+import { canonicalSlug } from '../stable-keys';
 import { listPostIndex } from './posts';
 
 /**
@@ -62,17 +63,23 @@ export async function putDraft(ns: KVNamespace, p: Post): Promise<void> {
 export async function approveDraft(ns: KVNamespace, slug: string, now: Date): Promise<Post | null> {
   const draft = await getDraft(ns, slug);
   if (!draft) return null;
+  // Drafts written before the slugifier fix can contain `_` (upstream
+  // identifiers such as `polinrider_campaign__…` leaked through `\w`).
+  // Publish under the canonical form so the KV key, the posts:index row and
+  // the `/blog/:slug` URL all satisfy the public validator.
+  const publishedSlug = canonicalSlug(draft.slug || slug) || slug;
   const published: Post = {
     ...draft,
+    slug: publishedSlug,
     status: 'published',
     approvedAt: now.toISOString(),
   };
   // Write to published namespace first; only then strip the draft so a
   // mid-promote crash leaves the draft to retry rather than losing the
   // post entirely.
-  await ns.put(kv.post(slug), JSON.stringify(published));
+  await ns.put(kv.post(publishedSlug), JSON.stringify(published));
   const postIndex = await listPostIndex(ns);
-  const filteredPosts = postIndex.filter((e) => e.slug !== slug);
+  const filteredPosts = postIndex.filter((e) => e.slug !== publishedSlug);
   filteredPosts.push(toIndexEntry(published));
   filteredPosts.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   await ns.put(kv.postsIndex, JSON.stringify(filteredPosts.slice(0, 500)));

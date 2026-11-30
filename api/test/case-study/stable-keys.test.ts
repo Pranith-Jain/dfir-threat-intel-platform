@@ -1,5 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { cveKey, actorKey, malwareKey, topicKey, slotIdFor } from '../../src/case-study/stable-keys';
+import {
+  cveKey,
+  actorKey,
+  malwareKey,
+  topicKey,
+  slotIdFor,
+  canonicalSlug,
+  postSlug,
+} from '../../src/case-study/stable-keys';
 
 describe('stable-keys', () => {
   it('cveKey lowercases and normalizes', () => {
@@ -21,6 +29,33 @@ describe('stable-keys', () => {
     // Long seeds are truncated so KV keys stay bounded and dedupe-stable.
     const long = topicKey('darkweb', 'x'.repeat(200));
     expect(long.length).toBeLessThanOrEqual('darkweb-'.length + 60);
+  });
+
+  it('topicKey strips underscores leaked from upstream identifiers', () => {
+    // Regression: `\w` in the old slugifier matched `_`, so living-threat
+    // upstream slugs produced candidate keys (and post slugs) that the public
+    // blog validator rejected.
+    expect(topicKey('living-threat', 'PolinRider_Campaign__North_Korean_Threat')).toBe(
+      'living-threat-polinrider-campaign-north-korean-threat'
+    );
+  });
+
+  it('canonicalSlug repairs legacy slugs and keeps [a-z0-9-] only', () => {
+    expect(canonicalSlug('living-threat-polinrider_campaign__north-korean-threat-')).toBe(
+      'living-threat-polinrider-campaign-north-korean-threat'
+    );
+    expect(canonicalSlug('  Weird__Slug..With Spaces  ')).toBe('weird-slug-with-spaces');
+    expect(canonicalSlug('a'.repeat(250))).toHaveLength(200);
+  });
+
+  it('postSlug is canonical for a candidate key and title containing underscores', () => {
+    const slug = postSlug(
+      'living-threat-exploitation_of_cve-2026-84869',
+      'Exploitation of CVE-2026-84869: ScreenConnect'
+    );
+    expect(slug).toMatch(/^[a-z0-9-]+$/);
+    expect(slug.startsWith('living-threat-exploitation-of-cve-2026-84869')).toBe(true);
+    expect(slug.endsWith('-')).toBe(false);
   });
 
   it('slotIdFor is deterministic per slot', () => {

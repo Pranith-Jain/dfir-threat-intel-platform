@@ -10,6 +10,7 @@ import { verifyAndPruneReferences } from './verify-references';
 import { researchCandidate } from '../research';
 import { snapshotDossier, type ResearchDossier } from '../research/dossier';
 import type { LinkStatus } from '../../lib/verify-url';
+import { postSlug, slugify } from '../stable-keys';
 
 /**
  * Generation entry point.
@@ -29,15 +30,6 @@ import type { LinkStatus } from '../../lib/verify-url';
  * and a retry against the same prompt mostly produced different slop.
  */
 
-function slugify(title: string): string {
-  return title
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .slice(0, 80);
-}
-
 function excerptFrom(body: string, max = 200): string {
   const stripped = body
     .replace(/^##.*$/gm, '')
@@ -48,15 +40,18 @@ function excerptFrom(body: string, max = 200): string {
 }
 
 function tagsFor(c: Candidate): string[] {
+  // Shared slugify no longer caps length (keys slice explicitly); tags are
+  // display labels, so keep the historical 80-char bound.
+  const tagFor = (s: string) => slugify(s).slice(0, 80);
   const t: string[] = [c.type];
   const ev = c.evidence;
-  if (ev?.vendor) t.push(slugify(String(ev.vendor)));
-  if (ev?.product) t.push(slugify(String(ev.product)));
-  if (ev?.family) t.push(slugify(String(ev.family)));
-  if (ev?.group) t.push(slugify(String(ev.group)));
+  if (ev?.vendor) t.push(tagFor(String(ev.vendor)));
+  if (ev?.product) t.push(tagFor(String(ev.product)));
+  if (ev?.family) t.push(tagFor(String(ev.family)));
+  if (ev?.group) t.push(tagFor(String(ev.group)));
   if (Array.isArray(ev.mitre_techniques)) {
     for (const tech of ev.mitre_techniques.slice(0, 4)) {
-      if (typeof tech === 'string') t.push(slugify(tech));
+      if (typeof tech === 'string') t.push(tagFor(tech));
     }
   }
   // Briefing findings carry hundreds of vendors; take a few distinct ones so
@@ -70,7 +65,7 @@ function tagsFor(c: Candidate): string[] {
       for (const finding of findings) {
         if (finding && typeof finding === 'object' && 'vendor' in (finding as Record<string, unknown>)) {
           const v = (finding as Record<string, unknown>).vendor;
-          if (typeof v === 'string' && vendors.size < 6) vendors.add(slugify(v));
+          if (typeof v === 'string' && vendors.size < 6) vendors.add(tagFor(v));
         }
       }
     }
@@ -256,7 +251,7 @@ export async function generatePost(deps: GeneratePostDeps): Promise<Post> {
     verify: deps.verifyRefs,
   });
 
-  const slug = `${candidate.key}-${slugify(candidate.title).slice(0, 40)}`.replace(/-+/g, '-');
+  const slug = postSlug(candidate.key, candidate.title);
   const hero = renderHeroSvg({ title: candidate.title, type: candidate.type });
 
   // ── Step 5: Illustrations (best-effort) ────────────────────────────

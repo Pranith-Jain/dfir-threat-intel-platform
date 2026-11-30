@@ -15,6 +15,7 @@ import { researchCandidate } from '../case-study/research';
 import type { ResearchDossier } from '../case-study/research/dossier';
 import { suppliedCveIds, suppliedUrls } from '../case-study/research/topic';
 import { putDraft } from '../case-study/storage/drafts';
+import { canonicalSlug } from '../case-study/stable-keys';
 import { generateLinkedinFromNotes, generateTwitterFromNotes } from '../case-study/generation/social';
 import type { Candidate, CaseStudyType } from '../case-study/types';
 
@@ -64,12 +65,7 @@ export function registerAdminRoutes(app: Hono<{ Bindings: Env }>): void {
     const formats = rawFormats && rawFormats.length > 0 ? rawFormats : ['blog', 'linkedin', 'twitter'];
     const now = new Date();
 
-    const slug = subject
-      .toLowerCase()
-      .replace(/[^\w\s-]/g, '')
-      .replace(/\s+/g, '-')
-      .replace(/-+/g, '-')
-      .slice(0, 80);
+    const slug = canonicalSlug(subject).slice(0, 80).replace(/-+$/, '') || 'custom';
 
     /**
      * Brand-configuration hints folded into the source body (n8n layer 1).

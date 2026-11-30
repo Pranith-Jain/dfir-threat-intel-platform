@@ -66,6 +66,20 @@ describe('draft storage — approval gate', () => {
     expect((await listDraftIndex(ns)).find((d) => d.slug === 'beta')).toBeUndefined();
   });
 
+  it('approveDraft promotes a legacy underscore slug under its canonical form', async () => {
+    // Regression: living-threat drafts stored with `_` in the slug were
+    // rejected by the admin route with `bad_request: invalid slug`.
+    const legacy = 'living-threat-polinrider_campaign__north_korean_threat';
+    const canonical = 'living-threat-polinrider-campaign-north-korean-threat';
+    await putDraft(ns, makePost(legacy, '2026-05-21T00:00:00Z'));
+    const promoted = await approveDraft(ns, legacy, new Date('2026-05-21T12:00:00Z'));
+    expect(promoted?.slug).toBe(canonical);
+    expect((await getPost(ns, canonical))?.slug).toBe(canonical);
+    expect((await listPostIndex(ns)).map((p) => p.slug)).toContain(canonical);
+    expect(await getDraft(ns, legacy)).toBeNull();
+    expect((await listDraftIndex(ns)).find((d) => d.slug === legacy)).toBeUndefined();
+  });
+
   it('approveDraft returns null when no such draft exists', async () => {
     const result = await approveDraft(ns, 'ghost', new Date());
     expect(result).toBeNull();
