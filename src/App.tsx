@@ -240,15 +240,9 @@ const OsintGithubRepos = lazy(() => import('./pages/threatintel/OsintGithubRepos
 const Cheyenne = lazy(() => import('./pages/threatintel/Cheyenne'));
 const CtiBookmarks = lazy(() => import('./pages/threatintel/CtiBookmarks'));
 const CveIntel = lazy(() => import('./pages/threatintel/CveIntel'));
-// CyberView, Global Pulse and Global Hack Map are now modules of the single
-// /threatintel/globe page. Old URLs are compatibility redirects, not pages.
-const PulseAlias = () => <Navigate to="/threatintel/globe?module=pulse" replace />;
-const SituationAlias = () => <Navigate to="/threatintel/globe?module=situation" replace />;
-const CyberViewAlias = () => <Navigate to="/threatintel/globe?module=cyberview&view=map" replace />;
-const CyberViewVulnAlias = () => <Navigate to="/threatintel/globe?module=cyberview&view=vulnerabilities" replace />;
-const CyberViewArchiveAlias = () => <Navigate to="/threatintel/globe?module=cyberview&view=archive" replace />;
-const CyberViewTrendsAlias = () => <Navigate to="/threatintel/globe?module=cyberview&view=trends" replace />;
-const CyberViewExerciseAlias = () => <Navigate to="/threatintel/globe?module=cyberview&view=exercise" replace />;
+// CyberView, Global Pulse and Global Hack Map are now one surface. Old URLs
+// are compatibility redirects into the single unified globe, not pages.
+const GlobeAlias = () => <Navigate to="/threatintel/globe" replace />;
 const CveTriage = lazy(() => import('./pages/threatintel/CveTriage'));
 const LeakScope = lazy(() => import('./pages/threatintel/LeakScope'));
 const DarkforumsMap = lazy(() => import('./pages/threatintel/DarkforumsMap'));
@@ -634,8 +628,8 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/predictive/dashboard', Component: IntelDashboard },
   { path: '/threatintel/globe', Component: UnifiedGlobe },
   // Legacy URLs — redirects into the one page (no separate legacy UIs).
-  { path: '/threatintel/predictive/global-pulse', Component: PulseAlias },
-  { path: '/threatintel/global-hack-map', Component: SituationAlias },
+  { path: '/threatintel/predictive/global-pulse', Component: GlobeAlias },
+  { path: '/threatintel/global-hack-map', Component: GlobeAlias },
   { path: '/threatintel/predictive/threat-pulse', Component: ThreatPulse },
   { path: '/threatintel/predictive/certstream', Component: CertStreamLive },
   { path: '/threatintel/predictive/metrics', Component: Metrics },
@@ -753,11 +747,11 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/tools/unified-search', Component: UnifiedSearch },
   { path: '/threatintel/tools/stix-bundles', Component: ThreatLandscapeStix },
   { path: '/threatintel/cves/cves', Component: CveIntel },
-  { path: '/threatintel/cyberview', Component: CyberViewAlias },
-  { path: '/threatintel/cyberview/vulnerabilities', Component: CyberViewVulnAlias },
-  { path: '/threatintel/cyberview/archive', Component: CyberViewArchiveAlias },
-  { path: '/threatintel/cyberview/trends', Component: CyberViewTrendsAlias },
-  { path: '/threatintel/cyberview/tabletop', Component: CyberViewExerciseAlias },
+  { path: '/threatintel/cyberview', Component: GlobeAlias },
+  { path: '/threatintel/cyberview/vulnerabilities', Component: GlobeAlias },
+  { path: '/threatintel/cyberview/archive', Component: GlobeAlias },
+  { path: '/threatintel/cyberview/trends', Component: GlobeAlias },
+  { path: '/threatintel/cyberview/tabletop', Component: GlobeAlias },
   { path: '/threatintel/cves/advisories', Component: GithubAdvisories },
   { path: '/threatintel/cves/resources', Component: CveResourcesCatalog },
   { path: '/dfir/blocklists', Component: Blocklists },

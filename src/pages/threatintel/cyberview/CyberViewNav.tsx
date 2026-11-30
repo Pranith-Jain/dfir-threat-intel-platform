@@ -18,7 +18,9 @@ export function CyberViewNav({ bare = false }: { bare?: boolean } = {}): JSX.Ele
   return (
     <nav aria-label="CyberView sections" className="mb-5 flex flex-wrap items-center gap-1 border-b border-line-1 pb-2">
       {CYBERVIEW_LINKS.map((link) => {
-        const to = bare ? `/threatintel/globe?module=cyberview&view=${link.id}` : link.to;
+        // All CyberView surfaces are now one unified globe. Keep the nav
+        // component usable but point every link at the single page.
+        const to = '/threatintel/globe';
         return (
           <NavLink
             key={link.id}

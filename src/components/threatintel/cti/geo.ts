@@ -87,6 +87,8 @@ export function chartSeverityColor(sev: string): string {
 /* ─── Data shapes (normalized from API responses) ──────────────────────── */
 
 export interface CtiPoint {
+  /** Stable id from the source event, used for click-to-detail joins. */
+  id?: string;
   lat: number;
   lng: number;
   severity: Severity;

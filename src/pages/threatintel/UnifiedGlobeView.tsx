@@ -2,13 +2,14 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type
 import { PageMeta } from '../../components/PageMeta';
 import { Sparkline } from '../../components/threatintel/Sparkline';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
-import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
+import { UnifiedPointPopup } from '../../components/threatintel/UnifiedPointPopup';
 import { ThreatAnalysisPanel } from '../../components/threatintel/ThreatAnalysisPanel';
 import { Modal } from '../../components/ui/Modal';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { synthesizeArcs, severityColor, type CtiPoint } from '../../components/threatintel/cti/geo';
 import type { GlobalPulseResponse, PulseEvent } from './global-pulse-types';
 import type { GhmIncident, GhmPatch } from './global-hack-map/types';
+import { buildUnifiedDetail, type DetailContext } from '../../lib/unified-globe-detail';
 import {
   fromPulse,
   fromGhm,
@@ -35,12 +36,10 @@ import {
   Keyboard,
   Layers3,
   Maximize2,
-  Radar,
   RefreshCw,
   Search,
   ShieldCheck,
   Sparkles,
-  X,
 } from 'lucide-react';
 
 /**
@@ -60,6 +59,42 @@ import {
 
 const CtiGlobe = lazy(() => import('../../components/threatintel/cti/CtiGlobe'));
 const PulseMap = lazy(() => import('./PulseMap'));
+
+interface CyberDocs {
+  builtAt?: string;
+  brief?: {
+    generatedAt?: string;
+    date?: string;
+    headline?: string;
+    plainSummary?: string;
+    items?: Array<{ title?: string; why?: string; action?: string; eventId?: string }>;
+  } | null;
+  insights?: {
+    generatedAt?: string;
+    summary?: string;
+    patterns?: Array<{
+      id?: string;
+      title?: string;
+      kind?: string;
+      confidence?: number;
+      caveat?: string;
+      eventIds?: string[];
+    }>;
+    ripples?: Array<{ eventId?: string; basis?: string; watchFor?: string[]; whoShouldCare?: string[] }>;
+  } | null;
+  kev?: Array<{
+    cve?: string;
+    name?: string;
+    added?: string;
+    due?: string;
+    cvss?: number;
+    epss?: number;
+    ransomware?: boolean;
+    product?: string;
+  }>;
+}
+
+type FeedTab = 'feed' | 'brief' | 'insights' | 'exploited';
 
 const NO_ARCS: never[] = [];
 const SEVERITIES: UnifiedSeverity[] = ['critical', 'high', 'medium', 'low'];
@@ -95,24 +130,6 @@ function timeAgo(ts: number): string {
   return `${Math.floor(s / 86400)}d`;
 }
 
-function recordLink(e: UnifiedEvent): { href: string; label: string } {
-  if (e.cves.length) return { href: `/threatintel/cve/${encodeURIComponent(e.cves[0]!)}`, label: 'CVE record' };
-  if (e.category === 'ransomware') {
-    const group = e.subject?.trim() || e.title.split(/[—:]/)[0]!.trim();
-    return {
-      href: `/threatintel/ransomware-hub?tab=report&group=${encodeURIComponent(group.slice(0, 80))}`,
-      label: 'Ransomware group',
-    };
-  }
-  if (e.category === 'breach' || e.category === 'incident') {
-    return {
-      href: `/threatintel/breach-hub?tab=watch&q=${encodeURIComponent((e.subject || e.title).slice(0, 120))}`,
-      label: 'Breach record',
-    };
-  }
-  return { href: '/threatintel', label: 'Threat intel hub' };
-}
-
 export default function UnifiedGlobeView(): JSX.Element {
   const {
     data: pulseData,
@@ -135,10 +152,70 @@ export default function UnifiedGlobeView(): JSX.Element {
     url: '/data/cyberview/data/events.json',
     ttl: 600_000,
   });
+  // Cross-source enrichment for the detail popup. Static mirrors are public;
+  // the two live APIs are same-origin and already warmed by the Worker.
+  const { data: trendingMirror } = useDataFetch<{
+    items?: Array<{
+      id: string;
+      rank?: number;
+      title?: string;
+      severity?: string;
+      cvss?: number | null;
+      exploited?: boolean;
+      people?: number;
+      posts?: number;
+      lastPostedAt?: string;
+      url?: string;
+    }>;
+    generatedAt?: string;
+  }>({ url: '/data/cve-intel/vulntracker-trending.json', ttl: 600_000 });
+  const { data: tcMirror } = useDataFetch<{
+    victims?: Array<{
+      id: string;
+      victim?: string;
+      group?: string | null;
+      sector?: string | null;
+      country?: string | null;
+      pubDate?: string;
+      link?: string;
+    }>;
+  }>({ url: '/data/threat-intel/threatcluster/index.json', ttl: 600_000 });
+  const { data: offseqMirror } = useDataFetch<{
+    threats?: Array<{
+      slug?: string;
+      title?: string;
+      severity?: string;
+      cvssScore?: number | null;
+      exploited?: boolean;
+      knownExploitsInWild?: boolean;
+      publishedDate?: string;
+      cveId?: string;
+      cveIds?: string[];
+      url?: string;
+      source?: string;
+    }>;
+  }>({ url: '/data/threat-intel/offseq/index.json', ttl: 600_000 });
+  const { data: ransomwareRecent } = useDataFetch<{
+    victims?: Array<{
+      victim: string;
+      group: string;
+      discovered: string;
+      source_url?: string;
+      sector?: string;
+      country?: string;
+      origin?: string;
+    }>;
+  }>({ url: '/api/v1/ransomware-recent?limit=100', ttl: 300_000 });
+  const { data: cyberDocs } = useDataFetch<CyberDocs>({
+    url: '/data/cyberview/data/docs.json',
+    ttl: 600_000,
+  });
 
   const [mapMode, setMapMode] = useState<'3d' | '2d'>('3d');
   const [windowId, setWindowId] = useState<NonNullable<UnifiedFilter['window']>>('7d');
   const [lens, setLens] = useState<'all' | UnifiedSurface>('all');
+  const [signalLane, setSignalLane] = useState<'all' | 'harm' | 'exploited' | 'trending'>('all');
+  const [feedTab, setFeedTab] = useState<FeedTab>('feed');
   const [query, setQuery] = useState('');
   const [severities, setSeverities] = useState<Set<UnifiedSeverity>>(new Set(SEVERITIES));
   const [categories, setCategories] = useState<Set<UnifiedCategory>>(new Set());
@@ -187,11 +264,30 @@ export default function UnifiedGlobeView(): JSX.Element {
     [allEvents, query, windowId, severities, categories, kinds, statuses, lens]
   );
 
-  const stats = useMemo(() => unifiedStats(filtered), [filtered]);
+  const laneEvents = useMemo(() => {
+    if (signalLane === 'harm')
+      return filtered.filter((e) => e.kev || e.category === 'ransomware' || e.status === 'confirmed');
+    if (signalLane === 'exploited')
+      return filtered.filter((e) => e.category === 'vulnerability' && (e.kev || e.cves.length > 0));
+    if (signalLane === 'trending') return filtered.filter((e) => e.trending || e.corroborated > 1);
+    return filtered;
+  }, [filtered, signalLane]);
+
+  const stats = useMemo(() => unifiedStats(laneEvents), [laneEvents]);
+
+  const signalLanes = useMemo(
+    () => ({
+      harm: filtered.filter((e) => e.kev || e.category === 'ransomware' || e.status === 'confirmed').length,
+      exploited: filtered.filter((e) => e.category === 'vulnerability' && (e.kev || e.cves.length > 0)).length,
+      trending: filtered.filter((e) => e.trending || e.corroborated > 1).length,
+    }),
+    [filtered]
+  );
 
   const globePoints: CtiPoint[] = useMemo(
     () =>
-      filtered.slice(0, 700).map((e) => ({
+      laneEvents.slice(0, 700).map((e) => ({
+        id: e.id,
         lat: e.lat,
         lng: e.lng,
         severity: e.severity,
@@ -202,11 +298,40 @@ export default function UnifiedGlobeView(): JSX.Element {
         source: e.source,
         description: e.detail,
       })),
-    [filtered]
+    [laneEvents]
   );
 
   const arcs = useMemo(() => synthesizeArcs(globePoints.slice(0, 40)), [globePoints]);
   const focus = selected ? { lat: selected.lat, lng: selected.lng } : null;
+
+  const detailContext = useMemo<DetailContext>(
+    () => ({
+      ghmIncidents: ghmIncidents?.incidents,
+      ghmPatches: ghmPatches?.patches,
+      trendingCves: trendingMirror?.items,
+      tcVictims: tcMirror?.victims,
+      offseqThreats: offseqMirror?.threats,
+      cyberEvents: cyberEvents as DetailContext['cyberEvents'],
+      pulseEvents: [
+        ...(pulseData?.events ?? []),
+        ...(ransomwareRecent?.victims ?? []).map((v, i) => ({
+          id: `rr:${i}:${v.victim}`,
+          kind: 'ransomware',
+          title: `${v.victim} — ${v.group}`,
+          timestamp: v.discovered,
+          severity: 'critical' as const,
+          source: v.group || v.origin || 'ransomware.live',
+          url: v.source_url,
+          country: v.country,
+        })),
+      ] as DetailContext['pulseEvents'],
+    }),
+    [ghmIncidents, ghmPatches, trendingMirror, tcMirror, offseqMirror, cyberEvents, pulseData, ransomwareRecent]
+  );
+  const detail = useMemo(
+    () => (selected ? buildUnifiedDetail(selected, detailContext) : null),
+    [selected, detailContext]
+  );
   const sparkValues = useMemo(() => stats.byDay.slice(-14).map((d) => d.count), [stats.byDay]);
   const briefItems = useMemo(
     () => filtered.slice(0, 50).map((e) => ({ title: e.title, body: e.detail, source: e.url })),
@@ -516,14 +641,15 @@ export default function UnifiedGlobeView(): JSX.Element {
                 autoRotate={autoPan}
                 flatPoints={false}
                 onPointClick={(p) => {
-                  const hit = filtered.find((e) => e.title === p.label) ?? null;
+                  const hit =
+                    (p.id && filtered.find((e) => e.id === p.id)) || filtered.find((e) => e.title === p.label) || null;
                   setSelected(hit);
                 }}
               />
             ) : (
               <PulseMap
                 markers={globePoints.slice(0, 300).map((p) => ({
-                  id: p.label,
+                  id: p.id ?? p.label,
                   lat: p.lat,
                   lng: p.lng,
                   severity: p.severity === 'info' ? 'low' : p.severity,
@@ -533,7 +659,9 @@ export default function UnifiedGlobeView(): JSX.Element {
                   source: p.source,
                 }))}
                 focus={focus}
-                onMarkerClick={(m) => setSelected(filtered.find((e) => e.title === m.title) ?? null)}
+                onMarkerClick={(m) =>
+                  setSelected(filtered.find((e) => e.id === m.id) ?? filtered.find((e) => e.title === m.title) ?? null)
+                }
               />
             )}
           </Suspense>
@@ -549,6 +677,51 @@ export default function UnifiedGlobeView(): JSX.Element {
               </div>
               <p className="text-[10px] text-muted mt-0.5">Corroborated across surfaces where titles match.</p>
             </div>
+            <div className="flex gap-1 px-3 pt-2 border-b border-line-1">
+              {(
+                [
+                  ['feed', 'Feed'],
+                  ['brief', 'Brief'],
+                  ['insights', 'Insights'],
+                  ['exploited', 'Exploited'],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  onClick={() => setFeedTab(id)}
+                  aria-pressed={feedTab === id}
+                  className={`px-2 py-1.5 text-[11px] font-medium border-b-2 ${
+                    feedTab === id ? 'border-cyan-500 text-heading' : 'border-transparent text-muted hover:text-heading'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="grid grid-cols-3 gap-1.5 px-3 pt-2.5">
+              {(
+                [
+                  ['harm', 'Confirmed harm', signalLanes.harm],
+                  ['exploited', 'Exploited / CVE', signalLanes.exploited],
+                  ['trending', 'Trending', signalLanes.trending],
+                ] as const
+              ).map(([key, label, count]) => {
+                const active = signalLane === key;
+                return (
+                  <button
+                    key={key}
+                    onClick={() => setSignalLane(active ? 'all' : key)}
+                    aria-pressed={active}
+                    className={`rounded-control border px-2 py-1.5 text-left transition-colors ${
+                      active ? 'border-cyan-500/50 bg-cyan-500/10' : 'border-line-1 hover:border-cyan-400'
+                    }`}
+                  >
+                    <span className="block text-sm font-semibold text-heading">{count.toLocaleString()}</span>
+                    <span className="block text-[9px] text-muted">{label}</span>
+                  </button>
+                );
+              })}
+            </div>
             <div className="flex gap-1 px-3 py-2 overflow-x-auto border-b border-line-1">
               {(
                 [
@@ -563,138 +736,146 @@ export default function UnifiedGlobeView(): JSX.Element {
                 </button>
               ))}
             </div>
-            <div className="flex-1 overflow-y-auto divide-y divide-line-1">
-              {filtered.slice(0, 120).map((e) => (
-                <button
-                  key={e.id}
-                  onClick={() => setSelected(e)}
-                  className={`w-full text-left px-4 py-3 hover:bg-surface-200 transition-colors ${selected?.id === e.id ? 'bg-cyan-500/5' : ''}`}
-                >
-                  <div className="flex items-start gap-2">
-                    <span
-                      className="mt-1.5 w-2 h-2 rounded-full shrink-0"
-                      style={{ background: severityColor(e.severity) }}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs text-heading leading-snug line-clamp-2">{e.title}</p>
-                      <p className="text-[10px] text-muted mt-1 truncate">{e.detail}</p>
-                      <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
-                        <span className="text-[10px] px-1.5 py-0.5 rounded border border-line-1 text-muted">
-                          {e.surface}
-                        </span>
-                        <span className="text-[10px] text-muted">{timeAgo(e.ts)} ago</span>
-                        {e.corroborated > 1 && (
-                          <span className="text-[10px] text-cyan-500">corroborated ×{e.corroborated}</span>
+            {feedTab !== 'feed' && (
+              <div className="flex-1 overflow-y-auto p-3 space-y-4">
+                {feedTab === 'brief' && (
+                  <>
+                    <div>
+                      <p className="text-[10px] font-mono uppercase tracking-wider text-muted">
+                        CyberView brief · {cyberDocs?.brief?.date ?? '—'}
+                      </p>
+                      <h3 className="text-sm font-semibold text-heading mt-1">
+                        {cyberDocs?.brief?.headline ?? 'Brief unavailable'}
+                      </h3>
+                      <p className="text-xs text-muted mt-1.5">{cyberDocs?.brief?.plainSummary}</p>
+                    </div>
+                    {(cyberDocs?.brief?.items ?? []).map((item, i) => (
+                      <button
+                        key={`${item.eventId}-${i}`}
+                        onClick={() => {
+                          const hit = allEvents.find((e) => e.id === `c:${item.eventId}`);
+                          if (hit) setSelected(hit);
+                        }}
+                        className="w-full rounded-card border border-line-1 bg-surface-100 p-3 text-left hover:border-cyan-400"
+                      >
+                        <p className="text-xs font-semibold text-heading">{item.title}</p>
+                        {item.why && <p className="text-[11px] text-muted mt-1 line-clamp-3">{item.why}</p>}
+                        {item.action && (
+                          <p className="text-[11px] text-emerald-700 dark:text-emerald-300 mt-1.5">
+                            <strong>Do:</strong> {item.action}
+                          </p>
                         )}
-                        {e.kev && <span className="text-[10px] text-rose-400">0-DAY</span>}
-                        {e.cves[0] && <span className="text-[10px] font-mono text-muted">{e.cves[0]}</span>}
+                      </button>
+                    ))}
+                  </>
+                )}
+                {feedTab === 'insights' && (
+                  <>
+                    <p className="text-xs text-muted">{cyberDocs?.insights?.summary}</p>
+                    {(cyberDocs?.insights?.patterns ?? []).map((p, i) => (
+                      <div key={p.id ?? i} className="rounded-card border border-line-1 bg-surface-100 p-3">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-mono uppercase text-muted">
+                            {p.kind} · confidence {p.confidence}
+                          </span>
+                        </div>
+                        <p className="text-xs font-semibold text-heading mt-1">{p.title}</p>
+                        {p.caveat && <p className="text-[11px] text-amber-600 dark:text-amber-400 mt-1">{p.caveat}</p>}
+                        <div className="flex flex-wrap gap-1 mt-2">
+                          {(p.eventIds ?? []).slice(0, 5).map((id) => (
+                            <button
+                              key={id}
+                              onClick={() => {
+                                const hit = allEvents.find((e) => e.id === `c:${id}`);
+                                if (hit) setSelected(hit);
+                              }}
+                              className="rounded-control border border-line-1 px-2 py-0.5 font-mono text-[10px] text-accent-text hover:border-cyan-400"
+                            >
+                              {id.slice(0, 28)}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </>
+                )}
+                {feedTab === 'exploited' &&
+                  (cyberDocs?.kev ?? []).map((k) => (
+                    <a
+                      key={k.cve}
+                      href={`/threatintel/cve/${encodeURIComponent(k.cve ?? '')}`}
+                      className="block rounded-card border border-line-1 bg-surface-100 p-3 hover:border-rose-400"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs text-rose-600 dark:text-rose-300">{k.cve}</span>
+                        <span className="text-[10px] text-muted">KEV {k.added ?? ''}</span>
+                      </div>
+                      <p className="text-xs text-heading mt-1 line-clamp-2">{k.name}</p>
+                      <p className="text-[10px] text-muted mt-1">
+                        {k.due ? `due ${k.due}` : ''} {k.cvss ? `· CVSS ${k.cvss}` : ''}{' '}
+                        {k.ransomware ? '· ransomware use' : ''}
+                      </p>
+                    </a>
+                  ))}
+              </div>
+            )}
+            {feedTab === 'feed' && (
+              <div className="flex-1 overflow-y-auto divide-y divide-line-1">
+                {laneEvents.slice(0, 120).map((e) => (
+                  <button
+                    key={e.id}
+                    onClick={() => setSelected(e)}
+                    className={`w-full text-left px-4 py-3 hover:bg-surface-200 transition-colors ${selected?.id === e.id ? 'bg-cyan-500/5' : ''}`}
+                  >
+                    <div className="flex items-start gap-2">
+                      <span
+                        className="mt-1.5 w-2 h-2 rounded-full shrink-0"
+                        style={{ background: severityColor(e.severity) }}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs text-heading leading-snug line-clamp-2">{e.title}</p>
+                        <p className="text-[10px] text-muted mt-1 truncate">{e.detail}</p>
+                        <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded border border-line-1 text-muted">
+                            {e.surface}
+                          </span>
+                          <span className="text-[10px] text-muted">{timeAgo(e.ts)} ago</span>
+                          {e.corroborated > 1 && (
+                            <span className="text-[10px] text-cyan-500">corroborated ×{e.corroborated}</span>
+                          )}
+                          {e.kev && <span className="text-[10px] text-rose-400">0-DAY</span>}
+                          {e.cves[0] && <span className="text-[10px] font-mono text-muted">{e.cves[0]}</span>}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </button>
-              ))}
-              {filtered.length === 0 && !loading && (
-                <div className="p-4 text-sm text-muted">
-                  <p>Nothing in this window.</p>
-                  <button
-                    onClick={() => {
-                      setWindowId('all');
-                      setQuery('');
-                      setKinds(new Set());
-                      setSeverities(new Set(SEVERITIES));
-                      setCategories(new Set());
-                      setStatuses(new Set());
-                      setLens('all');
-                    }}
-                    className="mt-1 text-xs text-accent-text hover:underline"
-                  >
-                    Clear all filters
                   </button>
-                </div>
-              )}
-            </div>
+                ))}
+                {laneEvents.length === 0 && !loading && (
+                  <div className="p-4 text-sm text-muted">
+                    <p>Nothing in this window.</p>
+                    <button
+                      onClick={() => {
+                        setWindowId('all');
+                        setQuery('');
+                        setKinds(new Set());
+                        setSeverities(new Set(SEVERITIES));
+                        setCategories(new Set());
+                        setStatuses(new Set());
+                        setLens('all');
+                        setSignalLane('all');
+                      }}
+                      className="mt-1 text-xs text-accent-text hover:underline"
+                    >
+                      Clear all filters
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </aside>
 
-        {/* Right dossier */}
-        <aside className="relative z-10 pointer-events-none w-full md:w-[360px] shrink-0 p-3">
-          {selected ? (
-            <div className="pointer-events-auto h-full overflow-y-auto rounded-2xl border border-line-1 bg-surface-100/97 dark:bg-[#0b101b]/97 backdrop-blur p-4">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <p className="text-[10px] uppercase tracking-wider text-cyan-500">
-                    {selected.surface} · {selected.category}
-                  </p>
-                  <h3 className="text-sm font-semibold text-heading mt-1">{selected.title}</h3>
-                </div>
-                <button
-                  onClick={() => setSelected(null)}
-                  className="text-muted hover:text-heading"
-                  aria-label="Close detail"
-                >
-                  <X size={15} />
-                </button>
-              </div>
-              <p className="text-xs text-muted mt-2">{selected.detail}</p>
-              <div className="mt-4 space-y-2">
-                {selected.facts.map((f, i) => (
-                  <div
-                    key={`${f.label}-${i}`}
-                    className="flex justify-between gap-3 border-b border-line-1 pb-1.5 text-xs"
-                  >
-                    <span className="text-muted shrink-0">{f.label}</span>
-                    <span className="text-heading text-right break-words">{f.value}</span>
-                  </div>
-                ))}
-                <div className="flex justify-between gap-3 text-xs">
-                  <span className="text-muted">Coordinates</span>
-                  <span className="font-mono text-heading">
-                    {selected.lat.toFixed(2)}, {selected.lng.toFixed(2)}
-                  </span>
-                </div>
-                <div className="flex justify-between gap-3 text-xs">
-                  <span className="text-muted">Observed</span>
-                  <span className="text-heading">{timeAgo(selected.ts)} ago</span>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-2 mt-4">
-                {selected.url && (
-                  <a
-                    href={selected.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-xs text-brand-500 underline decoration-dotted"
-                  >
-                    Original source ↗
-                  </a>
-                )}
-                <a href={recordLink(selected).href} className="text-xs text-brand-500 underline decoration-dotted">
-                  {recordLink(selected).label} ↗
-                </a>
-              </div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <PostAnalysisButton
-                  title={selected.title}
-                  description={selected.detail}
-                  source={selected.url}
-                  compact
-                />
-                <button
-                  onClick={() => setAnalysisFor(selected)}
-                  className="text-xs px-2 py-1 rounded-lg border border-line-1 text-muted hover:text-heading"
-                >
-                  Full analysis
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="pointer-events-auto h-full rounded-2xl border border-line-1 bg-surface-100/80 dark:bg-[#0b101b]/80 backdrop-blur p-4 flex flex-col items-center justify-center text-center">
-              <Radar size={26} className="text-cyan-500 mb-3" />
-              <p className="text-sm text-heading">Select a globe point</p>
-              <p className="text-xs text-muted mt-1">Facts, source links and record pivots appear here.</p>
-            </div>
-          )}
-        </aside>
+        {/* Detail is a popup opened on point click; no permanent empty rail. */}
       </div>
 
       {/* ── Bottom dock: day strip + patch layer ────────────────────────── */}
@@ -744,6 +925,13 @@ export default function UnifiedGlobeView(): JSX.Element {
       </div>
 
       {/* ── Modals ──────────────────────────────────────────────────────── */}
+      <UnifiedPointPopup
+        event={selected}
+        detail={detail}
+        onClose={() => setSelected(null)}
+        onAnalyze={(e) => setAnalysisFor(e)}
+      />
+
       <Modal open={briefOpen} onClose={() => setBriefOpen(false)} title="Daily brief — unified globe" size="lg">
         <AiSummaryCard
           surface="PANOPTICON Globe"

@@ -23,12 +23,24 @@ explicitly wants one page and no legacy pages.
 equivalent (CyberView's vulnerabilities workbench, archive, trends and tabletop). Rejected:
 "copy them and implement in new page" — every feature must keep working.
 
-**C (chosen).** One page, `/threatintel/globe`, with four modules:
-`Unified` (the merged, deduplicated globe), `Pulse` (the complete Global Pulse workbench),
-`Situation` (the complete Global Hack Map situation room), `CyberView` (all five replicated
-CyberView surfaces as sub-tabs). The legacy URLs remain as compatibility redirects into
-`?module=` deep links — aliases, not pages. Nothing in the nav or hub registries points at
-a separate surface any more.
+**C (chosen, then tightened).** One page, `/threatintel/globe`. The initial build kept
+four modules; feedback removed the module tabs entirely. The page is now a single globe
+with one signal rail, one triage feed and one detail popup. Global Pulse, Global Hack Map
+and CyberView survive only as _data sources_, never as separate UI surfaces. Legacy URLs
+redirect to `/threatintel/globe` with no module/view parameters.
+
+The click path is the product: a globe point carries a stable `id`, and
+`buildUnifiedDetail()` joins it to GHM breach victims, ThreatCluster/Pulse ransomware
+claims, VulnTracker trending CVEs, OffSeq escalations, GHM patch guidance and contextual
+CyberView events. The popup groups these into Breach / Ransomware / Exploited CVE /
+Trending / Patch now / Context with source links and freshness. All content is structured
+metadata plus deep links; no upstream prose is read.
+
+Freshness: CyberView now comes from the upstream GitHub `data` branch via the existing
+compliant `sync-cyberview.mjs` (the new `cyberview.tools/robots.txt` disallows `/data/`
+crawling, so its static bundle is deliberately not scraped). The refreshed mirror carried
+869 dated 2026-11-30 events and 62 KEV records. OffSeq, ThreatCluster and cve.now are
+daily/30-minute mirrors; GHM's stamp means "data last changed", not "last sync".
 
 ## Implementation notes
 

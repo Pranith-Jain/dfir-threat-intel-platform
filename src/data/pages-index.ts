@@ -3273,7 +3273,7 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
     path: '/threatintel/globe',
     label: 'PANOPTICON Globe',
     description:
-      'One unified situation room merging Global Pulse live events, Global Hack Map breach victims and CyberView verified events on a single 3D/2D globe with a corroborated feed, evidence filters, patch layer and AI brief.',
+      'The single unified globe: live Pulse events, Global Hack Map breaches and patches, and freshly synced CyberView incidents on one 3D/2D map. Click any point for a dossier joining breach facts, ransomware claims, exploited and trending CVEs, patch guidance and source links.',
     sectionLabel: 'Threat Intel · Predictive',
     group: 'threatintel',
     keywords: [
