@@ -1557,17 +1557,22 @@ Pro gates alerts and higher quotas, not these reads. robots.txt disallows
 `/previews/` and `/api/preview/` only — never called. **Terms prohibit
 republishing the data at scale**, so this is a compliant working replica, not a
 bulk mirror: `scripts/sync-darknyx.mjs` samples ≤50 rows per surface into
-`public/data/darknyx/` (`index`, `ransomware`, `telegram`, `marketplace`,
-`onions`), no page bodies, screenshots, images, upstream code/CSS or prose;
-adult-type onion rows are excluded; addresses are stored as text and rendered
-as text, never links. `src/pages/threatintel/DarkNyx.tsx` re-implements the
-eight surfaces (Search / Ransomware / Telegram / Marketplace / Onion Directory /
-Tools / Crypto Tracer / Safety Guide) with local filters and upstream deep
-links — the live checkers and sanctions lookups stay upstream. Original
-one-line tool descriptions and original safety notes only. Registered in
-`App.tsx`, `src/data/pages-index.ts` and `src/data/threatintel-hubs.ts`; sync
-rides `cve-intel-sync.yml`. Tests: `scripts/sync-darknyx.test.mjs`
-(`npm run test:darknyx`).
+`public/data/darknyx/` (`index`, `ransomware`, `groups`, `telegram`,
+`marketplace`, `onions`, `search`), no page bodies, screenshots, upstream code,
+CSS or prose; adult-type onion rows are excluded; addresses are stored as text
+and rendered as text, never links. Victim thumbnails are hotlinked from
+DarkNyx's public `/ransomware-screens/<id>.png` path only for rows whose API
+record reports a screenshot — they are never hosted locally. `groups.json`
+holds aggregate mirror coverage (total/up/chat/admin/file-share counts) with no
+onion addresses; `search.json` samples two public queries (CVE, log4j).
+`src/pages/threatintel/DarkNyx.tsx` re-implements nine surfaces (Search /
+Ransomware / Telegram / Marketplace / Onion Directory / Tools / Crypto Tracer /
+Safety Guide / Alerts & API) with local filters, facets, group coverage,
+search samples and upstream deep links — live checkers and sanctions lookups
+stay upstream. Original one-line tool descriptions and original safety copy
+only. Registered in `App.tsx`, `src/data/pages-index.ts` and
+`src/data/threatintel-hubs.ts`; sync rides `cve-intel-sync.yml`. Tests:
+`scripts/sync-darknyx.test.mjs` (`npm run test:darknyx`).
 
 #### ThreatFeed curated subscriptions
 

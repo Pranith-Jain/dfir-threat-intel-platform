@@ -27,7 +27,7 @@ import {
   Wrench,
 } from 'lucide-react';
 
-type TabId = 'search' | 'ransomware' | 'telegram' | 'marketplace' | 'directory' | 'tools' | 'crypto' | 'safety';
+type TabId = 'search' | 'ransomware' | 'telegram' | 'marketplace' | 'directory' | 'tools' | 'crypto' | 'safety' | 'pro';
 
 interface CountItem { key: string; count: number }
 interface DxIndex {
@@ -54,8 +54,17 @@ interface Victim {
   description: string | null;
   link: string | null;
   hasScreenshot: boolean;
+  screenshotUrl: string | null;
 }
 interface RwFile { total: number; groups: Array<{ group: string; count: number }>; victims: Victim[] }
+interface GroupInfo {
+  group: string;
+  mirrors: { total: number; available: number; chat: number; adminPanel: number; fileShare: number; preview: number };
+  scrapedFrom: string | null;
+  scrapedTo: string | null;
+  victimHits: number;
+}
+interface GroupsFile { groups: GroupInfo[] }
 
 interface Channel { channel: string; postsInWindow: number; visiblePosts: number; lastPostAt: string | null }
 interface Post {
@@ -65,6 +74,8 @@ interface Post {
   snippet: string | null;
   indicators: string[];
   hashtags: string[];
+  linkHosts: string[];
+  attachments: Array<{ kind: string; count: number }>;
 }
 interface TgFile { windowDays: number; channels: Channel[]; posts: Post[] }
 
@@ -85,6 +96,18 @@ interface Onion {
   pageCount: number;
 }
 interface OnionsFile { total: number; facets: Record<string, CountItem[]>; results: Onion[] }
+
+interface SearchResult {
+  title: string | null;
+  domain: string | null;
+  category: string | null;
+  label: string | null;
+  severity: string | null;
+  isUp: boolean;
+  snippet: string | null;
+}
+interface SearchSample { q: string; total: number; sites: number; results: SearchResult[] }
+interface SearchesFile { queries: SearchSample[] }
 
 const TOOLS = [
   { id: 'url', label: 'URL / site safety checker', desc: 'Onion or clearnet URL: checks the crawl first, then a live check.', icon: Globe2 },
@@ -157,12 +180,15 @@ export default function DarkNyx(): JSX.Element {
   const [label, setLabel] = useState('all');
   const [status, setStatus] = useState('all');
   const [group, setGroup] = useState('all');
+  const [sampleQuery, setSampleQuery] = useState(0);
 
   const { data, loading, error } = useDataFetch<DxIndex>({ url: '/data/darknyx/index.json', ttl: 30 * 60_000 });
   const ransomware = useDataFetch<RwFile>({ url: active === 'ransomware' || active === 'search' ? '/data/darknyx/ransomware.json' : null, ttl: 30 * 60_000 });
   const telegram = useDataFetch<TgFile>({ url: active === 'telegram' || active === 'search' ? '/data/darknyx/telegram.json' : null, ttl: 30 * 60_000 });
   const marketplace = useDataFetch<MpFile>({ url: active === 'marketplace' ? '/data/darknyx/marketplace.json' : null, ttl: 60 * 60_000 });
   const onions = useDataFetch<OnionsFile>({ url: active === 'directory' || active === 'search' ? '/data/darknyx/onions.json' : null, ttl: 30 * 60_000 });
+  const groups = useDataFetch<GroupsFile>({ url: active === 'ransomware' ? '/data/darknyx/groups.json' : null, ttl: 30 * 60_000 });
+  const searches = useDataFetch<SearchesFile>({ url: active === 'search' ? '/data/darknyx/search.json' : null, ttl: 60 * 60_000 });
   const sourceUrl = data?.sourceUrl ?? 'https://darknyx.com';
   const tabPath = (id: TabId) => data?.tabs.find((t) => t.id === id)?.path ?? '/';
 
@@ -224,6 +250,7 @@ export default function DarkNyx(): JSX.Element {
           { id: 'telegram', label: 'Telegram', path: '/?tab=telegram' }, { id: 'marketplace', label: 'Marketplace', path: '/?tab=marketplace' },
           { id: 'directory', label: 'Onion Directory', path: '/onion-directory/' }, { id: 'tools', label: 'Tools', path: '/?tab=tools' },
           { id: 'crypto', label: 'Crypto Tracer', path: '/?tab=crypto' }, { id: 'safety', label: 'Safety Guide', path: '/safety-guide/' },
+          { id: 'pro', label: 'Alerts & API', path: '/pro/' },
         ]).map((t) => (
           <Pill key={t.id} active={active === t.id} onClick={() => setActive(t.id)}>{t.label}</Pill>
         ))}
@@ -283,6 +310,16 @@ export default function DarkNyx(): JSX.Element {
                 {victimRows.slice(0, 12).map((v) => (
                   <li key={v.id ?? v.victim} className="rounded border border-line-1 px-2 py-1.5">
                     <div className="flex flex-wrap items-center gap-1.5">
+                      {v.screenshotUrl && (
+                        <img
+                          src={v.screenshotUrl}
+                          alt=""
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                          className="h-6 w-6 shrink-0 rounded object-cover"
+                        />
+                      )}
                       <span className="font-mono text-micro text-rose-600 dark:text-rose-300">{v.group}</span>
                       <span className="text-mini text-body">{v.victim}</span>
                       {v.discoveredAt && <span className="text-micro text-muted">{relativeAgo(v.discoveredAt)}</span>}
@@ -293,6 +330,30 @@ export default function DarkNyx(): JSX.Element {
               </ul>
             </section>
           </div>
+
+          <section className="surface-card p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-mini font-semibold text-heading">Public search sample</h2>
+              {(searches.data?.queries ?? []).map((s, i) => (
+                <Pill key={s.q} active={sampleQuery === i} onClick={() => setSampleQuery(i)}>{s.q} ({s.total})</Pill>
+              ))}
+              <External href={`${sourceUrl}/?q=${encodeURIComponent(searches.data?.queries?.[sampleQuery]?.q ?? 'CVE')}`} className="ml-auto text-mini">search upstream</External>
+            </div>
+            <ul className="mt-2 grid gap-1.5 md:grid-cols-2">
+              {(searches.data?.queries?.[sampleQuery]?.results ?? []).map((r, i) => (
+                <li key={`${r.domain}-${i}`} className="rounded border border-line-1 px-2 py-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="truncate font-mono text-micro text-body" title={r.domain ?? ''}>{r.domain}</span>
+                    <LabelChip label={r.label} severity={r.severity} />
+                    <span className="text-micro text-muted">{r.category} · {r.isUp ? 'up' : 'down'}</span>
+                  </div>
+                  {r.title && <p className="mt-0.5 truncate text-micro text-muted" title={r.title}>{r.title}</p>}
+                  {r.snippet && <p className="mt-0.5 line-clamp-2 text-micro text-body">{r.snippet}</p>}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-micro text-muted">Addresses are text, never links. Sample only — full results live upstream.</p>
+          </section>
         </div>
       )}
 
@@ -316,13 +377,54 @@ export default function DarkNyx(): JSX.Element {
                   {v.discoveredAt && <span className="ml-auto inline-flex items-center gap-1 text-micro text-muted"><Clock3 size={10} />{relativeAgo(v.discoveredAt)}</span>}
                 </div>
                 {v.description && <p className="mt-2 line-clamp-3 text-mini leading-relaxed text-body">{v.description}</p>}
+                {v.screenshotUrl && (
+                  <div className="mt-2 overflow-hidden rounded-lg border border-line-1 bg-surface-100/50">
+                    <img
+                      src={v.screenshotUrl}
+                      alt={`Leak-site screenshot published for ${v.victim}`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                      className="h-40 w-full object-cover object-top"
+                    />
+                    <p className="px-2 py-1 text-micro text-muted">
+                      Screenshot hosted by DarkNyx · <External href={`${sourceUrl}${tabPath('ransomware')}`}>view upstream feed</External>
+                    </p>
+                  </div>
+                )}
                 <div className="mt-2 flex flex-wrap items-center gap-3 text-micro text-muted">
-                  {v.hasScreenshot && <span>screenshot available upstream</span>}
                   {v.link && <External href={v.link}>RansomLook group</External>}
                 </div>
               </article>
             ))}
           </div>
+
+          {(groups.data?.groups?.length ?? 0) > 0 && (
+            <section className="surface-card p-3">
+              <h2 className="text-mini font-semibold text-heading">Group mirror coverage</h2>
+              <p className="mt-1 text-micro text-muted">Aggregate mirror counts from public group-info responses — no onion addresses are mirrored.</p>
+              <div className="mt-2 overflow-x-auto rounded-lg border border-line-1">
+                <table className="w-full text-mini">
+                  <thead className="bg-surface-200/60 text-micro text-muted">
+                    <tr><th className="p-2 text-left">Group</th><th className="p-2 text-right">Victim hits (sample)</th><th className="p-2 text-right">Mirrors</th><th className="p-2 text-right">Up</th><th className="p-2 text-right">Chat</th><th className="p-2 text-right">Admin</th><th className="p-2 text-right">File share</th></tr>
+                  </thead>
+                  <tbody>
+                    {groups.data!.groups.map((g) => (
+                      <tr key={g.group} className="border-t border-line-1">
+                        <td className="p-2 font-mono text-rose-600 dark:text-rose-300">{g.group}</td>
+                        <td className="p-2 text-right font-mono">{g.victimHits}</td>
+                        <td className="p-2 text-right font-mono">{g.mirrors.total}</td>
+                        <td className="p-2 text-right font-mono">{g.mirrors.available}</td>
+                        <td className="p-2 text-right font-mono">{g.mirrors.chat}</td>
+                        <td className="p-2 text-right font-mono">{g.mirrors.adminPanel}</td>
+                        <td className="p-2 text-right font-mono">{g.mirrors.fileShare}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
         </div>
       )}
 
@@ -352,9 +454,9 @@ export default function DarkNyx(): JSX.Element {
                     {p.url && <External href={p.url}>post</External>}
                   </div>
                   {p.snippet && <p className="mt-1 line-clamp-3 text-mini leading-relaxed text-body">{p.snippet}</p>}
-                  {(p.indicators.length > 0 || p.hashtags.length > 0) && (
+                  {(p.indicators.length > 0 || p.hashtags.length > 0 || p.linkHosts.length > 0 || p.attachments.length > 0) && (
                     <div className="mt-1 flex flex-wrap gap-1">
-                      {[...p.indicators, ...p.hashtags].slice(0, 8).map((tag) => <span key={tag} className="rounded border border-line-1 px-1.5 py-0.5 font-mono text-micro text-muted">{tag}</span>)}
+                      {[...p.indicators, ...p.hashtags, ...p.linkHosts, ...p.attachments.map((a) => `${a.kind}:${a.count}`)].slice(0, 10).map((tag) => <span key={tag} className="rounded border border-line-1 px-1.5 py-0.5 font-mono text-micro text-muted">{tag}</span>)}
                     </div>
                   )}
                 </li>
@@ -411,6 +513,14 @@ export default function DarkNyx(): JSX.Element {
             <External href={`${sourceUrl}${tabPath('directory')}`} className="text-mini">full directory upstream</External>
           </div>
           <p className="text-mini text-muted">{(onions.data?.total ?? 0).toLocaleString()} addresses upstream · {onionRows.length} sampled. Addresses are text for copying into Tor Browser — never links here.</p>
+          <div className="flex flex-wrap gap-4 text-micro text-muted">
+            {Object.entries(onions.data?.facets ?? {}).map(([key, items]) => (
+              <div key={key}>
+                <span className="font-mono uppercase text-heading">{key}</span>{' '}
+                {items.slice(0, 6).map((f) => `${f.key}: ${f.count}`).join(' · ')}
+              </div>
+            ))}
+          </div>
           <div className="overflow-x-auto rounded-lg border border-line-1">
             <table className="w-full text-mini">
               <thead className="bg-surface-200/60 text-micro text-muted">
@@ -472,15 +582,78 @@ export default function DarkNyx(): JSX.Element {
       )}
 
       {active === 'safety' && (
-        <div className="surface-card max-w-3xl space-y-2 p-4">
-          <h2 className="text-base font-semibold text-heading">Safety notes</h2>
-          <ul className="list-disc space-y-1.5 pl-5 text-mini leading-relaxed text-body">
-            {SAFETY.map((s) => <li key={s}>{s}</li>)}
-          </ul>
-          <p className="text-micro text-muted">
-            These are original operational notes, not upstream prose. Read the operator's full guide and terms before relying on any result.
-          </p>
-          <External href={`${sourceUrl}${tabPath('safety')}`} className="text-mini">full safety guide upstream</External>
+        <div className="max-w-3xl space-y-3">
+          <section className="surface-card p-4">
+            <h2 className="text-base font-semibold text-heading">The 30-second test</h2>
+            <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-mini leading-relaxed text-body">
+              <li>Pause before acting — urgency is the most common manipulation signal.</li>
+              <li>Check who actually sent it: the display name, the full address, and the link's real host.</li>
+              <li>Verify through a channel you already trust, not a contact detail supplied in the message.</li>
+              <li>Never pay an upfront fee to receive a grant, refund, job or delivery.</li>
+            </ol>
+          </section>
+          <section className="surface-card p-4">
+            <h2 className="text-base font-semibold text-heading">Scam shapes worth recognising</h2>
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-mini leading-relaxed text-body">
+              <li>A grant or loan that needs a fee first.</li>
+              <li>A delivery notice asking for a small "customs" payment.</li>
+              <li>A bank-account-locked warning with a phone number to call.</li>
+              <li>A job that makes you pay for equipment or reship goods.</li>
+              <li>A "Hi Mum" message from a new number, or a virus alarm with a support number.</li>
+            </ul>
+          </section>
+          <section className="surface-card p-4">
+            <h2 className="text-base font-semibold text-heading">If you already clicked or paid</h2>
+            <p className="mt-2 text-mini leading-relaxed text-body">
+              Stop further payments, change the affected credentials from a clean device, enable two-factor authentication, and report the
+              incident to your bank or platform. Keep the message and any transaction references.
+            </p>
+          </section>
+          <section className="surface-card p-4">
+            <h2 className="text-base font-semibold text-heading">Dark-web safety</h2>
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-mini leading-relaxed text-body">
+              {SAFETY.map((s) => <li key={s}>{s}</li>)}
+            </ul>
+          </section>
+          <section className="surface-card p-4">
+            <h2 className="text-base font-semibold text-heading">What the automatic labels mean</h2>
+            <ul className="mt-2 space-y-1.5 text-mini leading-relaxed text-body">
+              <li><strong>Verified:</strong> a site that looks legitimate or whose owner proved control — still not a guarantee.</li>
+              <li><strong>Unrated:</strong> no clear signal either way.</li>
+              <li><strong>Suspicious:</strong> traits associated with scams or clones were observed.</li>
+              <li><strong>Dangerous:</strong> content associated with leaks, fraud or malware was observed.</li>
+            </ul>
+            <p className="mt-2 text-micro text-muted">
+              These are original operational notes, not upstream prose. Read the operator's full guide and terms before relying on any result.
+            </p>
+            <External href={`${sourceUrl}${tabPath('safety')}`} className="mt-2 text-mini">full safety guide upstream</External>
+          </section>
+        </div>
+      )}
+
+      {active === 'pro' && (
+        <div className="max-w-3xl space-y-3">
+          <section className="surface-card p-4">
+            <h2 className="text-base font-semibold text-heading">Alerts & API (upstream Pro)</h2>
+            <p className="mt-2 text-mini leading-relaxed text-body">
+              The operator's paid tier adds watches that notify you when something new appears, deeper investigation over the indexed
+              corpus, and API access for your own systems. The free site — and this replica — stay read-only and keyless.
+            </p>
+            <External href={`${sourceUrl}/pro/`} className="mt-2 text-mini">see plans and request access upstream</External>
+          </section>
+          <div className="grid gap-2 md:grid-cols-3">
+            {[
+              { title: 'Get alerted', text: 'Watches for brand names, domains, people, identifiers and public chatter, delivered by webhook or email.' },
+              { title: 'Investigate', text: 'Pivot over everything the crawler has indexed — pages, entities, relationships and attached sources.' },
+              { title: 'Build on it', text: "Feed results into your own systems through the operator's documented API." },
+            ].map((c) => (
+              <article key={c.title} className="surface-card p-3">
+                <h3 className="text-mini font-semibold text-heading">{c.title}</h3>
+                <p className="mt-1 text-mini leading-relaxed text-body">{c.text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="text-micro text-muted">Summaries are original; feature details and pricing live on the upstream Pro page.</p>
         </div>
       )}
 
