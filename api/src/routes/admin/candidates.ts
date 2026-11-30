@@ -15,6 +15,7 @@ import {
 import { approve } from '../../case-study/storage/approved';
 import { suppressDedupMany } from '../../case-study/storage/dedup';
 import { candidateUsesBlockedSource } from '../../case-study/source-blocklist';
+import { isZeroSignalTelegramCandidate } from '../../case-study/discovery/platform-data';
 import { putDraft } from '../../case-study/storage/drafts';
 import { kv as csKvKeys } from '../../case-study/kv-keys';
 import { generatePost } from '../../case-study/generation';
@@ -52,9 +53,13 @@ candidatesRouter.get('/candidates', async (c) => {
   // out. See case-study/source-blocklist.ts — this is a standing product rule,
   // not a temporary filter.
   const allowed = all.filter((cand) => !candidateUsesBlockedSource(cand));
+  // Zero-signal telegram rollups (0 credentials, 0 domains) are noise: the
+  // runner no longer emits them, but the queue keeps candidates for 30 days,
+  // so hide rows discovered before the fix on the way out as well.
+  const signal = allowed.filter((cand) => !isZeroSignalTelegramCandidate(cand));
   // Score order alone put KEV CVEs (severity 1.0) at the top of every screen.
   // Round-robin by type so the operator sees the day's actual mix first.
-  return c.json({ pending: interleaveByType(allowed), blocked: all.length - allowed.length });
+  return c.json({ pending: interleaveByType(signal), blocked: all.length - allowed.length });
 });
 
 candidatesRouter.post('/candidates/:id/approve', async (c) => {

@@ -102,6 +102,73 @@ describe('admin routes', () => {
     expect(body.pending).toHaveLength(1);
   });
 
+  it('hides zero-signal telegram-leak candidates from the pending list', async () => {
+    const env = mockEnv();
+    const zero = {
+      ...cand,
+      key: 'telegram-leak-cvefeed',
+      type: 'breach',
+      title: 'Telegram leak: 0 credentials from cvefeed',
+      evidence: { source: 'platform/telegram-leaks', totalCredentials: 0, domains: [] },
+    };
+    const real = {
+      ...cand,
+      key: 'telegram-leak-leakzone',
+      type: 'breach',
+      title: 'Telegram leak: 250,000 credentials from leakzone',
+      evidence: { source: 'platform/telegram-leaks', totalCredentials: 250_000, domains: [] },
+    };
+    env.__store.set('candidates:breach:all', JSON.stringify([zero, real]));
+    const r = await app().request('/api/v1/admin/candidates', { headers: { 'X-Admin-Token': 'sekret' } }, env);
+    expect(r.status).toBe(200);
+    const body = (await r.json()) as { pending: Array<{ key: string }> };
+    expect(body.pending.map((c) => c.key)).toEqual(['telegram-leak-leakzone']);
+  });
+
+  it('approves a legacy draft whose slug contains underscores (canonicalises the published URL)', async () => {
+    const env = mockEnv();
+    const legacy = 'living-threat-polinrider_campaign__north_korean';
+    const canonical = 'living-threat-polinrider-campaign-north-korean';
+    const draft = {
+      slug: legacy,
+      type: 'analysis',
+      title: 'PolinRider Campaign',
+      excerpt: 'e',
+      publishedAt: '2026-06-25T00:00:00Z',
+      candidateId: 'living-threat-polinrider_campaign__north_korean',
+      body: '## Summary\n\nx',
+      hero: '<svg/>',
+      iocs: [],
+      tags: [],
+      sources: [],
+    };
+    env.__store.set(`drafts:${legacy}`, JSON.stringify(draft));
+    env.__store.set(
+      'drafts:index',
+      JSON.stringify([
+        {
+          slug: legacy,
+          title: draft.title,
+          type: draft.type,
+          excerpt: draft.excerpt,
+          publishedAt: draft.publishedAt,
+          tags: [],
+          candidateId: draft.candidateId,
+        },
+      ])
+    );
+    const r = await app().request(
+      `/api/v1/admin/drafts/${legacy}/approve`,
+      { method: 'POST', headers: { 'X-Admin-Token': 'sekret' } },
+      env
+    );
+    expect(r.status).toBe(200);
+    const body = (await r.json()) as { slug: string };
+    expect(body.slug).toBe(canonical);
+    expect(env.__store.has(`posts:${canonical}`)).toBe(true);
+    expect(env.__store.has(`drafts:${legacy}`)).toBe(false);
+  });
+
   it('approve moves candidate from pending to approved', async () => {
     const env = mockEnv();
     env.__store.set(`candidates:cve:${cand.key}`, JSON.stringify(cand));

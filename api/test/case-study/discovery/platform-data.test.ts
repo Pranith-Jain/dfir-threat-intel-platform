@@ -83,6 +83,47 @@ describe('discoverFromTelegramLeaks', () => {
     const out = await discoverFromTelegramLeaks(deps({ total_entries: 5, top_domains: [] }));
     expect(out).toEqual([]);
   });
+
+  it('drops a channel rollup with 0 credentials and 0 domains', async () => {
+    // Regression: a CVE-alert channel produced "Telegram leak: 0 credentials
+    // from cvefeed" candidates with 30 leak events and no impact at all.
+    const out = await discoverFromTelegramLeaks(
+      deps({
+        entries: Array.from({ length: 30 }, (_, i) => ({
+          channel_handle: 'cvefeed',
+          leak_type: 'cve',
+          credential_count: 0,
+          domains_found: null,
+          discovered_at: `2026-10-17T${String(i % 12).padStart(2, '0')}:00:00Z`,
+        })),
+      })
+    );
+    expect(out).toEqual([]);
+  });
+
+  it('keeps a domains-only channel but never titles it "0 credentials"', async () => {
+    const out = await discoverFromTelegramLeaks(
+      deps({
+        entries: [
+          {
+            channel_handle: 'domaindump',
+            credential_count: 0,
+            domains_found: '["a.example","b.example"]',
+            discovered_at: '2026-10-17T08:00:00Z',
+          },
+          {
+            channel_handle: 'domaindump',
+            credential_count: 0,
+            domains_found: '["c.example"]',
+            discovered_at: '2026-10-17T09:00:00Z',
+          },
+        ],
+      })
+    );
+    expect(out).toHaveLength(1);
+    expect(out[0]?.title).not.toContain('0 credentials');
+    expect(out[0]?.title).toContain('3 domains');
+  });
 });
 
 describe('discoverFromTrendingIocs', () => {

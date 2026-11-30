@@ -103,6 +103,15 @@ export async function discoverFromTelegramLeaks(deps: PlatformDataDeps): Promise
     for (const [channel, info] of channelLeaks.entries()) {
       if (info.leaks.length < 2) continue; // Need multiple leaks to be interesting
 
+      // A rollup with neither credentials nor affected domains is not a leak
+      // story — it is channel chatter the monitor counted as "leak events".
+      // A CVE-alert channel (e.g. `cvefeed`) produced rows like
+      // "Telegram leak: 0 credentials from cvefeed" with 30 events and zero
+      // impact. Require at least one measurable leak signal.
+      const hasCredentials = info.totalCreds > 0;
+      const hasDomains = info.domains.size > 0;
+      if (!hasCredentials && !hasDomains) continue;
+
       // Use stable key without date - suppression window handles freshness
       const key = topicKey('telegram-leak', channel);
       const dedup = await deps.getDedup(key);
@@ -117,7 +126,9 @@ export async function discoverFromTelegramLeaks(deps: PlatformDataDeps): Promise
       candidates.push({
         key,
         type: 'breach',
-        title: `Telegram leak: ${info.totalCreds} credentials from ${channel}`,
+        title: hasCredentials
+          ? `Telegram leak: ${info.totalCreds.toLocaleString()} credentials from ${channel}`
+          : `Telegram leak: ${info.domains.size} domain${info.domains.size === 1 ? '' : 's'} exposed via ${channel}`,
         rationale: `${info.leaks.length} leak events · ${info.totalCreds} credentials · ${info.domains.size} domains affected · Last 24h`,
         score,
         evidence: {
@@ -136,6 +147,23 @@ export async function discoverFromTelegramLeaks(deps: PlatformDataDeps): Promise
   } catch {
     return [];
   }
+}
+
+/**
+ * True when a queued telegram-leak candidate carries no measurable leak
+ * signal (0 credentials and 0 affected domains).
+ *
+ * The runner drops these now, but candidates persist in KV for 30 days, so
+ * the admin pending list filters them on the way out too — otherwise the
+ * "Telegram leak: 0 credentials from cvefeed" row discovered before the fix
+ * keeps showing until its TTL runs out. Matches on `evidence.source` rather
+ * than the title so a reworded row is still caught.
+ */
+export function isZeroSignalTelegramCandidate(c: Candidate): boolean {
+  if (c.evidence?.source !== 'platform/telegram-leaks') return false;
+  const creds = typeof c.evidence.totalCredentials === 'number' ? c.evidence.totalCredentials : 0;
+  const domains = Array.isArray(c.evidence.domains) ? c.evidence.domains.length : 0;
+  return creds <= 0 && domains === 0;
 }
 
 // ── Trending IOC Discovery ───────────────────────────────────────
