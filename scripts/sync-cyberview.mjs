@@ -43,7 +43,6 @@ const FORCE_SOURCE = process.argv.includes('--force-source');
 const BUILT_FILES = [
   'data/feed.json',
   'data/feed.xml',
-  'data/bundle.json',        // map events + kev + docs (globe upgrade reads this)
   'data/trends.json',
   'data/tabletop.json',
   'data/workbench.json',
@@ -101,6 +100,9 @@ async function main() {
   const tmp = mkdtempSync(join(tmpdir(), 'cyberview-sync-'));
   const written = [];
   let builtAt = '';
+  // Read the generated bundle from the temp clone: it feeds the compact docs
+  // sidecar but is deliberately NOT copied into public/data (licence posture).
+  let bundleData = null;
   try {
     if (mainSha && dataSha) {
       console.log('  cloning upstream (shallow) and running its data build');
@@ -118,6 +120,8 @@ async function main() {
         cpSync(src, dest);
         written.push(rel);
       }
+      const clonedBundle = join(repo, 'site', 'data', 'bundle.json');
+      if (existsSync(clonedBundle)) bundleData = JSON.parse(readFileSync(clonedBundle, 'utf8'));
       try { builtAt = String(JSON.parse(readFileSync(join(repo, 'site', 'data', 'manifest.json'), 'utf8')).built_at ?? ''); } catch { /* optional */ }
 
       // The upstream repository is proprietary (all rights reserved). Keep
@@ -191,7 +195,7 @@ async function main() {
 
   let stats = {};
   try {
-    const bundle = JSON.parse(readFileSync(join(OUT, 'data', 'bundle.json'), 'utf8'));
+    const bundle = bundleData ?? JSON.parse(readFileSync(join(OUT, 'data', 'bundle.json'), 'utf8'));
     const index = JSON.parse(readFileSync(join(OUT, 'data', 'archive', 'index.json'), 'utf8'));
     // Compact side-car for the unified globe. The 3 MB bundle already ships,
     // but the brief/insight panels should not force a second large download.
