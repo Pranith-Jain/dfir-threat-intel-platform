@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-11-23T13:44:07.376Z",
+  "generatedAt": "2026-11-30T14:36:35.553Z",
   "source": {
     "name": "cheyenne",
     "fullName": "MJCruickshank/cheyenne",
     "url": "https://github.com/MJCruickshank/cheyenne",
     "description": "OSINT dashboard for satellite imagery acquisition and social media intel geolocation",
-    "stars": 50,
-    "forks": 2,
-    "pushedAt": "2026-11-19T21:35:39Z",
-    "license": null,
+    "stars": 108,
+    "forks": 10,
+    "pushedAt": "2026-11-29T13:19:21Z",
+    "license": "MIT",
     "readmeUrl": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/README.md",
     "catalogUrl": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/web/catalog.json"
   },
-  "overview": "An earth-observation tracking board for open-source investigators of conflict, humanitarian crises and natural disasters. An interactive globe shows where imaging satellites are right now, what they have already imaged over a place, and what they are scheduled to image next. Free imagery, from Sentinel and Landsat to the sub-metre disaster releases of Vantor and Planet, can be drawn on the globe, turned into a time-lapse or saved to disk, and live fire detections, ship positions, weather imagery and Telegram reports can be laid over the same map. It runs on your own machine: a small Python server and a browser tab. There is nothing to build, and the core features need no accounts or API keys.",
+  "overview": "An earth-observation tracking board for open-source investigators of conflict, humanitarian crises and natural disasters. An interactive globe shows where imaging satellites are right now, what they have already imaged over a place, and what they are scheduled to image next. Free imagery, from Sentinel and Landsat to the sub-metre disaster releases of Vantor and Planet, can be drawn on the globe, turned into a time-lapse or saved to disk, and live fire detections, ship positions, weather imagery and Telegram reports can be laid over the same map. Ships can be found in Sentinel-1 radar images and compared with AIS from the moment of the pass, to point out vessels that were not broadcasting, and burnt ground can be mapped from Sentinel-2 and followed through several dates. The map, any report on it, or any pair of images can be turned into a card ready to post on social media. It runs on your own machine: a small Python server and a browser tab. There is nothing to build, and the core features need no accounts or API keys.",
   "features": [
     {
       "title": "Live satellite tracking",
@@ -28,7 +28,27 @@
     },
     {
       "title": "Time-lapse GIFs",
-      "body": "An animated GIF of one place through every Sentinel-2, Sentinel-1 or Landsat scene in the search window, one frame per date, stamped with date, sensor and credit."
+      "body": "An animated GIF of one place through every Sentinel-2, Sentinel-1, Landsat or NISAR scene in the search window, one frame per date, stamped with date, sensor and credit."
+    },
+    {
+      "title": "NISAR coherent change detection",
+      "body": "Maps where the ground was disturbed between two NISAR radar passes (vehicles, digging, demolition, cratering, fire, flooding) from the coherence of NISAR's geocoded SLC products, with an optional earlier reference pass to separate change from ground that is never coherent. Needs a free NASA Earthdata login."
+    },
+    {
+      "title": "Ship detection and dark vessels",
+      "body": "Finds ships in Sentinel-1 radar scenes over open water, compares them with AIS recorded at the moment of the pass, and marks detections no AIS ship accounts for as dark-vessel candidates. Objects seen at the same spot on earlier passes are set aside as probable fixed structures. The search area can be a square, a polygon drawn on the map, or the whole scene."
+    },
+    {
+      "title": "Burn scars",
+      "body": "Maps burnt ground from Sentinel-2 by comparing a baseline date with several later ones, showing when each patch burnt (or how severely), with the burnt area by date, over an area or a whole 110 km tile."
+    },
+    {
+      "title": "Active processes",
+      "body": "Long analyses run in the background, each with progress and a cancel button in a bar above the timeline, whichever panel is open."
+    },
+    {
+      "title": "Share cards",
+      "body": "PNG images for social media in the board's own style: the current map view with its scenes, overlays and ship detections; an Intel report on the map; or a before / after pair of scenes (from any fleets) with their dates and sensors. Three sizes, with suggested post text."
     },
     {
       "title": "Future passes",
@@ -51,8 +71,16 @@
       "body": "NASA FIRMS near-real-time thermal detections for the last 24 hours, 48 hours or 7 days."
     },
     {
+      "title": "Earthquakes",
+      "body": "The USGS real-time earthquake feeds for the last hour, day, week or month, and an alert for every earthquake of magnitude 5 or more anywhere in the world (or 6 or 7), with an optional sound and desktop notification. Alerts run whenever the board is open."
+    },
+    {
       "title": "Ship tracking",
-      "body": "Live AIS positions merged from four free feeds (aisstream.io, Fintraffic, Open Waters and Pelyr), coloured by ship type, with each ship's details and recent track, and a map of where free AIS coverage actually exists."
+      "body": "Live AIS positions merged from four free feeds (aisstream.io, Fintraffic, Open Waters and Pelyr), coloured by ship type, with each ship's details and recent track, and a map of where free AIS coverage actually exists. Recording areas keep a week of AIS on disk for comparison with satellite images."
+    },
+    {
+      "title": "Aircraft tracking",
+      "body": "Live ADS-B positions from the adsb.fi community receiver network, coloured by kind of aircraft or by altitude, with trails, each aircraft's details, search by callsign, flight number or registration, a list of military aircraft and emergency squawks in view, and a follow mode. Military aircraft show worldwide even when the view is too wide to fetch every aircraft."
     },
     {
       "title": "Live weather view",
@@ -67,8 +95,12 @@
       "body": "Follows public Telegram channels, places each post on the map with an icon for the kind of event, and raises an alert when a new located report arrives. Ten ready-made groups of ten channels cover the main regions of conflict and crisis, plus cyber security."
     },
     {
+      "title": "Layers and map tools",
+      "body": "A Layers tab lists everything on the map, each removable on its own or all at once. Right-click the globe to set a focus point or draw a focus area, measure distances with the ruler, or add notes, lines, arrows and outlines."
+    },
+    {
       "title": "Shareable views",
-      "body": "The address bar records the view, fleet, focus point and time window."
+      "body": "The address bar records the view, fleet, focus point or area, time window, and which overlays (fires, earthquakes, ships, aircraft) are on."
     }
   ],
   "screenshots": [
@@ -101,12 +133,40 @@
       "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/timelapse.png"
     },
     {
+      "alt": "The Layers tab listing a focus area, scan footprints, a Sentinel-2 scene, FIRMS, satellite tracks and four annotations over Suez",
+      "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/layers.png"
+    },
+    {
+      "alt": "Alert card: an unverified Telegram claim of a strike at Ras Tanura, Saudi Arabia, on the imagery basemap beside the report text",
+      "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/card-alert.png"
+    },
+    {
+      "alt": "Before / after card: two Sentinel-2 images of a storage-tank site on the Saudi Red Sea coast, three days apart, the second with a smoke plume",
+      "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/card-before-after.png"
+    },
+    {
+      "alt": "Sentinel-1 ship detection in Suez Bay: 96 objects found in the anchorage; with no AIS recorded at the pass, open-water detections are marked not compared and those by the shore near shore",
+      "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/ship-detection.png"
+    },
+    {
+      "alt": "Burn scars on Flinders Island, Tasmania, in November 2026: patches first seen burnt on 24 November, inside a drawn polygon",
+      "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/burn-scars.png"
+    },
+    {
+      "alt": "Map card of NISAR coherent change in Kyiv: coherence loss in red over part of the Ukrplastik factory between passes on 10 and 22 November 2026, which bracket the strike reported there on 17 November",
+      "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/ccd-kyiv.png"
+    },
+    {
       "alt": "Live AIS positions off the Netherlands with one ship's details open",
       "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/ais.png"
     },
     {
       "alt": "Free AIS coverage recorded over 26 minutes: dense along Europe's coasts, almost none in the Black Sea, Red Sea or Persian Gulf",
       "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/ais-coverage.png"
+    },
+    {
+      "alt": "Live aircraft over southern England coloured by type, with trails and one aircraft's details open",
+      "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/adsb.png"
     },
     {
       "alt": "The Intel tab: located reports over Ukraine with one report card open",
@@ -463,7 +523,12 @@
     },
     {
       "data": "NISAR",
-      "source": "Alaska Satellite Facility DAAC search API (L2 GCOV); browse images free, products need a NASA Earthdata login",
+      "source": "Alaska Satellite Facility DAAC search API (L2 GCOV); browse images (board and time-lapse) free, products need a NASA Earthdata login",
+      "url": null
+    },
+    {
+      "data": "NISAR coherent change",
+      "source": "NISAR L2 GSLC products from the Alaska Satellite Facility DAAC (NASA Earthdata login), read by range requests",
       "url": null
     },
     {
@@ -507,8 +572,28 @@
       "url": null
     },
     {
+      "data": "Burn mapping",
+      "source": "Sentinel-2 L2A near-infrared (B08), shortwave-infrared (B12) and scene classification (SCL) from the Microsoft Planetary Computer",
+      "url": null
+    },
+    {
+      "data": "Ship detection",
+      "source": "Sentinel-1 GRD backscatter from the Microsoft Planetary Computer; land mask from ESA WorldCover 2021 (CC BY 4.0)",
+      "url": null
+    },
+    {
       "data": "Ship positions",
       "source": "aisstream.io (free key); Fintraffic Digitraffic (CC BY 4.0, no key); Open Waters AIS, including BarentsWatch and the Norwegian Coastal Administration (NLOD 2.0) and AISHub (no key); Pelyr (free key, Pelyr Data Licence 2.0)",
+      "url": null
+    },
+    {
+      "data": "Earthquakes",
+      "source": "USGS Earthquake Hazards Program real-time GeoJSON feeds (public domain, no key)",
+      "url": null
+    },
+    {
+      "data": "Aircraft positions",
+      "source": "adsb.fi open data (no key; personal, non-commercial use), with adsb.lol as a fallback (no key)",
       "url": null
     },
     {
@@ -581,6 +666,11 @@
     "Downloads are large. A Sentinel-1 polarisation is roughly 600 MB to 1 GB, and a single Vantor or Planet image up to 1.5 GB.",
     "Free releases cover disasters only. Vantor and Planet release imagery of selected natural disasters and humanitarian crises, not of armed conflicts, and only for the area and dates they choose.",
     "Time-lapses take one frame per date from the scan's results, up to 60 frames, and are encoded in the browser; a 720-pixel GIF of 20 to 30 frames is about 10 MB.",
+    "Share cards of Intel reports repeat unverified claims from public channels. The card says so, but check a report before sharing it. When the report is off screen, or MAP is not AS SHOWN, the board moves briefly to take the picture and then returns.",
+    "NISAR coherent change detection has been checked on real GSLC products over Kyiv (the example above) and on test files built to the same layout, but not yet over many tracks or product versions. If a product does not read, /api/nisar/inspect?url= lists its structure. Only UTM grids are supported (not the polar stereographic grids of Greenland and Antarctica). Coherence loss shows that the surface changed, not what changed it: construction, vehicles, ploughing, snow and strikes can all look alike. The change area quoted on a card covers the whole analysis area, not only the part of it in the picture.",
+    "Ship detection runs in the browser on up to 40 × 40 km at a time, or a whole scene. It is a simple adaptive-threshold detector, not a trained model, and has not been validated against known ship positions. Dark candidates depend entirely on AIS recorded by this board at the time of the pass.",
+    "Burn mapping uses a fixed dNBR rule, not a trained model, and has not been validated against official fire perimeters. Burns on land that was already bare, under thick smoke, or in areas under cloud on every date are missed, and flooding or clearing can look like burns.",
+    "Annotations live in this browser's storage, so they are not shared between browsers or machines; export them as GeoJSON to keep or move them.",
     "Local use. The server has no user accounts or access control. It binds to 127.0.0.1 by default; do not expose it to the internet."
   ],
   "credits": [
@@ -610,7 +700,7 @@
       "licence": "SIL Open Font License 1.1"
     }
   ],
-  "creditsNote": "Cheyenne bundles these third-party components; their licence texts are in web/vendor/licenses/: Data is provided by CelesTrak, ESA and the Copernicus programme, USGS, the Microsoft Planetary Computer, NASA (GIBS and FIRMS), NOAA, EUMETSAT, OpenFreeMap and OpenStreetMap contributors, Esri, GeoNames, aisstream.io, Fintraffic, Open Waters, BarentsWatch and the Norwegian Coastal Administration (Kystverket), Pelyr, NASA/JPL and ISRO through the Alaska Satellite Facility, Vantor (formerly Maxar), and Planet Labs PBC. Each provider's own terms apply to its data; the board shows the credits each AIS feed requires while that feed is in use. Cheyenne is not affiliated with or endorsed by any of these providers, or by Telegram or Anthropic.",
+  "creditsNote": "Cheyenne's own code is released under the MIT License. The licence covers the code only. Satellite imagery, AIS and other data the board shows, the basemaps, and the screenshots in this README remain under their providers' terms (see below), and some imagery is licensed for non-commercial use only. Cheyenne bundles these third-party components; their licence texts are in web/vendor/licenses/: Data is provided by CelesTrak, ESA and the Copernicus programme, USGS, the Microsoft Planetary Computer, NASA (GIBS and FIRMS), NOAA, EUMETSAT, OpenFreeMap and OpenStreetMap contributors, Esri, GeoNames, aisstream.io, Fintraffic, Open Waters, BarentsWatch and the Norwegian Coastal Administration (Kystverket), Pelyr, NASA/JPL and ISRO through the Alaska Satellite Facility, Vantor (formerly Maxar), and Planet Labs PBC. Each provider's own terms apply to its data; the board shows the credits each AIS feed requires while that feed is in use. Cheyenne is not affiliated with or endorsed by any of these providers, or by Telegram or Anthropic.",
   "install": {
     "requirements": [
       "Python 3.9 or newer (3.10 or newer for the optional extras)",
