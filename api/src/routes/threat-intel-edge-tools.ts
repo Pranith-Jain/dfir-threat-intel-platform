@@ -990,13 +990,21 @@ threatIntelRouter.get('/threat-intel/destroylist/check', async (c) => {
   }
 });
 
-/** Bulk check — up to 100 domains per request. */
+/**
+ * Bulk check — up to 24 domains per request.
+ *
+ * Each domain checks up to three candidates (itself + two parent domains)
+ * against a hashed bucket, and every distinct bucket is an ASSETS subrequest
+ * on a cold isolate. KV and Cache-API count toward the same Free-plan cap,
+ * so a 100-domain batch could exceed 50 subrequests before the response.
+ */
+const DESTROYLIST_BULK_MAX = 24;
 threatIntelRouter.post('/threat-intel/destroylist/check', async (c) => {
   try {
     const body = await c.req.json<{ domains?: unknown }>().catch(() => null);
     const domains = Array.isArray(body?.domains) ? body!.domains.filter((d): d is string => typeof d === 'string') : [];
     if (domains.length === 0) return badRequest(c, 'domains array required');
-    if (domains.length > 100) return badRequest(c, 'max 100 domains per request');
+    if (domains.length > DESTROYLIST_BULK_MAX) return badRequest(c, `max ${DESTROYLIST_BULK_MAX} domains per request`);
     const mod = await loadTiMod();
     const results = await Promise.all(
       domains.map(async (domain) => {

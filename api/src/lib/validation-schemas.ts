@@ -686,8 +686,12 @@ export const correlationSchema = z.object({
 });
 
 // Handler (novelty.ts noveltyBatchHandler) reads texts[] (required) + mark_seen?.
+// One checkNovelty call costs a Cache-API match + a KV get (+ optional put);
+// KV and Cache-API both count toward the Free-plan 50-subrequest cap, so keep
+// the batch small enough that even a cold colo stays under budget.
+export const NOVELTY_BATCH_MAX = 20;
 export const noveltyBatchSchema = z.object({
-  texts: z.array(z.string().min(1).max(10_000)).min(1, 'texts[] required').max(500),
+  texts: z.array(z.string().min(1).max(10_000)).min(1, 'texts[] required').max(NOVELTY_BATCH_MAX),
   mark_seen: z.boolean().optional(),
 });
 

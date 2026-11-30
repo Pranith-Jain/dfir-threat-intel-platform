@@ -271,7 +271,6 @@ Provide a structured summary in JSON:
 
 ai.post('/risk-score', async (c) => {
   const db = c.env.BRIEFINGS_DB;
-  const _kv = c.env.KV_CACHE;
   const parsedRisk = await safeJsonBody<{ indicators: string[]; context?: string }>(c, {
     maxBytes: 16 * 1024,
     maxDepth: 4,
@@ -409,7 +408,6 @@ Respond in JSON:
 
 ai.post('/brief', async (c) => {
   const db = c.env.BRIEFINGS_DB;
-  const _kv = c.env.KV_CACHE;
 
   const body = await c.req.json<{ topic?: string; hours?: number }>();
 

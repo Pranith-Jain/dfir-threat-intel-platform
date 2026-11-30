@@ -47,7 +47,8 @@ repo's footguns so you don't rediscover them.
   early; `2` is Monday), `*/30 * * * *` feed/social drip).
 - **Free-plan limits.** 50 subrequests per invocation (KV + Cache-API both count); the
   IOC fan-out must use one batched `primeBatch` + one `flushBatch`. Briefing self-heal
-  runs its own `20 * * * *` cron, one build per invocation.
+  rides the `0 * * * *` hourly tick (`worker/scheduled.ts`), one build per invocation —
+  the free-plan account is already at the 5-cron limit.
 - **abuse.ch feeds go through one helper.** Upstream retired every anonymous
   bulk export on 2026-10-21 (all legacy `downloads/…`/`export/…` URLs 410).
   All URLs, auth headers and the ThreatFox JSON `get_iocs` POST are built in
@@ -77,10 +78,11 @@ repo's footguns so you don't rediscover them.
   deploying.
 - **MCP server** (`worker/mcp-server.ts`, `/api/mcp`) is mirrored to the standalone repo
   `dfir-mcp-server` via branch + PR.
-- **19 generators are manual-only** — no npm script, no workflow reference. Their output is
+- **18 generators are manual-only** — no npm script, no workflow reference. Their output is
   still live and served from `public/data/`, so editing generated JSON by hand works but the
   next run silently reverts it. See the inventory below before hand-editing anything under
-  `public/data/`.
+  `public/data/`. `build-actor-kb`, `generate-mitre-matrix` and `build-attack-index` are
+  workflow-driven (`attack-sync.yml`), not manual.
 
 ## Daily Briefs — agentic-ai-daily-reports.netlify.app (6 feeds)
 
@@ -143,7 +145,7 @@ group reads curated input that _is_ committed, so they are offline and determini
 | `build-reports-manifest.mjs`                         | inlined in the script                                           | `public/data/reports/`                    |
 | `build-osint-manifest.mjs`                           | inlined in the script                                           | `public/data/osint/`                      |
 | `build-threat-monitor.mjs`                           | `src/data/threat-monitor/`                                      | `public/data/threat-monitor/`             |
-| `build-actor-kb.mjs`                                 | `src/data/dfir/`                                                | `src/data/dfir/actor-kb.ts`               |
+| `build-actor-kb.mjs`                                 | `src/data/dfir/`                                                | `public/data/actor-kb.json`               |
 | `generate-mitre-matrix.mjs`                          | MITRE STIX (**network**)                                        | `src/data/dfir/mitre-matrix.ts`           |
 | `generate-osint-countries.mjs`                       | (**network**)                                                   | `src/data/threatintel/osint-countries.ts` |
 | `fetch-powershell-analyzer.mjs`                      | (**network**)                                                   | `src/lib/dfir/powershell-analyzer.ts`     |
@@ -160,10 +162,10 @@ build. And `build-tools-manifest.mjs` is simultaneously source-of-truth and outp
 edits the file it reads.
 
 **Parked, not dead.** `scripts/codegen.mjs` (`npm run codegen`) is functional but cannot
-succeed: `api/src/lib/openapi.ts` builds a full spec that no route mounts, so the fetch
-returns 401. `src/lib/api-types.ts` does not exist and nothing imports it. Mounting
-`/api/v1/openapi.json` re-enables it — but that route enumerates the whole API surface, so
-treat exposing it as a deliberate decision.
+succeed in CI: `/api/v1/openapi.json` IS mounted (`api/src/routes/health.ts`), but the route
+is key-gated and codegen fetches it without a key, so it sees 401. `src/lib/api-types.ts`
+does not exist and nothing imports it. Treat generating types from that spec as a deliberate
+decision — it enumerates the whole API surface.
 
 ## Runtime loop engine
 
@@ -558,8 +560,9 @@ Two replicated verticals added 2026-10-17, plus live integrations:
 **Live integration also**: `api/src/lib/ctiwatch.ts` (pre-existing CVE client
 for the digest) reused; `offseq-radar` RSS entry already in `src/data/rssFeeds.ts`.
 
-**Both verticals ride** `.github/workflows/threat-intel-sync.yml` (sync + build
-steps added) and regenerate `public/mcp-manifest.json` (now 470 tools).
+**CTIWatch rides** `.github/workflows/threat-intel-sync.yml`; OffSeq has its own active
+30-minute `.github/workflows/offseq-sync.yml`. Both regenerate `public/mcp-manifest.json`
+(now 470 tools).
 
 ## Content-generation system (/admin)
 

@@ -38,6 +38,11 @@ criteria to force success** — if stuck, the loop says to stop and report block
 | [Rebase Before Deploy](rebase-before-deploy.md)             | Right before deploying                             | Branch is on latest `origin/main` + `build:check` green                                 |
 | [PCMedicalist Sync](pcmedicalist-sync.md)                   | After adding a PCMedicalist feed digest/surface    | Slim manifest built, latest digest has posts + 9+ layers, deep-dive smoke returns items |
 | [CTI Verticals Sync](cti-verticals-sync.md)                 | After editing a bookmark-gap build script          | All 8 manifests meet count floors with <20% fetch failures                              |
+| [AI Security Sync](ai-security-sync.md)                     | Rebuilding `public/data/ai-security/`              | Non-zero matrix tools + incidents, `escape-parity.json` has `checkedAt`                 |
+| [AI Threat Actors Sync](ai-threats-sync.md)                 | Rebuilding `public/data/ai-threats/`               | Non-zero index count, per-slug bodies exist, all 3 `tsc` projects clean                 |
+| [ETDA Actors Sync](etda-actors-sync.md)                     | APT actor DB older than 7 days                     | Rebuilt APT index counts verified, both `tsc` projects clean                            |
+| [Feed Curation Re-audit](feed-curation-re-audit.md)         | IOC feed rot audit / registry update               | 0 unhealthy registered feeds, observed row counts match the audit                       |
+| [Threat Intel Sync](threat-intel-sync.md)                   | Rebuilding `public/data/threat-intel/`             | Non-zero CVE/IOC/KEV counts, sector briefs and KEV body present                         |
 
 Each repo-specific template above encodes a documented operational lesson for this repo,
 so the agent inherits the footguns (dual-worker deploy, silent provider rot, sandbox-only

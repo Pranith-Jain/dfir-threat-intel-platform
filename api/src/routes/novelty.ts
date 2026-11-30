@@ -3,6 +3,7 @@ import type { Env } from '../env';
 import { logError } from '../lib/logger';
 import { badRequest, internalError } from '../lib/api-error';
 import { safeNullLog } from '../lib/safe-catch';
+import { NOVELTY_BATCH_MAX } from '../lib/validation-schemas';
 
 /**
  * Simple novelty detection — checks if a text/IOC/entity has been seen before
@@ -127,6 +128,10 @@ export async function noveltyBatchHandler(c: Context<{ Bindings: Env }>): Promis
     const body = await c.req.json<{ texts: string[]; mark_seen?: boolean }>();
     if (!Array.isArray(body.texts) || body.texts.length === 0) {
       return badRequest(c, 'texts[] required');
+    }
+    // Defence in depth for direct handler calls: the schema caps this too.
+    if (body.texts.length > NOVELTY_BATCH_MAX) {
+      return badRequest(c, `max ${NOVELTY_BATCH_MAX} texts per request`);
     }
     const results = await Promise.all(body.texts.map((t) => checkNovelty(c.env, t, body.mark_seen ?? false)));
     return c.json({ results });

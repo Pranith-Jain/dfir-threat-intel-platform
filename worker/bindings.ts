@@ -115,6 +115,13 @@ export function logStartupValidation(env: Record<string, unknown>): {
   ok: boolean;
   missing: BindingStatus[];
 } {
+  const result = validateRequiredBindings(env);
+  // This runs on every request. Both warnings must share the debounce — a
+  // misconfigured ALLOW_DEV_ORIGINS used to emit an error on EVERY request
+  // even when the binding-validation warning below was throttled.
+  if (Date.now() - lastValidatedAt < VALIDATE_DEBOUNCE_MS) return result;
+  lastValidatedAt = Date.now();
+
   // Fail-loud config guard: ALLOW_DEV_ORIGINS=true widens the CSRF guard AND
   // the auth same-origin bypass to localhost origins. Harmless in dev, a
   // request-forgery hole in production.
@@ -128,10 +135,7 @@ export function logStartupValidation(env: Record<string, unknown>): {
       })
     );
   }
-  const result = validateRequiredBindings(env);
   if (result.ok) return result;
-  if (Date.now() - lastValidatedAt < VALIDATE_DEBOUNCE_MS) return result;
-  lastValidatedAt = Date.now();
   console.error(
     JSON.stringify({
       level: 'error',

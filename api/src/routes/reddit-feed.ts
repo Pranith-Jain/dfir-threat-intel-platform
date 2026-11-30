@@ -9,10 +9,10 @@ import { logError } from '../lib/logger';
  * Reddit blocks Cloudflare Workers IP ranges at the network level, so the
  * Worker NEVER fetches Reddit directly. A GitHub Action cron
  * (scripts/fetch-reddit-feed.mjs, every 30 min) fetches each subreddit's RSS
- * from a non-blocked runner, builds the feed, and commits it to the main
- * branch at public/data/reddit-feed.json. The handler reads that file from the
- * ASSETS binding (bundled with the Worker on deploy), so there is zero
- * external network dependency at runtime.
+ * from a non-blocked runner and publishes the feed to the orphan
+ * `reddit-feed-data` branch. The committed `public/data/reddit-feed.json` is a
+ * deploy-bundled fallback snapshot; this handler reads both and serves the
+ * fresher generated_at, so runtime has no Reddit egress.
  *
  * Consumed by /threatintel/reddit and /threatintel/social/reddit.
  */

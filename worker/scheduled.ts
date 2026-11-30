@@ -711,10 +711,10 @@ export async function executeCronJob(
           //
           // Fix: when the daily heal actually rebuilds (live fan-out), set
           // `dailyHealRan` and SKIP warmIntelBundles + runFullCollection in
-          // this invocation. Both have their own cadence (intel-bundle-warm
-          // is also on a dedicated `7 * * * *` cron; CTI collector catches
-          // up next hour) so skipping one hourly tick loses no data, but it
-          // keeps the daily heal's fan-out inside the 50-subrequest budget.
+          // this invocation. Both are budget-gated inside the hourly tick
+          // (CTI collector catches up next hour) so skipping one loses no
+          // data, but it keeps the daily heal's fan-out inside the
+          // 50-subrequest budget. The account is at the 5-cron free limit.
           // The weekly heal short-circuits via the D1 rollup (≈0 subrequests)
           // so it never trips this guard.
           //
@@ -1023,8 +1023,8 @@ export async function executeCronJob(
           // intel-bundle-warm is subrequest-heavy (up to 35). The budget
           // planner above admits it only when the tick can afford it (the
           // daily briefing heal fan-out and phishing-scan hours defer it).
-          // It also has its own dedicated `7 * * * *` cron, so skipping one
-          // hourly tick loses no data — it catches up next hour.
+          // It is budget-gated within the hourly tick, so skipping one loses
+          // no data — it catches up next hour.
           if (runBundles) {
             fireAndForget.push(
               warmIntelBundles(env as unknown as ApiEnv)

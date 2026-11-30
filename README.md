@@ -214,7 +214,7 @@ Engineered for the **Cloudflare Workers free tier**:
 | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | [cti-platform](https://github.com/Pranith-Jain/cti-platform)                       | The threat-intel platform on its own — 30+ live CTI surfaces                      |
 | [DFIR-PLATFORM](https://github.com/Pranith-Jain/DFIR-PLATFORM)                     | Design notes & prototypes for the DFIR platform — shipped code lives in this repo |
-| [dfir-mcp-server](https://github.com/Pranith-Jain/dfir-mcp-server)                 | The 323-tool standalone MCP proxy of the platform API                             |
+| [dfir-mcp-server](https://github.com/Pranith-Jain/dfir-mcp-server)                 | The 470-tool standalone MCP proxy of the platform API                             |
 | [dfir-cli](https://github.com/Pranith-Jain/dfir-cli)                               | Command-line DFIR toolkit — IOC extraction, encoding, file analysis, PE triage    |
 | [cti-cli](https://github.com/Pranith-Jain/cti-cli)                                 | Command-line threat intelligence — AI copilot, IOC checker, 13+ feeds             |
 | [dfir-threat-intel-agent](https://github.com/Pranith-Jain/dfir-threat-intel-agent) | Autonomous DFIR investigator agent — multi-step LLM-powered tool-calling          |
