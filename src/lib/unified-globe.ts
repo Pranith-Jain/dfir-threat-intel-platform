@@ -62,6 +62,8 @@ export interface UnifiedEvent {
   kind?: string;
   cves: string[];
   facts: UnifiedFact[];
+  /** All attributed source links, with the chosen primary one first. */
+  sourceLinks?: Array<{ label: string; url: string; primary?: boolean }>;
   kev?: boolean;
   trending?: boolean;
   /** How many distinct surfaces reported this event after dedupe. */
@@ -120,7 +122,9 @@ export interface CyberViewLike {
   lng: number;
   tags?: string[];
   cves?: string[];
-  sources?: Array<{ name?: string; url?: string }>;
+  sources?: Array<{ name?: string; url?: string; published?: string }>;
+  source_tier?: string;
+  validation?: { state?: string; note?: string };
   first_seen?: string;
   updated_at?: string;
 }
@@ -271,12 +275,39 @@ const CV_CATEGORY: Record<string, UnifiedCategory> = {
   report: 'report',
 };
 
+/**
+ * Pick the source that actually supports the incident. The upstream mirror
+ * lists every publisher it read, but the first row is not always primary:
+ * validation.note names the primary publisher in many records. Organisation
+ * self-statements win, then a publisher named in the validation note, then
+ * the first URL. Never invent a source for an event with no links.
+ */
+export function pickPrimarySource(e: CyberViewLike): { name: string; url: string } | null {
+  const links = (e.sources ?? []).filter((s) => s?.url && s.url.startsWith('http'));
+  if (!links.length) return null;
+  const note = String(e.validation?.note ?? '').toLowerCase();
+  const org = String(e.org ?? '').toLowerCase();
+  const scored = links.map((s, i) => {
+    const name = String(s.name ?? '');
+    const lower = name.toLowerCase();
+    let score = 0;
+    if (org && (lower.includes(org) || org.includes(lower.split(/[:(]/)[0]!.trim()))) score += 4;
+    if (e.source_tier === 'primary' && lower.includes('official')) score += 2;
+    if (note && lower.length > 3 && note.includes(lower.slice(0, 18))) score += 2;
+    if (lower.includes('advisory') || lower.includes('press release') || lower.includes('notice')) score += 1;
+    return { name: name || 'Source', url: s.url!, score, i };
+  });
+  scored.sort((a, b) => b.score - a.score || a.i - b.i);
+  return { name: scored[0]!.name, url: scored[0]!.url };
+}
+
 export function fromCyberView(events: CyberViewLike[]): UnifiedEvent[] {
   return (Array.isArray(events) ? events : [])
     .filter((e) => e && geo(e.lat, e.lng))
     .map((e) => {
-      const url = e.sources?.find((s) => s?.url)?.url;
-      const source = e.sources?.find((s) => s?.url)?.name || 'CyberView (factual mirror)';
+      const primary = pickPrimarySource(e);
+      const url = primary?.url;
+      const source = primary?.name || 'CyberView (factual mirror)';
       const detail = [e.category, e.org, e.sector, e.country || e.place, e.status].filter(Boolean).join(' · ');
       const cves = [...new Set([...(e.cves ?? []), ...cvesFrom(String(e.title ?? ''))])].map((v) => v.toUpperCase());
       return {
@@ -308,7 +339,13 @@ export function fromCyberView(events: CyberViewLike[]): UnifiedEvent[] {
           ...(e.place ? [{ label: 'Place', value: e.place }] : []),
           ...(cves.length ? [{ label: 'CVEs', value: cves.slice(0, 5).join(', ') }] : []),
           ...(e.tags?.length ? [{ label: 'Tags', value: e.tags.slice(0, 5).join(', ') }] : []),
+          ...(e.source_tier ? [{ label: 'Source tier', value: e.source_tier }] : []),
+          ...(e.validation?.state ? [{ label: 'Validation', value: e.validation.state }] : []),
+          ...((e.sources?.length ?? 0) > 1 ? [{ label: 'Sources read', value: String(e.sources!.length) }] : []),
         ],
+        sourceLinks: (e.sources ?? [])
+          .filter((s) => s?.url && s.url.startsWith('http'))
+          .map((s) => ({ label: s.name || 'Source', url: s.url!, primary: s.url === url })),
         corroborated: 1,
       };
     });
@@ -343,6 +380,9 @@ export function mergeUnified(...lists: UnifiedEvent[][]): UnifiedEvent[] {
         ...winner,
         corroborated: Math.max(winner.corroborated, other.corroborated) + 1,
         cves: [...new Set([...winner.cves, ...other.cves])],
+        sourceLinks: [
+          ...new Map([...(winner.sourceLinks ?? []), ...(other.sourceLinks ?? [])].map((s) => [s.url, s])).values(),
+        ],
         facts: [...winner.facts, { label: 'Also seen in', value: other.source }],
         kev: winner.kev || other.kev,
         trending: winner.trending || other.trending,

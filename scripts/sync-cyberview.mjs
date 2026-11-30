@@ -93,7 +93,7 @@ function previous() {
 async function main() {
   const [mainSha, dataSha] = await Promise.all([branchSha('main'), branchSha('data')]);
   const prev = previous();
-  if (!FORCE && mainSha && dataSha && prev?.upstream?.mainSha === mainSha && prev?.upstream?.dataSha === dataSha && existsSync(join(OUT, 'data', 'bundle.json'))) {
+  if (!FORCE && mainSha && dataSha && prev?.upstream?.mainSha === mainSha && prev?.upstream?.dataSha === dataSha && existsSync(join(OUT, 'data', 'bundle.json')) && existsSync(join(OUT, 'data', 'docs.json'))) {
     console.log(`  ✓ upstream unchanged (main ${mainSha.slice(0, 7)}, data ${dataSha.slice(0, 7)}) — skipping sync\n`);
     return;
   }
@@ -193,6 +193,48 @@ async function main() {
   try {
     const bundle = JSON.parse(readFileSync(join(OUT, 'data', 'bundle.json'), 'utf8'));
     const index = JSON.parse(readFileSync(join(OUT, 'data', 'archive', 'index.json'), 'utf8'));
+    // Compact side-car for the unified globe. The 3 MB bundle already ships,
+    // but the brief/insight panels should not force a second large download.
+    // Structured fields + short factual guidance only; long upstream prose
+    // bodies (pattern narratives, ripple paragraphs) are deliberately omitted.
+    const docs = bundle.docs ?? {};
+    const compactDocs = {
+      builtAt: bundle.built_at ?? null,
+      brief: docs['brief/latest'] ? {
+        generatedAt: docs['brief/latest'].generated_at,
+        date: docs['brief/latest'].date,
+        headline: docs['brief/latest'].headline,
+        plainSummary: docs['brief/latest'].plain_summary,
+        items: (docs['brief/latest'].items ?? []).map((i) => ({
+          title: i.title, why: i.why, action: i.action, eventId: i.event_id,
+        })),
+      } : null,
+      insights: docs['analysis/latest'] ? {
+        generatedAt: docs['analysis/latest'].generated_at,
+        summary: docs['analysis/latest'].summary,
+        patterns: (docs['analysis/latest'].patterns ?? []).map((p) => ({
+          id: p.id, title: p.title, kind: p.kind, confidence: p.confidence,
+          caveat: p.caveat, eventIds: p.event_ids ?? [], chain: p.chain ?? [],
+        })),
+        ripples: (docs['analysis/ripples']?.items ?? []).map((r) => ({
+          eventId: r.event_id, basis: r.basis,
+          watchFor: r.watch_for ?? [], whoShouldCare: r.who_should_care ?? [],
+        })),
+      } : null,
+      wire: docs['wire/latest'] ? {
+        builtAt: docs['wire/latest'].built_at,
+        items: (docs['wire/latest'].items ?? []).slice(0, 30).map((i) => ({
+          id: i.id, title: i.title, url: i.url, at: i.at, publishers: i.publishers,
+          sources: i.sources ?? [], exploited: !!i.exploited,
+        })),
+      } : null,
+      kev: (bundle.kev ?? []).map((k) => ({
+        cve: k.cve ?? k.id, name: k.name, added: k.added, due: k.due,
+        cvss: k.cvss, epss: k.epss, ransomware: !!k.ransomware,
+        product: k.product, vendor: k.affected?.[0]?.vendor ?? null,
+      })),
+    };
+    writeFileSync(join(OUT, 'data', 'docs.json'), `${JSON.stringify(compactDocs)}\n`);
     stats = {
       events: bundle.events?.length ?? 0,
       kev: bundle.kev?.length ?? 0,
