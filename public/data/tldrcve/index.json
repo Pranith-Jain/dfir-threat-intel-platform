@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T12:45:37.267Z",
+  "generatedAt": "2026-11-30T23:34:47.753Z",
   "upstream": {
     "site": "https://tldrcve.com",
     "list": "https://tldrcve.com/cves/",
@@ -8,12 +8,12 @@
     "scale": "https://tldrcve.com/how-we-rate/"
   },
   "stats": {
-    "cves": 50,
-    "details": 50,
-    "versions": 48,
+    "cves": 53,
+    "details": 53,
+    "versions": 51,
     "byVerdict": {
       "Patch now": 22,
-      "Patch now if…": 24,
+      "Patch now if…": 27,
       "Next cycle": 4
     }
   },
@@ -43,8 +43,8 @@
     {
       "slug": "php2shell",
       "name": "PHP2Shell",
-      "meta": "PHP · CVE-2026-109618, CVE-2026-109619",
-      "line": "Exploited in the wild. In CISA KEV.",
+      "meta": "PHP (PAN-OS +1 more) · CVE-2026-109618, CVE-2026-109619",
+      "line": "Exploited on web servers and firewalls. In CISA KEV.",
       "verdict": "Patch now",
       "scareLevel": 3.9,
       "meterLabel": "Drop everything",
@@ -52,10 +52,10 @@
       "url": "https://tldrcve.com/php2shell/",
       "detail": {
         "slug": "php2shell",
-        "kicker": "PHP · CVE-2026-109618 · CVE-2026-109619",
+        "kicker": "PHP (PAN-OS, Check Point Gateways) · CVE-2026-109618 · CVE-2026-109619",
         "name": "PHP2Shell",
         "verdict": "Patch now",
-        "verdictHint": "Exploited in the wild. In CISA KEV.",
+        "verdictHint": "Exploited on web servers and firewalls. In CISA KEV.",
         "summary": "",
         "meterLabel": "Drop everything",
         "meterHint": "Attackers are already on it. Patch now.",
@@ -80,9 +80,9 @@
         "affected": [
           {
             "num": "1",
-            "title": "PHP older than 8.2.35 / 8.3.36 / 8.4.27 / 8.5.12",
+            "title": "The PHP serving the web is unpatched",
             "hint": "command",
-            "body": "Or any end-of-life branch (8.1 and older), or patched but workers not restarted since. Check the runtime that serves the web, not just the CLI. Distros may backport the fix without changing the version number. 1,5 php -v php-fpm -v",
+            "body": "Every PHP older than 8.2.35 / 8.3.36 / 8.4.27 / 8.5.12 is affected, including end-of-life branches (8.1 and older). A patched PHP stays vulnerable until its workers restart. Check the runtime that serves the web, not just the CLI. Distros may backport the fix without changing the version number. Firewalls bundle their own PHP: Palo Alto PAN-OS is affected until you install the hotfix for your release (older, unsupported releases get none). Check Point Security Gateways from R80 to R82.20 are affected until they have the PHP2Shell hotfix (23 Oct) or the November Jumbo Hotfix, and Check Point lists Spark firewalls R77.20.x, R80.20.x, R81.10.x and R82.00.x too, pointing to sk1000302. 1,5,14,16 php -v php-fpm -v",
             "code": [
               "php -v php-fpm -v"
             ]
@@ -90,11 +90,9 @@
           {
             "num": "2",
             "title": "PHP serves web requests",
-            "hint": "command",
-            "body": "Via mod_php, PHP-FPM, php-cgi, FrankenPHP or LiteSpeed. Full exploitation has been shown on Apache mod_php, and for CVE-2026-109619 also on PHP-FPM. Command-line-only use isn't in scope. 1,2,3 apachectl -M | grep php",
-            "code": [
-              "apachectl -M | grep php"
-            ]
+            "hint": null,
+            "body": "This includes mod_php, PHP-FPM, php-cgi, FrankenPHP and LiteSpeed. Full exploitation has been shown on Apache mod_php, and for CVE-2026-109619 also on PHP-FPM. Command-line-only use isn't in scope. On PAN-OS it's the management web interface (web UI and XML API), including a dataplane interface with a management profile; GlobalProtect and Captive Portal aren't affected. On Check Point Security Gateways it's the Mobile Access Portal; for Spark, Check Point only says firewall web interfaces. 1,2,3,14,16",
+            "code": []
           }
         ],
         "actions": [
@@ -107,6 +105,13 @@
           },
           {
             "num": "2",
+            "title": "Patch Palo Alto and Check Point firewalls",
+            "hint": null,
+            "body": "PAN-OS: install the hotfix for your release from Palo Alto's advisory (for example 12.2.4-h1, 12.1.10-h3, 11.2.16-h1, 11.1.16-h4 or 10.2.18-h13); unsupported releases get none. Restrict the management interface to trusted internal addresses: the attacks Palo Alto describes targeted interfaces exposed to the internet. Later hotfixes (such as 12.2.4-h3 or 11.2.16-h3) also fix Fragnesia (CVE-2026-46300), the Linux root bug attackers chained with PHP2Shell; if your management interface is reachable from the internet, Palo Alto says to take them now. Check Point: install the November Jumbo Hotfix on all gateways and management servers, internet-facing Mobile Access gateways first. It also fixes CVE-2026-123039, the root bug used after PHP2Shell. Check Point's indicators include PHP session files containing upload_progress_pwn and a process named like CPconfigdaemon . 14,15,16,17,18",
+            "code": []
+          },
+          {
+            "num": "3",
             "title": "Can't update yet? Change these settings",
             "hint": "command",
             "body": "Not a full fix, per PHP. Set them in php.ini or the FPM pool config, not with ini_set() , then restart. On PHP 8.5 also set fatal_error_backtraces = 0 . Keep a container or cgroup memory limit, because memory_limit = -1 removes PHP's own cap. 1,2,3 session.upload_progress.enabled = 0 memory_limit = -1",
@@ -180,9 +185,38 @@
             "url": "https://github.com/php/php-src/security/advisories/GHSA-2fjv-p558-g82m",
             "title": "PHP GHSA-2fjv: CVE-2026-129182, fatal-error backtrace refilled after shutdown",
             "date": "19 Nov"
+          },
+          {
+            "url": "https://security.paloaltonetworks.com/CVE-2026-109618",
+            "title": "Palo Alto Networks: CVE-2026-109618 advisory, PAN-OS management interface affected and attacked, fixed hotfixes",
+            "date": "21 Oct"
+          },
+          {
+            "url": "https://security.paloaltonetworks.com/PAN-SA-2026-0015",
+            "title": "Palo Alto Networks PAN-SA-2026-0015: Fragnesia fixed in PAN-OS, exploited only after PHP2Shell",
+            "date": "25 Nov"
+          },
+          {
+            "url": "https://blog.checkpoint.com/security/security-advisory-active-exploitation-of-php2shell-and-local-privilege-escalation/",
+            "title": "Check Point: active exploitation of PHP2Shell and CVE-2026-123039 on Security Gateways, affected versions, indicators",
+            "date": "12 Nov"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA KEV catalog: Fragnesia (CVE-2026-46300) added 28 Oct, can be chained with PHP2Shell; CVE-2026-123039 added 13 Nov",
+            "date": null
+          },
+          {
+            "url": "https://web.archive.org/web/20261027171028/https://security.paloaltonetworks.com/CVE-2026-109618",
+            "title": "Palo Alto Networks: CVE-2026-109618 advisory as archived 27 Oct 2026, \"Very limited exploitation has been observed\"",
+            "date": "27 Oct"
           }
         ],
         "changes": [
+          {
+            "date": "2026-11-30",
+            "text": "Added Palo Alto PAN-OS and Check Point gateways: both bundle PHP and report attacks on their web interfaces. The page should have said so since 21 Oct (PAN-OS affected; attacks reported from 27 Oct) and 12 Nov. Added their fixes, Check Point's indicators, and Fragnesia (CVE-2026-46300), the Linux root bug CISA says can be chained with PHP2Shell. \"Are you affected?\" is reworded so each item is one condition."
+          },
           {
             "date": "2026-11-24",
             "text": "Corrected the count of Critical PHP advisories on 19 Nov (seven)."
@@ -880,7 +914,7 @@
     {
       "slug": "brotli",
       "name": "Brotli decoder RCE",
-      "meta": "Brotli (Node.js +3 more) · CVE-2026-111497",
+      "meta": "Brotli (Node.js +4 more) · CVE-2026-111497",
       "line": "In Node.js, .NET, Envoy, Python. In CISA KEV.",
       "verdict": "Patch now",
       "scareLevel": 3.5,
@@ -889,7 +923,7 @@
       "url": "https://tldrcve.com/brotli/",
       "detail": {
         "slug": "brotli",
-        "kicker": "Brotli (Node.js, .NET, Envoy, Python) · CVE-2026-111497 · aka Node2Shell, HTTP2Shell",
+        "kicker": "Brotli (Node.js, .NET, Envoy, Python, ClickHouse) · CVE-2026-111497 · aka Node2Shell, HTTP2Shell",
         "name": "Brotli decoder RCE",
         "verdict": "Patch now",
         "verdictHint": "In Node.js, .NET, Envoy, Python. In CISA KEV.",
@@ -915,7 +949,7 @@
             "num": "1",
             "title": "A vulnerable Brotli copy",
             "hint": "command",
-            "body": "Brotli 1.0.3–1.2.0 (except the patched 1.0.10 and 1.1.1), Node.js below 22.23.4 / 24.22.1 / 26.12.1 (including 20, 23 and 25, which get no fix), .NET 8/9/10, Envoy/Istio, or Python Brotli / brotlicffi below the fix, and PHP for Windows before the 26 Oct rebuilds. On RHEL, Node 22, Node 24 on RHEL 10 and .NET 9/10/11 use the system libbrotli, so update that package too; Node 24 on RHEL 8/9 and .NET 8 bundle their own copy. .NET Framework, Java's own decoder and pure-JS/Rust ports use other code and aren't affected; Java JNI wrappers, PHP and Ruby extensions and Go cgo bindings around the C library are. process.versions.brotli only shows Node's bundled copy, so check node -v . 2,5,8,9,10,18 node -v pip show Brotli brotlicffi dpkg -l | grep -i brotli",
+            "body": "Brotli 1.0.3–1.2.0 (except the patched 1.0.10 and 1.1.1), Node.js below 22.23.4 / 24.22.1 / 26.12.1 (including 20, 23 and 25, which get no fix), .NET 8/9/10, Envoy/Istio, or Python Brotli / brotlicffi below the fix, PHP for Windows before the 26 Oct rebuilds, and ClickHouse before 26.10.3.7, 26.9.27.3, 26.8.36.3 or 26.3.62.3. Lines ClickHouse no longer supports, such as 26.4 to 26.7 (which bundle Brotli 1.0.9), get no fix. On RHEL, Node 22, Node 24 on RHEL 10 and .NET 9/10/11 use the system libbrotli, so update that package too; Node 24 on RHEL 8/9 and .NET 8 bundle their own copy. .NET Framework, Java's own decoder and pure-JS/Rust ports use other code and aren't affected; Java JNI wrappers, PHP and Ruby extensions and Go cgo bindings around the C library are. process.versions.brotli only shows Node's bundled copy, so check node -v . 2,5,8,9,10,18,20,21,22,23,24,25,26,27 node -v pip show Brotli brotlicffi dpkg -l | grep -i brotli",
             "code": [
               "node -v pip show Brotli brotlicffi dpkg -l | grep -i brotli"
             ]
@@ -924,7 +958,7 @@
             "num": "2",
             "title": "You decompress outside Brotli data",
             "hint": null,
-            "body": "Node's fetch() or zlib Brotli APIs, Express 5 request bodies, Python requests/urllib3/aiohttp with a Brotli package installed, .NET HttpClient auto-decompression, ASP.NET Core request decompression or BrotliStream/BrotliDecoder (off by default), PHP's cURL with auto-decompression, or Envoy/Istio with the Brotli decompressor turned on. A bare node:http server doesn't decompress. 2,5,9,10",
+            "body": "Node's fetch() or zlib Brotli APIs, Express 5 request bodies, Python requests/urllib3/aiohttp with a Brotli package installed, .NET HttpClient auto-decompression, ASP.NET Core request decompression or BrotliStream/BrotliDecoder (off by default), PHP's cURL with auto-decompression, Envoy/Istio with the Brotli decompressor turned on, or ClickHouse reading Content-Encoding: br HTTP requests, .br files or Brotli-compressed Parquet. A bare node:http server doesn't decompress. 2,5,9,10,20",
             "code": []
           }
         ],
@@ -933,7 +967,7 @@
             "num": "1",
             "title": "Update the runtime",
             "hint": null,
-            "body": "Install the latest safe version for your line (listed below); it also fixes later bugs. Node.js 20, 23 and 25 get no fix, and .NET 8 and 9 reached end of life on 10 Nov 2026. Also: PHP for Windows 8.5.12-1 / 8.4.27-1 / 8.3.36-1 / 8.2.35-1, and Brotli itself 1.0.10 / 1.1.1 / 1.2.1. 1,2,5,6,7,10,13,14 Latest safe versions checked 22 Nov Node.js → 26 26.13.1 24 24.22.3 22 22.23.5 Node.js 20, 23 and 25 get no fix: move to a supported line.",
+            "body": "Install the latest safe version for your line (listed below); it also fixes later bugs. Node.js 20, 23 and 25 get no fix, and .NET 8 and 9 reached end of life on 10 Nov 2026. Also: PHP for Windows 8.5.12-1 / 8.4.27-1 / 8.3.36-1 / 8.2.35-1, Brotli itself 1.0.10 / 1.1.1 / 1.2.1, and ClickHouse 26.10.3.7 / 26.9.27.3 / 26.8.36.3 / 26.3.62.3 or later on the same line, or any 26.11; on other ClickHouse lines, move to a supported one. 1,2,5,6,7,10,13,14,20,21,22,23,24,25 Latest safe versions checked 22 Nov Node.js → 26 26.13.1 24 24.22.3 22 22.23.5 Node.js 20, 23 and 25 get no fix: move to a supported line.",
             "code": []
           },
           {
@@ -1046,9 +1080,53 @@
             "url": "https://ellio.tech/en/blog/node2shell-cve-2026-111497-rce-on-stock-nodejs-builds",
             "title": "ELLIO: public exploit gets a shell on official, unmodified Node.js builds; exploit traffic seen",
             "date": "26 Oct"
+          },
+          {
+            "url": "https://github.com/ClickHouse/ClickHouse/pull/127419",
+            "title": "ClickHouse pull request #127419: bundled Brotli to 1.2.1, reachable through Content-Encoding: br, .br files and Parquet; in 26.11 from its first release, backported to 26.10, 26.9, 26.8 and 26.3",
+            "date": "25 Oct"
+          },
+          {
+            "url": "https://github.com/ClickHouse/ClickHouse/compare/v26.10.2.103-stable...v26.10.3.7-stable",
+            "title": "GitHub: ClickHouse 26.10.2.103 to 26.10.3.7, which moves the bundled Brotli to 1.2.1",
+            "date": null
+          },
+          {
+            "url": "https://github.com/ClickHouse/ClickHouse/compare/v26.9.25.15-stable...v26.9.27.3-stable",
+            "title": "GitHub: ClickHouse 26.9.25.15 to 26.9.27.3, which moves the bundled Brotli to 1.2.1",
+            "date": null
+          },
+          {
+            "url": "https://github.com/ClickHouse/ClickHouse/compare/v26.8.34.13-lts...v26.8.36.3-lts",
+            "title": "GitHub: ClickHouse 26.8.34.13 to 26.8.36.3, which moves the bundled Brotli to 1.2.1",
+            "date": null
+          },
+          {
+            "url": "https://github.com/ClickHouse/ClickHouse/compare/v26.3.60.2-lts...v26.3.62.3-lts",
+            "title": "GitHub: ClickHouse 26.3.60.2 to 26.3.62.3, which moves the bundled Brotli to 1.2.1",
+            "date": null
+          },
+          {
+            "url": "https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md",
+            "title": "ClickHouse SECURITY.md: versions supported with security updates (26.11, 26.10, 26.9, 26.8, 26.3)",
+            "date": null
+          },
+          {
+            "url": "https://github.com/ClickHouse/ClickHouse/tree/v26.7.37.6-stable/contrib",
+            "title": "GitHub: ClickHouse 26.7.37.6, an unsupported line, bundles Brotli from ClickHouse's fork at d224526",
+            "date": null
+          },
+          {
+            "url": "https://raw.githubusercontent.com/ClickHouse/brotli/d224526f8fa736f24b2339e6f421a142de6586c8/c/common/version.h",
+            "title": "ClickHouse's Brotli fork at d224526: version 1.0.9",
+            "date": null
           }
         ],
         "changes": [
+          {
+            "date": "2026-11-30",
+            "text": "Added ClickHouse: it bundles Brotli and reads Brotli-compressed requests, files and Parquet. The fixed Brotli 1.2.1 is in every 26.11 release and in 26.10.3.7, 26.9.27.3, 26.8.36.3 and 26.3.62.3. Unsupported lines such as 26.4 to 26.7 still bundle Brotli 1.0.9 and get no fix."
+          },
           {
             "date": "2026-11-24",
             "text": "Corrected: ELLIO reproduced the public exploit on official, unmodified Node.js builds and saw it in attacks, so it isn't limited to a weakened build. Java JNI wrappers around the C decoder are affected too. Added the GitHub advisory for the Python Brotli packages."
@@ -1115,7 +1193,7 @@
           },
           {
             "yes": true,
-            "text": "✓ On CISA's exploited list (fix by 28 Nov) 2"
+            "text": "✓ On CISA's exploited list (since 25 Nov) 2"
           }
         ],
         "affected": [
@@ -2057,7 +2135,7 @@
       "slug": "geoserver-chain",
       "name": "GeoServer chain",
       "meta": "GeoServer · 6 CVEs",
-      "line": "Public exploit, no login, default setup. Probes seen.",
+      "line": "Public exploit, no login, default setup. In CISA KEV.",
       "verdict": "Patch now",
       "scareLevel": 3.3,
       "meterLabel": "Drop everything",
@@ -2068,7 +2146,7 @@
         "kicker": "GeoServer · 6 CVEs",
         "name": "GeoServer chain",
         "verdict": "Patch now",
-        "verdictHint": "Public exploit, no login, default setup. Probes seen.",
+        "verdictHint": "Public exploit, no login, default setup. In CISA KEV.",
         "summary": "",
         "meterLabel": "Drop everything",
         "meterHint": "Attackers are already on it. Patch now.",
@@ -2086,8 +2164,8 @@
             "text": "✓ Attacks seen in the wild 12,13,14,11"
           },
           {
-            "yes": false,
-            "text": "Not on CISA's exploited list 16"
+            "yes": true,
+            "text": "✓ On CISA's exploited list (fix by 30 Nov) 16"
           }
         ],
         "affected": [
@@ -2207,8 +2285,8 @@
           },
           {
             "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-            "title": "CISA KEV catalog: not listed",
-            "date": null
+            "title": "CISA KEV catalog: CVE-2026-120705 and CVE-2026-129243 added 27 Nov 2026, due 30 Nov",
+            "date": "27 Nov"
           },
           {
             "url": "https://docs.geoserver.org/latest/en/user/webadmin/about/",
@@ -2232,6 +2310,10 @@
           }
         ],
         "changes": [
+          {
+            "date": "2026-11-29",
+            "text": "CISA added CVE-2026-120705 and CVE-2026-129243, the two bugs watchTowr saw used on its honeypots, to its exploited list (KEV) on 27 Nov."
+          },
           {
             "date": "2026-11-26",
             "text": "Published."
@@ -2574,7 +2656,7 @@
       "slug": "drupal-installer",
       "name": "Drupal installer",
       "meta": "Drupal core · CVE-2026-132165, CVE-2026-136716",
-      "line": "Both bugs exploited, no login. First in CISA KEV.",
+      "line": "Both bugs exploited, no login. Both in CISA KEV.",
       "verdict": "Patch now",
       "scareLevel": 3.2,
       "meterLabel": "Drop everything",
@@ -2585,7 +2667,7 @@
         "kicker": "Drupal core · CVE-2026-132165 · CVE-2026-136716",
         "name": "Drupal installer",
         "verdict": "Patch now",
-        "verdictHint": "Both bugs exploited, no login. First in CISA KEV.",
+        "verdictHint": "Both bugs exploited, no login. Both in CISA KEV.",
         "summary": "",
         "meterLabel": "Drop everything",
         "meterHint": "Attackers are already on it. Patch now.",
@@ -2664,7 +2746,7 @@
             "num": "4",
             "title": "Why it's Patch now",
             "hint": null,
-            "body": "Drupal rates the exploitable setups as uncommon ( TD:Uncommon ) but doesn't list them, and says the user interface doesn't show whether a site is in the vulnerable state, so you can't rule your site out. install.php stays reachable unless you block it, attacks on live sites are reported for both bugs, and the first is in CISA KEV. A related, older hole in the installer was already being probed: on 28 Oct 2025 someone on Drupal's issue 3455853 reported automated requests trying to exploit it. The workaround is one web server rule. 1,15,5,12,3,2",
+            "body": "Drupal rates the exploitable setups as uncommon ( TD:Uncommon ) but doesn't list them, and says the user interface doesn't show whether a site is in the vulnerable state, so you can't rule your site out. install.php stays reachable unless you block it, attacks on live sites are reported for both bugs, and both are in CISA KEV. A related, older hole in the installer was already being probed: on 28 Oct 2025 someone on Drupal's issue 3455853 reported automated requests trying to exploit it. The workaround is one web server rule. 1,15,5,12,3,2",
             "code": []
           }
         ],
@@ -2676,8 +2758,8 @@
           },
           {
             "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-            "title": "CISA KEV catalog: added 24 Nov 2026, due 27 Nov, forensic triage required",
-            "date": "24 Nov"
+            "title": "CISA KEV catalog: first bug added 24 Nov 2026 (due 27 Nov), second added 27 Nov (due 30 Nov), forensic triage required",
+            "date": "27 Nov"
           },
           {
             "url": "https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/securing-the-installer-installphp",
@@ -2772,6 +2854,10 @@
         ],
         "changes": [
           {
+            "date": "2026-11-29",
+            "text": "CISA added the second bug, CVE-2026-136716, to its exploited list (KEV) on 27 Nov, so both bugs are in KEV now."
+          },
+          {
             "date": "2026-11-26",
             "text": "Drupal's 18 Nov fix was incomplete: a second bug (CVE-2026-136716, SA-CORE-2026-019) is also exploited. The fix is now 11.4.14, 11.3.23 or 10.6.23 plus running update.php , after Drupal's checks for a takeover, which the update would disturb."
           },
@@ -2817,7 +2903,7 @@
           },
           {
             "yes": true,
-            "text": "✓ On CISA's exploited list (fix by 28 Nov) 2"
+            "text": "✓ On CISA's exploited list (since 25 Nov) 2"
           }
         ],
         "affected": [
@@ -3292,7 +3378,7 @@
             "num": "1",
             "title": "Upgrade to the newest on your line",
             "hint": null,
-            "body": "1.83.11 fixed this sandbox escape, but later releases had their own admin-takeover bugs. Use at least 1.106.9, 1.108.6 or 1.109.1 (listed below). These also cover the older LiteLLM KEV entries CVE-2026-42208 and CVE-2026-42271 (fixed 1.83.7) and CVE-2026-59822 (fixed 1.84.0). 3,11,12,16,14,15,10 Latest safe versions checked 28 Nov LiteLLM → 1.111 1.111.0 1.110 1.110.4 1.109 1.109.5 1.108 (LTS) 1.108.20 1.106 1.106.12 Releases older than 1.106 have no fix: move up.",
+            "body": "1.83.11 fixed this sandbox escape, but later releases had their own admin-takeover bugs. Use at least 1.106.9, 1.108.6 or 1.109.1 (listed below). These also cover the older LiteLLM KEV entries CVE-2026-42208 and CVE-2026-42271 (fixed 1.83.7) and CVE-2026-59822 (fixed 1.84.0). 3,11,12,16,14,15,10 Latest safe versions checked 29 Nov LiteLLM → 1.111 1.111.1 1.110 1.110.4 1.109 1.109.5 1.108 (LTS) 1.108.21 1.106 1.106.12 Releases older than 1.106 have no fix: move up.",
             "code": []
           },
           {
@@ -3555,6 +3641,155 @@
           }
         ],
         "url": "https://tldrcve.com/outlook-zero-day/"
+      }
+    },
+    {
+      "slug": "cacti-4http2root",
+      "name": "Cacti 4HTTP2ROOT",
+      "meta": "Cacti · No CVE yet",
+      "line": "Exploited. No login if guest access is turned on.",
+      "verdict": "Patch now if…",
+      "scareLevel": 2.9,
+      "meterLabel": "Check today",
+      "disclosed": "2026-11-26",
+      "url": "https://tldrcve.com/cacti-4http2root/",
+      "detail": {
+        "slug": "cacti-4http2root",
+        "kicker": "Cacti",
+        "name": "Cacti 4HTTP2ROOT",
+        "verdict": "Patch now if…",
+        "verdictHint": "Exploited. No login if guest access is turned on.",
+        "summary": "",
+        "meterLabel": "Check today",
+        "meterHint": "Find out if you're affected. If you are, patch.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Public exploit code is out 1,8"
+          },
+          {
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 2"
+          },
+          {
+            "yes": false,
+            "text": "Not on CISA's exploited list 9"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "Cacti 1.x up to 1.2.31, unpatched",
+            "hint": null,
+            "body": "Cacti's advisory lists every release up to 1.2.31; watchTowr lists only 1.2.31, but the public exploit also worked on 1.2.22. Its author says 0.8.x doesn't have the vulnerable code. The fix will be in 1.2.32, which isn't out yet: 1.2.31 (15 Jun 2026) is the newest release. If you applied Cacti's 1.2.31 patch (commit 8910e2a ), you're not affected. Your version is in include/cacti_version in the Cacti folder, but that file doesn't change when you patch: the patch adds a function called cacti_graph_pagination to lib/functions.php . 1,2,3,4,6,8,10",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Someone untrusted can view graphs",
+            "hint": null,
+            "body": "With guest access on, anyone who can load Cacti counts, no login needed, as long as the guest account can still use graph preview, which it can by default; the exploit's author says revoking that breaks the no-login attack. It's on when Guest User under Console → Configuration → Settings → Authentication names an account; Cacti ships with guest access disabled. With guest access off, an attacker needs an account with View Graphs and Update Profile, which every Normal User has by default. 1,2,5,7,8",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Attackers can reach the web interface",
+            "hint": null,
+            "body": "The whole attack runs over Cacti's normal web pages. watchTowr says the risk is highest when they're reachable from untrusted networks. 1,2",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Apply Cacti's patch now",
+            "hint": "command",
+            "body": "1.2.32 will include the fix, but Cacti gives no date. Until then, Cacti says to apply its patch to 1.2.31 with these commands (it also applies to the original 1.2.31 release). Cacti's patch steps are for 1.2.31, so on an older release we'd update to 1.2.31 first. Update to 1.2.32 when it ships. 1,4 curl -fsSLO https://github.com/Cacti/cacti/commit/8910e2aa42bf30d313bdce91c562cb377f3442eb.patch cd /path/to/cacti patch -p1 < /path/to/8910e2aa42bf30d313bdce91c562cb377f3442eb.patch Latest safe versions checked 30 Nov Cacti →",
+            "code": [
+              "curl -fsSLO https://github.com/Cacti/cacti/commit/8910e2aa42bf30d313bdce91c562cb377f3442eb.patch cd /path/to/cacti patch -p1 < /path/to/8910e2aa42bf30d313bdce91c562cb377f3442eb.patch"
+            ]
+          },
+          {
+            "num": "2",
+            "title": "Turn guest access off",
+            "hint": null,
+            "body": "Set Guest User to No User under Console → Configuration → Settings → Authentication. Cacti says this blocks the no-login attack. It's quicker than patching, so we'd do it first and leave it off unless you need it. 1,2",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Limit who can reach it",
+            "hint": null,
+            "body": "Put the web interface behind a VPN or an allowlist, and until you've patched, take Update Profile away from accounts you don't trust. 1,2",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Look for a break-in",
+            "hint": null,
+            "body": "Cacti says to check the settings_user table for non-numeric values in numeric preferences: preview_graphs_per_page , treeview_graphs_per_page , realtime_interval , min_tree_width , max_tree_width and page_refresh . Finding none doesn't rule out a break-in: the public exploit puts that setting back by default, but leaves its rewritten poller entry and the .php file it drops, on a stock install in Cacti's cache/ folder. Also look for log warnings about a non-numeric value in a graph display setting, poller entries with commands you didn't set up, and new files written by the poller. If you find any, we'd treat the server as compromised and change the SNMP strings and device logins stored in Cacti. 1,2,8",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53",
+            "title": "GitHub: Cacti advisory GHSA-5x85-g4vc-gq53, affected and fixed versions, how it works, patches, workarounds, credit",
+            "date": "29 Nov"
+          },
+          {
+            "url": "https://watchtowr.com/intelligence/4http2root-cacti-zero-day-faq/",
+            "title": "watchTowr: 4HTTP2ROOT FAQ, exploited in the wild, guest chain, signs of compromise",
+            "date": "28 Nov"
+          },
+          {
+            "url": "https://github.com/Cacti/cacti/releases",
+            "title": "GitHub: Cacti releases, newest is 1.2.31",
+            "date": "15 Jun"
+          },
+          {
+            "url": "https://github.com/Cacti/cacti/pull/9013",
+            "title": "GitHub: Cacti pull request #9013, the 1.2.31 patch, also applies to the 1.2.31 release",
+            "date": "28 Nov"
+          },
+          {
+            "url": "https://github.com/Cacti/documentation/blob/develop/User-Management.md",
+            "title": "Cacti docs: User Management, guest access is disabled by default",
+            "date": null
+          },
+          {
+            "url": "https://github.com/Cacti/cacti/blob/release/1.2.31/include/cacti_version",
+            "title": "GitHub: Cacti 1.2.31, include/cacti_version",
+            "date": null
+          },
+          {
+            "url": "https://github.com/Cacti/cacti/commit/49fd19b5eb81c550225a6a3475c6f10384be37dc",
+            "title": "GitHub: Cacti commit 49fd19b, hardening on the 1.2.x branch for guest writes and realtime graphs",
+            "date": "28 Nov"
+          },
+          {
+            "url": "https://github.com/thiscitze/cacti-4http2shell",
+            "title": "GitHub: thiscitze/cacti-4http2shell, a public no-login exploit through guest access",
+            "date": "27 Nov"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA KEV catalog: not listed",
+            "date": null
+          },
+          {
+            "url": "https://github.com/Cacti/cacti/commit/8910e2aa42bf30d313bdce91c562cb377f3442eb",
+            "title": "GitHub: Cacti commit 8910e2a, the 1.2.31 patch, adds cacti_graph_pagination to lib/functions.php",
+            "date": "28 Nov"
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-11-30",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/cacti-4http2root/"
       }
     },
     {
@@ -4414,7 +4649,7 @@
             "num": "1",
             "title": "Update to 3.7.9",
             "hint": null,
-            "body": "Choose iTerm2 > Check for Updates. 3.7.9 is a security update: replies iTerm2 sends back to programs no longer include control characters that a shell could run. It also closes the same hole in Kitty drag-and-drop replies (OSC 72) and hardens title reports. 2,3,4,8,11 Latest safe versions checked 22 Nov iTerm2 → 3.7 (macOS 13+) 3.7.9",
+            "body": "Choose iTerm2 > Check for Updates. 3.7.9 is a security update: replies iTerm2 sends back to programs no longer include control characters that a shell could run. It also closes the same hole in Kitty drag-and-drop replies (OSC 72) and hardens title reports. 2,3,4,8,11 Latest safe versions checked 29 Nov iTerm2 → 3.7 (macOS 13+) 3.7.9",
             "code": []
           },
           {
@@ -4888,6 +5123,176 @@
           }
         ],
         "url": "https://tldrcve.com/nfs2root/"
+      }
+    },
+    {
+      "slug": "rabbitmq-oauth2-token",
+      "name": "RabbitMQ OAuth2",
+      "meta": "RabbitMQ · No CVE yet",
+      "line": "No-login admin tokens on some OAuth2 setups.",
+      "verdict": "Patch now if…",
+      "scareLevel": 2.6,
+      "meterLabel": "Check today",
+      "disclosed": "2026-11-27",
+      "url": "https://tldrcve.com/rabbitmq-oauth2-token/",
+      "detail": {
+        "slug": "rabbitmq-oauth2-token",
+        "kicker": "RabbitMQ",
+        "name": "RabbitMQ OAuth2",
+        "verdict": "Patch now if…",
+        "verdictHint": "No-login admin tokens on some OAuth2 setups.",
+        "summary": "",
+        "meterLabel": "Check today",
+        "meterHint": "Find out if you're affected. If you are, patch.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1"
+          },
+          {
+            "yes": true,
+            "text": "✓ Public exploit code is out 1"
+          },
+          {
+            "yes": false,
+            "text": "No attacks seen yet 1,10"
+          },
+          {
+            "yes": false,
+            "text": "Not on CISA's exploited list 10"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "4.4.0, 4.3.3–4.3.7 or 4.2.9–4.2.12",
+            "hint": "command",
+            "body": "Older releases don't have the token route, and 4.4.1 and 4.3.8 fix it. The advisory lists 4.2.13 as fixed, but it isn't public: community support for 4.2 ended on 31 Jul 2026, and the last community 4.2 release is 4.2.9. 1,2,3,6 rabbitmq-diagnostics server_version -q",
+            "code": [
+              "rabbitmq-diagnostics server_version -q"
+            ]
+          },
+          {
+            "num": "2",
+            "title": "OAuth2 sign-in with a client secret",
+            "hint": null,
+            "body": "The management UI signs in through OAuth2 ( management.oauth_enabled = true ) and a client secret is set: management.oauth_client_secret , or oauth_client_secret for one resource server ( management.oauth_resource_servers.<id>.oauth_client_secret ). The advisory names only the first; RabbitMQ's code uses either. RabbitMQ's docs say the UI shouldn't normally need a secret, but some providers require one, for example UAA to refresh tokens. Look for these keys in your config files; rabbitmq-diagnostics status lists the ones your node uses. 1,12,5,11",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Attackers can reach the UI",
+            "hint": null,
+            "body": "The attacker needs to reach the management plugin's web port: 15672 by default, or 15671, the usual port when HTTPS is set up. No login is needed. 1,5",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Your provider allows it",
+            "hint": null,
+            "body": "The attacker asks your identity provider for a token as RabbitMQ's own client, with client_credentials or password , and picks the scope. What they get is what your provider allows that client; the advisory says the reference setups in RabbitMQ's OAuth2 guide grant administrator scopes. If you can't tell, we'd assume yours does. 1",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Update RabbitMQ",
+            "hint": null,
+            "body": "Update to 4.4.1 or 4.3.8 (16 Nov 2026). On 4.2.9 to 4.2.12, move to 4.3 or 4.4: the 4.2.13 the advisory lists as fixed isn't public. 1,2,3 Latest safe versions checked 30 Nov RabbitMQ → 4.4 4.4.1 4.3 4.3.8 Community support for 4.2 and older has ended. Newer 4.2, 4.1 and 3.13 releases go to commercial customers only; otherwise move to 4.3 or 4.4.",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Can't update yet?",
+            "hint": null,
+            "body": "The advisory gives two workarounds: remove management.oauth_client_secret , or put authentication in front of the management port. We'd also remove any per-resource-server oauth_client_secret : the advisory doesn't mention it, but RabbitMQ's code uses it the same way. If your provider needs the secret, removing it can break signing in to the UI, so in that case we'd block the port from untrusted networks instead. 1,12,5",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Look for a break-in",
+            "hint": "command",
+            "body": "RabbitMQ doesn't say what to check. We would, because updating doesn't undo what a stolen token already did: in the advisory's test, the token created a new administrator, and a token issued before the update keeps working until it expires. List users and remove any you didn't create, and look in your provider's logs for client_credentials or password token requests for RabbitMQ's client: the advisory says they come from the broker itself. We don't think the secret itself needs rotating for this bug: RabbitMQ's code adds it only to the request it sends your provider, so the attacker never sees it. 1,7,12,13 rabbitmqctl list_users",
+            "code": [
+              "rabbitmqctl list_users"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm",
+            "title": "GitHub: RabbitMQ advisory GHSA-cfvg-5q96-8mhm, affected and fixed versions, how it works, the requests, workarounds",
+            "date": "27 Nov"
+          },
+          {
+            "url": "https://github.com/rabbitmq/rabbitmq-server/releases",
+            "title": "GitHub: RabbitMQ releases, 4.4.1 and 4.3.8",
+            "date": "16 Nov"
+          },
+          {
+            "url": "https://www.rabbitmq.com/release-information",
+            "title": "RabbitMQ: release information, community and commercial support per line",
+            "date": null
+          },
+          {
+            "url": "https://github.com/rabbitmq/rabbitmq-server/pull/17937",
+            "title": "GitHub: RabbitMQ pull request #17937, the fix",
+            "date": "22 Oct"
+          },
+          {
+            "url": "https://www.rabbitmq.com/docs/management",
+            "title": "RabbitMQ docs: management plugin, port 15672 and OAuth2 client secret",
+            "date": null
+          },
+          {
+            "url": "https://www.rabbitmq.com/docs/man/rabbitmq-diagnostics.8",
+            "title": "RabbitMQ docs: rabbitmq-diagnostics server_version",
+            "date": null
+          },
+          {
+            "url": "https://www.rabbitmq.com/docs/man/rabbitmqctl.8",
+            "title": "RabbitMQ docs: rabbitmqctl list_users",
+            "date": null
+          },
+          {
+            "url": "https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-c22p-g5xq-x5jm",
+            "title": "GitHub: RabbitMQ advisory GHSA-c22p-g5xq-x5jm, CSRF in the management API",
+            "date": "27 Nov"
+          },
+          {
+            "url": "https://github.com/rabbitmq/rabbitmq-server/security/advisories",
+            "title": "GitHub: RabbitMQ security advisories, the 27 Nov batch",
+            "date": "27 Nov"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA KEV catalog: not listed",
+            "date": null
+          },
+          {
+            "url": "https://www.rabbitmq.com/docs/configure",
+            "title": "RabbitMQ docs: configuration file location",
+            "date": null
+          },
+          {
+            "url": "https://github.com/rabbitmq/rabbitmq-server/blob/v4.4.0/deps/rabbitmq_management/src/rabbit_mgmt_oauth_token_proxy.erl",
+            "title": "GitHub: RabbitMQ 4.4.0 token proxy code, which client secrets it uses",
+            "date": null
+          },
+          {
+            "url": "https://www.rabbitmq.com/docs/oauth2",
+            "title": "RabbitMQ docs: OAuth 2.0, tokens are accepted until they expire",
+            "date": null
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-11-30",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/rabbitmq-oauth2-token/"
       }
     },
     {
@@ -5579,6 +5984,168 @@
           }
         ],
         "url": "https://tldrcve.com/php-sessions/"
+      }
+    },
+    {
+      "slug": "erlang-tls-client",
+      "name": "Erlang TLS client",
+      "meta": "Erlang/OTP · CVE-2026-124286",
+      "line": "Fakes any TLS server, but needs an on-path attacker.",
+      "verdict": "Patch now if…",
+      "scareLevel": 2.4,
+      "meterLabel": "Check today",
+      "disclosed": "2026-11-24",
+      "url": "https://tldrcve.com/erlang-tls-client/",
+      "detail": {
+        "slug": "erlang-tls-client",
+        "kicker": "Erlang/OTP · CVE-2026-124286",
+        "name": "Erlang TLS client",
+        "verdict": "Patch now if…",
+        "verdictHint": "Fakes any TLS server, but needs an on-path attacker.",
+        "summary": "",
+        "meterLabel": "Check today",
+        "meterHint": "Find out if you're affected. If you are, patch.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1,2"
+          },
+          {
+            "yes": true,
+            "text": "✓ Public exploit code is out 2,11"
+          },
+          {
+            "yes": false,
+            "text": "No attacks seen yet 1,2"
+          },
+          {
+            "yes": false,
+            "text": "Not on CISA's exploited list 9"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "Erlang/OTP without the fix",
+            "hint": null,
+            "body": "Affected: every OTP from 17.0 that's older than 27.3.4.14 on OTP 27, 28.5.0.9 on OTP 28 or 29.0.3 on OTP 29 (the ssl app before 11.2.12.10, 11.6.0.8 or 11.7.3). OTP 17 through 26 are affected and no longer get fixes. Distro packages count: as of 30 Nov, Debian 12 (OTP 25) and 13 (OTP 27.3.4.1) are marked vulnerable, and Ubuntu rates it Medium but lists every release as needs evaluation. The installed OTP version is in releases/<OTP release>/OTP_VERSION under the Erlang root (a ** at the end means it was patched in place); the ssl version is what application:get_key(ssl, vsn) returns, or Application.spec(:ssl, :vsn) in Elixir. A release (for example one built with mix release ) usually has no OTP_VERSION file, so check its ssl version. 1,2,4,5,6,7,10,13,14",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Your client allows TLS/DTLS 1.2",
+            "hint": null,
+            "body": "Only TLS and DTLS clients are affected: code that connects to another server with Erlang's ssl , including from Elixir. A client is exposed when it allows TLS 1.2 or DTLS 1.2; the default ssl:connect options allow TLS 1.2, and what counts is whether your client allows it, not what the real server prefers. Not affected: clients restricted to TLS 1.3, cipher suites without a ServerKeyExchange (RSA key transport, ECDH_RSA, ECDH_ECDSA), and servers. 1,2",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "An attacker can intercept the traffic",
+            "hint": null,
+            "body": "The attacker has to be in a man-in-the-middle position between your app and the server it connects to. Erlang says the type of key in the real server's certificate doesn't matter, because the attacker picks the cipher suite. The public reproduction is a test server the client connects to on purpose; using it against a real connection would need that position. So whether you're exposed depends on your network path, not just your version, which is why we rate it Patch if, not Patch now. 1,2,11",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Update Erlang/OTP",
+            "hint": null,
+            "body": "Move to 29.1.3, 28.5.0.9 or 27.3.4.20, the newest release on each supported line, which also fix the nine other bugs from 24 Nov. OTP 26 and older get no fixes: move to OTP 27 or newer. On distro packages, take your distro's update when it ships. A release built with mix release packages the runtime with your code, so rebuild and redeploy it on a fixed OTP. 1,3,4,6,8,10 Latest safe versions checked 30 Nov Erlang/OTP → OTP 29 29.1.3 OTP 28 28.5.0.9 OTP 27 27.3.4.20 Erlang/OTP supports the last three releases with security fixes. On OTP 26 or older, move to OTP 27 or newer.",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Can't update yet? Mind TLS 1.3",
+            "hint": null,
+            "body": "Erlang's workaround is to let clients use only TLS 1.3 ( {versions, ['tlsv1.3']} ). But Erlang's TLS 1.3 client had its own critical server-impersonation bug, CVE-2026-89422, fixed only in 29.1.1, 28.5.0.7 and 27.3.4.18, and its workaround is the opposite: TLS 1.2 only. So among releases this bug still affects, TLS 1.3 only avoids both server-impersonation bugs just on 28.5.0.7 and 28.5.0.8; everywhere else, update. On 28.5.0.7, also leave session_tickets off (the default) or manual: with {session_tickets, auto} , a malicious TLS 1.3 server can crash TLS across the whole node (CVE-2026-94200, fixed in 28.5.0.8). Erlang doesn't recommend its last resort, offering only static RSA suites: it gives up forward secrecy and the handshake may fail. 1,12,15",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://github.com/erlang/otp/security/advisories/GHSA-7mff-v332-665j",
+            "title": "GitHub: Erlang/OTP advisory GHSA-7mff-v332-665j, affected and fixed versions, impact, workarounds, credit",
+            "date": "24 Nov"
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-124286",
+            "title": "CVE record (EEF): CVE-2026-124286, how it works, TLS 1.2 and DTLS clients, affected ranges",
+            "date": "24 Nov"
+          },
+          {
+            "url": "https://github.com/erlang/otp/releases",
+            "title": "GitHub: Erlang/OTP releases, 29.0.3 and 27.3.4.14 (2 Jul), 29.1.3, 28.5.0.9 and 27.3.4.20 (24 Nov)",
+            "date": "24 Nov"
+          },
+          {
+            "url": "https://github.com/erlang/otp/blob/master/SECURITY.md",
+            "title": "GitHub: Erlang/OTP SECURITY.md, the last three OTP releases get security fixes",
+            "date": null
+          },
+          {
+            "url": "https://www.erlang.org/doc/system/versions.html",
+            "title": "Erlang docs: OTP versions, where to read the installed OTP version",
+            "date": null
+          },
+          {
+            "url": "https://security-tracker.debian.org/tracker/CVE-2026-124286",
+            "title": "Debian security tracker: CVE-2026-124286, bookworm and trixie vulnerable",
+            "date": null
+          },
+          {
+            "url": "https://ubuntu.com/security/CVE-2026-124286",
+            "title": "Ubuntu: CVE-2026-124286, needs evaluation",
+            "date": null
+          },
+          {
+            "url": "https://github.com/erlang/otp/security/advisories",
+            "title": "GitHub: Erlang/OTP security advisories, nine more fixed on 24 Nov",
+            "date": "24 Nov"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA KEV catalog: not listed",
+            "date": null
+          },
+          {
+            "url": "https://hexdocs.pm/mix/Mix.Tasks.Release.html",
+            "title": "Elixir docs: mix release packages your code and the runtime together",
+            "date": null
+          },
+          {
+            "url": "https://github.com/google/boringssl/blob/main/ssl/test/runner/common.go",
+            "title": "BoringSSL test runner: UnauthenticatedECDH, a test server that sends no certificate and an unsigned key exchange",
+            "date": null
+          },
+          {
+            "url": "https://github.com/erlang/otp/security/advisories/GHSA-rgxr-4g4w-j875",
+            "title": "GitHub: Erlang/OTP advisory GHSA-rgxr-4g4w-j875 (CVE-2026-89422), TLS 1.3 client bug, fixed versions, TLS 1.2-only workaround",
+            "date": "22 Sep"
+          },
+          {
+            "url": "https://www.erlang.org/doc/apps/kernel/application.html",
+            "title": "Erlang docs: application:get_key/2, read an application's version (vsn)",
+            "date": null
+          },
+          {
+            "url": "https://hexdocs.pm/elixir/Application.html#spec/2",
+            "title": "Elixir docs: Application.spec/2, read an application's version (:vsn)",
+            "date": null
+          },
+          {
+            "url": "https://github.com/erlang/otp/security/advisories/GHSA-m5mh-q53w-67jq",
+            "title": "GitHub: Erlang/OTP advisory GHSA-m5mh-q53w-67jq (CVE-2026-94200), TLS 1.3 ticket store crash with session_tickets auto, fixed in 28.5.0.8",
+            "date": "14 Oct"
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-11-30",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/erlang-tls-client/"
       }
     },
     {
@@ -6341,7 +6908,7 @@
             "num": "2",
             "title": "Can't upgrade Next.js? Upgrade sharp",
             "hint": null,
-            "body": "Vercel's workaround: make sure the sharp Next.js uses is 0.35.5 or later. Fresh installs get it automatically. 1,6 Latest safe versions checked 24 Nov sharp → 0.35 0.35.5 Versions before 0.35.5 bundle the unfixed librsvg. Check with npm ls sharp .",
+            "body": "Vercel's workaround: make sure the sharp Next.js uses is 0.35.5 or later. Fresh installs get it automatically. 1,6 Latest safe versions checked 29 Nov sharp → 0.35 0.35.6 Versions before 0.35.5 bundle the unfixed librsvg. Check with npm ls sharp .",
             "code": []
           }
         ],
@@ -8192,7 +8759,7 @@
             "num": "3",
             "title": "Clusters: stay on TLS 1.2",
             "hint": null,
-            "body": "If your cluster uses TLS-PSK, keep it on TLS 1.2: on TLS 1.3 a node without the key can join (CVE-2026-133325). The fix comes in 11.0.30, 10.1.63 and 9.0.125; Apache hasn't announced a date, and we'll check again by 28 Nov 2026. The old EncryptInterceptor isn't fixed (CVE-2026-95517) and Apache has deprecated it: move to TLS-PSK on TLS 1.2. 7,8,1",
+            "body": "If your cluster uses TLS-PSK, keep it on TLS 1.2: on TLS 1.3 a node without the key can join (CVE-2026-133325). The fix comes in 11.0.30, 10.1.63 and 9.0.125; on 29 Nov Apache still listed them as not yet released, with no date announced. We'll check again by 3 Dec 2026. The old EncryptInterceptor isn't fixed (CVE-2026-95517) and Apache has deprecated it: move to TLS-PSK on TLS 1.2. 1,2,3,7,8",
             "code": []
           },
           {
@@ -8291,6 +8858,10 @@
           }
         ],
         "changes": [
+          {
+            "date": "2026-11-29",
+            "text": "Rechecked: the cluster fix (11.0.30, 10.1.63, 9.0.125) is still not released, and no Spring Boot release brings in a fixed Tomcat yet."
+          },
           {
             "date": "2026-11-24",
             "text": "Corrected: the 13–16 Nov releases fix 9 of the 11 bugs, not 10; the EncryptInterceptor bug isn't fixed (Apache has deprecated it)."
@@ -8706,6 +9277,14 @@
       "url": "https://tldrcve.com/versions/brotli-python/"
     },
     {
+      "slug": "cacti",
+      "name": "Cacti",
+      "meta": "1 bug · checked 30 Nov",
+      "nofix": true,
+      "chips": [],
+      "url": "https://tldrcve.com/versions/cacti/"
+    },
+    {
       "slug": "checkpoint",
       "name": "Check Point Security Management",
       "meta": "1 bug · checked 25 Nov",
@@ -8861,6 +9440,27 @@
       "url": "https://tldrcve.com/versions/envoy/"
     },
     {
+      "slug": "erlang-otp",
+      "name": "Erlang/OTP",
+      "meta": "1 bug · checked 30 Nov",
+      "nofix": false,
+      "chips": [
+        {
+          "line": "OTP 29",
+          "version": "29.1.3"
+        },
+        {
+          "line": "OTP 28",
+          "version": "28.5.0.9"
+        },
+        {
+          "line": "OTP 27",
+          "version": "27.3.4.20"
+        }
+      ],
+      "url": "https://tldrcve.com/versions/erlang-otp/"
+    },
+    {
       "slug": "geoserver",
       "name": "GeoServer",
       "meta": "1 bug · checked 26 Nov",
@@ -8947,7 +9547,7 @@
     {
       "slug": "iterm2",
       "name": "iTerm2",
-      "meta": "1 bug · checked 22 Nov",
+      "meta": "1 bug · checked 29 Nov",
       "nofix": true,
       "chips": [
         {
@@ -9051,12 +9651,12 @@
     {
       "slug": "litellm",
       "name": "LiteLLM",
-      "meta": "1 bug · checked 28 Nov",
+      "meta": "1 bug · checked 29 Nov",
       "nofix": true,
       "chips": [
         {
           "line": "1.111",
-          "version": "1.111.0"
+          "version": "1.111.1"
         },
         {
           "line": "1.110",
@@ -9068,7 +9668,7 @@
         },
         {
           "line": "1.108 (LTS)",
-          "version": "1.108.20"
+          "version": "1.108.21"
         },
         {
           "line": "1.106",
@@ -9401,6 +10001,23 @@
       "url": "https://tldrcve.com/versions/php/"
     },
     {
+      "slug": "rabbitmq",
+      "name": "RabbitMQ",
+      "meta": "1 bug · checked 30 Nov",
+      "nofix": true,
+      "chips": [
+        {
+          "line": "4.4",
+          "version": "4.4.1"
+        },
+        {
+          "line": "4.3",
+          "version": "4.3.8"
+        }
+      ],
+      "url": "https://tldrcve.com/versions/rabbitmq/"
+    },
+    {
       "slug": "react-server-components",
       "name": "React Server Components",
       "meta": "1 bug · checked 22 Nov",
@@ -9523,12 +10140,12 @@
     {
       "slug": "sharp",
       "name": "sharp",
-      "meta": "1 bug · checked 24 Nov",
+      "meta": "1 bug · checked 29 Nov",
       "nofix": false,
       "chips": [
         {
           "line": "0.35",
-          "version": "0.35.5"
+          "version": "0.35.6"
         }
       ],
       "url": "https://tldrcve.com/versions/sharp/"
