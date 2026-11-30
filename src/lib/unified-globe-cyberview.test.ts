@@ -5,20 +5,11 @@ import { fromCyberView, mergeUnified, type CyberViewLike } from './unified-globe
 import { buildUnifiedDetail } from './unified-globe-detail';
 
 const ROOT = process.cwd();
-const bundle = JSON.parse(readFileSync(join(ROOT, 'public/data/cyberview/data/bundle.json'), 'utf8')) as {
-  built_at: string;
-  events: CyberViewLike[];
-  kev: Array<{
-    cve?: string;
-    id?: string;
-    added?: string;
-    due?: string;
-    cvss?: number;
-    epss?: number;
-    ransomware?: boolean;
-  }>;
-  docs: Record<string, unknown>;
-};
+// The proprietary bundle is deliberately not copied into public/data any
+// more. Verify against the mirrored events array and the compact docs sidecar.
+const events = JSON.parse(
+  readFileSync(join(ROOT, 'public/data/cyberview/data/events.json'), 'utf8')
+) as CyberViewLike[];
 const docs = JSON.parse(readFileSync(join(ROOT, 'public/data/cyberview/data/docs.json'), 'utf8')) as {
   builtAt: string;
   brief?: { items?: Array<{ eventId?: string; title?: string; action?: string }> };
@@ -26,11 +17,11 @@ const docs = JSON.parse(readFileSync(join(ROOT, 'public/data/cyberview/data/docs
   kev?: Array<{ cve?: string }>;
 };
 
-const mapped = fromCyberView(bundle.events);
+const mapped = fromCyberView(events);
 
 describe('CyberView mirror verification', () => {
   it('maps only geo-located events and never reads upstream prose fields', () => {
-    const geoCount = bundle.events.filter((e) => e.lat || e.lng).length;
+    const geoCount = events.filter((e) => e.lat || e.lng).length;
     expect(mapped.length).toBe(geoCount);
     for (const e of mapped) {
       const keys = Object.keys(e);
@@ -73,8 +64,8 @@ describe('CyberView mirror verification', () => {
     expect(merged[0]!.sourceLinks?.length ?? 0).toBeGreaterThan(0);
   });
 
-  it('sidecar and bundle agree on build time and KEV count', () => {
-    expect(docs.builtAt).toBe(bundle.built_at);
-    expect(docs.kev?.length).toBe(bundle.kev.length);
+  it('keeps a fresh, valid docs sidecar', () => {
+    expect(Number.isFinite(Date.parse(docs.builtAt))).toBe(true);
+    expect((docs.kev ?? []).length).toBeGreaterThan(50);
   });
 });
