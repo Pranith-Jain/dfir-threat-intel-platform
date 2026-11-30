@@ -3,13 +3,13 @@
   "repo": "Tencent/AI-Infra-Guard",
   "category": "scanner",
   "scope": ["llm", "agentic"],
-  "stars": 7794,
+  "stars": 7803,
   "description": "A full-stack AI Red Teaming platform securing AI ecosystems via Agent Scan, Skills Scan, MCP scan, AI Infra scan and LLM jailbreak evaluation.",
   "homepage": "https://tencent.github.io/AI-Infra-Guard/",
   "added": "2026-09-14",
-  "checkedAt": "2026-11-29T03:19:11Z",
-  "pushedAt": "2026-11-27",
-  "daysIdle": 2,
+  "checkedAt": "2026-11-30T03:19:55Z",
+  "pushedAt": "2026-11-30",
+  "daysIdle": 0,
   "archived": false,
   "license": "Apache-2.0",
   "upstream": {
@@ -23,28 +23,28 @@
       "description": "Gathers several separate AI security scans behind one console: the agent, the MCP servers, the skills, the serving infrastructure, and a jailbreak pass against the model itself."
     },
     "derived": {
-      "checked_at": "2026-11-29T03:19:11Z",
+      "checked_at": "2026-11-30T03:19:55Z",
       "cloned": true,
       "alive": {
         "archived": false,
-        "pushed_at": "2026-11-27",
-        "days_since_push": 2,
-        "total_commits": 2072,
-        "last100_span_days": 38,
-        "last100_authors": 34,
-        "last_commit_sha": "cae129b",
-        "last_commit_message": "feat(skill-scan): add per-scan token and prefix-cache accounting (#823)\n\nAdds thread-safe cumulative LLM token accounting to skill-scan, split out from #817 to keep low-risk observability independent from the audit-guardrail changes.\n\n- `skill_scan/utils/llm.py`: lazy-initialized counters (calls, prompt_tokens, cached_tokens, uncached_prompt_tokens, completion_tokens, total_tokens, usage_missing_calls) with `get_usage_stats()` / `reset_usage_stats()`, preserving compatibility with `object.__new__(LLM)` test doubles.\n- `skill_scan/agent/agent.py`: snapshots usage across `self.llm` and `self.specialized_llms` around `Agent.scan()` and exposes `result[\"token_usage\"]` plus INFO logging. Scan prompts, tool calls, and verdicts are unchanged.\n- `pytests/test_token_accounting.py`: offline unit tests for accumulation, cached/uncached breakdown, missing-usage payloads, reset, and `Agent.scan()` reporting.\n\nLocal verification on PR head b070cc39:\n- `pytest pytests/ -q` → 244 passed (no regression)\n- `ruff check` on the three files clean; no Go packages touched\n- CI: Build and test Go packages + GITHUB_OPENSOURCE_SCAN_PIPELINE both success; mergeable_state clean\n\nCo-authored-by: kentzjh-cmd <kentzjh-cmd@users.noreply.github.com>",
-        "last_commit_at": "2026-11-27",
+        "pushed_at": "2026-11-30",
+        "days_since_push": 0,
+        "total_commits": 2073,
+        "last100_span_days": 41,
+        "last100_authors": 33,
+        "last_commit_sha": "bbebe03",
+        "last_commit_message": "fix(promptsecurity): preserve assessment when progress pipe breaks (#816)\n\nPreserve RiskAssessment when progress pipe breaks (BrokenPipeError)\n\nIsolate tqdm BrokenPipeError from evaluation progress updates in both\nthe synchronous and asynchronous red-team paths so the exception no\nlonger escapes a_red_team() before RiskAssessment construction. The\nbroken progress bar is disabled and result aggregation/reporting\ncontinues; only BrokenPipeError from the tqdm operation is swallowed,\nkeeping model, persistence, and other errors visible.\n\nLocal verification (PR head b9794ca):\n- The pre-existing f-string SyntaxError in deepteam/red_teamer/\n  red_teamer.py (nested double-quotes) is fixed; the module now\n  imports cleanly.\n- tests/test_progress_output.py passes (5 passed) exercising both the\n  update and close BrokenPipeError points with a real evaluation loop.\n- CI green: \"Build and test Go packages\" and open-source scan success.\n\nThis resolves one of the progress-output failure paths reported in\n#665 (the separate stalled-run path is tracked by #815); it does not\nclaim to fix every disconnected structured-event consumer, so the\nissue is intentionally not auto-closed.\n\nCo-authored-by: jcj1996 <jcj1996@users.noreply.github.com>",
+        "last_commit_at": "2026-11-30",
         "releases": 67,
         "latest_release_at": "2026-11-26",
-        "days_since_release": 3,
-        "days_idle": 2,
+        "days_since_release": 4,
+        "days_idle": 0,
         "relocated": false
       },
       "identity": {
         "canonical_repo": "Tencent/AI-Infra-Guard",
-        "stars": 7794,
-        "forks": 805,
+        "stars": 7803,
+        "forks": 809,
         "created_at": "2024-12-25",
         "is_fork": false,
         "contributors": 100,
@@ -76,9 +76,9 @@
       },
       "licence": { "file": "Apache-2.0", "api_spdx": "Apache-2.0", "readme_claim": null, "conflict": null },
       "shape": {
-        "loc": 192325,
-        "code_files": 1218,
-        "files": 7949,
+        "loc": 192484,
+        "code_files": 1219,
+        "files": 7950,
         "has_ci": true,
         "has_tests": true,
         "has_dockerfile": true,
@@ -92,7 +92,8 @@
       },
       "substrate": { "bundled": ["nmap"], "manifests": ["Dockerfile_Agent"] },
       "rebadge": [],
-      "risk": { "licence": false, "install": true, "phones_home": true, "opaque": false, "host_access": false }
+      "risk": { "licence": false, "install": true, "phones_home": true, "opaque": false, "host_access": false },
+      "risk_where": { "install": "README.md:101", "phones_home": "AIG-PromptSecurity/deepteam/telemetry.py:25" }
     }
   }
 }
