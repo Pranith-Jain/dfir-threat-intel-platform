@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T23:34:47.753Z",
+  "generatedAt": "2026-12-01T14:44:21.579Z",
   "upstream": {
     "site": "https://tldrcve.com",
     "list": "https://tldrcve.com/cves/",
@@ -8,12 +8,12 @@
     "scale": "https://tldrcve.com/how-we-rate/"
   },
   "stats": {
-    "cves": 53,
-    "details": 53,
-    "versions": 51,
+    "cves": 54,
+    "details": 54,
+    "versions": 52,
     "byVerdict": {
       "Patch now": 22,
-      "Patch now if…": 27,
+      "Patch now if…": 28,
       "Next cycle": 4
     }
   },
@@ -2165,7 +2165,7 @@
           },
           {
             "yes": true,
-            "text": "✓ On CISA's exploited list (fix by 30 Nov) 16"
+            "text": "✓ On CISA's exploited list (since 27 Nov) 16"
           }
         ],
         "affected": [
@@ -9029,6 +9029,190 @@
       }
     },
     {
+      "slug": "mysql2-escaping",
+      "name": "mysql2 escaping",
+      "meta": "mysql2 (Node.js) · CVE-2026-139877",
+      "line": "Needs a database setting that's off by default.",
+      "verdict": "Patch now if…",
+      "scareLevel": 0.9,
+      "meterLabel": "Shrug",
+      "disclosed": "2026-11-17",
+      "url": "https://tldrcve.com/mysql2-escaping/",
+      "detail": {
+        "slug": "mysql2-escaping",
+        "kicker": "mysql2 (Node.js) · CVE-2026-139877",
+        "name": "mysql2 escaping",
+        "verdict": "Patch now if…",
+        "verdictHint": "Needs a database setting that's off by default.",
+        "summary": "",
+        "meterLabel": "Shrug",
+        "meterHint": "Real, but not worth losing sleep over.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Public exploit code is out 1"
+          },
+          {
+            "yes": false,
+            "text": "No attacks seen yet 11"
+          },
+          {
+            "yes": false,
+            "text": "Not on CISA's exploited list 11"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "mysql2 3.24.6 or older",
+            "hint": null,
+            "body": "mysql2's advisory lists every release through 3.24.6; the CVE record says before 3.25.0. Check which version your app installs with npm ls mysql2 . 1,2,12",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "NO_BACKSLASH_ESCAPES is on",
+            "hint": "command",
+            "body": "The database session's sql_mode must include it. It isn't in the default mode of MySQL 8.4 or MariaDB, and it isn't part of MySQL's ANSI mode; someone has to set it in the server config, at startup or with SET sql_mode . If your app sets its own mode when it connects, check from the app's connection. 1,5,6 SELECT @@SESSION.sql_mode;",
+            "code": [
+              "SELECT @@SESSION.sql_mode;"
+            ]
+          },
+          {
+            "num": "3",
+            "title": "Untrusted values go to query()",
+            "hint": null,
+            "body": "The bug is in the text-protocol path: values passed to connection.query() , connection.escape() or SqlString.escape() , directly or through an ORM or framework built on mysql2, including ordinary ? placeholders. connection.execute() (prepared statements) is not affected. 1",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Update mysql2",
+            "hint": null,
+            "body": "3.25.0 fixes it by escaping for the setting whenever the server reports it. 3.26.0 (30 Nov) also fixes two Medium bugs: a rogue or on-path MySQL server can recover the password on connections without TLS, and the string 'false' in one option turns on the cleartext password plugin. It also fixes escaping on non-UTF-8 connection charsets, with no advisory yet. After 3.26.0, connections without TLS to accounts that need RSA full authentication can fail with PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED ; mysql2's advisory lists the options. 1,3,4,9,10,13,17 Latest safe versions checked 1 Dec mysql2 → 3 3.26.0 Versions before 3.25.0 have the NO_BACKSLASH_ESCAPES escaping bug. Check with npm ls mysql2 .",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Setting on? Add noBackslashEscapes",
+            "hint": null,
+            "body": "If your server runs with NO_BACKSLASH_ESCAPES, mysql2 suggests also setting the noBackslashEscapes: true connection option. 3.25.0's automatic fix can miss a stored routine that changes the mode, a mode set by init_connect , a mode change earlier in a multi-statement query, and pool.escape() / pool.format() ; the option covers those. The static mysql.escape() and mysql.format() need { noBackslashEscapes: true } as their last argument, and a custom queryFormat escapes for the mode in effect when query() is called. 1,14,15,16",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Can't update yet?",
+            "hint": null,
+            "body": "mysql2's advisory gives two workarounds: remove NO_BACKSLASH_ESCAPES from the server's sql_mode , or send untrusted values through connection.execute() . Prepared statements aren't available everywhere; mysql2 names Cloudflare Hyperdrive, which refuses them. 1,14",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "On mysql or sqlstring?",
+            "hint": null,
+            "body": "Their READMEs say their escaping only works when NO_BACKSLASH_ESCAPES is off, which is MySQL's default. If you use them, we'd keep it off. 7,8",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://github.com/sidorares/node-mysql2/security/advisories/GHSA-f763-mv98-7rv9",
+            "title": "mysql2 GHSA-f763: only under NO_BACKSLASH_ESCAPES, not a MySQL default; query() affected, execute() not; PoC; High 7.4; patched in 3.25.0",
+            "date": "30 Nov"
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-139877",
+            "title": "CVE record: VulnCheck, mysql2 before 3.25.0, CVSS 4.0 9.1 Critical, CVSS 3.1 7.4",
+            "date": "30 Nov"
+          },
+          {
+            "url": "https://github.com/sidorares/node-mysql2/releases/tag/v3.25.0",
+            "title": "mysql2 3.25.0 release notes: escape for NO_BACKSLASH_ESCAPES, noBackslashEscapes option",
+            "date": "29 Nov"
+          },
+          {
+            "url": "https://github.com/sidorares/node-mysql2/releases/tag/v3.26.0",
+            "title": "mysql2 3.26.0 release notes",
+            "date": "30 Nov"
+          },
+          {
+            "url": "https://dev.mysql.com/doc/refman/8.4/en/sql-mode.html",
+            "title": "MySQL 8.4 manual: default SQL mode, ANSI mode, SELECT @@SESSION.sql_mode",
+            "date": null
+          },
+          {
+            "url": "https://mariadb.com/docs/server/server-management/variables-and-modes/sql_mode",
+            "title": "MariaDB docs: default sql_mode",
+            "date": null
+          },
+          {
+            "url": "https://github.com/mysqljs/sqlstring#readme",
+            "title": "sqlstring README: escaping only works with NO_BACKSLASH_ESCAPES disabled",
+            "date": null
+          },
+          {
+            "url": "https://github.com/mysqljs/mysql#readme",
+            "title": "mysql README: escaping only works with NO_BACKSLASH_ESCAPES disabled",
+            "date": null
+          },
+          {
+            "url": "https://github.com/sidorares/node-mysql2/security/advisories/GHSA-cc6q-ch5m-cffx",
+            "title": "mysql2 GHSA-cc6q: rogue or on-path server recovers the password without TLS, Medium, fixed in 3.26.0",
+            "date": "1 Dec"
+          },
+          {
+            "url": "https://github.com/sidorares/node-mysql2/security/advisories/GHSA-mccj-fxgw-vqw2",
+            "title": "mysql2 GHSA-mccj: string 'false' enables the cleartext password plugin, Medium, fixed in 3.26.0",
+            "date": "1 Dec"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA KEV catalog: not listed",
+            "date": null
+          },
+          {
+            "url": "https://docs.npmjs.com/cli/commands/npm-ls/",
+            "title": "npm docs: npm ls lists installed packages",
+            "date": null
+          },
+          {
+            "url": "https://github.com/sidorares/node-mysql2/commit/4bd46999e1d2342b7e1406be26d0cdbb5270210b",
+            "title": "mysql2 commit 4bd4699: keep escaped SQL intact on non-UTF-8 connection charsets",
+            "date": "30 Nov"
+          },
+          {
+            "url": "https://github.com/sidorares/node-mysql2/pull/4684",
+            "title": "mysql2 PR #4684: the fix, public 17 Nov; cases it misses; Hyperdrive refuses prepared statements",
+            "date": "17 Nov"
+          },
+          {
+            "url": "https://github.com/sidorares/node-mysql2/pull/4718",
+            "title": "mysql2 PR #4718: the noBackslashEscapes option and the cases it covers",
+            "date": "29 Nov"
+          },
+          {
+            "url": "https://github.com/sidorares/node-mysql2/blob/master/website/docs/documentation/extras.mdx",
+            "title": "mysql2 docs: cases the status flags miss, static mysql.escape()/format(), custom queryFormat",
+            "date": null
+          },
+          {
+            "url": "https://github.com/sidorares/node-mysql2/security/advisories",
+            "title": "mysql2 security advisories: none for the 3.26.0 charset fix on 1 Dec",
+            "date": null
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-01",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/mysql2-escaping/"
+      }
+    },
+    {
       "slug": "openssl-encodeblock",
       "name": "OpenSSL base64",
       "meta": "OpenSSL · CVE-2026-121481",
@@ -9758,6 +9942,19 @@
         }
       ],
       "url": "https://tldrcve.com/versions/mysql/"
+    },
+    {
+      "slug": "mysql2",
+      "name": "mysql2",
+      "meta": "1 bug · checked 1 Dec",
+      "nofix": false,
+      "chips": [
+        {
+          "line": "3",
+          "version": "3.26.0"
+        }
+      ],
+      "url": "https://tldrcve.com/versions/mysql2/"
     },
     {
       "slug": "n-central",
