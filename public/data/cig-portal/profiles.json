@@ -1811,8 +1811,24 @@
       "ja": "--- --- グループ概要・背景 --- ---\nDARKANGELSはRaaSとして広く提携者を募るのではなく、少数メンバーが自前で侵害を遂行する閉じた運用形態とみられ、Babuk系を起点に派生した可能性がある。WindowsとLinux/ESXi向けに暗号化器を使い分け、Dunghill LeakやTelegramで暴露を行う。検知やメディア露出を避ける低プロファイル運用が特徴だ。\n\n--- --- 攻撃手法・特徴 --- ---\n初期侵入にはフィッシングや公開サービスの脆弱性悪用、認証情報の窃取などが報告される。侵入後はADを軸に偵察と権限昇格を進め、RDPやPsExec/WMI等で横展開する。NASや仮想化基盤も射程に含める点が特徴的だ。RATを設置してSOCKS5系で持続化する例も語られている。大容量データを数日から数週間かけて外部送信した後、バックアップ停止やログ削除、セキュリティ製品無効化を伴い選択的に暗号化する傾向がある。\n\n--- --- 恐喝手口・交渉パターン・被害傾向 --- ---\n恐喝は暗号化と情報暴露を組み合わせる二重手法が中心とみられるが、窃取のみで支払いを迫る場合もある。交渉では専用チャットで期限を示し、サンプル提示や段階的公開予告、リークサイト掲載で圧力を強める。要求額は数千万ドル規模に達し得るもので、売上規模やデータ価値、保険加入の有無などが値付け要因として参照される可能性がある。漏えいを起点とした規制対応、訴訟、再恐喝や再悪用など二次被害が長期化しやすい。\n\n",
       "en": "--- Group Overview / Background ---\nDARKANGELS appears to be a closed operation run by a small team rather than a broad RaaS program, and may derive from Babuk. It uses different encryptors for Windows and Linux or ESXi and leaks via Dunghill Leak and Telegram. Low profile operations and avoidance of media attention are notable.\n\n--- Attack Methods / Characteristics ---\nInitial access has been reported through phishing, exploitation of exposed services, or credential theft. After entry, operators perform AD based reconnaissance and privilege escalation, then move laterally via RDP, PsExec, or WMI. NAS and virtualization platforms are included in scope. Some reports mention RAT deployment with SOCKS5 for persistence. Large data sets are exfiltrated over days to weeks, followed by backup stoppage, log deletion, security disablement, and selective encryption.\n\n--- Extortion Tactics / Negotiation Patterns / Victim Trends ---\nExtortion is mainly double extortion with encryption and exposure, though data only extortion has also been reported. Negotiations use dedicated chat, deadlines, samples, staged release threats, and leak site postings. Ransoms can reach tens of millions of dollars, with pricing influenced by revenue scale, data value, and insurance status. Secondary impacts from leaks include regulatory response, lawsuits, reextortion, and long term abuse.\n"
     },
-    "relationships": [],
-    "rebrandlist": ["BABUK"]
+    "relationships": [
+      {
+        "group": "BABUK",
+        "ja": "流出したBABUKのソースコードを流用・改変して使用していると主張。",
+        "en": "Claimed to have reused and modified the leaked BABUK source code."
+      },
+      {
+        "group": "RAGNAR LOCKER",
+        "ja": "RAGNAR LOCKER亜種の利用が指摘。",
+        "en": "Use of a RAGNAR LOCKER variant has been reported."
+      },
+      {
+        "group": "RANSOMHOUSE",
+        "ja": "身代金メモの類似性が指摘。",
+        "en": "A similarity to a ransom note was pointed out."
+      }
+    ],
+    "rebrandlist": []
   },
   "DARKBIT": {
     "profile": {
@@ -4358,7 +4374,13 @@
       "ja": "--- グループ概要・背景 ---\nクラウドやSaaS由来の窃取データを材料に恐喝を行う集団として、Bling LibraまたはShinyHunters系の呼称で追跡されている。かつては侵害データの販売色が強かったが、2024年頃から恐喝寄りへ比重を移し、2025年には大規模SaaS流出を掲げる露出も観測された。活動名や関与者の入替は流動的であり、少人数で案件を回す運用も示唆される。設定不備や認証情報管理が甘い組織が狙われやすい。\n\n--- 攻撃手法・特徴 ---\n初期侵入は公開リポジトリなどに露出したクラウド認証情報の悪用が軸とみられる。AWSでは認証ベースで侵入後、権限確認と資産列挙を進める手口が確認されている。API操作やS3 Browser、WinSCP、CLI等でS3バケットを探索し、オブジェクト閲覧、設定確認、選択的削除や新規作成などを通じてデータ配置と権限範囲を把握する。IAM周辺の探索や権限奪取を試みる見立てもある。ログ未設定の穴を突いて不可視化しつつ、数週間の潜伏後に窃取や削除、身代金メモ配置で交渉へ誘導する流れだ。\n\n--- 恐喝手口・交渉パターン・被害傾向 ---\n恐喝は暗号化より情報公開の脅しを軸にし、クラウドデータの窃取と削除を組み合わせる二重恐喝が中心である。期限を区切り、窃取の証拠として一部データを提示しつつ、段階的リークで圧力を上げる手法が取られる。交渉は経営層への直接連絡を好むとされ、要求額は規模、機密性、復旧難度に応じて調整される。支払い拒否時は掲示板公開や取引先波及、規制対応や顧客信頼低下など二次影響が膨らみやすい。",
       "en": "--- Group Overview / Background ---\nThis actor is tracked under names such as Bling Libra or ShinyHunters-related operations, conducting extortion using stolen cloud and SaaS data. Earlier activity was more heavily oriented toward selling breached data, but around 2024 it shifted toward direct extortion, and in 2025 the group was also linked to high-visibility claims involving large SaaS data exposure. Branding and participant composition appear fluid, with indications of small-team case handling. Organizations with weak configuration hygiene and poor credential governance are more likely to be targeted.\n\n--- Attack Methods / Characteristics ---\nInitial access appears to center on abuse of exposed cloud credentials, including secrets leaked in public repositories. In AWS environments, reporting describes authentication-based entry followed by privilege checks and asset enumeration. Operators use API actions and tools such as S3 Browser, WinSCP, and CLI workflows to inspect buckets, review objects and settings, and perform selective deletion or object creation to map data placement and permission scope. Some assessments also point to IAM-focused reconnaissance and privilege takeover attempts. The group may exploit logging gaps to reduce visibility, then after multi-week dwell periods move to exfiltration, deletion, and ransom-note placement.\n\n--- Extortion Tactics / Negotiation Patterns / Victim Trends ---\nExtortion is primarily disclosure-driven rather than encryption-driven, with double extortion commonly combining cloud data theft and deletion. Operators set deadlines, provide partial proof of possession, and escalate pressure through staged leak threats. Negotiations are reported to favor direct contact with executives, with demands adjusted according to organizational scale, data sensitivity, and recovery complexity. If payment is refused, secondary impacts can expand quickly through forum publication, partner spillover, regulatory burden, and customer trust deterioration.\n"
     },
-    "relationships": [],
+    "relationships": [
+      {
+        "group": "CL0P (CLOP)",
+        "ja": "2026年9月にSHINYHUNTERSがCL0Pのリークサイトを改ざんし、CL0Pへの恐喝を告知。敵対的な関係と推測される。",
+        "en": "In September 2026, SHINYHUNTERS defaced CL0P's leak site and announced an extortion demand against CL0P. A hostile relationship is inferred."
+      }
+    ],
     "rebrandlist": []
   },
   "CHORT": {
@@ -4816,5 +4838,8 @@
   "HANDSOME BOY HACKING CLUB": { "profile": {}, "relationships": [], "rebrandlist": [] },
   "WARDEN": { "profile": {}, "relationships": [], "rebrandlist": [] },
   "PUPPETEER": { "profile": {}, "relationships": [], "rebrandlist": [] },
-  "BLACK-ERIS": { "profile": {}, "relationships": [], "rebrandlist": [] }
+  "BLACK-ERIS": { "profile": {}, "relationships": [], "rebrandlist": [] },
+  "TAKAHASHI": { "profile": {}, "relationships": [], "rebrandlist": [] },
+  "KOTIK": { "profile": {}, "relationships": [], "rebrandlist": [] },
+  "KESTRA": { "profile": {}, "relationships": [], "rebrandlist": [] }
 }
