@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T14:44:21.579Z",
+  "generatedAt": "2026-12-02T12:57:16.971Z",
   "upstream": {
     "site": "https://tldrcve.com",
     "list": "https://tldrcve.com/cves/",
@@ -8,12 +8,12 @@
     "scale": "https://tldrcve.com/how-we-rate/"
   },
   "stats": {
-    "cves": 54,
-    "details": 54,
-    "versions": 52,
+    "cves": 55,
+    "details": 55,
+    "versions": 53,
     "byVerdict": {
       "Patch now": 22,
-      "Patch now if…": 28,
+      "Patch now if…": 29,
       "Next cycle": 4
     }
   },
@@ -7972,6 +7972,148 @@
       }
     },
     {
+      "slug": "vite-dev-server",
+      "name": "Vite dev server",
+      "meta": "Vite · CVE-2026-140097",
+      "line": "Only dev servers opened to the network.",
+      "verdict": "Patch now if…",
+      "scareLevel": 1.8,
+      "meterLabel": "Keep an eye on it",
+      "disclosed": "2026-11-10",
+      "url": "https://tldrcve.com/vite-dev-server/",
+      "detail": {
+        "slug": "vite-dev-server",
+        "kicker": "Vite · CVE-2026-140097",
+        "name": "Vite dev server",
+        "verdict": "Patch now if…",
+        "verdictHint": "Only dev servers opened to the network.",
+        "summary": "",
+        "meterLabel": "Keep an eye on it",
+        "meterHint": "Patch on schedule. Watch for news.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1,2"
+          },
+          {
+            "yes": true,
+            "text": "✓ Public exploit code is out 1"
+          },
+          {
+            "yes": false,
+            "text": "No attacks seen yet 7"
+          },
+          {
+            "yes": false,
+            "text": "Not on CISA's exploited list 7"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "Vite 4.0 or later without the fix",
+            "hint": null,
+            "body": "Affected: 4.0.0 through 6.4.5, 7.0.0 through 7.3.7, 8.0.0 through 8.1.6, 8.2.0 through 8.2.4 and 8.3.0 through 8.3.6, plus vite-plus before 1.5.1. Vite 8.4 isn't listed. On Vite 8 the faulty code is in the Rolldown bundler that Vite uses, and the fixed Vite releases pull in a fixed Rolldown. Check which Vite your project installs with npm ls vite . 1,2,9",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "The dev server is exposed",
+            "hint": null,
+            "body": "Only the dev server is affected, and only when started with --host or with server.host set in the Vite config. Without them it listens on localhost only. Look for --host in your dev script and server.host in vite.config.* . 1,5",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "An attacker can reach that port",
+            "hint": null,
+            "body": "No login is needed: one crafted HTTP request to the dev server can trigger it. With --host (or server.host set to true or '0.0.0.0' ) it listens on all addresses, \"including LAN and public addresses\", so anyone on the same network, or the internet if the port is open, can send that request. 1,2,5",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Update Vite",
+            "hint": null,
+            "body": "First fixed: 8.3.7, 8.2.6, 8.1.7, 7.3.8 and 6.4.6; Vite 8.4 isn't listed as affected. Vite's advisory names 8.2.5, which is tagged on GitHub but isn't on npm; 8.2.6 has the same fix. 8.1.7 has the fix too, but Vite no longer supports 8.1 or older, so on Vite 4, 5 or an older 8.x line move to a supported one. vite-plus is fixed in 1.5.1. 1,3,4,6,10 Latest safe versions checked 1 Dec Vite → 8.4 8.4.0 8.3 8.3.8 8.2 8.2.6 7.3 7.3.8 6.4 6.4.6 Vite says all versions before these are no longer supported. Check with npm ls vite .",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Keep the dev server private",
+            "hint": null,
+            "body": "In our view, a dev server shouldn't face the network. If you need --host , for example in a container, we'd keep its port reachable only from your own machine, and stop the server when you're done. 1,5",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+            "title": "Vite GHSA-p4f5: Critical, CVSS 4.0 9.1; only dev servers exposed with --host or server.host; PoC; fixed in 8.3.7, 8.2.5, 8.1.7, 7.3.8, 6.4.6, vite-plus 1.5.1",
+            "date": "10 Nov"
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-140097",
+            "title": "CVE record: CVE-2026-140097, network-exposed development server, file disclosure and code execution",
+            "date": "30 Nov"
+          },
+          {
+            "url": "https://github.com/vitejs/vite/releases/tag/v8.3.7",
+            "title": "Vite 8.3.7 release, 9 Nov 2026",
+            "date": "9 Nov"
+          },
+          {
+            "url": "https://registry.npmjs.org/vite",
+            "title": "npm registry: Vite releases; 8.2.6 published 9 Nov, no 8.2.5",
+            "date": null
+          },
+          {
+            "url": "https://vite.dev/config/server-options",
+            "title": "Vite docs: server.host defaults to localhost; --host or 0.0.0.0 listens on all addresses",
+            "date": null
+          },
+          {
+            "url": "https://vite.dev/releases",
+            "title": "Vite: supported versions; everything before 8.4, 8.3, 8.2, 7.3 and 6.4 is unsupported",
+            "date": null
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA KEV catalog: CVE-2026-140097 not listed; CVE-2025-31125 added 22 Jan 2026",
+            "date": null
+          },
+          {
+            "url": "https://github.com/vitejs/vite/security/advisories/GHSA-4r4m-qw57-chr8",
+            "title": "Vite GHSA-4r4m (CVE-2025-31125): only dev servers exposed with --host or server.host",
+            "date": null
+          },
+          {
+            "url": "https://docs.npmjs.com/cli/commands/npm-ls/",
+            "title": "npm docs: npm ls lists installed packages",
+            "date": null
+          },
+          {
+            "url": "https://github.com/vitejs/vite/blob/v8.2.6/packages/vite/CHANGELOG.md",
+            "title": "Vite 8.2.6 changelog: same Rolldown update as 8.2.5",
+            "date": null
+          },
+          {
+            "url": "https://x.com/cvedotnow/status/2127541281035317707",
+            "title": "cvedotnow on X: shares it as Critical 9.1, 30 Nov 2026",
+            "date": "30 Nov"
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-01",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/vite-dev-server/"
+      }
+    },
+    {
       "slug": "pam-mysql",
       "name": "pam-mysql bypass",
       "meta": "pam-mysql · CVE-2026-124749",
@@ -10439,6 +10581,35 @@
         }
       ],
       "url": "https://tldrcve.com/versions/synology-dsm/"
+    },
+    {
+      "slug": "vite",
+      "name": "Vite",
+      "meta": "1 bug · checked 1 Dec",
+      "nofix": false,
+      "chips": [
+        {
+          "line": "8.4",
+          "version": "8.4.0"
+        },
+        {
+          "line": "8.3",
+          "version": "8.3.8"
+        },
+        {
+          "line": "8.2",
+          "version": "8.2.6"
+        },
+        {
+          "line": "7.3",
+          "version": "7.3.8"
+        },
+        {
+          "line": "6.4",
+          "version": "6.4.6"
+        }
+      ],
+      "url": "https://tldrcve.com/versions/vite/"
     },
     {
       "slug": "esx",
