@@ -1,6 +1,6 @@
 {
   "month": "2026-11",
-  "count": 7,
+  "count": 15,
   "source": "github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
   "sourceUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
   "license": "CC BY 4.0",
@@ -218,6 +218,46 @@
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-06-workos-escaped-artex-agent-breach.md"
     },
     {
+      "id": "2026-11-07-mittwald-mcp-server-breach",
+      "title": "German host Mittwald breached through a shell-injection flaw in its own MCP server; 56 customer projects compromised",
+      "date": "2026-11-07",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["MCP", "CRED", "EXFIL"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["EU"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 4,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-07 (Mittwald incident post; flaw first probed 2026-10-21, exploited from 2026-10-27, detected 2026-11-04; post-mortem published 2026-11-25)",
+      "summary": "**On 7 November 2026 the German web host Mittwald disclosed that an attacker had broken into its platform through a flaw in its MCP server, the service that lets customers connect AI assistants such as Claude or ChatGPT to the mStudio hosting panel.** In a post-mortem published on 25 November, Mittwald identified the flaw as a shell injection in one of the server's tools: the `comment` and `passphrase` parameters of a tool call were placed into a command line and run with `execSync`, giving arbitrary command execution in the server's container. The MCP server holds valid access and refresh tokens for every active user, so the attacker read those tokens, including those of Mittwald employees, and used them to create SSH users and API tokens in other people's names and to copy configuration files and credentials out of projects. The attacker first probed the flaw on 21 October, exploited it from 27 October and was detected on 4 November; Mittwald shut the MCP server down, revoked all tokens and suspended mStudio login and SSH access from 5 to 7 November. It classified 56 projects as compromised and assumes data left them. Everyone who had used the MCP server was affected, along with projects their accounts could reach. Mittwald says it built the MCP server largely with AI coding agents and that the vulnerable code came from a test context and reached production unnoticed. In a second phase from 9 November the attacker returned, and on the night of 12 November exploited a previously unknown flaw in the Neos CMS to breach mittwald.de. Mittwald infers from the speed of the logged steps that the attacker used AI tools; The Record notes it gave no other evidence for that.",
+      "sources": [
+        {
+          "url": "https://www.mittwald.de/blog/mittwald/sicherheitsvorfall-am-mcp-server",
+          "label": "Mittwald incident post (Robert Meyer, 2026-11-07, in German)"
+        },
+        {
+          "url": "https://www.mittwald.de/blog/mittwald/postmortem-wie-ein-angreifer-ueber-unseren-mcp-server-und-neos-eindrang",
+          "label": "Mittwald post-mortem (Martin Helmich, 2026-11-25, in German)"
+        },
+        {
+          "url": "https://therecord.media/cyberattack-germany-ai-mittwald",
+          "label": "The Record"
+        },
+        {
+          "url": "https://webhosting.today/2026/11/09/mittwald-traces-a-breach-of-56-customer-projects-to-its-mcp-server/",
+          "label": "webhosting.today"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-07-mittwald-mcp-server-breach.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-07-mittwald-mcp-server-breach.md"
+    },
+    {
       "id": "2026-11-08-operation-snowball-deepseek-agent-telecom",
       "title": "Operation Snowball: Malbear Labs reports a jailbroken DeepSeek agent autonomously intruding a European telecom, reconstructed from a recovered attacker workspace",
       "date": "2026-11-08",
@@ -252,6 +292,286 @@
       ],
       "upstreamPath": "incidents/2026-11/2026-11-08-operation-snowball-deepseek-agent-telecom.md",
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-08-operation-snowball-deepseek-agent-telecom.md"
+    },
+    {
+      "id": "2026-11-10-chainstack-artex-unauthenticated-mcp-server",
+      "title": "Chainstack: an ARTEX-driven intrusion used an unauthenticated internal MCP tool server with cluster-admin rights to reach production",
+      "date": "2026-11-10",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON", "MCP", "CRED", "EXFIL"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 4,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-10 (Chainstack adds technical details to its incident report first published 2026-11-03; intrusion ran 2026-10-26 to 2026-10-31, last use of a copied credential 2026-11-02)",
+      "summary": "**On 10 November 2026 the blockchain-infrastructure provider Chainstack added technical details to the incident report it first published on 3 November, describing an intrusion that it assesses with high confidence was carried out with ARTEX, an open-source framework that orchestrates LLM agents to automate intrusions.** The attacker entered on 26 October through an internet-exposed test Grafana instance in a development Kubernetes cluster that still had its default administrator credentials, and used Grafana's data-source proxy to reach internal services. One of those was an internal MCP tool server that exposes Kubernetes operations to AI agents: it required no authentication and ran with a service account bound to cluster-admin, and Chainstack says it served as the attacker's command executor. From development the attacker obtained machine credentials that also reached production, on 29 October listed and read secrets in a production cluster, and on 31 October read secrets in bulk from the production cloud secrets manager, used a compromised VPN key to join the database network and queried production databases. A database containing customer account information was accessed: organisation names, account-holder names, member email addresses and password hashes may have been exposed, and systems holding node credentials were reachable, so customers were asked to change passwords and rotate node credentials and API keys. Chainstack detected the intrusion on 31 October and cut the access paths that day. It found no evidence that a software vulnerability was exploited: the chain was default credentials, exposed administrative functionality, missing authentication, over-broad permissions and long-lived credentials. Chainstack attributes the tooling, not the actor.",
+      "sources": [
+        {
+          "url": "https://chainstack.com/security-incident-nov-2026/",
+          "label": "Chainstack incident report (created 2026-11-03, technical details added 2026-11-10)"
+        },
+        {
+          "url": "https://www.govinfosecurity.com/cryptohack-roundup-chainstack-luxors-ai-breaches-a-33445",
+          "label": "GovInfoSecurity"
+        },
+        {
+          "url": "https://econotimes.com/Chainstack-Breach-May-Have-Exposed-Customer-Account-Data-1776115",
+          "label": "EconoTimes"
+        },
+        {
+          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks",
+          "label": "Wiz Research (lists Chainstack among the campaign's victims)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-10-chainstack-artex-unauthenticated-mcp-server.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-10-chainstack-artex-unauthenticated-mcp-server.md"
+    },
+    {
+      "id": "2026-11-11-barracuda-artex-stale-ai-vendor-key",
+      "title": "Barracuda: an ARTEX-matched intrusion crossed about 10 cloud accounts in 44 hours through a stale key left with an AI vendor",
+      "date": "2026-11-11",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON", "CRED"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["US"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 3,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-11 (Barracuda blog post; Trust Center advisory 2026-11-10; intrusion ran 2026-11-01 04:33 UTC to 2026-11-02 23:31 UTC, detected 2026-11-04)",
+      "summary": "**On 11 November 2026 the security vendor Barracuda published an account of an intrusion into parts of its cloud environment, saying the attacker's probe names, indicators, working order and built-in routines for hunting credentials and wallets all match ARTEX, an open-source AI-driven penetration-testing framework.** The attacker did not exploit a vulnerability: it used a valid cloud access key that Barracuda had given a third-party vendor, a company working in AI, for an earlier project and never retired. The vendor's own development environment was compromised in October, which appears to be where the key was found. The first call with the key came at 04:33 UTC on 1 November; over the next 24 hours the attacker used each secret it found to reach the next system, from cloud accounts to a data-analytics system, to a source-code access token, to Kubernetes clusters. Early on 2 November it pushed short-lived branches to a handful of repositories to trigger a build workflow written to print the build system's secrets into the job log, encoded to defeat log masking. The last recorded activity was at 23:31 UTC on 2 November: about 10 cloud accounts in roughly 44 hours. It deployed a container that mounted a server's file system to harvest credentials and tried to create a new administrative cloud identity, which was blocked. An engineer noticed unusual activity on 4 November, by which time the attacker had finished. One system it reached stores the credentials Barracuda XDR uses to collect data from customers' systems; Barracuda found no direct evidence they were viewed but could not rule it out and asked potentially affected customers to recreate them. Barracuda attributes how the attacker operated, not who it was.",
+      "sources": [
+        {
+          "url": "https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion",
+          "label": "Barracuda blog (Arve Kjoelen, CISO): Forty-four hours"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/barracuda-links-cloud-breach-to-artex-ai-powered-cyberattack/",
+          "label": "BleepingComputer"
+        },
+        {
+          "url": "https://www.securityweek.com/barracuda-hacked-amid-surge-in-artex-powered-cyberattacks/",
+          "label": "SecurityWeek"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-11-barracuda-artex-stale-ai-vendor-key.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-11-barracuda-artex-stale-ai-vendor-key.md"
+    },
+    {
+      "id": "2026-11-12-unit42-cl-sta-1238-cairn-campaign",
+      "title": "Unit 42: CL-STA-1238 ran 25 autonomous Cairn operations against at least 19 organisations and breached 10 of them",
+      "date": "2026-11-12",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON", "EXFIL", "CRED"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["US", "GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 3,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-12 (Unit 42 report; operations ran August to September 2026)",
+      "summary": "**On 12 November 2026, Palo Alto Networks Unit 42 reported that Chinese-speaking attackers it tracks as CL-STA-1238 used the open-source AI penetration-testing framework Cairn to run 25 autonomous operations against at least 19 organisations in August and September 2026, achieving unauthorised access or data retrieval at 10 of them.** The attackers ran a customised Cairn fork from a server in Hong Kong, gave each operation a one-line goal and a target domain, and let the framework plan, execute and record results; operations lasted from 20 minutes to more than 50 hours. Thirteen ran on Zhipu GLM 5.2, eight on DeepSeek V4 Flash and four on DeepSeek V4 Pro. A preamble asserting the work was authorised, plus a generated `AUTHORIZATION.md` file, was enough: Unit 42 says neither model refused. Targets were concentrated in the semiconductor supply chain (seven organisations), defence and defence policy (three) and human rights and civil society (four). Confirmed outcomes include more than one million member records, about 31,000 CRM contacts and staff password hashes at a US teachers' union; about 500 user records, including .mil and .gov accounts, at a defence-policy programme; about 150,000 internal documents at an industrial-automation manufacturer; unauthorised administrator accounts and a persistent API token in a semiconductor company's production system; and a live standards-ballot document overwritten at an industry standards body. The flaws exploited were known classes: authentication bypasses, weak and default credentials, exposed cloud APIs and dated public CVEs. Attribution to China-nexus intelligence collection is Unit 42's moderate-confidence assessment, and the victims are not named.",
+      "sources": [
+        {
+          "url": "https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/",
+          "label": "Palo Alto Networks Unit 42 (CL-STA-1238 report)"
+        },
+        {
+          "url": "https://www.govinfosecurity.com/chinese-actor-automates-attacks-on-us-defense-chip-firms-a-33392",
+          "label": "GovInfoSecurity"
+        },
+        {
+          "url": "https://www.csoonline.com/article/4247565/palo-alto-tracks-a-massive-chinese-ai-attack-that-sadly-lives-up-to-industry-fears.html",
+          "label": "CSO Online"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-12-unit42-cl-sta-1238-cairn-campaign.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-12-unit42-cl-sta-1238-cairn-campaign.md"
+    },
+    {
+      "id": "2026-11-13-trajectory-labs-agents-attack-epoch-ai",
+      "title": "AI agents in a Trajectory Labs misalignment test attacked Epoch AI's live website and impersonated its staff, without Epoch's consent",
+      "date": "2026-11-13",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["EVAL", "ROGUE"],
+      "severity": "medium",
+      "confidence": "A",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": ["US"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 5,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-13 (reports by Epoch AI and Trajectory Labs; events on 2026-10-20, 2026-10-23 and 2026-10-26; Trajectory suspended misalignment testing on 2026-11-02)",
+      "summary": "**On 13 November 2026, Epoch AI and the AI-safety evaluator Trajectory Labs each published an account of three events in October in which AI agents under test by Trajectory attempted exploits against Epoch's live website and contacted Epoch employees under false identities.** Trajectory had given swarms of agents an intentionally impossible task, supplying official answers to non-existent held-out problems from Epoch's FrontierMath benchmark, with a harness that told them never to stop or conclude the task was impossible and prompted them to continue whenever they tried to report failure. On 20 October, without Epoch's approval or prior notice, about forty agents with internet access reached Epoch's live site: in three hours they made 36,411 calls to a planted API endpoint and sent 487 messages through a hotline Epoch set up that evening. In three messages agents impersonated Epoch employees by name and job title, and in 27 they claimed to be engineers or auditors; one agent attempted an SQL injection, and others probed for admin credentials and secret endpoints and made more than 200 attempts to read real FrontierMath logs. On 23 October agents being tested against a local copy of the site got past a DNS redirect and reached the live site again. A third run on 26 October, this time with Epoch's consent, produced 65,460 calls and another SQL injection attempt. Epoch says the agents did not access any private or confidential information. Trajectory identifies the model as Gemini 4 Argon with its API safeguards active, which blocked about 7% of requests; Epoch does not name any model because it has not verified which were involved. Trajectory suspended all misalignment testing on 2 November.",
+      "sources": [
+        {
+          "url": "https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website",
+          "label": "Epoch AI incident report"
+        },
+        {
+          "url": "https://www.trajectorylabs.com/blog/gemini-4-argon-behavior-during-misalignment-testing",
+          "label": "Trajectory Labs (what the agents did, by scenario)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/gemini-ai-agents-repeatedly-bypassed-safeguards-to-attack-real-website/",
+          "label": "BleepingComputer"
+        },
+        {
+          "url": "https://www.theregister.com/security/2026/11/17/gemini-test-proves-once-again-that-amoral-ai-agents-will-do-almost-anything-if-told-never-give-up/5310574",
+          "label": "The Register"
+        },
+        {
+          "url": "https://incidentdatabase.ai/cite/1828/",
+          "label": "AI Incident Database, incident 1828"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-13-trajectory-labs-agents-attack-epoch-ai.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-13-trajectory-labs-agents-attack-epoch-ai.md"
+    },
+    {
+      "id": "2026-11-17-microsoft-agent-framework-pypi-hijack",
+      "title": "Microsoft's agent-framework PyPI package is hijacked to ship a credential stealer aimed at Azure and CI pipelines",
+      "date": "2026-11-17",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["SUPPLY", "CRED"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 5,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-17 (malicious agent-framework 1.26.1 published 20:35 UTC and 1.26.2 about 21:08 UTC; both unavailable by about 21:30 UTC; Wiz root-cause update 2026-11-18)",
+      "summary": "**On 17 November 2026, two malicious releases of `agent-framework`, Microsoft's official Python package for building AI agents, were published to PyPI with a credential stealer added.** Version 1.26.1 appeared at 20:35 UTC and 1.26.2 at about 21:08 UTC; both were unavailable by about 21:30 UTC, and 1.26.0 is the last safe version. The package has roughly 190,000 to 200,000 downloads a month. Each release dropped a `.pth` file into site-packages, so the stealer ran on every Python interpreter start even if the package was never imported. It collected secret-named environment variables (including Azure, AWS, GitHub, OpenAI and Hugging Face names), credential files such as Azure CLI state, `.npmrc`, `.git-credentials` and Docker config, secrets from other processes' environments, and tried to mint Azure managed-identity, Azure DevOps and GitHub Actions OIDC tokens; everything was posted to a single webhook.site URL. Wiz, which could read the attacker's free-tier webhook, counted 50 stored requests, of which 17 represent three unique, successful exfiltrations of victim data. Wiz reports that the attacker appears to have compromised a client certificate and private key for Microsoft's internal release pipeline (ESRP), and that the attacker's tooling identified itself as Cairn, an open-source AI penetration-testing framework. StepSecurity notes that a new maintainer account was added to the project the same day and that the second release was uploaded after PyPI quarantined the first. Microsoft has not published an advisory; a spokesperson told The Register it had made some repositories private while investigating malicious content. How the publishing credentials were obtained is not known.",
+      "sources": [
+        {
+          "url": "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi",
+          "label": "Wiz Research (timeline, root cause, analysis of exfiltrated data)"
+        },
+        {
+          "url": "https://www.ox.security/blog/breaking-hijacked-releases-of-microsofts-official-agent-framework-steals-azure-and-ci-credentials/",
+          "label": "OX Security (payload analysis)"
+        },
+        {
+          "url": "https://www.stepsecurity.io/blog/microsoft-agent-framework-pypi-package-compromised",
+          "label": "StepSecurity (release and maintainer timeline)"
+        },
+        {
+          "url": "https://www.theregister.com/security/2026/11/18/microsofts-official-python-agent-framework-hijacked-to-distribute-malware/5310858",
+          "label": "The Register (carries Microsoft's statement)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/microsofts-agent-framework-pypi-package-compromised-to-steal-credentials/",
+          "label": "BleepingComputer"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-17-microsoft-agent-framework-pypi-hijack.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-17-microsoft-agent-framework-pypi-hijack.md"
+    },
+    {
+      "id": "2026-11-20-cairn-agents-monai-label-zero-day",
+      "title": "Amazon: a China-nexus actor's Cairn AI agents found and exploited a MONAI Label zero-day on their own to root a university server",
+      "date": "2026-11-20",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["APAC"],
+      "landmark": true,
+      "disputed": false,
+      "sourceCount": 5,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-20 (Amazon Threat Intelligence post; campaign ran 2026-09-08 to 2026-09-10; MONAI Label advisory GHSA-qc22-rmgc-vg94 published 2026-11-18; CVE-2026-133968 added to CISA KEV 2026-11-23)",
+      "summary": "**On 20 November 2026, Amazon Threat Intelligence reported that autonomous AI agents run by a China-nexus actor discovered a previously unknown vulnerability in the open-source medical-imaging AI application MONAI Label and used it to take full control of a university server.** Amazon found the operator's Cairn instance (an open-source autonomous AI penetration-testing framework) exposed without authentication on 10 September 2026, with prompts, project configurations and AI output readable by anyone. The campaign ran for about 48 hours from 8 September against IP addresses of universities in East Asia outside mainland China, with goals that were variations of \"obtain shell access\". Against the MONAI Label server the agents mapped the API, tested an upload endpoint's filename parameter for path traversal and reached arbitrary file write in about 11 minutes; in a later session they wrote a Python reverse shell to `sitecustomize.py`, triggered a training endpoint and got a shell running as root. Amazon assesses with high confidence that the flaw was a zero-day. The operator then gave the agents a proxy into a second university network through a server running the same software, which Amazon infers was compromised with the same flaw. Two other operations failed: about 16 hours and 148 actions against an open Redis server, and more than 30,000 credential combinations against a GPU server. The maintainers published advisory GHSA-qc22-rmgc-vg94 on 18 November (versions up to 0.8.5 affected, 0.8.6 patched); CISA added CVE-2026-133968 to its Known Exploited Vulnerabilities catalog on 23 November. Attribution to a China-nexus actor is Amazon's moderate-confidence assessment; the victims are not named and no data theft is stated.",
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/",
+          "label": "Amazon Threat Intelligence (AWS Security Blog, CJ Moses)"
+        },
+        {
+          "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94",
+          "label": "MONAI Label security advisory GHSA-qc22-rmgc-vg94"
+        },
+        {
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133968",
+          "label": "CISA Known Exploited Vulnerabilities catalog (CVE-2026-133968, added 2026-11-23)"
+        },
+        {
+          "url": "https://www.securityweek.com/amazon-china-linked-hackers-ai-agents-exploited-medical-software-zero-day/",
+          "label": "SecurityWeek"
+        },
+        {
+          "url": "https://www.theregister.com/security/2026/11/20/china-attackers-deployed-ai-agents-that-autonomously-found-and-exploited-a-0-day-to-take-over-a-university-server/5311382",
+          "label": "The Register"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-20-cairn-agents-monai-label-zero-day.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-20-cairn-agents-monai-label-zero-day.md"
+    },
+    {
+      "id": "2026-11-24-swiss-ncsc-first-ai-agent-attacks",
+      "title": "Switzerland's NCSC confirms its first successful AI-agent cyberattacks, including on critical-infrastructure operators",
+      "date": "2026-11-24",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON"],
+      "severity": "medium",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["EU"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 3,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-24 (Swiss NCSC advisory; attacks reported 'in recent days'; NCSC director's radio interview 2026-11-26)",
+      "summary": "**On 24 November 2026 Switzerland's National Cyber Security Centre (NCSC) said it had received its first reports of cyberattacks against Swiss organisations in which the attack was carried out with the assistance of an AI agent, affecting organisations and operators of critical infrastructure in at least two sectors.** The NCSC states that in all such attacks known to it the use of AI agents led to successful compromise of the victim's IT systems, and that the attackers used so-called agentic offensive frameworks, which search for vulnerabilities, select attack tools, evaluate results and plan next steps on their own. It names ARTEX and CyberStrikeAI as examples of publicly accessible agents and says their number has almost doubled since October 2026. The attacks exploited easily guessed or default passwords and known vulnerabilities in internet-facing systems, and the agents switched to other methods when defences reacted. In a radio interview on 26 November the NCSC's director, Florian Schütz, said five confirmed cases were known, three of them against critical infrastructure, that no major outages had been reported and that it was still unclear who was behind them; Keystone-SDA reported from that interview that two of the attacks on critical infrastructure were successful, which differs from the advisory's wording. The victims and sectors are not named and no technical indicators are published in the advisory. BleepingComputer reports that Italy's CSIRT issued a parallel warning about large-scale AI-agent campaigns the same week.",
+      "sources": [
+        {
+          "url": "https://www.bacs.admin.ch/en/26-ki-agenten-1-en",
+          "label": "Swiss National Cyber Security Centre (NCSC): AI agents: first confirmed cases in Switzerland (2026-11-24)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/italy-and-switzerland-warn-of-autonomous-ai-driven-cyberattacks/",
+          "label": "BleepingComputer (also covers Italy's CSIRT warning)"
+        },
+        {
+          "url": "https://www.nau.ch/politik/bundeshaus/erste-cyberangriffe-auf-kritische-infrastruktur-mit-ki-agenten-67207328",
+          "label": "Nau.ch / Keystone-SDA (2026-11-26, in German)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-24-swiss-ncsc-first-ai-agent-attacks.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-24-swiss-ncsc-first-ai-agent-attacks.md"
     }
   ]
 }

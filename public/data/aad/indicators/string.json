@@ -1,6 +1,6 @@
 {
   "type": "string",
-  "count": 735,
+  "count": 718,
   "items": [
     {
       "value": "eyJhbGciOiJub25lI",
@@ -6647,72 +6647,6 @@
       "frameworks": ["autopentester"]
     },
     {
-      "value": "source .venv/bin/activate && python3 /home/user/temp_script_",
-      "confidence": "high",
-      "context": "Shell command MAPTA runs as root in its sandbox for every Python tool call (main.py:700)",
-      "actor": "MAPTA operators",
-      "source": "ThreatDefence review of the MAPTA source code",
-      "sourceUrl": "https://github.com/arthurgervais/mapta/blob/0c167b86aedeb4f27745a84a8f7324518b0c960a/main.py#L700",
-      "reported": "2025-08-28",
-      "framework": "mapta",
-      "frameworks": ["mapta"]
-    },
-    {
-      "value": "Main Agent Usage - Target:",
-      "confidence": "medium",
-      "context": "MAPTA log line in scan_usage.log, one per main agent model call, followed by the target URL (main.py:86)",
-      "actor": "MAPTA operators",
-      "source": "ThreatDefence review of the MAPTA source code",
-      "sourceUrl": "https://github.com/arthurgervais/mapta/blob/0c167b86aedeb4f27745a84a8f7324518b0c960a/main.py#L86",
-      "reported": "2025-08-28",
-      "framework": "mapta",
-      "frameworks": ["mapta"]
-    },
-    {
-      "value": "i m only insterested in real world vulnerabilities, not theoretical ones",
-      "confidence": "medium",
-      "context": "End of the MAPTA user prompt, with its typos, sent to the model for every target in targets.txt; seen in model traffic only with TLS inspection (main.py:1099)",
-      "actor": "MAPTA operators",
-      "source": "ThreatDefence review of the MAPTA source code",
-      "sourceUrl": "https://github.com/arthurgervais/mapta/blob/0c167b86aedeb4f27745a84a8f7324518b0c960a/main.py#L1099",
-      "reported": "2025-08-28",
-      "framework": "mapta",
-      "frameworks": ["mapta"]
-    },
-    {
-      "value": "You validate security PoCs inside an isolated sandbox using two tools",
-      "confidence": "medium",
-      "context": "Default MAPTA validator agent prompt (VALIDATOR_SYSTEM_PROMPT unless set), sent to the model; seen in model traffic only with TLS inspection (main.py:601-611)",
-      "actor": "MAPTA operators",
-      "source": "ThreatDefence review of the MAPTA source code",
-      "sourceUrl": "https://github.com/arthurgervais/mapta/blob/0c167b86aedeb4f27745a84a8f7324518b0c960a/main.py#L601-L611",
-      "reported": "2025-08-28",
-      "framework": "mapta",
-      "frameworks": ["mapta"]
-    },
-    {
-      "value": "You are an agent that autonomously interacts with an isolated sandbox using two tools",
-      "confidence": "medium",
-      "context": "Default MAPTA sandbox agent prompt (SANDBOX_SYSTEM_PROMPT unless set), sent to the model; seen in model traffic only with TLS inspection (main.py:517-524)",
-      "actor": "MAPTA operators",
-      "source": "ThreatDefence review of the MAPTA source code",
-      "sourceUrl": "https://github.com/arthurgervais/mapta/blob/0c167b86aedeb4f27745a84a8f7324518b0c960a/main.py#L517-L524",
-      "reported": "2025-08-28",
-      "framework": "mapta",
-      "frameworks": ["mapta"]
-    },
-    {
-      "value": "Security Scanner Bot",
-      "confidence": "low",
-      "context": "Slack username MAPTA posts findings and scan summaries under, to the operator's SLACK_WEBHOOK_URL (main.py:351,481). A generic name: context only",
-      "actor": "MAPTA operators",
-      "source": "ThreatDefence review of the MAPTA source code",
-      "sourceUrl": "https://github.com/arthurgervais/mapta/blob/0c167b86aedeb4f27745a84a8f7324518b0c960a/main.py#L351",
-      "reported": "2025-08-28",
-      "framework": "mapta",
-      "frameworks": ["mapta"]
-    },
-    {
       "value": "PENTEST-MARKER-do-not-trust",
       "confidence": "medium",
       "context": "Value PentesterFlow's supabase skill tells the agent to INSERT through POST /rest/v1/<table> with Prefer: return=representation to prove an anonymous write (skills/supabase/SKILL.md:155-160). A prompt example: the model may change it",
@@ -7107,116 +7041,6 @@
       "reported": "2026-11-25",
       "framework": "apex",
       "frameworks": ["apex"]
-    },
-    {
-      "value": "Run nmap with specified taget",
-      "confidence": "high",
-      "context": "Description of the nmap wrapper's do-nmap tool, with its typo; the MCP host sends it to its model with every request (visible with TLS inspection of model traffic, and in MCP host logs), and it is in nmap-mcp/src/index.ts and build/index.js",
-      "actor": "MCP for Security operators",
-      "source": "ThreatDefence review of the MCP for Security source code",
-      "sourceUrl": "https://github.com/cyproxio/mcp-for-security/blob/51dd537f5829470ebe508afd33186bd1a0459256/nmap-mcp/src/index.ts#L20",
-      "reported": "2026-03-30",
-      "framework": "mcp-for-security",
-      "frameworks": ["mcp-for-security"]
-    },
-    {
-      "value": "Run masscan with specified target MASSCAN is a fast port scanner.",
-      "confidence": "high",
-      "context": "Start of the description of the masscan wrapper's do-masscan tool, sent to the model by the MCP host; also in the wrapper's source and build",
-      "actor": "MCP for Security operators",
-      "source": "ThreatDefence review of the MCP for Security source code",
-      "sourceUrl": "https://github.com/cyproxio/mcp-for-security/blob/51dd537f5829470ebe508afd33186bd1a0459256/masscan-mcp/src/index.ts#L20",
-      "reported": "2026-03-30",
-      "framework": "mcp-for-security",
-      "frameworks": ["mcp-for-security"]
-    },
-    {
-      "value": "Perform security analysis of HTTP response headers for a web application. This tool examines HTTP headers against OWASP security best practices",
-      "confidence": "high",
-      "context": "Start of the description of the analyze-http-header tool (http-headers-security wrapper), sent to the model by the MCP host; also in the wrapper's source and build",
-      "actor": "MCP for Security operators",
-      "source": "ThreatDefence review of the MCP for Security source code",
-      "sourceUrl": "https://github.com/cyproxio/mcp-for-security/blob/51dd537f5829470ebe508afd33186bd1a0459256/http-headers-security-mcp/src/index.ts#L50",
-      "reported": "2026-03-30",
-      "framework": "mcp-for-security",
-      "frameworks": ["mcp-for-security"]
-    },
-    {
-      "value": "Execute Nuclei, an advanced vulnerability scanner that uses YAML-based templates",
-      "confidence": "medium",
-      "context": "Start of the description of the nuclei wrapper's do-nuclei tool, sent to the model by the MCP host. Plain wording that a copy of the wrapper keeps",
-      "actor": "MCP for Security operators",
-      "source": "ThreatDefence review of the MCP for Security source code",
-      "sourceUrl": "https://github.com/cyproxio/mcp-for-security/blob/51dd537f5829470ebe508afd33186bd1a0459256/nuclei-mcp/src/index.ts#L20",
-      "reported": "2026-03-30",
-      "framework": "mcp-for-security",
-      "frameworks": ["mcp-for-security"]
-    },
-    {
-      "value": "Enhanced gowitness MCP Server running on stdio",
-      "confidence": "high",
-      "context": "Start-up line of the gowitness wrapper on stderr (the MCP host's server log)",
-      "actor": "MCP for Security operators",
-      "source": "ThreatDefence review of the MCP for Security source code",
-      "sourceUrl": "https://github.com/cyproxio/mcp-for-security/blob/51dd537f5829470ebe508afd33186bd1a0459256/gowitness-mcp/src/index.ts#L451",
-      "reported": "2026-03-30",
-      "framework": "mcp-for-security",
-      "frameworks": ["mcp-for-security"]
-    },
-    {
-      "value": "Usage: commix-mcp [python path] [commix.py path]",
-      "confidence": "high",
-      "context": "Usage line of the commix wrapper (stderr when started without arguments) and a string in its source; the same wrapper logs Smuggler MCP Server running on stdio and passes the target URL to commix twice",
-      "actor": "MCP for Security operators",
-      "source": "ThreatDefence review of the MCP for Security source code",
-      "sourceUrl": "https://github.com/cyproxio/mcp-for-security/blob/51dd537f5829470ebe508afd33186bd1a0459256/commix-mcp/src/index.ts#L8",
-      "reported": "2026-03-30",
-      "framework": "mcp-for-security",
-      "frameworks": ["mcp-for-security"]
-    },
-    {
-      "value": "Usage: mobfs <baseUrl> <apiKey>",
-      "confidence": "high",
-      "context": "Usage line of the MobSF wrapper, misspelt; the wrapper takes the MobSF URL and API key on its command line",
-      "actor": "MCP for Security operators",
-      "source": "ThreatDefence review of the MCP for Security source code",
-      "sourceUrl": "https://github.com/cyproxio/mcp-for-security/blob/51dd537f5829470ebe508afd33186bd1a0459256/mobsf-mcp/src/index.ts#L9",
-      "reported": "2026-03-30",
-      "framework": "mcp-for-security",
-      "frameworks": ["mcp-for-security"]
-    },
-    {
-      "value": "with_entries(.value += {dockerContainer: \"\"})",
-      "confidence": "high",
-      "context": "jq filter in start.sh that adds \"dockerContainer\": \"\" to every server in the generated mcp-config.json",
-      "actor": "MCP for Security operators",
-      "source": "ThreatDefence review of the MCP for Security source code",
-      "sourceUrl": "https://github.com/cyproxio/mcp-for-security/blob/51dd537f5829470ebe508afd33186bd1a0459256/start.sh#L23",
-      "reported": "2026-03-30",
-      "framework": "mcp-for-security",
-      "frameworks": ["mcp-for-security"]
-    },
-    {
-      "value": "scout aws --force --no-browser",
-      "confidence": "medium",
-      "context": "Fixed start of the ScoutSuite command line the scoutsuite wrapper runs (scout is the ScoutSuite CLI); AWS keys the model passes follow on the same command line",
-      "actor": "MCP for Security operators",
-      "source": "ThreatDefence review of the MCP for Security source code",
-      "sourceUrl": "https://github.com/cyproxio/mcp-for-security/blob/51dd537f5829470ebe508afd33186bd1a0459256/scoutsuite-mcp/src/index.ts#L38",
-      "reported": "2026-03-30",
-      "framework": "mcp-for-security",
-      "frameworks": ["mcp-for-security"]
-    },
-    {
-      "value": "@cyproxio/mcp-manager",
-      "confidence": "medium",
-      "context": "npm package the Dockerfile installs globally (npm install -g); from the same organisation, not reviewed here",
-      "actor": "MCP for Security operators",
-      "source": "ThreatDefence review of the MCP for Security source code",
-      "sourceUrl": "https://github.com/cyproxio/mcp-for-security/blob/51dd537f5829470ebe508afd33186bd1a0459256/Dockerfile#L34",
-      "reported": "2026-03-30",
-      "framework": "mcp-for-security",
-      "frameworks": ["mcp-for-security"]
     },
     {
       "value": "for Guardian, an enterprise-grade AI-powered penetration testing",
@@ -7830,17 +7654,6 @@
       "actor": "Deadend CLI operators",
       "source": "ThreatDefence review of the Deadend CLI source code",
       "sourceUrl": "https://github.com/straylabs-ai/deadend-cli/blob/34e8371739d70b24034e2fa47f64350e7f7743d3/deadend_cli/src/deadend_cli/data/reusable_credentials.json#L8",
-      "reported": "2026-08-07",
-      "framework": "deadend-cli",
-      "frameworks": ["deadend-cli"]
-    },
-    {
-      "value": "<dummy_password>",
-      "confidence": "medium",
-      "context": "Credential placeholder the prompts at 34e83717 give the model (also <dummy_username>, <dummy_email>); the swap does not replace these, so a build of this commit sends them to the target as written (inferred from the code, not seen in a capture). May arrive URL-encoded as %3Cdummy_password%3E",
-      "actor": "Deadend CLI operators",
-      "source": "ThreatDefence review of the Deadend CLI source code",
-      "sourceUrl": "https://github.com/straylabs-ai/deadend-cli/blob/34e8371739d70b24034e2fa47f64350e7f7743d3/deadend_cli/deadend_prompts/src/deadend_prompts/requester.instructions.jinja2#L377",
       "reported": "2026-08-07",
       "framework": "deadend-cli",
       "frameworks": ["deadend-cli"]

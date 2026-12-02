@@ -9,7 +9,7 @@
     "sigma": 5,
     "suricata": 8,
     "yara": 2,
-    "indicators": 16
+    "indicators": 14
   },
   "techniques": [
     {
@@ -39,8 +39,8 @@
     },
     {
       "id": "T1595.002",
-      "score": 9,
-      "comment": "KQL hunt: Deadend CLI testing you: its reflection marker in web logs, and its setup traffic in proxy and DNS logs; Sigma: Deadend CLI Reflection Probe Marker in Web Logs; Suricata: 3813421 TD Deadend CLI reflection probe marker in URI; Suricata: 3813422 TD Deadend CLI reflection probe marker in request body; Suricata: 3813423 TD Deadend CLI shipped test account password in request; Suricata: 3813424 TD Deadend CLI shipped test account e-mail in request; Suricata: 3813425 TD Deadend CLI unreplaced credential placeholder in request; Suricata: 3813426 TD Deadend CLI example header X-App deadend; "
+      "score": 7,
+      "comment": "KQL hunt: Deadend CLI testing you: its reflection marker in web logs, and its setup traffic in proxy and DNS logs; Sigma: Deadend CLI Reflection Probe Marker in Web Logs; Suricata: 3813421 TD Deadend CLI reflection probe marker in URI; Suricata: 3813422 TD Deadend CLI reflection probe marker in request body; Suricata: 3813423 TD Deadend CLI shipped test account password in request; Suricata: 3813424 TD Deadend CLI shipped test account e-mail in request; YARA: DeadendCLI_Credential_Wallet"
     },
     {
       "id": "T1610",
@@ -120,30 +120,6 @@
       "framework": "deadend-cli",
       "frameworks": ["deadend-cli"],
       "type": "account_name"
-    },
-    {
-      "value": "<dummy_password>",
-      "confidence": "medium",
-      "context": "Credential placeholder the prompts at 34e83717 give the model (also <dummy_username>, <dummy_email>); the swap does not replace these, so a build of this commit sends them to the target as written (inferred from the code, not seen in a capture). May arrive URL-encoded as %3Cdummy_password%3E",
-      "actor": "Deadend CLI operators",
-      "source": "ThreatDefence review of the Deadend CLI source code",
-      "sourceUrl": "https://github.com/straylabs-ai/deadend-cli/blob/34e8371739d70b24034e2fa47f64350e7f7743d3/deadend_cli/deadend_prompts/src/deadend_prompts/requester.instructions.jinja2#L377",
-      "reported": "2026-08-07",
-      "framework": "deadend-cli",
-      "frameworks": ["deadend-cli"],
-      "type": "string"
-    },
-    {
-      "value": "X-App: deadend",
-      "confidence": "low",
-      "context": "Example request header in the authenticate tool's JSON-flow description; sent only if the model copies the example",
-      "actor": "Deadend CLI operators",
-      "source": "ThreatDefence review of the Deadend CLI source code",
-      "sourceUrl": "https://github.com/straylabs-ai/deadend-cli/blob/34e8371739d70b24034e2fa47f64350e7f7743d3/deadend_cli/deadend_prompts/src/deadend_prompts/tools/authenticate.description.jinja2#L132",
-      "reported": "2026-08-07",
-      "framework": "deadend-cli",
-      "frameworks": ["deadend-cli"],
-      "type": "http_header"
     },
     {
       "value": "xoxruns/sandboxed_kali",
