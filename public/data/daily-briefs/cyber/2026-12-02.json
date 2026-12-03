@@ -1,0 +1,145 @@
+{
+  "type": "cyber",
+  "date": "2026-12-02",
+  "threatLevel": "",
+  "executiveSummary": "Threat level is elevated to HIGH for OT/ICS environments due to concurrent, credible risks: (1) confirmed exploitation of OT controllers (Danfoss AK-SM 800A) listed in CISA's KEV catalog, (2) high-severity flaws in WAGO OS Linux enabling command execution and PROFIBUS changes, (3) multiple OPC UA server-stack issues (Eclipse Milo) impacting industrial servers, and (4) active, AI-enabled intrusion acceleration reported by CISA affecting government and critical infrastructure. OT controllers and facility refrigeration systems face immediate exposure. CISA added Danfoss AK-SM 800A CVEs to KEV; France's CERT-FR separately reported compromises of internet-exposed refrigeration controllers. Remove public exposure, patch, and monitor for unauthorized setpoint changes. Security Advisory Supporting Report Siemens S7 PLCs are under active threat from scripts that provide read/write access via S7comm; U.S. agencies warn of scanning, weak credentials, and pre-positioning on critical sectors. Inventory, harden, and block TCP/102 from untrusted networks. Security Advisory WAGO OS Linux ( Security Advisory OPC UA ecosystem risk: Eclipse Milo vulnerabilities enable unauthorized reads, method execution bypass, and DoS across widespread industrial servers. Enforce strong security policies and update vendor components embedding Milo. Supporting Report AI-enabled offensive frameworks (ARTEX, Cairn, PentAGI, HexStrike, Cyber Strike AI) are actively used by adversaries to accelerate intrusion workflows against government and critical infrastructure. Reduce internet exposure and tighten identity, logging, and segmentation controls now. Security Advisory Widespread web-layer exploitation drives initial access risk: PHP zero-days with mass exploitation and emergency fixes; TYPO3 CMS and Rejetto HFS added to KEV; SiteGuard Server Edition exploited in the wild. Patch and hunt for web shells immediately. View Article Security Advisory Executive Summary sources are limited to representative, authoritative advisories and primary reporting.",
+  "keyFindings": [
+    {
+      "title": "Multiple OT device families are in-scope for immediate action",
+      "summary": "Danfoss AK-SM/AK-SC, WAGO CC100/PFC/Edge, and Siemens S7 PLCs show credible exploitation paths or active targeting. Security Advisory Security Advisory"
+    },
+    {
+      "title": "AI-enabled offensive automation is operationally present; AOFs increase speed/sc",
+      "summary": "AI-enabled offensive automation is operationally present; AOFs increase speed/scale of exploitation against exposed assets and identity systems bridging to OT. Security Advisory"
+    },
+    {
+      "title": "OPC UA server-stack flaws (Eclipse Milo) risk unauthorized access/DoS; rigorousl",
+      "summary": "OPC UA server-stack flaws (Eclipse Milo) risk unauthorized access/DoS; rigorously enforce SignAndEncrypt and disable anonymous endpoints where feasible. Supporting Report"
+    },
+    {
+      "title": "Internet-exposed refrigeration controllers are being compromised in the field (C",
+      "summary": "Internet-exposed refrigeration controllers are being compromised in the field (CERT-FR). Eliminate exposure, enable logging, and require VPN/MFA. Supporting Report"
+    },
+    {
+      "title": "Web-layer exploitation pressure is high",
+      "summary": "emergency PHP patches, KEV additions for Drupal/GeoServer/TYPO3/HFS, and active SiteGuard RCE exploitation. View Article Security Advisory"
+    },
+    {
+      "title": "Edge/perimeter exploitation remains a primary ransomware vector (Gunra, SafePay)",
+      "summary": "Edge/perimeter exploitation remains a primary ransomware vector (Gunra, SafePay) with credible IT-to-OT pivot risk; enforce MFA, patch VPNs, and segment aggressively. Security Advisory Security Advisory"
+    }
+  ],
+  "dashboard": {
+    "kpis": [
+      {
+        "value": "Recent 1-4 weeks",
+        "label": "Assessment Window"
+      },
+      {
+        "value": "60+",
+        "label": "Events Curated"
+      },
+      {
+        "value": "12+",
+        "label": "Actively Exploited Items"
+      },
+      {
+        "value": "10+",
+        "label": "Direct OT/ICS-Relevant Advisories"
+      },
+      {
+        "value": "Yes",
+        "label": "AI-Enabled Adversary Activity"
+      },
+      {
+        "value": "18",
+        "label": "ESCALATE Events"
+      },
+      {
+        "value": "32",
+        "label": "MONITOR Events"
+      },
+      {
+        "value": "10",
+        "label": "IGNORE/Informational"
+      },
+      {
+        "value": "10",
+        "label": "Known Exploited (KEV) Adds"
+      },
+      {
+        "value": "6+",
+        "label": "OT Vendors Affected"
+      }
+    ],
+    "activelyExploited": [],
+    "vendors": [
+      "Danfoss (AK-SM/AK-SC) WAGO (CC100, PFC100/200 G2, Edge) Siemens S7 (200/300/400/1200/1500) OPC UA / Eclipse Milo Advantech (EKI/WISE gateways) Zimbra Collaboration Suite PHP",
+      "SiteGuard Server Edition",
+      "TYPO3",
+      "HFS"
+    ],
+    "sectors": [
+      "Water and Wastewater, Energy, Critical Manufacturing (PLC/OPC UA, controller risks) Commercial Facilities / Food & Agriculture (cold-chain, building refrigeration) Government and Public Services (Zimbra, agentic automation, PHP exposure) Healthcare (integration platforms, medical imaging toolkits) Transportation/Telecom (ISP-layer intrusions; virtualization/voice platforms)"
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "China-nexus covert device networks: adversaries leverage compromised SOHO/IoT devices (e.g., Volt/Flax Typhoon playbooks) to route operations and pre-position in critical infrastructure. Harden edge devices and restrict egress from OT. Security Advisory",
+        "Router hygiene advisory (Russian FSB Center 16): SNMP abuse, Smart Install, and TFTP exfil against network gear; enforce SNMPv3 authPriv, disable SMI, restrict mgmt. Security Advisory",
+        "Zimbra (Void Blizzard/LAUNDRY BEAR): zero-day phishing/XSS chain to mass email theft and persistence via app passwords; patch ZCS and revoke app passwords. Security Advisory",
+        "Ransomware (Gunra, SafePay) abusing edge devices and LOTL, with data theft plus encryption-significant OT adjacency risk if IT/OT boundaries are porous. Security Advisory Security Advisory"
+      ]
+    }
+  ],
+  "relevance": "Direct OT risk is elevated by: (a) active PLC access abuse (Siemens S7), (b) KEV-listed Danfoss controllers, (c) WAGO controller command injection and PROFIBUS alteration, and (d) protocol-stack flaws (OPC UA) common in water, energy, manufacturing, and commercial facilities. Multiple IT-edge vectors (PHP zero-days, SiteGuard, KEV web service entries) increase the likelihood of enterprise compromise with potential pivot into OT if segmentation is weak.",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "WAGO OS Linux ( Security Advisory",
+        "Danfoss AK-SM 8xxA (≤5.4.0): CVE-2026-129713 (stack overflow → RCE), mitigations include Strict Mode and network isolation. Security Advisory",
+        "OPC UA: Eclipse Milo (0.6.0-1.1.4) authorization bypass/DoS families in widespread industrial servers-update vendors, enforce SignAndEncrypt. Supporting Report",
+        "Advantech EKI/WISE gateways: remotely exploitable injection and mgmt flaws; remove exposure, upgrade firmware. Supporting Report Supporting Report",
+        "SiteGuard Server Edition (CVE-2026-106931) exploited in the wild; disable default-enabled statistics feature and patch. Security Advisory",
+        "PHP 8.x emergency RCE fixes (CVE-2026-109618/109619) amid mass exploitation; hunt for web shells, rotate secrets. View Article",
+        "KEV adds impacting OT & web services (Danfoss, Drupal/GeoServer, TYPO3/HFS, Juniper/Mitel/Xen Orchestra). Security Advisory Security Advisory"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Exploit Public-Facing Application (T1190): PHP, SiteGuard, GeoServer/Drupal/KEV chains.",
+      "Valid Accounts (T1078) and External Remote Services (T1133): VPN/RDP/IMAP app passwords (Zimbra).",
+      "Command and Scripting Interpreter (T1059): WBM command injection, web shells, PLC PUT/GET misuse.",
+      "Masquerading & Living-off-the-Land (T1036/T1218): Snap7 tools mimicking monitoring, PsExec/Impacket, msiexec.",
+      "Exfiltration Over Web Services/DNS (T1567/T1048): Zimbra Flowerbed exfil, router TFTP copies, cloud storage abuse."
+    ],
+    "mitreIds": [
+      "T1190",
+      "T1078",
+      "T1133",
+      "T1059",
+      "T1036",
+      "T1218",
+      "T1567",
+      "T1048"
+    ]
+  },
+  "outlook72h": "Expect opportunistic scanning and exploitation attempts against PHP and SiteGuard instances; web shells and credential theft likely on unpatched hosts. Continued probing of PLCs (TCP/102) and refrigeration/building controllers; prioritize discovery and isolation of exposed devices. Agentic frameworks will shorten the exploit-to-impact timeline-assume reduced defender dwell time; emphasize automated detections and pre-approved containment.",
+  "relatedCves": [
+    "CVE-2026-80466",
+    "CVE-2026-88850",
+    "CVE-2026-129713",
+    "CVE-2026-106931",
+    "CVE-2026-109618",
+    "CVE-2026-67280",
+    "CVE-2026-125615",
+    "CVE-2026-71409",
+    "CVE-2026-127027"
+  ]
+}
