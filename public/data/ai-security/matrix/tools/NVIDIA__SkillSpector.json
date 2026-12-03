@@ -3,13 +3,13 @@
   "repo": "NVIDIA/SkillSpector",
   "category": "scanner",
   "scope": ["agentic"],
-  "stars": 28339,
+  "stars": 28605,
   "description": "Security scanner for AI agent skills. Detect vulnerabilities, malicious patterns, security risks, prompt injection, data exfiltration, and supply-chain risks in Claude Code, Codex, and MCP skills before you install them.",
   "homepage": "https://docs.nvidia.com/skills/scanning-agent-skills",
   "added": "2026-10-05",
-  "checkedAt": "2026-12-01T03:21:14Z",
-  "pushedAt": "2026-11-29",
-  "daysIdle": 2,
+  "checkedAt": "2026-12-03T03:20:48Z",
+  "pushedAt": "2026-12-02",
+  "daysIdle": 1,
   "archived": false,
   "license": "Apache-2.0",
   "upstream": {
@@ -18,28 +18,28 @@
       "description": "Checks an agent skill before you install it, following the files it pulls in and asking a model whether any of it is trying to misdirect the agent. Each verdict carries the provenance behind it."
     },
     "derived": {
-      "checked_at": "2026-12-01T03:21:14Z",
+      "checked_at": "2026-12-03T03:20:48Z",
       "cloned": true,
       "alive": {
         "archived": false,
-        "pushed_at": "2026-11-29",
-        "days_since_push": 2,
-        "total_commits": 3145,
-        "last100_span_days": 11,
+        "pushed_at": "2026-12-02",
+        "days_since_push": 1,
+        "total_commits": 3147,
+        "last100_span_days": 13,
         "last100_authors": 26,
-        "last_commit_sha": "aadffa3",
-        "last_commit_message": "fix(e1): report Ruby and Go HTTP client uploads (#1094)\n\n* fix(e1): report Ruby and Go HTTP client uploads\n\nE1 only knew Python, JavaScript fetch and curl/wget upload forms, so a\nskill posting a private key with Net::HTTP.post or Go's http.Post got no\nExternal Transmission finding.\n\nAdd E1 patterns for Ruby Net::HTTP post/post_form and Post/Put/Patch\nrequest objects, HTTParty/RestClient/Faraday post/put/patch, and Go\nhttp.Post, http.PostForm, client.Post with a URL literal, and\nhttp.NewRequest(WithContext) with a POST/PUT/PATCH method. Go method\nnames are case-sensitive so JavaScript http.post is not matched, and\nread-only get requests are not reported.\n\nSigned-off-by: chiragmangaldev3112 <chiragmangal3112@gmail.com>\n\n* fix(e1): accept Go context expressions and raw string literals\n\nNewRequestWithContext now accepts names, selectors and calls such as\ncontext.Background() or r.Context() as its context argument, and the Go\nURL/method guards accept raw string delimiters alongside double quotes.\n\nSigned-off-by: chiragmangaldev3112 <chiragmangal3112@gmail.com>\n\n* style: apply ruff format to new tests\n\nSigned-off-by: chiragmangaldev3112 <chiragmangal3112@gmail.com>\n\n* fix(e1): tokenize Go string literals in request constructors\n\nConsume string literals inside NewRequestWithContext context arguments as\nwhole tokens so a parenthesis in one cannot close or open the call, and\nrequire matching delimiters plus an argument boundary on the method literal\nso POST\" inside a raw string is not read as the verb.\n\nSigned-off-by: chiragmangaldev3112 <chiragmangal3112@gmail.com>\n\n* fix(e1): consume Go rune literals and comments in context arguments\n\nA parenthesis inside a rune literal or a comment was read as a call\ndelimiter, so the upload verb after the context argument was never\nreached. Consume both as whole tokens, allow one more level of nested\ncontext calls, and bound repetition and multi-line tokens so adversarial\ninput still scans in linear time.\n\nSigned-off-by: chiragmangaldev3112 <chiragmangal3112@gmail.com>\n\n---------\n\nSigned-off-by: chiragmangaldev3112 <chiragmangal3112@gmail.com>\nSigned-off-by: Narendran Raghavan <nraghavan@nvidia.com>\nCo-authored-by: Narendran Raghavan <nraghavan@nvidia.com>",
-        "last_commit_at": "2026-11-29",
-        "releases": 25,
-        "latest_release_at": "2026-11-24",
-        "days_since_release": 7,
-        "days_idle": 2,
+        "last_commit_sha": "6fbea4d",
+        "last_commit_message": "Recognize padded Markdown fence examples (#1261)\n\n* fix(static): recognize padded Markdown fence examples\n\nSigned-off-by: Narendran Raghavan <nraghavan@nvidia.com>\n\n* fix(static): preserve inline Markdown rendering examples\n\nSigned-off-by: Narendran Raghavan <nraghavan@nvidia.com>\n\n---------\n\nSigned-off-by: Narendran Raghavan <nraghavan@nvidia.com>",
+        "last_commit_at": "2026-12-01",
+        "releases": 26,
+        "latest_release_at": "2026-12-02",
+        "days_since_release": 1,
+        "days_idle": 1,
         "relocated": false
       },
       "identity": {
         "canonical_repo": "NVIDIA/SkillSpector",
-        "stars": 28339,
-        "forks": 2550,
+        "stars": 28605,
+        "forks": 2573,
         "created_at": "2026-03-21",
         "is_fork": false,
         "contributors": 100,
@@ -62,7 +62,7 @@
       },
       "licence": { "file": "Apache-2.0", "api_spdx": "Apache-2.0", "readme_claim": "Apache-2.0", "conflict": null },
       "shape": {
-        "loc": 306161,
+        "loc": 306466,
         "code_files": 470,
         "files": 615,
         "has_ci": true,
@@ -78,7 +78,11 @@
       },
       "substrate": { "bundled": [], "manifests": [] },
       "rebadge": null,
-      "risk": { "licence": false, "install": true, "phones_home": true, "opaque": false, "host_access": false }
+      "risk": { "licence": false, "install": true, "phones_home": true, "opaque": false, "host_access": false },
+      "risk_where": {
+        "install": "README.md:728",
+        "phones_home": "src/skillspector/nodes/analyzers/static_patterns_tool_misuse.py:7120"
+      }
     }
   }
 }
