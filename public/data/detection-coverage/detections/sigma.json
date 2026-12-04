@@ -1308,6 +1308,17 @@
     "products": ["bedrock", "guardrail", "updated", "rules", "cloudtrail"]
   },
   {
+    "rid": "sigma:rules/cloud/aws/cloudtrail/aws_cloudtrail_bucket_block_public_access_weakened.yml",
+    "source": "sigma",
+    "title": "AWS Bucket Block Public Access Weakened",
+    "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/aws/cloudtrail/aws_cloudtrail_bucket_block_public_access_weakened.yml",
+    "level": "medium",
+    "techniques": [],
+    "cves": [],
+    "updated": "2026-10-21",
+    "products": ["bucket", "block", "public", "access", "weakened", "rules", "cloudtrail"]
+  },
+  {
     "rid": "sigma:rules/cloud/aws/cloudtrail/aws_cloudtrail_bucket_deleted.yml",
     "source": "sigma",
     "title": "AWS Bucket Deleted",
@@ -1357,7 +1368,7 @@
     "title": "AWS GuardDuty Detector Deleted Or Updated",
     "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/aws/cloudtrail/aws_cloudtrail_guardduty_detector_deleted_or_updated.yml",
     "level": "high",
-    "techniques": [],
+    "techniques": ["T1685"],
     "cves": [],
     "updated": "2025-11-27",
     "products": ["guardduty", "detector", "deleted", "updated", "rules", "cloudtrail"]
@@ -5582,6 +5593,17 @@
     "products": ["capsh", "shell", "invocation", "rules", "process", "creation", "proc"]
   },
   {
+    "rid": "sigma:rules/linux/process_creation/proc_creation_lnx_celery_worker_shell_spawn.yml",
+    "source": "sigma",
+    "title": "Shell Spawned by Celery Worker Process",
+    "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_celery_worker_shell_spawn.yml",
+    "level": "medium",
+    "techniques": [],
+    "cves": ["CVE-2021-23727"],
+    "updated": "2026-10-17",
+    "products": ["shell", "spawned", "celery", "worker", "process", "rules", "creation", "proc", "spawn"]
+  },
+  {
     "rid": "sigma:rules/linux/process_creation/proc_creation_lnx_chattr_immutable_removal.yml",
     "source": "sigma",
     "title": "Remove Immutable File Attribute",
@@ -6037,24 +6059,24 @@
   {
     "rid": "sigma:rules/linux/process_creation/proc_creation_lnx_local_account.yml",
     "source": "sigma",
-    "title": "Local System Accounts Discovery - Linux",
+    "title": "Local System Accounts Discovery Attempt - Linux",
     "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_local_account.yml",
     "level": "low",
     "techniques": ["T1087.001"],
     "cves": [],
     "updated": "2020-10-08",
-    "products": ["local", "accounts", "discovery", "rules", "process", "creation", "proc", "account"]
+    "products": ["local", "accounts", "discovery", "attempt", "rules", "process", "creation", "proc", "account"]
   },
   {
     "rid": "sigma:rules/linux/process_creation/proc_creation_lnx_local_groups.yml",
     "source": "sigma",
-    "title": "Local Groups Discovery - Linux",
+    "title": "Local Groups Discovery Attempt - Linux",
     "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_local_groups.yml",
     "level": "low",
     "techniques": ["T1069.001"],
     "cves": [],
     "updated": "2020-10-11",
-    "products": ["local", "groups", "discovery", "rules", "process", "creation", "proc"]
+    "products": ["local", "groups", "discovery", "attempt", "rules", "process", "creation", "proc"]
   },
   {
     "rid": "sigma:rules/linux/process_creation/proc_creation_lnx_malware_gobrat_grep_payload_discovery.yml",
@@ -8154,6 +8176,17 @@
     "products": ["wannacry", "killswitch", "domain", "rules", "network"]
   },
   {
+    "rid": "sigma:rules/network/dns/net_dns_wildcard_dns_service.yml",
+    "source": "sigma",
+    "title": "DNS Query to Wildcard DNS Services - Network",
+    "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/network/dns/net_dns_wildcard_dns_service.yml",
+    "level": "medium",
+    "techniques": [],
+    "cves": [],
+    "updated": "2026-11-05",
+    "products": ["query", "wildcard", "services", "network", "rules", "service"]
+  },
+  {
     "rid": "sigma:rules/network/firewall/net_firewall_cleartext_protocols.yml",
     "source": "sigma",
     "title": "Cleartext Protocol Usage",
@@ -9499,7 +9532,7 @@
     "source": "sigma",
     "title": "AppLocker Application Would Have Been Blocked",
     "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/applocker/win_applocker_application_would_have_been_blocked.yml",
-    "level": "medium",
+    "level": "low # increase to medium or high based on the criticality of the applications being monitored and false positive tolerance.",
     "techniques": [],
     "cves": [],
     "updated": "2026-03-26",
@@ -9577,7 +9610,7 @@
     "source": "sigma",
     "title": "AppX Located in Known Staging Directory Added to Deployment Pipeline",
     "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/appxdeployment_server/win_appxdeployment_server_appx_package_in_staging_directory.yml",
-    "level": "high",
+    "level": "medium",
     "techniques": [],
     "cves": [],
     "updated": "2023-01-11",
@@ -11330,6 +11363,28 @@
     "cves": [],
     "updated": "2021-05-03",
     "products": ["hidden", "local", "user", "creation", "rules", "builtin", "security"]
+  },
+  {
+    "rid": "sigma:rules/windows/builtin/security/win_security_hktl_defendnot_default_scheduled_task_activity.yml",
+    "source": "sigma",
+    "title": "HackTool - Defendnot Default Scheduled Task Activity",
+    "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_hktl_defendnot_default_scheduled_task_activity.yml",
+    "level": "high",
+    "techniques": [],
+    "cves": [],
+    "updated": "2026-10-18",
+    "products": [
+      "hacktool",
+      "defendnot",
+      "default",
+      "scheduled",
+      "task",
+      "activity",
+      "rules",
+      "builtin",
+      "security",
+      "hktl"
+    ]
   },
   {
     "rid": "sigma:rules/windows/builtin/security/win_security_hktl_edr_silencer.yml",
@@ -14605,6 +14660,17 @@
     "products": ["query", "visual", "studio", "code", "tunnels", "domain", "rules", "vscode", "tunnel", "communication"]
   },
   {
+    "rid": "sigma:rules/windows/dns_query/dns_query_win_wildcard_dns_service.yml",
+    "source": "sigma",
+    "title": "DNS Query to Wildcard DNS Services - Windows",
+    "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/dns_query/dns_query_win_wildcard_dns_service.yml",
+    "level": "medium",
+    "techniques": [],
+    "cves": [],
+    "updated": "2026-11-05",
+    "products": ["query", "wildcard", "services", "rules", "service"]
+  },
+  {
     "rid": "sigma:rules/windows/driver_load/driver_load_win_mal_drivers_names.yml",
     "source": "sigma",
     "title": "Malicious Driver Load By Name",
@@ -17570,6 +17636,28 @@
     "cves": [],
     "updated": "2023-06-01",
     "products": ["powershell", "loaded", "office", "application", "rules", "image", "load"]
+  },
+  {
+    "rid": "sigma:rules/windows/image_load/image_load_office_taskschd_dll_load.yml",
+    "source": "sigma",
+    "title": "Microsoft Office Application Loading Task Scheduler DLL",
+    "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/image_load/image_load_office_taskschd_dll_load.yml",
+    "level": "medium",
+    "techniques": ["T1053.005"],
+    "cves": [],
+    "updated": "2026-11-04",
+    "products": [
+      "microsoft",
+      "office",
+      "application",
+      "loading",
+      "task",
+      "scheduler",
+      "rules",
+      "image",
+      "load",
+      "taskschd"
+    ]
   },
   {
     "rid": "sigma:rules/windows/image_load/image_load_office_vbadll_load.yml",
@@ -20610,6 +20698,17 @@
     "cves": [],
     "updated": "2021-12-16",
     "products": ["security", "software", "discovery", "powershell", "script", "rules", "posh", "process"]
+  },
+  {
+    "rid": "sigma:rules/windows/powershell/powershell_script/posh_ps_hktl_defendnot_installation.yml",
+    "source": "sigma",
+    "title": "HackTool - Defendnot Installation via PowerShell One-Liner",
+    "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/powershell/powershell_script/posh_ps_hktl_defendnot_installation.yml",
+    "level": "high",
+    "techniques": [],
+    "cves": [],
+    "updated": "2026-10-18",
+    "products": ["hacktool", "defendnot", "installation", "powershell", "liner", "rules", "script", "posh", "hktl"]
   },
   {
     "rid": "sigma:rules/windows/powershell/powershell_script/posh_ps_hktl_rubeus.yml",
@@ -25531,7 +25630,7 @@
     "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_findstr_security_keyword_lookup.yml",
     "level": "medium",
     "techniques": ["T1518.001"],
-    "cves": ["CVE-2023-42793"],
+    "cves": [],
     "updated": "2023-10-20",
     "products": ["security", "keyword", "lookup", "findstr", "rules", "process", "creation", "proc"]
   },
@@ -26126,6 +26225,17 @@
     "products": ["hacktool", "createminidump", "execution", "rules", "process", "creation", "proc", "hktl"]
   },
   {
+    "rid": "sigma:rules/windows/process_creation/proc_creation_win_hktl_defendnot_execution.yml",
+    "source": "sigma",
+    "title": "HackTool - Defendnot Execution",
+    "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_hktl_defendnot_execution.yml",
+    "level": "high",
+    "techniques": [],
+    "cves": [],
+    "updated": "2026-09-27",
+    "products": ["hacktool", "defendnot", "execution", "rules", "process", "creation", "proc", "hktl"]
+  },
+  {
     "rid": "sigma:rules/windows/process_creation/proc_creation_win_hktl_dinjector.yml",
     "source": "sigma",
     "title": "HackTool - DInjector PowerShell Cradle Execution",
@@ -26291,6 +26401,17 @@
       "proc",
       "hktl"
     ]
+  },
+  {
+    "rid": "sigma:rules/windows/process_creation/proc_creation_win_hktl_goldendmsa.yml",
+    "source": "sigma",
+    "title": "HackTool - GoldenDMSA Execution",
+    "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_hktl_goldendmsa.yml",
+    "level": "high",
+    "techniques": [],
+    "cves": [],
+    "updated": "2026-10-19",
+    "products": ["hacktool", "goldendmsa", "execution", "rules", "process", "creation", "proc", "hktl"]
   },
   {
     "rid": "sigma:rules/windows/process_creation/proc_creation_win_hktl_handlekatz.yml",
@@ -33057,6 +33178,17 @@
       "from",
       "paths"
     ]
+  },
+  {
+    "rid": "sigma:rules/windows/process_creation/proc_creation_win_reg_internal_tools_setting_tampering.yml",
+    "source": "sigma",
+    "title": "Registry Tampering Of Internal Tools Settings",
+    "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_reg_internal_tools_setting_tampering.yml",
+    "level": "medium",
+    "techniques": ["T1112"],
+    "cves": [],
+    "updated": "2026-10-18",
+    "products": ["registry", "tampering", "internal", "settings", "rules", "process", "creation", "proc", "setting"]
   },
   {
     "rid": "sigma:rules/windows/process_creation/proc_creation_win_reg_lsa_disable_restricted_admin.yml",
@@ -41653,6 +41785,17 @@
     "products": ["debugger", "entry", "aedebug", "persistence", "rules", "registry"]
   },
   {
+    "rid": "sigma:rules/windows/registry/registry_set/registry_set_allow_defender_firewall_exceptions.yml",
+    "source": "sigma",
+    "title": "Allow Exceptions in Microsoft Defender Firewall via Registry",
+    "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_allow_defender_firewall_exceptions.yml",
+    "level": "medium",
+    "techniques": [],
+    "cves": [],
+    "updated": "2026-10-13",
+    "products": ["allow", "exceptions", "microsoft", "defender", "firewall", "registry", "rules"]
+  },
+  {
     "rid": "sigma:rules/windows/registry/registry_set/registry_set_allow_rdp_remote_assistance_feature.yml",
     "source": "sigma",
     "title": "Allow RDP Remote Assistance Feature",
@@ -42058,6 +42201,17 @@
     "cves": [],
     "updated": "2021-07-06",
     "products": ["defender", "exclusions", "added", "registry", "rules"]
+  },
+  {
+    "rid": "sigma:rules/windows/registry/registry_set/registry_set_defender_firewall_add_exception.yml",
+    "source": "sigma",
+    "title": "Add Authorized Applications to Microsoft Defender Firewall via Registry",
+    "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_defender_firewall_add_exception.yml",
+    "level": "medium",
+    "techniques": [],
+    "cves": [],
+    "updated": "2026-10-13",
+    "products": ["authorized", "applications", "microsoft", "defender", "firewall", "registry", "rules", "exception"]
   },
   {
     "rid": "sigma:rules/windows/registry/registry_set/registry_set_desktop_background_change.yml",
@@ -43541,6 +43695,17 @@
     "products": ["screensaver", "registry", "rules", "file", "executed", "rundll32"]
   },
   {
+    "rid": "sigma:rules/windows/registry/registry_set/registry_set_security_center_av_registry_modification.yml",
+    "source": "sigma",
+    "title": "Potential HackTool - Defendnot Security Center AV Registry Modification",
+    "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_security_center_av_registry_modification.yml",
+    "level": "medium # update to high after baselining the rule and trimming false positives",
+    "techniques": [],
+    "cves": [],
+    "updated": "2026-10-18",
+    "products": ["potential", "hacktool", "defendnot", "security", "registry", "modification", "rules"]
+  },
+  {
     "rid": "sigma:rules/windows/registry/registry_set/registry_set_sentinelone_shell_context_tampering.yml",
     "source": "sigma",
     "title": "Potential SentinelOne Shell Context Menu Scan Command Tampering",
@@ -43583,17 +43748,6 @@
     "cves": [],
     "updated": "2022-12-09",
     "products": ["logging", "disabled", "rules", "registry", "services", "tamper"]
-  },
-  {
-    "rid": "sigma:rules/windows/registry/registry_set/registry_set_set_nopolicies_user.yml",
-    "source": "sigma",
-    "title": "Registry Explorer Policy Modification",
-    "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_set_nopolicies_user.yml",
-    "level": "medium",
-    "techniques": ["T1112"],
-    "cves": [],
-    "updated": "2022-03-18",
-    "products": ["registry", "explorer", "policy", "modification", "rules", "nopolicies", "user"]
   },
   {
     "rid": "sigma:rules/windows/registry/registry_set/registry_set_sip_persistence.yml",
