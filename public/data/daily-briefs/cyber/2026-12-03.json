@@ -1,0 +1,104 @@
+{
+  "type": "cyber",
+  "date": "2026-12-03",
+  "threatLevel": "",
+  "executiveSummary": "Multiple U.S. government advisories confirm active use of agentic offensive frameworks to accelerate intrusions across federal, SLTT, and critical infrastructure, compressing intrusion timelines and increasing path diversity. View Advisory CISA, NSA, FBI, DOE, and EPA warn of ongoing targeting of Siemens S7 PLCs using AI-generated scripts leveraging S7comm/snap7 for reconnaissance and read/write operations-posing immediate safety and operational risks to water, manufacturing, and energy operators. Security Advisory Food cold-chain risk is elevated: national CERT-FR and European reporting highlight compromises and setpoint tampering against remotely exposed refrigeration controllers (Danfoss/Copeland/Dixell), with spoilage reported across multiple countries. CERT-FR Alert View Article High-impact OT/ICS gateway and controller issues demand urgent mitigation: unauthenticated RCEs in Advantech WISE-6610 industrial gateways and unsigned update/service interface abuse in Danfoss iC7 drives enable remote takeover and process disruption. CISA Bulletin CISA Bulletin Communications sector risk: Microsoft reported an ISP compromise where an AI-driven console rapidly exploited a Linux/PHP application, pivoted to peer servers, and exfiltrated subscriber data in minutes-demonstrating agentic speed at scale. View Article Enterprise exposure pathways remain prominent: CISA added exploited Danfoss AK-SM industrial controllers and Puppet Enterprise deserialization to KEV; rapid patching and compromise assessment are required. CISA KEV CISA KEV Covert nation-state infrastructure: China-nexus campaigns continue to exploit large covert networks of compromised SOHO/IoT devices for pre-positioning in CNI; harden and replace EoL edge devices. Joint Advisory Residential proxy SDKs on enterprise and government endpoints persist as a high-risk egress vector; observed even in Executive Office of the President IP space-blocklisted egress and MDM controls are warranted. View Article",
+  "keyFindings": [
+    {
+      "title": "AI-enabled offensive automation (AOFs) meaningfully increases attacker speed/sca",
+      "summary": "AI-enabled offensive automation (AOFs) meaningfully increases attacker speed/scale across CI sectors; defenders should assume hours-to-compromise windows, not days. Supporting Advisory"
+    },
+    {
+      "title": "Siemens S7 PLC targeting uses AI-assisted Python/snap7 tooling to enumerate and ",
+      "summary": "Siemens S7 PLC targeting uses AI-assisted Python/snap7 tooling to enumerate and manipulate controllers over TCP/102, elevating the probability of unsafe process changes. Security Advisory"
+    },
+    {
+      "title": "Advantech WISE-6610 and EKI-series field gateways include publicly exploitable c",
+      "summary": "Advantech WISE-6610 and EKI-series field gateways include publicly exploitable command injection/critical-function flaws; segmentation and immediate updates are required. CISA Bulletin"
+    },
+    {
+      "title": "Danfoss iC7 drive controllers allow read/write and unsigned app/EEPROM/firmware ",
+      "summary": "Danfoss iC7 drive controllers allow read/write and unsigned app/EEPROM/firmware upload via exposed service/update interfaces, enabling sabotage of industrial processes. CISA Bulletin"
+    },
+    {
+      "title": "OT cold-chain incidents",
+      "summary": "confirmed exposure and tampering of Danfoss/Copeland/Dixell refrigeration controllers in Europe; immediate removal from the internet and credential resets advised. CERT-FR Alert"
+    },
+    {
+      "title": "OPC UA, Arrowhead/Ditto, and Milo stack vulnerabilities create pathways for poli",
+      "summary": "OPC UA, Arrowhead/Ditto, and Milo stack vulnerabilities create pathways for policy bypass, SSRF, credential recovery, and DoS in robotics/industrial environments. CISA Bulletin"
+    },
+    {
+      "title": "ISP breach timelines show agentic frameworks achieving exploitation, lateral mov",
+      "summary": "ISP breach timelines show agentic frameworks achieving exploitation, lateral movement, and exfiltration in under 15 minutes-verify WAF, Linux EDR, and strict egress controls. View Article"
+    }
+  ],
+  "dashboard": {
+    "kpis": [
+      {
+        "value": "8+",
+        "label": "New/Notable OT CVEs and Issues (this brief)"
+      }
+    ],
+    "activelyExploited": [],
+    "vendors": [
+      "Siemens S7-2xx/3xx/4xx/1200/1500 Danfoss (AK-SM/AK-SC, iC7 drives) Copeland/Dixell (XWEB) Advantech (WISE-6610, EKI-series) OPC UA stacks (Milo) Arrowhead / Ditto (Eclipse) Puppet Enterprise Fortinet FortiGate (edge) Autel EVSE Residential Proxy SDKs"
+    ],
+    "sectors": [
+      "Water & Wastewater Energy & Industrial Manufacturing Retail & Food Cold-Chain Communications/ISP Healthcare (Imaging/PACS) Government Services"
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "Iran-linked OT cluster (GreenJuliett/Cyber Av3ngers) escalated to multi-vendor ICS intrusions targeting water/energy; evidence of engineering workstation tooling and FortiGate exploitation attempts. View Article",
+        "China-nexus covert networks leveraging compromised SOHO/IoT devices for pre-positioning in CNI. Joint Advisory",
+        "Russian state-supported operations exploiting misconfigured routers (SNMP/Smart Install) across CI for configuration theft and pivot set-up. Joint Advisory",
+        "APT toolchains (EAGERBEE→PhantomNet 2026) used for espionage with VPN/supply-chain overlap-risk to government and CI networks. Supporting Report"
+      ]
+    }
+  ],
+  "relevance": "- Confirmed direct OT impacts are in flight (refrigeration controllers; PLC reconnaissance/manipulation attempts). For water/wastewater, manufacturing, and energy, AI-accelerated reconnaissance plus exposed services produces a narrow window to detect and contain. Tighten segmentation, block TCP/102 at perimeters, and require MFA for any remote engineering access. - OT-adjacent management planes (industrial gateways, drives, OPC UA/Milo stacks) present high-risk control surfaces; place behind VPN with allowlists, disable unused services, and apply vendor patches and signed-update enforcement where available.",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Advantech WISE-6610 (LoRaWAN) RCE and credential paths; public exploit activity noted. CISA Bulletin",
+        "Danfoss iC7 drives: unsigned updates/service interfaces enabling code/firmware manipulation. CISA Bulletin",
+        "Eclipse Milo (OPC UA) vulnerabilities: info leak, DoS, diagnostics exposure, credential-recovery vectors. CISA Bulletin",
+        "Arrowhead/Ditto: authorization bypass and SSRF in IIoT/industrial platforms. CISA Bulletin",
+        "Autel EV chargers (OCPP WebSockets) unauthenticated RCE. CISA Bulletin",
+        "Puppet Enterprise deserialization-active exploitation (KEV). CISA KEV",
+        "PHP RCE chain (CVE-2026-109618/-109619) actively exploited against appliances and portals; lateral movement observed. JPCERT Alert"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "T1190 Exploit Public-Facing Application (gateways, PHP appliances, web portals)",
+      "T1041/T1071 Exfiltration over Web/Command and Control over Webhooks/Cloud",
+      "T1021 Remote Services (SMB/RDP/SSH/WinRM), S7comm over TCP/102 in ICS",
+      "T1059 Command/Scripting (Python, bash, PowerShell); AI-generated scripts for PLC probing",
+      "T1105 Ingress Tool Transfer (web shells, staged loaders, signed but misused drivers)",
+      "ICS Protocol Abuse: S7 PUT/GET; OPC UA method abuse; OCPP messaging",
+      "LotL and Identity Abuse: Impacket, credential replay, service principal/OAuth misuse"
+    ],
+    "mitreIds": [
+      "T1190",
+      "T1041",
+      "T1071",
+      "T1021",
+      "T1059",
+      "T1105"
+    ]
+  },
+  "outlook72h": "- Expect continued reconnaissance and probing on TCP/102 targeting Siemens S7; increase alerting on unauthorized PUT/GET and off-hours changes. - Further exploitation of PHP RCE across appliances and portals is likely; prioritize internet-facing updates and WAF tuning. - Opportunistic setpoint tampering against exposed refrigeration controllers may continue; validate safe baselines and alarms for excursions. - AI-assisted intrusion bursts (minutes to compromise) necessitate pre-approved containment actions and rapid forensic collection playbooks.",
+  "relatedCves": [
+    "CVE-2026-109618",
+    "CVE-2026-106931",
+    "CVE-2026-67280"
+  ]
+}
