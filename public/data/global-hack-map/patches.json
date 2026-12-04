@@ -6,7 +6,7 @@
   },
   "count": 14,
   "exploited": 13,
-  "ransomware": 1,
+  "ransomware": 0,
   "inKev": 13,
   "patches": [
     {
@@ -18,37 +18,36 @@
       ],
       "exploited": true,
       "ransomware": false,
-      "newsCount": 7,
+      "newsCount": 8,
       "kevAdded": "2026-11-30",
       "epss": 0.5532,
       "cvss": null,
       "domain": null,
-      "title": "Rejetto HFS: attackers forge admin logins and run commands",
-      "who": "Anyone running a self-hosted Rejetto HFS server version 3.0.0 through 3.2.0, especially internet-facing ones",
-      "fix": "Upgrade to HFS 3.2.1 or later (3.4.2 is newest); preserve evidence first, then patch",
+      "title": "Rejetto HFS attackers forge admin login, run code remotely",
+      "who": "Anyone running a Rejetto HFS 3.0.0 through 3.2.0 file server exposed to a network, especially internet-facing servers reachable at the login page.",
+      "fix": "Upgrade to HFS 3.2.1 or newer, ideally 3.4.2, then check the server for compromise.",
       "explained": true,
       "url": "https://globalhackmap.vercel.app/cve/CVE-2026-61500"
     },
     {
-      "key": "drupal|core",
-      "vendor": "Drupal",
-      "product": "Core",
+      "key": "acronis|acronis backup",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
       "cves": [
-        "CVE-2026-136716",
-        "CVE-2026-132165"
+        "CVE-2026-87887"
       ],
       "exploited": true,
       "ransomware": false,
-      "newsCount": 9,
-      "kevAdded": "2026-11-27",
-      "epss": 0.14544,
+      "newsCount": 7,
+      "kevAdded": "2026-12-03",
+      "epss": null,
       "cvss": null,
       "domain": null,
-      "title": "Drupal attackers can take over sites via installer",
-      "who": "Anyone running Drupal core 10.6.x, 11.3.x or 11.4.x sites whose installer (install.php) was left reachable, including production sites in unusual or incomplete install states; end-of-life branches also exposed",
-      "fix": "Update to Drupal 10.6.23, 11.3.23 or 11.4.14, run update.php, and block /core/install.php",
+      "title": "Acronis Backup plugins leak sensitive data to unauthenticated attackers",
+      "who": "Anyone running the Acronis Backup plugin for cPanel & WHM or the Acronis Backup extension for Plesk on Linux servers, especially hosting servers with many customer sites",
+      "fix": "Update cPanel plugin to 1.9.3.1031 and Plesk extension to 1.8.12.659; 1.9.4 users downgrade to 1.9.3",
       "explained": true,
-      "url": "https://globalhackmap.vercel.app/cve/CVE-2026-136716"
+      "url": "https://globalhackmap.vercel.app/cve/CVE-2026-87887"
     },
     {
       "key": "typo3|typo3 cms",
@@ -64,32 +63,53 @@
       "epss": 0.00857,
       "cvss": null,
       "domain": null,
-      "title": "TYPO3 attackers learn hidden upload folders, then serve script-bearing files",
-      "who": "Anyone running TYPO3 CMS 10.0–14.3.11 with FileUpload or ImageUpload forms, especially unpatched public sites",
-      "fix": "Update to TYPO3 10.4.63 ELTS, 11.5.57 ELTS, 12.4.52 ELTS, 13.4.40 LTS, or 14.3.12 LTS",
+      "title": "TYPO3 leaks upload storage paths, enabling XSS attacks",
+      "who": "Anyone running a TYPO3 CMS site with public FileUpload or ImageUpload forms on affected versions (10.0.0 to before 14.3.12).",
+      "fix": "Update to 10.4.63 ELTS, 11.5.57 ELTS, 12.4.52 ELTS, 13.4.40 LTS, or 14.3.12 LTS; add a restrictive Content-Security-Policy to upload folders.",
       "explained": true,
       "url": "https://globalhackmap.vercel.app/cve/CVE-2026-125160"
+    },
+    {
+      "key": "drupal|core",
+      "vendor": "Drupal",
+      "product": "Core",
+      "cves": [
+        "CVE-2026-136716",
+        "CVE-2026-132165"
+      ],
+      "exploited": true,
+      "ransomware": false,
+      "newsCount": 4,
+      "kevAdded": "2026-11-27",
+      "epss": 0.14544,
+      "cvss": null,
+      "domain": null,
+      "title": "Drupal Attackers can take over sites through the installer",
+      "who": "Anyone running Drupal core 10.6.x before 10.6.23, 11.3.x before 11.3.23, or 11.4.x before 11.4.14, especially sites left in an unfinished install state or with install.php reachable",
+      "fix": "Update to Drupal 10.6.23, 11.3.23 or 11.4.14, run update.php, and block install.php",
+      "explained": true,
+      "url": "https://globalhackmap.vercel.app/cve/CVE-2026-136716"
     },
     {
       "key": "osgeo|geoserver",
       "vendor": "OSGeo",
       "product": "GeoServer",
       "cves": [
-        "CVE-2026-129243",
-        "CVE-2026-120705"
+        "CVE-2026-120705",
+        "CVE-2026-129243"
       ],
       "exploited": true,
       "ransomware": false,
-      "newsCount": 4,
+      "newsCount": 0,
       "kevAdded": "2026-11-27",
       "epss": 0.71195,
       "cvss": null,
       "domain": null,
-      "title": "GeoServer lets attackers run admin-only stored-query actions",
-      "who": "Anyone running a GeoServer instance below 2.27.7, 2.28.6 or 3.0.2, especially internet-facing servers allowing anonymous requests.",
-      "fix": "Upgrade to GeoServer 3.0.2, 2.28.6 or 2.27.7; interim, block slash-containing service names at proxy.",
+      "title": "GeoServer XML injection lets attackers read server files",
+      "who": "Anyone running a GeoServer older than 2.27.7, 2.28.6 or 3.0.2, reachable by anonymous users",
+      "fix": "Upgrade to GeoServer 2.27.7, 2.28.6 or 3.0.2; GeoTools 33.7, 34.6 or 35.2",
       "explained": true,
-      "url": "https://globalhackmap.vercel.app/cve/CVE-2026-129243"
+      "url": "https://globalhackmap.vercel.app/cve/CVE-2026-120705"
     },
     {
       "key": "wp media|wp rocket",
@@ -105,71 +125,11 @@
       "epss": 0.07323,
       "cvss": 9.8,
       "domain": null,
-      "title": "WP Rocket flaw lets attackers plant and run PHP code",
-      "who": "Anyone running WP Rocket before 3.24.2 with LazyLoad for CSS background images or self-hosted Google Fonts enabled",
-      "fix": "Update WP Rocket to 3.24.2 or later; otherwise disable both affected features.",
+      "title": "WP Rocket flaw lets attackers run planted PHP code on sites",
+      "who": "Anyone running WP Rocket before 3.24.2 with LazyLoad for CSS background images or Host Fonts Locally (Self-host Google Fonts) enabled",
+      "fix": "Update to WP Rocket 3.24.2 or later; if not possible, disable both settings and check for planted wp-media-*.php files",
       "explained": true,
       "url": "https://globalhackmap.vercel.app/cve/CVE-2026-125812"
-    },
-    {
-      "key": "hewlett packard enterprise (hpe)|juniper session smart conductor",
-      "vendor": "Hewlett Packard Enterprise (HPE)",
-      "product": "Juniper Session Smart Conductor and Session Smart Router",
-      "cves": [
-        "CVE-2026-103406"
-      ],
-      "exploited": true,
-      "ransomware": false,
-      "newsCount": 2,
-      "kevAdded": "2026-11-25",
-      "epss": 0.01822,
-      "cvss": null,
-      "domain": "hpe.com",
-      "title": "Juniper Session Smart Conductor root takeover by remote attackers",
-      "who": "Anyone running a Juniper Session Smart Conductor or Session Smart Router management system with a version earlier than 7.0.5, 7.1.7, or 7.2.3 (the Conductor is the affected component).",
-      "fix": "Upgrade to fixed release 7.0.5, 7.1.7, or 7.2.3 or later; Juniper says no workaround exists.",
-      "explained": true,
-      "url": "https://globalhackmap.vercel.app/cve/CVE-2026-103406"
-    },
-    {
-      "key": "apache|roller",
-      "vendor": "Apache",
-      "product": "Roller",
-      "cves": [
-        "CVE-2026-129448"
-      ],
-      "exploited": true,
-      "ransomware": false,
-      "newsCount": 2,
-      "kevAdded": "2026-11-20",
-      "epss": 0.51769,
-      "cvss": null,
-      "domain": "apache.org",
-      "title": "Apache Roller lets attackers run code remotely without logging in",
-      "who": "Anyone running Apache Roller 4.0.0 through 6.1.5 with its XML-RPC endpoint reachable over the network, including internal or forgotten blogs",
-      "fix": "Upgrade to Apache Roller 6.1.6 or later, preferably 6.1.7; or set enabledForExtensions to false in WEB-INF/web.xml and restart",
-      "explained": true,
-      "url": "https://globalhackmap.vercel.app/cve/CVE-2026-129448"
-    },
-    {
-      "key": "meta|react server components",
-      "vendor": "Meta",
-      "product": "React Server Components",
-      "cves": [
-        "CVE-2025-55182"
-      ],
-      "exploited": true,
-      "ransomware": true,
-      "newsCount": 4,
-      "kevAdded": "2025-12-05",
-      "epss": 0.99731,
-      "cvss": null,
-      "domain": null,
-      "title": "React Server Components flaw lets attackers run code on servers",
-      "who": "Anyone running a server with React Server Components (react-server-dom-webpack, -parcel, -turbopack 19.0.0–19.2.0), including Next.js, React Router, Waku users",
-      "fix": "Upgrade React to 19.0.1, 19.1.2, or 19.2.1; Next.js to patched release, plus WAF rules as temporary mitigation",
-      "explained": true,
-      "url": "https://globalhackmap.vercel.app/cve/CVE-2025-55182"
     },
     {
       "key": "project monai|monai label",
@@ -185,9 +145,9 @@
       "epss": 0.62874,
       "cvss": null,
       "domain": null,
-      "title": "MONAI Label flaw lets attackers write files and run code as the server",
-      "who": "Anyone running a MONAI Label server version 0.8.5 or earlier, especially if it is reachable from untrusted networks with authentication off (the default)",
-      "fix": "Upgrade to MONAI Label 0.8.8 (0.8.6 fixes this CVE; 0.8.8 fixes newer critical flaws too)",
+      "title": "MONAI Label attackers write files anywhere, leading to root code execution",
+      "who": "Anyone running a MONAI Label server version 0.8.5 or earlier, especially if reachable from untrusted networks with authentication off (the default)",
+      "fix": "Upgrade to MONAI Label 0.8.8 (pip install -U monailabel==0.8.8); 0.8.6 fixed this specific flaw",
       "explained": true,
       "url": "https://globalhackmap.vercel.app/cve/CVE-2026-133968"
     },
@@ -205,9 +165,9 @@
       "epss": 0.33324,
       "cvss": null,
       "domain": null,
-      "title": "Xen Orchestra: attackers log in as admin without a password",
-      "who": "Anyone running a self-hosted Xen Orchestra or Xen Orchestra Appliance before 6.9.2 or 6.10.1, including the xo-server npm package",
-      "fix": "Upgrade to Xen Orchestra 6.9.2 (stable) or 6.10.1 (latest); xo-server 5.211.2 or 5.213.1",
+      "title": "Xen Orchestra attackers can log in as admin without credentials",
+      "who": "Anyone running a Xen Orchestra server or Xen Orchestra Appliance before 6.9.2 (stable) or 6.10.1 (latest), especially if reachable from the internet",
+      "fix": "Upgrade to Xen Orchestra 6.9.2 (stable) or 6.10.1 (latest); until then keep the web interface off the internet",
       "explained": true,
       "url": "https://globalhackmap.vercel.app/cve/CVE-2026-133469"
     },
@@ -225,31 +185,11 @@
       "epss": 0.33324,
       "cvss": null,
       "domain": null,
-      "title": "Xen Orchestra: attackers log in as admin without a password",
-      "who": "Anyone running a self-hosted Xen Orchestra or Xen Orchestra Appliance before 6.9.2 or 6.10.1, including the xo-server npm package",
-      "fix": "Upgrade to Xen Orchestra 6.9.2 (stable) or 6.10.1 (latest); xo-server 5.211.2 or 5.213.1",
+      "title": "Xen Orchestra attackers can log in as admin without credentials",
+      "who": "Anyone running a Xen Orchestra server or Xen Orchestra Appliance before 6.9.2 (stable) or 6.10.1 (latest), especially if reachable from the internet",
+      "fix": "Upgrade to Xen Orchestra 6.9.2 (stable) or 6.10.1 (latest); until then keep the web interface off the internet",
       "explained": true,
       "url": "https://globalhackmap.vercel.app/cve/CVE-2026-133469"
-    },
-    {
-      "key": "broadcom|vmware vcenter",
-      "vendor": "Broadcom",
-      "product": "VMware vCenter",
-      "cves": [
-        "CVE-2026-123890"
-      ],
-      "exploited": true,
-      "ransomware": false,
-      "newsCount": 2,
-      "kevAdded": "2026-11-20",
-      "epss": 0.0493,
-      "cvss": null,
-      "domain": "broadcom.com",
-      "title": "VMware vCenter attackers can log in as admin without a password",
-      "who": "Anyone running an unpatched VMware vCenter Server 7.0, 8.0, 9.0 or 9.1, including VCF and Telco Cloud bundles",
-      "fix": "Upgrade vCenter to 9.1.1.0200, 9.0.2.0200 or 8.0 U3m; no workaround exists",
-      "explained": true,
-      "url": "https://globalhackmap.vercel.app/cve/CVE-2026-123890"
     },
     {
       "key": "berriai|litellm",
@@ -265,32 +205,97 @@
       "epss": 0.83124,
       "cvss": null,
       "domain": null,
-      "title": "LiteLLM flaw lets attackers run commands on the proxy server",
-      "who": "Anyone running a self-hosted LiteLLM proxy with the guardrail test endpoint exposed, especially Docker deployments and Red Hat products bundling LiteLLM",
-      "fix": "Upgrade to LiteLLM 1.83.11 or later; until then, block POST /guardrails/test_custom_code at the reverse proxy",
+      "title": "LiteLLM proxy lets attackers run commands as root",
+      "who": "Anyone running a self-hosted LiteLLM proxy with the guardrail test endpoint reachable; affected versions 1.81.8 through 1.83.9",
+      "fix": "Upgrade to LiteLLM 1.83.11 or later; until then, block POST /guardrails/test_custom_code at your reverse proxy.",
       "explained": true,
       "url": "https://globalhackmap.vercel.app/cve/CVE-2026-40217"
     },
     {
-      "key": "cisco|expressway series",
-      "vendor": "Cisco",
-      "product": "Expressway Series",
+      "key": "mitel|micollab",
+      "vendor": "Mitel",
+      "product": "MiCollab",
       "cves": [
-        "CVE-2026-76466"
+        "CVE-2026-133324",
+        "CVE-2026-133275",
+        "CVE-2026-133311",
+        "CVE-2026-133303"
       ],
       "exploited": true,
       "ransomware": false,
-      "newsCount": 2,
-      "kevAdded": "2026-11-20",
-      "epss": 0.02697,
+      "newsCount": 0,
+      "kevAdded": "2026-11-25",
+      "epss": 0.12422,
       "cvss": null,
-      "domain": "cisco.com",
-      "title": "Cisco Expressway attackers gain root command execution remotely",
-      "who": "Anyone running clustered Cisco Expressway-C or Expressway-E on X15.5.3 or earlier, or X14 or earlier",
-      "fix": "Upgrade clustered nodes to Expressway X15.5.20; X14 and earlier must migrate to a fixed release",
+      "domain": null,
+      "title": "Mitel MiCollab attackers can bypass login and act unauthorized",
+      "who": "Anyone running Mitel MiCollab 10.3.0.18 or earlier with the AWV conferencing component enabled, especially if exposed to the internet",
+      "fix": "Upgrade to MiCollab 10.3.0.18 and apply Mitel's patch per KB000129195, or move to a later release",
       "explained": true,
-      "url": "https://globalhackmap.vercel.app/cve/CVE-2026-76466"
+      "url": "https://globalhackmap.vercel.app/cve/CVE-2026-133324"
+    },
+    {
+      "key": "danfoss|ak-sm 800a series",
+      "vendor": "Danfoss",
+      "product": "AK-SM 800A Series",
+      "cves": [
+        "CVE-2025-41450",
+        "CVE-2023-25914",
+        "CVE-2023-25915"
+      ],
+      "exploited": true,
+      "ransomware": false,
+      "newsCount": 0,
+      "kevAdded": "2026-11-25",
+      "epss": 0.05092,
+      "cvss": null,
+      "domain": null,
+      "title": "Danfoss AK-SM 800A attackers can bypass login and read sensitive data",
+      "who": "Anyone running a Danfoss AK-SM 8xxA controller with firmware earlier than 4.2, especially if its web interface is reachable from the internet or untrusted networks.",
+      "fix": "Update AK-SM 8xxA firmware to version 4.2 or later; 4.3.1 or later also covers follow-on flaws.",
+      "explained": true,
+      "url": "https://globalhackmap.vercel.app/cve/CVE-2025-41450"
+    },
+    {
+      "key": "hewlett packard enterprise (hpe)|juniper session smart conductor",
+      "vendor": "Hewlett Packard Enterprise (HPE)",
+      "product": "Juniper Session Smart Conductor and Session Smart Router",
+      "cves": [
+        "CVE-2026-103406"
+      ],
+      "exploited": true,
+      "ransomware": false,
+      "newsCount": 0,
+      "kevAdded": "2026-11-25",
+      "epss": 0.01822,
+      "cvss": null,
+      "domain": "hpe.com",
+      "title": "Juniper Session Smart Conductor lets attackers run commands as root remotely",
+      "who": "Anyone running a Juniper Session Smart Conductor (or Session Smart Router) release before 7.0.5, 7.1.7, or 7.2.3",
+      "fix": "Upgrade to Session Smart Conductor 7.0.5, 7.1.7, 7.2.3 or later; Juniper says no workaround exists.",
+      "explained": true,
+      "url": "https://globalhackmap.vercel.app/cve/CVE-2026-103406"
+    },
+    {
+      "key": "apache|roller",
+      "vendor": "Apache",
+      "product": "Roller",
+      "cves": [
+        "CVE-2026-129448"
+      ],
+      "exploited": true,
+      "ransomware": false,
+      "newsCount": 0,
+      "kevAdded": "2026-11-20",
+      "epss": 0.51769,
+      "cvss": null,
+      "domain": "apache.org",
+      "title": "Apache Roller lets attackers run code remotely without logging in",
+      "who": "Anyone running Apache Roller 4.0.0 through 6.1.5 with the XML-RPC endpoint reachable over the network, including sites that turned XML-RPC off in the admin screen.",
+      "fix": "Upgrade to Apache Roller 6.1.6 or later (6.1.7 recommended); otherwise set enabledForExtensions to false in web.xml and restart.",
+      "explained": true,
+      "url": "https://globalhackmap.vercel.app/cve/CVE-2026-129448"
     }
   ],
-  "generatedAt": "2026-12-03T15:45:04.308Z"
+  "generatedAt": "2026-12-04T08:54:28.212Z"
 }
