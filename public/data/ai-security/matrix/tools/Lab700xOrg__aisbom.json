@@ -7,9 +7,9 @@
   "description": "Static security scanner for ML model files — detects pickle bombs, Keras Lambda RCE and GGUF template injection, and generates CycloneDX / SPDX AI-BOMs (AIBOM) as EU AI Act, CRA and FDA §524B evidence.",
   "homepage": "https://www.aisbom.io/",
   "added": "2026-09-14",
-  "checkedAt": "2026-12-04T03:20:28Z",
+  "checkedAt": "2026-12-05T03:19:20Z",
   "pushedAt": "2026-12-04",
-  "daysIdle": 0,
+  "daysIdle": 1,
   "archived": false,
   "license": "Apache-2.0",
   "upstream": {
@@ -18,22 +18,22 @@
       "description": "Produces the compliance artefact as well as the verdict: a CycloneDX or SPDX bill of materials for a model file, alongside the Keras, GGUF and ONNX payloads it found while reading it."
     },
     "derived": {
-      "checked_at": "2026-12-04T03:20:28Z",
+      "checked_at": "2026-12-05T03:19:20Z",
       "cloned": true,
       "alive": {
         "archived": false,
         "pushed_at": "2026-12-04",
-        "days_since_push": 0,
-        "total_commits": 271,
-        "last100_span_days": 131,
+        "days_since_push": 1,
+        "total_commits": 272,
+        "last100_span_days": 118,
         "last100_authors": 2,
-        "last_commit_sha": "5e1840b",
-        "last_commit_message": "fix: check names a pickle fetches or builds at load time (#173)\n\n* fix: check names a pickle fetches or builds at load time\n\nThree routes reached a sink without the file importing it by name:\n\n- getattr on an import is judged as the dotted name it amounts to, and\n  on anything else by whether the name reaches a namespace. Bound\n  methods, which Python pickles with getattr, stay clean.\n- An import, or a name given to getattr or a dual-use constructor, that\n  is the result of a call during the load is reported as\n  UNRESOLVED_IMPORT.\n- functools.partial around methodcaller, attrgetter or getattr is judged\n  by the arguments it is given, including those restored by BUILD.\n\n* fix: keep a partial's restored state in step with the memo, and bound it\n\n- BUILD now changes the tracked partial in place, so a copy fetched from\n  the memo sees the restored function and arguments.\n- A partial of nothing worth judging keeps no arguments, and the rest\n  keep at most eight. A call past that is reported as not fully\n  scanned, instead of nested partials copying ever longer tuples.\n- An empty tuple counts as a known, empty argument list.",
+        "last_commit_sha": "1800fc8",
+        "last_commit_message": "fix: an object NEWOBJ builds from an allowlisted class is not an import name (#174)\n\n* fix: an object NEWOBJ builds from an allowlisted class is not an import name\n\njoblib 1.5 and later write an object array as a second pickle inside the\nfile, read with a fresh memo, and reuse a memo slot number that the first\npart gave to a NumpyArrayWrapper built by NEWOBJ. Walked as one stream,\nthat object looked like a name computed at load time, and every such file\nwas rated CRITICAL as UNRESOLVED_IMPORT.\n\nAn unpickler takes an import name only if it is exactly a str. A NEWOBJ\nresult is now treated as an ordinary object when its class is on strict\nmode's allowlist and is not str or an alias of it. Other classes keep\ncounting as a possible name: ast.Index.__new__, for one, returns its\nargument unchanged. REDUCE, OBJ and INST are unchanged, because they can\ncall a function that returns a string.\n\n* fix: exempt only NEWOBJ classes checked one by one\n\nA whole allowlisted package can hold str under another name: NumPy\n1.26's numpy.compat.py3k.unicode and basestring both pass the allowlist.\nThe exemption is now the one class the joblib layout needs,\njoblib.numpy_pickle.NumpyArrayWrapper, which inherits object.__new__ in\njoblib 1.3, 1.5 and 1.6. Every other NEWOBJ result still counts as a\npossible name.",
         "last_commit_at": "2026-12-04",
         "releases": 55,
         "latest_release_at": "2026-11-30",
-        "days_since_release": 4,
-        "days_idle": 0,
+        "days_since_release": 5,
+        "days_idle": 1,
         "relocated": false
       },
       "identity": {
@@ -71,7 +71,7 @@
       },
       "licence": { "file": "Apache-2.0", "api_spdx": "Apache-2.0", "readme_claim": null, "conflict": null },
       "shape": {
-        "loc": 45219,
+        "loc": 45303,
         "code_files": 118,
         "files": 154,
         "has_ci": true,
