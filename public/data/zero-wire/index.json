@@ -16,10 +16,11 @@
     "briefings": 13,
     "cves": 100,
     "bySeverity": {
+      "UNKNOWN": 8,
+      "MEDIUM": 31,
       "CRITICAL": 9,
-      "LOW": 18,
-      "MEDIUM": 32,
-      "HIGH": 41
+      "LOW": 13,
+      "HIGH": 39
     }
   },
   "briefings": [
@@ -2309,12 +2310,188 @@
   ],
   "cves": [
     {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134760",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134760",
+      "title": "CVE-2026-134760: Crypt::OpenPGP versions before 1.22 for Perl report a valid signature for data the signer did not sign when the input to verify carries a signed message of its own",
+      "summary": "Crypt::OpenPGP versions before 1.22 for Perl report a valid signature for data the signer did not sign when the input to verify carries a signed message of its own. verify, and handle which calls it, hash the data carried next to the signature whenever the input has any. Data or Files given with a signature that is not detached are ignored in favour of the data inside the signed message. When the signature block of a clear-signed message holds a whole signed message or a compressed packet, the packets in the block are verified and the displayed text is ignored. Message parsing looks for armour anywhere in the input, including in decompressed data, so armoured text inside a binary packet is parsed and verified in place of the packets around it. An attacker who supplies the signature input and holds any signed message from a key the verifier trusts can have an arbitrary file or arbitrary displayed text reported as signed by that key.",
+      "contentText": "Crypt::OpenPGP versions before 1.22 for Perl report a valid signature for data the signer did not sign when the input to verify carries a signed message of its own. verify, and handle which calls it, hash the data carried next to the signature whenever the input has any. Data or Files given with a signature that is not detached are ignored in favour of the data inside the signed message. When the signature block of a clear-signed message holds a whole signed message or a compressed packet, the packets in the block are verified and the displayed text is ignored. Message parsing looks for armour anywhere in the input, including in decompressed data, so armoured text inside a binary packet is parsed and verified in place of the packets around it. An attacker who supplies the signature input and holds any signed message from a key the verifier trusts can have an arbitrary file or arbitrary displayed text reported as signed by that key.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134760",
+      "published": "2026-12-05T23:28:50.488Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-134760",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-134760"
+      },
+      "cveId": "CVE-2026-134760",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134725",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134725",
+      "title": "CVE-2026-134725: Crypt::OpenPGP versions before 1.22 for Perl die on malformed messages in verify and decrypt instead of returning an error",
+      "summary": "Crypt::OpenPGP versions before 1.22 for Perl die on malformed messages in verify and decrypt instead of returning an error. verify and decrypt, and handle which calls them, use packets from the message and from the decrypted content as the expected kind without checking what they are. A signature with no issuer subpacket, a one-pass signature packet with no signature after it, a message or decrypted content with no data packet where one is expected, a session key packet with an unsupported or mismatched algorithm, and a signature that names a key that cannot sign each make Perl die rather than return an error. These are reached before any cryptographic check, or with no more than the recipient's public key. The documented contract is to return undef and set errstr, so a remote attacker who supplies such a message ends a process that calls verify, decrypt or handle without eval.",
+      "contentText": "Crypt::OpenPGP versions before 1.22 for Perl die on malformed messages in verify and decrypt instead of returning an error. verify and decrypt, and handle which calls them, use packets from the message and from the decrypted content as the expected kind without checking what they are. A signature with no issuer subpacket, a one-pass signature packet with no signature after it, a message or decrypted content with no data packet where one is expected, a session key packet with an unsupported or mismatched algorithm, and a signature that names a key that cannot sign each make Perl die rather than return an error. These are reached before any cryptographic check, or with no more than the recipient's public key. The documented contract is to return undef and set errstr, so a remote attacker who supplies such a message ends a process that calls verify, decrypt or handle without eval.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134725",
+      "published": "2026-12-05T23:23:39.536Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-134725",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-134725"
+      },
+      "cveId": "CVE-2026-134725",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134729",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134729",
+      "title": "CVE-2026-134729: Crypt::OpenPGP versions before 1.22 for Perl accept a signature over text to which trailing whitespace has been added, as verify tries the hash with and without it",
+      "summary": "Crypt::OpenPGP versions before 1.22 for Perl accept a signature over text to which trailing whitespace has been added, as verify tries the hash with and without it. For a text signature, verify hashes the data twice, with and without whitespace at the end of each line removed, and accepts the signature if either hash matches. Whether the data is hashed as text follows the mode of the literal data packet, which the signature does not cover, rather than the signature type. A binary signature over data that text canonicalisation leaves unchanged therefore accepts the same addition once the packet is marked as text. An attacker who can alter a signed message can add whitespace at the end of any line, and verify still reports the signature valid.",
+      "contentText": "Crypt::OpenPGP versions before 1.22 for Perl accept a signature over text to which trailing whitespace has been added, as verify tries the hash with and without it. For a text signature, verify hashes the data twice, with and without whitespace at the end of each line removed, and accepts the signature if either hash matches. Whether the data is hashed as text follows the mode of the literal data packet, which the signature does not cover, rather than the signature type. A binary signature over data that text canonicalisation leaves unchanged therefore accepts the same addition once the packet is marked as text. An attacker who can alter a signed message can add whitespace at the end of any line, and verify still reports the signature valid.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134729",
+      "published": "2026-12-05T23:16:39.521Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-134729",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-134729"
+      },
+      "cveId": "CVE-2026-134729",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134622",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134622",
+      "title": "CVE-2026-134622: Crypt::OpenPGP versions before 1.22 for Perl let a key with a colliding short key ID stand in for the intended key in encrypt and verify",
+      "summary": "Crypt::OpenPGP versions before 1.22 for Perl let a key with a colliding short key ID stand in for the intended key in encrypt and verify. find_keyblock_by_keyid matches a key when the trailing bytes of its key ID equal the ID given, however short. key_by_id falls back to the last 4 bytes when the full 8-byte key ID has no match. The key server lookup cuts the key ID to its last 4 bytes before querying and takes the first key returned. No lookup compares a fingerprint. encrypt treats a Recipients entry of 8 hex digits as a 4-byte key ID and encrypts to every key in the keyring whose ID ends in those bytes. verify fetches the signer's key from the key server by its last 4 bytes when AutoKeyRetrieve is set and the keyring has no match. An attacker who places a key with a colliding 32-bit key ID in the keyring or on the key server in use gets a copy of each message encrypted to the short ID, and has signatures made with that key reported valid under a user ID of their choosing.",
+      "contentText": "Crypt::OpenPGP versions before 1.22 for Perl let a key with a colliding short key ID stand in for the intended key in encrypt and verify. find_keyblock_by_keyid matches a key when the trailing bytes of its key ID equal the ID given, however short. key_by_id falls back to the last 4 bytes when the full 8-byte key ID has no match. The key server lookup cuts the key ID to its last 4 bytes before querying and takes the first key returned. No lookup compares a fingerprint. encrypt treats a Recipients entry of 8 hex digits as a 4-byte key ID and encrypts to every key in the keyring whose ID ends in those bytes. verify fetches the signer's key from the key server by its last 4 bytes when AutoKeyRetrieve is set and the keyring has no match. An attacker who places a key with a colliding 32-bit key ID in the keyring or on the key server in use gets a copy of each message encrypted to the short ID, and has signatures made with that key reported valid under a user ID of their choosing.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134622",
+      "published": "2026-12-05T23:09:38.918Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-134622",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-134622"
+      },
+      "cveId": "CVE-2026-134622",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134728",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134728",
+      "title": "CVE-2026-134728: Crypt::OpenPGP versions before 1.22 for Perl use a subkey without checking its binding signature, so a signature by a subkey added to a key block verifies as the key's owner",
+      "summary": "Crypt::OpenPGP versions before 1.22 for Perl use a subkey without checking its binding signature, so a signature by a subkey added to a key block verifies as the key's owner. A key block takes every subkey packet that follows its primary key as one of its keys. A subkey is tied to the primary key by a binding signature the primary key makes over both, and nothing checks for one. key_by_id, signing_key and encrypting_key return such a subkey, and find_keyblock_by_keyid matches a key block through it. An attacker who can change a keyring file or a key server's response can add a subkey of their own to another key block. A message signed with it then verifies as signed by that key's owner, and a message encrypted to the owner can go to the attacker's subkey when the primary key cannot encrypt.",
+      "contentText": "Crypt::OpenPGP versions before 1.22 for Perl use a subkey without checking its binding signature, so a signature by a subkey added to a key block verifies as the key's owner. A key block takes every subkey packet that follows its primary key as one of its keys. A subkey is tied to the primary key by a binding signature the primary key makes over both, and nothing checks for one. key_by_id, signing_key and encrypting_key return such a subkey, and find_keyblock_by_keyid matches a key block through it. An attacker who can change a keyring file or a key server's response can add a subkey of their own to another key block. A message signed with it then verifies as signed by that key's owner, and a message encrypted to the owner can go to the attacker's subkey when the primary key cannot encrypt.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134728",
+      "published": "2026-12-05T23:05:32.438Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-134728",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-134728"
+      },
+      "cveId": "CVE-2026-134728",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134727",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134727",
+      "title": "CVE-2026-134727: Crypt::OpenPGP versions before 1.22 for Perl decrypt messages that carry no modification detection code, so changes an attacker makes to the ciphertext alter the plaintext undetected",
+      "summary": "Crypt::OpenPGP versions before 1.22 for Perl decrypt messages that carry no modification detection code, so changes an attacker makes to the ciphertext alter the plaintext undetected. Whether the plaintext is checked against a modification detection code is decided by the type of the encrypted data packet in the message. A Symmetrically Encrypted Data packet carries none, and decrypt, and handle which calls it, accept one with no option to require the code. encrypt produces this packet type unless MDC is set. An attacker who can alter a message before it is decrypted can flip chosen bits of the plaintext, as the data is encrypted in CFB mode, and the caller gets the changed plaintext with no error.",
+      "contentText": "Crypt::OpenPGP versions before 1.22 for Perl decrypt messages that carry no modification detection code, so changes an attacker makes to the ciphertext alter the plaintext undetected. Whether the plaintext is checked against a modification detection code is decided by the type of the encrypted data packet in the message. A Symmetrically Encrypted Data packet carries none, and decrypt, and handle which calls it, accept one with no option to require the code. encrypt produces this packet type unless MDC is set. An attacker who can alter a message before it is decrypted can flip chosen bits of the plaintext, as the data is encrypted in CFB mode, and the caller gets the changed plaintext with no error.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-134727",
+      "published": "2026-12-05T22:52:54.720Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-134727",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-134727"
+      },
+      "cveId": "CVE-2026-134727",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-125429",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-125429",
+      "title": "CVE-2026-125429: Crypt::OpenPGP versions before 1.22 for Perl accept any signature type as a document signature in verify",
+      "summary": "Crypt::OpenPGP versions before 1.22 for Perl accept any signature type as a document signature in verify. The signature packet's type is read only to decide whether the data is canonicalised as text and is never checked against the document signature types. The digest covers the supplied data followed by the signature's own trailer, so a user ID certification, subkey binding, direct key or revocation signature verifies over a document consisting of the key and user ID material it covers. An attacker holding any signature a key has issued, such as the self-certification on a published key, can pair it with that document, and verify reports a valid signature by the key.",
+      "contentText": "Crypt::OpenPGP versions before 1.22 for Perl accept any signature type as a document signature in verify. The signature packet's type is read only to decide whether the data is canonicalised as text and is never checked against the document signature types. The digest covers the supplied data followed by the signature's own trailer, so a user ID certification, subkey binding, direct key or revocation signature verifies over a document consisting of the key and user ID material it covers. An attacker holding any signature a key has issued, such as the self-certification on a published key, can pair it with that document, and verify reports a valid signature by the key.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-125429",
+      "published": "2026-12-05T22:46:08.309Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-125429",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-125429"
+      },
+      "cveId": "CVE-2026-125429",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-107442",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-107442",
+      "title": "CVE-2026-107442: Crypt::OpenPGP versions before 1.22 for Perl allow memory exhaustion via unbounded inflation of compressed data packets in decompress",
+      "summary": "Crypt::OpenPGP versions before 1.22 for Perl allow memory exhaustion via unbounded inflation of compressed data packets in decompress. A compressed data packet is inflated in a single Compress::Zlib call with no limit on the output size, and the whole output is held in memory before any packet in it is parsed. Both handle and verify inflate a leading compressed packet before any signature is checked. After decryption, decrypt inflates one too, and with public-key encryption anyone holding the recipient's public key can produce a message that decrypts. A remote attacker who supplies a message to handle, verify or decrypt can exhaust the process's memory with a small packet.",
+      "contentText": "Crypt::OpenPGP versions before 1.22 for Perl allow memory exhaustion via unbounded inflation of compressed data packets in decompress. A compressed data packet is inflated in a single Compress::Zlib call with no limit on the output size, and the whole output is held in memory before any packet in it is parsed. Both handle and verify inflate a leading compressed packet before any signature is checked. After decryption, decrypt inflates one too, and with public-key encryption anyone holding the recipient's public key can produce a message that decrypts. A remote attacker who supplies a message to handle, verify or decrypt can exhaust the process's memory with a small packet.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-107442",
+      "published": "2026-12-05T22:40:50.434Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-107442",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-107442"
+      },
+      "cveId": "CVE-2026-107442",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-145098",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-145098",
+      "title": "CVE-2026-145098: itsourcecode Restaurant Management System combo_save.php sql injection",
+      "summary": "A vulnerability was detected in itsourcecode Restaurant Management System 1.0. This issue affects some unknown processing of the file /admin/combo_save.php. The manipulation of the argument Name results in sql injection. The attack can be launched remotely. The exploit is now public and may be used.",
+      "contentText": "A vulnerability was detected in itsourcecode Restaurant Management System 1.0. This issue affects some unknown processing of the file /admin/combo_save.php. The manipulation of the argument Name results in sql injection. The attack can be launched remotely. The exploit is now public and may be used.\n\nCVSS 3.1 score: 6.3 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-145098",
+      "published": "2026-12-05T18:17:14.080Z",
+      "modified": null,
+      "tags": [
+        "Medium"
+      ],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-145098",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-145098",
+        "severity": "MEDIUM",
+        "score": 6.3,
+        "cvss_version": "3.1"
+      },
+      "cveId": "CVE-2026-145098",
+      "severity": "MEDIUM",
+      "score": 6.3,
+      "cvssVersion": "3.1"
+    },
+    {
       "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144994",
       "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144994",
       "title": "CVE-2026-144994: TOTOLINK CA1200-PoE downloadFlile.cgi os command injection",
       "summary": "A security flaw has been discovered in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this issue is some unknown functionality of the file web_cste/cgi-bin/downloadFlile.cgi. Performing a manipulation of the argument QUERY_STRING results in os command injection. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks.",
-      "contentText": "A security flaw has been discovered in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this issue is some unknown functionality of the file web_cste/cgi-bin/downloadFlile.cgi. Performing a manipulation of the argument QUERY_STRING results in os command injection. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks.\n\nCVSS 4.0 score: 10 (Critical)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144994",
-      "published": "2026-12-05T17:30:24.593Z",
+      "contentText": "A security flaw has been discovered in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this issue is some unknown functionality of the file web_cste/cgi-bin/downloadFlile.cgi. Performing a manipulation of the argument QUERY_STRING results in os command injection. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks.\n\nCVSS 3.1 score: 10 (Critical)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144994",
+      "published": "2026-12-05T18:17:13.453Z",
       "modified": null,
       "tags": [
         "Critical"
@@ -2325,20 +2502,20 @@
         "id": "CVE-2026-144994",
         "severity": "CRITICAL",
         "score": 10,
-        "cvss_version": "4.0"
+        "cvss_version": "3.1"
       },
       "cveId": "CVE-2026-144994",
       "severity": "CRITICAL",
       "score": 10,
-      "cvssVersion": "4.0"
+      "cvssVersion": "3.1"
     },
     {
       "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144993",
       "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144993",
       "title": "CVE-2026-144993: TOTOLINK CA1200-PoE Web Management upgrade.so setUpgradeFW os command injection",
       "summary": "A vulnerability was identified in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this vulnerability is the function setUpgradeFW in the library lib/cste_modules/upgrade.so of the component Web Management Interface. Such manipulation of the argument FileName leads to os command injection. The attack may be performed from remote. The exploit is publicly available and might be used.",
-      "contentText": "A vulnerability was identified in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this vulnerability is the function setUpgradeFW in the library lib/cste_modules/upgrade.so of the component Web Management Interface. Such manipulation of the argument FileName leads to os command injection. The attack may be performed from remote. The exploit is publicly available and might be used.\n\nCVSS 4.0 score: 9.4 (Critical)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144993",
-      "published": "2026-12-05T16:45:19.631Z",
+      "contentText": "A vulnerability was identified in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this vulnerability is the function setUpgradeFW in the library lib/cste_modules/upgrade.so of the component Web Management Interface. Such manipulation of the argument FileName leads to os command injection. The attack may be performed from remote. The exploit is publicly available and might be used.\n\nCVSS 3.1 score: 9.9 (Critical)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144993",
+      "published": "2026-12-05T17:17:25.827Z",
       "modified": null,
       "tags": [
         "Critical"
@@ -2348,13 +2525,37 @@
         "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
         "id": "CVE-2026-144993",
         "severity": "CRITICAL",
-        "score": 9.4,
-        "cvss_version": "4.0"
+        "score": 9.9,
+        "cvss_version": "3.1"
       },
       "cveId": "CVE-2026-144993",
       "severity": "CRITICAL",
-      "score": 9.4,
-      "cvssVersion": "4.0"
+      "score": 9.9,
+      "cvssVersion": "3.1"
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144991",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144991",
+      "title": "CVE-2026-144991: TOTOLINK CA1200-PoE ap.so recvUpgradeNewFw os command injection",
+      "summary": "A vulnerability was determined in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected is the function recvUpgradeNewFw in the library lib/cste_modules/ap.so. This manipulation of the argument fwUrl/magicid causes os command injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized.",
+      "contentText": "A vulnerability was determined in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected is the function recvUpgradeNewFw in the library lib/cste_modules/ap.so. This manipulation of the argument fwUrl/magicid causes os command injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized.\n\nCVSS 3.1 score: 9.9 (Critical)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144991",
+      "published": "2026-12-05T17:17:25.487Z",
+      "modified": null,
+      "tags": [
+        "Critical"
+      ],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-144991",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-144991",
+        "severity": "CRITICAL",
+        "score": 9.9,
+        "cvss_version": "3.1"
+      },
+      "cveId": "CVE-2026-144991",
+      "severity": "CRITICAL",
+      "score": 9.9,
+      "cvssVersion": "3.1"
     },
     {
       "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144990",
@@ -2595,30 +2796,6 @@
       "severity": "HIGH",
       "score": 7.1,
       "cvssVersion": "3.1"
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144991",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144991",
-      "title": "CVE-2026-144991: TOTOLINK CA1200-PoE ap.so recvUpgradeNewFw os command injection",
-      "summary": "A vulnerability was determined in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected is the function recvUpgradeNewFw in the library lib/cste_modules/ap.so. This manipulation of the argument fwUrl/magicid causes os command injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized.",
-      "contentText": "A vulnerability was determined in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected is the function recvUpgradeNewFw in the library lib/cste_modules/ap.so. This manipulation of the argument fwUrl/magicid causes os command injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized.\n\nCVSS 4.0 score: 9.4 (Critical)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144991",
-      "published": "2026-12-05T16:15:17.803Z",
-      "modified": null,
-      "tags": [
-        "Critical"
-      ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-144991",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-144991",
-        "severity": "CRITICAL",
-        "score": 9.4,
-        "cvss_version": "4.0"
-      },
-      "cveId": "CVE-2026-144991",
-      "severity": "CRITICAL",
-      "score": 9.4,
-      "cvssVersion": "4.0"
     },
     {
       "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-145577",
@@ -4491,223 +4668,7 @@
       "severity": "MEDIUM",
       "score": 6.2,
       "cvssVersion": "3.1"
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81224",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81224",
-      "title": "CVE-2026-81224",
-      "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Formula Elements in a CSV File vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Command execution.",
-      "contentText": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Formula Elements in a CSV File vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Command execution.\n\nCVSS 3.1 score: 4.4 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81224",
-      "published": "2026-12-05T13:18:24.530Z",
-      "modified": null,
-      "tags": [
-        "Medium"
-      ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-81224",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-81224",
-        "severity": "MEDIUM",
-        "score": 4.4,
-        "cvss_version": "3.1"
-      },
-      "cveId": "CVE-2026-81224",
-      "severity": "MEDIUM",
-      "score": 4.4,
-      "cvssVersion": "3.1"
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81223",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81223",
-      "title": "CVE-2026-81223",
-      "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Execution with Unnecessary Privileges vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Elevation of privileges.",
-      "contentText": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Execution with Unnecessary Privileges vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Elevation of privileges.\n\nCVSS 3.1 score: 5.3 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81223",
-      "published": "2026-12-05T13:18:24.380Z",
-      "modified": null,
-      "tags": [
-        "Medium"
-      ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-81223",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-81223",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "3.1"
-      },
-      "cveId": "CVE-2026-81223",
-      "severity": "MEDIUM",
-      "score": 5.3,
-      "cvssVersion": "3.1"
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81222",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81222",
-      "title": "CVE-2026-81222",
-      "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Certificate Validation vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Denial of service and Information exposure.",
-      "contentText": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Certificate Validation vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Denial of service and Information exposure.\n\nCVSS 3.1 score: 3.6 (Low)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81222",
-      "published": "2026-12-05T13:18:24.227Z",
-      "modified": null,
-      "tags": [
-        "Low"
-      ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-81222",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-81222",
-        "severity": "LOW",
-        "score": 3.6,
-        "cvss_version": "3.1"
-      },
-      "cveId": "CVE-2026-81222",
-      "severity": "LOW",
-      "score": 3.6,
-      "cvssVersion": "3.1"
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81221",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81221",
-      "title": "CVE-2026-81221",
-      "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insertion of Sensitive Information into Log File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-      "contentText": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insertion of Sensitive Information into Log File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.\n\nCVSS 3.1 score: 3.3 (Low)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81221",
-      "published": "2026-12-05T13:18:24.067Z",
-      "modified": null,
-      "tags": [
-        "Low"
-      ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-81221",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-81221",
-        "severity": "LOW",
-        "score": 3.3,
-        "cvss_version": "3.1"
-      },
-      "cveId": "CVE-2026-81221",
-      "severity": "LOW",
-      "score": 3.3,
-      "cvssVersion": "3.1"
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81220",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81220",
-      "title": "CVE-2026-81220",
-      "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Incorrect Behavior Order vulnerability. A high privileged local attacker could potentially exploit this vulnerability, leading to Session theft.",
-      "contentText": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Incorrect Behavior Order vulnerability. A high privileged local attacker could potentially exploit this vulnerability, leading to Session theft.\n\nCVSS 3.1 score: 1.9 (Low)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81220",
-      "published": "2026-12-05T13:18:23.913Z",
-      "modified": null,
-      "tags": [
-        "Low"
-      ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-81220",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-81220",
-        "severity": "LOW",
-        "score": 1.9,
-        "cvss_version": "3.1"
-      },
-      "cveId": "CVE-2026-81220",
-      "severity": "LOW",
-      "score": 1.9,
-      "cvssVersion": "3.1"
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81219",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81219",
-      "title": "CVE-2026-81219",
-      "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Incomplete List of Disallowed Inputs vulnerability. A low privileged remote attacker could potentially exploit this vulnerability, leading to Command execution",
-      "contentText": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Incomplete List of Disallowed Inputs vulnerability. A low privileged remote attacker could potentially exploit this vulnerability, leading to Command execution\n\nCVSS 3.1 score: 7.5 (High)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81219",
-      "published": "2026-12-05T13:18:23.760Z",
-      "modified": null,
-      "tags": [
-        "High"
-      ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-81219",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-81219",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "3.1"
-      },
-      "cveId": "CVE-2026-81219",
-      "severity": "HIGH",
-      "score": 7.5,
-      "cvssVersion": "3.1"
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81218",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81218",
-      "title": "CVE-2026-81218",
-      "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Out-of-bounds Read vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Remote execution.",
-      "contentText": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Out-of-bounds Read vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Remote execution.\n\nCVSS 3.1 score: 2.5 (Low)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81218",
-      "published": "2026-12-05T13:18:23.607Z",
-      "modified": null,
-      "tags": [
-        "Low"
-      ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-81218",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-81218",
-        "severity": "LOW",
-        "score": 2.5,
-        "cvss_version": "3.1"
-      },
-      "cveId": "CVE-2026-81218",
-      "severity": "LOW",
-      "score": 2.5,
-      "cvssVersion": "3.1"
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81217",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81217",
-      "title": "CVE-2026-81217",
-      "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Invocation of Process Using Visible Sensitive Information vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-      "contentText": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Invocation of Process Using Visible Sensitive Information vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.\n\nCVSS 3.1 score: 2.5 (Low)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81217",
-      "published": "2026-12-05T13:18:23.453Z",
-      "modified": null,
-      "tags": [
-        "Low"
-      ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-81217",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-81217",
-        "severity": "LOW",
-        "score": 2.5,
-        "cvss_version": "3.1"
-      },
-      "cveId": "CVE-2026-81217",
-      "severity": "LOW",
-      "score": 2.5,
-      "cvssVersion": "3.1"
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81216",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81216",
-      "title": "CVE-2026-81216",
-      "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Use of Hard-coded Credentials vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Unauthorized access.",
-      "contentText": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Use of Hard-coded Credentials vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Unauthorized access.\n\nCVSS 3.1 score: 8.6 (High)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-81216",
-      "published": "2026-12-05T13:18:23.293Z",
-      "modified": null,
-      "tags": [
-        "High"
-      ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-81216",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-81216",
-        "severity": "HIGH",
-        "score": 8.6,
-        "cvss_version": "3.1"
-      },
-      "cveId": "CVE-2026-81216",
-      "severity": "HIGH",
-      "score": 8.6,
-      "cvssVersion": "3.1"
     }
   ],
-  "generatedAt": "2026-12-05T17:50:47.457Z"
+  "generatedAt": "2026-12-05T23:55:26.536Z"
 }
