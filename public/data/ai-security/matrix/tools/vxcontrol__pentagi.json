@@ -3,13 +3,13 @@
   "repo": "vxcontrol/pentagi",
   "category": "agent",
   "scope": ["webapp", "network", "recon"],
-  "stars": 35703,
+  "stars": 35743,
   "description": "Fully autonomous AI Agents system capable of performing complex penetration testing tasks",
   "homepage": "https://pentagi.com",
   "added": "2026-09-12",
-  "checkedAt": "2026-12-05T03:17:14Z",
-  "pushedAt": "2026-11-13",
-  "daysIdle": 22,
+  "checkedAt": "2026-12-06T03:17:14Z",
+  "pushedAt": "2026-12-05",
+  "daysIdle": 1,
   "archived": false,
   "license": "MIT",
   "upstream": {
@@ -23,32 +23,32 @@
       "description": "Runs autonomous pentest agents from a self-hosted web console, each inside its own Docker container rather than on the host. You start a task in the browser and watch the agents work it."
     },
     "derived": {
-      "checked_at": "2026-12-05T03:17:14Z",
+      "checked_at": "2026-12-06T03:17:14Z",
       "cloned": true,
       "alive": {
         "archived": false,
-        "pushed_at": "2026-11-13",
-        "days_since_push": 22,
-        "total_commits": 953,
-        "last100_span_days": 93,
-        "last100_authors": 5,
-        "last_commit_sha": "cffed94",
-        "last_commit_message": "docs: the README links Graphiti to its public repository and names the image PentAGI runs\n\nThe link pointed to vxcontrol/pentagi-graphiti, which readers outside the organization get as a 404.\nGraphiti now links to getzep/graphiti, and the fork is named by the vxcontrol/graphiti image on\nDocker Hub that docker-compose-graphiti.yml pulls.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-        "last_commit_at": "2026-10-22",
+        "pushed_at": "2026-12-05",
+        "days_since_push": 1,
+        "total_commits": 996,
+        "last100_span_days": 133,
+        "last100_authors": 4,
+        "last_commit_sha": "bfe9bf1",
+        "last_commit_message": "fix: a bound of its own for each setup call, a factory reset of only what PentAGI creates, the resources library after a reset, the catalogue and the image build\n\n- Each setup call of a new flow or assistant has a bound of its own: two\n  minutes for each of the image, language and title calls, ten minutes for\n  the detection of the tool call id format. A slow self-hosted model keeps\n  its real language and title, and a detection cut by its bound falls back\n  instead of failing the creation; a model that never calls a tool still\n  fails it.\n- A factory reset and a purge delete from a host data directory only the\n  entries PentAGI creates there (flow-<N>, flow-<N>-data, resources,\n  screenshots, installation_id) and leave every other one, which the\n  confirmation counts and names. An entry on another filesystem is skipped,\n  and one that holds another filesystem is left whole and reported: busybox\n  find ignores -xdev under -delete, so a pre-order walk checks the devices\n  first.\n- The resources library shows its loading, and the error of a failed read,\n  after an Apollo store reset, which may hand the slot to another user.\n- The OpenAI catalogue prices gpt-5.6-sol at the list rates since its\n  promotion ended, drops the expired promotion note of gpt-6-sol, and drops\n  gpt-6.1-sol. The catalogue guard compares that note with the clock.\n- The image builds the frontend once, on the build platform, with the pnpm\n  store and cache mounted where pnpm 11 reads them and a ten-minute fetch\n  timeout, and cross-compiles the Go binaries: a frozen install checks every\n  lockfile entry against the registry and timed out on a slow network.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+        "last_commit_at": "2026-12-05",
         "releases": 10,
         "latest_release_at": "2026-10-05",
-        "days_since_release": 61,
-        "days_idle": 22,
+        "days_since_release": 62,
+        "days_idle": 1,
         "relocated": false
       },
       "identity": {
         "canonical_repo": "vxcontrol/pentagi",
-        "stars": 35703,
-        "forks": 5825,
+        "stars": 35743,
+        "forks": 5841,
         "created_at": "2025-01-06",
         "is_fork": false,
         "contributors": 17,
-        "top_contributor_share": 0.65,
+        "top_contributor_share": 0.63,
         "homepage": "https://pentagi.com",
         "description": "Fully autonomous AI Agents system capable of performing complex penetration testing tasks",
         "topics": [
@@ -74,9 +74,9 @@
       },
       "licence": { "file": "MIT", "api_spdx": "MIT", "readme_claim": "MIT", "conflict": null },
       "shape": {
-        "loc": 437010,
-        "code_files": 1305,
-        "files": 1723,
+        "loc": 443342,
+        "code_files": 1362,
+        "files": 1780,
         "has_ci": true,
         "has_tests": true,
         "has_dockerfile": true,
@@ -93,7 +93,8 @@
       },
       "substrate": { "bundled": ["masscan", "sqlmap"], "manifests": ["examples/guides/worker_node/policy-tests.sh"] },
       "rebadge": [],
-      "risk": { "licence": false, "install": false, "phones_home": false, "opaque": false, "host_access": true }
+      "risk": { "licence": false, "install": false, "phones_home": false, "opaque": false, "host_access": true },
+      "risk_where": { "host_access": "docker-compose.yml:203" }
     }
   }
 }
