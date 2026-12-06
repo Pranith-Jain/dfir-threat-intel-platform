@@ -3,6 +3,489 @@
     "Adversary": {
       "Aliases": [],
       "Associated_Groups": [],
+      "Description": "The adversary is responsible for the Silent Swap campaign, using advanced techniques like EtherHiding and dynamic wallet substitution.",
+      "Known_Campaigns": ["Silent Swap", "CountLoader"],
+      "Motivation": "Financial gain through cryptocurrency theft",
+      "Sophistication": "High",
+      "Strategic_Objectives": "Steal cryptocurrency by intercepting and replacing wallet addresses",
+      "TTPs_Employed": ["EtherHiding", "Dynamic Wallet Substitution"]
+    },
+    "Analyses": [
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "The campaign uses unsigned installers to deploy malicious extensions.",
+        "Detection": "Monitor for unsigned installer executions",
+        "Remediation": "Implement application whitelisting",
+        "Stage": "Weaponization",
+        "Tactics": [
+          {
+            "tactic_description": "Gaining access to the victim's system through malicious software.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Exploiting vulnerabilities to execute code on the victim's system.",
+            "technique_id": "T1203",
+            "technique_name": "Exploitation for Client Execution"
+          }
+        ],
+        "Techniques": ["T1203"]
+      },
+      {
+        "Description": "Malicious extensions are delivered through unsigned installers.",
+        "Detection": "Monitor for suspicious extension installations",
+        "Remediation": "Educate users on risks of installing unknown extensions",
+        "Stage": "Delivery",
+        "Tactics": [
+          {
+            "tactic_description": "Executing malicious code on the victim's system.",
+            "tactic_id": "TA0002",
+            "tactic_name": "Execution"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Tricking users into executing malicious code.",
+            "technique_id": "T1204",
+            "technique_name": "User Execution"
+          }
+        ],
+        "Techniques": ["T1204"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Exploitation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "The extension is installed by modifying browser settings files.",
+        "Detection": "Monitor changes to browser settings files",
+        "Remediation": "Restrict write access to browser settings files",
+        "Stage": "Installation",
+        "Tactics": [
+          {
+            "tactic_description": "Maintaining access to the victim's system.",
+            "tactic_id": "TA0003",
+            "tactic_name": "Persistence"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Ensuring the malware runs on system startup.",
+            "technique_id": "T1547",
+            "technique_name": "Boot or Logon Autostart Execution"
+          }
+        ],
+        "Techniques": ["T1547"]
+      },
+      {
+        "Description": "The campaign uses blockchain to resolve command-and-control server details.",
+        "Detection": "Monitor blockchain transactions for suspicious activity",
+        "Remediation": "Implement network segmentation to limit C2 communication",
+        "Stage": "Command and Control",
+        "Tactics": [
+          {
+            "tactic_description": "Communicating with compromised systems to control them.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using web services for command and control.",
+            "technique_id": "T1102",
+            "technique_name": "Web Service"
+          }
+        ],
+        "Techniques": ["T1102"]
+      },
+      {
+        "Description": "The extension intercepts clipboard data to replace wallet addresses.",
+        "Detection": "Monitor clipboard access by browser extensions",
+        "Remediation": "Restrict clipboard access permissions for extensions",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "Gathering information from the victim's system.",
+            "tactic_id": "TA0009",
+            "tactic_name": "Collection"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Collecting data from the clipboard.",
+            "technique_id": "T1115",
+            "technique_name": "Clipboard Data"
+          }
+        ],
+        "Techniques": ["T1115"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": ["Recalculation of Security Verification Data"],
+      "Description": "The campaign uses malicious browser extensions to intercept clipboard data and replace cryptocurrency wallet addresses.",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": ["Silent Swap"],
+      "Persistence_Mechanisms": ["Modification of Secure Preferences", "Developer Mode Enabling"],
+      "Tools": ["Malicious Chromium Extension", "Unsigned Installers"],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["Cryptocurrency Wallets"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["McAfee Labs"],
+      "Countries": ["India", "United States", "Brazil", "Indonesia", "Spain"],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": ["178.236.252.133", "77.91.123.187"],
+      "Keywords": ["Silent Swap", "EtherHiding", "Dynamic Wallet Substitution"],
+      "Malware_Families": ["Silent Swap"],
+      "Malware_Filenames": ["BaseZipInstaller"],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Consumer"],
+      "Software": ["Google Chrome", "Microsoft Edge", "Brave", "Vivaldi"],
+      "Technologies": ["Blockchain"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": [],
+      "Description": "The infrastructure includes command-and-control servers resolved via blockchain and IP addresses for data exfiltration.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": ["178.236.252.133", "77.91.123.187"],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": ["178.236.252.133", "77.91.123.187"],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["EtherHiding", "Dynamic Wallet Substitution"],
+      "Tools": ["Malicious Chromium Extension"]
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": ["Silent Swap Actor"],
+    "Timestamp": "2026-06-29T18:30:00Z",
+    "Title": "Silent Swap: Cryptocurrency Clipper Campaign via Malicious Browser Extensions",
+    "Tools": [
+      "Malicious Chromium Extension",
+      "Unsigned Installers",
+      "Google Chrome",
+      "Microsoft Edge",
+      "Brave",
+      "Vivaldi"
+    ],
+    "Victim": {
+      "Access_Vectors": ["Browser Extensions"],
+      "Data_Types_At_Risk": ["Cryptocurrency", "Clipboard Data"],
+      "Description": "Victims are globally distributed, with a higher concentration in India, the United States, Brazil, Indonesia, and Spain.",
+      "Geography": "Global",
+      "Impact_Severity": "High",
+      "Industry": "Consumer",
+      "Security_Posture": "Low",
+      "Targeted_Assets": ["Cryptocurrency Wallets"]
+    },
+    "diamond_model_summary": "The Silent Swap campaign is a sophisticated cryptocurrency theft operation using malicious browser extensions. The adversary employs advanced techniques like EtherHiding and dynamic wallet substitution to intercept and replace wallet addresses. The infrastructure leverages blockchain for command-and-control server resolution, enhancing resilience and evasion. Victims are globally distributed, with significant impact in India, the United States, Brazil, Indonesia, and Spain. The campaign's persistence is achieved through browser settings modification and developer mode enabling.",
+    "doc_summary": "Silent Swap is a cryptocurrency clipper campaign identified by McAfee Labs, targeting users through malicious browser extensions. The campaign uses unsigned installers in .NET and Golang to deploy a fake 'Google Notes' extension on Chromium-based browsers. The extension intercepts clipboard data to replace wallet addresses, redirecting funds to attacker-controlled wallets. The campaign employs EtherHiding, using the blockchain as a dead drop resolver for command-and-control server details. It affects users globally, with high victim concentrations in India, the United States, Brazil, Indonesia, and Spain. The campaign's persistence is achieved by modifying browser settings files, enabling developer mode, and recalculating security verification data. The malware also uses dynamic wallet substitution, mapping intercepted addresses to unique attacker-controlled addresses. The campaign is linked to a previous CountLoader campaign, suggesting the same threat actor. Additionally, malicious VPN extensions on Chrome and Firefox have been reported, exfiltrating clipboard data to threat actor infrastructure.",
+    "enrichment": null,
+    "id": "3df655a064153222ec5c273527a7c55432f3d846491d2d4e54b8ef025d34f6b7",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The Silent Swap campaign follows a structured kill chain, starting with the delivery of malicious browser extensions via unsigned installers. The installation phase involves modifying browser settings to ensure persistence. Command and control are maintained through blockchain-resolved server details, allowing dynamic updates. The final stage involves actions on objectives, where clipboard data is intercepted to replace cryptocurrency wallet addresses, redirecting funds to attacker-controlled wallets. The campaign's sophistication and global impact highlight the evolving threat landscape in cryptocurrency theft.",
+    "operational_tags": ["High Priority"],
+    "priority_score": 85,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for the Silent Swap campaign includes IP addresses used for data exfiltration and the malicious tools employed, such as the browser extensions. The campaign's use of blockchain for command-and-control server resolution adds complexity to detection and mitigation efforts. The dynamic nature of wallet substitution and the recalculation of security verification data further complicate response strategies. The campaign's persistence and evasion tactics underscore the challenges in disrupting such operations, emphasizing the need for robust detection and remediation measures.",
+    "relevance_score": 73,
+    "sequence": 21064,
+    "source": "https://thehackernews.com/2026/06/silent-swap-crypto-clipper-uses-fake.html",
+    "slug": "Silent_Swap__Cryptocurrency_Clipper_Campaign_via_Malicious_Browser_Exten-021064",
+    "shard": 4
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "Threat actors exploiting Langflow vulnerability for cryptomining.",
+      "Known_Campaigns": [],
+      "Motivation": "Financial gain through cryptocurrency mining.",
+      "Sophistication": "Moderate",
+      "Strategic_Objectives": "Compromise AI endpoints for cryptomining.",
+      "TTPs_Employed": ["Exploitation of RCE vulnerabilities", "Cryptocurrency mining", "Persistence through cron jobs"]
+    },
+    "Analyses": [
+      {
+        "Description": "Scanning for exposed Langflow endpoints.",
+        "Detection": "Monitor network traffic for unusual scanning activity.",
+        "Remediation": "Implement network segmentation to limit exposure.",
+        "Stage": "Reconnaissance",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to gather information they can use to plan future operations.",
+            "tactic_id": "TA0043",
+            "tactic_name": "Reconnaissance"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may perform scanning to gather information about a target.",
+            "technique_id": "T1595",
+            "technique_name": "Active Scanning"
+          }
+        ],
+        "Techniques": ["T1595"]
+      },
+      {
+        "Description": "Crafting a Python script to exploit the vulnerability.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to establish resources they can use to support operations.",
+            "tactic_id": "TA0042",
+            "tactic_name": "Resource Development"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may develop capabilities internally that can be used during targeting.",
+            "technique_id": "T1587.001",
+            "technique_name": "Develop Capabilities"
+          }
+        ],
+        "Techniques": ["T1587.001"]
+      },
+      {
+        "Description": "Delivering the Python script to the vulnerable endpoint.",
+        "Detection": "Monitor for unusual API calls to Langflow endpoints.",
+        "Remediation": "Apply patches for CVE-2026-33017.",
+        "Stage": "Delivery",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to get into your network.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may attempt to exploit a weakness in an Internet-facing computer or program.",
+            "technique_id": "T1190",
+            "technique_name": "Exploit Public-Facing Application"
+          }
+        ],
+        "Techniques": ["T1190"]
+      },
+      {
+        "Description": "Exploiting the Langflow vulnerability to execute code.",
+        "Detection": "Monitor for execution of unauthorized scripts on Langflow servers.",
+        "Remediation": "Restrict access to Langflow endpoints.",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to get into your network.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may attempt to exploit a weakness in an Internet-facing computer or program.",
+            "technique_id": "T1190",
+            "technique_name": "Exploit Public-Facing Application"
+          }
+        ],
+        "Techniques": ["T1190"]
+      },
+      {
+        "Description": "Installing the Monero miner on compromised systems.",
+        "Detection": "Monitor for new or modified cron jobs.",
+        "Remediation": "Remove unauthorized cron jobs.",
+        "Stage": "Installation",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to maintain their foothold.",
+            "tactic_id": "TA0003",
+            "tactic_name": "Persistence"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads.",
+            "technique_id": "T1543.003",
+            "technique_name": "Create or Modify System Process: Windows Service"
+          }
+        ],
+        "Techniques": ["T1543.003"]
+      },
+      {
+        "Description": "Establishing communication with the C2 server.",
+        "Detection": "Monitor outbound traffic to known malicious IPs.",
+        "Remediation": "Block communication with known C2 IPs.",
+        "Stage": "Command and Control",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to communicate with compromised systems to control them.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may communicate using application layer protocols to avoid detection/network filtering by blending in with existing traffic.",
+            "technique_id": "T1071.001",
+            "technique_name": "Application Layer Protocol: Web Protocols"
+          }
+        ],
+        "Techniques": ["T1071.001"]
+      },
+      {
+        "Description": "Executing the Monero miner and maintaining persistence.",
+        "Detection": "Monitor for execution of unauthorized mining software.",
+        "Remediation": "Remove unauthorized mining software.",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to gather data of interest to their goal.",
+            "tactic_id": "TA0009",
+            "tactic_name": "Collection"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may use utilities to compress and encrypt collected data prior to exfiltration.",
+            "technique_id": "T1560.001",
+            "technique_name": "Archive Collected Data: Archive via Utility"
+          }
+        ],
+        "Techniques": ["T1560.001"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": ["Use of Python scripts for exploitation", "Disabling of security controls"],
+    "CVEs": ["CVE-2026-33017"],
+    "Capability": {
+      "Defensive_Evasion_Tactics": ["Disabling security controls", "Log removal"],
+      "Description": "Exploitation of Langflow RCE vulnerability to deploy Monero miner.",
+      "Exploits": ["CVE-2026-33017"],
+      "Lateral_Movement_Tools": ["SSH"],
+      "Malware": ["Monero miner", "Lambsys"],
+      "Persistence_Mechanisms": ["Cron jobs"],
+      "Tools": ["Python", "curl", "wget"],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [
+      "Monitor for unauthorized API calls to Langflow endpoints",
+      "Detect unusual outbound traffic to IP 83.142.209.214"
+    ],
+    "Extracted_Entities": {
+      "Assets": ["AI application endpoints"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": ["curl", "wget"],
+      "Companies": ["Trend Micro"],
+      "Countries": [],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": ["83.142.209.214"],
+      "Keywords": ["Monero", "cryptocurrency", "miner", "vulnerability", "RCE", "AI", "endpoint"],
+      "Malware_Families": ["Monero miner", "Lambsys"],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Technology"],
+      "Software": ["Langflow"],
+      "Technologies": ["Python", "Go"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": ["CVE-2026-33017"]
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": ["83.142.209.214:80"],
+      "Communication_Protocols": ["HTTP"],
+      "Description": "Use of external server for command and control.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": ["83.142.209.214"],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": ["Apply security patches for Langflow", "Implement network segmentation"],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": ["83.142.209.214"],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["Exploitation of RCE vulnerabilities", "Cryptocurrency mining", "Disabling security controls"],
+      "Tools": ["Python", "curl", "wget"]
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [
+      "Network traffic analysis tools",
+      "Endpoint detection and response solutions"
+    ],
+    "Severity": "High",
+    "Threat_Actors": [],
+    "Timestamp": "2026-06-29T18:30:00Z",
+    "Title": "Exploitation of Langflow Vulnerability for Monero Mining",
+    "Tools": ["Python", "curl", "wget", "Langflow"],
+    "Victim": {
+      "Access_Vectors": ["Remote code execution"],
+      "Data_Types_At_Risk": [],
+      "Description": "Enterprises with exposed AI application endpoints.",
+      "Geography": "",
+      "Impact_Severity": "High",
+      "Industry": "Technology",
+      "Security_Posture": "Vulnerable",
+      "Targeted_Assets": ["AI application endpoints"]
+    },
+    "diamond_model_summary": "The incident involves threat actors exploiting a critical Langflow vulnerability (CVE-2026-33017) to deploy a Monero cryptocurrency miner. The adversary's capability includes using Python scripts and exploiting RCE vulnerabilities to gain initial access. The infrastructure involves a C2 server at IP 83.142.209.214. Victims are enterprises with exposed AI application endpoints, primarily in the technology sector. The attack highlights the risk of exposed AI endpoints and the need for robust security measures.",
+    "doc_summary": "Threat actors are exploiting a critical Langflow vulnerability, CVE-2026-33017, to deliver a Monero cryptocurrency miner. The attack involves scanning and targeting exposed AI application endpoints for initial access to enterprise networks. The malware terminates competing miner processes, disables security controls, and establishes persistence. It propagates using reused SSH keys and disables security features like AppArmor and SELinux. The campaign uses a Python script to download and execute a miner binary, which contacts an external server for further instructions. The attack was observed between March 27 and April 15, 2026, and highlights the risk of exposed AI endpoints.",
+    "enrichment": null,
+    "id": "e0c03dad168c1e562526b2d6c1c9df19592738cfd85d3e762d229251f5d5db62",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The attack follows a structured kill chain, starting with reconnaissance through scanning for exposed Langflow endpoints. Weaponization involves crafting a Python script to exploit the vulnerability. Delivery is achieved by executing the script on vulnerable endpoints. Exploitation occurs through the Langflow RCE vulnerability, leading to installation of the Monero miner. Command and control is established via communication with a C2 server. Finally, actions on objectives involve executing the miner and maintaining persistence. The attack demonstrates the importance of securing AI application endpoints against exploitation.",
+    "operational_tags": ["High Priority", "C2", "CVE-linked"],
+    "priority_score": 100,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes IP addresses, specifically 83.142.209.214, used for command and control. The tools employed include Python scripts and utilities like curl and wget for downloading and executing the miner. The TTPs involve exploiting RCE vulnerabilities and disabling security controls. The incident highlights the need for monitoring network traffic and securing public-facing applications to prevent similar attacks. The Pyramid of Pain scoring reflects the presence of multiple indicators that can be used for detection and response.",
+    "relevance_score": 63,
+    "sequence": 21063,
+    "source": "https://thehackernews.com/2026/06/langflow-rce-exploited-to-deploy-monero.html",
+    "slug": "Exploitation_of_Langflow_Vulnerability_for_Monero_Mining-021063",
+    "shard": 4
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
       "Description": "No significant information detected",
       "Known_Campaigns": [],
       "Motivation": "Financial gain through unauthorized use of AI services",
@@ -103856,472 +104339,6 @@
     "sequence": 20569,
     "source": "https://www.bleepingcomputer.com/news/security/popular-node-ipc-npm-package-compromised-to-steal-credentials/",
     "slug": "Supply_Chain_Attack_on_node-ipc_Package_with_Credential-Stealing_Malware-020569",
-    "shard": 4
-  },
-  {
-    "Adversary": {
-      "Aliases": ["Orange Tsai"],
-      "Associated_Groups": ["DEVCORE Research Team", "Team DDOS", "IBM X-Force Offensive Research"],
-      "Description": "Competitors at Pwn2Own Berlin 2026, including Cheng-Da Tsai (Orange Tsai) and others.",
-      "Known_Campaigns": [],
-      "Motivation": "Financial gain through competition rewards.",
-      "Sophistication": "High",
-      "Strategic_Objectives": "Demonstrate zero-day vulnerabilities for financial rewards.",
-      "TTPs_Employed": ["Zero-day exploitation", "Privilege escalation", "Sandbox escape"]
-    },
-    "Analyses": [
-      {
-        "Description": "Competitors identified vulnerabilities in target software.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [
-          {
-            "tactic_description": "Gathering information to identify vulnerabilities.",
-            "tactic_id": "TA0043",
-            "tactic_name": "Reconnaissance"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Scanning for vulnerabilities in target systems.",
-            "technique_id": "T1595",
-            "technique_name": "Active Scanning"
-          }
-        ],
-        "Techniques": ["T1595"]
-      },
-      {
-        "Description": "Development of exploits for identified zero-day vulnerabilities.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [
-          {
-            "tactic_description": "Creating exploits for vulnerabilities.",
-            "tactic_id": "TA0042",
-            "tactic_name": "Weaponization"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Developing exploits for vulnerabilities.",
-            "technique_id": "T1587",
-            "technique_name": "Develop Capabilities"
-          }
-        ],
-        "Techniques": ["T1587"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Exploitation of zero-day vulnerabilities in target software.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "Exploiting vulnerabilities to gain access.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Exploiting vulnerabilities in applications.",
-            "technique_id": "T1190",
-            "technique_name": "Exploit Public-Facing Application"
-          }
-        ],
-        "Techniques": ["T1190"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Demonstration of exploits for financial rewards.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "Collecting data from compromised systems.",
-            "tactic_id": "TA0009",
-            "tactic_name": "Collection"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Executing arbitrary code on compromised systems.",
-            "technique_id": "T1059",
-            "technique_name": "Command and Scripting Interpreter"
-          }
-        ],
-        "Techniques": ["T1059"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "Exploitation of zero-day vulnerabilities in enterprise software and AI technologies.",
-      "Exploits": ["Zero-day vulnerabilities"],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": [],
-      "Zero_Days": ["Microsoft Exchange SYSTEM privilege", "Red Hat Enterprise Linux", "NVIDIA Container Toolkit"]
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["Microsoft Exchange", "Red Hat Enterprise Linux", "Windows 11"],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Microsoft", "Red Hat", "IBM", "Viettel Cyber Security", "Summoning Team", "Compass Security"],
-      "Countries": ["Germany"],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["zero-day", "exploit", "Pwn2Own", "vulnerability", "sandbox escape"],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["Technology"],
-      "Software": ["Windows 11", "Microsoft Exchange", "Red Hat Enterprise Linux", "NVIDIA Container Toolkit"],
-      "Technologies": ["AI", "enterprise software"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": ["zero-day vulnerabilities"]
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "No significant information detected",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["Zero-day exploitation", "Privilege escalation", "Sandbox escape"],
-      "Tools": []
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "High",
-    "Threat_Actors": [
-      "Cheng-Da Tsai",
-      "Siyeon Wi",
-      "Ben Koo",
-      "Le Duc Anh Vu",
-      "Sina Kheirkhah",
-      "Valentina Palmiotti",
-      "Orange Tsai"
-    ],
-    "Timestamp": "2026-05-15T13:47:00Z",
-    "Title": "Pwn2Own Berlin 2026: Day 2 Zero-Day Exploits",
-    "Tools": ["Windows 11", "Microsoft Exchange", "Red Hat Enterprise Linux", "NVIDIA Container Toolkit"],
-    "Victim": {
-      "Access_Vectors": ["Zero-day vulnerabilities"],
-      "Data_Types_At_Risk": ["System privileges", "Arbitrary code execution"],
-      "Description": "Vendors of enterprise software and AI technologies targeted at Pwn2Own Berlin 2026.",
-      "Geography": "Global",
-      "Impact_Severity": "High",
-      "Industry": "Technology",
-      "Security_Posture": "Latest operating system versions",
-      "Targeted_Assets": ["Windows 11", "Microsoft Exchange", "Red Hat Enterprise Linux", "AI technologies"]
-    },
-    "diamond_model_summary": "The Pwn2Own Berlin 2026 event showcased the capabilities of various security researchers in exploiting zero-day vulnerabilities across multiple platforms. The adversaries, including Cheng-Da Tsai and others, demonstrated high sophistication in their attacks, targeting enterprise software and AI technologies. The victims were primarily technology vendors, with a high impact severity due to the exploitation of zero-day vulnerabilities. The event highlighted the need for robust security measures and timely patching of vulnerabilities.",
-    "doc_summary": "During Pwn2Own Berlin 2026, competitors exploited 15 zero-day vulnerabilities in products like Windows 11, Microsoft Exchange, and Red Hat Enterprise Linux. Cheng-Da Tsai, known as Orange Tsai, gained SYSTEM privileges on Microsoft Exchange. Siyeon Wi exploited an integer overflow bug, while Ben Koo targeted Red Hat Enterprise Linux. In the AI category, Le Duc Anh Vu, Sina Kheirkhah, and Compass Security earned rewards. Orange Tsai also escaped the Microsoft Edge sandbox. Windows 11 was hacked by Angelboy, TwinkleStar03, Kentaro Kawane, and Marcin Wiązowski. The event highlighted vulnerabilities in enterprise technologies and AI, with vendors given 90 days to patch.",
-    "enrichment": null,
-    "id": "d3c5b75675337ae194759f23688aae20",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The Pwn2Own Berlin 2026 event followed a structured kill chain, starting with reconnaissance to identify vulnerabilities in target software. Competitors then weaponized these vulnerabilities by developing exploits, leading to successful exploitation during the event. The primary objective was to demonstrate these exploits for financial rewards, with no significant installation or command and control activities detected. The event underscored the importance of understanding the kill chain to mitigate similar threats in the future.",
-    "operational_tags": ["High Priority"],
-    "priority_score": 72,
-    "pyramid_of_pain_summary": "The Pwn2Own Berlin 2026 event did not provide specific indicators such as hashes, IP addresses, or domains. However, the event highlighted the use of zero-day vulnerabilities and sophisticated exploitation techniques, which are challenging to detect and mitigate. The lack of specific indicators emphasizes the need for proactive threat hunting and continuous monitoring to identify and respond to such advanced threats effectively.",
-    "relevance_score": 84,
-    "sequence": 20568,
-    "source": "https://www.bleepingcomputer.com/news/security/pwn2own-day-two-hackers-demo-microsoft-exchange-windows-11-red-had-enterprise-linux-zero-days/",
-    "slug": "Pwn2Own_Berlin_2026__Day_2_Zero-Day_Exploits-020568",
-    "shard": 4
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "The adversary exploits a vulnerability in the Funnel Builder plugin to inject malicious scripts.",
-      "Known_Campaigns": [],
-      "Motivation": "Financial gain through payment card skimming.",
-      "Sophistication": "Moderate, leveraging known vulnerabilities and JavaScript injection.",
-      "Strategic_Objectives": "Compromise e-commerce platforms to steal payment information.",
-      "TTPs_Employed": ["JavaScript injection", "WebSocket communication"]
-    },
-    "Analyses": [
-      {
-        "Description": "The adversary identifies vulnerable WordPress sites using the Funnel Builder plugin.",
-        "Detection": "Monitor for unusual scanning activity targeting WordPress sites.",
-        "Remediation": "Implement web application firewalls to block scanning attempts.",
-        "Stage": "Reconnaissance",
-        "Tactics": [
-          {
-            "tactic_description": "Gathering information to identify vulnerable targets.",
-            "tactic_id": "TA0043",
-            "tactic_name": "Reconnaissance"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Scanning for vulnerable WordPress sites.",
-            "technique_id": "T1595",
-            "technique_name": "Active Scanning"
-          }
-        ],
-        "Techniques": ["T1595"]
-      },
-      {
-        "Description": "The adversary crafts a malicious JavaScript payload disguised as a Google Tag Manager script.",
-        "Detection": "Analyze script files for obfuscation and unusual behavior.",
-        "Remediation": "Educate developers on secure coding practices.",
-        "Stage": "Weaponization",
-        "Tactics": [
-          {
-            "tactic_description": "Developing resources to support operations.",
-            "tactic_id": "TA0042",
-            "tactic_name": "Resource Development"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Creating malicious scripts for injection.",
-            "technique_id": "T1588.006",
-            "technique_name": "Malware"
-          }
-        ],
-        "Techniques": ["T1588.006"]
-      },
-      {
-        "Description": "The adversary delivers the malicious script via the unprotected checkout endpoint.",
-        "Detection": "Monitor network traffic for connections to known malicious domains.",
-        "Remediation": "Update vulnerable plugins to the latest versions.",
-        "Stage": "Delivery",
-        "Tactics": [
-          {
-            "tactic_description": "Delivering malicious payloads to targets.",
-            "tactic_id": "TA0011",
-            "tactic_name": "Delivery"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Exploiting vulnerabilities to deliver payloads.",
-            "technique_id": "T1203",
-            "technique_name": "Exploitation for Client Execution"
-          }
-        ],
-        "Techniques": ["T1203"]
-      },
-      {
-        "Description": "The adversary exploits the vulnerability to inject the script into the plugin’s settings.",
-        "Detection": "Check for unauthorized changes to plugin settings.",
-        "Remediation": "Restrict access to plugin settings and endpoints.",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "Gaining access to the target system.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Exploiting a vulnerability in a public-facing application.",
-            "technique_id": "T1190",
-            "technique_name": "Exploit Public-Facing Application"
-          }
-        ],
-        "Techniques": ["T1190"]
-      },
-      {
-        "Description": "The malicious script is installed in the plugin’s settings, executing on checkout pages.",
-        "Detection": "Monitor for changes in plugin settings and external script executions.",
-        "Remediation": "Regularly audit plugin settings for unauthorized changes.",
-        "Stage": "Installation",
-        "Tactics": [
-          {
-            "tactic_description": "Maintaining access to the target system.",
-            "tactic_id": "TA0003",
-            "tactic_name": "Persistence"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Ensuring malicious code executes on system startup.",
-            "technique_id": "T1547",
-            "technique_name": "Boot or Logon Autostart Execution"
-          }
-        ],
-        "Techniques": ["T1547"]
-      },
-      {
-        "Description": "The script establishes a WebSocket connection to the adversary-controlled server.",
-        "Detection": "Monitor for WebSocket connections to known malicious domains.",
-        "Remediation": "Block outbound connections to malicious domains.",
-        "Stage": "Command and Control",
-        "Tactics": [
-          {
-            "tactic_description": "Establishing communication with compromised systems.",
-            "tactic_id": "TA0011",
-            "tactic_name": "Command and Control"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Using web protocols for command and control.",
-            "technique_id": "T1071.001",
-            "technique_name": "Web Protocols"
-          }
-        ],
-        "Techniques": ["T1071.001"]
-      },
-      {
-        "Description": "The adversary uses the script to skim payment card information from checkout pages.",
-        "Detection": "Monitor for unusual data exfiltration activities.",
-        "Remediation": "Implement strong encryption for sensitive data.",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "Gathering information from compromised systems.",
-            "tactic_id": "TA0009",
-            "tactic_name": "Collection"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Intercepting API calls to collect credentials.",
-            "technique_id": "T1056.004",
-            "technique_name": "Credential API Hooking"
-          }
-        ],
-        "Techniques": ["T1056.004"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": ["Disguising payload as Google Tag Manager script"],
-      "Description": "The adversary uses a vulnerability in the Funnel Builder plugin to inject malicious JavaScript.",
-      "Exploits": ["Funnel Builder plugin vulnerability"],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": ["JavaScript", "WebSocket"],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["checkout pages"],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["FunnelKit"],
-      "Countries": [],
-      "Domains": ["analytics-reports[.]com", "protect-wss[.]com"],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["JavaScript injection", "payment card skimmer", "WebSocket"],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": ["3.15.0.3"],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["E-commerce"],
-      "Software": ["Funnel Builder", "WooCommerce", "WordPress"],
-      "Technologies": ["Google Tag Manager", "Google Analytics"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": ["wss://protect-wss[.]com/ws"],
-      "Communication_Protocols": ["WebSocket"],
-      "Description": "The adversary uses external servers to deliver malicious payloads and collect stolen data.",
-      "Domains": ["analytics-reports[.]com"],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": ["analytics-reports[.]com", "protect-wss[.]com"],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["JavaScript injection", "WebSocket communication"],
-      "Tools": ["JavaScript", "WebSocket"]
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "Critical",
-    "Threat_Actors": [],
-    "Timestamp": "2026-05-15T15:30:00Z",
-    "Title": "Exploitation of Vulnerability in Funnel Builder Plugin for WordPress",
-    "Tools": ["JavaScript", "WebSocket", "Funnel Builder", "WooCommerce", "WordPress"],
-    "Victim": {
-      "Access_Vectors": ["Unprotected checkout endpoint"],
-      "Data_Types_At_Risk": ["Payment card information"],
-      "Description": "E-commerce websites using the Funnel Builder plugin for WordPress.",
-      "Geography": "",
-      "Impact_Severity": "High",
-      "Industry": "E-commerce",
-      "Security_Posture": "Vulnerable due to outdated plugin versions",
-      "Targeted_Assets": ["WooCommerce checkout pages"]
-    },
-    "diamond_model_summary": "The incident involves a financially motivated adversary exploiting a vulnerability in the Funnel Builder plugin for WordPress. The adversary uses JavaScript injection to compromise WooCommerce checkout pages, aiming to skim payment card information. The infrastructure includes domains like analytics-reports[.]com and protect-wss[.]com, used for command and control. Victims are e-commerce platforms using the vulnerable plugin, with high impact severity due to potential financial losses.",
-    "doc_summary": "A critical vulnerability in the Funnel Builder plugin for WordPress is being actively exploited to inject malicious JavaScript snippets into WooCommerce checkout pages. The flaw affects all versions of the plugin before 3.15.0.3 and can be leveraged without authentication. Funnel Builder, developed by FunnelKit, is used to customize checkout pages with features like one-click upsells and landing pages. The payload, disguised as a fake Google Tag Manager/Google Analytics script, opens a WebSocket connection to an external location. An attacker can exploit it to modify the plugin’s global settings via an unprotected checkout endpoint, injecting arbitrary JavaScript into the plugin’s “External Scripts” setting. This results in the execution of malicious code on every checkout page. The attacker-controlled server delivers a customized payment card skimmer that steals payment information. FunnelKit addressed the vulnerability in version 3.15.0.3. A security advisory from the vendor confirms the malicious activity and recommends updating to the latest version and reviewing settings for rogue scripts.",
-    "enrichment": null,
-    "id": "0756abfbd9bc185c302f8d2491bf93e4",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The adversary conducts reconnaissance to identify vulnerable WordPress sites using the Funnel Builder plugin. They weaponize a malicious JavaScript payload disguised as a Google Tag Manager script. The payload is delivered via an unprotected checkout endpoint, exploiting the vulnerability to inject the script into the plugin’s settings. The script establishes a WebSocket connection to an adversary-controlled server, enabling the skimming of payment card information from checkout pages.",
-    "operational_tags": ["High Priority", "C2"],
-    "priority_score": 100,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes domain names like analytics-reports[.]com and protect-wss[.]com, which are critical for the adversary's command and control operations. The use of JavaScript and WebSocket protocols are tools and techniques employed by the adversary. Detection and disruption of these indicators can significantly impact the adversary's operations, as they rely on these elements for successful exploitation and data exfiltration.",
-    "relevance_score": 69,
-    "sequence": 20567,
-    "source": "https://www.bleepingcomputer.com/news/security/funnel-builder-wordpress-plugin-bug-exploited-to-steal-credit-cards/",
-    "slug": "Exploitation_of_Vulnerability_in_Funnel_Builder_Plugin_for_WordPress-020567",
     "shard": 4
   }
 ]
