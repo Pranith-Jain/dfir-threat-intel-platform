@@ -1,0 +1,153 @@
+{
+  "type": "cyber",
+  "date": "2026-12-06",
+  "threatLevel": "",
+  "executiveSummary": "",
+  "keyFindings": [
+    {
+      "title": "AI-enabled intrusion acceleration",
+      "summary": "Observed use of autonomous agent frameworks (e.g., ARTEX, Cairn) to automate recon-to-exfiltration against critical infrastructure and government tenants. Security Advisory Supporting Report"
+    },
+    {
+      "title": "Active OT targeting",
+      "summary": "Siemens S7 PLCs subject to script-based S7comm manipulation; immediate segmentation, access-control hardening, and S7 traffic monitoring required. Security Advisory"
+    },
+    {
+      "title": "Edge infrastructure at risk",
+      "summary": "Router compromises (FSB Center 16) enable credential theft and pivots; move to SNMPv3 authPriv, disable Smart Install, and lock down TFTP/SNMP. Security Advisory"
+    },
+    {
+      "title": "Cold-chain controller compromises",
+      "summary": "Internet-exposed Danfoss/Copeland/Dixell remote controllers exploited; remove exposure and verify integrity and setpoints. Security Advisory"
+    },
+    {
+      "title": "Hypervisor ransomware",
+      "summary": "vCenter/ESXi feature abuse leads to environment-wide wipes and backup destruction; isolate backup planes and treat vCenter as Tier-0. View Article"
+    },
+    {
+      "title": "Actively exploited enterprise web/API/ID",
+      "summary": "Drupal, GeoServer, Optimizely, Acronis Backup, PingIDM, and Azure APIM Classic are under active exploitation; prioritize KEV patching and compromise assessment. Security Advisory Security Advisory"
+    }
+  ],
+  "dashboard": {
+    "kpis": [
+      {
+        "value": "",
+        "label": "Active Escalations",
+        "trend": "Nation-state, OT device KEVs, and hypervisor ransomware"
+      },
+      {
+        "value": "",
+        "label": "Monitor Queue",
+        "trend": "AI security, edge/IoT, email/ID, mobile, weekly CVEs"
+      },
+      {
+        "value": "",
+        "label": "Actively Exploited Items",
+        "trend": "CISA KEV, PHP RCE, SiteGuard, Movable Type, Veeam/OpenEMR"
+      },
+      {
+        "value": "",
+        "label": "Vendors/Tech Impacted",
+        "trend": "Siemens, Danfoss, WAGO, Advantech, VMware, Cisco, Brocade, Citrix"
+      },
+      {
+        "value": "",
+        "label": "Nation-State / Strategic",
+        "trend": "Router ops, PLC targeting, AI agents, APT cloud C2"
+      },
+      {
+        "value": "",
+        "label": "OT/ICS Direct Impact",
+        "trend": "PLCs, refrigeration, gateways, OPC UA libs, drives"
+      },
+      {
+        "value": "",
+        "label": "Actively Exploited (KEV/Live)",
+        "trend": "Web CMS/API/backup/ICS controller"
+      },
+      {
+        "value": "",
+        "label": "Ransomware Emphasis",
+        "trend": "Hypervisor, Gunra, SafePay"
+      }
+    ],
+    "activelyExploited": [],
+    "vendors": [
+      "Siemens S7 PLCs",
+      "Danfoss AK-SM / iC7 Drives",
+      "Copeland/Dixell Refrigeration",
+      "Advantech EKI Gateways",
+      "OPC UA (Eclipse Milo)",
+      "VMware ESXi/vCenter",
+      "Cisco Routers (Smart Install)",
+      "Brocade SANnav",
+      "Citrix NetScaler",
+      "Ciena Navigator NCS",
+      "Acronis Backup (Plugins)",
+      "Drupal / GeoServer / Optimizely",
+      "PingIDM / Azure APIM",
+      "WAGO OS Linux",
+      "OFFIS DCMTK (Healthcare)"
+    ],
+    "sectors": [
+      "Energy",
+      "Water & Wastewater",
+      "Manufacturing",
+      "Transportation (Rail)",
+      "Healthcare",
+      "Government",
+      "Communications",
+      "Food & Agriculture (Cold Chain)"
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "FSB Center 16 router operations across CI sectors; TTPs include SNMPv1/v2 default strings, Smart Install abuse, config exfil via TFTP. Security Advisory",
+        "Void Blizzard/Zimbra XSS zero-day mass exfiltration of email, 2FA codes, app passwords; pivot risk to CI enterprises. Security Advisory",
+        "Operation ShadowCloud: cloud C2 via GitHub/Ably/Graph API targeting governments; indirect CI exposure via enterprise networks. Part 1 Part 2",
+        "Ransomware: Gunra (#StopRansomware) and SafePay multi-region operations; entry via VPN/edge, AD abuse, exfil to MEGA/Backblaze/OneDrive. Gunra Advisory SafePay Advisory"
+      ]
+    }
+  ],
+  "relevance": "Direct OT impact (device/process) PLCs: Siemens S7 series targeted for data block manipulation. Security Advisory Cold-chain controllers: Danfoss/Copeland/Dixell internet-exposed compromises with setpoint/operation risk. Security Advisory Drives/Gateways/Libraries: Danfoss iC7 service/debug upload risks; Advantech EKI gateway RCE/management bypass; Eclipse Milo OPC UA server flaws with auth bypass/DoS. CISA Bulletin CISA Bulletin OT-adjacent (IT to OT pivot) Router hygiene failures enabling lateral movement into OT. Security Advisory Hypervisor ransomware impacting virtualized HMI/SCADA/engineering VMs. View Article Actively exploited enterprise portals (Drupal/GeoServer/Optimizely/Acronis/PingIDM/APIM) provide initial access with potential OT pivot via shared identities and DMZs. Security Advisory View Article",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Danfoss iC7-Automation/Marine/Hybrid (GR3): unsigned application/EEPROM/firmware uploads over service/debug; segment service ports and enforce signing. CISA Bulletin",
+        "Advantech EKI-1242EIMS gateways: unauth mgmt and RCE paths; block mgmt TCP/5058, isolate VLANs, apply vendor fixes. CISA Bulletin",
+        "Eclipse Milo (OPC UA): authorization bypass in batched method calls, diagnostics leakage, Basic128Rsa15 padding-oracle, monitored-item exhaustion; patch and harden policies. CISA Bulletin",
+        "Brocade SANnav RCE, Citrix NetScaler ADC/Gateway RCE/DoS, Ciena NCS unauth streams, Fluent Bit Secure Forward stack overwrite: restrict mgmt planes, patch immediately. CISA Bulletin",
+        "KEV: Danfoss AK-SM 800A (actively exploited), plus Juniper/Mitel/Xen Orchestra; remove internet exposure and patch. Security Advisory",
+        "PHP RCEs (CVE-2026-109618/109619) mass exploited; update to fixed builds and deploy WAF rules/segmentation. Security Advisory"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Initial Access: Exploitation of public-facing apps (T1190), Valid Accounts (T1078), Supply-chain/web tag abuse.",
+      "Execution: Command and Scripting Interpreter (T1059), PLC programming interfaces (S7comm over TCP/102).",
+      "Persistence/Privilege Escalation: Abuse of vCenter Host Profiles/SSH enablement, Application Access Tokens (cloud), Weak PRNG in Linux variants (Gunra note).",
+      "Defense Evasion: Signed driver abuse to kill EDR (kvcore.sys), DLL sideloading (ShadowCloud), Smart Install/SNMP misuse.",
+      "Discovery/Lateral Movement: ADCS abuse, PsExec/WinRM, Reverse SSH tunnels (plink/ligolo-ng), OPC UA method batching.",
+      "Collection/Exfiltration: Cloud API (Graph/SharePoint), Email XSS exfil (Zimbra), RClone/MEGA/Backblaze OneDrive channels.",
+      "Impact: Hypervisor-layer VM destruction, Drive/PLC parameter manipulation, Service disruption (OPC UA DoS)."
+    ],
+    "mitreIds": [
+      "T1190",
+      "T1078",
+      "T1059"
+    ]
+  },
+  "outlook72h": "Block TCP/102 at perimeters; verify no PLCs or refrigeration controllers are internet-accessible; baseline S7comm traffic. Apply KEV patches and rotate credentials/tokens for Drupal/GeoServer/Optimizely/Acronis/PingIDM/APIM where present; check logs for IOCs. Isolate vCenter/ESXi management, review Host Profile/SSH changes, and validate backup immutability and restoration paths. Web tiers: patch PHP to fixed versions; enable WAF rules for upload/progress & long-cookie exploit traffic; hunt for shells and kernel LPE artifacts. Identity hardening: enforce FIDO2 for admins, disable legacy auth, and restrict creation/consent of new app registrations and service principals.",
+  "relatedCves": [
+    "CVE-2026-109618",
+    "CVE-2026-80466",
+    "CVE-2026-88850"
+  ]
+}
