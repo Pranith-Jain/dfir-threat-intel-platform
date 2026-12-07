@@ -159,5 +159,3 @@ glasswingRouter.get('/glasswing/findings/:id', async (c) => {
     { headers: IMMUTABLE }
   );
 });
-
-export default glasswingRouter;
