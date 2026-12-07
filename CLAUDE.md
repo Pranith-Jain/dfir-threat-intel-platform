@@ -247,7 +247,7 @@ checkout never needs the folder until someone rebuilds locally.
 
 **Weekly sync**: `.github/workflows/si-upstream-sync.yml` re-runs sync + build every Monday 06:00 UTC; opens a PR if `public/data/si/` changed.
 
-**MCP tool inventory**: 479 tools total across the `DFIR_MCP` Durable Object — DFIR/threat-intel tools (`check_ioc`, `lookup_cve`, `enrich_actor`, `lookup_domain`, etc.) + SI tools (`si_*`) + threat-intel vertical (`ti_*`) + NHI scanner (`nhi_*`) + depx (`depx_*`) + winreg (`winreg_*`) + HudsonRock (`hr_*`) + Telegram (`tg_*`) + workspace/notebook (`ws_*`, `notebook_*`) + passive DNS + IOC watchlist + report analysis + more. Regenerate `public/mcp-manifest.json` + `public/mcp/README.md` + `public/llms-full.txt` with `node scripts/build-mcp-manifest.mjs && node scripts/build-llms-full.mjs`.
+**MCP tool inventory**: 484 tools total across the `DFIR_MCP` Durable Object — DFIR/threat-intel tools (`check_ioc`, `lookup_cve`, `enrich_actor`, `lookup_domain`, etc.) + SI tools (`si_*`) + threat-intel vertical (`ti_*`) + NHI scanner (`nhi_*`) + depx (`depx_*`) + winreg (`winreg_*`) + HudsonRock (`hr_*`) + Telegram (`tg_*`) + workspace/notebook (`ws_*`, `notebook_*`) + passive DNS + IOC watchlist + report analysis + more. Regenerate `public/mcp-manifest.json` + `public/mcp/README.md` + `public/llms-full.txt` with `node scripts/build-mcp-manifest.mjs && node scripts/build-llms-full.mjs`.
 
 ## Threat Intel vertical — CVE/KEV/IOC/sector brief (v1)
 
@@ -561,7 +561,7 @@ Two replicated verticals added 2026-10-17, plus live integrations:
 for the digest) reused; `offseq-radar` RSS entry already in `src/data/rssFeeds.ts`.
 
 **CTIWatch rides** `.github/workflows/threat-intel-sync.yml`; OffSeq has its own active
-30-minute `.github/workflows/offseq-sync.yml`. Both regenerate `public/mcp-manifest.json` (now 479 tools).
+30-minute `.github/workflows/offseq-sync.yml`. Both regenerate `public/mcp-manifest.json` (now 484 tools).
 
 ## Content-generation system (/admin)
 
@@ -1277,7 +1277,7 @@ has an entry, otherwise a **derived** verdict from the base CVE record's own
 description/CVSS/KEV plus RD Intel, cves.io, Kitploit, HexBrain and VulnCheck.
 Every verdict carries an `analysis[]` of attributed observations (KEV due date,
 "actively exploited" in the NVD text, fixed versions quoted from the advisory,
-exploit-code links vs. advisory/fix links, PoC *mentions* explicitly not treated
+exploit-code links vs. advisory/fix links, PoC _mentions_ explicitly not treated
 as published code, EPSS as a probability, and explicit limitations). The
 recommendation is built from those facts — e.g. "CISA KEV due 2026-11-28 …
 Advisory states the fix is in 6.9.2 and 6.10.1" — never the old generic
@@ -1579,3 +1579,35 @@ only. Registered in `App.tsx`, `src/data/pages-index.ts` and
 `scripts/build-threatfeed.mjs` also emits the four public 7-day RSS feeds
 (`news.xml`, `vulns.xml`, `ransomware.xml`, `npm.xml`) as `curatedFeeds`; they
 are rendered as a Subscribe section on `/threatintel/threat-feed-catalog`.
+
+## Recon sources — 12 external surfaces (rs_*)
+
+One consolidated vertical integrating twelve recon/OSINT/AI-security surfaces
+probed 2026-12-07 (REA captures ev_69f9e7d3…, ev_c9057246…, ev_3a879a40…).
+Licence decides depth, per the usual rule:
+
+| Source                              | Access       | What ships                                                                             |
+| ----------------------------------- | ------------ | -------------------------------------------------------------------------------------- |
+| redhuntlabs/Awesome-Asset-Discovery | mirror (CC0) | 89 tools / 13 categories parsed from README                                            |
+| ai-honeypot.reworr.com              | feed         | Atom detections (title/date/URL/short summary)                                         |
+| offensive.agency                    | live proxy   | keyless API v1: status/hosts/hosts/:ip, ONYPHE data                                    |
+| scanmalware.com                     | live proxy   | keyless REST: recent/search/result (read-only; no scan submission)                     |
+| NebuSec/ArtexPot                    | deep-link    | PolyForm Noncommercial — 7 honeypot names/classes/links only                           |
+| fareedfauzi offensive-ai-intel      | deep-link    | section links + article-card metadata (`data-fields` JSON)                             |
+| artex.sh                            | deep-link    | tracker stats as-of 2026-12-07 (762 forks…) + deep links                               |
+| maxintel.org                        | deep-link    | llms.txt catalog: names/URLs/categories (338 rows)                                     |
+| osint.link                          | deep-link    | category directory: names/URLs (532 rows)                                              |
+| vulnlookup.ndaal.eu                 | deep-link    | nvulnlookup (Apache-2.0): 160 dashboard slugs from its OpenAPI; HTML/htmx, no JSON API |
+| aitmpl.com                          | deep-link    | marketplace component links sampled from homepage                                      |
+| hackllm.biz                         | deep-link    | page links only — jailbreak prompt bodies never mirrored                               |
+
+- `scripts/build-recon-sources.mjs` → `public/data/recon-sources/index.json`
+  (each fetch isolated; parser tests `scripts/build-recon-sources.test.mjs`)
+- `worker/lib/recon-sources-manifest.ts` (+ `.test.ts`, + `api/` symlink)
+- `api/src/routes/recon-sources-edge-tools.ts` — 8 manifest routes + 6 live-proxy
+  routes under `/api/v1/recon-sources/*` (all GET; mounted beside threatFeedRouter)
+- `src/pages/threatintel/ReconSources.tsx` — SPA at `/threatintel/recon-sources`
+  (Sources / Asset Discovery / AI Agents & Honeypots / OSINT Directory / Live APIs)
+- MCP + bridge: `rs_list_sources`, `rs_get_source`, `rs_list_asset_discovery`,
+  `rs_recent_detections`, `rs_stats`
+- Rides `cti-verticals-sync.yml`. To rebuild: `node scripts/build-recon-sources.mjs`
