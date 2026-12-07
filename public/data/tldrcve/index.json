@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T04:03:12.404Z",
+  "generatedAt": "2026-12-07T15:59:53.839Z",
   "upstream": {
     "site": "https://tldrcve.com",
     "list": "https://tldrcve.com/cves/",
@@ -8,11 +8,11 @@
     "scale": "https://tldrcve.com/how-we-rate/"
   },
   "stats": {
-    "cves": 64,
-    "details": 64,
-    "versions": 60,
+    "cves": 65,
+    "details": 65,
+    "versions": 61,
     "byVerdict": {
-      "Patch now": 24,
+      "Patch now": 25,
       "Patch now if…": 34,
       "Next cycle": 6
     }
@@ -2867,6 +2867,162 @@
           }
         ],
         "url": "https://tldrcve.com/drupal-installer/"
+      }
+    },
+    {
+      "slug": "exchange-owa-xss",
+      "name": "Exchange OWA XSS",
+      "meta": "Exchange Server · CVE-2026-145693",
+      "line": "Exploited via email. No patch, only a mitigation.",
+      "verdict": "Patch now",
+      "scareLevel": 3.2,
+      "meterLabel": "Drop everything",
+      "disclosed": "2026-12-06",
+      "url": "https://tldrcve.com/exchange-owa-xss/",
+      "detail": {
+        "slug": "exchange-owa-xss",
+        "kicker": "Exchange Server · CVE-2026-145693",
+        "name": "Exchange OWA XSS",
+        "verdict": "Patch now",
+        "verdictHint": "Exploited via email. No patch, only a mitigation.",
+        "summary": "",
+        "meterLabel": "Drop everything",
+        "meterHint": "Attackers are already on it. Patch now.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1"
+          },
+          {
+            "yes": false,
+            "text": "No public exploit 1"
+          },
+          {
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 1,2"
+          },
+          {
+            "yes": false,
+            "text": "Not on CISA's exploited list 4"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "On-premises Exchange Server",
+            "hint": null,
+            "body": "Exchange Server Subscription Edition (SE) at any update level. Exchange 2016 and 2019 are out of support, and Microsoft says to consider them permanently vulnerable. Exchange Online isn't affected. 2,1",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Mail is read in Outlook on the web",
+            "hint": null,
+            "body": "The attacker needs no account: they send a crafted email, and the script runs when a user views it in Outlook on the web (OWA). Microsoft's blog adds that \"certain interaction conditions\" must be met, without saying which. 1,2",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "The mitigation isn't in place",
+            "hint": "command",
+            "body": "Microsoft's mitigation (ID M2 , the same as for CVE-2026-42897) blocks the attack except for users on Internet Explorer or Edge in IE mode. This command lists the mitigations applied and blocked on each server; look for M2 under applied, not blocked. Microsoft says servers that still have the May mitigation are covered, but see the first step: its sources disagree on which builds get it. 1,2,3 Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked",
+            "code": [
+              "Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Check the mitigation applied",
+            "hint": null,
+            "body": "Microsoft's blog says the Emergency Mitigation (EM) Service, on by default, applies it automatically on SE servers updated to June 2026 or later, and to confirm it with the Exchange Health Checker script ( aka.ms/ExchangeHealthChecker ), whose HTML report has a section on EM Service results. Microsoft's EM Service documentation disagrees: it lists M2 for SE builds from RTM up to the June 2026 SU only, and Microsoft's fix for the May bug (build 15.02.2562.043) is that update. If your server runs a later update, don't assume the mitigation applied; check. If the EM Service is off, Microsoft says to turn it on. 2,3,5,6",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "No EM Service: run EOMT",
+            "hint": "command",
+            "body": "The EM Service can't fetch new mitigations on builds older than June 2026, and some servers can't use it (disconnected or air-gapped). There, download the latest Exchange on-premises Mitigation Tool from aka.ms/UnifiedEOMT and run it in an elevated Exchange Management Shell, naming the May CVE as Microsoft says. For all servers at once: Get-ExchangeServer | Where-Object { $_.ServerRole -ne \"Edge\" } | .\\EOMT.ps1 -CVE \"CVE-2026-42897\" . 2,1 .\\EOMT.ps1 -CVE \"CVE-2026-42897\"",
+            "code": [
+              ".\\EOMT.ps1 -CVE \"CVE-2026-42897\""
+            ]
+          },
+          {
+            "num": "3",
+            "title": "If it was skipped",
+            "hint": null,
+            "body": "Two admins commenting on Microsoft's post (6 Dec 2026) report trouble on servers with current updates. One, on the November 2026 update, says EOMT version 26.07.21.1515 skips the server with \"Code fix applied for CVE-2026-42897\", and that M2 was still in MitigationsBlocked after removing the May mitigation, following Microsoft's earlier guidance. The other says the mitigation isn't applied on current updates while the EOMT script is still old, quoting \"The applicability check for mitigations M2.* failed. Skipping mitigations\". One asks Microsoft for a tested procedure; Microsoft hadn't replied when we checked (7 Dec 2026). We think that fits the documentation's June 2026 limit. Until Microsoft answers, we'd treat such servers as unmitigated. 2,3",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Keep OWA off Internet Explorer",
+            "hint": null,
+            "body": "The mitigation doesn't protect OWA opened in Internet Explorer or in Edge's IE mode, which don't support Content Security Policy. Our advice: make sure users open OWA in a current browser, not IE mode. 1,2",
+            "code": []
+          },
+          {
+            "num": "5",
+            "title": "Exchange 2016 and 2019",
+            "hint": null,
+            "body": "Microsoft's blog says they're out of support and should be considered permanently vulnerable; its coming update is for SE only. Its EM Service documentation lists the same M2 mitigation for 2016 and 2019 builds up to the June 2026 SU, so the sources differ on whether these servers can be mitigated. We'd plan the move to SE or Exchange Online, and until then treat OWA on these servers as exposed. 2,3",
+            "code": []
+          },
+          {
+            "num": "6",
+            "title": "Install the update when it ships",
+            "hint": null,
+            "body": "Microsoft says it will release a security update for Exchange SE \"in the future\", with no date given. MSRC's entry lists no update yet, and calls the mitigation \"not a permanent security update\". We'll check again by 10 Dec 2026. 2,1 Latest safe versions checked 7 Dec Exchange Server →",
+            "code": []
+          },
+          {
+            "num": "7",
+            "title": "Why it's Patch now",
+            "hint": null,
+            "body": "Microsoft says it's exploited, the attacker needs no login, the path is ordinary (an email read in OWA), every SE update level is affected and there's no patch. Microsoft hasn't said which setups the attacks hit, and its own sources disagree on which servers the mitigation reaches. 1,2",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
+            "title": "Microsoft (MSRC): CVE-2026-145693, Critical, exploited, CVSS vector, no update, mitigation FAQ",
+            "date": "6 Dec"
+          },
+          {
+            "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
+            "title": "Exchange Team blog: affected versions, Exchange Online not affected, mitigation options, known issues, update coming with no date (with admins' comments)",
+            "date": null
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/exchange/exchange-emergency-mitigation-service",
+            "title": "Microsoft Learn: Exchange Emergency Mitigation Service; mitigation M2 covers CVE-2026-42897 and CVE-2026-145693, up to the June 2026 SU; viewing applied mitigations",
+            "date": null
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA KEV catalog (2026.12.04): CVE-2026-145693 not listed; CVE-2026-42897, Exchange Server cross-site scripting, added 15 May 2026",
+            "date": null
+          },
+          {
+            "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-42897",
+            "title": "Microsoft (MSRC): CVE-2026-42897, the May 2026 Exchange bug, fixed for SE in KB5094139 (build 15.02.2562.043)",
+            "date": null
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/exchange/new-features/build-numbers-and-release-dates",
+            "title": "Microsoft Learn: Exchange Server build numbers; SE June 2026 SU is 15.02.2562.043 (9 Jun 2026), November 2026 SU is 15.02.2562.057",
+            "date": null
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-07",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/exchange-owa-xss/"
       }
     },
     {
@@ -11423,6 +11579,14 @@
         }
       ],
       "url": "https://tldrcve.com/versions/erlang-otp/"
+    },
+    {
+      "slug": "exchange",
+      "name": "Exchange Server",
+      "meta": "1 bug · checked 7 Dec",
+      "nofix": true,
+      "chips": [],
+      "url": "https://tldrcve.com/versions/exchange/"
     },
     {
       "slug": "geoserver",
