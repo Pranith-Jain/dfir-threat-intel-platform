@@ -167,11 +167,12 @@ const GROUPS = {
   // not enabled.
   durableObjects: (read('wrangler.jsonc').match(/^\s*\{ "name": "[A-Z_]+", "class_name"/gm) ?? []).length,
   ransomwareGroups: readJson('public/data/ransomware-groups/index.json').counts?.groups ?? 0,
-  // The globe's layer definitions.
+  // The globe's layers are the PulseKind union members (the LAYER_DEFS
+  // record that used to mirror them was dead code and has been removed).
   pulseLayers: (
     read('src/pages/threatintel/global-pulse-types.tsx').match(
-      /const LAYER_DEFS[^=]*=\s*\{([\s\S]*?)\n\};/
-    )?.[1].match(/^\s{2}[a-zA-Z0-9_]+:/gm) ?? []
+      /type PulseKind =([\s\S]*?);/
+    )?.[1].match(/'[^']+'/g) ?? []
   ).length,
   // The metrics dashboard's SVG panels.
   metricsPanels: (read('src/pages/threatintel/Metrics.tsx').match(/<ChartCard/g) ?? []).length,

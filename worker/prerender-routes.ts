@@ -35,6 +35,7 @@ export const PRERENDERED_ROUTES = new Map<string, string>([
   ['/threatintel', '/__prerendered/threatintel'],
   ['/radar', '/__prerendered/radar'],
   ['/threatintel/catalog', '/__prerendered/threatintel__catalog'],
+  ['/threatintel/recon-sources', '/__prerendered/threatintel__recon-sources'],
   ['/threatintel/actors/hub', '/__prerendered/threatintel__actors__hub'],
   ['/threatintel/actors/attribution', '/__prerendered/threatintel__actors__attribution'],
   ['/threatintel/breach-hub', '/__prerendered/threatintel__breach-hub'],

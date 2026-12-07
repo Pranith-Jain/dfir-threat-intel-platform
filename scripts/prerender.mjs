@@ -58,6 +58,7 @@ const ROUTES = [
   '/radar',
   '/threatintel',
   '/threatintel/catalog',
+  '/threatintel/recon-sources',
   '/threatintel/actors/hub',
   '/threatintel/actors/attribution',
   '/threatintel/cves/advisories',

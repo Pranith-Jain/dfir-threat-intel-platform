@@ -4446,7 +4446,7 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
     path: '/threatintel/recon-sources',
     label: 'Recon Sources',
     description:
-      'Twelve integrated external surfaces: CC0 Awesome Asset Discovery mirror, AI-honeypot detections, ArtexPot, live offensive.agency + ScanMalware APIs, MaxIntel, OSINT.link and vulnlookup dashboards.',
+      'Twelve external recon/OSINT surfaces: CC0 asset-discovery mirror, AI-honeypot feed, live offensive.agency + ScanMalware APIs, MaxIntel, OSINT.link, vulnlookup.',
     sectionLabel: 'Threat Intel · Sources',
     group: 'threatintel',
     keywords: [
