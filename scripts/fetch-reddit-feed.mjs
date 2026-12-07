@@ -1,4 +1,5 @@
 import { writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 // Writes the built feed to reddit-feed.json. The GitHub workflow publishes that
 // file to the `reddit-feed-data` branch and the Worker reads it from GitHub
@@ -225,7 +226,141 @@ function parseFeedItems(xml, spec) {
   return items;
 }
 
+// ── Optional Reddit OAuth (app-only client_credentials) ───────────────────
+// Anonymous reddit.com/.rss from shared GitHub runner IPs is routinely 429'd
+// (mass per-IP throttling; last-good data is preserved but nothing publishes).
+// When REDDIT_CLIENT_ID + REDDIT_CLIENT_SECRET are set, authenticated app-only
+// requests go to oauth.reddit.com at a per-app quota instead of per-IP.
+// Register a "script"-type app at https://www.reddit.com/prefs/apps.
+// With no credentials, the anonymous .rss path below is unchanged.
+const USER_AGENT = 'pranithjain-dfir/1.0 (RSS reader; +https://pranithjain.qzz.io)';
+const REDDIT_TOKEN_URL = 'https://www.reddit.com/api/v1/access_token';
+const REDDIT_OAUTH_BASE = 'https://oauth.reddit.com';
+
+let oauthToken = null;
+let oauthExpiresAt = 0;
+let oauthFailed = false;
+
+export function isRedditOAuthConfigured(env = process.env) {
+  return Boolean(env.REDDIT_CLIENT_ID && env.REDDIT_CLIENT_SECRET);
+}
+
+export function redditBasicAuth(clientId, clientSecret) {
+  return `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString('base64')}`;
+}
+
+export function parseOAuthTokenResponse(json) {
+  const token = json?.access_token;
+  if (!token || typeof token !== 'string') return null;
+  const raw = Number(json?.expires_in);
+  const expiresInSec = Number.isFinite(raw) && raw > 0 ? raw : 3600;
+  return { token, expiresInSec };
+}
+
+async function ensureOAuth() {
+  if (!isRedditOAuthConfigured()) return null;
+  if (oauthToken && Date.now() < oauthExpiresAt - 30_000) return oauthToken;
+  if (oauthFailed) return null;
+  try {
+    const res = await fetch(REDDIT_TOKEN_URL, {
+      method: 'POST',
+      headers: {
+        authorization: redditBasicAuth(process.env.REDDIT_CLIENT_ID, process.env.REDDIT_CLIENT_SECRET),
+        'content-type': 'application/x-www-form-urlencoded',
+        'user-agent': USER_AGENT,
+      },
+      body: 'grant_type=client_credentials',
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
+    if (!res.ok) {
+      console.error(`  reddit oauth token request failed: HTTP ${res.status} — falling back to anonymous`);
+      oauthFailed = true;
+      return null;
+    }
+    const parsed = parseOAuthTokenResponse(await res.json());
+    if (!parsed) {
+      oauthFailed = true;
+      return null;
+    }
+    oauthToken = parsed.token;
+    oauthExpiresAt = Date.now() + parsed.expiresInSec * 1000;
+    return oauthToken;
+  } catch (e) {
+    console.error(`  reddit oauth token request failed: ${e?.message ?? e} — falling back to anonymous`);
+    oauthFailed = true;
+    return null;
+  }
+}
+
+/** Convert an authenticated `/new` listing payload into feed items. */
+export function redditListingToItems(json, spec) {
+  const items = [];
+  const cutoff = Date.now() - MAX_POST_AGE_DAYS * 86_400_000;
+  const children = Array.isArray(json?.data?.children) ? json.data.children : [];
+  for (const child of children) {
+    const d = child?.data ?? {};
+    const title = String(d.title ?? '').trim();
+    if (!title) continue;
+    const permalink = String(d.permalink ?? '');
+    const link = permalink ? `https://www.reddit.com${permalink}` : String(d.url ?? '');
+    if (!link) continue;
+    const created = Number(d.created_utc);
+    if (!Number.isFinite(created)) continue;
+    const t = created * 1000;
+    if (t < cutoff) continue;
+    const content = stripHtml(String(d.selftext_html ?? '')) || String(d.selftext ?? '');
+    items.push({
+      sub: spec.name,
+      sub_label: spec.label,
+      sub_topic: normalizeTopic(spec.topic),
+      sub_blurb: spec.blurb,
+      title: title.slice(0, 240),
+      link,
+      pub_date: new Date(t).toISOString(),
+      text: content.slice(0, MAX_TEXT_LEN),
+      author: String(d.author ?? '').replace(/^\/u\//, ''),
+    });
+  }
+  return items;
+}
+
+async function fetchSubOAuth(spec, token) {
+  const url = `${REDDIT_OAUTH_BASE}/r/${encodeURIComponent(spec.name)}/new?limit=${MAX_POSTS_PER_SUB}&raw_json=1`;
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    if (attempt > 0) {
+      const backoff = RETRY_BASE_MS * 2 ** (attempt - 1) + Math.random() * 3_000;
+      console.log(`  retry ${attempt}/${MAX_RETRIES} for r/${spec.name} in ${Math.round(backoff)}ms`);
+      await sleep(backoff);
+    }
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+    try {
+      const r = await fetch(url, {
+        signal: ctrl.signal,
+        headers: { 'user-agent': USER_AGENT, accept: 'application/json', authorization: `Bearer ${token}` },
+      });
+      if (r.status === 429) {
+        const retryAfter = Math.min(Number(r.headers.get('retry-after')) || 0, 300);
+        const wait = retryAfter > 0 ? retryAfter * 1000 : COOLDOWN_MS + Math.random() * 30_000;
+        console.log(`  r/${spec.name} 429 — Retry-After: ${retryAfter}s, cooling down ${Math.round(wait / 1000)}s`);
+        await sleep(wait);
+        continue;
+      }
+      if (!r.ok) return { ok: false, items: [], error: `HTTP ${r.status}` };
+      return { ok: true, items: redditListingToItems(await r.json(), spec) };
+    } catch (e) {
+      if (attempt < MAX_RETRIES) continue;
+      return { ok: false, items: [], error: e.message };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return { ok: false, items: [], error: 'rate limited after retries' };
+}
+
 async function fetchSub(spec) {
+  const oauth = await ensureOAuth();
+  if (oauth) return fetchSubOAuth(spec, oauth);
   const url = `https://www.reddit.com/r/${encodeURIComponent(spec.name)}/.rss?limit=${MAX_POSTS_PER_SUB}`;
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     if (attempt > 0) {
@@ -239,7 +374,7 @@ async function fetchSub(spec) {
       const r = await fetch(url, {
         signal: ctrl.signal,
         headers: {
-          'user-agent': 'pranithjain-dfir/1.0 (RSS reader; +https://pranithjain.qzz.io)',
+          'user-agent': USER_AGENT,
           accept: 'application/atom+xml, application/rss+xml, application/xml, text/xml',
         },
       });
@@ -335,7 +470,11 @@ async function main() {
   console.log(`Wrote ${OUT_FILE} (${feed.items.length} items) — workflow will publish to reddit-feed-data branch`);
 }
 
-main().catch((e) => {
-  console.error('FATAL:', e);
-  process.exit(1);
-});
+// Only run when invoked directly — pure helpers above are imported by tests,
+// which must not trigger a full fetch/publish.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((e) => {
+    console.error('FATAL:', e);
+    process.exit(1);
+  });
+}
