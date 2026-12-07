@@ -126,7 +126,7 @@ export default function CtiGlobe({
         .backgroundColor('rgba(0,0,0,0)')
         // Atmosphere
         .showAtmosphere(true)
-        .atmosphereColor('#4f8fff')
+        .atmosphereColor('#6d8bf7')
         .atmosphereAltitude(0.2)
         // Points
         .pointsData(points)
@@ -172,14 +172,22 @@ export default function CtiGlobe({
           const kindLabel = d.kind ? escHtml(d.kind.replace(/_/g, ' ')) : '';
           const sourceLabel = d.source ? escHtml(d.source) : '';
           const descLabel = d.description ? escHtml(d.description) : '';
+          const cvssTone =
+            d.magnitude != null
+              ? d.magnitude >= 9
+                ? 'var(--color-severity-critical)'
+                : d.magnitude >= 7
+                  ? 'var(--color-severity-high)'
+                  : 'var(--color-severity-medium)'
+              : '';
           const cvssBadge =
             d.magnitude != null
-              ? `<span style="background:${d.magnitude >= 9 ? '#e11d4825' : d.magnitude >= 7 ? '#f43f5e25' : '#f59e0b25'};color:${d.magnitude >= 9 ? '#e11d48' : d.magnitude >= 7 ? '#f43f5e' : '#f59e0b'};padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;">CVSS ${d.magnitude.toFixed(1)}</span>`
+              ? `<span style="background:color-mix(in srgb, ${cvssTone} 15%, transparent);color:${cvssTone};padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;">CVSS ${d.magnitude.toFixed(1)}</span>`
               : '';
           return `
             <div style="
-              background: rgba(10,15,26,0.95);
-              color: #e2e8f0;
+              background: rgb(var(--surface-100) / 0.95);
+              color: rgb(var(--ink-body));
               padding: 14px 18px;
               border-radius: 12px;
               font-size: 12px;
@@ -189,7 +197,7 @@ export default function CtiGlobe({
               box-shadow: 0 8px 32px rgba(0,0,0,0.6);
               backdrop-filter: blur(10px);
             ">
-              <div style="font-weight: 600; margin-bottom: 8px; color: #f8fafc; font-size: 14px;">${label}</div>
+              <div style="font-weight: 600; margin-bottom: 8px; color: rgb(var(--ink-heading)); font-size: 14px;">${label}</div>
               ${descLabel ? `<div style="font-size: 11px; opacity: 0.7; margin-bottom: 8px; line-height: 1.4;">${descLabel}</div>` : ''}
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                 <span style="
@@ -244,8 +252,8 @@ export default function CtiGlobe({
           const label = escHtml(datum<CtiArc>(a).label);
           return `
             <div style="
-              background: rgba(10,15,26,0.95);
-              color: #e2e8f0;
+              background: rgb(var(--surface-100) / 0.95);
+              color: rgb(var(--ink-body));
               padding: 10px 14px;
               border-radius: 8px;
               font-size: 11px;
@@ -407,7 +415,7 @@ export default function CtiGlobe({
   // Error state
   if (error) {
     return (
-      <div className="flex items-center justify-center h-full w-full bg-[#0a0f1a]">
+      <div className="flex items-center justify-center h-full w-full bg-surface-100">
         <div className="text-center p-6 max-w-sm">
           <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-surface-200/50 flex items-center justify-center">
             <svg
@@ -425,11 +433,11 @@ export default function CtiGlobe({
               />
             </svg>
           </div>
-          <p className="text-sm font-medium text-inverted mb-1">Globe Unavailable</p>
+          <p className="text-sm font-medium text-heading mb-1">Globe Unavailable</p>
           <p className="text-xs text-muted mb-4">{error}</p>
           <button
             onClick={() => window.location.reload()}
-            className="px-4 py-2 text-xs font-mono rounded-xl bg-surface-200 text-inverted hover:bg-slate-700 border border-slate-700 transition-colors"
+            className="px-4 py-2 text-xs font-mono rounded-control bg-surface-200 text-heading hover:bg-surface-300 border border-line-2 transition-colors"
           >
             Reload Page
           </button>
@@ -439,7 +447,7 @@ export default function CtiGlobe({
   }
 
   return (
-    <div className="relative w-full h-full bg-[#0a0f1a] overflow-hidden">
+    <div className="relative w-full h-full bg-surface-100 overflow-hidden">
       {/* Globe container */}
       <div
         ref={containerRef}
@@ -450,14 +458,14 @@ export default function CtiGlobe({
 
       {/* Loading state */}
       {!ready && (
-        <div className="absolute inset-0 flex items-center justify-center bg-[#0a0f1a]">
+        <div className="absolute inset-0 flex items-center justify-center bg-surface-100">
           <div className="flex flex-col items-center gap-4">
             <div className="relative">
               <div className="w-16 h-16 rounded-full border-2 border-brand-500/20" />
-              <div className="absolute inset-0 w-16 h-16 rounded-full border-2 border-transparent border-t-blue-500 animate-spin" />
+              <div className="absolute inset-0 w-16 h-16 rounded-full border-2 border-transparent border-t-brand-500 animate-spin" />
             </div>
             <div className="text-center">
-              <p className="text-sm font-medium text-inverted">Initializing Globe</p>
+              <p className="text-sm font-medium text-heading">Initializing Globe</p>
               <p className="text-xs text-muted mt-1">Loading 3D renderer…</p>
             </div>
           </div>
@@ -466,7 +474,7 @@ export default function CtiGlobe({
 
       {/* Hovered Point Info */}
       {hoveredPoint && !selectedPoint && (
-        <div className="absolute top-4 left-4 bg-[#0f1629]/90 backdrop-blur-sm rounded-xl border border-slate-700/50 px-4 py-3 pointer-events-none max-w-xs">
+        <div className="absolute top-4 left-4 bg-surface-100/95 backdrop-blur-sm rounded-card border border-line-1 px-4 py-3 pointer-events-none max-w-xs">
           <div className="flex items-center gap-3">
             <span
               className="w-3 h-3 rounded-full"
@@ -477,7 +485,7 @@ export default function CtiGlobe({
               }}
             />
             <div>
-              <p className="text-sm font-medium text-inverted">{hoveredPoint.label}</p>
+              <p className="text-sm font-medium text-heading">{hoveredPoint.label}</p>
               <p className="text-xs text-muted mt-0.5">
                 {hoveredPoint.severity.toUpperCase()}
                 {hoveredPoint.kind ? ` · ${hoveredPoint.kind.replace(/_/g, ' ')}` : ''}
@@ -490,7 +498,7 @@ export default function CtiGlobe({
 
       {/* Selected Point Detail */}
       {selectedPoint && (
-        <div className="absolute top-4 left-4 bg-[#0f1629]/95 backdrop-blur-md rounded-xl border border-slate-700/50 p-4 max-w-sm shadow-2xl">
+        <div className="absolute top-4 left-4 bg-surface-100/95 backdrop-blur-md rounded-card border border-line-1 p-4 max-w-sm shadow-e3">
           <div className="flex items-start justify-between gap-3">
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-2">
@@ -522,19 +530,23 @@ export default function CtiGlobe({
                     style={{
                       backgroundColor:
                         selectedPoint.magnitude >= 9
-                          ? '#e11d4825'
+                          ? 'color-mix(in srgb, var(--color-severity-critical) 15%, transparent)'
                           : selectedPoint.magnitude >= 7
-                            ? '#f43f5e25'
-                            : '#f59e0b25',
+                            ? 'color-mix(in srgb, var(--color-severity-high) 15%, transparent)'
+                            : 'color-mix(in srgb, var(--color-severity-medium) 15%, transparent)',
                       color:
-                        selectedPoint.magnitude >= 9 ? '#e11d48' : selectedPoint.magnitude >= 7 ? '#f43f5e' : '#f59e0b',
+                        selectedPoint.magnitude >= 9
+                          ? 'var(--color-severity-critical)'
+                          : selectedPoint.magnitude >= 7
+                            ? 'var(--color-severity-high)'
+                            : 'var(--color-severity-medium)',
                     }}
                   >
                     CVSS {selectedPoint.magnitude.toFixed(1)}
                   </span>
                 )}
               </div>
-              <p className="text-sm font-semibold text-white">{selectedPoint.label}</p>
+              <p className="text-sm font-semibold text-heading">{selectedPoint.label}</p>
               {selectedPoint.description && (
                 <p className="text-xs text-muted mt-1 leading-relaxed">{selectedPoint.description}</p>
               )}
@@ -543,7 +555,7 @@ export default function CtiGlobe({
             <button
               onClick={() => setSelectedPoint(null)}
               aria-label="Close details"
-              className="text-muted hover:text-inverted transition-colors"
+              className="text-muted hover:text-heading transition-colors"
             >
               <svg className="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -555,7 +567,7 @@ export default function CtiGlobe({
 
       {/* Controls Help */}
       {ready && (
-        <div className="absolute bottom-4 right-4 bg-[#0f1629]/80 backdrop-blur-sm rounded-xl border border-slate-700/50 px-3 py-2 pointer-events-none">
+        <div className="absolute bottom-4 right-4 bg-surface-100/95 backdrop-blur-sm rounded-card border border-line-1 px-3 py-2 pointer-events-none">
           <div className="text-micro font-mono text-muted space-y-1">
             <div>Drag to rotate</div>
             <div>Scroll to zoom</div>
@@ -566,7 +578,7 @@ export default function CtiGlobe({
 
       {/* Stats */}
       {ready && (
-        <div className="absolute bottom-4 left-4 bg-[#0f1629]/80 backdrop-blur-sm rounded-xl border border-slate-700/50 px-3 py-1.5 pointer-events-none">
+        <div className="absolute bottom-4 left-4 bg-surface-100/95 backdrop-blur-sm rounded-card border border-line-1 px-3 py-1.5 pointer-events-none">
           <span className="text-micro font-mono text-muted">
             {points.length} points · {arcs.length} arcs
           </span>

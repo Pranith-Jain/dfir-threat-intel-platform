@@ -141,11 +141,12 @@ export default function PulseMap({ markers, onMarkerClick, terminatorPolygon, fo
     ? [Math.max(-180, Math.min(180, focus.lng)), Math.max(-75, Math.min(75, focus.lat))]
     : [0, 20];
 
-  // Theme colors
-  const landFill = isDark ? '#1a2332' : '#e5e7eb';
-  const landStroke = isDark ? '#2a3a4a' : '#d1d5db';
-  const landHover = isDark ? '#2a3a4a' : '#9ca3af';
-  const bgColor = isDark ? '#0a0f1a' : '#f9fafb';
+  // Theme colors resolve through the same CSS-channel tokens as every other
+  // built-in page, so the 2D map follows light/dark without a second palette.
+  const landFill = 'var(--color-surface-300)';
+  const landStroke = 'var(--color-line-2)';
+  const landHover = 'var(--color-line-3)';
+  const bgColor = 'var(--color-surface-100)';
 
   const handleMarkerClick = useCallback(
     (marker: MarkerData) => {
@@ -240,7 +241,7 @@ export default function PulseMap({ markers, onMarkerClick, terminatorPolygon, fo
                 {/* Core dot */}
                 <circle r={r} fill={color} opacity={0.9} />
                 {/* Bright center */}
-                <circle r={r * 0.3} fill="#fff" opacity={isDark ? 0.9 : 0.6} />
+                <circle r={r * 0.3} fill="var(--color-on-fill)" opacity={isDark ? 0.9 : 0.6} />
               </g>
             </Marker>
           );
@@ -250,7 +251,7 @@ export default function PulseMap({ markers, onMarkerClick, terminatorPolygon, fo
       {/* Tooltip */}
       {hoveredMarker && !selectedMarker && (
         <div className="fixed z-50 pointer-events-none" style={{ left: tooltipPos.x + 10, top: tooltipPos.y - 10 }}>
-          <div className="bg-surface-100/95 rounded-xl border border-line-1/50 px-3 py-2 shadow-e3 max-w-xs">
+          <div className="bg-surface-100/95 rounded-card border border-line-1 px-3 py-2 shadow-e3 max-w-xs">
             <div className="flex items-center gap-2 mb-1">
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: KIND_COLORS[hoveredMarker.kind] }} />
               <span className="text-micro font-mono uppercase text-muted">{KIND_LABELS[hoveredMarker.kind]}</span>
@@ -262,10 +263,10 @@ export default function PulseMap({ markers, onMarkerClick, terminatorPolygon, fo
                 style={{
                   color:
                     hoveredMarker.severity === 'critical'
-                      ? '#ef4444'
+                      ? 'var(--color-severity-critical)'
                       : hoveredMarker.severity === 'high'
-                        ? '#f97316'
-                        : '#f59e0b',
+                        ? 'var(--color-severity-high)'
+                        : 'var(--color-severity-medium)',
                 }}
               >
                 {hoveredMarker.severity}
@@ -278,7 +279,7 @@ export default function PulseMap({ markers, onMarkerClick, terminatorPolygon, fo
 
       {/* Selected Marker Detail Panel */}
       {selectedMarker && (
-        <div className="absolute top-4 right-4 bg-surface-100/95 rounded-xl border border-line-1 p-4 max-w-sm shadow-e3 z-10">
+        <div className="absolute top-4 right-4 bg-surface-100/95 rounded-card border border-line-1 p-4 max-w-sm shadow-e3 z-10">
           <div className="flex items-start justify-between gap-3">
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-2">
@@ -301,10 +302,10 @@ export default function PulseMap({ markers, onMarkerClick, terminatorPolygon, fo
                   style={{
                     color:
                       selectedMarker.severity === 'critical'
-                        ? '#ef4444'
+                        ? 'var(--color-severity-critical)'
                         : selectedMarker.severity === 'high'
-                          ? '#f97316'
-                          : '#f59e0b',
+                          ? 'var(--color-severity-high)'
+                          : 'var(--color-severity-medium)',
                   }}
                 >
                   {selectedMarker.severity}
@@ -320,7 +321,8 @@ export default function PulseMap({ markers, onMarkerClick, terminatorPolygon, fo
             <button
               type="button"
               onClick={() => setSelectedMarker(null)}
-              className="text-muted hover:text-muted dark:hover:text-inverted transition-colors"
+              aria-label="Close marker details"
+              className="text-muted hover:text-heading transition-colors"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

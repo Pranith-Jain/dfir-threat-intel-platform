@@ -137,7 +137,11 @@ const pill = (on: boolean): string =>
 
 function timeAgo(ts: number): string {
   if (!ts) return '—';
-  const s = Math.max(0, Math.round((Date.now() - ts) / 1000));
+  // Several mirrors publish date-granular timestamps (for example GHM rows at
+  // noon GMT), so a same-day event can sit a few hours in the future. Calling
+  // that "0s ago" misreads as a live event; "today" is the honest label.
+  if (ts > Date.now()) return 'today';
+  const s = Math.round((Date.now() - ts) / 1000);
   if (s < 60) return `${s}s`;
   if (s < 3600) return `${Math.floor(s / 60)}m`;
   if (s < 86400) return `${Math.floor(s / 3600)}h`;
@@ -224,6 +228,10 @@ export default function UnifiedGlobeView(): JSX.Element {
     url: '/data/cyberview/data/docs.json',
     ttl: 600_000,
   });
+  const { data: cyberManifest } = useDataFetch<{ generatedAt?: string; upstream?: { builtAt?: string } }>({
+    url: '/data/cyberview/manifest.json',
+    ttl: 600_000,
+  });
 
   const [mapMode, setMapMode] = useState<'3d' | '2d'>('3d');
   const [feedSheetOpen, setFeedSheetOpen] = useState(false);
@@ -303,9 +311,12 @@ export default function UnifiedGlobeView(): JSX.Element {
     [filtered]
   );
 
+  // Phones get a smaller point set: 700 WebGL points plus 40 animated arcs is
+  // the desktop budget, and it costs battery and frame time on a handset.
+  const pointLimit = isPhone ? 260 : 700;
   const globePoints: CtiPoint[] = useMemo(
     () =>
-      laneEvents.slice(0, 700).map((e) => ({
+      laneEvents.slice(0, pointLimit).map((e) => ({
         id: e.id,
         lat: e.lat,
         lng: e.lng,
@@ -317,10 +328,10 @@ export default function UnifiedGlobeView(): JSX.Element {
         source: e.source,
         description: e.detail,
       })),
-    [laneEvents]
+    [laneEvents, pointLimit]
   );
 
-  const arcs = useMemo(() => synthesizeArcs(globePoints.slice(0, 40)), [globePoints]);
+  const arcs = useMemo(() => synthesizeArcs(globePoints.slice(0, isPhone ? 16 : 40)), [globePoints, isPhone]);
   const focus = selected ? { lat: selected.lat, lng: selected.lng } : null;
 
   const detailContext = useMemo<DetailContext>(
@@ -479,6 +490,12 @@ export default function UnifiedGlobeView(): JSX.Element {
   const patches = ghmPatches?.patches ?? [];
   const newestEventTs = allEvents.reduce((m, e) => Math.max(m, e.ts), 0);
   const mirrorAgeH = newestEventTs ? (Date.now() - newestEventTs) / 3600_000 : 0;
+  // Per-surface freshness, so a stale mirror is visible even while the live
+  // Pulse stream is current (the header age alone hid exactly that failure).
+  const pulseAge = pulseData?.generated_at ? timeAgo(Date.parse(pulseData.generated_at)) : '—';
+  const ghmAgeTs = ghmIncidents?.generatedAt ? Date.parse(ghmIncidents.generatedAt) : 0;
+  const ghmAgeH = ghmAgeTs ? (Date.now() - ghmAgeTs) / 3600_000 : 0;
+  const cyberAgeTs = cyberManifest?.generatedAt ? Date.parse(cyberManifest.generatedAt) : 0;
 
   return (
     <div ref={shellRef} className="relative flex min-h-dvh w-full flex-col overflow-hidden bg-surface-100">
@@ -741,7 +758,7 @@ export default function UnifiedGlobeView(): JSX.Element {
               />
             ) : (
               <PulseMap
-                markers={globePoints.slice(0, 300).map((p) => ({
+                markers={globePoints.slice(0, isPhone ? 160 : 300).map((p) => ({
                   id: p.id ?? p.label,
                   lat: p.lat,
                   lng: p.lng,
@@ -760,11 +777,13 @@ export default function UnifiedGlobeView(): JSX.Element {
           </Suspense>
         </div>
 
-        {/* Source-aware feed: side rail on desktop, bottom sheet on phones */}
+        {/* Source-aware feed: overlay rail on desktop, bottom sheet on phones.
+            Absolute on desktop so the feed's natural content height can never
+            inflate the stage (and with it the WebGL canvas) beyond the viewport. */}
         <ViewportPortal enabled={isPhone}>
           <aside
             id="globe-situation-feed"
-            className={`pointer-events-none fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 flex h-[76dvh] max-h-[80dvh] flex-col rounded-t-card transition-transform duration-200 ease-out md:inset-auto md:relative md:z-10 md:h-full md:max-h-none md:w-[360px] md:shrink-0 md:p-3 ${
+            className={`pointer-events-none fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 flex h-[76dvh] max-h-[80dvh] flex-col rounded-t-card transition-transform duration-200 ease-out md:absolute md:inset-y-0 md:left-0 md:z-10 md:h-auto md:max-h-none md:w-[360px] md:shrink-0 md:p-3 ${
               feedSheetOpen ? 'translate-y-0' : 'translate-y-[calc(100%-3.25rem)] md:translate-y-0'
             }`}
           >
@@ -780,6 +799,7 @@ export default function UnifiedGlobeView(): JSX.Element {
             </button>
             <div
               id="globe-situation-feed-body"
+              inert={isPhone && !feedSheetOpen}
               className="pointer-events-auto flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-card border border-line-1 bg-surface-100/95 backdrop-blur md:h-full md:rounded-card"
             >
               <div className="px-4 pt-3 pb-2 border-b border-line-1">
@@ -787,7 +807,11 @@ export default function UnifiedGlobeView(): JSX.Element {
                   <h2 className="text-sm font-semibold text-heading">Situation feed</h2>
                   <span className="text-[11px] text-muted">{filtered.length.toLocaleString()} in scope</span>
                 </div>
-                <p className="text-[10px] text-muted mt-0.5">Corroborated across surfaces where titles match.</p>
+                <p className="mt-0.5 text-[10px] text-muted">
+                  Pulse {pulseAge} · Breaches {ghmAgeTs ? timeAgo(ghmAgeTs) : '—'} · Verified{' '}
+                  {cyberAgeTs ? timeAgo(cyberAgeTs) : '—'}
+                  {ghmAgeH > 48 && <span className="text-severity-medium"> · breach mirror stale</span>}
+                </p>
               </div>
               <div className="flex gap-1 px-3 pt-2 border-b border-line-1">
                 {(
@@ -856,7 +880,7 @@ export default function UnifiedGlobeView(): JSX.Element {
                 ))}
               </div>
               {feedTab !== 'feed' && (
-                <div className="flex-1 overflow-y-auto p-3 space-y-4">
+                <div className="min-h-0 flex-1 overflow-y-auto p-3 space-y-4">
                   {feedTab === 'brief' && (
                     <>
                       <div>
@@ -939,7 +963,7 @@ export default function UnifiedGlobeView(): JSX.Element {
                 </div>
               )}
               {feedTab === 'feed' && (
-                <div className="flex-1 overflow-y-auto divide-y divide-line-1">
+                <div className="min-h-0 flex-1 overflow-y-auto divide-y divide-line-1">
                   {laneEvents.slice(0, 120).map((e) => (
                     <button
                       key={e.id}

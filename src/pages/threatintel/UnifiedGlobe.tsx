@@ -11,7 +11,7 @@ import UnifiedGlobeView from './UnifiedGlobeView';
  */
 export default function UnifiedGlobe(): JSX.Element {
   return (
-    <div className="h-dvh w-full overflow-hidden bg-surface-100 dark:bg-[#070b13]">
+    <div className="h-dvh w-full overflow-hidden bg-surface-100">
       <PageMeta
         title="PANOPTICON Globe — unified threat situation room"
         description="One globe for live Pulse events, Global Hack Map breaches and patch data, and the freshly mirrored CyberView incident map."

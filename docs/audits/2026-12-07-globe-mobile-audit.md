@@ -104,3 +104,28 @@ Verification (Playwright, 390x844 and 1440x900): zero horizontal overflow on
 both, no mobile control under 44px, sheet toggles `aria-expanded` false to true
 and moves from y=736 to y=147. `tsc`, ESLint, Prettier and 17 globe data tests
 pass. Static captures live in the session temp directory, not the repo.
+
+## Next pass (2026-12-07, second audit)
+
+A live re-audit found the desktop globe blank: the feed aside was a relative
+flex item, so with real data the stage grew to the feed's natural height
+(11,604px for 120 rows) and the WebGL canvas was sized off-viewport. The deploys
+were also blocked at the time by the 20k static-asset cap (fixed by sharding
+dPhish bodies, PR #832), which is why the first pass looked unchanged live.
+
+- Desktop feed is now absolutely positioned over the stage and both feed
+  scrollers carry `min-h-0`, so content height can never inflate the stage.
+  Measured after the fix: stage and canvas 1152x678 at 1440x900.
+- Globe chrome matches the built-in pages: `CtiGlobe` container, loading,
+  error and overlay panels use `surface-*` / `border-line-*` / `rounded-card`,
+  tooltips use the channel variables, and `PulseMap` land, background and
+  severity text resolve through `--color-surface-*`, `--color-line-*` and
+  `--color-severity-*`. The categorical kind palette for markers and the
+  WebGL point/arc colours stay as data colours (shared with `geo.ts`).
+- The feed header shows per-surface freshness (Pulse stream, breach mirror,
+  CyberView manifest) with a stale warning past 48h for the breach mirror, and
+  same-day future timestamps from date-granular mirrors read "today" instead
+  of "0s ago".
+- The collapsed mobile sheet body is `inert`, so its controls leave the tab
+  order while the sheet is closed. Phone point/arc/marker budgets drop to
+  260/16/160 from the desktop 700/40/300.
