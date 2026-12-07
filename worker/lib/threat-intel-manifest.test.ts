@@ -36,6 +36,8 @@ import {
   type TiDarknetCategoryBody,
   loadDphishIndex,
   getDphishIndicator,
+  dphishShardForSlug,
+  DPHISH_SHARDS,
   filterDphishIndicators,
   type DphishIndex,
   type DphishIndicatorBody,
@@ -891,7 +893,10 @@ function makeAssetsFixture() {
     indicatorTypes: ['malicious-activity'],
     detection: false,
   };
-  data.set('/data/threat-intel/dphish/indicators/melbetegypt.com-1a2b3c.json', dphishBody);
+  // Sharded layout: one bucket file per djb2 % 64, keyed by lowercase slug.
+  data.set(`/data/threat-intel/dphish/indicators/${dphishShardForSlug('melbetegypt.com-1a2b3c')}.json`, {
+    'melbetegypt.com-1a2b3c': dphishBody,
+  });
 
   // ── OffSeq (radar.offseq.com) ──────────────────────────────────────
   const offseqIdx: OffseqThreatIndex = {
@@ -2176,6 +2181,20 @@ describe('dPhish (getDphishIndicator)', () => {
     const { assets } = makeAssetsFixture();
     expect(await getDphishIndicator(assets, 'nope')).toBeNull();
   });
+
+  it('looks up case-insensitively in the shard map', async () => {
+    const { assets } = makeAssetsFixture();
+    const body = await getDphishIndicator(assets, 'MELBETEGYPT.COM-1A2B3C');
+    expect(body?.value).toBe('melbetegypt.com');
+  });
+
+  it('uses a stable 64-bucket hash (build/loader parity)', () => {
+    // Hard-coded so an accidental change to the hash makes this test fail
+    // rather than silently orphaning every committed shard file.
+    expect(dphishShardForSlug('melbetegypt.com-1a2b3c')).toBe('shard-061');
+    expect(dphishShardForSlug('phish.example.com-4d5e6f')).toBe('shard-003');
+    expect(DPHISH_SHARDS).toBe(64);
+  });
 });
 
 describe('dPhish (filterDphishIndicators)', () => {
@@ -2223,9 +2242,9 @@ describe('tiCacheStats (dphish)', () => {
     const s = tiCacheStats();
     expect(s.dphish.indexLoaded).toBe(true);
     expect(s.dphish.indexAgeMs).toBeGreaterThanOrEqual(0);
-    expect(s.dphish.bodies.size).toBe(1);
-    expect(s.dphish.bodies.hits).toBe(1);
-    expect(s.dphish.bodies.misses).toBe(1);
+    expect(s.dphish.shards.size).toBe(1);
+    expect(s.dphish.shards.hits).toBe(1);
+    expect(s.dphish.shards.misses).toBe(1);
   });
 });
 

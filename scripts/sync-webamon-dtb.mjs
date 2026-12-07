@@ -24,13 +24,22 @@ function ensureStaging() {
 }
 
 async function fetchJson(url) {
+  // GitHub runners share an egress IP: anonymous api.github.com calls have a
+  // 60 req/hour budget and 403 everyone once it is gone (observed 2026-12-06:
+  // "403 rate limit exceeded — api.github.com/repos/webamon-org/.../contents").
+  // The workflow passes GITHUB_TOKEN, which raises the budget to 5000/h.
+  const token = process.env.GITHUB_TOKEN;
   const res = await fetch(url, {
     headers: {
       'user-agent': 'pranithjain-webamon-dtb-sync/1.0 (+https://pranithjain.qzz.io)',
       accept: 'application/vnd.github.v3+json',
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
     },
   });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} — ${url}`);
+  if (!res.ok) {
+    const hint = res.status === 403 || res.status === 429 ? ' (GitHub rate limit — pass GITHUB_TOKEN in the workflow env)' : '';
+    throw new Error(`${res.status} ${res.statusText}${hint} — ${url}`);
+  }
   return res.json();
 }
 
