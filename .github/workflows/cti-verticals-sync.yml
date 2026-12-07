@@ -124,10 +124,17 @@ jobs:
         continue-on-error: true
         run: node scripts/build-threatfeed-reader.mjs
 
+      - name: Build recon-sources manifest
+        # 12 external surfaces: CC0 asset-discovery mirror, AI-honeypot Atom feed,
+        # offensive.agency + scanmalware endpoint catalogs, OSINT.link/MaxIntel
+        # metadata. Live APIs are proxied at request time, not built here.
+        continue-on-error: true
+        run: node scripts/build-recon-sources.mjs
+
       - name: Show diff stat
         run: |
           echo "=== public/data changed files ==="
-          git status --short public/data/cti-bookmarks/ public/data/lots/ public/data/malapi/ public/data/car/ public/data/capec/ public/data/hijacklibs/ public/data/veris/ public/data/engage/ public/data/mmd/ public/data/rulehound/ public/data/blue-team-tools/ public/data/research-projects/ public/data/threatfeed/ public/data/threatfeed-reader/ | head -40
+          git status --short public/data/cti-bookmarks/ public/data/lots/ public/data/malapi/ public/data/car/ public/data/capec/ public/data/hijacklibs/ public/data/veris/ public/data/engage/ public/data/mmd/ public/data/rulehound/ public/data/blue-team-tools/ public/data/research-projects/ public/data/threatfeed/ public/data/threatfeed-reader/ public/data/recon-sources/ | head -40
 
       - name: Open PR if data changed
         id: pr
@@ -173,6 +180,7 @@ jobs:
             public/data/research-projects/
             public/data/threatfeed/
             public/data/threatfeed-reader/
+            public/data/recon-sources/
 
       - name: Auto-merge sync PR
         # Data-only output, main unprotected — merges itself (same pattern

@@ -4443,6 +4443,25 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
     keywords: ['threatfeed', 'newsreader', 'dispatches', 'newspaper', 'bookmarks', 'watchlist'],
   },
   {
+    path: '/threatintel/recon-sources',
+    label: 'Recon Sources',
+    description:
+      'Twelve integrated external surfaces: CC0 Awesome Asset Discovery mirror, AI-honeypot detections, ArtexPot, live offensive.agency + ScanMalware APIs, MaxIntel, OSINT.link and vulnlookup dashboards.',
+    sectionLabel: 'Threat Intel · Sources',
+    group: 'threatintel',
+    keywords: [
+      'asset-discovery',
+      'artexpot',
+      'honeypot',
+      'offensive.agency',
+      'scanmalware',
+      'maxintel',
+      'osint.link',
+      'vulnlookup',
+      'recon',
+    ],
+  },
+  {
     path: '/threatintel/cyberview',
     label: 'CyberView — Event Map (shortcut)',
     description:

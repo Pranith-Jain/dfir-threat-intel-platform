@@ -1184,6 +1184,7 @@ import { blueTeamToolsRouter } from './routes/blue-team-tools-edge-tools';
 import { prtfRouter } from './routes/prtf-edge-tools';
 import { aiCtiRouter } from './routes/ai-cti-feed-edge-tools';
 import { threatFeedRouter } from './routes/threatfeed-edge-tools';
+import { reconSourcesRouter } from './routes/recon-sources-edge-tools';
 import { aadRouter } from './routes/aad-edge-tools';
 import { artRouter } from './routes/art-edge-tools';
 import { denaliRouter } from './routes/denali-edge-tools';
@@ -2387,6 +2388,10 @@ app.route('/api/v1', prtfRouter);
 app.route('/api/v1', aiCtiRouter);
 // ThreatFeed — MIT-licensed feed catalog metadata.
 app.route('/api/v1', threatFeedRouter);
+// Recon sources — 12 external recon/OSINT/AI-security surfaces: CC0 asset-discovery
+// mirror, AI-honeypot feed, OSINT.link/MaxIntel catalogs, plus live keyless proxies
+// for offensive.agency and scanmalware.com. Built by scripts/build-recon-sources.mjs.
+app.route('/api/v1', reconSourcesRouter);
 
 // AAD — Agentic Attack Detections (ThreatDefence, MIT): detection coverage for
 // 82 AI-agent attack frameworks, 1,838 sourced indicators and an ATT&CK
