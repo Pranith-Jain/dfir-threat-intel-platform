@@ -30,6 +30,14 @@ jobs:
         with:
           node-version: '22'
       - name: Build feed JSON
+        env:
+          # Optional app-only OAuth2 (client_credentials). With no secrets set,
+          # the script falls back to anonymous reddit.com/.rss. Register a
+          # "script" app at https://www.reddit.com/prefs/apps to raise the
+          # quota off shared runner IPs. Secrets are read by
+          # scripts/fetch-reddit-feed.mjs; nothing here is required.
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
         run: node scripts/fetch-reddit-feed.mjs
       - name: Publish to reddit-feed-data branch
         env:
