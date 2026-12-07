@@ -2,7 +2,7 @@
 // stripper's own rules so the count and the post-processor never disagree.
 import { readFileSync } from 'node:fs';
 import { globSync } from 'node:fs';
-import { countConnectorEmDashes } from './prose-style.ts';
+import { countConnectorEmDashes } from '../api/src/lib/prose-style.ts';
 
 const hits = {};
 let total = 0;
