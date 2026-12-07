@@ -1529,7 +1529,7 @@ export const RESOURCES: ExternalResource[] = [
     tags: ['threat-intel', 'osint'],
     description:
       'Live military/geopolitical operations dashboard by Nehemia Gershuni-Aylho. ADS-B aircraft tracking, AIS ship tracking, satellite tracking, GPS jamming overlays, fire/thermal detection, UKMTO maritime incidents, Gulf civil defense alerts, NOTAM data, and time-machine replay. Real-time CENTCOM theater visualization.',
-    why: 'Bridges the gap between civilian CTI and military OSINT. The GPS jamming overlay, time-machine replay, and UKMTO maritime incident feed are unique capabilities not found in other open dashboards. Strong complement to our GlobalPulse war-room and aircraft layers.',
+    why: 'Bridges the gap between civilian CTI and military OSINT. The GPS jamming overlay, time-machine replay, and UKMTO maritime incident feed are unique capabilities not found in other open dashboards. Strong complement to our PANOPTICON Globe war-room and aircraft layers.',
   },
   {
     id: 'pathfinding-cloud',
@@ -1551,7 +1551,7 @@ export const RESOURCES: ExternalResource[] = [
     tags: ['osint', 'threat-intel'],
     description:
       'Open-source Palantir alternative - 3D globe tracking 10,000+ aircraft (ADS-B), 2,000+ satellites, and worldwide CCTV. Built-in browser tools: Nmap, DNS, WHOIS, SSL cert, BGP/ASN lookups, IP reputation. 20+ live feeds (earthquakes, wildfires, nuclear facilities, cyber threats, conflicts, GPS jamming).',
-    why: 'Unifies the OSINT + CTI + GEOINT experience into a single browser dashboard - closest open-source analogue to commercial intelligence platforms. Strong complement to our GlobalPulse war-room and our aircraft/satellite layers.',
+    why: 'Unifies the OSINT + CTI + GEOINT experience into a single browser dashboard - closest open-source analogue to commercial intelligence platforms. Strong complement to our PANOPTICON Globe war-room and our aircraft/satellite layers.',
   },
   {
     id: 'personal-security-checklist',
