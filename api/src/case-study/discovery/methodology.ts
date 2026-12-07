@@ -1,6 +1,4 @@
-import { createRssRunner, type RssRunnerDeps } from './rss-util';
-
-export type DiscoverDeps = RssRunnerDeps;
+import { createRssRunner } from './rss-util';
 
 /** Methodology/thought-leadership content is more evergreen than
  *  breaking news — use a 14-day window so slower-publishing sources

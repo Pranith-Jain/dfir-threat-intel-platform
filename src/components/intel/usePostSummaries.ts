@@ -16,7 +16,7 @@ import { adminAuthHeaders, readAdminToken } from '../../lib/admin-token';
  * it. Public visitors get an empty map and the posts render without a line.
  */
 
-export interface SummarisableItem {
+interface SummarisableItem {
   id: string;
   title: string;
   body?: string;

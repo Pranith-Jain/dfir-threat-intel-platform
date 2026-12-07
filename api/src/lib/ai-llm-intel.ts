@@ -88,7 +88,7 @@ export const AI_LLM_ENDPOINTS: readonly AiLlmEndpoint[] = [
 // ── Response shapes ───────────────────────────────────────────────────────
 
 /** A tracked actor, campaign, or supply-chain cluster. */
-export interface AiLlmActor {
+interface AiLlmActor {
   id: string;
   names: string[];
   /** e.g. `supply_chain_campaign`, `malware_cluster`, `threat_actor`. */
@@ -105,7 +105,7 @@ export interface AiLlmActor {
 }
 
 /** A write-up or blog post. */
-export interface AiLlmPost {
+interface AiLlmPost {
   id: string;
   title: string;
   /** `YYYY-MM-DD`. */
@@ -121,7 +121,7 @@ export interface AiLlmPost {
   url: string;
 }
 
-export interface AiLlmIoc {
+interface AiLlmIoc {
   value: string;
   /** domain | ip | url | hash — upstream `type`, not our IocKind. */
   type: string;
@@ -132,7 +132,7 @@ export interface AiLlmIoc {
 }
 
 /** An observed honeypot actor class, aggregated across indicators. */
-export interface AiLlmActorClass {
+interface AiLlmActorClass {
   category: string;
   description?: string;
   count: number;
@@ -141,7 +141,7 @@ export interface AiLlmActorClass {
 }
 
 /** A tag/technique frequency bucket — the "trends" surface. */
-export interface AiLlmTrend {
+interface AiLlmTrend {
   key: string;
   /** 'tag' | 'actor_type' | 'ttp' | 'honeypot_category' */
   dimension: string;
@@ -150,7 +150,7 @@ export interface AiLlmTrend {
   latest?: string;
 }
 
-export interface AiLlmSourceStatus {
+interface AiLlmSourceStatus {
   id: string;
   label: string;
   ok: boolean;
@@ -549,9 +549,6 @@ export async function buildAiLlmIntel(opts: { perCap?: number } = {}): Promise<A
  * Re-derive the honeypot indicator rows using the same parser the live-IOC
  * source uses. Exported so tests can assert the two paths agree.
  */
-export function honeypotIndicatorsFromFeed(doc: RawHoneypotDoc): ReturnType<typeof parseAiHoneypots> {
-  return parseAiHoneypots(JSON.stringify(doc), Number.MAX_SAFE_INTEGER);
-}
 
 export interface EndpointHealth {
   id: string;

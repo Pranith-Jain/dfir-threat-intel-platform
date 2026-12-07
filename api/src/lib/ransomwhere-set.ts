@@ -24,17 +24,10 @@ import type { TracerChain } from './chain-sources/types';
 
 export type RansomMap = Map<string, string>; // normalizedAddress -> family ('' when upstream omitted it)
 
-const CACHE_TTL = 24 * 3600;
-const CACHE_KEY = 'https://ransomwhere-set-cache.internal/v2-map';
-const FETCH_TIMEOUT = 15_000;
-const SOURCE_URL = 'https://api.ransomwhe.re/export';
-
 /**
  * OpenSanctions mirrors the raw Ransomwhere export as-is — used as fallback
  * when the primary upstream is unreachable.
  */
-const FALLBACK_SOURCE_URL =
-  'https://data.opensanctions.org/datasets/latest/ransomwhere/source.json';
 
 /** Upstream `blockchain` value → tracer chain. Anything absent here is dropped. */
 const CHAIN_MAP: Record<string, TracerChain> = { bitcoin: 'btc', ethereum: 'evm' };
@@ -86,57 +79,8 @@ export function checkRansomwhere(map: RansomMap, chain: TracerChain, address: st
   return { flagged: true, family: family || null };
 }
 
-interface CachedMap {
-  fetched_at: string;
-  entries: [string, string][];
-}
-
 /**
  * Load the ransom wallet map ONCE (cached 24h via Cache API), so a caller can do
  * many in-memory `checkRansomwhere` lookups without per-address subrequests.
  * Returns an empty map (and does not cache) when upstream is unreachable.
  */
-export async function loadRansomwhereMap(): Promise<RansomMap> {
-  const cache = (caches as unknown as { default: Cache }).default;
-  const cacheKey = new Request(CACHE_KEY);
-  const cached = await cache.match(cacheKey);
-  if (cached) {
-    const body = (await cached.json()) as CachedMap;
-    return new Map(body.entries);
-  }
-
-  let map: RansomMap = new Map();
-  const sources = [SOURCE_URL, FALLBACK_SOURCE_URL];
-  for (const url of sources) {
-    if (map.size > 0) break;
-    try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT);
-      const res = await fetch(url, {
-        signal: ctrl.signal,
-        headers: { 'User-Agent': 'pranithjain-dfir/1.0', accept: 'application/json' },
-      });
-      clearTimeout(timer);
-      if (res.ok) {
-        const data = (await res.json()) as { result?: unknown };
-        map = buildRansomMap(data.result);
-      }
-    } catch {
-      /* try next source */
-    }
-  }
-
-  if (map.size > 0) {
-    const payload: CachedMap = { fetched_at: new Date().toISOString(), entries: [...map] };
-    const stored = new Response(JSON.stringify(payload), {
-      headers: {
-        'Content-Type': 'application/json',
-        'Cache-Control': `public, max-age=${CACHE_TTL}`,
-      },
-    });
-    // Don't await — non-fatal if cache write fails.
-    void cache.put(cacheKey, stored);
-  }
-
-  return map;
-}

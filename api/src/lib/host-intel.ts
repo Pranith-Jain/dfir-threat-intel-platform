@@ -15,7 +15,7 @@
 import { shodanInternetDB } from '../providers/shodan-internetdb';
 import { classifyArtifact, highRiskTags, type ArtifactTag, type ArtifactType } from './artifact-tags';
 
-export interface HostArtifact {
+interface HostArtifact {
   name: string;
   kind: 'service' | 'leak';
   type: ArtifactType;
@@ -59,11 +59,30 @@ export function isValidIpv4(ip: string): boolean {
 
 /** Common service names for well-known ports (used to label service artifacts). */
 const PORT_NAMES: Record<number, string> = {
-  21: 'FTP', 22: 'SSH', 23: 'Telnet', 25: 'SMTP', 53: 'DNS', 80: 'HTTP',
-  110: 'POP3', 135: 'MSRPC', 139: 'NetBIOS', 143: 'IMAP', 443: 'HTTPS',
-  445: 'SMB', 1433: 'MSSQL', 1521: 'Oracle', 2049: 'NFS', 3306: 'MySQL',
-  3389: 'RDP', 5432: 'PostgreSQL', 5900: 'VNC', 6379: 'Redis', 8080: 'HTTP-alt',
-  8443: 'HTTPS-alt', 9200: 'Elasticsearch', 27017: 'MongoDB',
+  21: 'FTP',
+  22: 'SSH',
+  23: 'Telnet',
+  25: 'SMTP',
+  53: 'DNS',
+  80: 'HTTP',
+  110: 'POP3',
+  135: 'MSRPC',
+  139: 'NetBIOS',
+  143: 'IMAP',
+  443: 'HTTPS',
+  445: 'SMB',
+  1433: 'MSSQL',
+  1521: 'Oracle',
+  2049: 'NFS',
+  3306: 'MySQL',
+  3389: 'RDP',
+  5432: 'PostgreSQL',
+  5900: 'VNC',
+  6379: 'Redis',
+  8080: 'HTTP-alt',
+  8443: 'HTTPS-alt',
+  9200: 'Elasticsearch',
+  27017: 'MongoDB',
 };
 
 interface IpInfoJson {
@@ -73,7 +92,7 @@ interface IpInfoJson {
 }
 
 /** Parses ipinfo's "AS#### Org Name" org string into {asn, name}. */
-export function parseOrg(org?: string): { asn?: number; name?: string } {
+function parseOrg(org?: string): { asn?: number; name?: string } {
   if (!org) return {};
   const m = org.match(/^AS(\d+)\s+(.*)$/i);
   if (m && m[1] && m[2]) return { asn: Number(m[1]), name: m[2].trim() };
@@ -141,7 +160,9 @@ export async function aggregateHostIntel(ip: string, env: HostIntelEnv, now: str
   if (internetdb.status === 'fulfilled' && internetdb.value.status === 'ok') {
     sources_used.push('shodan-internetdb');
     const raw = internetdb.value.raw_summary as {
-      ports?: number[]; vulns?: string[]; hostnames?: string[];
+      ports?: number[];
+      vulns?: string[];
+      hostnames?: string[];
     };
     open_ports = raw.ports ?? [];
     vulns = raw.vulns ?? [];

@@ -34,7 +34,7 @@ import type { DDCEntry } from './deepdarkcti-parser';
 import { safeNullLog } from './safe-catch';
 import { TELEGRAM_ACTOR_CATALOG, type TelegramActorCatalogEntry } from './_telegram-actor-catalog.generated';
 
-export type CorrelationSource = 'deepdarkcti' | 'catalog' | 'misp';
+type CorrelationSource = 'deepdarkcti' | 'catalog' | 'misp';
 
 export interface ActorHit {
   /** Stable actor ID — `actor.id` from the in-repo catalog, MISP value, or
@@ -181,10 +181,7 @@ export interface CorrelateOptions {
  * hits carry every source in `sources` and have a higher cumulative
  * confidence.
  */
-export async function correlateHandle(
-  handle: string,
-  opts: CorrelateOptions = {}
-): Promise<ActorHit[]> {
+export async function correlateHandle(handle: string, opts: CorrelateOptions = {}): Promise<ActorHit[]> {
   const key = handle.replace(/^@/, '').toLowerCase();
   if (!key) return [];
 
@@ -232,9 +229,7 @@ export async function correlateHandle(
         type: 'unknown',
         confidence: 0.7,
         sources: ['deepdarkcti'],
-        citations: [
-          `deepdarkCTI ${entry.attack_type ? `(${entry.attack_type})` : 'telegram_threat_actors.md'}`,
-        ],
+        citations: [`deepdarkCTI ${entry.attack_type ? `(${entry.attack_type})` : 'telegram_threat_actors.md'}`],
         note: entry.notes,
       });
     }

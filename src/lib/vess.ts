@@ -8,10 +8,10 @@
  * VESS measures exploit difficulty, not impact or severity.
  */
 
-export type Option = string[];
-export type Question = [string, string, Option[]];
+type Option = string[];
+type Question = [string, string, Option[]];
 
-export interface Category {
+interface Category {
   id: string;
   title: string;
   cap?: number;
@@ -20,12 +20,12 @@ export interface Category {
   questions?: Question[];
 }
 
-export interface TechnicalFamily {
+interface TechnicalFamily {
   name: string;
   barriers: Array<[string, string, number]>;
 }
 
-export interface ExtremeGroup {
+interface ExtremeGroup {
   id: string;
   title: string;
   description: string;
@@ -34,14 +34,7 @@ export interface ExtremeGroup {
 
 export type Answers = Record<string, string>;
 
-export const WORKAROUND = [
-  ['1', 'No demonstrated workaround'],
-  ['0.75', 'Partial workaround'],
-  ['0.5', 'Substantial, unreliable workaround'],
-  ['0.25', 'Reliable with residual constraints'],
-  ['0', 'Fully neutralized'],
-];
-export const CATS: Category[] = [
+const CATS: Category[] = [
   {
     id: 'attack',
     title: '1. Attack surface and prerequisites',
@@ -276,7 +269,7 @@ export const CATS: Category[] = [
     ],
   },
 ];
-export const TECHNICAL_FAMILIES: Record<string, TechnicalFamily> = {
+const TECHNICAL_FAMILIES: Record<string, TechnicalFamily> = {
   memory: {
     name: 'Memory corruption and control-flow defenses',
     barriers: [
@@ -481,103 +474,8 @@ export const TECHNICAL_FAMILIES: Record<string, TechnicalFamily> = {
     ],
   },
 };
-export const METADATA: Category = {
-  id: 'metadata',
-  title: 'Assessment details',
-  desc: 'Record the exploit outcome and the evidence supporting this score.',
-  questions: [
-    [
-      'vclass',
-      'Vulnerability class',
-      [
-        ['memory', 'Memory corruption / unsafe memory'],
-        ['disclosure', 'Memory disclosure / Heartbleed-like'],
-        ['fileread', 'Arbitrary file read / path traversal'],
-        ['filewrite', 'File write / arbitrary upload'],
-        ['idor', 'IDOR / broken object authorization'],
-        ['sqli', 'SQL injection'],
-        ['nosqli', 'NoSQL / query injection'],
-        ['command', 'OS command injection'],
-        ['ssrf', 'Server-side request forgery (SSRF)'],
-        ['xss', 'Cross-site scripting (XSS)'],
-        ['auth', 'Authentication / session bypass'],
-        ['deserialization', 'Unsafe deserialization'],
-        ['xxe', 'XML external entity (XXE)'],
-        ['csrf', 'Cross-site request forgery (CSRF)'],
-        ['logic', 'Business logic / workflow abuse'],
-        ['crypto', 'Cryptographic weakness'],
-        ['other', 'Other / unclassified'],
-      ],
-    ],
-    [
-      'impact',
-      'Target impact',
-      [
-        ['0', 'Process denial of service'],
-        ['1', 'System denial of service'],
-        ['2', 'File read / information disclosure'],
-        ['3', 'File write'],
-        ['4', 'Executable file write'],
-        ['5', 'Command execution'],
-        ['6', 'Arbitrary code execution'],
-        ['7', 'Privilege escalation'],
-        ['8', 'Sandbox escape'],
-        ['9', 'Other'],
-        ['10', 'Credential or session disclosure'],
-        ['11', 'Cross-tenant data access'],
-        ['12', 'Database access / modification'],
-        ['13', 'Arbitrary outbound network request'],
-        ['14', 'Authentication / authorization bypass'],
-      ],
-    ],
-    [
-      'platform',
-      'Platform',
-      [
-        ['0', 'Server'],
-        ['1', 'Browser'],
-        ['2', 'Phone / mobile'],
-        ['3', 'Desktop'],
-        ['4', 'Embedded'],
-        ['5', 'Cloud service'],
-        ['6', 'Other'],
-      ],
-    ],
-    [
-      'evidence',
-      'Evidence level',
-      [
-        ['0', 'Not specified'],
-        ['1', 'Demonstrated'],
-        ['2', 'Theoretically supported'],
-        ['3', 'Unknown'],
-      ],
-    ],
-    [
-      'observed',
-      'Real-world exploitation evidence (context only; never changes VESS)',
-      [
-        ['0', 'Not assessed / unknown'],
-        ['1', 'No documented successful compromise'],
-        ['2', 'Probing or unsuccessful attempts reported'],
-        ['3', 'Working exploit on lab / honeypot'],
-        ['4', 'Confirmed compromise in real deployment'],
-      ],
-    ],
-    [
-      'path',
-      'Mandatory exploit path',
-      [
-        ['0', 'Not specified'],
-        ['1', 'Complete / demonstrated'],
-        ['2', 'Blocked by unresolved prerequisite'],
-        ['3', 'Incomplete assessment'],
-      ],
-    ],
-  ],
-};
 
-export const EXTREME_GROUPS: ExtremeGroup[] = [
+const EXTREME_GROUPS: ExtremeGroup[] = [
   {
     id: 'resources',
     title: 'Network, throughput and resource demands',
@@ -817,11 +715,11 @@ Object.assign(EXTRA_DEFAULTS, {
 
 const num = (v: string | undefined): number => Number(v || 0);
 
-export function activeTechnicalFamily(answers: Answers): TechnicalFamily {
+function activeTechnicalFamily(answers: Answers): TechnicalFamily {
   return TECHNICAL_FAMILIES[answers.vclass ?? ''] ?? TECHNICAL_FAMILIES.other!;
 }
 
-export function requiredCpuBarrier(answers: Answers): boolean {
+function requiredCpuBarrier(answers: Answers): boolean {
   return (
     answers.vclass === 'memory' &&
     answers.cpuScope === 'subset' &&
@@ -859,7 +757,7 @@ function scoreCategory(cat: Category, answers: Answers): CategoryScore {
   return { id: cat.id, title: cat.title, cap: cat.cap ?? 0, points: Math.min(cat.cap ?? 0, sum), barriers };
 }
 
-export interface GroupScore {
+interface GroupScore {
   id: string;
   title: string;
   points: number;
@@ -902,7 +800,7 @@ function parsedPositive(value: string | undefined): number | null {
 
 const fmt = (n: number): string => n.toLocaleString('en-US', { maximumFractionDigits: 1 });
 
-export interface Feasibility {
+interface Feasibility {
   status: 'infeasible' | 'not-flagged';
   issues: string[];
   diagnostics: { requiredTransferMinutes?: number };

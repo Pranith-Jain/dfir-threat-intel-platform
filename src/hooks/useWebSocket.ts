@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
-export type WebSocketState = 'connecting' | 'open' | 'reconnecting' | 'closed';
+type WebSocketState = 'connecting' | 'open' | 'reconnecting' | 'closed';
 
 export interface UseWebSocketOptions<T> {
   onMessage?: (data: T) => void;

@@ -21,7 +21,7 @@
 
 // ── STIX 2.1 Type Definitions ────────────────────────────────────
 
-export interface StixObject {
+interface StixObject {
   type: string;
   spec_version?: string;
   id: string;
@@ -70,7 +70,7 @@ export interface StixBundle {
   objects: StixObject[];
 }
 
-export interface ParsedIndicator {
+interface ParsedIndicator {
   stixId: string;
   type: 'ipv4' | 'ipv6' | 'domain' | 'url' | 'hash' | 'email' | 'unknown';
   value: string;
@@ -81,7 +81,7 @@ export interface ParsedIndicator {
   sourceRef?: string;
 }
 
-export interface ParsedActor {
+interface ParsedActor {
   stixId: string;
   name: string;
   aliases: string[];
@@ -91,7 +91,7 @@ export interface ParsedActor {
   externalRefs: Array<{ source: string; id?: string; url?: string }>;
 }
 
-export interface ParsedMalware {
+interface ParsedMalware {
   stixId: string;
   name: string;
   isFamily: boolean;
@@ -101,7 +101,7 @@ export interface ParsedMalware {
   externalRefs: Array<{ source: string; id?: string; url?: string }>;
 }
 
-export interface ParsedAttackPattern {
+interface ParsedAttackPattern {
   stixId: string;
   name: string;
   description?: string;
@@ -109,14 +109,14 @@ export interface ParsedAttackPattern {
   externalRefs: Array<{ source: string; id?: string; url?: string }>;
 }
 
-export interface ParsedVulnerability {
+interface ParsedVulnerability {
   stixId: string;
   name: string; // CVE ID
   description?: string;
   externalRefs: Array<{ source: string; id?: string; url?: string }>;
 }
 
-export interface ParsedRelationship {
+interface ParsedRelationship {
   stixId: string;
   type: string;
   sourceRef: string;
@@ -124,7 +124,7 @@ export interface ParsedRelationship {
   description?: string;
 }
 
-export interface ParsedCampaign {
+interface ParsedCampaign {
   stixId: string;
   name: string;
   description?: string;
@@ -134,7 +134,7 @@ export interface ParsedCampaign {
   externalRefs: Array<{ source: string; id?: string; url?: string }>;
 }
 
-export interface ParsedReport {
+interface ParsedReport {
   stixId: string;
   name: string;
   description?: string;
@@ -392,41 +392,7 @@ export function parseStixBundle(bundleJson: string | StixBundle): StixParseResul
 /**
  * Convert a parsed STIX indicator to the platform's IOC format.
  */
-export function stixIndicatorToIoc(indicator: ParsedIndicator): {
-  type: string;
-  value: string;
-  source: string;
-  confidence: number;
-  tags: string[];
-} {
-  return {
-    type: indicator.type,
-    value: indicator.value,
-    source: 'stix-import',
-    confidence: 60, // Moderate — imported, not independently verified
-    tags: indicator.labels,
-  };
-}
 
 /**
  * Convert a parsed STIX actor to the platform's actor format.
  */
-export function stixActorToPlatformActor(actor: ParsedActor): {
-  slug: string;
-  canonical: string;
-  aliases: string[];
-  description?: string;
-  source: string;
-} {
-  const slug = actor.name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-  return {
-    slug,
-    canonical: actor.name,
-    aliases: actor.aliases,
-    description: actor.description,
-    source: 'stix-import',
-  };
-}

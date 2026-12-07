@@ -166,36 +166,9 @@ export async function fetchDayDomains(
   }
 }
 
-export interface DomainMonitorMatch {
-  date: string;
-  domains: string[];
-  /** Number of domains registered that day, before filtering. */
-  total_domains: number;
-}
-
 /**
  * Search the daily feed over a window.
  *
  * The days are fetched concurrently — the Workers runtime caps concurrent
  * outbound connections anyway, so a sequential loop would only be slower.
  */
-export async function searchDomains(
-  keywords: string[],
-  days: number,
-  opts: { fetch?: typeof globalThis.fetch; useCache?: boolean } = {}
-): Promise<{ days: DomainMonitorMatch[]; total: number; window: string[] }> {
-  const prepared = prepareKeywords(keywords);
-  const window = Array.from({ length: Math.max(1, days) }, (_, i) => isoDaysAgo(i));
-  if (prepared.length === 0) return { days: [], total: 0, window };
-
-  const results = await Promise.all(window.map((date) => fetchDayDomains(date, opts)));
-  const daysOut: DomainMonitorMatch[] = [];
-  let total = 0;
-  for (const r of results) {
-    if (!r.ok) continue;
-    const matches = matchDomains(r.domains.join('\n'), prepared);
-    daysOut.push({ date: r.date, domains: matches, total_domains: r.domains.length });
-    total += matches.length;
-  }
-  return { days: daysOut, total, window };
-}

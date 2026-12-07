@@ -56,7 +56,7 @@ interface DossierResponse {
   tlp: string;
 }
 
-export interface RiskFactor {
+interface RiskFactor {
   name: string;
   /** Points contributed to risk_score (0-100 scale). */
   contribution: number;
@@ -69,7 +69,7 @@ const SEVERITY_POINTS: Record<string, number> = { critical: 40, high: 30, medium
  * Deterministic explainable scoring from the dossier's own artifacts.
  * Additive and capped at 100; each factor carries its evidence string.
  */
-export function buildRiskFactors(
+function buildRiskFactors(
   fiveW: FiveW | null,
   diamond: DiamondModel | null,
   enrichment: EnrichmentResult

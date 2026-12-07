@@ -411,4 +411,3 @@ export function classifySector(name: string, description?: string): Sector {
 }
 
 /** All sector labels in the order they should appear in UI. */
-export const ALL_SECTORS: Sector[] = RULES.map((r) => r.sector).concat(['Unknown']);

@@ -213,7 +213,7 @@ export function sunElevation(point: [number, number], ms: number): number {
 }
 
 /** Swath limits to the right of the ground track, or null for agile sensors. */
-export function fixedSwath(geom: SensorGeom): [number, number] | null {
+function fixedSwath(geom: SensorGeom): [number, number] | null {
   if (geom.mode === 'nadir' && geom.swathKm) return [-geom.swathKm / 2, geom.swathKm / 2];
   if (geom.mode === 'side' && geom.nearKm != null && geom.farKm != null) {
     const sign = geom.side === 'right' ? 1 : -1;
@@ -223,7 +223,7 @@ export function fixedSwath(geom: SensorGeom): [number, number] | null {
 }
 
 /** Polygon swept by a fixed swath between two times. */
-export function swathRibbon(
+function swathRibbon(
   sat: TrackedSat,
   t0: number,
   t1: number,

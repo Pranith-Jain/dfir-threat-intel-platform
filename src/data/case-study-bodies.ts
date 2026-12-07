@@ -8,7 +8,7 @@
  * out of the entry chunk. The read page is the only importer.
  */
 
-export const CASE_STUDY_BODIES: Record<string, string> = {
+const CASE_STUDY_BODIES: Record<string, string> = {
   'phishing-program-at-scale': `Most analyst write-ups about "how to triage phishing" stop at the screenshot of headers and the smug "of course it's phishing" conclusion. They skip the part that actually matters at volume: which decisions stay with the human, which get automated away, and what changes when the queue is two-hundred-and-fifty incidents deep instead of two.
 
 This is what worked at that scale.

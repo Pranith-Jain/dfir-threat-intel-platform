@@ -145,15 +145,3 @@ function extractThreatNames(text: string): string[] {
   }
   return [...found];
 }
-
-export function deduplicateEntities(a: ExtractedEntities): ExtractedEntities {
-  return {
-    cves: [...new Set(a.cves)],
-    ips: [...new Set(a.ips)],
-    domains: [...new Set(a.domains)],
-    hashes: [...new Set(a.hashes)],
-    emails: [...new Set(a.emails)],
-    urls: [...new Set(a.urls)],
-    namedEntities: [...new Set(a.namedEntities)],
-  };
-}

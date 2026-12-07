@@ -11,7 +11,7 @@
 
 import { errMessage } from './err';
 
-export interface CerastResult {
+interface CerastResult {
   domain: string;
   path: string;
   category: string;

@@ -18,10 +18,10 @@
  *   - scope is sending-domain reputation — never apply to URL/content/DKIM.
  */
 
-export type HeatwaveStage = 2 | 3 | 4;
-export type HeatwaveStatus = 'warming' | 'active' | 'pre-warming' | 'not-listed';
+type HeatwaveStage = 2 | 3 | 4;
+type HeatwaveStatus = 'warming' | 'active' | 'pre-warming' | 'not-listed';
 
-export interface HeatwaveRelated {
+interface HeatwaveRelated {
   domain: string;
   classification: 'Warming' | 'Active';
   score: number;
@@ -114,8 +114,7 @@ export function parseHeatwavePage(domain: string, text: string): HeatwaveResult 
   // a current blocklist entry for this exact domain." Accept either.
   const notListed =
     /Not currently listed/i.test(text) &&
-    (/not on the Heatwave Domain Blocklist/i.test(text) ||
-      /did not return a current blocklist entry/i.test(text));
+    (/not on the Heatwave Domain Blocklist/i.test(text) || /did not return a current blocklist entry/i.test(text));
 
   const related = parseRelated(text);
 

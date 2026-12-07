@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import type { IdentifierCategory } from './osint-schema';
 
-export interface FieldDef {
+interface FieldDef {
   key: string;
   label: string;
   placeholder?: string;

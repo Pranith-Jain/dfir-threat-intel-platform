@@ -16,7 +16,7 @@
 import type { Candidate, DedupRecord } from '../types';
 import { recencyScore, severityScore, noveltyScore, finalScore } from '../scoring';
 
-export interface ReleakClaim {
+interface ReleakClaim {
   group: string;
   raw_victim: string;
   discovered: string;

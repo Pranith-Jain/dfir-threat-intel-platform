@@ -1714,7 +1714,6 @@ export const HUB_META: readonly HubMeta[] = [
 /*  Lookup helpers                                                     */
 /* ------------------------------------------------------------------ */
 
-const HUB_BY_ID = new Map(HUB_META.map((h) => [h.id, h]));
 const PAGE_BY_PATH = new Map<string, { hub: HubMeta; page: HubPage }>();
 // slug → hub id. The slug for a page is the LAST segment of its path
 // (e.g. `/threatintel/iocs/cross` → `cross`). The hub itself is the slug
@@ -1755,14 +1754,6 @@ export function hubIdForSlug(slug: string): string | undefined {
  *  hub and is a real tool, not a hub landing). */
 export function isFlatToolPath(path: string): boolean {
   return FLAT_TOOL_PATHS.has(path);
-}
-
-export function getHub(id: string): HubMeta | undefined {
-  return HUB_BY_ID.get(id);
-}
-
-export function getPageByPath(path: string): { hub: HubMeta; page: HubPage } | undefined {
-  return PAGE_BY_PATH.get(path);
 }
 
 export function getAllPages(): Array<{ hub: HubMeta; page: HubPage }> {

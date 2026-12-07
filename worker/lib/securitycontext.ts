@@ -17,7 +17,7 @@
  * for higher limits, but this client stays on the free anonymous allowance.
  */
 
-export const SECURITY_CONTEXT_BASE = 'https://api.securitycontext.com';
+const SECURITY_CONTEXT_BASE = 'https://api.securitycontext.com';
 const FETCH_TIMEOUT_MS = 12_000;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const CACHE_MAX = 120;

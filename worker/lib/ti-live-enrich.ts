@@ -23,7 +23,7 @@ const FETCH_TIMEOUT_MS = 20_000;
 
 // ── OTX (AlienVault) ─────────────────────────────────────────────────────
 
-export interface OtxPulse {
+interface OtxPulse {
   id: string;
   name: string;
   description: string;
@@ -159,7 +159,7 @@ export async function searchOtxPulses(query: string, apiKey?: string): Promise<O
 
 // ── ThreatFox ─────────────────────────────────────────────────────────────
 
-export interface ThreatfoxIoc {
+interface ThreatfoxIoc {
   ioc_type: string;
   ioc_value: string;
   malware: string;
@@ -262,7 +262,7 @@ export async function searchThreatfox(searchTerm: string): Promise<ThreatfoxSear
 
 // ── MalwareBazaar ─────────────────────────────────────────────────────────
 
-export interface MalwarebazaarSample {
+interface MalwarebazaarSample {
   sha256: string;
   md5: string;
   file_name: string;
@@ -365,7 +365,7 @@ export async function searchMalwarebazaar(query: string): Promise<MalwarebazaarS
 
 // ── ransomware.live ───────────────────────────────────────────────────────
 
-export interface RansomwareLiveGroup {
+interface RansomwareLiveGroup {
   name: string;
   description: string;
   onion_urls: string[];

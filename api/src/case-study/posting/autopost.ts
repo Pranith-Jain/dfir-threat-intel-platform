@@ -1,7 +1,7 @@
 import type { SocialSchedule, SocialContent } from '../types';
 import { AUTOPOST_PLATFORMS, type AutopostPlatform, type AutopostQueueItem } from '../storage/social-schedule';
 
-export interface AutopostPostResult {
+interface AutopostPostResult {
   ok: boolean;
   postUrl?: string;
   error?: string;
@@ -142,4 +142,3 @@ export async function runSocialAutopost(deps: AutopostDeps): Promise<AutopostRes
 
 /** Re-exported for callers wiring the cron (keeps the platform list one place). */
 export { AUTOPOST_PLATFORMS };
-export type { AutopostPlatform };

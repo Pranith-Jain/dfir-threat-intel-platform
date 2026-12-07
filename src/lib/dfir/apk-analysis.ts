@@ -32,7 +32,7 @@ export interface ApkAnalysis {
   suspicious: SuspiciousFinding[];
 }
 
-export interface SuspiciousFinding {
+interface SuspiciousFinding {
   rule: string;
   severity: 'critical' | 'high' | 'medium' | 'low';
   detail: string;

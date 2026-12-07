@@ -25,9 +25,9 @@ import type { D1Database } from '@cloudflare/workers-types';
 
 // ── Types ───────────────────────────────────────────────────────────────
 
-export type PassiveDnsQueryType = 'domain' | 'ip';
+type PassiveDnsQueryType = 'domain' | 'ip';
 
-export interface PassiveDnsRecord {
+interface PassiveDnsRecord {
   /** The query value (domain or IP). */
   query: string;
   /** The resolved value (IP for domain query, domain for IP query). */
@@ -62,7 +62,7 @@ export interface PassiveDnsResult {
   query_time_ms: number;
 }
 
-export interface InfrastructureMigration {
+interface InfrastructureMigration {
   /** The domain or IP that migrated. */
   indicator: string;
   /** From value. */
@@ -75,7 +75,7 @@ export interface InfrastructureMigration {
   confidence: number;
 }
 
-export interface FastFluxIndicator {
+interface FastFluxIndicator {
   /** Number of unique IPs observed for this domain. */
   unique_ips: number;
   /** Time window of observations (hours). */
@@ -849,7 +849,7 @@ export interface PhishingScanResult {
   scan_time_ms: number;
 }
 
-export interface PhishingDomain {
+interface PhishingDomain {
   domain: string;
   resolved_ip: string;
   first_seen: string;

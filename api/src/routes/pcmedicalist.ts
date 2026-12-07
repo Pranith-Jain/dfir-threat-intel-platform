@@ -237,7 +237,10 @@ pcmedicalistRouter.get('/pcmedicalist/digests/:date/analysis', async (c) => {
       analysis.ai_error = e instanceof Error ? e.message : String(e);
     }
     try {
-      trackEvent(c.env, 'digest_analysis', { blobs: ['pcm', analysis.ai ? 'ai' : 'deterministic'], doubles: [bullets.length] });
+      trackEvent(c.env, 'digest_analysis', {
+        blobs: ['pcm', analysis.ai ? 'ai' : 'deterministic'],
+        doubles: [bullets.length],
+      });
     } catch {
       /* analytics best-effort */
     }
@@ -258,7 +261,7 @@ async function latestPcmDate(c: Context<{ Bindings: Env }>): Promise<string | nu
 }
 
 /** Filter a full upstream feed array against the canonical item schema. */
-export function searchPcmFeed(
+function searchPcmFeed(
   items: Array<Record<string, unknown>>,
   opts: { layer?: number; keyword?: string; cve?: string; limit?: number }
 ): PcmItem[] {

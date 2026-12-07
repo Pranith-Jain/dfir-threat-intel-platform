@@ -542,7 +542,7 @@ async function queryProjectDiscoveryDomain(domain: string): Promise<BreachDomain
  *   publishes a number directly, so this is a local heuristic, NOT
  *   a vendor-published metric. Documented in `deriveVerificationScore`.
  */
-export interface EmailVerification {
+interface EmailVerification {
   status: 'deliverable' | 'undeliverable' | 'risky' | 'unknown';
   /** 0-100 confidence derived from the booleans (see `deriveVerificationScore`). */
   score: number;

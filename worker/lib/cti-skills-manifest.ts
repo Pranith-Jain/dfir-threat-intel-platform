@@ -142,13 +142,3 @@ export function pickCtiSkillForQuery(idx: CtiIndex, query: string, queryType: st
   }
   return best?.skill ?? null;
 }
-
-export function ctiCacheStats() {
-  return { indexLoaded: !!indexCache, skills: indexCache?.skills.length ?? 0, bodyCacheSize: bodyCache.size };
-}
-
-export function _resetCtiCacheForTests(): void {
-  indexCache = null;
-  indexCacheAt = 0;
-  bodyCache.clear();
-}

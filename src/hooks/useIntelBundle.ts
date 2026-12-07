@@ -15,10 +15,10 @@ import { errMessage } from '../lib/log';
  *     should render the original (pre-card) row as fallback.
  */
 
-export type IocType = 'ipv4' | 'ipv6' | 'domain' | 'url' | 'hash' | 'email' | 'unknown';
+type IocType = 'ipv4' | 'ipv6' | 'domain' | 'url' | 'hash' | 'email' | 'unknown';
 export type IocVerdict = 'malicious' | 'suspicious' | 'clean' | 'unknown';
 
-export interface IntelViewProviderScore {
+interface IntelViewProviderScore {
   source: string;
   score: number;
   verdict: IocVerdict;

@@ -48,7 +48,7 @@ async function getSecret(secret: string): Promise<CryptoKey> {
   return key;
 }
 
-export interface InternalTokenPayload {
+interface InternalTokenPayload {
   /** Caller identity — e.g. 'investigator-do', 'report-builder-do'. */
   caller: string;
   /** Unix-ms expiry timestamp. */

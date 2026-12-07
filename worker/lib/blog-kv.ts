@@ -20,7 +20,7 @@ export interface BlogKvEnv {
   CASE_STUDIES?: KVNamespace;
 }
 
-export const BLOG_POST_SHADOW_TTL = 60; // 60s — short so deletes reflect fast
+const BLOG_POST_SHADOW_TTL = 60; // 60s — short so deletes reflect fast
 
 function blogPostShadowReq(slug: string): Request {
   return new Request(`https://og-blog-post-shadow.internal/v1/${encodeURIComponent(slug)}`);

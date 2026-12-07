@@ -16,10 +16,9 @@
  *   `Range: start-end`  — HTTP Range header
  */
 
-export type PgScalarOp = 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like' | 'ilike' | 'is' | 'in';
-export type PgArrayOp = 'cs' | 'cd';
-export type PgFilterOp = PgScalarOp | PgArrayOp;
-export type PgLogicalOp = 'and' | 'or' | 'not';
+type PgScalarOp = 'eq' | 'neq' | 'gt' | 'gte' | 'lt' | 'lte' | 'like' | 'ilike' | 'is' | 'in';
+type PgArrayOp = 'cs' | 'cd';
+type PgFilterOp = PgScalarOp | PgArrayOp;
 
 export interface PgFilter {
   column: string;

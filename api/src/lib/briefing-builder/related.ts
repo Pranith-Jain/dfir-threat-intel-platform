@@ -24,7 +24,7 @@ import type { Briefing, BriefingType, RelatedBriefingRef, Severity } from './typ
  */
 
 /** Keyword vocabulary for the summary-overlap fallback (upstream MATCH_KEYWORDS, CTI-adapted). */
-export const RELATED_KEYWORDS = [
+const RELATED_KEYWORDS = [
   'phishing',
   'malware',
   'ransomware',

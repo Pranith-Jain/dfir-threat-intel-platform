@@ -4,7 +4,7 @@ import { isOsintProject, type OsintProject } from './osint-schema';
 export const STORE_KEY = 'dfir-osint-mapper:v1';
 const MAX_RECENTS = 5;
 
-export interface RecentEntry {
+interface RecentEntry {
   name: string;
   updatedAt: number;
   project: OsintProject;

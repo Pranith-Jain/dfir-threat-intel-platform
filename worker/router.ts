@@ -14,8 +14,6 @@ import type { Surface } from './surface';
  * files are served and OG-rewritten.
  */
 
-export { PRERENDERED_ROUTES };
-
 /**
  * Dynamic route patterns that should fall back to a parent page's
  * prerendered HTML. The client-side React Router handles the dynamic

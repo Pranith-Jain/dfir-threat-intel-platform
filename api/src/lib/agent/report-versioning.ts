@@ -104,7 +104,7 @@ export function getVersionDiff(vr: VersionedReport, from: number, to: number): V
   };
 }
 
-export interface DiffLine {
+interface DiffLine {
   type: 'added' | 'removed' | 'unchanged';
   line: number;
   content: string;

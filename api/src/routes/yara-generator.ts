@@ -30,8 +30,7 @@ import { badRequest, internalError } from '../lib/api-error';
  * POST /api/v1/rules/validate
  */
 
-export type RuleType =
-  'yara' | 'sigma' | 'kql' | 'splunk' | 'lucene' | 'eql' | 'snort' | 'powershell' | 'dlp' | 'supplychain';
+type RuleType = 'yara' | 'sigma' | 'kql' | 'splunk' | 'lucene' | 'eql' | 'snort' | 'powershell' | 'dlp' | 'supplychain';
 
 const MAX_STRINGS = 50;
 const MAX_DESCRIPTION_LENGTH = 5000;

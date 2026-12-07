@@ -62,7 +62,7 @@ export interface RiskInput {
   advisoryCount?: number;
 }
 
-export interface RiskComponent {
+interface RiskComponent {
   key: string;
   /** Points this component contributed, before weighting. */
   points: number;

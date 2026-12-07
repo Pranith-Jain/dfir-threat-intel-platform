@@ -18,7 +18,7 @@ import type { D1Database } from '@cloudflare/workers-types';
 
 // ── Types ───────────────────────────────────────────────────────────────
 
-export interface TemporalIoc {
+interface TemporalIoc {
   indicator: string;
   type: string;
   timeline: Array<{
@@ -55,7 +55,7 @@ export interface Campaign {
   };
 }
 
-export interface ThreatVelocity {
+interface ThreatVelocity {
   period: string; // '1h', '24h', '7d', '30d'
   new_indicators: number;
   unique_types: Record<string, number>;
@@ -63,31 +63,28 @@ export interface ThreatVelocity {
   acceleration: number; // Rate of change
 }
 
-export interface KillChainPhase {
-  phase: string;
-  description: string;
-  indicators: string[];
-  confidence: number;
-  timestamp: string;
-}
-
 // ── Temporal Analysis Functions ──────────────────────────────────────────
 
 /**
  * Build a timeline for a specific IOC.
  */
-export async function buildIocTimeline(db: D1Database, indicator: string): Promise<TemporalIoc | null> {
-  const row = await db.prepare('SELECT indicator, indicator_type, first_seen, last_seen, peak_score, current_score, observation_count, sources_seen, last_sources, decay_rate, tags, created_at, updated_at FROM ioc_lifecycle WHERE indicator = ?').bind(indicator).first<{
-    indicator: string;
-    indicator_type: string;
-    first_seen: string;
-    last_seen: string;
-    peak_score: number;
-    current_score: number;
-    observation_count: number;
-    sources_seen: string;
-    decay_rate: number;
-  }>();
+async function buildIocTimeline(db: D1Database, indicator: string): Promise<TemporalIoc | null> {
+  const row = await db
+    .prepare(
+      'SELECT indicator, indicator_type, first_seen, last_seen, peak_score, current_score, observation_count, sources_seen, last_sources, decay_rate, tags, created_at, updated_at FROM ioc_lifecycle WHERE indicator = ?'
+    )
+    .bind(indicator)
+    .first<{
+      indicator: string;
+      indicator_type: string;
+      first_seen: string;
+      last_seen: string;
+      peak_score: number;
+      current_score: number;
+      observation_count: number;
+      sources_seen: string;
+      decay_rate: number;
+    }>();
 
   if (!row) return null;
 
@@ -172,7 +169,7 @@ export async function buildIocTimeline(db: D1Database, indicator: string): Promi
 /**
  * Detect campaigns — clusters of IOCs that appear together in time.
  */
-export async function detectCampaigns(
+async function detectCampaigns(
   db: D1Database,
   windowHours: number = 24,
   minIndicators: number = 3
@@ -315,10 +312,7 @@ function detectKillChainPhases(
 /**
  * Calculate threat velocity — how fast threats are emerging.
  */
-export async function calculateThreatVelocity(
-  db: D1Database,
-  period: '1h' | '24h' | '7d' | '30d'
-): Promise<ThreatVelocity> {
+async function calculateThreatVelocity(db: D1Database, period: '1h' | '24h' | '7d' | '30d'): Promise<ThreatVelocity> {
   const periodMap = {
     '1h': '1 hour',
     '24h': '24 hours',
@@ -396,7 +390,7 @@ export async function calculateThreatVelocity(
 /**
  * Predict when an IOC will become dormant based on historical patterns.
  */
-export async function predictIocDormancy(
+async function predictIocDormancy(
   db: D1Database,
   indicator: string
 ): Promise<{
@@ -406,16 +400,21 @@ export async function predictIocDormancy(
   confidence: number;
   factors: string[];
 } | null> {
-  const row = await db.prepare('SELECT indicator, indicator_type, first_seen, last_seen, peak_score, current_score, observation_count, sources_seen, last_sources, decay_rate, tags, created_at, updated_at FROM ioc_lifecycle WHERE indicator = ?').bind(indicator).first<{
-    indicator: string;
-    indicator_type: string;
-    first_seen: string;
-    last_seen: string;
-    peak_score: number;
-    current_score: number;
-    observation_count: number;
-    decay_rate: number;
-  }>();
+  const row = await db
+    .prepare(
+      'SELECT indicator, indicator_type, first_seen, last_seen, peak_score, current_score, observation_count, sources_seen, last_sources, decay_rate, tags, created_at, updated_at FROM ioc_lifecycle WHERE indicator = ?'
+    )
+    .bind(indicator)
+    .first<{
+      indicator: string;
+      indicator_type: string;
+      first_seen: string;
+      last_seen: string;
+      peak_score: number;
+      current_score: number;
+      observation_count: number;
+      decay_rate: number;
+    }>();
 
   if (!row) return null;
 

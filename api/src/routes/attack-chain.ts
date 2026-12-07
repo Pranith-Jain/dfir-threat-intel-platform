@@ -153,7 +153,7 @@ interface AttackChain {
 /**
  * Reconstruct attack chain from a set of IOCs.
  */
-export async function reconstructAttackChain(
+async function reconstructAttackChain(
   db: D1Database,
   indicators: string[],
   context?: {

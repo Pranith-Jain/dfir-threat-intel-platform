@@ -44,7 +44,7 @@ export interface TopicClaim {
  * dates — all of which sit in `evidence` — while a CVE block would be
  * nothing but an apology.
  */
-export function mineStructuredClaims(evidence: Record<string, unknown>): TopicClaim[] {
+function mineStructuredClaims(evidence: Record<string, unknown>): TopicClaim[] {
   const out: TopicClaim[] = [];
   const str = (v: unknown): string | null => {
     const s = typeof v === 'string' ? v.trim() : typeof v === 'number' && Number.isFinite(v) ? String(v) : '';

@@ -41,7 +41,7 @@ export interface TierPolicy {
 }
 
 /** Default policy template - editable in localStorage by the user. */
-export const DEFAULT_POLICIES: Record<Tier, TierPolicy> = {
+const DEFAULT_POLICIES: Record<Tier, TierPolicy> = {
   public: {
     tier: 'public',
     description:

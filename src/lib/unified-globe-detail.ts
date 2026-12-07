@@ -13,7 +13,7 @@
 
 import type { UnifiedEvent, UnifiedFact } from './unified-globe';
 
-export type DetailSignalKind = 'breach' | 'ransomware' | 'cve' | 'trending' | 'patch' | 'context';
+type DetailSignalKind = 'breach' | 'ransomware' | 'cve' | 'trending' | 'patch' | 'context';
 
 export interface DetailSignal {
   id: string;
@@ -39,7 +39,7 @@ export interface UnifiedDetail {
 
 /* ─── Structural inputs (factual fields only) ─────────────────────────── */
 
-export interface GhIncidentRow {
+interface GhIncidentRow {
   id: string;
   victim?: string;
   title?: string;
@@ -52,7 +52,7 @@ export interface GhIncidentRow {
   published?: string;
   url?: string;
 }
-export interface TcVictimRow {
+interface TcVictimRow {
   id: string;
   victim?: string;
   group?: string | null;
@@ -61,7 +61,7 @@ export interface TcVictimRow {
   pubDate?: string;
   link?: string;
 }
-export interface TrendingCveRow {
+interface TrendingCveRow {
   id: string;
   rank?: number;
   title?: string;
@@ -73,7 +73,7 @@ export interface TrendingCveRow {
   lastPostedAt?: string;
   url?: string;
 }
-export interface OffseqThreatRow {
+interface OffseqThreatRow {
   slug?: string;
   id?: string;
   title?: string;
@@ -87,7 +87,7 @@ export interface OffseqThreatRow {
   url?: string;
   source?: string;
 }
-export interface GhPatchRow {
+interface GhPatchRow {
   key: string;
   title?: string;
   vendor?: string | null;
@@ -102,7 +102,7 @@ export interface GhPatchRow {
   fix?: string;
   url?: string;
 }
-export interface CyberEventRow {
+interface CyberEventRow {
   id: string;
   title?: string;
   category?: string;
@@ -115,7 +115,7 @@ export interface CyberEventRow {
   cves?: string[];
   sources?: Array<{ name?: string; url?: string }>;
 }
-export interface PulseRow {
+interface PulseRow {
   id: string;
   kind?: string;
   title?: string;

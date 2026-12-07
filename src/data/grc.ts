@@ -35,14 +35,14 @@ export const FRAMEWORK_META: Record<FrameworkId, { label: string; short: string;
 
 export type CoverageStatus = 'unset' | 'covered' | 'partial' | 'gap' | 'na';
 
-export interface ControlMapping {
+interface ControlMapping {
   /** Cross-reference to another framework - frameworkId : controlId */
   to: string;
   /** Optional display label override. */
   label?: string;
 }
 
-export interface Control {
+interface Control {
   /** Stable id (used as storage key, e.g. "nist-csf:GV.OC-01"). */
   id: string;
   /** Short id shown in the UI (e.g. "GV.OC-01"). */
@@ -55,7 +55,7 @@ export interface Control {
   mappings?: ControlMapping[];
 }
 
-export interface Category {
+interface Category {
   id: string;
   shortId: string;
   title: string;

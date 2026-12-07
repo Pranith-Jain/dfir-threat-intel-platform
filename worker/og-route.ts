@@ -26,7 +26,7 @@ const OG_LIMIT = 60;
  * so a 20/min cap was 429ing a fraction of their fetches → "some links show
  * no image". Bypass the limiter for known crawler user-agents.
  */
-export const CRAWLER_UA_RE =
+const CRAWLER_UA_RE =
   /twitterbot|linkedinbot|facebookexternalhit|facebot|slackbot|discordbot|telegrambot|whatsapp|googlebot|bingbot|duckduckbot|pinterestbot|yandexbot/i;
 
 export function isSocialCrawler(request: Request): boolean {

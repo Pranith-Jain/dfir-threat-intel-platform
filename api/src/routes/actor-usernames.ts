@@ -74,13 +74,13 @@ const FORUMS: ForumDef[] = [
   { file: 'dead_forum_users_umbra.txt', forum: 'Umbra', dead: true },
 ];
 
-export interface UsernameMatch {
+interface UsernameMatch {
   username: string;
   forum_count: number;
   forums: { forum: string; dead: boolean }[];
 }
 
-export interface UsernameSearchResponse {
+interface UsernameSearchResponse {
   query: string;
   generated_at: string;
   total_matches: number;
@@ -90,7 +90,7 @@ export interface UsernameSearchResponse {
   warnings: string[];
 }
 
-export interface UsernameStatsResponse {
+interface UsernameStatsResponse {
   generated_at: string;
   total_usernames: number | null;
   sources: string[];

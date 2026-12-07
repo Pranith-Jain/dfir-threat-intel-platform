@@ -4,7 +4,7 @@
 export type SupportedKind = 'text' | 'html' | 'image' | 'pdf' | 'docx';
 
 /** How the text was obtained, for provenance. */
-export type ExtractMethod = 'inline' | 'ai-vision' | 'bridge';
+type ExtractMethod = 'inline' | 'ai-vision' | 'bridge';
 
 /** Uniform return shape from every parser + the dispatcher. */
 export interface ExtractResult {

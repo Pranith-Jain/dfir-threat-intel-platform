@@ -26,7 +26,7 @@ export interface RelatedWikiArticle {
  * sorted by match count descending so the most-relevant articles
  * appear first.
  */
-export const TOOL_WIKI_BACKLINKS: Map<string, RelatedWikiArticle[]> = (() => {
+const TOOL_WIKI_BACKLINKS: Map<string, RelatedWikiArticle[]> = (() => {
   const map = new Map<string, Map<string, { title: string; terms: Set<string> }>>();
 
   for (const article of wikiArticles) {

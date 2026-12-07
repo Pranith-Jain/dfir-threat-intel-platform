@@ -46,7 +46,7 @@ interface IocLifecycleRow {
   updated_at: string;
 }
 
-export interface IocLifecycle {
+interface IocLifecycle {
   indicator: string;
   indicator_type: string;
   first_seen: string;

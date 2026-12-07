@@ -14,7 +14,7 @@ const WS_CONNECT_LIMIT = 15;
 const WS_ALLOWED_ORIGINS_STATIC = new Set(['https://pranithjain.qzz.io']);
 
 /** Shared WebSocket origin guard. Returns true if the origin is allowed. */
-export function isWsOriginAllowed(request: Request, env: Env): boolean {
+function isWsOriginAllowed(request: Request, env: Env): boolean {
   const wsOrigin = request.headers.get('origin') ?? '';
   if (WS_ALLOWED_ORIGINS_STATIC.has(wsOrigin)) return true;
   if (env.SITE_URL && env.SITE_URL.replace(/\/$/, '') === wsOrigin) return true;

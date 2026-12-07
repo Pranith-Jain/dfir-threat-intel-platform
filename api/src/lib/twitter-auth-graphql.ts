@@ -205,7 +205,7 @@ export interface AuthCookies {
   bearer: string;
 }
 
-export interface AuthedTimelineItem {
+interface AuthedTimelineItem {
   id: string;
   url: string;
   text: string;
@@ -261,7 +261,7 @@ export class XAuthRateLimitedError extends Error {
 
 /** Pull cookies from env. Throws XAuthMissingError if not set — caller
  *  surfaces a clear "set these secrets" message to the user. */
-export function readAuthCookies(env: Env): AuthCookies {
+function readAuthCookies(env: Env): AuthCookies {
   const raw = env as unknown as Record<string, string | undefined>;
   const authToken = (raw.X_AUTH_TOKEN ?? '').trim();
   const ct0 = (raw.X_CT0 ?? '').trim();

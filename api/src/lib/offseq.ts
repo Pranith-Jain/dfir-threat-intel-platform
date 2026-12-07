@@ -39,7 +39,7 @@ const DEFAULT_MAX_PAGES = 3;
 const CACHE_TTL_SECONDS = 5 * 60;
 const FETCH_TIMEOUT_MS = 20_000;
 
-export function extractCveIds(...inputs: Array<string | null | undefined | string[]>): string[] {
+function extractCveIds(...inputs: Array<string | null | undefined | string[]>): string[] {
   const out = new Set<string>();
   const scan = (s: string) => {
     const direct = s.match(/CVE-\d{4}-\d+/gi);
@@ -80,7 +80,7 @@ function asStringArray(v: unknown): string[] {
   return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
 }
 
-export function mapOffseqThreat(raw: unknown): OffseqThreat | null {
+function mapOffseqThreat(raw: unknown): OffseqThreat | null {
   const r = asRecord(raw);
   if (!r) return null;
   const feed = asRecord(r.feed);
@@ -236,25 +236,4 @@ export async function fetchOffseqRecent(
     /* best-effort */
   }
   return result;
-}
-
-export async function fetchOffseqOverview(apiKey?: string): Promise<{
-  ok: boolean;
-  overview: Record<string, unknown> | null;
-  error?: string;
-}> {
-  const headers: Record<string, string> = { accept: 'application/json', 'user-agent': 'pranithjain-dfir/1.0' };
-  if (apiKey) headers['X-API-Key'] = apiKey;
-  try {
-    const res = await fetchResilient(
-      'https://radar.offseq.com/api/threats/stats/overview',
-      { headers, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) },
-      { attempts: 2, timeoutMs: FETCH_TIMEOUT_MS }
-    );
-    if (!res.ok) return { ok: false, overview: null, error: `HTTP ${res.status}` };
-    const body = (await res.json()) as Record<string, unknown>;
-    return { ok: true, overview: body };
-  } catch (err) {
-    return { ok: false, overview: null, error: err instanceof Error ? err.message : String(err) };
-  }
 }

@@ -70,7 +70,7 @@ export interface BriefingStats {
   ransomware_victims: number;
 }
 
-export interface BriefingIocDump {
+interface BriefingIocDump {
   /** Number of IOCs included in the txt dump. Uncapped by default; equals
    *  rawTotal unless capBriefingForStorage trimmed it to fit D1's 2 MB limit
    *  (see `truncated`). */
@@ -133,7 +133,7 @@ export interface KevDoc {
   vulnerabilities: KevEntry[];
 }
 
-export interface NvdCvssMetric {
+interface NvdCvssMetric {
   cvssData: { baseScore: number; baseSeverity?: string };
 }
 

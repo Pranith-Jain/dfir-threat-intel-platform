@@ -21,7 +21,7 @@
  * `/threatintel/writeups` page surfaces everything. Defaults to
  * `firehose` (treated as the full ecosystem cut).
  */
-export type SourceTier = 'signal' | 'firehose';
+type SourceTier = 'signal' | 'firehose';
 
 type WriteupSourceFields = { tier?: SourceTier };
 

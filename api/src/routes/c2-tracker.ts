@@ -27,7 +27,7 @@ const TWEETFEED_WEEK = 'https://raw.githubusercontent.com/0xDanielLopez/TweetFee
 const CACHE_TTL = 1800;
 const FETCH_TIMEOUT = 12_000;
 
-export interface C2Entry {
+interface C2Entry {
   ip: string;
   framework: string;
   first_seen: string;
@@ -37,7 +37,7 @@ export interface C2Entry {
   port?: number;
 }
 
-export interface C2Response {
+interface C2Response {
   generated_at: string;
   count: number;
   sources: { id: string; name: string; count: number }[];

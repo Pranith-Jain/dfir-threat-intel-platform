@@ -20,15 +20,13 @@
  * caller asks for live data.
  */
 
-export type PromptIntelMaturity = 'active' | 'experimental' | 'deprecated' | 'unknown';
-
-export interface PromptIntelFramework {
+interface PromptIntelFramework {
   name: string;
   version: string | null;
   url: string | null;
 }
 
-export interface PromptIntelMapping {
+interface PromptIntelMapping {
   framework: string;
   ref: string;
   name: string;
@@ -46,7 +44,7 @@ export interface PromptIntelMappingRow {
   relationship: string;
 }
 
-export interface PromptIntelDomain {
+interface PromptIntelDomain {
   id: string;
   name: string;
   description: string;
@@ -352,9 +350,6 @@ export function translateAcrossFrameworks(
 }
 
 /** Framework names present in the mirror, deduped, with their upstream version. */
-export function promptIntelFrameworkNames(index: PromptIntelIndex): string[] {
-  return index.frameworks.map((f) => f.name);
-}
 
 export function promptIntelCacheStats(): {
   indexLoaded: boolean;

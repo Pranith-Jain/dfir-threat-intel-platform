@@ -9,7 +9,7 @@
  * and a difficulty ladder derived from completed courses.
  */
 
-export type RecommendDifficulty = 'beginner' | 'intermediate' | 'advanced';
+type RecommendDifficulty = 'beginner' | 'intermediate' | 'advanced';
 
 /** Structural minimum a course needs to be scored. Both the worker slim
  *  rows and the SPA rows satisfy this, so callers keep their own types. */

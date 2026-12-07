@@ -15,7 +15,7 @@
  */
 import { errMessage } from '../log';
 
-export type RuleKind = 'yara' | 'sigma' | 'unknown';
+type RuleKind = 'yara' | 'sigma' | 'unknown';
 
 export interface RuleStringMatch {
   /** Display name for the matched string ($a, keyword[2], etc.). */
@@ -28,7 +28,7 @@ export interface RuleStringMatch {
   kind: 'yara_string' | 'yara_hex' | 'yara_regex' | 'sigma_keyword';
 }
 
-export interface ParsedRule {
+interface ParsedRule {
   kind: RuleKind;
   /** Rule name (best-effort from `rule X` or `title:`). */
   name: string;
@@ -42,7 +42,7 @@ export interface ParsedRule {
   warnings: string[];
 }
 
-export function detectKind(rule: string): RuleKind {
+function detectKind(rule: string): RuleKind {
   const trimmed = rule.trim();
   if (/^\s*rule\s+\w+/i.test(trimmed) && /\bcondition\s*:/i.test(trimmed)) return 'yara';
   if (/^\s*(title|logsource|detection)\s*:/im.test(trimmed)) return 'sigma';
@@ -122,7 +122,7 @@ function hexPatternToRegex(hex: string): RegExp {
   return new RegExp(re);
 }
 
-export function parseYaraRule(rule: string): ParsedRule {
+function parseYaraRule(rule: string): ParsedRule {
   const warnings: string[] = [];
   const meta: Array<{ k: string; v: string }> = [];
   const needles: ParsedRule['needles'] = [];
@@ -280,7 +280,7 @@ function parseSigmaDetection(detectionBody: string): SigmaLeaf[] {
   return leaves;
 }
 
-export function parseSigmaRule(rule: string): ParsedRule {
+function parseSigmaRule(rule: string): ParsedRule {
   const warnings: string[] = [];
   const meta: Array<{ k: string; v: string }> = [];
   const needles: ParsedRule['needles'] = [];
@@ -345,7 +345,7 @@ export function parseSigmaRule(rule: string): ParsedRule {
   return { kind: 'sigma', name, condition, needles, meta, warnings };
 }
 
-export function parseRule(raw: string): ParsedRule {
+function parseRule(raw: string): ParsedRule {
   const k = detectKind(raw);
   if (k === 'yara') return parseYaraRule(raw);
   if (k === 'sigma') return parseSigmaRule(raw);

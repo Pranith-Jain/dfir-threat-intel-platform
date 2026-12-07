@@ -32,7 +32,7 @@ export function saveAlertSettings(s: AlertSettings) {
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
 }
 
-export const DEFAULT_SETTINGS: AlertSettings = {
+const DEFAULT_SETTINGS: AlertSettings = {
   enabled: false,
   threshold: 0.6,
   webhookUrl: '',
@@ -51,7 +51,7 @@ export async function requestNotificationPermission(): Promise<boolean> {
 }
 
 /** Send browser desktop notification */
-export function sendBrowserNotification(title: string, body: string, url?: string) {
+function sendBrowserNotification(title: string, body: string, url?: string) {
   if (Notification.permission !== 'granted') return;
   const n = new Notification(title, { body, icon: '/favicon.ico', tag: 'tam-alert' });
   if (url)
@@ -63,7 +63,7 @@ export function sendBrowserNotification(title: string, body: string, url?: strin
 }
 
 /** POST to webhook (Slack, Discord, or generic) */
-export async function sendWebhook(
+async function sendWebhook(
   webhookUrl: string,
   detections: { title: string; url: string; confidence: number; apt_groups: string[] }[]
 ) {
@@ -89,7 +89,7 @@ export async function sendWebhook(
 }
 
 /** Generate mailto: link for email alerts */
-export function openEmailAlert(
+function openEmailAlert(
   settings: AlertSettings,
   detections: { title: string; url: string; confidence: number; apt_groups: string[] }[]
 ) {

@@ -4,7 +4,7 @@ import { logError } from '../lib/logger';
 import { badRequest, internalError } from '../lib/api-error';
 import { requireAdmin } from '../lib/admin-auth';
 import type { TelegramFeedItem } from './telegram-feed';
-import { fetchHtml, fetchTelegramFeed, parseChannelHtml } from './telegram-feed';
+import { fetchHtml, parseChannelHtml } from './telegram-feed';
 import { getThreatDb } from '../lib/do-database';
 
 /**
@@ -164,7 +164,7 @@ const IOC_KEYWORDS = [
 
 // ─── scanning logic ──────────────────────────────────────────────────────────
 
-export function scanMessageForLeaks(msg: TelegramFeedItem): LeakScanResult | null {
+function scanMessageForLeaks(msg: TelegramFeedItem): LeakScanResult | null {
   const text = msg.text;
   if (!text || text.length < 10) return null;
 
@@ -296,7 +296,7 @@ export function scanMessageForLeaks(msg: TelegramFeedItem): LeakScanResult | nul
   };
 }
 
-export function extractChannelLinks(text: string): string[] {
+function extractChannelLinks(text: string): string[] {
   const handles: Set<string> = new Set();
   let m: RegExpExecArray | null;
 
@@ -320,7 +320,7 @@ function extractJoinLinks(text: string): string[] {
 
 // ─── D1 operations ───────────────────────────────────────────────────────────
 
-export async function ensureWatchedChannel(db: D1Database, handle: string, category?: string): Promise<void> {
+async function ensureWatchedChannel(db: D1Database, handle: string, category?: string): Promise<void> {
   const existing = await db
     .prepare('SELECT handle FROM telegram_watched_channels WHERE handle = ?')
     .bind(handle)
@@ -895,27 +895,6 @@ export async function cleanupLeakEntries(db: D1Database, maxAgeDays = 30): Promi
 }
 
 // ─── manual trigger (one-time diagnostic, will be removed) ──────────────────
-
-export async function telegramLeakScanTriggerHandler(c: Context<{ Bindings: Env }>): Promise<Response> {
-  const db = getThreatDb(c.env);
-  const kv = c.env.KV_CACHE;
-  if (!db) return internalError(c, 'D1 not configured');
-
-  try {
-    const feed = await fetchTelegramFeed(kv, c.env);
-    if (!feed?.items?.length) return c.json({ error: 'no feed items', feed_items: 0 });
-    const result = await runTelegramLeakScanner(db, feed.items);
-    return c.json({
-      ok: true,
-      feed_items: feed.items.length,
-      leaks_found: result.leaks_found,
-      channels_discovered: result.channels_discovered,
-    });
-  } catch (e) {
-    logError('telegramLeakScanTriggerHandler failed', e);
-    return internalError(c, e instanceof Error ? e.message : String(e));
-  }
-}
 
 // ─── Telegram Leak Geo ──────────────────────────────────────────────────────
 

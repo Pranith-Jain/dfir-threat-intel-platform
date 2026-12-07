@@ -11,7 +11,7 @@
  * indicator shards are keyed by IOC type.
  */
 
-export interface AadCounts {
+interface AadCounts {
   kqlHunts: number;
   analytics: number;
   sigma: number;
@@ -44,7 +44,7 @@ export interface AadIndicator {
   type?: string;
 }
 
-export interface AadTechnique {
+interface AadTechnique {
   id: string;
   score: number;
   comment: string;
@@ -59,7 +59,7 @@ export interface AadFrameworkBody extends AadFrameworkSlim {
   license: string;
 }
 
-export interface AadSharedRule {
+interface AadSharedRule {
   path: string;
   kind: string;
   name: string;
@@ -87,7 +87,7 @@ export interface AadIndex {
   };
 }
 
-export interface AadIndicatorShard {
+interface AadIndicatorShard {
   type: string;
   count: number;
   items: AadIndicator[];

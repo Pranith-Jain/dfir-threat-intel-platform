@@ -41,7 +41,7 @@ function parseLimit(s: string | undefined): number {
   return Math.min(Math.floor(n), MAX_LIMIT);
 }
 
-export interface BreachCoverageResponse {
+interface BreachCoverageResponse {
   generated_at: string;
   topic: CoverageTopic;
   query?: string;

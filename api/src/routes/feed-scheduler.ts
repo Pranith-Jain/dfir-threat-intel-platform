@@ -121,9 +121,6 @@ async function saveJobs(db: D1Database, jobs: FeedJob[]): Promise<void> {
   await writeJobsCache(jobs);
 }
 
-export type { FeedJob, FeedRunHistory };
-export { listJobs, saveJobs };
-
 /**
  * Read run history for a specific job from D1.
  */

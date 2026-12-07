@@ -32,7 +32,7 @@ import type { SubrequestBudget } from './subrequest-budget';
 
 // ── Corpus signals ───────────────────────────────────────────────────────
 
-export interface TrendSignal {
+interface TrendSignal {
   kind: 'new-kev' | 'epss-spike' | 'writeup';
   /** Short machine label for the stable key. */
   key: string;

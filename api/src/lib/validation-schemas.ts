@@ -60,14 +60,6 @@ const urlPattern = z
   .max(2048, 'URL too long')
   .refine((s) => /^https?:\/\//i.test(s), 'URL must start with http:// or https://');
 
-/** ASN number. */
-const asnPattern = z
-  .string()
-  .min(1, 'ASN is required')
-  .max(20, 'ASN too long')
-  .transform((s) => s.replace(/^AS/i, '').trim())
-  .refine((s) => /^\d+$/.test(s), 'invalid ASN format');
-
 /** Limit parameter with default. */
 const limitParam = (def: number, max: number) =>
   z
@@ -137,10 +129,6 @@ export const ipGeoSchema = z.object({
 
 // ── ASN Lookup ───────────────────────────────────────────────────
 
-export const asnLookupSchema = z.object({
-  asn: asnPattern,
-});
-
 // ── CVE Lookup ───────────────────────────────────────────────────
 
 export const cveLookupSchema = z
@@ -171,26 +159,9 @@ export const searchSchema = z.object({
   q: searchQueryPattern,
 });
 
-export const searchWithLimitSchema = z.object({
-  q: searchQueryPattern,
-  limit: limitParam(20, 200),
-});
-
 // ── Breach Check ─────────────────────────────────────────────────
 
-export const breachEmailSchema = z.object({
-  email: z.string().email('invalid email format').max(254, 'email too long'),
-});
-
-export const breachDomainSchema = z.object({
-  domain: domainPattern,
-});
-
 // ── URL Analysis ─────────────────────────────────────────────────
-
-export const urlAnalysisSchema = z.object({
-  url: urlPattern,
-});
 
 // ── Wayback Machine ──────────────────────────────────────────────
 
@@ -228,15 +199,6 @@ export const ctCertsSchema = z.object({
 
 // ── Feed Endpoints ───────────────────────────────────────────────
 
-export const feedWithLimitSchema = z.object({
-  limit: limitParam(50, 500),
-});
-
-export const feedWithSearchSchema = z.object({
-  q: searchQueryPattern.optional(),
-  limit: limitParam(50, 500),
-});
-
 // ── IOC Lifecycle ────────────────────────────────────────────────
 
 export const iocLifecycleSchema = z.object({
@@ -271,10 +233,6 @@ export const unifiedSearchSchema = z.object({
 });
 
 // ── Threat Hunt ──────────────────────────────────────────────────
-
-export const threatHuntSchema = z.object({
-  q: searchQueryPattern,
-});
 
 // ── RAG Query ────────────────────────────────────────────────────
 
@@ -592,13 +550,6 @@ export const watchUpdateSchema = watchCreateSchema.partial();
 
 // ── External Resources (user data) ──────────────────────────────
 
-export const externalResourceCreateSchema = z.object({
-  url: urlPattern,
-  title: z.string().min(1).max(200),
-  description: z.string().max(2000).optional(),
-  tags: z.array(z.string().max(50)).max(20).optional(),
-});
-
 // ── Campaigns (user data) ───────────────────────────────────────
 
 // Handler (campaigns.ts saveCampaignHandler) requires a `campaign` object with
@@ -882,8 +833,6 @@ export const adminApiKeyCreateSchema = z.object({
 
 // ── Dashboard Watchlist (alt name) ──────────────────────────────
 
-export { watchlistUpdateSchema as dashboardWatchlistSchema };
-
 // ── Raw-Text Body Endpoints (phishing, cti, report, stealer) ──
 //
 // These four routes accept non-JSON request bodies — email RFC 822
@@ -923,13 +872,6 @@ export const stixBundleTextSchema = z
  * would balloon the schema and reject valid bundles the parser handles
  * gracefully); we only check the top-level shape the parser relies on.
  */
-export const stixBundleObjectSchema = z
-  .object({
-    type: z.literal('bundle'),
-    id: z.string().optional(),
-    objects: z.array(z.record(z.string(), z.unknown())).max(100_000, 'bundle has too many objects'),
-  })
-  .passthrough();
 
 /**
  * Threat report parser. Accepts either inline `text` or a `url` to

@@ -15,14 +15,14 @@
 
 // ---- Types ----------------------------------------------------------------
 
-export interface StixIdentity {
+interface StixIdentity {
   id: string;
   name: string;
   identity_class?: string;
   description?: string;
 }
 
-export interface StixActor {
+interface StixActor {
   id: string;
   name: string;
   aliases: string[];
@@ -41,7 +41,7 @@ export interface StixActor {
   x_sectors?: string[];
 }
 
-export interface StixMalware {
+interface StixMalware {
   id: string;
   name: string;
   aliases: string[];
@@ -54,7 +54,7 @@ export interface StixMalware {
   kill_chain_phases?: Array<{ kill_chain_name: string; phase_name: string }>;
 }
 
-export interface StixCampaign {
+interface StixCampaign {
   id: string;
   name: string;
   description?: string;
@@ -64,7 +64,7 @@ export interface StixCampaign {
   actor_id?: string;
 }
 
-export interface StixAttackPattern {
+interface StixAttackPattern {
   id: string;
   name: string;
   description?: string;
@@ -95,7 +95,7 @@ export interface StixIndicator {
   x_provider_verdict?: string;
 }
 
-export interface StixVulnerability {
+interface StixVulnerability {
   id: string;
   name: string;
   description?: string;
@@ -116,7 +116,7 @@ export interface StixVulnerability {
   created_by_ref?: string;
 }
 
-export interface StixReport {
+interface StixReport {
   id: string;
   name: string;
   description?: string;
@@ -139,7 +139,7 @@ export interface StixReport {
   object_marking_refs?: string[];
 }
 
-export interface StixTool {
+interface StixTool {
   id: string;
   name: string;
   description?: string;
@@ -149,7 +149,7 @@ export interface StixTool {
   mitre_id?: string;
 }
 
-export interface StixCourseOfAction {
+interface StixCourseOfAction {
   id: string;
   name: string;
   description?: string;
@@ -160,7 +160,7 @@ export interface StixCourseOfAction {
   }>;
 }
 
-export interface StixInfrastructure {
+interface StixInfrastructure {
   id: string;
   name: string;
   description?: string;
@@ -168,7 +168,7 @@ export interface StixInfrastructure {
   kill_chain_phases?: Array<{ kill_chain_name: string; phase_name: string }>;
 }
 
-export interface StixLocation {
+interface StixLocation {
   id: string;
   name: string;
   description?: string;
@@ -178,7 +178,7 @@ export interface StixLocation {
   region?: string;
 }
 
-export interface StixNote {
+interface StixNote {
   id: string;
   abstract?: string;
   content?: string;
@@ -186,7 +186,7 @@ export interface StixNote {
   authors?: string[];
 }
 
-export interface StixOpinion {
+interface StixOpinion {
   id: string;
   explanation?: string;
   opinion?: string;
@@ -194,7 +194,7 @@ export interface StixOpinion {
   authors?: string[];
 }
 
-export interface StixObservedData {
+interface StixObservedData {
   id: string;
   first_observed?: string;
   last_observed?: string;
@@ -202,7 +202,7 @@ export interface StixObservedData {
   object_refs?: string[];
 }
 
-export interface StixMalwareAnalysis {
+interface StixMalwareAnalysis {
   id: string;
   product?: string;
   version?: string;
@@ -210,14 +210,14 @@ export interface StixMalwareAnalysis {
   malware_ref?: string;
 }
 
-export interface StixMarkingDefinition {
+interface StixMarkingDefinition {
   id: string;
   definition_type?: string;
   definition?: Record<string, unknown>;
   name?: string;
 }
 
-export interface StixRelationship {
+interface StixRelationship {
   id: string;
   source_ref: string;
   target_ref: string;
@@ -226,7 +226,7 @@ export interface StixRelationship {
   created?: string;
 }
 
-export interface StixSighting {
+interface StixSighting {
   id: string;
   sighting_of_ref: string;
   where_sighted_refs?: string[];

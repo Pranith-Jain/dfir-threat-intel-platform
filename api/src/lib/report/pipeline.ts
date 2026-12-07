@@ -9,7 +9,7 @@ import { rankEvidence, type RankedItem } from './ranker';
 import { writeReport, type WriteDeps, type WriteOutput } from './writer';
 import { assembleReport } from './assemble';
 
-export type Phase = 'resolve' | 'plan' | 'gather' | 'validate' | 'rank' | 'write' | 'assemble' | 'done' | 'error';
+type Phase = 'resolve' | 'plan' | 'gather' | 'validate' | 'rank' | 'write' | 'assemble' | 'done' | 'error';
 
 export interface ReportState {
   id: string;

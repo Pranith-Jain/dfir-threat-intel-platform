@@ -14,9 +14,9 @@
  *   log('error', 'social-post', { slug, error: err.message, stack: err.stack });
  */
 
-export type LogLevel = 'info' | 'warn' | 'error';
+type LogLevel = 'info' | 'warn' | 'error';
 
-export function log(level: LogLevel, job: string, extra?: Record<string, unknown>): void {
+function log(level: LogLevel, job: string, extra?: Record<string, unknown>): void {
   const entry: Record<string, unknown> = {
     ts: new Date().toISOString(),
     level,
@@ -43,8 +43,3 @@ export function logError(job: string, error: unknown, extra?: Record<string, unk
 }
 
 /** Wrapper that standardises `.catch` handler logging. */
-export function catchLog(job: string, extra?: Record<string, unknown>) {
-  return (error: unknown) => {
-    logError(job, error, extra);
-  };
-}

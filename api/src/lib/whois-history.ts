@@ -19,7 +19,7 @@ import type { RdapResult } from './rdap';
 
 // ── Types ────────────────────────────────────────────────────────
 
-export interface WhoisSnapshot {
+interface WhoisSnapshot {
   id: number;
   domain: string;
   registrar?: string;
@@ -37,7 +37,7 @@ export interface WhoisSnapshot {
   snapshot_at: string;
 }
 
-export interface WhoisChange {
+interface WhoisChange {
   id: number;
   domain: string;
   change_type: string;
@@ -59,7 +59,7 @@ export interface WhoisHistoryResult {
   last_seen: string;
 }
 
-export interface DomainPivot {
+interface DomainPivot {
   domain: string;
   match_reason: string;
   match_value: string;
@@ -200,9 +200,7 @@ export async function storeWhoisSnapshot(
 
   // Detect changes against the previous snapshot.
   const previous = await db
-    .prepare(
-      `SELECT * FROM whois_snapshots WHERE domain = ? AND id != ? ORDER BY snapshot_at DESC LIMIT 1`
-    )
+    .prepare(`SELECT * FROM whois_snapshots WHERE domain = ? AND id != ? ORDER BY snapshot_at DESC LIMIT 1`)
     .bind(lower, snapshotId)
     .first<WhoisSnapshot>();
 
@@ -313,16 +311,12 @@ export async function getWhoisHistory(db: D1Database, domain: string): Promise<W
   const lower = domain.toLowerCase().trim();
 
   const snapshots = await db
-    .prepare(
-      `SELECT * FROM whois_snapshots WHERE domain = ? ORDER BY snapshot_at DESC LIMIT 50`
-    )
+    .prepare(`SELECT * FROM whois_snapshots WHERE domain = ? ORDER BY snapshot_at DESC LIMIT 50`)
     .bind(lower)
     .all<WhoisSnapshot>();
 
   const changes = await db
-    .prepare(
-      `SELECT * FROM whois_changes WHERE domain = ? ORDER BY detected_at DESC LIMIT 100`
-    )
+    .prepare(`SELECT * FROM whois_changes WHERE domain = ? ORDER BY detected_at DESC LIMIT 100`)
     .bind(lower)
     .all<WhoisChange>();
 
@@ -331,8 +325,16 @@ export async function getWhoisHistory(db: D1Database, domain: string): Promise<W
 
   // Parse JSON fields
   for (const row of rows) {
-    try { row.nameservers = JSON.parse(row.nameservers as unknown as string); } catch { row.nameservers = []; }
-    try { row.status = JSON.parse(row.status as unknown as string); } catch { row.status = []; }
+    try {
+      row.nameservers = JSON.parse(row.nameservers as unknown as string);
+    } catch {
+      row.nameservers = [];
+    }
+    try {
+      row.status = JSON.parse(row.status as unknown as string);
+    } catch {
+      row.status = [];
+    }
   }
 
   const current = rows[0] ?? null;
@@ -370,9 +372,7 @@ export async function pivotDomains(
 
   // Get the latest snapshot for the target domain.
   const snapshot = await db
-    .prepare(
-      `SELECT * FROM whois_snapshots WHERE domain = ? ORDER BY snapshot_at DESC LIMIT 1`
-    )
+    .prepare(`SELECT * FROM whois_snapshots WHERE domain = ? ORDER BY snapshot_at DESC LIMIT 1`)
     .bind(lower)
     .first<WhoisSnapshot>();
 
@@ -391,7 +391,13 @@ export async function pivotDomains(
          ORDER BY d.last_seen DESC LIMIT 50`
       )
       .bind(snapshot.registrant_email.toLowerCase(), lower)
-      .all<{ domain: string; first_seen: string; last_seen: string; snapshot_count: number; current_registrar?: string }>();
+      .all<{
+        domain: string;
+        first_seen: string;
+        last_seen: string;
+        snapshot_count: number;
+        current_registrar?: string;
+      }>();
 
     for (const row of emailRows.results ?? []) {
       if (!seenDomains.has(row.domain)) {
@@ -420,7 +426,13 @@ export async function pivotDomains(
          ORDER BY d.last_seen DESC LIMIT 50`
       )
       .bind(snapshot.registrant_org.toLowerCase(), lower)
-      .all<{ domain: string; first_seen: string; last_seen: string; snapshot_count: number; current_registrar?: string }>();
+      .all<{
+        domain: string;
+        first_seen: string;
+        last_seen: string;
+        snapshot_count: number;
+        current_registrar?: string;
+      }>();
 
     for (const row of orgRows.results ?? []) {
       if (!seenDomains.has(row.domain)) {
@@ -441,9 +453,14 @@ export async function pivotDomains(
   // Pivot by nameservers
   if (pivotType === 'nameserver' || pivotType === 'all') {
     let nameservers: string[] = [];
-    try { nameservers = JSON.parse(snapshot.nameservers as unknown as string); } catch { nameservers = []; }
+    try {
+      nameservers = JSON.parse(snapshot.nameservers as unknown as string);
+    } catch {
+      nameservers = [];
+    }
 
-    for (const ns of nameservers.slice(0, 5)) { // Limit to top 5 NS to avoid query explosion
+    for (const ns of nameservers.slice(0, 5)) {
+      // Limit to top 5 NS to avoid query explosion
       const nsRows = await db
         .prepare(
           `SELECT d.domain, d.first_seen, d.last_seen
@@ -511,7 +528,10 @@ export async function pivotDomains(
 /**
  * Get WHOIS history statistics for a domain.
  */
-export async function getWhoisStats(db: D1Database, domain: string): Promise<{
+export async function getWhoisStats(
+  db: D1Database,
+  domain: string
+): Promise<{
   total_snapshots: number;
   total_changes: number;
   unique_registrars: number;
@@ -532,7 +552,13 @@ export async function getWhoisStats(db: D1Database, domain: string): Promise<{
        FROM whois_snapshots WHERE domain = ?`
     )
     .bind(lower)
-    .first<{ total_snapshots: number; unique_registrars: number; unique_registrants: number; first_seen: string; last_seen: string }>();
+    .first<{
+      total_snapshots: number;
+      unique_registrars: number;
+      unique_registrants: number;
+      first_seen: string;
+      last_seen: string;
+    }>();
 
   const changes = await db
     .prepare('SELECT COUNT(*) as n FROM whois_changes WHERE domain = ?')
@@ -544,9 +570,10 @@ export async function getWhoisStats(db: D1Database, domain: string): Promise<{
     .bind(lower)
     .first<{ n: number }>();
 
-  const historyDays = stats?.first_seen && stats?.last_seen
-    ? Math.ceil((new Date(stats.last_seen).getTime() - new Date(stats.first_seen).getTime()) / (1000 * 60 * 60 * 24))
-    : 0;
+  const historyDays =
+    stats?.first_seen && stats?.last_seen
+      ? Math.ceil((new Date(stats.last_seen).getTime() - new Date(stats.first_seen).getTime()) / (1000 * 60 * 60 * 24))
+      : 0;
 
   return {
     total_snapshots: stats?.total_snapshots ?? 0,

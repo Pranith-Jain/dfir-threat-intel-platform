@@ -85,25 +85,6 @@ export interface GlobalPulseResponse {
 
 export type Sev = PulseEvent['severity'];
 
-export interface TechLocation {
-  name: string;
-  lat: number;
-  lng: number;
-  type: 'datacenter' | 'ixp' | 'cloud_region' | 'tech_hq' | 'startup_hub';
-  operator?: string;
-  country: string;
-}
-
-export interface GeopoliticalLocation {
-  name: string;
-  lat: number;
-  lng: number;
-  type: 'conflict_zone' | 'sanctioned_country' | 'military_base' | 'nuclear_site' | 'disputed_territory';
-  description: string;
-  country: string;
-  severity: PulseEvent['severity'];
-}
-
 export interface XClaimsResponse {
   generated_at: string;
   handles: string[];

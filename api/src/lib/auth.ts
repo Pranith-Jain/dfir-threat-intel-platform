@@ -304,7 +304,7 @@ async function lookupKey(db: D1Database, hashed: string): Promise<AuthUser | nul
  * Best-effort: a failed delete leaves the entry to expire on its own TTL,
  * which is bounded and acceptable — the cross-colo story is the same TTL.
  */
-export async function invalidateAuthCache(hashed: string): Promise<void> {
+async function invalidateAuthCache(hashed: string): Promise<void> {
   const cache = authCacheApi();
   if (!cache) return;
   try {

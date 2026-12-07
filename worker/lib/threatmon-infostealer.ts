@@ -17,7 +17,7 @@
 
 import { errMessage } from './err';
 
-export interface InfostealerRecord {
+interface InfostealerRecord {
   id: number;
   domain: string;
   url: string;

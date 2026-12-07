@@ -67,7 +67,7 @@ function parseLimit(s: string | undefined): number {
   return Math.min(Math.floor(n), MAX_LIMIT);
 }
 
-export interface BreachForumStatusResponse {
+interface BreachForumStatusResponse {
   generated_at: string;
   since: string;
   limit: number;

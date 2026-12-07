@@ -83,7 +83,7 @@ const ADAPTERS: Record<ProviderId, ProviderAdapter> = {
 
 type Ctx = Context<{ Bindings: Env }>;
 
-export interface SampleScanMeta {
+interface SampleScanMeta {
   hash: string;
   hash_type: 'md5' | 'sha1' | 'sha256';
   filename?: string;
@@ -91,7 +91,7 @@ export interface SampleScanMeta {
   providers: ProviderId[];
 }
 
-export interface SampleScanDone {
+interface SampleScanDone {
   hash: string;
   hash_type: 'md5' | 'sha1' | 'sha256';
   filename?: string;

@@ -104,37 +104,6 @@ export interface Tool {
  */
 export type ToolGroup = 'core-dfir' | 'investigation' | 'intelligence' | 'recon' | 'specialized' | 'grc' | 'aisec';
 
-export const GROUP_META: Record<ToolGroup, { label: string; blurb: string }> = {
-  'core-dfir': {
-    label: 'Core DFIR',
-    blurb: 'Triage & analysis - IOC checks, malware triage, file analysis, artifact parsers.',
-  },
-  investigation: {
-    label: 'Investigation',
-    blurb: 'Infrastructure & identity - domain/network, assets, email security, vulnerabilities.',
-  },
-  intelligence: {
-    label: 'Intelligence',
-    blurb: 'Detection & standards - rule converters, STIX/TAXII, IR playbooks, hunting tools.',
-  },
-  recon: {
-    label: 'Recon & OSINT',
-    blurb: 'Identity, network intel, image analysis, dark web, privacy checks.',
-  },
-  specialized: {
-    label: 'Specialized',
-    blurb: 'AI security, cloud, API, data security, GRC, case management, deception, platform.',
-  },
-  grc: {
-    label: 'GRC & Posture',
-    blurb: 'Compliance, maturity assessments, tabletop exercises, kill chain, OWASP.',
-  },
-  aisec: {
-    label: 'AI Security',
-    blurb: 'LLM red-teaming, prompt injection, MCP audit, agent attack surface, ATLAS.',
-  },
-};
-
 export interface Section {
   id: string;
   label: string;
@@ -1084,19 +1053,7 @@ export const SECTIONS: Section[] = [
  */
 const EXTERNAL: Tool[] = [];
 
-/**
- * Total tool count includes everything (utilities + main tools). Kept as
- * the headline number elsewhere but the hub landing also computes the
- * "main" count (excluding utility-flagged tools) so the front door isn't
- * padded by hash-calculators and timestamp converters.
- */
-export const TOOL_COUNT = SECTIONS.reduce((n, s) => n + s.tools.length, 0);
-
 /** Tools that aren't flagged with `utility: true`. */
 export const MAIN_TOOL_COUNT = SECTIONS.reduce((n, s) => n + s.tools.filter((t) => !t.utility).length, 0);
-
-/** Just the utility tools, flat. The hub renders these under a separate
- *  "Utilities & converters" collapsible at the bottom of the tool grid. */
-export const UTILITY_TOOLS: Tool[] = SECTIONS.flatMap((s) => s.tools.filter((t) => t.utility));
 
 export { EXTERNAL };

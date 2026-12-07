@@ -16,12 +16,7 @@
  * (`YYYY-MM-DD-…` → `YYYY-MM`).
  */
 
-export type OrcaKind = 'incident' | 'vulnerability' | 'research' | 'report' | 'policy';
-export type OrcaSeverity = 'critical' | 'high' | 'medium' | 'low' | 'info';
-export type OrcaConfidence = 'A' | 'B' | 'C' | 'D';
-export type OrcaAiInvolvement = 'confirmed' | 'unverified' | 'disputed' | 'not-applicable';
-
-export interface OrcaSource {
+interface OrcaSource {
   url: string;
   label: string;
 }
@@ -67,7 +62,7 @@ export interface OrcaStats {
   sources: { links: number; unique_urls: number };
 }
 
-export interface OrcaCommit {
+interface OrcaCommit {
   sha: string;
   date: string | null;
   author: string | null;

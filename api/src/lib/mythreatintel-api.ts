@@ -81,7 +81,7 @@ export const MTI_TTL: Record<MtiSource, number> = {
  * window because the cache key varied by limit.) 500 = the proxy's max, so
  * external `?limit=` callers stay correct while reusing the same entry.
  */
-export const MTI_CANONICAL_LIMIT = 500;
+const MTI_CANONICAL_LIMIT = 500;
 
 // ─── Documented per-source record shapes (all fields optional) ─────────────
 
@@ -97,7 +97,7 @@ export interface MtiIoc {
   dataType?: string;
 }
 
-export interface MtiMalware {
+interface MtiMalware {
   date?: string;
   sha256?: string;
   file_name?: string;
@@ -120,7 +120,7 @@ export interface MtiCveRecord {
   _source?: string;
 }
 
-export interface MtiLeak {
+interface MtiLeak {
   name?: string;
   url?: string;
   size?: string;
@@ -155,7 +155,7 @@ export interface MtiRansomwareClaim {
   _source?: string;
 }
 
-export interface MtiMarket {
+interface MtiMarket {
   market?: string;
   onion?: string;
   status?: string;
@@ -165,7 +165,7 @@ export interface MtiMarket {
   _source?: string;
 }
 
-export interface MtiOnion {
+interface MtiOnion {
   onion?: string;
   status?: string;
   page_title?: string;
@@ -174,7 +174,7 @@ export interface MtiOnion {
   _source?: string;
 }
 
-export interface MtiEvent {
+interface MtiEvent {
   date?: string;
   victim?: string;
   gang?: string;
@@ -216,7 +216,7 @@ interface MtiEnvelope {
 }
 
 /** Edge-cache key. Exported so feed-status can probe the exact cached body. */
-export function mtiCacheKey(source: MtiSource, q: string, limit: number): string {
+function mtiCacheKey(source: MtiSource, q: string, limit: number): string {
   return `https://mti-api-cache.internal/v1/${source}/${encodeURIComponent(q)}/${limit}`;
 }
 
@@ -316,7 +316,7 @@ export async function fetchMtiSource(env: Env, source: MtiSource, query: MtiQuer
 // show a bare top-level array; the jq examples reference `.data[]`. We accept
 // either shape defensively.
 
-export interface MtiDnsRecord {
+interface MtiDnsRecord {
   /** Permutation type: original, addition, tld-swap, keyword, … */
   fuzzer?: string;
   domain?: string;
@@ -346,7 +346,7 @@ export interface MtiDnsQuery {
 const DNS_EMPTY: MtiDnsResult = { ok: false, count: 0, items: [] };
 
 /** Edge-cache key for a DNS scan — varies by every input that changes results. */
-export function mtiDnsCacheKey(domain: string, tlds: string, words: string): string {
+function mtiDnsCacheKey(domain: string, tlds: string, words: string): string {
   return `https://mti-dns-cache.internal/v1/${encodeURIComponent(domain)}/${encodeURIComponent(tlds)}/${encodeURIComponent(words)}`;
 }
 

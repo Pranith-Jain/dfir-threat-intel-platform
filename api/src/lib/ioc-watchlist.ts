@@ -115,7 +115,7 @@ CREATE INDEX IF NOT EXISTS idx_ioc_watch_alerts_indicator ON ioc_watch_alerts(in
 CREATE INDEX IF NOT EXISTS idx_ioc_watch_alerts_detected ON ioc_watch_alerts(detected_at);
 `;
 
-export async function ensureWatchlistTables(db: D1Database): Promise<void> {
+async function ensureWatchlistTables(db: D1Database): Promise<void> {
   for (const stmt of DDL.split(';')
     .map((s) => s.trim())
     .filter(Boolean))

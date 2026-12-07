@@ -1,4 +1,4 @@
-export interface EmbeddedPointer {
+interface EmbeddedPointer {
   value: string; // '0x' + 64 hex
   offset: number; // byte offset within the calldata
 }

@@ -100,7 +100,7 @@ export function upsertHypothesis(
 /**
  * Merge observer output into working memory. Deduplicates by value.
  */
-export function mergeIntoMemory(
+function mergeIntoMemory(
   mem: WorkingMemory,
   step: number,
   toolResults: Array<{

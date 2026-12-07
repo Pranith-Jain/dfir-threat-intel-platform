@@ -74,7 +74,7 @@ export const PRODUCTS: Record<ProductId, ProductBrand> = {
 };
 
 /** CVE/KEV vertical at /threat-intel - not the full PANOPTICON app. */
-export const THREAT_INTEL_VERTICAL = {
+const THREAT_INTEL_VERTICAL = {
   code: 'CVE & KEV Catalog',
   role: 'NVD + CISA KEV + IOC families',
   href: '/threat-intel',
@@ -103,13 +103,4 @@ export function metaSectionForPath(pathname: string): string {
   return productForPath(pathname).metaSection;
 }
 
-export function kickerForPath(pathname: string): string {
-  if (pathname.startsWith('/threat-intel')) return THREAT_INTEL_VERTICAL.kicker;
-  return productForPath(pathname).kicker;
-}
-
 /** "CRUCIBLE - DFIR toolkit" marketing title */
-export function marketingTitle(id: ProductId): string {
-  const p = PRODUCTS[id];
-  return `${p.code} - ${p.role}`;
-}

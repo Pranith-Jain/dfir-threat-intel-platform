@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { ReactFlow, Background, Controls, MiniMap, type Node, type Edge } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 
-export interface RelationshipGraphData {
+interface RelationshipGraphData {
   nodes: Array<{ id: string; label: string; type: string; severity?: string }>;
   edges: Array<{ source: string; target: string; relationship: string; confidence: 'high' | 'medium' | 'low' }>;
 }

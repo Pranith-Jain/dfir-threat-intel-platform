@@ -24,17 +24,17 @@ export const SCRAPEDINTEL_SOURCE_URL = 'https://threatactorusernames.com';
 /** Max distinct handles returned from one search (keeps payload/memory bounded). */
 export const MAX_RESULTS = 100;
 /** Max forums attributed to a single handle (defensive cap on untrusted upstream). */
-export const MAX_FORUMS_PER_HANDLE = 60;
+const MAX_FORUMS_PER_HANDLE = 60;
 /** Length cap applied to every untrusted string field. */
 const MAX_FIELD_LEN = 200;
 
-export interface ScrapedIntelForum {
+interface ScrapedIntelForum {
   forum: string;
   /** Absolute forum-logo URL on the upstream origin, when present. */
   logo_url?: string;
 }
 
-export interface ScrapedIntelMatch {
+interface ScrapedIntelMatch {
   username: string;
   forum_count: number;
   forums: ScrapedIntelForum[];
@@ -138,7 +138,7 @@ export function lastGoodKey(q: string): string {
 }
 
 /** Upstream egress ceiling per minute — kept under the source's hard 4/min limit. */
-export const EGRESS_BUDGET_PER_MIN = 3;
+const EGRESS_BUDGET_PER_MIN = 3;
 
 export interface ScrapedIntelSearchResponse {
   query: string;

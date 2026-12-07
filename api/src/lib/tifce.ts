@@ -97,7 +97,7 @@ export interface PillarScore {
   details: Record<string, number | string>;
 }
 
-export interface FeedTifceScore {
+interface FeedTifceScore {
   feedId: string;
   /** Number of IOCs the feed contributed on this build. */
   contributions: number;

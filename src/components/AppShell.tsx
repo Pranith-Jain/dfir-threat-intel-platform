@@ -237,7 +237,7 @@ export function AppShell({ mode, isDark, onToggleTheme, children }: AppShellProp
   );
 }
 
-export interface FeedStatusBrief {
+interface FeedStatusBrief {
   generated_at: string;
   overall: 'ok' | 'degraded' | 'down' | 'cold';
   rows: Array<{ id: string; status: 'ok' | 'degraded' | 'down' | 'cold' }>;

@@ -26,7 +26,7 @@
 
 export type RedHuntCategory = 'tools' | 'research' | 'datasets' | 'about';
 
-export interface RedHuntAuthor {
+interface RedHuntAuthor {
   name: string;
   /** GitHub username when known, e.g. 'redhuntlabs'. */
   handle?: string;

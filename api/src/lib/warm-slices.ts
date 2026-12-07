@@ -38,7 +38,7 @@ export interface WarmSliceEnv {
 }
 
 /** Legacy KV key prefix. Kept for fallback reads + old tests. */
-export const WARM_SLICE_KV_PREFIX = 'gp:warm:';
+const WARM_SLICE_KV_PREFIX = 'gp:warm:';
 
 /** D1 rejects rows over ~1 MB; leave headroom for encoding. */
 const MAX_D1_BODY_CHARS = 900_000;

@@ -35,7 +35,7 @@ const OPENPHISH_URL = 'https://openphish.com/feed.txt';
 const PHISHTANK_UA =
   'Mozilla/5.0 (compatible; pranithjain-dfir/1.0; +https://pranithjain.qzz.io/threatintel/phishing-urls)';
 
-export interface PhishingUrl {
+interface PhishingUrl {
   url: string;
   source: 'openphish' | 'phishtank';
   /** ISO 8601 timestamp when this URL was first seen by the source. */
@@ -46,7 +46,7 @@ export interface PhishingUrl {
   verified?: boolean;
 }
 
-export interface PhishingSource {
+interface PhishingSource {
   id: string;
   ok: boolean;
   count: number;
@@ -367,7 +367,7 @@ const BRAND_KEYWORDS: Array<{ brand: string; patterns: string[] }> = [
  * no high-confidence match is found. This sidesteps PhishTank entirely —
  * OpenPhish gives us URLs with 100% reliability, brand keywords are static.
  */
-export function brandFromUrl(rawUrl: string): string | undefined {
+function brandFromUrl(rawUrl: string): string | undefined {
   let haystack: string;
   try {
     const u = new URL(rawUrl);
@@ -396,7 +396,7 @@ function parseOpenphish(text: string, max: number): PhishingUrl[] {
   return out;
 }
 
-export async function fetchPhishingUrls(
+async function fetchPhishingUrls(
   executionCtx?: { waitUntil: (p: Promise<unknown>) => void },
   kv?: KVNamespace,
   phishtankApiKey?: string

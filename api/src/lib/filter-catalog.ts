@@ -23,7 +23,7 @@
  */
 
 /** A single filter parameter as a client sees it. */
-export interface FilterParam {
+interface FilterParam {
   name: string;
   type: 'string' | 'number' | 'boolean' | 'enum';
   description: string;

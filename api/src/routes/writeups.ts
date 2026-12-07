@@ -55,7 +55,7 @@ const MAX_PER_SOURCE = 30;
  *  re-pull them on the next miss) but won't be merged into the response. */
 const MAX_ITEM_AGE_DAYS = 7;
 
-export interface Writeup {
+interface Writeup {
   title: string;
   url: string;
   /** Display label for the source (Medium, dev.to, Personal Blog, etc). */

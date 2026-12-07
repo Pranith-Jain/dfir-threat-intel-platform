@@ -8,6 +8,3 @@ export async function putPostImage(ns: KVNamespace, slug: string, name: string, 
 }
 
 /** Read AI-generated illustration bytes for a post (null when absent). */
-export async function getPostImage(ns: KVNamespace, slug: string, name: string): Promise<ArrayBuffer | null> {
-  return (await ns.get(kv.postImage(slug, name), 'arrayBuffer')) as ArrayBuffer | null;
-}

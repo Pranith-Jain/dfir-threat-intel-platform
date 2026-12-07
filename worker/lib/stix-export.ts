@@ -22,20 +22,13 @@
  * (type + stable key), so identical inputs produce identical bundles —
  * safe to cache and diff. No LLM, no external calls.
  */
-import type {
-  TiIocBody,
-  TcEntityIndex,
-  TcIoc,
-  TiDarknetIndex,
-  TiThreaticonIndex,
-  TiThreaticonActorBody,
-} from './threat-intel-manifest';
+import type { TiIocBody, TcEntityIndex, TcIoc, TiDarknetIndex, TiThreaticonIndex } from './threat-intel-manifest';
 
 /* ------------------------------------------------------------------ */
 /*  STIX 2.1 types (subset we emit)                                    */
 /* ------------------------------------------------------------------ */
 
-export type StixSdo =
+type StixSdo =
   | StixVulnerability
   | StixThreatActor
   | StixIntrusionSet
@@ -44,7 +37,7 @@ export type StixSdo =
   | StixIndicator
   | StixInfrastructure;
 
-export interface StixObjectBase {
+interface StixObjectBase {
   type: string;
   id: string;
   spec_version: '2.1';
@@ -56,14 +49,14 @@ export interface StixObjectBase {
   object_marking_refs?: string[];
 }
 
-export interface StixVulnerability extends StixObjectBase {
+interface StixVulnerability extends StixObjectBase {
   type: 'vulnerability';
   name: string;
   description?: string;
   severity?: string;
 }
 
-export interface StixThreatActor extends StixObjectBase {
+interface StixThreatActor extends StixObjectBase {
   type: 'threat-actor';
   name: string;
   description?: string;
@@ -74,7 +67,7 @@ export interface StixThreatActor extends StixObjectBase {
   threat_actor_types?: string[];
 }
 
-export interface StixIntrusionSet extends StixObjectBase {
+interface StixIntrusionSet extends StixObjectBase {
   type: 'intrusion-set';
   name: string;
   description?: string;
@@ -83,7 +76,7 @@ export interface StixIntrusionSet extends StixObjectBase {
   last_seen?: string;
 }
 
-export interface StixCampaign extends StixObjectBase {
+interface StixCampaign extends StixObjectBase {
   type: 'campaign';
   name: string;
   description?: string;
@@ -91,7 +84,7 @@ export interface StixCampaign extends StixObjectBase {
   last_seen?: string;
 }
 
-export interface StixMalware extends StixObjectBase {
+interface StixMalware extends StixObjectBase {
   type: 'malware';
   name: string;
   description?: string;
@@ -100,7 +93,7 @@ export interface StixMalware extends StixObjectBase {
   aliases?: string[];
 }
 
-export interface StixIndicator extends StixObjectBase {
+interface StixIndicator extends StixObjectBase {
   type: 'indicator';
   name: string;
   description?: string;
@@ -111,20 +104,13 @@ export interface StixIndicator extends StixObjectBase {
   kill_chain_phases?: { kill_chain_name: string; phase_name: string }[];
 }
 
-export interface StixInfrastructure extends StixObjectBase {
+interface StixInfrastructure extends StixObjectBase {
   type: 'infrastructure';
   name: string;
   description?: string;
   infrastructure_types?: string[];
   first_seen?: string;
   last_seen?: string;
-}
-
-export interface StixRelationship extends StixObjectBase {
-  type: 'relationship';
-  relationship_type: string;
-  source_ref: string;
-  target_ref: string;
 }
 
 export interface StixBundle {
@@ -147,10 +133,10 @@ export interface StixExportOptions {
 /*  Identity + marks                                                   */
 /* ------------------------------------------------------------------ */
 
-export const STIX_PUBLISHER_ID = 'identity--9c4a8f3a-6c1e-4e0f-9d3b-2f6e1d4a5b01';
-export const STIX_TLP_CLEAR_ID = 'marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9';
+const STIX_PUBLISHER_ID = 'identity--9c4a8f3a-6c1e-4e0f-9d3b-2f6e1d4a5b01';
+const STIX_TLP_CLEAR_ID = 'marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9';
 
-export function stixIdentity(): Record<string, unknown> {
+function stixIdentity(): Record<string, unknown> {
   return {
     type: 'identity',
     id: STIX_PUBLISHER_ID,
@@ -164,7 +150,7 @@ export function stixIdentity(): Record<string, unknown> {
   };
 }
 
-export function stixTlpMarking(): Record<string, unknown> {
+function stixTlpMarking(): Record<string, unknown> {
   return {
     type: 'marking-definition',
     id: STIX_TLP_CLEAR_ID,
@@ -188,7 +174,7 @@ function hexToUuid(hex: string): string {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
 
-export async function uuidV5(name: string, ns: string = UUID_NS): Promise<string> {
+async function uuidV5(name: string, ns: string = UUID_NS): Promise<string> {
   const nsBytes = ns.replace(/-/g, '');
   const nsBuf = new Uint8Array(16);
   for (let i = 0; i < 16; i++) nsBuf[i] = parseInt(nsBytes.slice(i * 2, i * 2 + 2), 16);
@@ -205,7 +191,7 @@ export async function uuidV5(name: string, ns: string = UUID_NS): Promise<string
   return hexToUuid(hex);
 }
 
-export async function stixId(type: string, key: string): Promise<string> {
+async function stixId(type: string, key: string): Promise<string> {
   return `${type}--${await uuidV5(`${type}:${key}`)}`;
 }
 
@@ -223,7 +209,7 @@ function sanitizeDescription(s: string | null | undefined, max = 4000): string |
 /*  Vertical → STIX mappers                                            */
 /* ------------------------------------------------------------------ */
 
-export async function stixFromThreatCluster(
+async function stixFromThreatCluster(
   ctx: { entities: TcEntityIndex; iocs: TcIoc[] },
   opts: { max: number }
 ): Promise<{ objects: StixSdo[] }> {
@@ -304,7 +290,7 @@ async function stixFromTcIoc(ioc: TcIoc, created: string): Promise<StixIndicator
   } as StixIndicator;
 }
 
-export async function stixFromEntities(index: TcEntityIndex, opts: { max: number }): Promise<{ objects: StixSdo[] }> {
+async function stixFromEntities(index: TcEntityIndex, opts: { max: number }): Promise<{ objects: StixSdo[] }> {
   const objects: StixSdo[] = [];
   const created = isoNow();
   const sourcesByType = [
@@ -364,7 +350,7 @@ export async function stixFromEntities(index: TcEntityIndex, opts: { max: number
   return { objects };
 }
 
-export async function stixFromIocFamilies(bodies: TiIocBody[], opts: { max: number }): Promise<{ objects: StixSdo[] }> {
+async function stixFromIocFamilies(bodies: TiIocBody[], opts: { max: number }): Promise<{ objects: StixSdo[] }> {
   const objects: StixSdo[] = [];
   const created = isoNow();
   for (const body of bodies.slice(0, opts.max)) {
@@ -416,7 +402,7 @@ export async function stixFromIocFamilies(bodies: TiIocBody[], opts: { max: numb
   return { objects };
 }
 
-export async function stixFromDarknet(index: TiDarknetIndex, opts: { max: number }): Promise<{ objects: StixSdo[] }> {
+async function stixFromDarknet(index: TiDarknetIndex, opts: { max: number }): Promise<{ objects: StixSdo[] }> {
   const objects: StixSdo[] = [];
   const created = isoNow();
   for (const site of index.sites.slice(0, opts.max)) {
@@ -446,10 +432,7 @@ export async function stixFromDarknet(index: TiDarknetIndex, opts: { max: number
   return { objects };
 }
 
-export async function stixFromThreaticon(
-  index: TiThreaticonIndex,
-  opts: { max: number }
-): Promise<{ objects: StixSdo[] }> {
+async function stixFromThreaticon(index: TiThreaticonIndex, opts: { max: number }): Promise<{ objects: StixSdo[] }> {
   const objects: StixSdo[] = [];
   const created = isoNow();
   for (const a of index.actors.slice(0, opts.max)) {
@@ -531,36 +514,5 @@ export async function buildStixBundle(
     id: `bundle--${await uuidV5(`stix-bundle:${JSON.stringify(include)}:${objects.length}`)}`,
     spec_version: '2.1',
     objects,
-  };
-}
-
-export async function buildThreatActorBodyStix(body: TiThreaticonActorBody): Promise<StixThreatActor> {
-  const created = isoNow();
-  const mitreExt: StixObjectBase['external_references'] = body.mitreId
-    ? [
-        {
-          source_name: 'MITRE ATT&CK',
-          external_id: body.mitreId,
-          url: `https://attack.mitre.org/groups/${body.mitreId}/`,
-        },
-      ]
-    : [];
-  return {
-    type: 'threat-actor',
-    id: await stixId('threat-actor', `threaticon:${body.slug}`),
-    spec_version: '2.1',
-    created,
-    modified: created,
-    name: body.name,
-    description: sanitizeDescription(body.description) ?? sanitizeDescription(body.goals),
-    aliases: body.aliases.length > 0 ? body.aliases : undefined,
-    threat_actor_types: body.types.length > 0 ? body.types : undefined,
-    sophistication: body.sophistication ?? undefined,
-    resource_level: body.resourceLevel ?? undefined,
-    primary_motivation: body.motivation ?? undefined,
-    created_by_ref: STIX_PUBLISHER_ID,
-    object_marking_refs: [STIX_TLP_CLEAR_ID],
-    labels: ['threat-actor'],
-    external_references: [{ source_name: 'threaticon.com', url: body.sourceUrl }, ...mitreExt],
   };
 }

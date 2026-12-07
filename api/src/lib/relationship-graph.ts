@@ -13,7 +13,7 @@ const MD5_RE = /^[a-f0-9]{32}$/i;
 const SHA1_RE = /^[a-f0-9]{40}$/i;
 const SHA256_RE = /^[a-f0-9]{64}$/i;
 
-export type GraphNodeType =
+type GraphNodeType =
   | 'cve'
   | 'actor'
   | 'ransomware'
@@ -28,7 +28,7 @@ export type GraphNodeType =
   | 'product'
   | 'reference';
 
-export interface GraphNode {
+interface GraphNode {
   id: string;
   type: GraphNodeType;
   label: string;
@@ -38,7 +38,7 @@ export interface GraphNode {
   data?: Record<string, unknown>;
 }
 
-export interface GraphEdge {
+interface GraphEdge {
   id: string;
   source: string;
   target: string;
@@ -85,14 +85,14 @@ function truncated(acc: GraphAccum): boolean {
 
 // ── Resolve ──────────────────────────────────────────────────────────────
 
-export interface ResolvedEntity {
+interface ResolvedEntity {
   type: GraphNodeType;
   id: string;
   label: string;
   data?: Record<string, unknown>;
 }
 
-export function resolveSeed(query: string): ResolvedEntity | null {
+function resolveSeed(query: string): ResolvedEntity | null {
   const q = query.trim();
 
   if (CVE_RE.test(q)) {

@@ -53,18 +53,4 @@ export const campaignGeneratorSchema = z.object({
 
 // ─── Campaign Save ────────────────────────────────────────────────
 
-export const saveCampaignSchema = z.object({
-  title: z.string().min(1).max(200),
-  technique: z.string().min(1).max(200),
-  content: z.string().min(1).max(100_000),
-  persona: z.string().max(500).optional(),
-  tags: z.array(z.string().min(1).max(50)).max(20).optional(),
-});
-
 // ─── Intel Bundle ────────────────────────────────────────────────
-
-export const intelBundleSchema = z.object({
-  source: z.string().min(1).max(100),
-  external_id: z.string().max(200).optional(),
-  objects: z.array(z.record(z.string(), z.any())).min(1).max(5000),
-});

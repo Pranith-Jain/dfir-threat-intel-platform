@@ -6,7 +6,7 @@ import type { D1Database } from '@cloudflare/workers-types';
 
 // ── Types ──────────────────────────────────────────────────────────────
 
-export interface Notebook {
+interface Notebook {
   id: string;
   title: string;
   description: string;
@@ -17,7 +17,7 @@ export interface Notebook {
   updated_at: string;
 }
 
-export interface NotebookEntry {
+interface NotebookEntry {
   id: string;
   notebook_id: string;
   entry_type: 'note' | 'ioc' | 'finding' | 'timeline' | 'artifact';

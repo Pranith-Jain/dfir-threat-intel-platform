@@ -20,7 +20,7 @@
  * you're tracking ransomware claims you want `ransomware`.
  */
 
-export type TelegramCategory =
+type TelegramCategory =
   | 'threat-intel'
   | 'ransomware'
   | 'breach-leaks'
@@ -33,9 +33,9 @@ export type TelegramCategory =
   | 'hacktivism'
   | 'index-of-indexes';
 
-export type Audience = 'public-channel' | 'public-group' | 'preview-only';
+type Audience = 'public-channel' | 'public-group' | 'preview-only';
 
-export interface TelegramEntry {
+interface TelegramEntry {
   id: string;
   /** Display name - what researchers refer to it as. */
   name: string;
@@ -67,39 +67,6 @@ export const CATEGORY_LABELS: Record<TelegramCategory, string> = {
   'regional-cybercrime': 'Regional Cybercrime',
   hacktivism: 'Hacktivism',
   'index-of-indexes': 'Living Indexes',
-};
-
-export const CATEGORY_BLURB: Record<TelegramCategory, string> = {
-  'threat-intel': 'Researcher-run channels publishing IOCs, write-ups, and campaign tracking.',
-  ransomware: 'Channels mirroring or tracking ransomware leak-site activity and claims.',
-  'breach-leaks': 'Channels reposting fresh breach data, samples, and breach announcements.',
-  'stealer-logs': 'Channels distributing or indexing infostealer logs (RedLine, Raccoon, Vidar, Lumma).',
-  'carding-fraud': 'Carding shops, fraud-as-a-service, and fraud tutorial channels.',
-  'malware-research': 'Sample sharing, sandbox links, reverse-engineering write-ups.',
-  'security-news': 'Mirrors of established security press and vendor blogs into Telegram.',
-  'osint-research': 'OSINT-team channels for geolocation, SOCMINT, conflict tracking.',
-  'regional-cybercrime': 'Russian / Chinese / Iranian / LatAm-language cybercrime communities.',
-  hacktivism: 'Hacktivist groups announcing operations and dumps.',
-  'index-of-indexes': 'Curated catalogues of other Telegram channels - start here.',
-};
-
-export const LANGUAGE_LABELS: Record<TelegramEntry['language'], string> = {
-  en: 'English',
-  fr: 'French',
-  de: 'German',
-  ru: 'Russian',
-  es: 'Spanish',
-  pt: 'Portuguese',
-  zh: 'Chinese',
-  fa: 'Farsi',
-  ar: 'Arabic',
-  mixed: 'Mixed',
-};
-
-export const AUDIENCE_LABELS: Record<Audience, string> = {
-  'public-channel': 'Public channel',
-  'public-group': 'Public group',
-  'preview-only': 'Preview only',
 };
 
 export const CATALOG: TelegramEntry[] = [

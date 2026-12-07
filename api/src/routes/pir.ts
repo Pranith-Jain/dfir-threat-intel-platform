@@ -23,9 +23,9 @@ for (const [probe, sources] of Object.entries(PROBE_COVERAGE)) {
   for (const src of sources) COVERED_TO_PROBE[src] = probe;
 }
 
-export type PirPriority = 'critical' | 'high' | 'medium' | 'low';
-export type PirStatus = 'active' | 'paused' | 'completed' | 'archived';
-export type PirCategory =
+type PirPriority = 'critical' | 'high' | 'medium' | 'low';
+type PirStatus = 'active' | 'paused' | 'completed' | 'archived';
+type PirCategory =
   'ransomware' | 'apt' | 'phishing' | 'vulnerability' | 'supply_chain' | 'insider' | 'sector' | 'general';
 
 export interface Pir {
@@ -67,7 +67,7 @@ export interface PirAlert {
   acknowledged: boolean;
 }
 
-export interface PirScore {
+interface PirScore {
   pir_id: string;
   pir_title: string;
   confidence: ConfidenceScore;
@@ -349,7 +349,7 @@ function getEffectiveCadence(pir: Pir): number {
   return pir.collection_cadence_hours ?? PRIORITY_CADENCE[pir.priority] ?? 8;
 }
 
-export interface CollectionRoute {
+interface CollectionRoute {
   source_id: string;
   /** Base cadence in hours (1 = hourly, 24 = daily) */
   base_cadence_hours: number;
@@ -371,7 +371,7 @@ export interface CollectionRoute {
  * active PIR requirements. Sources referenced by high-priority PIRs get polled
  * more frequently.
  */
-export function computeCollectionRouting(pirs: Pir[], sourceStatuses: Record<string, string> = {}): CollectionRoute[] {
+function computeCollectionRouting(pirs: Pir[], sourceStatuses: Record<string, string> = {}): CollectionRoute[] {
   const active = pirs.filter((p) => p.status === 'active');
   const sourceMap = new Map<string, { cadences: number[]; priorities: PirPriority[] }>();
 

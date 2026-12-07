@@ -82,7 +82,7 @@ export async function upstashMGet(env: UpstashEnv | undefined, keys: readonly st
 
 /* ─── Store resolution ─────────────────────────────────────────────────── */
 
-export interface StoreEnv extends UpstashEnv {
+interface StoreEnv extends UpstashEnv {
   KV_CACHE?: KVNamespace;
 }
 

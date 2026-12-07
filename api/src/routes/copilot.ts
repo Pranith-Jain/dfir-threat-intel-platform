@@ -36,7 +36,7 @@ export interface Source {
   data: unknown;
 }
 
-export interface CopilotResponse {
+interface CopilotResponse {
   query: string;
   query_type: string;
   narrative: string;
@@ -51,9 +51,9 @@ export interface CopilotResponse {
 import { detectType } from '../lib/report/subject-resolver';
 import type { SubjectType } from '../lib/report/types';
 
-export type QueryType = SubjectType;
+type QueryType = SubjectType;
 
-export async function readCache<T>(key: string): Promise<T | null> {
+async function readCache<T>(key: string): Promise<T | null> {
   try {
     const cache = caches.default;
     const cached = await cache.match(new Request(key));
@@ -66,11 +66,11 @@ export async function readCache<T>(key: string): Promise<T | null> {
 }
 
 // Internal cache keys not exported from their modules
-export const C2_CACHE_KEY = 'https://c2-cache.internal/v8';
+const C2_CACHE_KEY = 'https://c2-cache.internal/v8';
 const MALPEDIA_CACHE_KEY = 'https://malpedia-cache.internal/v2';
-export const BREACH_CACHE_KEY = 'https://breach-cache.internal/v6-hibp-only';
+const BREACH_CACHE_KEY = 'https://breach-cache.internal/v6-hibp-only';
 
-export const matchText = (query: string, text: string | undefined): boolean =>
+const matchText = (query: string, text: string | undefined): boolean =>
   text?.toLowerCase().includes(query.toLowerCase()) ?? false;
 
 const matchCve = (query: string, id: string | undefined) => (id ?? '').toUpperCase() === query.trim().toUpperCase();
@@ -117,7 +117,7 @@ function buildSourceAdder(_query: string) {
   };
 }
 
-export async function gatherSources(query: string, type: QueryType) {
+async function gatherSources(query: string, type: QueryType) {
   const add = buildSourceAdder(query);
   const q = query.trim();
   const ql = q.toLowerCase();
@@ -429,7 +429,7 @@ const ENRICHMENT_PROVIDERS: Record<string, ProviderEntry[]> = {
   ],
 };
 
-export async function gatherLiveEnrichment(query: string, queryType: QueryType, env: Env): Promise<Source[]> {
+async function gatherLiveEnrichment(query: string, queryType: QueryType, env: Env): Promise<Source[]> {
   const pEnv = buildProviderEnv(env);
 
   // For IP/domain/hash — run provider adapters
@@ -745,12 +745,7 @@ export async function gatherLiveEnrichment(query: string, queryType: QueryType, 
   return [];
 }
 
-export function buildSystemPrompt(
-  query: string,
-  queryType: QueryType,
-  confidence?: ConfidenceScore,
-  role?: string
-): string {
+function buildSystemPrompt(query: string, queryType: QueryType, confidence?: ConfidenceScore, role?: string): string {
   const isActor = queryType === 'actor' || queryType === 'ransomware';
 
   const roleFraming: Record<string, string> = {
@@ -934,7 +929,7 @@ const SCHEMA_NOTES: Record<string, string> = {
     'Contains: title, extract (plain-text summary), url. EXTRACT: use the summary for historical background and general context in Detailed Analysis. Prefer structured data over Wikipedia for specific claims.',
 };
 
-export function buildUserPrompt(query: string, queryType: QueryType, sources: Source[], ragContext?: string): string {
+function buildUserPrompt(query: string, queryType: QueryType, sources: Source[], ragContext?: string): string {
   const intro = `<investigation>
 Query: ${query}
 Type: ${queryType}
@@ -963,7 +958,7 @@ Type: ${queryType}
   return intro + ragBlock + body + citationNote;
 }
 
-export async function callNvidia(env: Env, system: string, user: string): Promise<string> {
+async function callNvidia(env: Env, system: string, user: string): Promise<string> {
   const key = env.NVIDIA_API_KEY;
   if (!key) throw new Error('NVIDIA_API_KEY not set');
   const models = ['minimaxai/minimax-m2.7', 'z-ai/glm-5.2'];
@@ -1024,7 +1019,7 @@ function buildAiInput(
   };
 }
 
-export async function callWorkersAi(env: Env, system: string, user: string): Promise<string> {
+async function callWorkersAi(env: Env, system: string, user: string): Promise<string> {
   const models = [
     '@cf/openai/gpt-oss-120b',
     '@cf/qwen/qwen3-30b-a3b-fp8',
@@ -1047,7 +1042,7 @@ export async function callWorkersAi(env: Env, system: string, user: string): Pro
   throw new Error('All Workers AI models failed');
 }
 
-export async function callGroq(env: Env, system: string, user: string): Promise<string> {
+async function callGroq(env: Env, system: string, user: string): Promise<string> {
   const key = env.GROQ_API_KEY;
   if (!key) throw new Error('GROQ_API_KEY not set');
   const models = ['openai/gpt-oss-120b', 'qwen/qwen3-32b', 'openai/gpt-oss-20b'];

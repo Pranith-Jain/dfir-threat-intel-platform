@@ -35,7 +35,7 @@ const EMBEDDING_MODEL = '@cf/baai/bge-base-en-v1.5'; // 768-dim, free via Worker
 /**
  * Split text into overlapping chunks with metadata.
  */
-export function chunkText(text: string, meta: Omit<ChunkMeta, 'chunk_index' | 'total_chunks'>): ChunkMeta[] {
+function chunkText(text: string, meta: Omit<ChunkMeta, 'chunk_index' | 'total_chunks'>): ChunkMeta[] {
   if (!text || text.length < 10) return [];
   const chunks: ChunkMeta[] = [];
   let i = 0;

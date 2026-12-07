@@ -30,7 +30,7 @@ const CACHE_TTL = 1800; // 30 min — fire fronts change on the hour, not the se
 
 const FETCH_UA = 'Mozilla/5.0 (compatible; pranithjain-dfir/1.0; +https://pranithjain.qzz.io)';
 
-export interface FirmsFire {
+interface FirmsFire {
   id: string;
   lat: number;
   lng: number;
@@ -43,7 +43,7 @@ export interface FirmsFire {
   daynight: 'D' | 'N';
 }
 
-export interface UkmtoIncident {
+interface UkmtoIncident {
   id: string;
   title: string;
   description?: string;

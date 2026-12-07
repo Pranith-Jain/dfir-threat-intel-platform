@@ -10,7 +10,7 @@
  * which describes the *who* and *what* per intrusion event.
  */
 
-export interface KillChainTechnique {
+interface KillChainTechnique {
   /** Short label shown on the matrix card. */
   label: string;
   /** Optional MITRE ATT&CK ID - links into /threatintel/mitre. */

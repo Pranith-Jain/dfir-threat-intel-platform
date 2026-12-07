@@ -4,9 +4,8 @@ import { badRequest, notFound } from '../lib/api-error';
 import { kvBulkGetText } from '../lib/safe-catch';
 import { routeCacheGet, routeCachePut } from '../lib/route-cache';
 
-export type PlaybookTrigger =
-  'incident_created' | 'incident_updated' | 'alert_created' | 'scheduled' | 'webhook' | 'manual';
-export type ActionType =
+type PlaybookTrigger = 'incident_created' | 'incident_updated' | 'alert_created' | 'scheduled' | 'webhook' | 'manual';
+type ActionType =
   | 'webhook'
   | 'email'
   | 'slack'
@@ -18,9 +17,9 @@ export type ActionType =
   | 'run_script'
   | 'wait'
   | 'condition';
-export type RunStatus = 'pending' | 'running' | 'completed' | 'failed' | 'timeout';
+type RunStatus = 'pending' | 'running' | 'completed' | 'failed' | 'timeout';
 
-export interface PlaybookAction {
+interface PlaybookAction {
   id: string;
   type: ActionType;
   label: string;
@@ -30,7 +29,7 @@ export interface PlaybookAction {
   timeout_seconds: number;
 }
 
-export interface Playbook {
+interface Playbook {
   id: string;
   name: string;
   description: string;
@@ -47,7 +46,7 @@ export interface Playbook {
   updated_at: string;
 }
 
-export interface PlaybookRun {
+interface PlaybookRun {
   id: string;
   playbook_id: string;
   playbook_name: string;

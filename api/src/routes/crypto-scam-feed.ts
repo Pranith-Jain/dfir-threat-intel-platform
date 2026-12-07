@@ -22,7 +22,7 @@ const SOURCE_JSON_URL =
   'https://raw.githubusercontent.com/spmedia/Crypto-Scam-and-Crypto-Phishing-Threat-Intel-Feed/main/detected_urls.json';
 
 /** Exported so /api/v1/feed-status (and live-iocs) can read the same cached payload. */
-export const CRYPTO_SCAM_CACHE_KEY = 'https://crypto-scam-feed-cache.internal/v1';
+const CRYPTO_SCAM_CACHE_KEY = 'https://crypto-scam-feed-cache.internal/v1';
 const CACHE_TTL_SECONDS = 3600;
 /** Short-TTL fallback when upstream returned nothing — avoids locking in an empty snapshot for 1h. */
 const DEGRADED_TTL_SECONDS = 60;
@@ -31,7 +31,7 @@ const FETCH_TIMEOUT_MS = 15_000;
 const LASTGOOD_KEY = 'crypto-scam-feed/lastgood/v1';
 const LASTGOOD_TTL_SECONDS = 7 * 24 * 60 * 60;
 
-export interface CryptoScamItem {
+interface CryptoScamItem {
   domain: string;
   tld: string;
 }
@@ -146,7 +146,7 @@ function buildResponse(raw: RawFeed | null, items: CryptoScamItem[], stale: bool
   };
 }
 
-export async function fetchCryptoScam(
+async function fetchCryptoScam(
   executionCtx?: { waitUntil: (p: Promise<unknown>) => void },
   kv?: KVNamespace
 ): Promise<CryptoScamResponse> {

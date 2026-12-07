@@ -13,7 +13,7 @@
  */
 
 export type AdmiraltyReliability = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
-export type AdmiraltyCredibility = 1 | 2 | 3 | 4 | 5 | 6;
+type AdmiraltyCredibility = 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface AdmiraltyGrade {
   reliability: AdmiraltyReliability;

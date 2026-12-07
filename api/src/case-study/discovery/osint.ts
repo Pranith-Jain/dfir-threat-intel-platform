@@ -1,6 +1,4 @@
-import { createRssRunner, type RssRunnerDeps } from './rss-util';
-
-export type DiscoverDeps = RssRunnerDeps;
+import { createRssRunner } from './rss-util';
 
 // OSINT tradecraft feeds. Re-verified 2026-10-18: the OSINT Curious project
 // ended (feed 404), the Medium @osint-blog custom feed 404s, sector035,

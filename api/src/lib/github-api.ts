@@ -120,10 +120,3 @@ export function advisoriesUrl(params: Record<string, string | number>): string {
 }
 
 /** Convenience: a single repository file by path, base64 contents. */
-export function repoContentsUrl(owner: string, repo: string, path: string, ref?: string): string {
-  const q = ref ? `?ref=${encodeURIComponent(ref)}` : '';
-  return `${BASE}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path
-    .split('/')
-    .map(encodeURIComponent)
-    .join('/')}${q}`;
-}

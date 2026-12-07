@@ -12,7 +12,7 @@
  * `tim-*` entries) and the upstream docs at docs.ti-mindmap-hub.com/mcp.
  */
 
-export interface McpToolParam {
+interface McpToolParam {
   name: string;
   required: boolean;
   /** Accepted values for enum-ish params (e.g. content_type). */

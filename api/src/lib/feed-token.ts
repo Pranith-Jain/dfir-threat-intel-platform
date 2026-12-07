@@ -162,7 +162,7 @@ export async function validateFeedToken(
  * The token off a request, or null. `token` is accepted as an alias because
  * `key` reads like a query-string CSRF parameter in other tooling.
  */
-export function readFeedToken(c: Context<{ Bindings: Env }>): string | null {
+function readFeedToken(c: Context<{ Bindings: Env }>): string | null {
   const q = c.req.query('key') ?? c.req.query('token');
   return typeof q === 'string' && q.length > 0 ? q : null;
 }

@@ -19,16 +19,16 @@
  * ASSETS / LIVE_FEED_DO / DFIR_MCP). At runtime the worker passes its
  * own env to apiApp via `env as never`, so the union shape is fine.
  */
-export type BindingTier = 'critical' | 'optional';
+type BindingTier = 'critical' | 'optional';
 
-export interface BindingSpec {
+interface BindingSpec {
   key: string;
   tier: BindingTier;
   /** Human-readable feature this binding powers. */
   powers: string;
 }
 
-export const BINDING_SPECS: ReadonlyArray<BindingSpec> = [
+const BINDING_SPECS: ReadonlyArray<BindingSpec> = [
   { key: 'BRIEFINGS_DB', tier: 'critical', powers: '/api/v1/briefings/*, intel-bundle, observable-db, investigations' },
   { key: 'KV_CACHE', tier: 'critical', powers: 'edge rate-limit counters, persisted feed-scheduler jobs' },
   {

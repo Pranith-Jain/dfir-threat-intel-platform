@@ -7,7 +7,7 @@
  */
 import { CheckCircle2, AlertCircle, Lightbulb, Star } from 'lucide-react';
 
-export interface SelfEvalAxis {
+interface SelfEvalAxis {
   axis: 'accuracy' | 'completeness' | 'clarity' | 'actionability' | 'conciseness';
   score: number; // 1-5
   evidence: string;

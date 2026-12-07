@@ -18,7 +18,7 @@ export interface Skill {
   items: string[];
 }
 
-export interface ExperienceSection {
+interface ExperienceSection {
   title: string;
   icon: string;
   items: string[];
@@ -34,7 +34,7 @@ export interface Experience {
   items?: string[];
 }
 
-export interface Certification {
+interface Certification {
   title: string;
   issuer: string;
   year: string;
@@ -73,7 +73,7 @@ export interface FeaturedArticle {
   url: string;
 }
 
-export interface MembershipDetail {
+interface MembershipDetail {
   label: string;
   text: string;
 }
@@ -87,7 +87,7 @@ export interface Membership {
   color: string;
 }
 
-export interface NavLinkChild {
+interface NavLinkChild {
   label: string;
   href: string;
 }

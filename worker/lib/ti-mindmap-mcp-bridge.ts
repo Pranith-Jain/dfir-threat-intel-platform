@@ -160,7 +160,7 @@ async function tiMindmapCallRaw<T>(
 }
 
 /** Call a TI-Mindmap MCP tool by name. */
-export async function callTiMindmapTool<T = unknown>(
+async function callTiMindmapTool<T = unknown>(
   toolName: string,
   args: Record<string, unknown>,
   apiKey: string

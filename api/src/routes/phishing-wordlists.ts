@@ -48,7 +48,7 @@ const LISTS: WordlistDef[] = [
   },
 ];
 
-export interface Wordlist {
+interface Wordlist {
   id: string;
   label: string;
   blurb: string;
@@ -58,7 +58,7 @@ export interface Wordlist {
   ok: boolean;
 }
 
-export interface PhishingWordlistsResponse {
+interface PhishingWordlistsResponse {
   generated_at: string;
   source_url: string;
   lists: Wordlist[];
@@ -90,7 +90,7 @@ function parseLines(text: string): string[] {
     .filter((l) => l.length > 0);
 }
 
-export async function fetchPhishingWordlists(): Promise<PhishingWordlistsResponse> {
+async function fetchPhishingWordlists(): Promise<PhishingWordlistsResponse> {
   const texts = await Promise.all(LISTS.map((l) => fetchText(`${RAW_BASE}/${l.file}`)));
   const lists: Wordlist[] = LISTS.map((def, i) => {
     const text = texts[i];

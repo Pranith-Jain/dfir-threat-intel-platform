@@ -26,10 +26,9 @@ import {
   type CveSearchResult,
   type ListReportsResult,
   type BriefingSummary,
-  type PlatformStats,
 } from '../../lib/ti-mindmap-mcp';
 
-export type McpStatus = 'idle' | 'probing' | 'connected' | 'error' | 'unconfigured';
+type McpStatus = 'idle' | 'probing' | 'connected' | 'error' | 'unconfigured';
 
 export interface McpContextValue {
   apiKey: string;
@@ -107,5 +106,5 @@ export function useMcp(): McpContextValue {
 }
 
 // Re-export the result types and the McpError class for convenience.
-export type { IocSearchResult, CveSearchResult, ListReportsResult, BriefingSummary, PlatformStats };
+export type { IocSearchResult, CveSearchResult, ListReportsResult, BriefingSummary };
 export { McpError };

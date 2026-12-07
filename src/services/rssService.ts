@@ -1,4 +1,4 @@
-import { rssFeeds, type RSSFeed } from '../data/rssFeeds';
+import { rssFeeds } from '../data/rssFeeds';
 import { memoryCache } from '../infrastructure/cache/memory-cache';
 import { errMessage } from '../lib/log';
 
@@ -10,96 +10,6 @@ export interface FeedItem {
   source: string;
   category: string;
   guid?: string;
-}
-
-export interface FeedResult {
-  feed: RSSFeed;
-  items: FeedItem[];
-  error?: string;
-  lastUpdated: Date;
-}
-
-// Cache for feed data (5 minutes TTL)
-const CACHE_TTL = 5 * 60 * 1000;
-const feedCache = new Map<string, { data: FeedResult; timestamp: number }>();
-
-// Parse XML/Atom feed to JSON
-function parseFeed(text: string, feed: RSSFeed): FeedItem[] {
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(text, 'text/xml');
-
-  const items: FeedItem[] = [];
-
-  // Try RSS format first
-  const rssItems = doc.querySelectorAll('item');
-  if (rssItems.length > 0) {
-    rssItems.forEach((item) => {
-      const title = item.querySelector('title')?.textContent || '';
-      const link = item.querySelector('link')?.textContent || '';
-      const description =
-        item.querySelector('description')?.textContent || item.querySelector('content\\:encoded')?.textContent || '';
-      const pubDate = item.querySelector('pubDate')?.textContent || '';
-      const guid = item.querySelector('guid')?.textContent || link;
-
-      items.push({
-        title: sanitizeText(title),
-        link: sanitizeUrl(link),
-        description: sanitizeText(stripHtml(description)),
-        pubDate,
-        source: feed.name,
-        category: feed.category,
-        guid,
-      });
-    });
-    return items;
-  }
-
-  // Try Atom format
-  const atomItems = doc.querySelectorAll('entry');
-  if (atomItems.length > 0) {
-    atomItems.forEach((item) => {
-      const title = item.querySelector('title')?.textContent || '';
-      const linkEl = item.querySelector('link[href]') || item.querySelector('link');
-      const link = linkEl?.getAttribute('href') || linkEl?.textContent || '';
-      const description =
-        item.querySelector('summary')?.textContent || item.querySelector('content')?.textContent || '';
-      const pubDate = item.querySelector('published')?.textContent || item.querySelector('updated')?.textContent || '';
-      const guid = item.querySelector('id')?.textContent || link;
-
-      items.push({
-        title: sanitizeText(title),
-        link: sanitizeUrl(link),
-        description: sanitizeText(stripHtml(description)),
-        pubDate,
-        source: feed.name,
-        category: feed.category,
-        guid,
-      });
-    });
-    return items;
-  }
-
-  return items;
-}
-
-// Basic HTML stripper
-function stripHtml(html: string): string {
-  return html
-    .replace(/<[^>]*>/g, '')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;/g, "'")
-    .replace(/&nbsp;/g, ' ')
-    .trim();
-}
-
-// Sanitize text to prevent XSS
-function sanitizeText(text: string): string {
-  return stripHtml(text)
-    .replace(/[<>'"]/g, '')
-    .substring(0, 500);
 }
 
 // Bing News search RSS wraps every item link in a click redirector —
@@ -122,90 +32,7 @@ export function unwrapBingNewsLink(link: string): string {
   }
 }
 
-// Validate and sanitize URL. Also unwraps Bing News' click redirector
-// (`http://www.bing.com/news/apiclick.aspx?...&url=<encoded target>`) so feed
-// cards link straight to the publisher instead of routing readers through
-// Bing's tracker. The server-side aggregator unwraps too; this covers
-// single-feed proxy responses, which arrive as raw XML parsed here.
-function sanitizeUrl(url: string): string {
-  const unwrapped = unwrapBingNewsLink(url);
-  try {
-    const parsed = new URL(unwrapped);
-    return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : '';
-  } catch {
-    return '';
-  }
-}
-
-// Fetch a single feed via our server-side RSS proxy (replaces public CORS proxies)
-async function fetchFeedWithProxy(feed: RSSFeed): Promise<FeedResult> {
-  const result: FeedResult = {
-    feed,
-    items: [],
-    lastUpdated: new Date(),
-  };
-
-  // Check cache first
-  const cached = feedCache.get(feed.id);
-  if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
-    return cached.data;
-  }
-
-  try {
-    // Same-origin URLs (synthesised feeds like /api/v1/feeds/abuse-rss?source=urlhaus)
-    // are fetched directly. Cross-origin URLs go through the SSRF-safe proxy.
-    const url = feed.url.startsWith('/') ? feed.url : `/api/v1/feeds/proxy?url=${encodeURIComponent(feed.url)}`;
-    const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
-    if (!response.ok) {
-      result.error = `proxy returned ${response.status}`;
-      return result;
-    }
-    const text = await response.text();
-    result.items = parseFeed(text, feed);
-    feedCache.set(feed.id, { data: result, timestamp: Date.now() });
-    return result;
-  } catch (err) {
-    result.error = errMessage(err, 'feed unavailable');
-    return result;
-  }
-}
-
 // Fetch multiple feeds in parallel
-export async function fetchMultipleFeeds(feedIds: string[]): Promise<Map<string, FeedResult>> {
-  const feeds = rssFeeds.filter((f) => feedIds.includes(f.id));
-  const results = new Map<string, FeedResult>();
-
-  await Promise.all(
-    feeds.map(async (feed) => {
-      const result = await fetchFeedWithProxy(feed);
-      results.set(feed.id, result);
-    })
-  );
-
-  return results;
-}
-
-/**
- * Stream feed results as each fetch resolves. The callback runs on every
- * settled feed, letting callers update the UI progressively instead of
- * waiting for all feeds to finish.
- *
- * NOTE: prefer `fetchAggregatedFeed` for the common case of "show me the
- * latest items across N feeds." It's one round trip vs. N here, and the
- * server already does the parsing + sorting + capping for you.
- */
-export async function fetchFeedsProgressive(
-  feedIds: string[],
-  onResult: (id: string, result: FeedResult) => void
-): Promise<void> {
-  const feeds = rssFeeds.filter((f) => feedIds.includes(f.id));
-  await Promise.all(
-    feeds.map(async (feed) => {
-      const result = await fetchFeedWithProxy(feed);
-      onResult(feed.id, result);
-    })
-  );
-}
 
 export interface AggregatedFeedItem {
   source: string; // hostname
@@ -359,66 +186,14 @@ export async function fetchAggregatedFeed(
 }
 
 // Get all feeds
-export async function fetchAllFeeds(): Promise<Map<string, FeedResult>> {
-  return fetchMultipleFeeds(rssFeeds.map((f) => f.id));
-}
 
 // Get single feed by ID
-export async function fetchSingleFeed(feedId: string): Promise<FeedResult | null> {
-  const feed = rssFeeds.find((f) => f.id === feedId);
-  if (!feed) return null;
-
-  return fetchFeedWithProxy(feed);
-}
 
 // Clear cache
-export function clearFeedCache(): void {
-  feedCache.clear();
-}
 
 // Get cache stats
-export function getCacheStats(): { size: number; entries: string[] } {
-  return {
-    size: feedCache.size,
-    entries: Array.from(feedCache.keys()),
-  };
-}
 
 // Filter and sort feed items
-export function sortFeedItems(
-  items: FeedItem[],
-  options: {
-    sortBy?: 'date' | 'source';
-    filter?: string;
-    limit?: number;
-  } = {}
-): FeedItem[] {
-  let filtered = [...items];
-
-  // Filter by category/source
-  const filterValue = options.filter;
-  if (filterValue && filterValue !== 'all') {
-    filtered = filtered.filter(
-      (item) => item.category === filterValue || item.source.toLowerCase().includes(filterValue.toLowerCase())
-    );
-  }
-
-  // Sort by date
-  if (options.sortBy === 'date') {
-    filtered.sort((a, b) => {
-      const dateA = new Date(a.pubDate).getTime() || 0;
-      const dateB = new Date(b.pubDate).getTime() || 0;
-      return dateB - dateA;
-    });
-  }
-
-  // Limit results
-  if (options.limit && options.limit > 0) {
-    filtered = filtered.slice(0, options.limit);
-  }
-
-  return filtered;
-}
 
 // Format relative time
 export function formatRelativeTime(dateString: string): string {

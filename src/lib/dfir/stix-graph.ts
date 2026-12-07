@@ -92,7 +92,7 @@ const SDO_TYPES: StixObjectType[] = [
   'opinion',
 ];
 
-export function classifyType(type: string): StixObjectType {
+function classifyType(type: string): StixObjectType {
   return (
     SDO_TYPES.includes(type as StixObjectType)
       ? type

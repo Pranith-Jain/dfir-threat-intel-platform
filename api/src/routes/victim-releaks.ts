@@ -138,7 +138,7 @@ function toIsoDate(s: string | undefined): string | undefined {
   return Number.isFinite(d.getTime()) ? d.toISOString() : undefined;
 }
 
-export async function fetchVictimReleaks(env?: Env, opts: { timeoutMs?: number } = {}): Promise<VictimReleaksResponse> {
+async function fetchVictimReleaks(env?: Env, opts: { timeoutMs?: number } = {}): Promise<VictimReleaksResponse> {
   const timeoutMs = opts.timeoutMs ?? FETCH_TIMEOUT_MS;
   const recent = await fetchJson<Array<{ group_name?: string }>>('https://www.ransomlook.io/api/recent', timeoutMs);
   if (!recent) {

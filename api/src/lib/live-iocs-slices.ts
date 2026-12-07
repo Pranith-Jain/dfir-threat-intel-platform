@@ -212,8 +212,6 @@ export async function readSlice(sourceId: string): Promise<LiveIocSlice | null> 
 // compose-on-read cost one subrequest per source, which does not survive the
 // registry growing.
 
-export const BATCH_SLICE_KEY_PREFIX = 'live-iocs:slice:batch:';
-
 /** Cache API request key for a batch slice (internal URL — never fetched). */
 export function batchSliceKey(batchId: string): Request {
   return new Request(`https://live-iocs-slice.internal/v2/${encodeURIComponent(batchId)}`);

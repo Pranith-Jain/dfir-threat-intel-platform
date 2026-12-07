@@ -52,7 +52,7 @@ export type CaseStudyType =
   | 'hunting'
   | 'report';
 
-export type CandidateStatus = 'pending' | 'approved' | 'skipped' | 'published';
+type CandidateStatus = 'pending' | 'approved' | 'skipped' | 'published';
 
 export interface Candidate {
   key: string; // stable key, e.g. "cve-2026-1234"
@@ -121,7 +121,7 @@ export interface PostAudit {
  * NOT proof the page is gone) and from confirmed-broken links that were
  * pruned before publish.
  */
-export interface LinkVerification {
+interface LinkVerification {
   /** Total distinct reference URLs probed. */
   checked: number;
   /** Resolved live (2xx, not a soft-404). */

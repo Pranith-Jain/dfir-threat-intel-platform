@@ -46,7 +46,7 @@ const SKELETON_SHADOW_TTL_SECONDS = 300;
 const MAX_SKELETONS_PER_RUN = 15;
 const APT_FILE_RE = /^apt_([a-z0-9._-]+)\.txt$/i;
 
-export interface SkeletonActor {
+interface SkeletonActor {
   slug: string;
   canonical_name: string;
   source_dataset: 'maltrail';

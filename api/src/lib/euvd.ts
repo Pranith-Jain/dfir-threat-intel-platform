@@ -18,7 +18,7 @@ const EUVD_API = 'https://euvdservices.enisa.europa.eu/api';
 const UA = 'pranithjain-dfir/1.0 (+https://pranithjain.qzz.io)';
 
 /** `Apr 12, 2024, 7:20:00 AM` → `2024-04-12`. */
-export function euvdDate(value: string | undefined | null): string | undefined {
+function euvdDate(value: string | undefined | null): string | undefined {
   if (!value) return undefined;
   const parts = value.split(',');
   if (parts.length < 2) return undefined;
@@ -77,7 +77,7 @@ function pushUnique(list: string[], value: string): void {
 }
 
 /** Reduce one raw EUVD search item to what the platform surfaces. */
-export function euvdItem(raw: EuvdRaw): EuvdItem {
+function euvdItem(raw: EuvdRaw): EuvdItem {
   const id = raw.id ?? '';
   const aliases = lines(raw.aliases);
   const cveIds: string[] = [];
@@ -124,7 +124,7 @@ export function euvdItem(raw: EuvdRaw): EuvdItem {
  *
  * Matches on the `aliases` list, which EUVD populates with the CVE id.
  */
-export function euvdFind(response: unknown, cveId: string): EuvdItem | undefined {
+function euvdFind(response: unknown, cveId: string): EuvdItem | undefined {
   const items = (response as { items?: EuvdRaw[] })?.items;
   if (!Array.isArray(items)) return undefined;
   const target = cveId.toUpperCase();

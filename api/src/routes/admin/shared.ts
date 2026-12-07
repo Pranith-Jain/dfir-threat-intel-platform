@@ -6,7 +6,7 @@ import { getSiteUrl } from '../../lib/site-config';
 import { kv as csKvKeys } from '../../case-study/kv-keys';
 import { CANDIDATE_TYPES } from '../../case-study/storage/candidates';
 
-export const SLUG_RE = /^[a-z0-9-]+$/;
+const SLUG_RE = /^[a-z0-9-]+$/;
 /**
  * Drafts may also contain `_`. Drafts generated before the slugifier fix were
  * stored under slugs derived from upstream identifiers that used underscores

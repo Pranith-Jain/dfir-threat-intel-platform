@@ -15,8 +15,8 @@ import type { ReactNode } from 'react';
  * <a>/<button>; the primitive itself stays an inline span.
  */
 
-export type BadgeTone = 'neutral' | 'brand' | 'success' | 'critical' | 'warning' | 'mono';
-export type BadgeSize = 'xs' | 'sm';
+type BadgeTone = 'neutral' | 'brand' | 'success' | 'critical' | 'warning' | 'mono';
+type BadgeSize = 'xs' | 'sm';
 
 interface BadgeProps {
   children: ReactNode;
@@ -77,22 +77,3 @@ export function Badge({
  * Wraps the canonical SEVERITY_TONE table (lives in ./severity.ts so this
  * component file stays Fast-Refresh-friendly).
  */
-
-import { SEVERITY_TONE, type Severity } from './severity';
-
-interface SeverityPillProps {
-  severity: Severity;
-  /** Optional label override; defaults to the severity name in uppercase. */
-  label?: string;
-  className?: string;
-}
-
-export function SeverityPill({ severity, label, className = '' }: SeverityPillProps): JSX.Element {
-  return (
-    <span
-      className={`inline-flex items-center rounded border font-mono uppercase tracking-wider px-1.5 py-0.5 text-micro ${SEVERITY_TONE[severity]} ${className}`.trim()}
-    >
-      {label ?? severity}
-    </span>
-  );
-}

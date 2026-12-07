@@ -1,5 +1,5 @@
 import { errMessage } from './err';
-export interface WhoxyDomainResult {
+interface WhoxyDomainResult {
   domain_name: string;
   registrant_name?: string;
   company_name?: string;

@@ -30,11 +30,11 @@
 export const SSVC_SCORING_VERSION = '2.0';
 
 export type SsvcExploitation = 'none' | 'poc' | 'active';
-export type SsvcAutomatable = 'yes' | 'no';
-export type SsvcExposure = 'small' | 'controlled' | 'open';
-export type SsvcTechnicalImpact = 'partial' | 'total';
-export type SsvcMissionWellbeing = 'low' | 'medium' | 'high';
-export type SsvcAction = 'Act' | 'Attend' | 'Track*' | 'Track';
+type SsvcAutomatable = 'yes' | 'no';
+type SsvcExposure = 'small' | 'controlled' | 'open';
+type SsvcTechnicalImpact = 'partial' | 'total';
+type SsvcMissionWellbeing = 'low' | 'medium' | 'high';
+type SsvcAction = 'Act' | 'Attend' | 'Track*' | 'Track';
 
 /** CISA's published SSVC options, as carried in a CVE record's ADP container. */
 export interface CisaSsvc {

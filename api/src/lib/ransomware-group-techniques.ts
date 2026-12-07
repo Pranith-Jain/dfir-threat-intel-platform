@@ -80,4 +80,3 @@ export function techniquesForGroup(mitreGroupId: string): Technique[] {
 }
 
 /** Full catalogue — used to render a "what each ID means" reference table. */
-export const TECHNIQUE_CATALOGUE = Object.values(T);

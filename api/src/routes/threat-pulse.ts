@@ -468,8 +468,7 @@ async function fetchDetectionsPulse(env: Env, out: Map<string, PulseEntity>): Pr
 // ─── Handler ─────────────────────────────────────────────────────────────────
 
 /** Exported so /api/v1/feed-status can read the same cached payload directly. */
-export const THREAT_PULSE_CACHE_KEY = 'https://threat-pulse.internal/v1';
-export const CACHE_TTL_SECONDS = CACHE_TTL;
+const THREAT_PULSE_CACHE_KEY = 'https://threat-pulse.internal/v1';
 
 export async function threatPulseHandler(c: Context<{ Bindings: Env }>): Promise<Response> {
   const cache = (caches as unknown as { default: Cache }).default;

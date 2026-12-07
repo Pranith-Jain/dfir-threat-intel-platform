@@ -3,7 +3,7 @@ import type { ExtractedIoc, AnalyzerOutput } from './report-analyzer-types';
 
 // ── CSV helpers (pure, no deps) ────────────────────────────────────
 
-export function csvEscape(v: string): string {
+function csvEscape(v: string): string {
   if (/[",\n\r]/.test(v)) return `"${v.replace(/"/g, '""')}"`;
   return v;
 }

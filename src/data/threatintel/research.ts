@@ -446,7 +446,7 @@ Three of the more reusable libraries (\`api/src/lib/stix-build.ts\`, \`extract.t
   published: true,
 };
 
-export const researchPosts: ResearchPost[] = [
+const researchPosts: ResearchPost[] = [
   NOVA_LOCKBIT5_QILIN,
   IOC_CONSENSUS_NOISE_FLOOR,
   C2_FRAMEWORK_DOMINANCE,

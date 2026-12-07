@@ -12,14 +12,12 @@
  * throttling; callers should cache aggressively (1 h TTL recommended).
  */
 
-import { errMessage } from './err';
-
 const HR_BASE = 'https://api.hudsonrock.com/json/v3';
 const TIMEOUT_MS = 15_000;
 
 // ─── Shared types ──────────────────────────────────────────────────────────
 
-export interface HRCredential {
+interface HRCredential {
   url: string;
   domain: string;
   username: string;
@@ -59,7 +57,7 @@ export interface HRSearchResponse {
   nextCursor?: string;
 }
 
-export interface HRDomainOverview {
+interface HRDomainOverview {
   _id: string;
   domain: string;
   compromised_employees: number;
@@ -75,7 +73,7 @@ export interface HRDomainOverviewResponse {
   nextCursor?: string;
 }
 
-export interface HRDiscoveryEntry {
+interface HRDiscoveryEntry {
   _id: string;
   url: string;
   domain: string;
@@ -95,7 +93,7 @@ export interface HRAssessmentResponse {
   user_urls: Array<{ url: string; occurrence: number }>;
 }
 
-export interface HRInfectionAnalysis {
+interface HRInfectionAnalysis {
   likely_infection_url: string;
   infection_confidence: number;
   infection_reasoning: string;
@@ -285,18 +283,6 @@ export async function searchByIp(
  *
  * @see https://docs.hudsonrock.com/docs/stealer-search
  */
-export async function searchByStealer(
-  env: HREnv,
-  stealerId: string,
-  opts: {
-    additional_fields?: Array<'installed_software' | 'employee_session_cookies' | 'search_data'>;
-  } = {}
-): Promise<HRSearchResponse> {
-  return hrPost(env, '/search-by-stealer', {
-    stealer: stealerId,
-    ...opts,
-  });
-}
 
 /**
  * Get domain compromise overview statistics.
@@ -371,77 +357,30 @@ export async function infectionAnalysis(env: HREnv, stealerId: string): Promise<
  *
  * @see https://docs.hudsonrock.com/reference/advancedsearch
  */
-export async function advancedSearch(
-  env: HREnv,
-  opts: {
-    domains?: string[];
-    employees?: string[];
-    users?: string[];
-    last_compromised_start?: string;
-    last_compromised_end?: string;
-    last_uploaded_start?: string;
-    last_uploaded_end?: string;
-    min_company_size?: number;
-    max_company_size?: number;
-    industry?: string;
-    country?: string;
-    cursor?: string;
-  }
-): Promise<HRSearchResponse> {
-  return hrPost(env, '/advancedsearch', opts);
-}
 
 /**
  * Find domains by keyword (recon / external attack surface).
  *
  * @see https://docs.hudsonrock.com/reference/search-by-keyword
  */
-export async function searchByKeyword(
-  env: HREnv,
-  keyword: string,
-  opts: { cursor?: string } = {}
-): Promise<{ data: Array<{ domain: string }>; nextCursor?: string }> {
-  return hrPost(env, '/search-by-keyword', { keyword, ...opts });
-}
 
 /**
  * Find URLs by keyword (external attack surface).
  *
  * @see https://docs.hudsonrock.com/reference/searchbykeywordurls
  */
-export async function searchUrlsByKeyword(
-  env: HREnv,
-  keyword: string,
-  opts: { cursor?: string } = {}
-): Promise<{ data: Array<{ url: string; domain: string }>; nextCursor?: string }> {
-  return hrPost(env, '/searchbykeywordurls', { keyword, ...opts });
-}
 
 /**
  * Search for credentials based on password (password-reuse detection).
  *
  * @see https://docs.hudsonrock.com/docs/password-search
  */
-export async function searchByPassword(
-  env: HREnv,
-  password: string,
-  opts: { cursor?: string } = {}
-): Promise<HRSearchResponse> {
-  return hrPost(env, '/search-by-password', { password, ...opts });
-}
 
 /**
  * Search for credentials based on file names found on infected machines.
  *
  * @see https://docs.hudsonrock.com/reference/search-by-file
  */
-export async function searchByFile(
-  env: HREnv,
-  fileName: string,
-  opts: { cursor?: string } = {}
-): Promise<HRSearchResponse> {
-  return hrPost(env, '/search-by-file', { file_name: fileName, ...opts });
-}
 
 /**
  * Get the authenticated user's account info and permissions.
@@ -456,12 +395,3 @@ export async function getAccount(env: HREnv): Promise<HRAccountInfo> {
  * Check if the API key is valid by fetching account info.
  * Returns true if the key works, false if it's invalid/expired.
  */
-export async function validateKey(env: HREnv): Promise<boolean> {
-  try {
-    await getAccount(env);
-    return true;
-  } catch (_catchErr) {
-    console.error('validateKey failed:', errMessage(_catchErr));
-    return false;
-  }
-}

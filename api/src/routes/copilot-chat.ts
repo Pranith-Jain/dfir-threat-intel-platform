@@ -6,7 +6,7 @@ import { visitorOwnerId, visitorVisibilityFilter, visitorOwns } from '../lib/vis
 import type { AgentState } from '../lib/agent/types';
 import { detectType } from '../lib/report/subject-resolver';
 
-export interface ChatMessage {
+interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
   content: string;
   agent_id?: string;

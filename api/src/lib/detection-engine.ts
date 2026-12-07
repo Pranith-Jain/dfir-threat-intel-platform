@@ -21,7 +21,7 @@
  * `src/lib/dfir/detection-engine.ts` is a verbatim mirror for the browser.
  */
 
-export type EngineIocKind = 'ip' | 'url' | 'domain' | 'hash';
+type EngineIocKind = 'ip' | 'url' | 'domain' | 'hash';
 
 export interface EngineIndicator {
   value: string;
@@ -33,13 +33,13 @@ export interface EngineIndicator {
   observed_at?: string;
 }
 
-export type DetectionSeverity = 'low' | 'medium' | 'high' | 'critical';
+type DetectionSeverity = 'low' | 'medium' | 'high' | 'critical';
 
 /**
  * Predicate body shared by `match` and `exclude`. Every present field has
  * to hold AND-style for the indicator to match the predicate.
  */
-export interface MatchPredicate {
+interface MatchPredicate {
   kind?: EngineIocKind | EngineIocKind[];
   /** Exact feed source id(s) — e.g. "c2-intel", "threatfox". */
   source?: string | string[];

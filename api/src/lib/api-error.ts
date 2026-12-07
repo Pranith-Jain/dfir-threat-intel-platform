@@ -25,7 +25,7 @@ function safeMsg(env: Env, err: unknown): string {
   return safeErrorMessage(env, err);
 }
 
-export interface ApiErrorBody {
+interface ApiErrorBody {
   error: string;
   message: string;
   fields?: Record<string, string>;
@@ -146,18 +146,3 @@ export function serviceUnavailable(c: Context, message = 'service unavailable'):
  * 'briefings database') surfaced in the response message so operators
  * can debug from the response body alone.
  */
-export function requireDb(c: Context, name = 'database'): D1Database | null | Response {
-  const db = c.env.BRIEFINGS_DB;
-  if (!db) {
-    return serviceUnavailable(c, `${name} is not configured on this deployment`);
-  }
-  return db;
-}
-
-export function requireKv(c: Context, name = 'cache'): KVNamespace | null | Response {
-  const kv = c.env.KV_CACHE;
-  if (!kv) {
-    return serviceUnavailable(c, `${name} is not configured on this deployment`);
-  }
-  return kv;
-}

@@ -17,7 +17,7 @@
  * Bodies cached on demand with a 50-entry LRU.
  */
 
-export interface PcmLayerCount {
+interface PcmLayerCount {
   layer: number;
   name: string;
   count: number;
@@ -58,7 +58,7 @@ export interface PcmItem {
   source_type: string | null;
 }
 
-export interface PcmLayerBody {
+interface PcmLayerBody {
   layer: number;
   name: string;
   trust: number | null;

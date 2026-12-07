@@ -10,13 +10,6 @@ export function text(value: unknown): string {
   return typeof value === 'string' ? value : value == null ? '' : String(value);
 }
 
-export function fmtDay(iso?: string | null): string {
-  if (!iso) return '';
-  const t = Date.parse(iso);
-  if (!Number.isFinite(t)) return '';
-  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(t);
-}
-
 export function fmtDayFull(iso?: string | null): string {
   if (!iso) return '';
   const t = Date.parse(iso);
@@ -28,14 +21,6 @@ export function fmtDayFull(iso?: string | null): string {
     year: 'numeric',
     timeZone: 'UTC',
   }).format(t);
-}
-
-export function fmtNum(value?: number | null): string {
-  if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
-  if (value >= 1e9) return `${(value / 1e9).toFixed(1).replace(/\.0$/, '')}B`;
-  if (value >= 1e6) return `${(value / 1e6).toFixed(1).replace(/\.0$/, '')}M`;
-  if (value >= 1e4) return `${Math.round(value / 1e3)}K`;
-  return Math.round(value).toLocaleString('en-US');
 }
 
 /** Case-insensitive substring match that never throws on missing fields. */

@@ -2,7 +2,7 @@ import { useEffect, useId, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 
-export type DrawerSide = 'right' | 'left';
+type DrawerSide = 'right' | 'left';
 
 export interface DrawerProps {
   open: boolean;

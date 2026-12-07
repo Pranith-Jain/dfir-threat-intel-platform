@@ -16,25 +16,13 @@ import type { Transfer } from './chain-sources/types';
 import { safeNullLog } from './safe-catch';
 
 const FETCH_TIMEOUT = 10_000;
-const CTX_CACHE_TTL = 300; // 5 min
+// 5 min
 const TX_CACHE_TTL = 120; // 2 min
 const TX_LIMIT = 12;
 
 const BS_BASE = 'https://eth.blockscout.com/api/v2';
 
 const RE_EVM = /^0x[a-fA-F0-9]{40}$/;
-
-export interface AddressContext {
-  found: boolean;
-  is_contract: boolean;
-  is_scam: boolean;
-  ens_name: string | null;
-  /** Best human-readable label: contract name, public tag, or named-entity tag. */
-  label: string | null;
-  reputation: string | null;
-  source: string;
-  source_url: string;
-}
 
 export interface TokenTransfer {
   tx_hash: string;
@@ -61,11 +49,6 @@ interface BSAddressLite {
   reputation?: string | null;
   public_tags?: Array<{ display_name?: string; label?: string } | string>;
   metadata?: { tags?: Array<{ name?: string; tagType?: string }> } | null;
-}
-
-interface BSAddressResponse extends BSAddressLite {
-  status?: string;
-  message?: string;
 }
 
 interface BSTransferItem {
@@ -119,53 +102,6 @@ export function fmtAmount(rawDec: string, decimals: number, precision = 4): stri
   return `${intPart}${fracPart ? '.' + fracPart : ''}`;
 }
 
-const EMPTY_CTX = (address: string): AddressContext => ({
-  found: false,
-  is_contract: false,
-  is_scam: false,
-  ens_name: null,
-  label: null,
-  reputation: null,
-  source: 'Blockscout (eth.blockscout.com)',
-  source_url: `https://eth.blockscout.com/address/${address}`,
-});
-
-export async function getAddressContext(address: string): Promise<AddressContext> {
-  if (!RE_EVM.test(address)) return EMPTY_CTX(address);
-
-  const cache = (caches as unknown as { default: Cache }).default;
-  const lower = address.toLowerCase();
-  const cacheKey = new Request(`https://blockscout-cache.internal/v1/ctx/${lower}`);
-  const cached = await cache.match(cacheKey);
-  if (cached) return (await cached.json()) as AddressContext;
-
-  const res = await fetchWithTimeout(`${BS_BASE}/addresses/${address}`);
-  if (!res || !res.ok) return EMPTY_CTX(address);
-
-  const body = (await safeNullLog('blockscout-address-json', res.json())) as BSAddressResponse | null;
-  if (!body || !body.hash) return EMPTY_CTX(address);
-
-  const ctx: AddressContext = {
-    found: true,
-    is_contract: Boolean(body.is_contract),
-    is_scam: Boolean(body.is_scam),
-    ens_name: body.ens_domain_name ?? null,
-    label: pickLabel(body),
-    reputation: body.reputation ?? null,
-    source: 'Blockscout (eth.blockscout.com)',
-    source_url: `https://eth.blockscout.com/address/${address}`,
-  };
-
-  const stored = new Response(JSON.stringify(ctx), {
-    headers: {
-      'Content-Type': 'application/json',
-      'Cache-Control': `public, max-age=${CTX_CACHE_TTL}`,
-    },
-  });
-  void cache.put(cacheKey, stored);
-  return ctx;
-}
-
 export async function getRecentTransfers(address: string, flaggedSet: Set<string>): Promise<TokenTransfer[]> {
   if (!RE_EVM.test(address)) return [];
 
@@ -175,7 +111,9 @@ export async function getRecentTransfers(address: string, flaggedSet: Set<string
   const cached = await cache.match(cacheKey);
   let raw: BSTransferItem[] | null = null;
   if (cached) {
-    raw = ((await safeNullLog('blockscout-cached-json', cached.json())) as { items?: BSTransferItem[] } | null)?.items ?? null;
+    raw =
+      ((await safeNullLog('blockscout-cached-json', cached.json())) as { items?: BSTransferItem[] } | null)?.items ??
+      null;
   }
 
   if (!raw) {

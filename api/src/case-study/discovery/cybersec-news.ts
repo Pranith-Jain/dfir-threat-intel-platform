@@ -1,6 +1,4 @@
-import { createRssRunner, type RssRunnerDeps } from './rss-util';
-
-export type DiscoverDeps = RssRunnerDeps;
+import { createRssRunner } from './rss-util';
 
 /** General cybersecurity news feeds. Deliberately excludes
  *  bleepingcomputer.com and thehackernews.com which are already

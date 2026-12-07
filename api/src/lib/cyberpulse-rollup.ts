@@ -38,7 +38,7 @@ interface GroupedRow {
   victim: string | null;
 }
 
-export interface DailyRollupRow {
+interface DailyRollupRow {
   bucket_date: string;
   total: number;
   incident_type: string;
@@ -83,7 +83,7 @@ export async function ensureDailyRollupTable(db: D1Database): Promise<void> {
  * isolate's life. That also keeps this off the hot path — at most one
  * sqlite_master read per isolate rather than per request.
  */
-export function rollupTableExists(db: D1Database): Promise<boolean> {
+function rollupTableExists(db: D1Database): Promise<boolean> {
   if (!rollupTablePresent) {
     // try/catch rather than `.catch()` on the promise: under the Workers test
     // pool an empty-result `.first()` rejection is reported as an uncaught
@@ -103,7 +103,7 @@ export function rollupTableExists(db: D1Database): Promise<boolean> {
 }
 
 /** Test seam — clears the memoised existence probe. */
-export function resetRollupTableProbe(): void {
+function resetRollupTableProbe(): void {
   rollupTablePresent = null;
 }
 

@@ -24,7 +24,7 @@ interface CacheEntry {
 
 type CacheBlob = Record<string, CacheEntry>;
 
-export interface UrlCacheKV {
+interface UrlCacheKV {
   get(key: string, type: 'json'): Promise<unknown>;
   put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void>;
 }

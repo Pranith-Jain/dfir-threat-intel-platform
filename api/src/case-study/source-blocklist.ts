@@ -19,7 +19,7 @@
  */
 
 /** Hostnames (no scheme, no `www.`) whose candidates must never be surfaced. */
-export const BLOCKED_DISCOVERY_HOSTS: readonly string[] = ['exploitgrid.net'];
+const BLOCKED_DISCOVERY_HOSTS: readonly string[] = ['exploitgrid.net'];
 
 function isBlockedUrl(value: unknown): boolean {
   if (typeof value !== 'string' || !/^https?:\/\//i.test(value)) return false;

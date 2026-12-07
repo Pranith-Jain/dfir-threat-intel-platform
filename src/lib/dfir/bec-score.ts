@@ -26,7 +26,7 @@ export interface DomainApiResponse {
 
 export type Severity = 'critical' | 'high' | 'medium' | 'low' | 'info';
 
-export interface Gap {
+interface Gap {
   id: string;
   title: string;
   severity: Severity;

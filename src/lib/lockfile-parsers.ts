@@ -6,7 +6,7 @@
  * proxy; everything here runs in the browser.
  */
 
-export interface Pkg {
+interface Pkg {
   name: string;
   ecosystem: string;
   version?: string;

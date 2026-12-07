@@ -415,7 +415,7 @@ export async function getIocObjects(
   return out;
 }
 
-export async function getActorObjects(
+async function getActorObjects(
   db: D1Database,
   limit: number,
   addedAfter?: string,
@@ -486,7 +486,7 @@ export async function getActorObjects(
   );
 }
 
-export async function getMalwareObjects(
+async function getMalwareObjects(
   db: D1Database,
   limit: number,
   addedAfter?: string,

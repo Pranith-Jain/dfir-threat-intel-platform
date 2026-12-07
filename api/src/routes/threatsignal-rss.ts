@@ -47,7 +47,7 @@ import { safeErrorMessage } from '../lib/error';
 
 /* ── Source registry ────────────────────────────────────────────── */
 
-export interface RssSource {
+interface RssSource {
   /** Stable id used in the aggregate response, KV cache key, and page
    *  filter pills. Lowercase, no spaces. */
   id: string;
@@ -171,7 +171,7 @@ const FETCH_UA =
 
 /* ── Public types ───────────────────────────────────────────────── */
 
-export interface RssItem {
+interface RssItem {
   id: string;
   title: string;
   link: string;
@@ -187,7 +187,7 @@ export interface RssItem {
   sourceAccent: RssSource['accent'];
 }
 
-export interface RssChannel {
+interface RssChannel {
   title: string;
   link: string;
   description: string;
@@ -195,7 +195,7 @@ export interface RssChannel {
   lastBuildDate: string | null;
 }
 
-export interface RssFeed {
+interface RssFeed {
   source: Pick<RssSource, 'id' | 'name' | 'author' | 'accent' | 'displayLink'>;
   channel: RssChannel;
   items: RssItem[];
@@ -203,7 +203,7 @@ export interface RssFeed {
   stale: boolean;
 }
 
-export interface RssAggregate {
+interface RssAggregate {
   /** ISO 8601 timestamp of when this aggregate was assembled. */
   assembledAt: string;
   /** Per-source status. A source is omitted from `feeds` (and its items

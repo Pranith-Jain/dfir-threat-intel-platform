@@ -36,7 +36,7 @@ import { trackEvent, visitorCountry } from '../lib/analytics';
  *
  * GET /api/v1/feed-quality
  */
-export const FEED_QUALITY_CACHE_KEY = 'https://feed-quality-cache.internal/v1';
+const FEED_QUALITY_CACHE_KEY = 'https://feed-quality-cache.internal/v1';
 const CACHE_KEY = FEED_QUALITY_CACHE_KEY;
 const CACHE_TTL_SECONDS = 60 * 60;
 const HISTORY_WINDOW_DAYS = 7;

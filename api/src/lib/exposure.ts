@@ -5,7 +5,7 @@ import type { ProviderEnv, ProviderResult } from '../providers/types';
 
 const MAX_SUBDOMAINS = 20;
 
-export interface ExposureSubdomain {
+interface ExposureSubdomain {
   name: string;
   ips: string[];
   shodan?: ProviderResult;

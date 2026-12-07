@@ -727,7 +727,7 @@ export const FEED_SOURCES: Record<SourceId, FeedSource> = {
 // ─── Plain URL list (one URL per line, http-prefixed) ────────────────────────
 // Used by: Phishing.Database, VXVault, and similar URL-only feeds.
 
-export function parseUrlList(body: string, cap: number = CAP): IocEntry[] {
+function parseUrlList(body: string, cap: number = CAP): IocEntry[] {
   return body
     .split('\n')
     .map((l) => l.trim())

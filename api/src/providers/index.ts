@@ -1,5 +1,5 @@
 import type { ProviderId, ProviderAdapter, ProviderEnv } from './types';
-import { PROVIDER_SUPPORT, PROVIDER_TIMEOUT_MS, PROVIDER_TIER, providerTimeoutMs } from './types';
+import { PROVIDER_SUPPORT, PROVIDER_TIMEOUT_MS, providerTimeoutMs } from './types';
 import { virustotal } from './virustotal';
 import { abuseipdb } from './abuseipdb';
 import { shodan } from './shodan';
@@ -70,7 +70,7 @@ import { apivoid } from './apivoid';
 import { metadefender } from './metadefender';
 import { ctiwatch } from './ctiwatch';
 
-export { PROVIDER_SUPPORT, PROVIDER_TIMEOUT_MS, PROVIDER_TIER, providerTimeoutMs };
+export { PROVIDER_SUPPORT, PROVIDER_TIMEOUT_MS, providerTimeoutMs };
 
 export const ADAPTERS: Record<ProviderId, ProviderAdapter> = {
   virustotal,

@@ -22,7 +22,7 @@ const CACHE_TTL = 24 * 60 * 60; // 24h
 const FETCH_TIMEOUT = 15_000;
 const UA = 'pranithjain.qzz.io CTI (read-only)';
 
-export interface KqlQuerySummary {
+interface KqlQuerySummary {
   id: string;
   title: string;
   group: string;
@@ -30,7 +30,7 @@ export interface KqlQuerySummary {
   mitre: string;
 }
 
-export interface KqlIndexResponse {
+interface KqlIndexResponse {
   source: string;
   fetched_at: string;
   total_queries: number;
@@ -38,7 +38,7 @@ export interface KqlIndexResponse {
   queries: KqlQuerySummary[];
 }
 
-export interface KqlQueryDetail {
+interface KqlQueryDetail {
   source: string;
   id: string;
   title: string;

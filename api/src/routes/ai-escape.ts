@@ -132,7 +132,7 @@ const REPORT_KLASS = ['containment-breach', 'agent-hijack', 'supply-chain', 'too
 const REPORT_STATUS = ['pending', 'approved', 'rejected'] as const;
 const REPORTS_PER_IP_PER_DAY = 5;
 
-export interface EscapeReportInput {
+interface EscapeReportInput {
   title?: unknown;
   klass?: unknown;
   occurred?: unknown;

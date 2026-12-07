@@ -36,7 +36,7 @@ export interface KpExploit {
   evidence: string | null;
 }
 
-export interface KpFeedItemRef {
+interface KpFeedItemRef {
   title: string | null;
   url: string | null;
   published: string | null;
@@ -51,7 +51,7 @@ export interface KpFeedItem {
   image: string | null;
 }
 
-export interface KpStats {
+interface KpStats {
   listedTools: number;
   listedExploits: number;
   feedItems: Record<string, number>;

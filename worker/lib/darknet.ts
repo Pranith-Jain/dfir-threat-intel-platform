@@ -127,7 +127,7 @@ export interface OnionLookupResult {
 
 // ─── ChainAbuse: Types ────────────────────────────────────────────────────
 
-export interface ChainAbuseReport {
+interface ChainAbuseReport {
   id: string;
   address: string;
   chain: string;
@@ -147,7 +147,7 @@ export interface ChainAbuseReport {
  * as a clean wallet. `verdict` is required on every result so a caller cannot
  * accidentally infer "clean" from an empty report list.
  */
-export type ChainAbuseVerdict = 'clean' | 'flagged' | 'unknown';
+type ChainAbuseVerdict = 'clean' | 'flagged' | 'unknown';
 
 export interface ChainAbuseResult {
   address: string;

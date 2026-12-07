@@ -323,9 +323,6 @@ export function formatContract(family: VoiceFamily): string {
  * constants were before the family split. Kept because tests and the social
  * path import them; new code should use the functions.
  */
-export const VOICE_IDENTITY = voiceIdentity('vuln');
-export const ANSWER_FIRST = answerFirst('vuln');
-export const FORMAT_CONTRACT = formatContract('vuln');
 
 /**
  * @deprecated Retained only so existing imports resolve during the migration
@@ -333,4 +330,3 @@ export const FORMAT_CONTRACT = formatContract('vuln');
  * removed — see `research/dossier.ts`, which prevents ungrounded output by
  * supplying real facts rather than by post-hoc detection.
  */
-export const LEGACY_COPYWRITING_RULES = '';

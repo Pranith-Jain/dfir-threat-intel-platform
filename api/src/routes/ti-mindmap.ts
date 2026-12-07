@@ -150,7 +150,7 @@ async function resolveAnalyzeText(body: AnalyzeBody): Promise<ResolvedText | Ret
 
 const TTM_BASE_SYSTEM = 'You are a senior cyber threat intelligence analyst summarizing threat reports.';
 
-export interface AnalyzeResult {
+interface AnalyzeResult {
   title: string | null;
   textLength: number;
   elapsed_ms: number;
@@ -251,7 +251,7 @@ async function runAnalyze(
   };
 }
 
-export interface TiMindmapAnalyzeBody extends AnalyzeBody {
+interface TiMindmapAnalyzeBody extends AnalyzeBody {
   /** Convenience alias some callers use. */
   article?: string;
 }

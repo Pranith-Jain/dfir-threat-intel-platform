@@ -536,7 +536,7 @@ export function fromKitploitExploits(data: { exploits?: KpExploitLike[] } | null
   return out;
 }
 
-export function eventCveId(e: Pick<PulseEvent, 'id' | 'title'>): string | null {
+function eventCveId(e: Pick<PulseEvent, 'id' | 'title'>): string | null {
   return CVE_ID_RE.exec(`${e.id} ${e.title}`)?.[0]?.toUpperCase() ?? null;
 }
 

@@ -199,7 +199,7 @@ export function findOgOverride(pathname: string): OgOverride | null {
   }
   return merged;
 }
-export interface OgPageMeta {
+interface OgPageMeta {
   title: string;
   description: string;
   /** Top type badge, e.g. "DFIR TOOLKIT". */

@@ -21,7 +21,7 @@ import { FEED_STATUS_CACHE_KEY } from './feed-status';
 
 // ── Types ───────────────────────────────────────────────────────────────
 
-export interface ThreatForecast {
+interface ThreatForecast {
   threat_type: string;
   probability: number;
   timeframe: string;
@@ -30,7 +30,7 @@ export interface ThreatForecast {
   indicators_to_watch: string[];
 }
 
-export interface SectorRisk {
+interface SectorRisk {
   sector: string;
   current_risk: number;
   trend: 'increasing' | 'stable' | 'decreasing';
@@ -39,7 +39,7 @@ export interface SectorRisk {
   recommendations: string[];
 }
 
-export interface AttributionAssessment {
+interface AttributionAssessment {
   target: string;
   evidence: {
     technical: Array<{ indicator: string; weight: number; source: string }>;
@@ -55,7 +55,7 @@ export interface AttributionAssessment {
   };
 }
 
-export interface IntelligenceGap {
+interface IntelligenceGap {
   topic: string;
   priority: 'critical' | 'high' | 'medium' | 'low';
   current_knowledge: number;
@@ -74,7 +74,7 @@ export interface IntelligenceGap {
   addressed_by_pir?: boolean;
 }
 
-export interface PredictiveReport {
+interface PredictiveReport {
   generated_at: string;
   forecasts: ThreatForecast[];
   sector_risks: SectorRisk[];
@@ -139,7 +139,7 @@ const SECTOR_THREAT_PROFILES: Record<
 /**
  * Generate threat forecasts based on current date and patterns.
  */
-export function generateThreatForecasts(): ThreatForecast[] {
+function generateThreatForecasts(): ThreatForecast[] {
   const now = new Date();
   const currentMonth = now.getMonth() + 1;
   const forecasts: ThreatForecast[] = [];
@@ -188,7 +188,7 @@ export function generateThreatForecasts(): ThreatForecast[] {
 /**
  * Generate sector risk assessments.
  */
-export function generateSectorRisks(): SectorRisk[] {
+function generateSectorRisks(): SectorRisk[] {
   const risks: SectorRisk[] = [];
 
   for (const [sector, profile] of Object.entries(SECTOR_THREAT_PROFILES)) {
@@ -214,7 +214,7 @@ export function generateSectorRisks(): SectorRisk[] {
 /**
  * Assess attribution confidence based on evidence.
  */
-export function assessAttribution(
+function assessAttribution(
   technicalEvidence: Array<{ indicator: string; type: string }>,
   behavioralEvidence: Array<{ pattern: string }>,
   actorHints?: string[]
@@ -289,7 +289,7 @@ export function assessAttribution(
  * Identify intelligence gaps based on current knowledge state, PIRs, and
  * source coverage.
  */
-export function identifyIntelligenceGaps(pirs?: Pir[], sourceCoverage?: Record<string, string>): IntelligenceGap[] {
+function identifyIntelligenceGaps(pirs?: Pir[], sourceCoverage?: Record<string, string>): IntelligenceGap[] {
   const gaps: IntelligenceGap[] = [];
 
   // Static knowledge gaps
@@ -396,7 +396,7 @@ export function identifyIntelligenceGaps(pirs?: Pir[], sourceCoverage?: Record<s
 /**
  * Generate a complete predictive intelligence report.
  */
-export function generatePredictiveReport(): PredictiveReport {
+function generatePredictiveReport(): PredictiveReport {
   return {
     generated_at: new Date().toISOString(),
     forecasts: generateThreatForecasts(),

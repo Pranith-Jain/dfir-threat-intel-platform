@@ -31,12 +31,12 @@ import type { Env } from '../env';
 import { kvPutIfChanged } from './safe-catch';
 
 // ── Constants ──────────────────────────────────────────────────────────
-export const OWASP_AI_LANDSCAPE_KV_KEY = 'owasp-ai-landscape:v1';
-export const OWASP_AI_LANDSCAPE_META_KEY = 'owasp-ai-landscape:meta:v1';
-export const CURATED_TOOLBOX_KV_KEY = 'curated-toolbox:v1';
-export const CURATED_TOOLBOX_META_KEY = 'curated-toolbox:meta:v1';
-export const CURATED_CERTS_KV_KEY = 'curated-certs:v1';
-export const CURATED_CERTS_META_KEY = 'curated-certs:meta:v1';
+const OWASP_AI_LANDSCAPE_KV_KEY = 'owasp-ai-landscape:v1';
+const OWASP_AI_LANDSCAPE_META_KEY = 'owasp-ai-landscape:meta:v1';
+const CURATED_TOOLBOX_KV_KEY = 'curated-toolbox:v1';
+const CURATED_TOOLBOX_META_KEY = 'curated-toolbox:meta:v1';
+const CURATED_CERTS_KV_KEY = 'curated-certs:v1';
+const CURATED_CERTS_META_KEY = 'curated-certs:meta:v1';
 /** 30 days — landscape data is overwritten by daily cron, but a stale
  *  key is still useful fallback. Prevents orphaned keys if sync stops. */
 const DATA_TTL_S = 30 * 24 * 3600;
@@ -60,7 +60,7 @@ export interface CuratedMirror {
   shadowKind: 'curated' | 'curated-certs';
 }
 
-export const MIRRORS: readonly CuratedMirror[] = [
+const MIRRORS: readonly CuratedMirror[] = [
   {
     id: 'toolbox',
     startmeUrl: 'https://start.me/p/gGj8gn/mastering-threat-intelligence-platforms',
@@ -99,9 +99,9 @@ function shadowCacheReq(kind: string, kvKey: string): Request {
 
 /* ─────────────────────────── OWASP AI Landscape ─────────────────────── */
 
-export type OwaspNodeType = 'umbrella' | 'sub-umbrella' | 'guide' | 'standard' | 'cheat sheet' | 'tool' | 'ctf';
+type OwaspNodeType = 'umbrella' | 'sub-umbrella' | 'guide' | 'standard' | 'cheat sheet' | 'tool' | 'ctf';
 
-export interface OwaspNode {
+interface OwaspNode {
   title: string;
   description: string;
   url: string;
@@ -109,7 +109,7 @@ export interface OwaspNode {
   children?: OwaspNode[];
 }
 
-export interface OwaspLandscapePayload {
+interface OwaspLandscapePayload {
   name: string;
   description: string;
   source: string;
@@ -173,7 +173,7 @@ function countNodes(nodes: OwaspNode[]): { umbrellas: number; subUmbrellas: numb
 }
 
 /** Manual fallback used until the first successful cron run. */
-export const OWASP_AI_LANDSCAPE_SEED: OwaspLandscapePayload = {
+const OWASP_AI_LANDSCAPE_SEED: OwaspLandscapePayload = {
   name: 'OWASP AI Security Landscape',
   description: 'A comprehensive overview of OWASP resources for AI and machine learning security.',
   source: 'seed:v1',
@@ -412,7 +412,7 @@ export async function getOwaspAiLandscapeMetaHandler(c: Context<{ Bindings: Env 
 
 /* ─────────────────────────── Curated Toolbox ───────────────────────── */
 
-export interface CuratedTool {
+interface CuratedTool {
   section: string;
   title: string;
   url: string;
@@ -522,7 +522,7 @@ function parseStartmeMarkdown(md: string): {
 }
 
 /** Manual fallback used until the first successful cron run. */
-export const CURATED_TOOLBOX_SEED: CuratedToolboxPayload = {
+const CURATED_TOOLBOX_SEED: CuratedToolboxPayload = {
   source: 'seed:v1',
   sourceUrl: CURATED_STARTME_URL,
   fetchedAt: '1970-01-01T00:00:00.000Z',
@@ -643,7 +643,7 @@ export const CURATED_TOOLBOX_SEED: CuratedToolboxPayload = {
  *  Curated subset of widely-known free certification tracks — vendor,
  *  university, and community programs. The cron will overwrite this
  *  with the live Syberseeker start.me page within the first daily tick. */
-export const CURATED_CERTS_SEED: CuratedToolboxPayload = {
+const CURATED_CERTS_SEED: CuratedToolboxPayload = {
   source: 'seed:v1',
   sourceUrl: 'https://start.me/p/xb2ReR/free-certification-courses-by-syberseeker',
   fetchedAt: '1970-01-01T00:00:00.000Z',
@@ -840,7 +840,7 @@ export const CURATED_CERTS_SEED: CuratedToolboxPayload = {
 
 /* ─── Generic mirror engine (shared by toolbox + certs) ─── */
 
-export async function syncCuratedMirror(
+async function syncCuratedMirror(
   env: Env,
   config: CuratedMirror
 ): Promise<{ ok: boolean; error?: string; totalTools?: number; totalSections?: number }> {
@@ -922,11 +922,7 @@ export async function syncCuratedMirror(
   }
 }
 
-export async function getCuratedHandler(
-  c: Context<{ Bindings: Env }>,
-  config: CuratedMirror,
-  seed: CuratedToolboxPayload
-) {
+async function getCuratedHandler(c: Context<{ Bindings: Env }>, config: CuratedMirror, seed: CuratedToolboxPayload) {
   const kv = c.env.KV_CACHE;
   if (!kv) {
     return c.json(seed, 200, { 'cache-control': 'public, max-age=60' });
@@ -967,7 +963,7 @@ export async function getCuratedHandler(
   return c.json({ ...seed, meta }, 200, { 'cache-control': 'public, max-age=60' });
 }
 
-export async function getCuratedMetaHandler(c: Context<{ Bindings: Env }>, config: CuratedMirror) {
+async function getCuratedMetaHandler(c: Context<{ Bindings: Env }>, config: CuratedMirror) {
   const kv = c.env.KV_CACHE;
   if (!kv) return c.json({ ok: true, source: 'seed' }, 200, { 'cache-control': 'no-store' });
   // L1: cache-api shadow (60s TTL is fine for meta — UI just shows the

@@ -14,7 +14,7 @@ export interface InfraType {
   aliases?: string[];
 }
 
-export const INFRA_TYPES: InfraType[] = [
+const INFRA_TYPES: InfraType[] = [
   // ── Energy & Power ──────────────────────────────────────────────────────
   {
     key: 'power_plant',
@@ -590,6 +590,3 @@ export function buildAliasIndex(): Map<string, string> {
 }
 
 /** All unique categories for filter UI. */
-export function allCategories(): string[] {
-  return [...new Set(INFRA_TYPES.map((t) => t.category))].sort();
-}

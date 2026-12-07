@@ -42,7 +42,7 @@ export { readBlogPostShadowed } from './lib/blog-kv';
 // Re-export the copy-resolution surface — existing consumers (tests,
 // worker/og-data.ts) import it from here.
 export { OG_OVERRIDES, ogMetaForPath } from './og-copy';
-export type { OgOverride, OgPageMeta } from './og-copy';
+export type { OgOverride } from './og-copy';
 
 /** The one true public origin. Used for canonical/OG URLs so they can never
  *  be poisoned by a request arriving on a non-canonical host. This is also the
@@ -71,7 +71,7 @@ function canonicalOriginFor(pathname: string, env: Env): string {
  * so `/copilot` → `/threatintel/tools/copilot` points at panopticon rather than
  * at whatever host the visitor happened to land on.
  */
-export function canonicalUrlFor(url: URL, env: Env): string {
+function canonicalUrlFor(url: URL, env: Env): string {
   const redirectTarget = url.pathname && REDIRECT_CANONICALS[url.pathname];
   if (redirectTarget) return `${canonicalOriginFor(redirectTarget, env)}${redirectTarget}`;
   return `${canonicalOriginFor(url.pathname, env)}${url.pathname}${url.search}`;
@@ -89,7 +89,7 @@ export function canonicalUrlFor(url: URL, env: Env): string {
  */
 const OG_CACHE_VERSION = 'v14';
 
-export const OG_CACHE_TTL_SECONDS = 86400;
+const OG_CACHE_TTL_SECONDS = 86400;
 
 const HTML_ATTR_ESCAPE: Record<string, string> = {
   '&': '&amp;',
@@ -759,7 +759,7 @@ function blogIndexLd(posts: BlogRecord[]): string {
  * cached alongside the OG-rewritten HTML (pathname@etag), so it follows the
  * same ~1-day staleness window as the per-route OG metadata.
  */
-export async function resolveBlogJsonLd(url: URL, env: Env): Promise<string> {
+async function resolveBlogJsonLd(url: URL, env: Env): Promise<string> {
   if (!env.CASE_STUDIES) return '';
   try {
     const m = /^\/blog\/([a-z0-9-]{1,200})$/.exec(url.pathname);

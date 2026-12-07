@@ -23,7 +23,7 @@ import type { Candidate } from '../types';
 import { extractPage, MAX_PAGES } from './extract';
 import { findCveIds, enrichCves, enrichFromPlatform, topicKeyword, type PlatformFacts } from './enrich';
 import { discoverTopicCorpus, searchTopicNews, suppliedCveIds, suppliedUrls } from './topic';
-import { renderDossier, type ResearchDossier } from './dossier';
+import { type ResearchDossier } from './dossier';
 
 export interface ResearchDeps {
   candidate: Candidate;
@@ -188,9 +188,5 @@ export async function researchCandidate(deps: ResearchDeps): Promise<ResearchDos
 }
 
 /** Convenience wrapper: research then render, for direct use in prompts. */
-export async function researchAndRender(deps: ResearchDeps): Promise<{ dossier: ResearchDossier; rendered: string }> {
-  const dossier = await researchCandidate(deps);
-  return { dossier, rendered: renderDossier(dossier) };
-}
 
 export type { ResearchDossier };

@@ -72,7 +72,7 @@ const SESSION_TTL_SECONDS = 12 * 60 * 60;
 const SESSION_CACHE_KEY = 'https://ctiwatch-session.internal/v1/cookie';
 const PAYLOAD_CACHE_PREFIX = 'https://ctiwatch-cache.internal/v1/vulns';
 
-export type CtiwatchSeverity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'UNKNOWN';
+type CtiwatchSeverity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'UNKNOWN';
 
 /** One parsed ctiwatch row, narrowed to what the platform consumes. */
 export interface CtiwatchVuln {

@@ -1,14 +1,14 @@
 import { memo, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, Search as SearchIcon, X } from 'lucide-react';
-import { SECTIONS, EXTERNAL, TOOL_COUNT, type Tool, type Section, type ToolGroup } from './tool-sections';
+import { SECTIONS, EXTERNAL, type Tool, type Section, type ToolGroup } from './tool-sections';
 import { useDebounce } from '../../hooks/useDebounce';
 import { useFeatures, toolVisible } from '../../lib/features';
 
 // Re-export so existing call sites (CommandPalette, DFIR.tsx) that previously
 // imported these from ToolGrid keep working without churn.
-export { SECTIONS, TOOL_COUNT };
-export type { Tool, Section, ToolGroup };
+export { SECTIONS };
+export type { Tool };
 
 const Card = memo(function Card({ tool }: { tool: Tool }): JSX.Element {
   const { path, label, desc, icon: Icon, external } = tool;

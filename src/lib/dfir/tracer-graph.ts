@@ -5,10 +5,10 @@ import type {
   GraphEdgeData,
 } from '../../pages/threatintel/relationship-graph-shared';
 
-export type TracerChain = 'evm' | 'btc' | 'tron' | 'solana';
+type TracerChain = 'evm' | 'btc' | 'tron' | 'solana';
 export type RiskLevel = 'low' | 'medium' | 'high' | 'critical';
 
-export interface TracerNode {
+interface TracerNode {
   id: string;
   address: string;
   chain: TracerChain;
@@ -19,7 +19,7 @@ export interface TracerNode {
   explorer_url: string;
 }
 
-export interface TracerEdge {
+interface TracerEdge {
   id: string;
   source: string;
   target: string;
@@ -31,7 +31,7 @@ export interface TracerEdge {
   confidence: 'candidate' | 'confirmed';
 }
 
-export interface CoInputCluster {
+interface CoInputCluster {
   address: string;
   shared_tx_count: number;
 }

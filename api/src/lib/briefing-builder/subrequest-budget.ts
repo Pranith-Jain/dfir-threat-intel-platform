@@ -147,7 +147,7 @@ export function isSubrequestExhaustedError(e: unknown): boolean {
   return e instanceof SubrequestExhaustedError;
 }
 
-export interface SubrequestSnapshot {
+interface SubrequestSnapshot {
   /** Fetches issued (one per `fetch()` call, not per redirect hop). */
   fetches: number;
   /** Extra hops charged for redirect chains followed by `fetch()`. */

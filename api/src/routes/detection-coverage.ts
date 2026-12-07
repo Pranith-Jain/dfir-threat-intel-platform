@@ -36,7 +36,6 @@ const ASSET_HOST = 'https://detection-coverage.local';
 const DATA_PREFIX = '/data/detection-coverage';
 
 /** Re-exported so /api/v1/feed-status can probe this feed like any other. */
-export const DETECTION_COVERAGE_CACHE_KEY = 'https://detection-coverage-cache.internal/v1-mcq';
 
 const KEV_URL = 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json';
 const KEV_TIMEOUT_MS = 15_000;

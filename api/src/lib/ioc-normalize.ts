@@ -58,13 +58,6 @@ export function refang(input: string): string {
  * Defang a value for safe rendering in HTML (defangs the inverse direction).
  * Used by the UI to display raw IOCs without making them clickable.
  */
-export function defang(input: string): string {
-  if (!input) return input;
-  return input
-    .replace(/^https?:\/\//i, (m) => m.toLowerCase().replace('tt', 'xx'))
-    .replace(/\./g, '[.]')
-    .replace(/@/g, '[@]');
-}
 
 /* ──────────────────────────── Allowlist (benign) ───────────────────── */
 

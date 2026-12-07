@@ -8,26 +8,13 @@
  * of it.
  */
 
-import {
-  HUB_META,
-  flattenPages,
-  getAllPages,
-  getHub,
-  getPageByPath,
-  type HubMeta,
-  type HubPage,
-} from './threatintel-hubs';
+import { HUB_META, type HubMeta, type HubPage } from './threatintel-hubs';
 
 export type { HubMeta, HubPage };
 
 /** @deprecated use HubPage from threatintel-hubs. */
-export type CatalogEntry = HubPage;
-
-/** @deprecated use HubMeta from threatintel-hubs. */
-export type CatalogCategory = HubMeta;
 
 /** @deprecated use HubPage.badge. */
-export type CatalogBadge = 'live' | 'new' | 'alias' | 'beta' | 'static';
 
 /* ------------------------------------------------------------------ */
 /*  Catalog adapter                                                    */
@@ -46,11 +33,9 @@ export const CATALOG: HubMeta[] = [...HUB_META];
 /* ------------------------------------------------------------------ */
 
 /** @deprecated use getAllPages. */
-export function flattenCatalog(categories: HubMeta[] = CATALOG): Array<HubPage & { category: HubMeta }> {
+function flattenCatalog(categories: HubMeta[] = CATALOG): Array<HubPage & { category: HubMeta }> {
   return categories.flatMap((c) => c.pages.map((e) => ({ ...e, category: c })));
 }
-
-export { flattenPages, getAllPages, getHub, getPageByPath };
 
 /**
  * Full-text search across the entire catalog.

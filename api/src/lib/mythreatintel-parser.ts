@@ -51,17 +51,6 @@ export interface MtiCve {
   permalink: string;
 }
 
-export interface MtiVictim {
-  victim: string;
-  group: string;
-  /** ISO 8601 date. Best-effort parse of the channel's `Fecha:` field. */
-  discovered: string;
-  country?: string;
-  web?: string;
-  description?: string;
-  permalink: string;
-}
-
 /**
  * Fetch and cache the channel's HTML. Returns null on upstream failure so
  * consumers can degrade gracefully.

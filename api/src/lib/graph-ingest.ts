@@ -132,7 +132,7 @@ export interface IngestResult {
   errors: string[];
 }
 
-export async function ingestEntities(
+async function ingestEntities(
   db: D1Database,
   entities: ExtractedEntity[],
   source: string,
@@ -219,7 +219,7 @@ export interface FeedIngestItem {
   source_url: string;
 }
 
-export async function ingestFeedItem(db: D1Database, item: FeedIngestItem, sourceKey: string): Promise<IngestResult> {
+async function ingestFeedItem(db: D1Database, item: FeedIngestItem, sourceKey: string): Promise<IngestResult> {
   const text = [item.title, item.description].filter(Boolean).join(' ');
   const entities = extractIOCs(text);
   if (entities.length === 0) {
@@ -246,79 +246,4 @@ export async function ingestMultipleFeedItems(
     aggregated.errors.push(...r.errors);
   }
   return aggregated;
-}
-
-export interface BreachIngestItem {
-  email?: string;
-  domain?: string;
-  password?: string;
-  source: string;
-  timestamp: string;
-}
-
-export async function ingestBreachData(db: D1Database, item: BreachIngestItem): Promise<IngestResult> {
-  const entities: ExtractedEntity[] = [];
-  const seen = new Set<string>();
-
-  if (item.domain && !seen.has(`domain:${item.domain.toLowerCase()}`)) {
-    seen.add(`domain:${item.domain.toLowerCase()}`);
-    entities.push({ type: 'domain', value: item.domain.toLowerCase(), label: item.domain, confidence: 95 });
-  }
-
-  if (item.email) {
-    const domain = item.email.split('@')[1];
-    if (domain && !seen.has(`domain:${domain.toLowerCase()}`)) {
-      seen.add(`domain:${domain.toLowerCase()}`);
-      entities.push({ type: 'domain', value: domain.toLowerCase(), label: domain, confidence: 90 });
-    }
-  }
-
-  if (entities.length < 2) {
-    return { nodes_upserted: 0, edges_created: 0, errors: [] };
-  }
-
-  return ingestEntities(db, entities, 'breach', {
-    description: `breach data from ${item.source}`,
-    timestamp: item.timestamp,
-  });
-}
-
-export async function ingestIocCheckData(
-  db: D1Database,
-  iocValue: string,
-  iocType: string,
-  results: Array<{ source: string; malicious: boolean; description: string }>,
-  timestamp: string
-): Promise<IngestResult> {
-  const nodeType = iocType as NodeType;
-  const entities: ExtractedEntity[] = [{ type: nodeType, value: iocValue, label: iocValue, confidence: 100 }];
-
-  for (const r of results) {
-    if (r.malicious) {
-      entities.push({
-        type: 'malware',
-        value: `ioc-hunt:${r.source.toLowerCase().replace(/\s+/g, '-')}`,
-        label: `Flagged by ${r.source}`,
-        confidence: 70,
-      });
-    }
-  }
-
-  if (entities.length < 2) {
-    return { nodes_upserted: 0, edges_created: 0, errors: [] };
-  }
-
-  return ingestEntities(
-    db,
-    entities,
-    'ioc-check',
-    {
-      description: results
-        .map((r) => r.description)
-        .join('; ')
-        .slice(0, 300),
-      timestamp,
-    },
-    'communicates'
-  );
 }

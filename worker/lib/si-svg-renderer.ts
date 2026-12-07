@@ -31,7 +31,7 @@
  * and the /api/v1/si/render?format=png route.
  */
 
-export interface RenderPalette {
+interface RenderPalette {
   primary?: string;
   secondary?: string;
   accent?: string;

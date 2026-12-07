@@ -45,7 +45,7 @@ interface NegotiationRow {
   discount_pct?: number;
 }
 
-export interface NegotiationsResponse {
+interface NegotiationsResponse {
   generated_at: string;
   source: string;
   groups: { group: string; chats: number; description?: string; recent_victims?: number }[];
@@ -77,7 +77,7 @@ function rec(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
 
-export async function buildNegotiations(env: Env): Promise<NegotiationsResponse> {
+async function buildNegotiations(env: Env): Promise<NegotiationsResponse> {
   const warnings: string[] = [];
   const dir = await fetchRlUpstream(env, '/negotiations');
   const dirData = rec(dir) ? dir : {};

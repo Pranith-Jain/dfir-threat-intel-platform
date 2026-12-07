@@ -16,7 +16,7 @@
 export type Category =
   'developer' | 'social' | 'forum' | 'gaming' | 'professional' | 'creative' | 'video' | 'music' | 'finance';
 
-export type CheckMode = 'active' | 'manual';
+type CheckMode = 'active' | 'manual';
 
 export interface Service {
   id: string;

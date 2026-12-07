@@ -22,7 +22,7 @@ import { buildAiLlmIntel, verifyAiLlmEndpoints, type AiLlmIntelResponse } from '
 /** Slice TTL. 6h mirrors the live-IOC slices — the upstream publishes on an
  *  hourly-ish agent cadence, so 6h of last-good is generous and still self-heals
  *  within a cron cycle of a persistent failure. */
-export const AI_LLM_SLICE_TTL_SECONDS = 6 * 60 * 60;
+const AI_LLM_SLICE_TTL_SECONDS = 6 * 60 * 60;
 export const AI_LLM_SLICE_KEY = 'https://ai-llm-intel-slice.internal/v1';
 
 /**

@@ -16,7 +16,7 @@ export interface BttTool {
   upstreamUrl: string;
 }
 
-export interface BttCategory {
+interface BttCategory {
   name: string;
   statedCount: string;
   toolCount: number;

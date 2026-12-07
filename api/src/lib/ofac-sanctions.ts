@@ -21,19 +21,7 @@ const RAW_BASE =
   'https://raw.githubusercontent.com/0xB10C/ofac-sanctioned-digital-currency-addresses/lists/sanctioned_addresses_';
 
 export type SanctionsChain =
-  | 'ETH'
-  | 'XBT'
-  | 'USDT'
-  | 'USDC'
-  | 'BCH'
-  | 'LTC'
-  | 'TRX'
-  | 'XMR'
-  | 'ZEC'
-  | 'DASH'
-  | 'ARB'
-  | 'BSC'
-  | 'ETC';
+  'ETH' | 'XBT' | 'USDT' | 'USDC' | 'BCH' | 'LTC' | 'TRX' | 'XMR' | 'ZEC' | 'DASH' | 'ARB' | 'BSC' | 'ETC';
 
 interface CachedList {
   fetched_at: string;
@@ -86,35 +74,6 @@ function normalize(addr: string): string {
   if (/^0x[a-fA-F0-9]{40}$/.test(addr)) return addr.toLowerCase();
   if (/^bc1/.test(addr)) return addr.toLowerCase();
   return addr;
-}
-
-export interface SanctionsCheck {
-  listed: boolean;
-  /** Which list (e.g. 'ETH', 'XBT') matched. */
-  matched_in?: SanctionsChain;
-  /** Source attribution. */
-  source: string;
-  source_url: string;
-  /** When the cached list was fetched. */
-  list_fetched_at?: string;
-}
-
-export async function checkAddress(address: string, chains: SanctionsChain[]): Promise<SanctionsCheck> {
-  const norm = normalize(address);
-  // Check each chain list in parallel.
-  const checks = await Promise.all(
-    chains.map(async (chain) => {
-      const set = await loadList(chain);
-      return { chain, hit: set.has(norm) };
-    })
-  );
-  const hit = checks.find((c) => c.hit);
-  return {
-    listed: !!hit,
-    matched_in: hit?.chain,
-    source: 'OFAC SDN (via 0xB10C/ofac-sanctioned-digital-currency-addresses)',
-    source_url: 'https://github.com/0xB10C/ofac-sanctioned-digital-currency-addresses',
-  };
 }
 
 /**

@@ -41,7 +41,7 @@ function hash(text: string): string {
 /**
  * Check if a piece of text has been seen before, and optionally mark it as seen.
  */
-export async function checkNovelty(
+async function checkNovelty(
   env: Env,
   text: string,
   markSeen = false

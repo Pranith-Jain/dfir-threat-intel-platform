@@ -12,7 +12,7 @@
  */
 import type { Env } from '../env';
 
-export interface AttackRef {
+interface AttackRef {
   id: string;
   col: 'e' | 'i' | 'm';
   tac?: string;

@@ -32,7 +32,7 @@ export interface IocValidationEnv {
   ABUSECH_AUTH_KEY?: string;
 }
 
-export interface ValidatedIOC extends PostIOC {
+interface ValidatedIOC extends PostIOC {
   /**
    * `true` — at least one provider confirmed the indicator exists upstream.
    * `false` — every provider returned "not found"; the post-process

@@ -3,7 +3,7 @@ import { memo } from 'react';
 /**
  * Skeleton loading placeholder variants.
  */
-export type SkeletonVariant = 'text' | 'circular' | 'rectangular' | 'card';
+type SkeletonVariant = 'text' | 'circular' | 'rectangular' | 'card';
 
 interface SkeletonProps {
   /** Visual variant */
@@ -41,7 +41,7 @@ const VARIANT_STYLES: Record<SkeletonVariant, string> = {
  * <Skeleton variant="circular" width="40px" height="40px" />
  * <Skeleton variant="card" height="200px" />
  */
-export const Skeleton = memo(function Skeleton({
+const Skeleton = memo(function Skeleton({
   variant = 'text',
   width,
   height,
@@ -94,40 +94,6 @@ export const SkeletonCard = memo(function SkeletonCard({ className = '' }: { cla
         <Skeleton variant="rectangular" width="80px" height="24px" />
       </div>
       <span className="sr-only">Loading card content</span>
-    </div>
-  );
-});
-
-export const SkeletonTable = memo(function SkeletonTable({
-  rows = 5,
-  columns = 4,
-  className = '',
-}: {
-  rows?: number;
-  columns?: number;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`rounded-card border border-line-1 overflow-hidden ${className}`}
-      role="status"
-      aria-label={`Loading table with ${rows} rows and ${columns} columns`}
-    >
-      {/* Header */}
-      <div className="bg-surface-200/60 px-4 py-3 flex gap-4">
-        {Array.from({ length: columns }).map((_, i) => (
-          <Skeleton key={i} variant="text" width={`${100 / columns}%`} height="0.75rem" />
-        ))}
-      </div>
-      {/* Rows */}
-      {Array.from({ length: rows }).map((_, rowIndex) => (
-        <div key={rowIndex} className="px-4 py-3 flex gap-4 border-t border-line-1">
-          {Array.from({ length: columns }).map((_, colIndex) => (
-            <Skeleton key={colIndex} variant="text" width={`${100 / columns}%`} height="0.75rem" />
-          ))}
-        </div>
-      ))}
-      <span className="sr-only">Loading table data</span>
     </div>
   );
 });

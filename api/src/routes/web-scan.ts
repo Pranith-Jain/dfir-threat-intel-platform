@@ -441,7 +441,7 @@ async function probeAll(baseUrl: string, pinIp?: string): Promise<ProbeResult[]>
  * Handler
  * ────────────────────────────────────────────────────────────────── */
 
-export interface WebScanResponse {
+interface WebScanResponse {
   url: string;
   final_url: string;
   status: number;

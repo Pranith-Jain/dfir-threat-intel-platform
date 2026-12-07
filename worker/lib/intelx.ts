@@ -23,7 +23,7 @@ interface IntelxEnv {
 
 // ─── Types ──────────────────────────────────────────────────────────────
 
-export interface IntelxSearchRecord {
+interface IntelxSearchRecord {
   /** Media type — 0 = website, 11 = phone, 12 = domain, etc. */
   media?: number;
   /** Record type label (e.g. "phone", "domain", "email"). */

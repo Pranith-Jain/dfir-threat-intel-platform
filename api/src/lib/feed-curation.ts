@@ -37,7 +37,7 @@
 import type { IocType } from './ioc-feed-parsers';
 
 /** How a feed failed, used to decide whether a fix could ever restore it. */
-export type RetiredReason =
+type RetiredReason =
   /** Upstream gone for good: repo deleted, domain decommissioned, DNS dead. */
   | 'dead'
   /** HTTP 200 but the body is an HTML page / JS bundle, not feed data. */
@@ -175,25 +175,6 @@ export const RETIRED_FEEDS: readonly RetiredFeed[] = [
  * Recorded so the audit trail survives the demotion: without this, the next
  * re-audit sees a 9-row feed still wired up and has to re-derive why.
  */
-export interface DemotedFeed {
-  url: string;
-  /** Where it still appears in the registry. */
-  role: string;
-  note: string;
-}
-
-export const DEMOTED_FEEDS: readonly DemotedFeed[] = [
-  {
-    url: 'https://www.botvrij.eu/data/ioclist.url.raw',
-    role: 'primary of `botvrij-urls`, last-resort fallback of `botvrij-domain`',
-    note: 'HTTP 200 but shrunk to 9 URLs (one a malformed `ttp://` row). Kept wired because a 9-row niche feed still beats a hole; `botvrij-domain` (3,894 domains) carries the real volume.',
-  },
-  {
-    url: 'https://www.joewein.net/dl/bl/dom-bl.txt',
-    role: 'primary of `domains-blacklist`',
-    note: 'HTTP 200 but only 181 domains. Kept as primary because it is high-precision curated malicious domains; added the 51,672-row tsirolnik list as its first fallback.',
-  },
-];
 
 /**
  * Feeds that are LIVE and were audited, but are deliberately not ingested
@@ -204,10 +185,6 @@ export const DEMOTED_FEEDS: readonly DemotedFeed[] = [
  * format grounds, so listing them as "retired" would be a lie that hides the
  * real reason.
  */
-export interface ExcludedByDesign {
-  url: string;
-  reason: string;
-}
 
 /**
  * CIDR-network feeds. Every row is a NETWORK (`1.10.16.0/20`, `0.0.0.0/8`), not
@@ -218,24 +195,6 @@ export interface ExcludedByDesign {
  * an indicator stream — surfacing them here would emit either 4,642 useless
  * network objects or 4,642 copies of the allowlist-rejected ranges.
  */
-export const EXCLUDED_BY_DESIGN: readonly ExcludedByDesign[] = [
-  {
-    url: 'https://raw.githubusercontent.com/ktsaou/blocklist-ipsets/master/firehol_level1.netset',
-    reason: 'CIDR networks only (4,642 rows, mostly bogon space); not discrete indicators.',
-  },
-  {
-    url: 'https://raw.githubusercontent.com/ktsaou/blocklist-ipsets/master/firehol_level3.netset',
-    reason: 'CIDR networks only (12,818 rows); not discrete indicators.',
-  },
-  {
-    url: 'https://www.spamhaus.org/drop/drop_v4.json',
-    reason: 'CIDR + SBL allocations (1,642 rows); a network-blocklist surface, not an indicator stream.',
-  },
-  {
-    url: 'https://raw.githubusercontent.com/bitwire-it/ipblocklist/main/inbound.txt',
-    reason: 'Already ingested as `bitwire-inbound`, and 66MB — the largest body in the roster by 3x.',
-  },
-];
 
 /** A verified-live feed from the wider open-source ecosystem. */
 export interface CuratedFeed {
@@ -460,34 +419,12 @@ function entryContextFor(base: string) {
 }
 
 /** Every curated url + fallback, for the audit script and the drift test. */
-export function curatedUrls(): string[] {
-  const out: string[] = [];
-  for (const f of CURATED_FEEDS) {
-    out.push(f.url);
-    for (const fb of f.fallbackUrls ?? []) out.push(fb);
-  }
-  return out;
-}
 
 /** True when `url` is a known-dead upstream that must not be reintroduced. */
-export function isRetiredUrl(url: string): boolean {
-  return RETIRED_FEEDS.some((r) => r.url === url);
-}
 
 /** Look up a curated feed by registry source id. */
 export function curatedFeed(id: string): CuratedFeed | undefined {
   return CURATED_FEEDS.find((f) => f.id === id);
-}
-
-export interface FeedHealthReport {
-  url: string;
-  ok: boolean;
-  status?: number;
-  rows: number;
-  bytes: number;
-  /** `true` when the body is an HTML page — a 200 that is NOT a feed. */
-  html: boolean;
-  note?: string;
 }
 
 /**
@@ -499,47 +436,3 @@ export interface FeedHealthReport {
  * `fetchText` lives in the route module and pulls in the whole live-iocs
  * dependency graph (budget accounting, D1, confidence scoring).
  */
-export async function verifyFeedHealth(url: string, timeoutMs = 20_000): Promise<FeedHealthReport> {
-  const ac = new AbortController();
-  const timer = setTimeout(() => ac.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      signal: ac.signal,
-      redirect: 'follow',
-      headers: { 'user-agent': 'pranithjain-dfir/1.0', accept: '*/*' },
-    });
-    const body = res.ok ? await res.text() : '';
-    const head = body.trimStart().slice(0, 16);
-    const html = head.startsWith('<!DOCTYPE') || head.startsWith('<html');
-    const rows = body.split('\n').filter((l) => {
-      const t = l.trim();
-      return t.length > 0 && !t.startsWith('#') && !t.startsWith(';') && !t.startsWith('!');
-    }).length;
-    return {
-      url,
-      ok: res.ok && !html && rows > 0,
-      status: res.status,
-      rows,
-      bytes: body.length,
-      html,
-      note: !res.ok
-        ? `HTTP ${res.status}`
-        : html
-          ? 'HTML page, not a feed'
-          : rows === 0
-            ? 'no indicator rows'
-            : undefined,
-    };
-  } catch (e) {
-    return {
-      url,
-      ok: false,
-      rows: 0,
-      bytes: 0,
-      html: false,
-      note: e instanceof Error ? e.message.slice(0, 120) : 'unknown error',
-    };
-  } finally {
-    clearTimeout(timer);
-  }
-}

@@ -385,7 +385,7 @@ function postToSource(post: Post): SocialSource {
 }
 
 /** Format candidate evidence as text when no dossier is available. */
-export function formatEvidenceText(evidence: Record<string, unknown>): string {
+function formatEvidenceText(evidence: Record<string, unknown>): string {
   const parts: string[] = [];
   const add = (label: string, val: unknown) => {
     if (val === undefined || val === null) return;
@@ -498,26 +498,6 @@ export async function generateLinkedinContent(
   return { linkedin: r.text, generatedAt: now.toISOString(), _validation: { check: r.check } };
 }
 
-export async function generateSocialFromCandidate(
-  candidate: Candidate,
-  ai: Ai,
-  now: Date,
-  groqKey?: string,
-  googleKey?: string,
-  nvidiaKey?: string,
-  infronKey?: string
-): Promise<SocialContent> {
-  const slug = postSlug(candidate.key, candidate.title);
-  const src: SocialSource = {
-    slug,
-    title: candidate.title,
-    body: formatEvidenceText(candidate.evidence),
-    type: candidate.type,
-    hashtags: buildHashtags({ type: candidate.type, title: candidate.title, evidence: candidate.evidence }),
-  };
-  return generateSocialFromSource(src, ai, now, { groqKey, googleKey, nvidiaKey, infronKey });
-}
-
 export async function generateTwitterFromCandidate(
   candidate: Candidate,
   ai: Ai,
@@ -568,18 +548,6 @@ export async function generateLinkedinFromCandidate(
     infronKey,
   });
   return { linkedin: r.text, generatedAt: now.toISOString(), _validation: { check: r.check } };
-}
-
-export async function generateSocialFromNotes(
-  notes: SocialSource,
-  ai: Ai,
-  now: Date,
-  groqKey?: string,
-  googleKey?: string,
-  nvidiaKey?: string,
-  infronKey?: string
-): Promise<SocialContent> {
-  return generateSocialFromSource(notes, ai, now, { groqKey, googleKey, nvidiaKey, infronKey });
 }
 
 export async function generateTwitterFromNotes(

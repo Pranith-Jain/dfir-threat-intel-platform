@@ -1,6 +1,6 @@
 import { upstashConfigured, upstashGet, upstashSet } from '../../api/src/lib/upstash-cache';
 import { errMessage } from './err';
-export type DbBriefType = 'cyber' | 'deepfake' | 'disaster' | 'maritime' | 'water' | 'french';
+type DbBriefType = 'cyber' | 'deepfake' | 'disaster' | 'maritime' | 'water' | 'french';
 
 interface DbIndexEntry {
   type: DbBriefType;

@@ -79,6 +79,3 @@ export function backCategoryFor(pathname: string): string | null {
 }
 
 // Exposed for the drift test; not part of the public API.
-export const __TEST_ONLY = {
-  DFIR_TOOL_TO_HUB,
-};

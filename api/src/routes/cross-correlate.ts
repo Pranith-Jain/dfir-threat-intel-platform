@@ -11,7 +11,7 @@ import { internalError } from '../lib/api-error';
  * an actor targeting your sector, and you have 0 detection rules for it."
  */
 
-export interface CorrelatedInsight {
+interface CorrelatedInsight {
   type: 'cve_actor_gap' | 'sector_exposure' | 'pir_gap' | 'collection_void' | 'actor_overlap';
   severity: 'critical' | 'high' | 'medium' | 'informational';
   title: string;
@@ -22,14 +22,6 @@ export interface CorrelatedInsight {
   implication: string;
   /** What the analyst should do */
   recommendation: string;
-}
-
-export interface CorrelateResponse {
-  generated_at: string;
-  insights: CorrelatedInsight[];
-  total: number;
-  critical: number;
-  high: number;
 }
 
 /**

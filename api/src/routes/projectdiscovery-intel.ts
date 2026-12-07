@@ -183,7 +183,7 @@ interface CveTemplate {
   file_path?: string;
 }
 
-export interface PdCve {
+interface PdCve {
   id: string;
   name: string;
   severity: string;

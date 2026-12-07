@@ -108,7 +108,7 @@ interface SourcePayload<T = unknown> {
   error?: string;
 }
 
-export interface SnapshotResponse {
+interface SnapshotResponse {
   generated_at: string;
   ransomware: SourcePayload;
   telegram: SourcePayload;

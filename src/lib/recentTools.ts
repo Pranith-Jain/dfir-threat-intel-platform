@@ -16,7 +16,6 @@
 
 const STORAGE_PREFIX = 'pj.recent.';
 const MAX_ENTRIES = 12;
-const RECENT_LIMIT = 4;
 
 export interface RecentEntry {
   path: string;
@@ -100,5 +99,3 @@ export function clearVisits(section: 'dfir' | 'threatintel' | 'radar' | 'argus')
     /* silent */
   }
 }
-
-export const RECENT_LIMIT_DEFAULT = RECENT_LIMIT;

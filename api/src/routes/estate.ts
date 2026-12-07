@@ -325,5 +325,3 @@ export const estateRoutes = app
       }),
     });
   });
-
-export type EstateRoutes = typeof estateRoutes;

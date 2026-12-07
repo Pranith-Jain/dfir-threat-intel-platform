@@ -16,10 +16,7 @@
  * and primary sources.
  */
 
-export type HiConfidence = 'confirmed' | 'strong' | 'suspected';
-export type HiAutonomy = 'assist' | 'semi-autonomous' | 'autonomous';
-
-export interface HiSource {
+interface HiSource {
   title: string | null;
   publisher: string | null;
   url: string;

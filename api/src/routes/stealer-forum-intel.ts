@@ -63,7 +63,7 @@ interface ChatterBlock {
   samples: ChatterSample[];
 }
 
-export interface StealerForumIntelResponse {
+interface StealerForumIntelResponse {
   generated_at: string;
   forums: ForumGroup[];
   chatter: { telegram: ChatterBlock; reddit: ChatterBlock };
@@ -95,7 +95,7 @@ function firstMatch(text: string): string | null {
   return m ? m[0].toLowerCase() : null;
 }
 
-export async function buildStealerForumIntel(env: Env, ctx: ExecutionContext): Promise<StealerForumIntelResponse> {
+async function buildStealerForumIntel(env: Env, ctx: ExecutionContext): Promise<StealerForumIntelResponse> {
   // 1. deepdarkCTI directory — metadata rows only.
   let forums: ForumGroup[] = [];
   try {

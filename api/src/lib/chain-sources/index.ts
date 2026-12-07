@@ -4,7 +4,7 @@ import { fetchTronTransfers } from './tron';
 import { fetchSolanaTransfers } from './solana';
 import type { TracerChain, TransferFilter, FetchResult } from './types';
 
-export type { TracerChain, Transfer, TransferFilter, FetchResult } from './types';
+export type { TracerChain, TransferFilter, FetchResult } from './types';
 
 /**
  * One address, one chain, one hop. The caller pre-loads `flaggedSet` (EVM only).

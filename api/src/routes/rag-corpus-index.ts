@@ -21,7 +21,7 @@ interface NvdCveItem {
   configurations?: Array<{ nodes?: Array<{ cpeMatch?: Array<{ criteria: string }> }> }>;
 }
 
-export async function indexCveCorpus(env: Env): Promise<{ indexed: number; errors: number }> {
+async function indexCveCorpus(env: Env): Promise<{ indexed: number; errors: number }> {
   let indexed = 0;
   let errors = 0;
 
@@ -99,7 +99,7 @@ export async function indexCveCorpus(env: Env): Promise<{ indexed: number; error
 
 // ── Actor KB Indexer ─────────────────────────────────────────────────────
 
-export async function indexActorKb(env: Env): Promise<{ indexed: number; errors: number }> {
+async function indexActorKb(env: Env): Promise<{ indexed: number; errors: number }> {
   let indexed = 0;
   let errors = 0;
 
@@ -163,7 +163,7 @@ export async function indexActorKb(env: Env): Promise<{ indexed: number; errors:
 
 // ── Ransomware Claims Indexer ────────────────────────────────────────────
 
-export async function indexRansomwareClaims(env: Env): Promise<{ indexed: number; errors: number }> {
+async function indexRansomwareClaims(env: Env): Promise<{ indexed: number; errors: number }> {
   let indexed = 0;
   let errors = 0;
 
@@ -224,7 +224,7 @@ export async function indexRansomwareClaims(env: Env): Promise<{ indexed: number
 
 // ── Breach Disclosures Indexer ───────────────────────────────────────────
 
-export async function indexBreachCorpus(env: Env): Promise<{ indexed: number; errors: number }> {
+async function indexBreachCorpus(env: Env): Promise<{ indexed: number; errors: number }> {
   let indexed = 0;
   let errors = 0;
 

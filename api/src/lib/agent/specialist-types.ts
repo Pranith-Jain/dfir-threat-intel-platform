@@ -56,14 +56,6 @@ export interface SpecialistDispatch {
   maxSteps: number;
 }
 
-export interface SpecialistResult {
-  role: SpecialistRole;
-  steps: AgentStep[];
-  findings: SpecialistFinding[];
-  report: string | null;
-  error: string | null;
-}
-
 export interface SpecialistFinding {
   type: 'ioc' | 'actor' | 'cve' | 'domain' | 'hash' | 'technique' | 'campaign' | 'intel';
   value: string;

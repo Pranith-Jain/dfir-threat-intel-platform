@@ -1,6 +1,6 @@
 import type { Transfer, TracerChain } from './chain-sources/types';
 
-export type AlertType = 'new_transfer' | 'suspicious_counterparty' | 'large_transfer';
+type AlertType = 'new_transfer' | 'suspicious_counterparty' | 'large_transfer';
 
 export interface WatchRow {
   address: string;
@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS address_alerts (
 );
 CREATE INDEX IF NOT EXISTS idx_address_alerts_addr ON address_alerts(address, chain);`;
 
-export async function ensureAddressWatchTables(db: D1Database): Promise<void> {
+async function ensureAddressWatchTables(db: D1Database): Promise<void> {
   for (const stmt of DDL.split(';')
     .map((s) => s.trim())
     .filter(Boolean))
@@ -103,7 +103,7 @@ function rowToWatch(r: WatchDbRow): WatchRow {
 }
 
 /** Current newest tx_hash for an address (for seeding/diffing). One cheap call. */
-export async function currentFingerprint(chain: TracerChain, address: string): Promise<string | null> {
+async function currentFingerprint(chain: TracerChain, address: string): Promise<string | null> {
   const { transfers } = await fetchTransfers(chain, address, { maxTransfers: 1 });
   return transfers[0]?.tx_hash ?? null;
 }

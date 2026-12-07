@@ -1,5 +1,5 @@
 import { errMessage } from './err';
-export interface TraceixAvResult {
+interface TraceixAvResult {
   engine: string;
   engine_type: string;
   file_hash: string;

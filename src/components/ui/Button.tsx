@@ -1,8 +1,8 @@
 import type { ReactNode, MouseEvent } from 'react';
 import { Loader2 } from 'lucide-react';
 
-export type ButtonVariant = 'primary' | 'primary-brand' | 'secondary' | 'ghost' | 'danger' | 'danger-secondary';
-export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+type ButtonVariant = 'primary' | 'primary-brand' | 'secondary' | 'ghost' | 'danger' | 'danger-secondary';
+type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 export interface ButtonProps {
   variant?: ButtonVariant;

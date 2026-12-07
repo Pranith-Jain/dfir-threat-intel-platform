@@ -23,7 +23,7 @@ export const FetchError = ApiError;
  * Safely parse a response as JSON. Handles non-JSON responses gracefully
  * instead of throwing a raw JSON.parse error.
  */
-export async function safeParseJson<T>(res: Response): Promise<T> {
+async function safeParseJson<T>(res: Response): Promise<T> {
   const ct = res.headers.get('content-type') ?? '';
   if (!ct.includes('json') && !ct.includes('application/json')) {
     const text = await res.text().catch(() => '');

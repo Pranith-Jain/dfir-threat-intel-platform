@@ -47,7 +47,7 @@ function toEngineIndicators(items: LiveIoc[]): EngineIndicator[] {
   }));
 }
 
-export async function buildDetections(
+async function buildDetections(
   executionCtx: { waitUntil: (p: Promise<unknown>) => void },
   env: Env
 ): Promise<DetectionsResponse> {

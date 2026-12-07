@@ -344,7 +344,7 @@ async function fetchRecentCommits(source: SourceConfig): Promise<FetchResult<Rec
  * Response wrapping so the snapshot handler can compose it directly without
  * a worker-internal HTTP call (which Cloudflare 522s on same-worker recursion).
  */
-export async function fetchDetectionRules(env?: GithubEnv): Promise<DetectionRulesResponse> {
+async function fetchDetectionRules(env?: GithubEnv): Promise<DetectionRulesResponse> {
   const results = await Promise.all(
     SOURCES.map(async (source) => {
       const [metaResult, commitsResult] = await Promise.all([

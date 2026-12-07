@@ -89,7 +89,7 @@ export const SEVERITY_COLORS: Record<RecentCve['severity'], string> = {
   UNKNOWN: '#64748b', // slate-500
 };
 
-export function ago(iso: string): number {
+function ago(iso: string): number {
   const t = Date.parse(iso);
   if (Number.isNaN(t)) return Infinity;
   return Date.now() - t;

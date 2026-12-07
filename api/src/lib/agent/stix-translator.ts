@@ -149,86 +149,16 @@ export function classifyIntent(query: string): { intent: StixQueryIntent; entiti
  * Build the system prompt for LLM-based STIX translation.
  * Used when the pattern-based classifier needs LLM assistance.
  */
-export function buildTranslationSystemPrompt(): string {
-  return `You are a STIX 2.1 query translator. Convert natural language threat intelligence questions into structured filter parameters.
-
-Available filter columns:
-  - source_type: "osint" or "darknet"
-  - threat_actors: array of threat actor names
-  - malware_names: array of malware names
-  - campaigns: array of campaign names
-  - sectors: array of target sectors
-  - countries_target: array of target countries
-  - countries_source: array of source countries
-  - vulnerabilities: array of CVE IDs
-  - title: report title text
-  - stix_created_at: ISO timestamp
-  - stix_published_at: ISO timestamp
-
-Output JSON ONLY with this shape:
-{
-  "intent": "threat_actor|malware|cve|sector|country|ioc|campaign|strategic|timerange|general",
-  "entities": { "threat_actor": [...], "malware": [...], etc },
-  "filters": [{ "column": "threat_actors", "op": "cs", "value": ["APT29"] }],
-  "timeRange": { "since": "2026-01-01T00:00:00Z", "until": null },
-  "summary": "Brief description of what was translated",
-  "confidence": 0.95
-}
-
-Rules:
-- Use array contains operator "cs" for array columns
-- Use "eq" for scalar columns
-- Use "gte"/"lte" for timestamp ranges
-- Extract all named entities explicitly
-- Set confidence low if query is ambiguous
-- No markdown, no text outside JSON`;
-}
 
 /**
  * Build structured filter params from an LLM translation response
  * (or from the pattern-based classifier).
  */
-export function translationToFilters(t: StixTranslation): Array<{ column: string; op: string; value: unknown }> {
-  const filters: Array<{ column: string; op: string; value: unknown }> = [];
-
-  for (const [key, values] of Object.entries(t.entities)) {
-    if (!values?.length) continue;
-    switch (key) {
-      case 'threat_actor':
-        filters.push({ column: 'threat_actors', op: 'cs', value: values });
-        break;
-      case 'malware':
-        filters.push({ column: 'malware_names', op: 'cs', value: values });
-        break;
-      case 'cve':
-        filters.push({ column: 'vulnerabilities', op: 'cs', value: values.map((v) => v.toUpperCase()) });
-        break;
-      case 'sector':
-        filters.push({ column: 'sectors', op: 'cs', value: values });
-        break;
-      case 'country':
-        filters.push({ column: 'countries_target', op: 'cs', value: values });
-        break;
-      case 'campaign':
-        filters.push({ column: 'campaigns', op: 'cs', value: values });
-        break;
-    }
-  }
-
-  if (t.timeRange?.since) {
-    filters.push({ column: 'stix_published_at', op: 'gte', value: t.timeRange.since });
-  }
-  if (t.timeRange?.until) {
-    filters.push({ column: 'stix_published_at', op: 'lte', value: t.timeRange.until });
-  }
-
-  return filters;
-}
 
 /**
  * Resolve a timeframe label to ISO timestamp.
  */
-export function timeframeToSince(label: string): string | undefined {
+function timeframeToSince(label: string): string | undefined {
   const now = new Date();
   switch (label) {
     case '24h':

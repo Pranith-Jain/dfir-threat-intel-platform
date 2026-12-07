@@ -86,7 +86,7 @@ interface AggregateTechnique extends Technique {
   weighted_activity: number;
 }
 
-export interface ActorTimelineResponse {
+interface ActorTimelineResponse {
   generated_at: string;
   window_days: number;
   /** Days the timeline x-axis spans, oldest → newest. */
@@ -157,7 +157,7 @@ function buildDayAxis(): string[] {
   return out;
 }
 
-export async function fetchActorTimeline(env?: Env): Promise<ActorTimelineResponse> {
+async function fetchActorTimeline(env?: Env): Promise<ActorTimelineResponse> {
   // Step 1: get the "recent claims" payload (already cached) so we know
   // which groups are currently active — only fetch per-group data for those.
   // In parallel, pull MyThreatIntel ransomware victim claims so MTI-observed

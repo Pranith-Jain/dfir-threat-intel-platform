@@ -1,30 +1,9 @@
 // Small utilities used by views.
 
-import type { Actor, FeedItem } from '../types';
+import type { Actor } from '../types';
 
 export function cn(...parts: (string | false | null | undefined)[]) {
   return parts.filter(Boolean).join(' ');
-}
-
-export function formatDate(iso: string) {
-  try {
-    const d = new Date(iso);
-    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-  } catch {
-    return iso;
-  }
-}
-
-export function relativeTime(iso: string) {
-  const d = new Date(iso).getTime();
-  const now = Date.now();
-  const days = Math.floor((now - d) / 86400000);
-  if (days < 1) return 'today';
-  if (days < 2) return 'yesterday';
-  if (days < 7) return `${days}d ago`;
-  if (days < 30) return `${Math.floor(days / 7)}w ago`;
-  if (days < 365) return `${Math.floor(days / 30)}mo ago`;
-  return `${Math.floor(days / 365)}y ago`;
 }
 
 // Spotlight ⌘K search across actors + their malware + CVEs + TTPs.
@@ -83,15 +62,6 @@ export function searchAll(q: string, actors: Actor[]): SearchHit[] {
   }
 
   return out.slice(0, 30);
-}
-
-export function groupFeed(items: FeedItem[]) {
-  const out: Record<string, FeedItem[]> = {};
-  for (const item of items) {
-    const day = item.published.slice(0, 10);
-    (out[day] ??= []).push(item);
-  }
-  return Object.entries(out).sort(([a], [b]) => (a < b ? 1 : -1));
 }
 
 export function unique<T>(arr: T[]): T[] {

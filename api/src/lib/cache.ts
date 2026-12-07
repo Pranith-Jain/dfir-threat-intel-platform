@@ -5,10 +5,6 @@
 import { safeNullLog } from './safe-catch';
 const CACHE_PLATFORM = caches as unknown as { default: Cache };
 
-export function getCache(): Cache {
-  return CACHE_PLATFORM.default;
-}
-
 import type { Indicator, ProviderResult } from '../providers/types';
 
 /** One provider's cached result plus its absolute expiry (epoch seconds). */

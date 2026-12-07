@@ -80,7 +80,7 @@ export interface RunDiscoveryDeps {
   budget?: SubrequestBudget;
 }
 
-export interface RunnerStat {
+interface RunnerStat {
   /** Candidates the runner returned before any gate. */
   returned: number;
   /** Candidates selected for this topic after the novelty gate. */

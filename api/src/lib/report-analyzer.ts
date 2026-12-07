@@ -33,7 +33,7 @@ import { pinnedFetchFollow, SsrfError } from './ssrf-guard';
 import { lookupCve } from './cve-lookup';
 import puppeteer from '@cloudflare/puppeteer';
 
-export type IocKind = 'ip' | 'ipv6' | 'url' | 'domain' | 'hash' | 'cve' | 'email' | 'file-path' | 'directory';
+type IocKind = 'ip' | 'ipv6' | 'url' | 'domain' | 'hash' | 'cve' | 'email' | 'file-path' | 'directory';
 export interface ExtractedIoc {
   value: string;
   kind: IocKind;
@@ -882,13 +882,6 @@ const TACTIC_ORDER = [
   'Impact',
 ] as const;
 
-export interface DiamondFacet {
-  /** Adversary / Capability / Infrastructure / Victim. */
-  pillar: 'adversary' | 'capability' | 'infrastructure' | 'victim';
-  /** A short list of bullet items belonging to this facet. */
-  items: string[];
-}
-
 export interface DiamondModel {
   adversary: string[];
   capability: { id: string; name: string; tactic: string; evidence: string }[];
@@ -979,7 +972,7 @@ export function buildDiamondModel(
  *  into MITRE ATT&CK tactic phases, in document order. Returns one phase
  *  per tactic that has at least one TTP, plus an "Other" phase for any
  *  TTPs whose tactic isn't in TACTIC_ORDER. */
-export function buildAttackFlow(ttp: TtpHit[]): AttackFlowPhase[] {
+function buildAttackFlow(ttp: TtpHit[]): AttackFlowPhase[] {
   if (ttp.length === 0) return [];
   const buckets = new Map<string, AttackFlowPhase>();
   for (const t of ttp) {

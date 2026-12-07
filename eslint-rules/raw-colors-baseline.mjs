@@ -118,7 +118,6 @@ export const RAW_COLORS_BASELINE = [
   "src/pages/threatintel/EntityGraphPage.tsx",
   "src/pages/threatintel/ExploitableCves.tsx",
   "src/pages/threatintel/GithubAdvisories.tsx",
-  "src/pages/threatintel/GlobalPulse.tsx",
   "src/pages/threatintel/Home.tsx",
   "src/pages/threatintel/Infostealer.tsx",
   "src/pages/threatintel/LiveFeed.tsx",

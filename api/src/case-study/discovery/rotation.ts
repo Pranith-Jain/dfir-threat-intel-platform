@@ -23,23 +23,3 @@ export function activeRunnerNames(all: string[], alwaysOn: Set<string>, now: Dat
 /**
  * Get the topic category for a runner name. Used for diversity tracking.
  */
-export function runnerTopic(runnerName: string): string {
-  const TOPIC_MAP: Record<string, string> = {
-    cve: 'vulnerability',
-    vulncheck: 'vulnerability',
-    euvd: 'vulnerability',
-    actor: 'threat-actor',
-    malware: 'malware',
-    ransom: 'ransomware',
-    releak: 'ransomware',
-    breach: 'data-breach',
-    scam: 'fraud',
-    aisec: 'ai-security',
-    intel: 'intelligence',
-    advisories: 'intelligence',
-    platform: 'platform-data',
-    trends: 'trending',
-    briefing: 'briefing',
-  };
-  return TOPIC_MAP[runnerName] ?? runnerName;
-}

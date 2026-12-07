@@ -1,6 +1,6 @@
 import { Loader2 } from 'lucide-react';
 
-export type SpinnerSize = 'sm' | 'md' | 'lg' | 'xl';
+type SpinnerSize = 'sm' | 'md' | 'lg' | 'xl';
 
 export interface SpinnerProps {
   size?: SpinnerSize;

@@ -30,13 +30,13 @@ import { runCompletion } from '../case-study/generation/ai-client';
  * The LLM is instructed to return RAW JSON only (no markdown fences,
  * no preamble). We strip any backticks defensively before parsing.
  */
-export interface FpLensRequest {
+interface FpLensRequest {
   rule: string;
   sample_hits?: string;
   env_context?: string;
 }
 
-export interface FpPattern {
+interface FpPattern {
   scenario: string;
   signals: string;
 }
@@ -144,7 +144,7 @@ function asFpPatterns(value: unknown): FpPattern[] {
   return out.slice(0, 6);
 }
 
-export function normalizeFpLensResult(raw: unknown): FpLensResult {
+function normalizeFpLensResult(raw: unknown): FpLensResult {
   const obj = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   return {
     fp_risk_level: normalizeRiskLevel(obj.fp_risk_level),

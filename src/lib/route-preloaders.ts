@@ -14,7 +14,7 @@
 
 type Preloader = () => Promise<unknown>;
 
-export const routePreloaders: Record<string, Preloader> = {
+const routePreloaders: Record<string, Preloader> = {
   // Portfolio nav. NOTE: no entry for '/' - Home is eagerly imported by
   // App.tsx (measured decision, see the comment there), so a preloader for
   // it is a no-op that also trips rolldown's INEFFECTIVE_DYNAMIC_IMPORT

@@ -23,21 +23,6 @@ export async function getMonthlyCount(db: D1Database): Promise<InferenceCount> {
 /** Record an inference call. Increments the monthly counters.
  *  Estimated cost: ~$0.15/1M tokens for Groq (mixtral), ~$0.50/1M for Gemini,
  *  ~$0.20/1M for NVIDIA. We use a blended $0.15/1M as a conservative baseline. */
-export async function recordInference(db: D1Database, tokens: number): Promise<void> {
-  const costPer1M = 0.15; // blended $/1M tokens
-  const cost = (tokens / 1_000_000) * costPer1M;
-  await db
-    .prepare(
-      `INSERT INTO inference_counter (month, calls, total_tokens, estimated_cost_cents)
-       VALUES (strftime('%Y-%m', 'now'), 1, ?, ?)
-       ON CONFLICT(month) DO UPDATE SET
-         calls = calls + 1,
-         total_tokens = total_tokens + excluded.total_tokens,
-         estimated_cost_cents = estimated_cost_cents + excluded.estimated_cost_cents`
-    )
-    .bind(tokens, cost * 100)
-    .run();
-}
 
 /** Check whether the monthly spend cap has been exceeded.
  *  Default cap: 5000 cents ($50) per month. Returns true when exceeded. */

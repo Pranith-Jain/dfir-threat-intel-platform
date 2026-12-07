@@ -3,7 +3,7 @@ interface EnvWithFullhunt {
   FULLHUNT_API_KEY?: string;
 }
 
-export interface FullhuntDomainResult {
+interface FullhuntDomainResult {
   host?: string;
   ip?: string;
   isp?: string;

@@ -74,17 +74,7 @@ import { SEVERITY_COLORS } from './report-view-types';
 import { downloadBlob } from '../../lib/download';
 import { sanitizeUrl } from '../../lib/sanitize-url';
 import { errMessage } from '../../lib/log';
-export type {
-  Severity,
-  Stakeholder,
-  ReportActionCard,
-  ReportIoc,
-  ReportMitre,
-  ReportDiamond,
-  ReportPir,
-  ReportActionItem,
-} from './report-view-types';
-export { SEVERITY_COLORS } from './report-view-types';
+export type { ReportActionCard } from './report-view-types';
 
 interface ReportViewProps {
   report: string;

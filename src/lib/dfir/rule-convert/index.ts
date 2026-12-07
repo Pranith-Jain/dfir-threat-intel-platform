@@ -44,13 +44,10 @@ export {
   SOURCE_FORMATS,
   TARGET_FORMATS,
   type ConvertResult,
-  type Predicate,
   type RuleFormat,
   type RuleIR,
-  type SelectionGroup,
-  type MatchOp,
 } from './types';
-export { FIELD_MAPS, findFieldMap, type FieldMap } from './field-maps';
+export { FIELD_MAPS, findFieldMap } from './field-maps';
 
 /**
  * Options for `convertRule`. `fieldMap` rewrites IR predicate field names

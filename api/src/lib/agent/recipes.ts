@@ -11,7 +11,7 @@
  * charge). The planner treats a recipe as a proven collection plan.
  */
 
-export interface RecipeStep {
+interface RecipeStep {
   /** Tool to call. */
   tool: string;
   /** Parameter template — {query} and {ioc} placeholders resolved per run. */
@@ -184,25 +184,11 @@ export const RECIPES: Recipe[] = [
 ];
 
 /** Render all recipes as compact planner-facing text. */
-export function describeRecipes(): string {
-  return RECIPES.map((r) => {
-    const steps = r.steps.map((s, i) => `${i + 1}. ${s.tool}`).join(' → ');
-    return `- ${r.name} (${r.id}): ${steps}`;
-  }).join('\n');
-}
 
 /**
  * Build the <recipes> block for the planner system prompt.
  * Kept short — full details come via get_recipe when the planner commits.
  */
-export function buildRecipesPrompt(): string {
-  if (RECIPES.length === 0) return '';
-  return `<recipes>
-Proven multi-step collection plans exist for common investigations:
-${describeRecipes()}
-When the query matches a recipe's trigger, call get_recipe(recipe_id) FIRST and follow its step order — it encodes which tools fill which report section. Deviate only when results demand it.
-</recipes>`;
-}
 
 /** Full recipe detail for get_recipe output. */
 export function getRecipeDetail(id: string): Recipe | null {

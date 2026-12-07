@@ -16,7 +16,7 @@
 
 import type { ReactNode } from 'react';
 
-export interface StatCard {
+interface StatCard {
   label: string;
   value: string | number;
   icon?: ReactNode;

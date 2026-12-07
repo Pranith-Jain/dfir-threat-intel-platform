@@ -25,7 +25,7 @@ export interface ResolvedSubject {
 }
 
 /** Where a source's data comes from and how expensive it is to fetch. */
-export type SourceKind = 'cache' | 'live' | 'rag';
+type SourceKind = 'cache' | 'live' | 'rag';
 
 /** A single planned source, before it is fetched. */
 export interface SourceDescriptor {

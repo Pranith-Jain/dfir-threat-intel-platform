@@ -1468,34 +1468,6 @@ export const rssFeeds: RSSFeed[] = [
  * tools - /threatintel/scam-watch and /threatintel/tech-ai-news) don't pollute the
  * landing page's threat-intel surface.
  */
-const EXCLUDE_FROM_LANDING = new Set<string>([
-  // Structured-source feeds whose full data lives on a dedicated page; the RSS
-  // is only a change-detection signal, so keep it out of the landing card.
-  // Wiz RSS is a change-detection signal; full cloud incidents live on the Cloud-incidents page.
-  'wiz-cloud-threats',
-  // Scam Watch sources (live at /threatintel/scam-watch)
-  'ftc-consumer',
-  'ic3-psas',
-  'snopes',
-  'gnews-deepfake',
-  'gnews-victim',
-  'gnews-pig-butcher',
-  'gnews-job-scam',
-  'gnews-tech-support',
-  'gnews-investment-scam',
-  'gnews-voice-clone',
-  'gnews-sim-swap',
-  'gnews-rug-pull',
-  'gnews-nft-drainer',
-  'gnews-defi-hack',
-  'rekt-news',
-  'web3-grift',
-]);
-
-export const defaultFeeds = rssFeeds
-  .filter((f) => f.category === 'threat-intel' || f.category === 'advisory' || f.category === 'news')
-  .filter((f) => !EXCLUDE_FROM_LANDING.has(f.id))
-  .map((f) => f.id);
 
 /**
  * Tech / AI / Industry feeds - rendered as the full surface at
@@ -1505,40 +1477,6 @@ export const defaultFeeds = rssFeeds
  * of these IDs - see TECH_AI_SNAPSHOT_FEED_IDS in that file). Three
  * sections, three lists.
  */
-export const landingAiFeeds = [
-  'techcrunch-ai',
-  'verge-ai',
-  'openai-news',
-  'google-ai',
-  'anthropic-blog',
-  'deepmind-blog',
-  'huggingface-blog',
-  'the-decoder',
-  'gnews-ai-security',
-  'gnews-ai-funding',
-  'gnews-genai-enterprise',
-  'gnews-ai-regulation',
-  'gnews-genai-adversarial',
-  'recorded-future',
-  'import-ai',
-];
-
-export const landingFinanceFeeds = [
-  'finextra',
-  'gnews-banking-cyber',
-  'gnews-fintech-breach',
-  'gnews-payment-security',
-  'gnews-insurance-cyber',
-  'gnews-investment-cyber',
-];
-
-export const landingIndustryFeeds = [
-  'techcrunch-security',
-  'venturebeat-security',
-  'gnews-cybersec-funding',
-  'gnews-cybersec-acquisition',
-  'gnews-infosec-startup',
-];
 
 /**
  * Threat-feeds surface - used as the dedicated /threatintel/threat-feeds page.
@@ -1651,27 +1589,8 @@ export const landingThreatNews = [
 ];
 
 // Feed categories for filtering
-export const feedCategories = [
-  { id: 'all', label: 'All Feeds' },
-  { id: 'vulnerability', label: 'Vulnerabilities' },
-  { id: 'advisory', label: 'Advisories' },
-  { id: 'ics-cert', label: 'ICS-CERT' },
-  { id: 'threat-intel', label: 'Threat Intel' },
-  { id: 'news', label: 'News' },
-  { id: 'tech', label: 'Tech & AI' },
-  { id: 'general', label: 'General' },
-];
 
 // Get feed statistics
-export function getFeedStats() {
-  return {
-    total: rssFeeds.length,
-    byCategory: feedCategories.slice(1).map((cat) => ({
-      ...cat,
-      count: rssFeeds.filter((f) => f.category === cat.id).length,
-    })),
-  };
-}
 
 /**
  * Feeds deliberately retired from this catalog (removed 2026-05..2026-08).
@@ -1679,43 +1598,3 @@ export function getFeedStats() {
  * catalog page can render the history. Keys are the old feed ids; the reason
  * records why it is gone. DO NOT re-add these without a working live URL.
  */
-export const RETIRED_FEEDS: Record<string, string> = {
-  'supplychain-attacks': 'HTTP 402 (requires payment)',
-  cybernews: '403 from Worker egress IP',
-  'lyrie-research': 'feed went dead',
-  threatpost: 'site frozen / feeds removed upstream (2023)',
-  countercept: 'duplicate of withsecure-labs',
-  'chronicle-blog': 'duplicate of google-cloud-blog',
-  'netscope-research': 'feed went dead',
-  thehackerblog: 'feed went dead',
-  pentestlab: 'feed went dead',
-  'curated-intel': 'out-of-scope curated feed',
-  vxdb: 'feed schema incompatible',
-  doublepulsar: 'out-of-scope curated feed',
-  'reddit-r-threatintel': 'reddit blocks Worker egress IPs (network-level)',
-  'reddit-r-cybersecurity': 'reddit blocks Worker egress IPs (network-level)',
-  'reddit-r-netsec': 'reddit blocks Worker egress IPs (network-level)',
-  'reddit-r-hacking': 'reddit blocks Worker egress IPs (network-level)',
-  'reddit-r-malware': 'reddit blocks Worker egress IPs (network-level)',
-  'reddit-r-apt': 'reddit blocks Worker egress IPs (network-level)',
-  'reddit-r-osint': 'reddit blocks Worker egress IPs (network-level)',
-  'reddit-r-scams': 'reddit blocks Worker egress IPs (network-level)',
-  'reddit-r-vxunderground': 'reddit blocks Worker egress IPs (network-level)',
-  'ccb-belg': 'ccb.belgium.be Cloudflare-fronted, 403 to Worker egress',
-  cvedetails: 'cvedetails.com Cloudflare-fronted, 403 (2026-05)',
-  exploitdb: 'exploit-db.com Cloudflare-fronted, 403 (2026-06)',
-  'wired-rss': 'feed path restructured upstream, 404 (removed /latest/)',
-  'gnews-cyber': 'google news rate-limits Worker IPs, 503 (2026-05-24)',
-  'gnews-india': 'google news rate-limits Worker IPs, 503 (2026-05-24)',
-  'gnews-ai': 'google news rate-limits Worker IPs, 503 (2026-05-24)',
-  'gnews-cloud': 'google news rate-limits Worker IPs, 503 (2026-05-24)',
-  'gnews-devsecops': 'google news rate-limits Worker IPs, 503 (2026-05-24)',
-  'gnews-ics': 'google news rate-limits Worker IPs, 503 (2026-05-24)',
-  'gnews-iot': 'google news rate-limits Worker IPs, 503 (2026-05-24)',
-  'gnews-mobile': 'google news rate-limits Worker IPs, 503 (2026-05-24)',
-  'gnews-ransomware': 'google news rate-limits Worker IPs, 503 (2026-05-24)',
-  'gnews-supply-chain': 'google news rate-limits Worker IPs, 503 (2026-05-24)',
-  'redhunt-research': 'upstream blog feed empty since 2023 (lastBuildDate 2023-01-16)',
-  'hackers-arise': 'HTTP 403 to every non-browser client; feed effectively dead (2026-10)',
-  'google-news-search': 'all news.google.com search RSS 503d Worker egress (2026-10) — replaced by Bing News mirrors',
-};

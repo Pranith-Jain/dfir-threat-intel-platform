@@ -21,13 +21,13 @@ const GROQ_MODEL = 'openai/gpt-oss-120b';
 const AI_TIMEOUT_MS = 30_000;
 const AI_MAX_TOKENS = 1200;
 
-export const ANALYSIS_KV_TTL_SECONDS = 30 * 24 * 60 * 60; // immutable per date
+const ANALYSIS_KV_TTL_SECONDS = 30 * 24 * 60 * 60; // immutable per date
 
-export function analysisCacheKey(kind: 'wdtb' | 'pcm', date: string): string {
+function analysisCacheKey(kind: 'wdtb' | 'pcm', date: string): string {
   return `https://digest-analysis.internal/v1/${kind}/${date}`;
 }
 
-export function analysisKvKey(kind: 'wdtb' | 'pcm', date: string): string {
+function analysisKvKey(kind: 'wdtb' | 'pcm', date: string): string {
   return `digest-analysis:${kind}:${date}`;
 }
 
@@ -115,7 +115,12 @@ export function summarizeWdtbBrief(brief: WdtbBrief): { bullets: string[]; stats
     takedowns,
     infraRotations: counts['infra-rotation'] ?? 0,
     lureRefreshes: counts['lure-refresh'] ?? 0,
-    otherMovements: (brief.movements?.length ?? 0) - growth - takedowns - (counts['infra-rotation'] ?? 0) - (counts['lure-refresh'] ?? 0),
+    otherMovements:
+      (brief.movements?.length ?? 0) -
+      growth -
+      takedowns -
+      (counts['infra-rotation'] ?? 0) -
+      (counts['lure-refresh'] ?? 0),
     campaignCount: brief.campaigns?.length ?? 0,
     clusterCount: brief.clusters?.entries?.length ?? 0,
     criticalClusters: brief.clusters?.summary?.critical ?? 0,
@@ -139,10 +144,13 @@ export function summarizeWdtbBrief(brief: WdtbBrief): { bullets: string[]; stats
   for (const cl of topClusters) {
     bullets.push(`Fastest-growing cluster: ${cl.type} (+${cl.growth.toLocaleString()} domains, e.g. ${cl.sample}).`);
   }
-  if (stats.infraRotations > 0) bullets.push(`${stats.infraRotations} infrastructure rotation(s) — watch for DNS/ASN churn on tracked estates.`);
-  if (stats.criticalClusters > 0) bullets.push(`${stats.criticalClusters} critical cluster(s) live — prioritize blocking.`);
+  if (stats.infraRotations > 0)
+    bullets.push(`${stats.infraRotations} infrastructure rotation(s) — watch for DNS/ASN churn on tracked estates.`);
+  if (stats.criticalClusters > 0)
+    bullets.push(`${stats.criticalClusters} critical cluster(s) live — prioritize blocking.`);
   const firstCampaign = brief.campaigns?.[0];
-  if (firstCampaign) bullets.push(`Spotlight campaign: ${firstCampaign.name} — ${firstCampaign.summary.slice(0, 160)}.`);
+  if (firstCampaign)
+    bullets.push(`Spotlight campaign: ${firstCampaign.name} — ${firstCampaign.summary.slice(0, 160)}.`);
   return { bullets, stats };
 }
 
@@ -151,7 +159,9 @@ export function buildWdtbPrompt(brief: WdtbBrief, bullets: string[]): { system: 
     date: brief.date,
     estate: brief.estate,
     kpis: (brief.kpis ?? []).slice(0, 10),
-    movements: (brief.movements ?? []).slice(0, 12).map((m) => ({ category: m.category, title: m.title, detail: m.detail?.slice(0, 200) })),
+    movements: (brief.movements ?? [])
+      .slice(0, 12)
+      .map((m) => ({ category: m.category, title: m.title, detail: m.detail?.slice(0, 200) })),
     campaigns: (brief.campaigns ?? []).slice(0, 5).map((c) => ({ name: c.name, summary: c.summary?.slice(0, 200) })),
     clusters: (brief.clusters?.entries ?? []).slice(0, 8),
   };
@@ -195,8 +205,14 @@ export function summarizePcmDigest(digest: PcmDigest): { bullets: string[]; stat
       for (const t of item.technologies ?? []) techCounts[t] = (techCounts[t] ?? 0) + 1;
     }
   }
-  const topCves = Object.entries(cveCounts).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c]) => c);
-  const topTechnologies = Object.entries(techCounts).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([t]) => t);
+  const topCves = Object.entries(cveCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([c]) => c);
+  const topTechnologies = Object.entries(techCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([t]) => t);
   const stats: PcmStats = {
     feedsTotal: digest.feedsTotal ?? null,
     itemsRaw: digest.itemsRaw ?? null,
@@ -231,7 +247,9 @@ export function buildPcmPrompt(digest: PcmDigest, bullets: string[]): { system: 
     layers: (digest.layers ?? []).map((l) => ({
       name: l.name,
       count: l.count,
-      top: (l.top ?? []).slice(0, 4).map((t) => ({ title: t.title, severity: t.severity, cves: (t.cves ?? []).slice(0, 3) })),
+      top: (l.top ?? [])
+        .slice(0, 4)
+        .map((t) => ({ title: t.title, severity: t.severity, cves: (t.cves ?? []).slice(0, 3) })),
     })),
     postA: (digest.postA ?? '').slice(0, 800),
   };
@@ -256,7 +274,11 @@ export interface DigestAnalysis {
   ai_error?: string;
 }
 
-export async function readCachedAnalysis(kind: 'wdtb' | 'pcm', date: string, kv?: Env['KV_CACHE']): Promise<DigestAnalysis | null> {
+export async function readCachedAnalysis(
+  kind: 'wdtb' | 'pcm',
+  date: string,
+  kv?: Env['KV_CACHE']
+): Promise<DigestAnalysis | null> {
   const cache = cacheApi();
   if (cache) {
     try {

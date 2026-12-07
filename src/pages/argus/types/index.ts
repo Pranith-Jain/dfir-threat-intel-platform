@@ -2,10 +2,10 @@
 // contributing schema with our own additions (data_source, review_status,
 // sector_scores) so the build is structurally richer.
 
-export type Motivation = 'espionage' | 'financial' | 'destructive' | 'mixed' | 'surveillance';
+type Motivation = 'espionage' | 'financial' | 'destructive' | 'mixed' | 'surveillance';
 export type GroupType = 'nation-state' | 'criminal' | 'collective';
 export type Confidence = 'high' | 'medium' | 'low';
-export type Region = 'NA' | 'EU' | 'EA' | 'SA' | 'AF' | 'OC' | 'ME';
+type Region = 'NA' | 'EU' | 'EA' | 'SA' | 'AF' | 'OC' | 'ME';
 export type ViewKey = 'globe' | 'cluster' | 'diamond' | 'landscape' | 'feed' | 'hunt';
 
 export interface Country {
@@ -18,7 +18,7 @@ export interface Country {
   nation: string; // key in NATION_PALETTE
 }
 
-export interface Ttp {
+interface Ttp {
   id: string; // MITRE ATT&CK technique id, e.g. T1566.001
   name: string;
   tactic: string; // tactic slug, e.g. initial-access
@@ -48,7 +48,7 @@ export interface Campaign {
   summary: string;
 }
 
-export interface HuntQuery {
+interface HuntQuery {
   platform: 'KQL' | 'CQL' | 'Sigma' | 'Splunk' | 'Elastic';
   title: string;
   url: string; // repo link
@@ -61,13 +61,13 @@ export interface Detection {
   url: string;
 }
 
-export interface Member {
+interface Member {
   name: string;
   role: string;
   status: 'indicted' | 'sanctioned' | 'identified';
 }
 
-export interface SectorScore {
+interface SectorScore {
   sector: string;
   score: number; // 0..100 — how often this group hits the sector
   evidence: string[]; // campaign names that back the score

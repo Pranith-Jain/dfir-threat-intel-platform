@@ -24,17 +24,17 @@ const CDN_PATTERNS: Record<string, string> = {
   'wpengine.com': 'WP Engine',
 };
 
-export interface DnsRecordAnswer {
+interface DnsRecordAnswer {
   data: string;
   TTL: number;
 }
 
-export interface CdNInfo {
+interface CdNInfo {
   detected: boolean;
   provider: string | null;
 }
 
-export interface AsnInfo {
+interface AsnInfo {
   asn: string | null;
   org: string | null;
   prefix: string | null;
@@ -85,9 +85,7 @@ function detectWildcard(domain: string, aRecords: string[], nsRecords: string[],
 
 const PROBE_LABELS = ['test-wildcard-probe-xyz', '_dmarc-check', 'nonexistent-subdomain-abc123', 'random-probe-98765'];
 
-export async function wildcardProbe(
-  domain: string
-): Promise<{
+export async function wildcardProbe(domain: string): Promise<{
   is_wildcard: boolean;
   confidence: number;
   probe_results: Array<{ subdomain: string; resolves: boolean; ips: string[] }>;

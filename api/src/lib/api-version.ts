@@ -19,13 +19,13 @@ import type { Context, MiddlewareHandler, Next } from 'hono';
 import type { Env } from '../env';
 
 /** Current API version. */
-export const CURRENT_VERSION = 1;
+const CURRENT_VERSION = 1;
 
 /** Minimum supported version. Versions below this return 410 Gone. */
-export const MIN_SUPPORTED_VERSION = 1;
+const MIN_SUPPORTED_VERSION = 1;
 
 /** Version deprecation schedule: version → sunset date (ISO 8601). */
-export const VERSION_SUNSET: Record<number, string> = {
+const VERSION_SUNSET: Record<number, string> = {
   // Example: 1: '2027-01-01', — uncomment when v2 is released
 };
 

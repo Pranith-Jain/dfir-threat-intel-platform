@@ -7,7 +7,7 @@
  * Inspired by CyberSentinel AI's agentic tool orchestration.
  */
 
-export interface ToolChainStep {
+interface ToolChainStep {
   id: string;
   name: string;
   description: string;
@@ -44,7 +44,7 @@ function extractArray(obj: unknown, key: string): unknown[] {
   return Array.isArray(v) ? v : [];
 }
 
-export const TOOL_CHAINS: ToolChain[] = [
+const TOOL_CHAINS: ToolChain[] = [
   {
     id: 'ip-deep-dive',
     name: 'IP Deep Dive',
@@ -185,10 +185,6 @@ export const TOOL_CHAINS: ToolChain[] = [
 
 export function getToolChain(id: string): ToolChain | undefined {
   return TOOL_CHAINS.find((c) => c.id === id);
-}
-
-export function getToolChainsForInput(type: string): ToolChain[] {
-  return TOOL_CHAINS.filter((c) => c.inputType === type);
 }
 
 export function listToolChains(): Array<{

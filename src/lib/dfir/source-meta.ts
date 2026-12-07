@@ -12,19 +12,19 @@
  *              the per-IOC criticality score. Omit to use the default.
  */
 
-export interface SourceMeta {
+interface SourceMeta {
   label: string;
   color: string;
   weight?: number;
 }
 
 /** Default pill classes for an unknown source (faithful to the old maps). */
-export const DEFAULT_SOURCE_COLOR = 'border-slate-300 dark:border-line-1 text-slate-500';
+const DEFAULT_SOURCE_COLOR = 'border-slate-300 dark:border-line-1 text-slate-500';
 
 /** Default SOC criticality source weight for an unknown source. */
-export const DEFAULT_SOURCE_WEIGHT = 20;
+const DEFAULT_SOURCE_WEIGHT = 20;
 
-export const SOURCE_META: Record<string, SourceMeta> = {
+const SOURCE_META: Record<string, SourceMeta> = {
   tweetfeed: {
     label: 'TweetFeed',
     color: 'border-cyan-500/40 bg-cyan-500/10 text-sky-700 dark:text-sky-300',
@@ -321,7 +321,7 @@ export const SOURCE_META: Record<string, SourceMeta> = {
  * The fallback label is the raw key (matching the old behavior where the id
  * was shown verbatim).
  */
-export function getSourceMeta(key: string): Required<SourceMeta> {
+function getSourceMeta(key: string): Required<SourceMeta> {
   const meta = SOURCE_META[key];
   return {
     label: meta?.label ?? key,

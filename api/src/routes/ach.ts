@@ -7,13 +7,13 @@ import { findUngroundedCves, findInvalidMitreIds } from '../lib/ai-output-valida
 
 // ── Types ─────────────────────────────────────────────────────────────────
 
-export interface AchEvidence {
+interface AchEvidence {
   claim: string;
   source: string;
   relevance: 'high' | 'medium' | 'low';
 }
 
-export interface AchHypothesis {
+interface AchHypothesis {
   id: string;
   label: string;
   description: string;
@@ -25,7 +25,7 @@ export interface AchHypothesis {
   what_would_change: string;
 }
 
-export interface AchResponse {
+interface AchResponse {
   topic: string;
   question: string;
   generated_at: string;

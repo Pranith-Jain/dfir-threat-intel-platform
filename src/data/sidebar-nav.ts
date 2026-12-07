@@ -77,7 +77,7 @@ import { HUB_META as DFIR_HUB_META } from './dfir-hubs';
 import { pillarFor, pillarOrder, type Surface } from './pillars';
 import { MAIN_TOOL_COUNT } from '../components/dfir/tool-count';
 
-export interface SidebarItem {
+interface SidebarItem {
   label: string;
   href: string;
   icon: LucideIcon;
@@ -85,7 +85,7 @@ export interface SidebarItem {
   /** Optional live/new/beta badge pip (from the hub registry). */
   badge?: 'live' | 'new' | 'beta';
 }
-export interface SidebarGroup {
+interface SidebarGroup {
   title: string;
   items: SidebarItem[];
   /**

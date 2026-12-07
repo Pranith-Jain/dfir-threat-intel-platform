@@ -19,7 +19,7 @@ export interface ResolvedEntity {
   context?: Record<string, unknown>;
 }
 
-export interface EntityLink {
+interface EntityLink {
   source_id: string;
   source_type: EntityType;
   target_id: string;
@@ -59,7 +59,7 @@ const SHA256_RE = /^[a-f0-9]{64}$/i;
  * Supports exact slug match, canonical name match, alias match,
  * and partial substring fuzzy match.
  */
-export function resolveSlug(raw: string): string | null {
+function resolveSlug(raw: string): string | null {
   const slug = raw.toLowerCase().replace(/[^a-z0-9_-]/g, '');
   if (!slug) return null;
 

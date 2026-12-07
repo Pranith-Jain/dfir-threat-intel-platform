@@ -65,7 +65,13 @@ export interface XProcedureObject {
 }
 
 function slug(s: string): string {
-  return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'procedure';
+  return (
+    s
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 80) || 'procedure'
+  );
 }
 
 function uuidv4(): string {
@@ -90,11 +96,14 @@ export function djb2Hex(s: string): string {
  * truncated to 32 chars. Async (WebCrypto); falls back to djb2-doubled
  * when subtle is unavailable (tests / node w/o webcrypto).
  */
-export async function xFingerprint(techniques: string[], platforms: string[], phases: string[]): Promise<string> {
+async function xFingerprint(techniques: string[], platforms: string[], phases: string[]): Promise<string> {
   const canon = `${[...techniques].sort().join(',')}::${[...platforms].sort().join(',')}::${[...phases].sort().join(',')}`;
   try {
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canon));
-    return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
+    return [...new Uint8Array(digest)]
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('')
+      .slice(0, 32);
   } catch {
     return (djb2Hex(canon) + djb2Hex(`1:${canon}`) + djb2Hex(`2:${canon}`) + djb2Hex(`3:${canon}`)).slice(0, 32);
   }
@@ -142,9 +151,7 @@ export async function buildXProcedure(
 ): Promise<{ procedure: XProcedureObject; observables: Array<Record<string, unknown>> }> {
   const now = opts.time;
   const id = `x-procedure--${uuidv4()}`;
-  const techniqueRefs = draft.techniqueIds
-    .map((t) => opts.techniqueStixIds[t])
-    .filter((x): x is string => !!x);
+  const techniqueRefs = draft.techniqueIds.map((t) => opts.techniqueStixIds[t]).filter((x): x is string => !!x);
   const platforms = (draft.platforms ?? []).slice(0, 10);
   const phases = (draft.tactics ?? []).map((p) => ({ kill_chain_name: 'mitre-attack', phase_name: p })).slice(0, 10);
   const observables: Array<Record<string, unknown>> = [];
@@ -152,7 +159,13 @@ export async function buildXProcedure(
   for (const cmd of (draft.commandLines ?? []).slice(0, 20)) {
     const pid = `process--${uuidv4()}`;
     const exe = (cmd.trim().split(/\s+/)[0] ?? '').split(/[\\/]/).pop() ?? '';
-    observables.push({ type: 'process', spec_version: '2.1', id: pid, command_line: cmd.slice(0, 2000), x_exe_name: exe.slice(0, 120) });
+    observables.push({
+      type: 'process',
+      spec_version: '2.1',
+      id: pid,
+      command_line: cmd.slice(0, 2000),
+      x_exe_name: exe.slice(0, 120),
+    });
     componentRefs.push(pid);
   }
   const fingerprint = await xFingerprint(draft.techniqueIds, platforms, draft.tactics ?? []);

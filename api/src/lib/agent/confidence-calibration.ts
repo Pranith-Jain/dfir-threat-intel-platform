@@ -45,7 +45,7 @@ export async function recordCalibration(db: D1Database, entry: Omit<CalibrationE
 /**
  * Get calibration statistics — accuracy per confidence level.
  */
-export async function getCalibrationStats(
+async function getCalibrationStats(
   db: D1Database
 ): Promise<Record<string, { total: number; correct: number; partial: number; incorrect: number; accuracy: number }>> {
   try {

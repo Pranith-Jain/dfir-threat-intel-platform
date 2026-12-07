@@ -14,8 +14,8 @@ import { resolveSourceReliability } from './confidence';
  *   4 = Doubtful                     5 = Improbable      6 = Cannot be judged
  */
 
-export type Reliability = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
-export type Credibility = 1 | 2 | 3 | 4 | 5 | 6;
+type Reliability = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+type Credibility = 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface AdmiraltyGrade {
   reliability: Reliability;
@@ -75,22 +75,3 @@ export function admiraltyGrade(type: IndicatorType, sources: ProviderId[]): Admi
 /**
  * Human-readable description of what the grade means.
  */
-export function admiraltyDescription(grade: AdmiraltyGrade): string {
-  const relMap: Record<Reliability, string> = {
-    A: 'Completely reliable source',
-    B: 'Usually reliable source',
-    C: 'Fairly reliable source',
-    D: 'Not usually reliable source',
-    E: 'Unreliable source',
-    F: 'Cannot be judged',
-  };
-  const credMap: Record<Credibility, string> = {
-    1: 'Confirmed by other sources',
-    2: 'Probably true',
-    3: 'Possibly true',
-    4: 'Doubtful',
-    5: 'Improbable',
-    6: 'Cannot be judged',
-  };
-  return `${relMap[grade.reliability]} · ${credMap[grade.credibility]}`;
-}

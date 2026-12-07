@@ -19,7 +19,7 @@ interface TruecallerEnv {
 
 // ─── Types ──────────────────────────────────────────────────────────────
 
-export interface TruecallerPhoneResult {
+interface TruecallerPhoneResult {
   /** Phone number (E.164 format). */
   phone_number: string;
   /** Country code (ISO 3166-1 alpha-2). */

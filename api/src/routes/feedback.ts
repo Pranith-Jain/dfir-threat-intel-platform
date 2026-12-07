@@ -5,8 +5,8 @@ import { badRequest, notFound, internalError, serviceUnavailable } from '../lib/
 import { requireAdmin } from '../lib/admin-auth';
 import { safeNullLog, kvBulkGetText } from '../lib/safe-catch';
 
-export type FeedbackTarget = 'copilot' | 'briefing' | 'pir' | 'finding' | 'ioc' | 'assessment';
-export type FeedbackRating = 'useful' | 'not_useful' | 'actioned' | 'accurate' | 'inaccurate' | 'no_value';
+type FeedbackTarget = 'copilot' | 'briefing' | 'pir' | 'finding' | 'ioc' | 'assessment';
+type FeedbackRating = 'useful' | 'not_useful' | 'actioned' | 'accurate' | 'inaccurate' | 'no_value';
 
 export interface Feedback {
   id: string;

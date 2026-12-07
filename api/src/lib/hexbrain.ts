@@ -31,7 +31,7 @@ const CACHE_PREFIX = 'hexbrain:cve:v2:';
 const MAX_EXPLOITS = 12;
 const MAX_REFERENCES = 20;
 
-export interface HbExploit {
+interface HbExploit {
   /** `github` | `metasploit` | `exploitdb` | ... when upstream names it. */
   kind?: string;
   name?: string;
@@ -69,7 +69,7 @@ export interface HbCveIntel {
   bounty_reports?: Array<{ id?: number; title?: string; program?: string; url?: string }>;
 }
 
-export type HbErrorInfo = {
+type HbErrorInfo = {
   code: 'auth' | 'rate_limited' | 'not_found' | 'upstream_5xx' | 'network_error' | 'bad_payload';
   status?: number;
 };
@@ -246,7 +246,7 @@ function normalizeCve(cve: string, body: unknown): HbCveIntel {
  * One call to POST /api/v1/get_cve. Never throws — transport and upstream
  * failures come back as `{ err }` so the route can degrade to the base record.
  */
-export async function hexbrainCve(
+async function hexbrainCve(
   apiKey: string,
   cve: string,
   signal?: AbortSignal

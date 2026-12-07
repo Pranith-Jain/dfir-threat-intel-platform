@@ -57,7 +57,7 @@ interface AsnLookupResponse {
 /** Local mirror of `api/src/lib/score-band.ts`. Kept dependency-free so the
  *  page does not pull a Worker-only module into the client bundle; the
  *  thresholds are pinned by `estate.test.ts` against the Worker copy. */
-export type EstateBand = 'critical' | 'high' | 'medium' | 'low' | 'informational' | 'unknown';
+type EstateBand = 'critical' | 'high' | 'medium' | 'low' | 'informational' | 'unknown';
 
 interface Banded {
   band: EstateBand;

@@ -57,7 +57,7 @@ export const OBSERVABLE_TYPES: readonly ObservableType[] = [
   'xmr_address',
 ];
 
-export interface ObservableHit {
+interface ObservableHit {
   type: ObservableType;
   value: string;
   index: number;

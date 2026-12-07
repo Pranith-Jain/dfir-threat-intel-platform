@@ -363,7 +363,7 @@ function buildProfileString(p: {
 const VOICE_PROFILE_KV_KEY = 'meta:voice-profile';
 const VOICE_PROFILE_TTL = 24 * 3600; // 24h
 
-export interface VoiceProfileCacheEntry {
+interface VoiceProfileCacheEntry {
   profile: VoiceProfile;
   builtAt: string; // ISO
   postCount: number;

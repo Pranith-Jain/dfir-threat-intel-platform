@@ -93,7 +93,7 @@ interface RansomlookEntry {
  * fetcher; preserved by mergeVictims() so the frontend can render an
  * origin-pill per row.
  */
-export type RansomwareOrigin =
+type RansomwareOrigin =
   | 'ransomlook'
   | 'mti'
   | 'ransomfeed'

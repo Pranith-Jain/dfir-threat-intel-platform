@@ -22,7 +22,7 @@ export interface MmdFile {
   size: number;
 }
 
-export interface MmdCategorySummary {
+interface MmdCategorySummary {
   category: string;
   description: string;
   count: number;
@@ -30,7 +30,7 @@ export interface MmdCategorySummary {
   kinds: Record<string, number>;
 }
 
-export interface MmdCommit {
+interface MmdCommit {
   sha: string;
   date: string | null;
   author: string | null;

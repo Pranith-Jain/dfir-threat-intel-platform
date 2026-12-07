@@ -3,7 +3,7 @@
  * Tracks LLM calls, tool executions, and total investigation cost.
  */
 
-export interface CostEntry {
+interface CostEntry {
   /** Provider + model used. */
   model: string;
   /** Estimated input tokens. */
@@ -55,12 +55,12 @@ const COST_PER_1K: Record<string, number> = {
 };
 
 /** Max budget per investigation (USD). Hard limit to prevent runaway costs. */
-export const MAX_INVESTIGATION_COST_USD = 0.5;
+const MAX_INVESTIGATION_COST_USD = 0.5;
 
 /**
  * Estimate cost for a completion call based on the model and token counts.
  */
-export function estimateCost(model: string, inputTokens: number, outputTokens: number): number {
+function estimateCost(model: string, inputTokens: number, outputTokens: number): number {
   const rate = COST_PER_1K[model] ?? 0.001; // default to $1/1K if unknown
   return ((inputTokens + outputTokens) / 1000) * rate;
 }
@@ -68,7 +68,7 @@ export function estimateCost(model: string, inputTokens: number, outputTokens: n
 /**
  * Rough token estimate from text length (4 chars ≈ 1 token).
  */
-export function estimateTokens(text: string): number {
+function estimateTokens(text: string): number {
   return Math.ceil(text.length / 4);
 }
 
@@ -127,7 +127,3 @@ export function isOverBudget(cost: InvestigationCost): boolean {
 /**
  * Get a summary string for display.
  */
-export function costSummary(cost: InvestigationCost): string {
-  const tokenK = ((cost.totalInputTokens + cost.totalOutputTokens) / 1000).toFixed(1);
-  return `${tokenK}K tokens · $${cost.totalCostUsd.toFixed(4)} · ${cost.entries.length} LLM calls`;
-}

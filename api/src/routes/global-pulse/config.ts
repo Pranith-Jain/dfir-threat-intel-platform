@@ -121,8 +121,8 @@ export const GP_FEED_CACHE_KEYS: Readonly<Record<string, string>> = {
 // TTL) and every layer except reddit/x (enqueued unconditionally by the */30
 // cron) went dark. gp feeds get their own gate so live-iocs traffic can never
 // starve the map.
-export const GP_ENQUEUE_CYCLE_KEY = 'gp:enqueue-cycle';
-export const GP_ENQUEUE_CYCLE_TTL_SECONDS = 60 * 60;
+const GP_ENQUEUE_CYCLE_KEY = 'gp:enqueue-cycle';
+const GP_ENQUEUE_CYCLE_TTL_SECONDS = 60 * 60;
 
 /** True when the last gp-warm enqueue cycle is still fresh → the hourly gp enqueue can be skipped. */
 export interface GpStateEnv extends UpstashEnv {

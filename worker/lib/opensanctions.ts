@@ -1,5 +1,5 @@
 import { errMessage } from './err';
-export interface OpensanctionsMatch {
+interface OpensanctionsMatch {
   schema?: string;
   id?: string;
   caption?: string;
@@ -9,7 +9,7 @@ export interface OpensanctionsMatch {
   topics?: string[];
 }
 
-export interface OpensanctionsSearchResponse {
+interface OpensanctionsSearchResponse {
   total?: { value?: number };
   results?: OpensanctionsMatch[];
 }

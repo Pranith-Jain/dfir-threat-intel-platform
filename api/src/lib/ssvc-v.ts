@@ -17,12 +17,12 @@
  */
 
 export type SsvcDecision = 'act' | 'prioritise' | 'track' | 'watch';
-export type SsvcExploitation = 'none' | 'poc' | 'active';
-export type SsvcAutomatable = 'no' | 'yes';
-export type SsvcExposure = 'small' | 'controlled' | 'open';
-export type SsvcImpact = 'degraded' | 'crippled' | 'failure';
+type SsvcExploitation = 'none' | 'poc' | 'active';
+type SsvcAutomatable = 'no' | 'yes';
+type SsvcExposure = 'small' | 'controlled' | 'open';
+type SsvcImpact = 'degraded' | 'crippled' | 'failure';
 
-export interface SsvcInput {
+interface SsvcInput {
   /** Is there evidence of active exploitation? */
   exploitation: SsvcExploitation;
   /** Can exploitation be automated (wormable, scriptable)? */
@@ -178,19 +178,3 @@ function buildRationale(decision: SsvcDecision, input: SsvcInput): string {
  * Shorthand: compute SSVC-V from just CVE-relevant booleans.
  * Useful when you have KEV/ransomware status but not full CVSS.
  */
-export function computeSsvcQuick(params: {
-  kev: boolean;
-  ransomwareUse: boolean;
-  epssScore: number | null;
-  cvssScore: number | null;
-}): SsvcDecision {
-  const result = computeSsvcV({
-    cvssScore: params.cvssScore,
-    epssScore: params.epssScore,
-    cisaKev: params.kev,
-    ransomwareUse: params.ransomwareUse,
-    exploitStatus: params.kev ? 'active' : params.ransomwareUse ? 'active' : null,
-    isPublicFacing: (params.cvssScore ?? 0) >= 7.0,
-  });
-  return result.decision;
-}

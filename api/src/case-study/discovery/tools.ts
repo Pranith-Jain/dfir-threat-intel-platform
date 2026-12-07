@@ -1,6 +1,4 @@
-import { createRssRunner, type RssRunnerDeps } from './rss-util';
-
-export type DiscoverDeps = RssRunnerDeps;
+import { createRssRunner } from './rss-util';
 
 /** Cybersecurity tool releases, pentest utilities, and practical
  *  offensive-security walkthroughs. Excludes deep-dive threat research

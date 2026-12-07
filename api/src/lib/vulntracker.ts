@@ -63,7 +63,7 @@ const CACHE_BASE = 'https://vulntracker-cache.internal/v1';
 /** Upstream cap on the free tier's `top_cves` (verified live). */
 export const VULNTRACKER_TOP_CVE_CAP = 7;
 
-export type VulnTrackerSeverity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'UNKNOWN';
+type VulnTrackerSeverity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'UNKNOWN';
 
 /** One day's aggregate counts. */
 export interface VulnTrackerDayCounts {
@@ -333,7 +333,7 @@ async function cachedFetch(
 }
 
 /** Fetch one day's digest. Null on upstream failure or an unusable payload. */
-export async function fetchVulnTrackerDigest(date: string): Promise<VulnTrackerDigest | null> {
+async function fetchVulnTrackerDigest(date: string): Promise<VulnTrackerDigest | null> {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
   const payload = await cachedFetch(
     `${DIGEST_DAY_ENDPOINT}${date}`,
@@ -345,7 +345,7 @@ export async function fetchVulnTrackerDigest(date: string): Promise<VulnTrackerD
 }
 
 /** Fetch the 30-day count archive, newest first. Empty on failure. */
-export async function fetchVulnTrackerArchive(): Promise<VulnTrackerDayCounts[]> {
+async function fetchVulnTrackerArchive(): Promise<VulnTrackerDayCounts[]> {
   const payload = await cachedFetch(
     DIGEST_ARCHIVE_ENDPOINT,
     'digest/archive',
@@ -357,7 +357,7 @@ export async function fetchVulnTrackerArchive(): Promise<VulnTrackerDayCounts[]>
 }
 
 /** Fetch the blog RSS as CVE-narrative posts. Empty on failure. */
-export async function fetchVulnTrackerBlog(): Promise<VulnTrackerBlogPost[]> {
+async function fetchVulnTrackerBlog(): Promise<VulnTrackerBlogPost[]> {
   const payload = await cachedFetch(BLOG_RSS_ENDPOINT, 'blog/rss', RSS_CACHE_TTL_SECONDS, 'text');
   return typeof payload === 'string' ? parseVulnTrackerRss(payload) : [];
 }

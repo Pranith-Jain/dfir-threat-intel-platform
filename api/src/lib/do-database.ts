@@ -83,7 +83,7 @@ class DoPreparedStatement {
   }
 }
 
-export class DoDatabase {
+class DoDatabase {
   private stub: ThreatDataStub;
 
   constructor(stub: ThreatDataStub) {

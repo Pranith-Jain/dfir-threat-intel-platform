@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react';
 
-export interface Tab {
+interface Tab {
   id: string;
   label: string;
   count?: number;

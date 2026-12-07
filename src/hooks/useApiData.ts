@@ -152,34 +152,3 @@ export function useApiData<T = unknown>(url: string | null, options: UseApiDataO
  * POST mutation hook with loading/error state.
  * For form submissions, button clicks, etc.
  */
-export function useApiMutation<TInput, TOutput = void>(url: string) {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [data, setData] = useState<TOutput | null>(null);
-
-  const mutate = useCallback(
-    async (input: TInput): Promise<TOutput | null> => {
-      setLoading(true);
-      setError(null);
-      try {
-        const result = await api.post<TOutput>(url, input);
-        setData(result);
-        return result;
-      } catch (err) {
-        const msg = err instanceof ApiError ? err.message : errMessage(err);
-        setError(msg);
-        return null;
-      } finally {
-        setLoading(false);
-      }
-    },
-    [url]
-  );
-
-  const reset = useCallback(() => {
-    setError(null);
-    setData(null);
-  }, []);
-
-  return { mutate, loading, error, data, reset };
-}

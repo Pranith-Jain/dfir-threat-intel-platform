@@ -15,7 +15,6 @@ import type { Env } from '../env';
 import { logError } from '../lib/logger';
 
 const CVEDB = 'https://cvedb.shodan.io/cve';
-const INTERNETDB = 'https://internetdb.shodan.io';
 
 const CACHE_TTL = 6 * 3600;
 const TIMEOUT_MS = 6_000;
@@ -38,15 +37,6 @@ export interface ShodanCveDb {
   ransomwareCampaign: string | null;
   proposeAction: string | null;
   references: string[];
-}
-
-export interface ShodanHostCounts {
-  /** Internet-exposed hosts running the affected product, when Shodan knows. */
-  hosts: number | null;
-  /** Distinct services seen across those hosts. */
-  services: number | null;
-  /** Representative ports, for display. Not a complete list. */
-  ports: number[];
 }
 
 function cacheKey(cve: string): string {
@@ -136,54 +126,3 @@ export async function shodanCveDb(env: Env, cve: string): Promise<ShodanCveDb | 
  * sources share a module, a cache convention and a timeout policy rather than
  * growing into two unrelated helpers.
  */
-export async function shodanInternetDb(
-  env: Env,
-  ip: string
-): Promise<(ShodanHostCounts & { ip: string; hostnames: string[]; tags: string[] }) | null> {
-  const key = `https://shodan-internetdb.internal/${ip}`;
-
-  const hit = await caches.default.match(new Request(key)).catch(() => null);
-  if (hit) {
-    const cached = (await hit.json()) as ShodanHostCounts & { ip: string; hostnames: string[]; tags: string[] };
-    if (cached && cached.ip === ip) return cached;
-  }
-
-  try {
-    const res = await fetch(`${INTERNETDB}/${ip}`, {
-      headers: { accept: 'application/json', 'user-agent': 'pranithjain-dfir/1.0' },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
-    if (!res.ok) return null;
-
-    const d = (await res.json()) as {
-      hostnames?: string[];
-      ports?: number[];
-      cves?: string[];
-      tags?: string[];
-    };
-
-    const ports = Array.isArray(d.ports) ? d.ports.filter((p): p is number => typeof p === 'number') : [];
-    const record = {
-      ip,
-      hosts: 1,
-      services: ports.length,
-      ports: ports.slice(0, 12),
-      hostnames: Array.isArray(d.hostnames) ? d.hostnames : [],
-      tags: Array.isArray(d.tags) ? d.tags : [],
-    };
-
-    await caches.default
-      .put(
-        new Request(key),
-        new Response(JSON.stringify(record), {
-          headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${CACHE_TTL}` },
-        })
-      )
-      .catch(() => undefined);
-
-    return record;
-  } catch (err) {
-    logError('shodan internetdb fetch failed', err);
-    return null;
-  }
-}

@@ -843,7 +843,7 @@ export const ADMIRALTY_WEIGHT: Record<SourceReliability, number> = {
 };
 
 /** Tier assigned to sources absent from the registry — "fairly reliable". */
-export const DEFAULT_SOURCE_RELIABILITY: SourceReliability = 'C';
+const DEFAULT_SOURCE_RELIABILITY: SourceReliability = 'C';
 
 /**
  * Registry key aliases.
@@ -868,7 +868,7 @@ export function reliabilityScore(r: SourceReliability): number {
  * Look up a registry entry by source id, tolerating case differences and the
  * `-feed` suffix convention used by `feed-status.ts`.
  */
-export function lookupSourceReliability(id: string): SourceReliabilityEntry | undefined {
+function lookupSourceReliability(id: string): SourceReliabilityEntry | undefined {
   if (!id) return undefined;
   const lower = id.toLowerCase();
   const alias = SOURCE_ID_ALIASES[lower];
@@ -1014,7 +1014,7 @@ export function computeConfidence(params: {
   };
 }
 
-export function reliabilityLabel(r: SourceReliability): string {
+function reliabilityLabel(r: SourceReliability): string {
   const labels: Record<SourceReliability, string> = {
     A: 'Reliable',
     B: 'Usually reliable',
@@ -1026,7 +1026,7 @@ export function reliabilityLabel(r: SourceReliability): string {
   return labels[r];
 }
 
-export function credibilityLabel(c: InfoCredibility): string {
+function credibilityLabel(c: InfoCredibility): string {
   const labels: Record<InfoCredibility, string> = {
     1: 'Confirmed',
     2: 'Probably True',
@@ -1042,9 +1042,6 @@ export function credibilityLabel(c: InfoCredibility): string {
  * Findings tagged with confidence — used across the platform for consistent
  * display. Every intel object that reaches the UI should carry this.
  */
-export interface ConfidenceTagged {
-  confidence: ConfidenceScore;
-}
 
 // ─── API handler ──────────────────────────────────────────────────────────
 

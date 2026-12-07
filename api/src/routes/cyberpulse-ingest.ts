@@ -57,7 +57,7 @@ export interface CyberPulsePrefetch {
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 
-export type IncidentType =
+type IncidentType =
   | 'ransomware'
   | 'data_leak'
   | 'credential_leak'
@@ -70,11 +70,11 @@ export type IncidentType =
   | 'hacktivism'
   | 'other';
 
-export type Severity = 'critical' | 'high' | 'medium' | 'low' | 'info';
+type Severity = 'critical' | 'high' | 'medium' | 'low' | 'info';
 
-export type Platform = 'x' | 'telegram' | 'bluesky' | 'mastodon' | 'reddit' | 'manual' | 'rss' | 'other';
+type Platform = 'x' | 'telegram' | 'bluesky' | 'mastodon' | 'reddit' | 'manual' | 'rss' | 'other';
 
-export type Sector =
+type Sector =
   | 'healthcare'
   | 'finance'
   | 'government'
@@ -110,7 +110,7 @@ const SECTOR_MAP: Record<string, Sector | null> = {
   Nonprofit: 'nonprofit',
 };
 
-export interface CyberPulseIncident {
+interface CyberPulseIncident {
   id: string;
   incident_type: IncidentType;
   severity: Severity;
@@ -773,7 +773,7 @@ function verifyClassification(info: {
   return { adjustedConfidence: Math.max(0.05, Math.min(0.99, adj)), verified };
 }
 
-export interface ClassificationResult {
+interface ClassificationResult {
   incident_type: IncidentType;
   severity: Severity;
   confidence: number;

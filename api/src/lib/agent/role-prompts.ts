@@ -16,7 +16,7 @@ import { ROLE_DISPLAY_NAMES, ROLE_DESCRIPTIONS } from './stix-translator';
 import { BANNED_TOOLS } from './cti-loop';
 
 export type { AnalystRole };
-export { ROLE_DISPLAY_NAMES, ROLE_DESCRIPTIONS };
+export { ROLE_DISPLAY_NAMES };
 
 /**
  * Tool access per role. Controls which MCP tools each persona may invoke.
@@ -193,11 +193,3 @@ export function buildRolePreamble(role: AnalystRole): string {
  * Available analyst roles configuration for the API.
  */
 export const ANALYST_ROLES: AnalystRole[] = ['ciso', 'detection', 'ir', 'cti'];
-
-export interface RoleConfig {
-  id: AnalystRole;
-  label: string;
-  description: string;
-  promptPreamble: string;
-  responseFormat: string;
-}

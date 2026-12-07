@@ -126,7 +126,7 @@ const THREAT_INTEL_PLATFORM_BUILD: CaseStudyMeta = {
   published: true,
 };
 
-export const caseStudies: CaseStudyMeta[] = [
+const caseStudies: CaseStudyMeta[] = [
   PHISHING_PROGRAM,
   DMARC_ROLLOUT,
   N8N_AUTOMATION,

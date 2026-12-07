@@ -77,7 +77,7 @@ export interface ActorDNA {
   sources: string[];
 }
 
-export interface DNAMatch {
+interface DNAMatch {
   actor_id: string;
   actor_name: string;
   match_score: number;
@@ -282,7 +282,7 @@ const ACTOR_DNA_DB: ActorDNA[] = [
 /**
  * Match observed TTPs against actor DNA database.
  */
-export async function matchActorDNA(
+async function matchActorDNA(
   observedTTPs: string[],
   observedInfrastructure?: string[],
   observedVictimology?: { sectors?: string[]; regions?: string[] }
@@ -390,7 +390,7 @@ export async function matchActorDNA(
 /**
  * Get actor DNA by ID.
  */
-export function getActorDNA(actorId: string): ActorDNA | null {
+function getActorDNA(actorId: string): ActorDNA | null {
   return ACTOR_DNA_DB.find((a) => a.actor_id === actorId) ?? null;
 }
 
@@ -404,7 +404,7 @@ export function getAllActorsDNA(): ActorDNA[] {
 /**
  * Calculate behavioral similarity between two actors.
  */
-export function calculateSimilarity(
+function calculateSimilarity(
   actor1Id: string,
   actor2Id: string
 ): {

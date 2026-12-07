@@ -116,7 +116,7 @@ export function scoreItem(title: string, body: string): number {
   return score;
 }
 
-export interface ShapedItem {
+interface ShapedItem {
   title: string;
   body: string;
   source?: string;

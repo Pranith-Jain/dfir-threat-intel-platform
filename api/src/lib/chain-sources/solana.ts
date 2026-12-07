@@ -20,7 +20,7 @@ import { fmtAmount } from '../blockscout';
 import { applyFilter } from './filter';
 import type { Transfer, TransferFilter, FetchResult } from './types';
 
-export const RE_SOLANA = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const RE_SOLANA = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
 const RPCS = ['https://solana-rpc.publicnode.com', 'https://api.mainnet-beta.solana.com'];
 const SIG_LIMIT = 10;

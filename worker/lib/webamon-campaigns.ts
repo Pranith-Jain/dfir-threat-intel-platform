@@ -49,7 +49,7 @@ export type WebamonDim =
   | 'went_offline'
   | 'came_online';
 
-export interface WebamonPagination {
+interface WebamonPagination {
   from: number;
   size: number;
   total: number;
@@ -79,7 +79,7 @@ export interface WebamonCampaignCard {
   day_active?: number[];
 }
 
-export interface WebamonDomainRow {
+interface WebamonDomainRow {
   domain: string;
   count: number;
   first_seen: string;
@@ -104,7 +104,7 @@ export interface WebamonChangeEvent {
 
 export type WebamonClusterSeverity = 'critical' | 'high' | 'watch';
 
-export interface WebamonCluster {
+interface WebamonCluster {
   cluster_id: string;
   fingerprint_type: string;
   fingerprint: string;
@@ -199,10 +199,6 @@ export function listCampaigns(
   });
 }
 
-export function getCampaign(auth: WebamonAuth, campaignId: string): Promise<WebamonCampaignCard | null> {
-  return webamonProFetch<WebamonCampaignCard>(auth, `/campaigns/${encodeURIComponent(campaignId)}`);
-}
-
 export function getCampaignStats(auth: WebamonAuth, campaignId?: string): Promise<Record<string, unknown> | null> {
   const path = campaignId ? `/campaigns/${encodeURIComponent(campaignId)}/stats` : '/campaigns/stats';
   return webamonProFetch<Record<string, unknown>>(auth, path);
@@ -217,13 +213,6 @@ export function listCampaignDomains(
     size: opts.size ?? 500,
     from: opts.from && opts.from > 0 ? opts.from : undefined,
   });
-}
-
-export function listCampaignTags(
-  auth: WebamonAuth,
-  opts: { q?: string; tag?: string } = {}
-): Promise<Record<string, unknown> | null> {
-  return webamonProFetch<Record<string, unknown>>(auth, '/campaigns/tags', { q: opts.q, tag: opts.tag });
 }
 
 export function listChanges(
@@ -261,7 +250,7 @@ export function listClusters(
 
 /* ─── Aggregated digest ─────────────────────────────────────────────────── */
 
-export interface WebamonCampaignIntelTotals {
+interface WebamonCampaignIntelTotals {
   campaigns_with_activity: number;
   new_domains: number;
   went_offline: number;

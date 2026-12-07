@@ -34,20 +34,8 @@ export function isAbortError(err: unknown): boolean {
  * These are also expected when a request exceeds its deadline — callers
  * usually want to show a "timed out" message, not a crash.
  */
-export function isTimeoutError(err: unknown): boolean {
-  if (err instanceof DOMException) {
-    return err.name === 'TimeoutError';
-  }
-  if (err instanceof Error) {
-    return err.name === 'TimeoutError';
-  }
-  return false;
-}
 
 /**
  * True for any abort-family error (AbortError or TimeoutError). Use this when
  * you want to silently swallow both unmount aborts and deadline aborts.
  */
-export function isAbortOrTimeoutError(err: unknown): boolean {
-  return isAbortError(err) || isTimeoutError(err);
-}

@@ -1211,7 +1211,7 @@ function utf8ByteLength(s: string): number {
   return new TextEncoder().encode(s).length;
 }
 
-export function capBriefingForStorage(input: Briefing, budget = BRIEFING_BODY_BUDGET_BYTES): Briefing {
+function capBriefingForStorage(input: Briefing, budget = BRIEFING_BODY_BUDGET_BYTES): Briefing {
   if (utf8ByteLength(JSON.stringify(input)) <= budget) return input;
 
   // Shallow-clone the parts we mutate so the caller's object is left intact.

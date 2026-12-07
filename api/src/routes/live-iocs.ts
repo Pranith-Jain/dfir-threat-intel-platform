@@ -1283,7 +1283,7 @@ export const FEED_SOURCE_IDS: readonly string[] = FEED_SOURCES.map((s) => s.id);
  * reorder is deterministic. Output order is restored to registry order after
  * the fan-out — see fetchLiveIocs — so finalize's stable sort is unaffected.
  */
-export function syncFanoutOrder(): FeedSource[] {
+function syncFanoutOrder(): FeedSource[] {
   const priorityOf = (id: string): number => curatedFeed(id)?.priority ?? 2;
   return [...FEED_SOURCES].sort((a, b) => priorityOf(a.id) - priorityOf(b.id));
 }
@@ -1713,7 +1713,7 @@ async function isEnqueueCoolingDown(kv: KVNamespace | undefined): Promise<boolea
 // and the coverage is safe — gp:warm slices carry a 150-min TTL and the
 // live-iocs Cache-API slices a 6h TTL, both far beyond a 2-cycle gap.
 const ENQUEUE_CYCLE_KEY = 'live-iocs:enqueue-cycle';
-export const ENQUEUE_CYCLE_TTL_SECONDS = 105 * 60;
+const ENQUEUE_CYCLE_TTL_SECONDS = 105 * 60;
 
 /** True when the last enqueue cycle is still fresh → the hourly fan-out can be skipped. */
 export async function shouldSkipEnqueueCycle(kv: KVNamespace | undefined): Promise<boolean> {

@@ -59,7 +59,7 @@ function wrapTitle(title: string, maxCharsPerLine: number): string[] {
  * a stat is only drawn when its value is a positive number, so a sparse
  * briefing simply shows fewer chips. `critical` is highlighted in rose.
  */
-export interface OgStats {
+interface OgStats {
   findings?: number;
   cves?: number;
   critical?: number;
@@ -245,26 +245,6 @@ export function generateOgSvg(data: OgImageData): string {
 </svg>`;
 }
 
-export interface OgImageInput {
-  type: 'blog' | 'briefing' | 'research';
-  slug: string;
-  title: string;
-  subtitle: string;
-  date?: string;
-  tags?: string[];
-}
-
 /**
  * Generate an OG image SVG response with proper caching headers.
  */
-export function ogImageResponse(data: OgImageData, status = 200): Response {
-  const svg = generateOgSvg(data);
-  return new Response(svg, {
-    status,
-    headers: {
-      'content-type': 'image/svg+xml; charset=utf-8',
-      'cache-control': 'public, max-age=86400, s-maxage=86400',
-      'cdn-cache-control': 'public, max-age=604800',
-    },
-  });
-}

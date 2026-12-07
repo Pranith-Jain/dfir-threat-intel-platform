@@ -24,7 +24,7 @@ const GROQ_MODEL: string = 'openai/gpt-oss-120b';
  * is what pushed the daily briefing build past the free-plan 50-subrequest
  * cap and left it unpersisted. Both slots now use live, cheap models.
  */
-export const GROQ_MODEL_FALLBACK: string = 'meta-llama/llama-4-scout-17b-16e-instruct';
+const GROQ_MODEL_FALLBACK: string = 'meta-llama/llama-4-scout-17b-16e-instruct';
 const GROQ_MODEL_FAST: string = 'openai/gpt-oss-20b';
 const GROQ_MODEL_TINY: string = 'qwen/qwen3-32b';
 const GROQ_TIMEOUT_MS = 15_000;
@@ -125,7 +125,7 @@ export function isRateLimited(err: unknown): boolean {
   );
 }
 
-export function isAuthError(err: unknown): boolean {
+function isAuthError(err: unknown): boolean {
   const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
   return (
     msg.includes('401') ||

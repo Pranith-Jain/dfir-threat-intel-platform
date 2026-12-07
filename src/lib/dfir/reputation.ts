@@ -15,17 +15,7 @@ export interface BlacklistCheck {
   source: string;
 }
 
-export interface ReputationResult {
-  domain: string;
-  ip?: string;
-  blacklists: BlacklistCheck[];
-  score: number;
-  sources: number;
-  clean: number;
-  listed: number;
-}
-
-export const DOH_ENDPOINT = 'https://cloudflare-dns.com/dns-query';
+const DOH_ENDPOINT = 'https://cloudflare-dns.com/dns-query';
 
 export async function queryDoh(name: string, type = 'A', signal?: AbortSignal): Promise<string[]> {
   try {
@@ -274,11 +264,6 @@ export async function checkDomainBlacklists(domain: string, signal?: AbortSignal
   return Promise.all(DOMAIN_DNSBLS.map((bl) => checkOne(bl, `${domain}.${bl.zone}`, signal)));
 }
 
-function scoreFromListings(listed: number, reachable: number): number {
-  if (reachable === 0) return 0;
-  return Math.round((listed / reachable) * 100);
-}
-
 /**
  * Aggregate a list of DNSBL check results.
  *
@@ -287,21 +272,6 @@ function scoreFromListings(listed: number, reachable: number): number {
  * computed over `reachable = listed + clean` (excludes blocked) so a result
  * dominated by blocked rows doesn't get misclassified as "0% listed = clean".
  */
-export function computeScore(blacklists: BlacklistCheck[]): {
-  score: number;
-  clean: number;
-  listed: number;
-  blocked: number;
-  reachable: number;
-  total: number;
-} {
-  const total = blacklists.length;
-  const listed = blacklists.filter((b) => b.listed).length;
-  const blocked = blacklists.filter((b) => b.blocked).length;
-  const clean = total - listed - blocked;
-  const reachable = listed + clean;
-  return { score: scoreFromListings(listed, reachable), clean, listed, blocked, reachable, total };
-}
 
 export interface ExternalRepTool {
   name: string;

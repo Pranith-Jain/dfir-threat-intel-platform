@@ -2,7 +2,7 @@ import { AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { rssFeeds } from '../../data/rssFeeds';
 import type { AggregatedFeedSourceStatus } from '../../services/rssService';
 
-export interface ToggleSection {
+interface ToggleSection {
   id: string;
   label: string;
   feedIds: string[];

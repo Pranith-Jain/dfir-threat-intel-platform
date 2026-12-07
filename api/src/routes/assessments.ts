@@ -4,10 +4,10 @@ import { logError } from '../lib/logger';
 import { badRequest, internalError, notFound, serviceUnavailable } from '../lib/api-error';
 import { safeNullLog, kvBulkGetText } from '../lib/safe-catch';
 
-export type AssessmentStatus = 'draft' | 'review' | 'published' | 'archived';
-export type AssessmentType = 'actor' | 'campaign' | 'cve' | 'ransomware' | 'sector' | 'general';
+type AssessmentStatus = 'draft' | 'review' | 'published' | 'archived';
+type AssessmentType = 'actor' | 'campaign' | 'cve' | 'ransomware' | 'sector' | 'general';
 
-export interface Assessment {
+interface Assessment {
   id: string;
   title: string;
   type: AssessmentType;

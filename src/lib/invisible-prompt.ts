@@ -28,7 +28,7 @@
 /** First tag character (TAG SPACE, U+E0000). */
 export const TAG_BLOCK_START = 0xe0000;
 /** Last tag character (CANCEL TAG, U+E007F). */
-export const TAG_BLOCK_END = 0xe007f;
+const TAG_BLOCK_END = 0xe007f;
 /** Number of code points in the block. */
 export const TAG_BLOCK_SIZE = TAG_BLOCK_END - TAG_BLOCK_START + 1;
 
@@ -73,9 +73,9 @@ const OTHER_INVISIBLE_NAMES: Record<number, string> = {
 /** Bidi-override code points — these specifically reorder what a human reads. */
 const BIDI_OVERRIDES = new Set([0x202a, 0x202b, 0x202c, 0x202d, 0x202e]);
 
-export type InvisibleSeverity = 'critical' | 'high' | 'medium' | 'low' | 'none';
+type InvisibleSeverity = 'critical' | 'high' | 'medium' | 'low' | 'none';
 
-export interface TagRun {
+interface TagRun {
   /** Zero-based index into the ORIGINAL string. */
   start: number;
   /** Exclusive end index into the ORIGINAL string. */
@@ -86,7 +86,7 @@ export interface TagRun {
   decoded: string;
 }
 
-export interface OtherInvisible {
+interface OtherInvisible {
   codePoint: number;
   name: string;
   count: number;

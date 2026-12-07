@@ -1,6 +1,6 @@
 import type { TemplateId } from './types';
 
-export interface SectionDef {
+interface SectionDef {
   id: string;
   heading: string;
   guidance: string;

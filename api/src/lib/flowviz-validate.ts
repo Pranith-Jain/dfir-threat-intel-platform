@@ -24,24 +24,15 @@ const FLOWVIZ_NODE_TYPES = [
   'OR_operator',
 ] as const;
 
-export type FlowvizNodeType = (typeof FLOWVIZ_NODE_TYPES)[number];
+const FLOWVIZ_EDGE_LABELS = ['Uses', 'Targets', 'Communicates with', 'Connects to', 'Affects', 'Leads to'] as const;
 
-export const FLOWVIZ_EDGE_LABELS = [
-  'Uses',
-  'Targets',
-  'Communicates with',
-  'Connects to',
-  'Affects',
-  'Leads to',
-] as const;
-
-export interface FlowvizNode {
+interface FlowvizNode {
   id: string;
   type: string;
   data: Record<string, unknown>;
 }
 
-export interface FlowvizEdge {
+interface FlowvizEdge {
   id: string;
   source: string;
   target: string;

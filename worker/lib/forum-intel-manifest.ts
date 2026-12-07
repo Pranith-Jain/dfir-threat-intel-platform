@@ -79,7 +79,6 @@ export interface LeakScopeIndex {
 }
 
 let cachedLeakScopeIndex: LeakScopeIndex | null = null;
-let cachedLeakScopeIndexAt = 0;
 
 export async function loadLeakScopeIndex(
   assets: Fetcher,
@@ -94,13 +93,12 @@ export async function loadLeakScopeIndex(
     );
   }
   cachedLeakScopeIndex = idx;
-  cachedLeakScopeIndexAt = Date.now();
   return idx;
 }
 
 /* ─── DarkForums IP intelligence ──────────────────────────────────────────── */
 
-export interface DarkforumsCountry {
+interface DarkforumsCountry {
   iso: string;
   name: string;
   lat: number;
@@ -155,7 +153,6 @@ export interface DarkforumsCountryBody {
 }
 
 let cachedDarkforumsIndex: DarkforumsIndex | null = null;
-let cachedDarkforumsIndexAt = 0;
 
 export async function loadDarkforumsIndex(
   assets: Fetcher,
@@ -170,7 +167,6 @@ export async function loadDarkforumsIndex(
     );
   }
   cachedDarkforumsIndex = idx;
-  cachedDarkforumsIndexAt = Date.now();
   return idx;
 }
 
@@ -228,7 +224,7 @@ export async function loadDarkforumsActors(
 
 /* ─── Forum actor directory (Actores Maliciosos) ─────────────────────────── */
 
-export interface ForumActor {
+interface ForumActor {
   uid: string;
   username: string;
   usergroup?: string;
@@ -276,7 +272,6 @@ export interface ForumActorShard {
 }
 
 let cachedForumActorIndex: ForumActorIndex | null = null;
-let cachedForumActorIndexAt = 0;
 
 export async function loadForumActorIndex(
   assets: Fetcher,
@@ -291,7 +286,6 @@ export async function loadForumActorIndex(
     );
   }
   cachedForumActorIndex = idx;
-  cachedForumActorIndexAt = Date.now();
   return idx;
 }
 
@@ -349,59 +343,17 @@ export async function loadForumEmailShard(
 /* ─── Cache bookkeeping ───────────────────────────────────────────────────── */
 
 /** Hit/miss counters, surfaced by the manifest cache stats endpoint. */
-export function leakIntelCacheStats(): {
-  leakscope: { loaded: boolean; entries: number; at: number };
-  darkforums: { loaded: boolean; countries: number; at: number };
-  darkforumsActors: { loaded: boolean; actors: number; at: number };
-  darkforumsCountries: { hits: number; misses: number };
-  forumActors: { loaded: boolean; actors: number; at: number };
-  forumActorShards: { hits: number; misses: number };
-} {
-  return {
-    leakscope: {
-      loaded: !!cachedLeakScopeIndex,
-      entries: cachedLeakScopeIndex?.entries.length ?? 0,
-      at: cachedLeakScopeIndexAt,
-    },
-    darkforums: {
-      loaded: !!cachedDarkforumsIndex,
-      countries: cachedDarkforumsIndex?.countries.length ?? 0,
-      at: cachedDarkforumsIndexAt,
-    },
-    darkforumsActors: {
-      loaded: !!cachedDarkforumsActors,
-      actors: cachedDarkforumsActors?.actors.length ?? 0,
-      at: cachedDarkforumsActorsAt,
-    },
-    darkforumsCountries: {
-      hits: darkforumsCountryCache.hits,
-      misses: darkforumsCountryCache.misses,
-    },
-    forumActors: {
-      loaded: !!cachedForumActorIndex,
-      actors: cachedForumActorIndex?.counts.actors ?? 0,
-      at: cachedForumActorIndexAt,
-    },
-    forumActorShards: {
-      hits: forumActorShardCache.hits,
-      misses: forumActorShardCache.misses,
-    },
-  };
-}
 
 /** Drop every cached manifest. Used by tests and by the cache-clear path. */
 export function clearLeakIntelCaches(): void {
   cachedLeakScopeIndex = null;
-  cachedLeakScopeIndexAt = 0;
   cachedDarkforumsIndex = null;
-  cachedDarkforumsIndexAt = 0;
   cachedDarkforumsActors = null;
   cachedDarkforumsActorsAt = 0;
   darkforumsCountryCache.map.clear();
   darkforumsCountryCache.hits = 0;
   darkforumsCountryCache.misses = 0;
   cachedForumActorIndex = null;
-  cachedForumActorIndexAt = 0;
   forumActorShardCache.map.clear();
   forumActorShardCache.hits = 0;
   forumActorShardCache.misses = 0;

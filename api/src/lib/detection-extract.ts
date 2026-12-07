@@ -12,7 +12,7 @@ import { runCompletion } from '../case-study/generation/ai-client';
 import { extractJson } from './llm-json';
 import { fenceUntrusted, UNTRUSTED_DATA_SYSTEM_NOTE } from './prompt-fence';
 
-export interface DetectionRule {
+interface DetectionRule {
   title: string;
   description: string;
   severity: 'critical' | 'high' | 'medium' | 'low';
@@ -21,12 +21,12 @@ export interface DetectionRule {
   platform?: string;
 }
 
-export interface MonitoringGuidance {
+interface MonitoringGuidance {
   category: string;
   items: string[];
 }
 
-export interface CliCommand {
+interface CliCommand {
   purpose: string;
   command: string;
   platform?: string;

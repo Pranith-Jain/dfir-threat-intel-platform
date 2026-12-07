@@ -60,7 +60,7 @@ export function extractBtcTransfers(address: string, txs: EsploraTx[]): Transfer
 }
 
 /** Fetch the address's raw Esplora txs once. Never throws. */
-export async function fetchBtcTxsRaw(address: string): Promise<EsploraTx[]> {
+async function fetchBtcTxsRaw(address: string): Promise<EsploraTx[]> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT);
   try {

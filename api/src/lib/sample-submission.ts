@@ -61,7 +61,7 @@ export function submissionProviders(
 
 // ── VirusTotal ─────────────────────────────────────────────────────────────
 
-export interface VtUploadResult {
+interface VtUploadResult {
   provider: 'virustotal';
   configured: true;
   analysisId: string;
@@ -93,7 +93,7 @@ async function vtUpload(apiKey: string, bytes: Uint8Array, filename: string): Pr
   };
 }
 
-export interface VtAnalysisStatus {
+interface VtAnalysisStatus {
   provider: 'virustotal';
   analysisId: string;
   status: 'queued' | 'completed' | string;
@@ -127,7 +127,7 @@ async function vtAnalysis(apiKey: string, analysisId: string): Promise<VtAnalysi
 
 // ── Hybrid Analysis ────────────────────────────────────────────────────────
 
-export interface HaSubmitResult {
+interface HaSubmitResult {
   provider: 'hybridanalysis';
   configured: true;
   jobId?: string;
@@ -166,7 +166,7 @@ async function haSubmit(apiKey: string, bytes: Uint8Array, filename: string): Pr
   };
 }
 
-export interface HaStateResult {
+interface HaStateResult {
   provider: 'hybridanalysis';
   sha256: string;
   state: string;

@@ -1,6 +1,6 @@
 import type { ReactNode, ElementType, ComponentPropsWithoutRef } from 'react';
 
-export type CardRadius = 'card' | 'panel' | 'hero';
+type CardRadius = 'card' | 'panel' | 'hero';
 
 export interface CardProps<T extends ElementType = 'div'> {
   as?: T;

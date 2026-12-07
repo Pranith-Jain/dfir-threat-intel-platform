@@ -6,7 +6,7 @@ import { LIVE_IOCS_CACHE_KEY } from '../routes/live-iocs';
 import { RANSOMWARE_RECENT_CACHE_KEY } from '../routes/ransomware-recent';
 import { pinnedFetch } from './ssrf-guard';
 
-export type WatchType = 'ransomware-group' | 'cve-keyword' | 'actor' | 'ioc' | 'domain' | 'brand' | 'email' | 'keyword';
+type WatchType = 'ransomware-group' | 'cve-keyword' | 'actor' | 'ioc' | 'domain' | 'brand' | 'email' | 'keyword';
 
 export interface Watch {
   id: string;
@@ -79,17 +79,6 @@ export async function saveWatch(db: D1Database, watch: Watch): Promise<void> {
 export async function deleteWatch(db: D1Database, id: string): Promise<void> {
   await ensureWatchTables(db);
   await db.prepare('DELETE FROM watches WHERE id = ?').bind(id).run();
-}
-
-export async function appendAlertLog(db: D1Database, event: AlertEvent): Promise<void> {
-  await ensureWatchTables(db);
-  await db
-    .prepare(
-      `INSERT INTO alert_logs (watch_id, label, type, value, matched_at, match, detail)
-    VALUES (?, ?, ?, ?, ?, ?, ?)`
-    )
-    .bind(event.watch_id, event.label, event.type, event.value, event.matched_at, event.match, event.detail ?? null)
-    .run();
 }
 
 export async function getAlertLog(db: D1Database, limit: number = 100): Promise<AlertEvent[]> {
@@ -359,52 +348,7 @@ export function victimMatchesDomain(domain: string, victim: string): boolean {
  * Send a Telegram notification for a watch alert.
  * Uses the Telegram Bot API directly.
  */
-export async function sendTelegramAlert(botToken: string, chatId: string, alert: AlertEvent): Promise<boolean> {
-  try {
-    const message =
-      `🔔 <b>Watch Alert</b>\n\n` +
-      `<b>Label:</b> ${alert.label}\n` +
-      `<b>Type:</b> ${alert.type}\n` +
-      `<b>Match:</b> ${alert.match}\n` +
-      (alert.detail ? `<b>Detail:</b> ${alert.detail}\n` : '') +
-      `<b>Time:</b> ${alert.matched_at}`;
-
-    const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: message,
-        parse_mode: 'HTML',
-        disable_web_page_preview: true,
-      }),
-      signal: AbortSignal.timeout(5000),
-    });
-
-    return res.ok;
-  } catch {
-    return false;
-  }
-}
 
 /**
  * Format watch alert for Telegram notification.
  */
-export function formatTelegramAlert(alert: AlertEvent): string {
-  const emoji =
-    alert.type === 'ransomware-group'
-      ? '💀'
-      : alert.type === 'cve-keyword'
-        ? '🔓'
-        : alert.type === 'actor'
-          ? '👤'
-          : '🔍';
-
-  return (
-    `${emoji} <b>${alert.label}</b>\n` +
-    `Type: ${alert.type}\n` +
-    `Match: <code>${alert.match}</code>\n` +
-    (alert.detail ? `Detail: ${alert.detail}\n` : '') +
-    `Time: ${new Date(alert.matched_at).toLocaleString()}`
-  );
-}

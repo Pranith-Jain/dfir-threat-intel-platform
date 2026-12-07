@@ -8,8 +8,8 @@
 
 export type AnarchyProgress = 'doing' | 'done';
 
-export const ANARCHY_BOOKMARKS_KEY = 'anarchy:bookmarks:v1';
-export const ANARCHY_PROGRESS_KEY = 'anarchy:progress:v1';
+const ANARCHY_BOOKMARKS_KEY = 'anarchy:bookmarks:v1';
+const ANARCHY_PROGRESS_KEY = 'anarchy:progress:v1';
 
 /** Normalize a course id from URL or manifest to the 4-digit form ("1" → "0001"). */
 export function normalizeCourseId(raw: string | null | undefined): string | null {
@@ -91,7 +91,7 @@ export function saveProgress(progress: Record<string, AnarchyProgress>): void {
   writeStorage(ANARCHY_PROGRESS_KEY, JSON.stringify(progress));
 }
 
-export interface AnarchyLibraryExport {
+interface AnarchyLibraryExport {
   app: 'anarchy-library';
   version: 1;
   exportedAt: string;

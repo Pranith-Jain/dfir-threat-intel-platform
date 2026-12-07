@@ -32,7 +32,7 @@ const ONION_RE = /(?:https?:\/\/)?[a-z2-7]{16,56}\.onion(?:\/[^\s"'<>]*)?/gi;
 
 // ─── Types ────────────────────────────────────────────────────────────────
 
-export interface DarkwebSearchResult {
+interface DarkwebSearchResult {
   engine: string;
   title: string;
   url: string;
@@ -47,7 +47,7 @@ export interface DarkwebSearchResponse {
   errors: Array<{ engine: string; error: string }>;
 }
 
-export interface CrawlPage {
+interface CrawlPage {
   url: string;
   hostname: string;
   title: string;

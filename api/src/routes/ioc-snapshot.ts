@@ -30,7 +30,7 @@ interface SourcePayload {
   error?: string;
 }
 
-export interface IocSnapshotResponse {
+interface IocSnapshotResponse {
   generated_at: string;
   sources: Record<string, SourcePayload>;
 }

@@ -287,7 +287,7 @@ async function geolocateBatch(ips: string[]): Promise<GeoResult> {
  * returns, just without the Response/cache wrapping so the snapshot endpoint
  * can compose it without a worker-internal HTTP call.
  */
-export async function fetchThreatMap(env?: Env): Promise<ThreatMapResponse> {
+async function fetchThreatMap(env?: Env): Promise<ThreatMapResponse> {
   // Fan out to all IOC feeds we have access to, in parallel.
   const [urlhausText, threatfoxText, ipsumText, cinsText, bitwireText, malwarebazaarText] = await Promise.all([
     fetchAbuseCh(env, 'urlhaus'),

@@ -90,7 +90,3 @@ export function formatViewCount(count: number): string {
 /**
  * Hook for getting formatted view count display
  */
-export function useFormattedViewCount(): string {
-  const { count } = usePageViewCounter();
-  return formatViewCount(count);
-}

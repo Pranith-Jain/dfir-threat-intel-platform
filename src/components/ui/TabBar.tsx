@@ -14,7 +14,7 @@
  *   />
  */
 
-export interface Tab {
+interface Tab {
   id: string;
   label: string;
   /** Optional badge count shown next to label. */

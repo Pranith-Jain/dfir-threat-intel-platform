@@ -85,7 +85,7 @@ const LOW_VALUE_PROVIDERS = new Set<ProviderId>([
   'otx',
 ]);
 
-export interface HuntingContext {
+interface HuntingContext {
   /** Malware family names extracted from threatfox/malwarebazaar/otx hits. */
   malware_families: string[];
   /** ThreatFox match details (first/last seen, confidence). */

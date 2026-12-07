@@ -138,7 +138,7 @@ function loadScript(): Promise<TurnstileApi> {
  * never see anything; a suspicious one may get the interactive challenge, which
  * is the point. Tokens are single-use, so nothing is cached between requests.
  */
-export async function getTurnstileToken(action: string): Promise<string> {
+async function getTurnstileToken(action: string): Promise<string> {
   const turnstile = await loadScript();
   const { siteKey } = await turnstileFeatures();
   if (!siteKey) throw new Error('turnstile site key missing');

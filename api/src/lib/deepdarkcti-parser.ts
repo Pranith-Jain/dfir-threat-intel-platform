@@ -1,4 +1,4 @@
-export type DDCStatus = 'online' | 'offline' | 'valid' | 'expired' | 'unknown';
+type DDCStatus = 'online' | 'offline' | 'valid' | 'expired' | 'unknown';
 
 export interface DDCEntry {
   name: string;

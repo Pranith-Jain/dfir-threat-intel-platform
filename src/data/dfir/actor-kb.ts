@@ -13,7 +13,7 @@
  * Do NOT re-add a data export here. If a consumer needs this data, fetch
  * `/data/actor-kb.json` — do not import it as a module.
  */
-export interface KbTechnique {
+interface KbTechnique {
   id: string;
   name: string;
   tactic: string;

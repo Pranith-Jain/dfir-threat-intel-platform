@@ -305,7 +305,7 @@ export function buildSophonContext(profile: SophonProfile, scope: MissionScope):
 
 /* ─── Sophon-specific loop (separate from the pinned CTI loop) ─────────── */
 
-export interface SophonLoopState {
+interface SophonLoopState {
   stepNum: number;
   maxSteps: number;
   okResults: number;
@@ -318,7 +318,7 @@ const noOutOfScope: Guardrail<SophonLoopState, AgentToolCall> = {
   filter: (_calls, state) => (state.allCallsBlocked ? [] : [..._calls]),
 };
 
-export const SOPHON_LOOP: LoopDefinition<SophonLoopState, AgentToolCall> = {
+const SOPHON_LOOP: LoopDefinition<SophonLoopState, AgentToolCall> = {
   goal: 'Finish with evidence-backed findings inside the authorized scope.',
   maxIterations: (s) => s.maxSteps,
   exitConditions: [

@@ -5,7 +5,7 @@
  * Supports: IPv4, IPv6, domain, URL, email, file hashes (MD5/SHA1/SHA256).
  */
 
-export type StixIndicatorType =
+type StixIndicatorType =
   | 'ipv4-addr'
   | 'ipv6-addr'
   | 'domain-name'
@@ -195,14 +195,3 @@ export function buildStixBundle(
 }
 
 /** Build a flat IOC list (plain text, one per line). */
-export function buildFlatIocList(indicators: StixIndicator[]): string {
-  return indicators
-    .map((i) => {
-      const parts = [i.value];
-      if (i.type) parts.push(`# type: ${i.type}`);
-      if (i.confidence) parts.push(`# confidence: ${i.confidence}`);
-      if (i.tags?.length) parts.push(`# tags: ${i.tags.join(',')}`);
-      return parts.join(' ');
-    })
-    .join('\n');
-}

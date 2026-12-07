@@ -39,7 +39,7 @@ const CACHE_TTL_SECONDS = 15 * 60;
 
 /* ─── LeakScope ───────────────────────────────────────────────────────────── */
 
-export interface LeakScopeRow {
+interface LeakScopeRow {
   tid: string;
   source: string;
   prefix: string | null;
@@ -55,7 +55,7 @@ export interface LeakScopeRow {
   status: string;
 }
 
-export interface LeakScopeResponse {
+interface LeakScopeResponse {
   generated_at: string;
   source: string;
   source_url: string;
@@ -201,7 +201,7 @@ export async function leakScopeHandler(c: Context<{ Bindings: Env }>): Promise<R
 
 /* ─── DarkForums IP intelligence ──────────────────────────────────────────── */
 
-export interface DarkforumsIndexResponse {
+interface DarkforumsIndexResponse {
   generated_at: string;
   source: string;
   source_url: string;
@@ -253,7 +253,7 @@ export async function darkforumsCountryHandler(c: Context<{ Bindings: Env }>): P
   }
 }
 
-export interface DarkforumsActorResponse {
+interface DarkforumsActorResponse {
   generated_at: string;
   query: string;
   total: number;

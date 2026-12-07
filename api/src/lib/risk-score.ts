@@ -1,6 +1,6 @@
 import type { LabelCategory } from './address-labels';
 
-export type RiskLevel = 'low' | 'medium' | 'high' | 'critical';
+type RiskLevel = 'low' | 'medium' | 'high' | 'critical';
 
 export interface RiskInput {
   sanctioned: boolean;

@@ -7,7 +7,6 @@ import { classifySector } from './sector-classifier';
 const DATAMARKETS_URL = 'https://ctifeeds.andreafortuna.org/datamarkets.json';
 const DEFACEMENTS_URL = 'https://ctifeeds.andreafortuna.org/recent_defacements.json';
 const RANSOMWARE_VICTIMS_URL = 'https://ctifeeds.andreafortuna.org/ransomware_victims.json';
-const DATALEAKS_URL = 'https://ctifeeds.andreafortuna.org/dataleaks.json';
 const FETCH_TIMEOUT_MS = 12_000;
 
 export const MAX_ITEMS_PER_FEED = 200;
@@ -202,10 +201,4 @@ export async function fetchAFRansomwareVictims(): Promise<RansomwareVictim[]> {
   // (same root cause as the ransomfeed unparseable-date issue).
   const cutoffMs = Date.now() - 7 * 24 * 3600 * 1000;
   return parseAFRansomwareVictims(raw, cutoffMs);
-}
-
-export async function fetchAFDataleaks(): Promise<BreachDisclosure[]> {
-  const raw = await fetchJson(DATALEAKS_URL);
-  if (!raw) return [];
-  return parseAFDataleaks(raw);
 }

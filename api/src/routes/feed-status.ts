@@ -78,7 +78,7 @@ interface FeedStatusRow {
   admiralty_grade?: string;
 }
 
-export interface FeedStatusResponse {
+interface FeedStatusResponse {
   generated_at: string;
   rows: FeedStatusRow[];
   overall: Status;

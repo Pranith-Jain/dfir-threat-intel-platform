@@ -8,7 +8,7 @@ import type { Env } from '../env';
 import { runCompletion } from '../case-study/generation/ai-client';
 import { extractJson } from './llm-json';
 
-export interface RecommendedAction {
+interface RecommendedAction {
   priority: 'immediate' | 'short-term' | 'long-term';
   action: string;
   rationale?: string;

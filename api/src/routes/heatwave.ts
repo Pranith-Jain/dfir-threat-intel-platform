@@ -26,7 +26,7 @@ const CACHE_TTL_SECONDS = 86400; // 24h — listings are permanent observations;
 const LASTGOOD_KV_KEY = 'heatwave:lastgood';
 const LASTGOOD_TTL_SECONDS = 7 * 86400;
 
-export interface HeatwaveLookupBody extends HeatwaveResult {
+interface HeatwaveLookupBody extends HeatwaveResult {
   source: string;
   source_url: string;
   verdict: 'suspicious' | 'unknown';

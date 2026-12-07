@@ -11,7 +11,7 @@ import { load } from 'js-yaml';
 
 // ── Shared types ───────────────────────────────────────────────────────────
 
-export interface LineIssue {
+interface LineIssue {
   line?: number;
   message: string;
 }
@@ -23,7 +23,7 @@ export interface YaraValidationResult {
   warnings: LineIssue[];
 }
 
-export interface SigmaSummary {
+interface SigmaSummary {
   title: string;
   id?: string;
   level?: string;
@@ -54,7 +54,7 @@ export interface OsqueryValidationResult {
   tables: string[];
 }
 
-export interface SuricataParsed {
+interface SuricataParsed {
   action: string;
   protocol: string;
   sid?: number;

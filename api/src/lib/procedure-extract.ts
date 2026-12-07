@@ -26,26 +26,26 @@ import { runCompletion as defaultRunCompletion } from '../case-study/generation/
 import { fenceUntrusted, UNTRUSTED_DATA_SYSTEM_NOTE } from './prompt-fence';
 import { parseFlowvizJson } from './flowviz-validate';
 
-export interface ProcedureEntity {
+interface ProcedureEntity {
   kind: string;
   value: string;
 }
 
-export interface ProcedureChunk {
+interface ProcedureChunk {
   id: string;
   text: string;
   excerpt: string;
   order: number;
 }
 
-export interface ProcedureTechniquePick {
+interface ProcedureTechniquePick {
   chunkId: string;
   techniqueId: string;
   confidence: 'definite' | 'probable' | 'possible';
   quote: string;
 }
 
-export interface ProcedureDraft {
+interface ProcedureDraft {
   chunkId: string;
   name: string;
   description: string;
@@ -68,7 +68,7 @@ export interface ProcedureExtraction {
   notes: string[];
 }
 
-export const EMPTY_PROCEDURE_EXTRACTION: ProcedureExtraction = {
+const EMPTY_PROCEDURE_EXTRACTION: ProcedureExtraction = {
   ran: false,
   partial: false,
   entities: [],
@@ -94,9 +94,14 @@ function asStr(v: unknown, max = 2000): string {
 const TECH_RE = /^T\d{4}(\.\d{3})?$/;
 
 /** Verbatim + catalog reconciliation. Pure. */
-export function reconcileProcedureExtraction(raw: unknown, sourceText: string, validTechniqueIds: Set<string>): ProcedureExtraction {
+export function reconcileProcedureExtraction(
+  raw: unknown,
+  sourceText: string,
+  validTechniqueIds: Set<string>
+): ProcedureExtraction {
   const notes: string[] = [];
-  if (!raw || typeof raw !== 'object') return { ...EMPTY_PROCEDURE_EXTRACTION, ran: true, partial: true, notes: ['unparseable'] };
+  if (!raw || typeof raw !== 'object')
+    return { ...EMPTY_PROCEDURE_EXTRACTION, ran: true, partial: true, notes: ['unparseable'] };
   const r = raw as Record<string, unknown>;
   const hay = sourceText.toLowerCase();
 
@@ -165,7 +170,10 @@ export function reconcileProcedureExtraction(raw: unknown, sourceText: string, v
       const description = asStr(o.description, 4000).trim();
       if (!chunkIds.has(chunkId) || !name || !description) continue;
       const techniqueIds = Array.isArray(o.techniqueIds)
-        ? (o.techniqueIds as unknown[]).map((x) => String(x).toUpperCase()).filter((x) => TECH_RE.test(x) && validTechniqueIds.has(x)).slice(0, 10)
+        ? (o.techniqueIds as unknown[])
+            .map((x) => String(x).toUpperCase())
+            .filter((x) => TECH_RE.test(x) && validTechniqueIds.has(x))
+            .slice(0, 10)
         : [];
       const commandLines = Array.isArray(o.commandLines)
         ? (o.commandLines as unknown[])
@@ -173,15 +181,20 @@ export function reconcileProcedureExtraction(raw: unknown, sourceText: string, v
             .filter((cmd) => cmd.trim() && hay.includes(cmd.slice(0, 40).toLowerCase()))
             .slice(0, 20)
         : [];
-      const droppedCmds = (Array.isArray(o.commandLines) ? (o.commandLines as unknown[]).length : 0) - commandLines.length;
+      const droppedCmds =
+        (Array.isArray(o.commandLines) ? (o.commandLines as unknown[]).length : 0) - commandLines.length;
       if (droppedCmds > 0) notes.push(`dropped-fabricated-commands:${chunkId}:${droppedCmds}`);
       drafts.push({
         chunkId,
         name,
         description,
         techniqueIds,
-        platforms: Array.isArray(o.platforms) ? (o.platforms as unknown[]).map((x) => String(x).slice(0, 80)).slice(0, 10) : [],
-        tactics: Array.isArray(o.tactics) ? (o.tactics as unknown[]).map((x) => String(x).slice(0, 60)).slice(0, 10) : [],
+        platforms: Array.isArray(o.platforms)
+          ? (o.platforms as unknown[]).map((x) => String(x).slice(0, 80)).slice(0, 10)
+          : [],
+        tactics: Array.isArray(o.tactics)
+          ? (o.tactics as unknown[]).map((x) => String(x).slice(0, 60)).slice(0, 10)
+          : [],
         commandLines,
         confidence: Math.min(100, Math.max(0, Math.round(Number(o.confidence) || 50))),
       });
@@ -205,13 +218,19 @@ export async function extractProcedures(
   opts: { runCompletion?: typeof defaultRunCompletion; maxChars?: number } = {}
 ): Promise<ProcedureExtraction> {
   const text = sourceText.slice(0, opts.maxChars ?? 30000);
-  if (text.trim().length < 600) return { ...EMPTY_PROCEDURE_EXTRACTION, ran: false, partial: true, notes: ['too-short'] };
+  if (text.trim().length < 600)
+    return { ...EMPTY_PROCEDURE_EXTRACTION, ran: false, partial: true, notes: ['too-short'] };
   const run = opts.runCompletion ?? defaultRunCompletion;
   let out: { text: string; modelUsed: string };
   try {
     out = await run(
       env.AI,
-      { system: SYSTEM, user: `${fenceUntrusted('REPORT', text)}\n\nExtract procedures from the REPORT above.`, maxTokens: 6000, temperature: 0.1 },
+      {
+        system: SYSTEM,
+        user: `${fenceUntrusted('REPORT', text)}\n\nExtract procedures from the REPORT above.`,
+        maxTokens: 6000,
+        temperature: 0.1,
+      },
       { role: 'procedure-extract' }
     );
   } catch {

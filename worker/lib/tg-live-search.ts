@@ -12,7 +12,7 @@
  * caps the channel list (recommended ≤8).
  */
 
-export interface TgLiveHit {
+interface TgLiveHit {
   channel_handle: string;
   permalink: string;
   datetime: string;
@@ -21,7 +21,7 @@ export interface TgLiveHit {
   matched: string[];
 }
 
-export interface TgLiveChannelStatus {
+interface TgLiveChannelStatus {
   handle: string;
   ok: boolean;
   messages: number;

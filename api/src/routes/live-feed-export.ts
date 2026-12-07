@@ -1,11 +1,5 @@
 import type { Context } from 'hono';
 
-export interface LiveFeedExportQuery {
-  id?: string;
-  format?: 'stix' | 'json' | 'csv';
-  ioc?: string;
-}
-
 /**
  * GET /api/v1/live-feed/export?id=<id>&format=stix|json&ioc=<value>
  * Mirrors threatintelligence.dk /api/export.php?id=&format=stix&ioc=

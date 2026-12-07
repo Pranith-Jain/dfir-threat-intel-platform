@@ -337,7 +337,7 @@ async function fetchNewsFeed(source: string, url: string): Promise<CollectedNews
 
 // ── Storage ────────────────────────────────────────────────────────────
 
-export async function storeIocs(db: D1Database, iocs: CollectedIoc[]): Promise<number> {
+async function storeIocs(db: D1Database, iocs: CollectedIoc[]): Promise<number> {
   if (!iocs.length) return 0;
   const stmt = db.prepare(`
     INSERT INTO cti_iocs (value, type, source, confidence, malware_family, threat_actor, tags, raw_json, first_seen, last_seen, observation_count, decay_score)
@@ -384,7 +384,7 @@ export async function storeIocs(db: D1Database, iocs: CollectedIoc[]): Promise<n
   return stored;
 }
 
-export async function storeNews(db: D1Database, articles: CollectedNews[]): Promise<number> {
+async function storeNews(db: D1Database, articles: CollectedNews[]): Promise<number> {
   if (!articles.length) return 0;
   const stmt = db.prepare(`
     INSERT INTO cti_news (title, url, summary, source, published, tags)

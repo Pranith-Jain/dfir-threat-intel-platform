@@ -1,63 +1,6 @@
 import type { ReactNode } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { DataPageLayout } from '../../../components/DataPageLayout';
 import { sanitizeUrl } from '../../../lib/sanitize-url';
-import { CyberViewNav } from './CyberViewNav';
-
-/** One shell for all five replicated CyberView pages: shared nav + layout.
- * `bare` is used when a page is embedded as a tab in another surface. */
-export function CyberViewPage({
-  bare,
-  icon,
-  title,
-  description,
-  maxWidthClass = 'max-w-6xl',
-  loading,
-  error,
-  onRetry,
-  children,
-}: {
-  bare: boolean;
-  icon: ReactNode;
-  title: string;
-  description: string;
-  maxWidthClass?: string;
-  loading?: boolean;
-  error?: string | null;
-  onRetry?: () => void;
-  children: ReactNode;
-}): JSX.Element {
-  // The unified globe shell already renders the CyberView sub-tabs, so the
-  // embedded copy of the nav would be a duplicate. Standalone renders keep it.
-  const body = (
-    <>
-      {bare ? (
-        children
-      ) : (
-        <>
-          <CyberViewNav />
-          {children}
-        </>
-      )}
-    </>
-  );
-  return bare ? (
-    body
-  ) : (
-    <DataPageLayout
-      backTo="/threatintel"
-      icon={icon}
-      title={title}
-      description={description}
-      loading={loading}
-      error={error}
-      onRetry={onRetry}
-      maxWidthClass={maxWidthClass}
-    >
-      {body}
-    </DataPageLayout>
-  );
-}
 
 /** External link with scheme allow-listing and the standard new-tab attrs. */
 export function OutLink({
@@ -116,39 +59,4 @@ export function Section({ title, hint, children }: { title: string; hint?: strin
 
 export function Empty({ children }: { children: ReactNode }): JSX.Element {
   return <p className="rounded border border-dashed border-line-1 p-6 text-center text-sm text-muted">{children}</p>;
-}
-
-export function Pager({
-  page,
-  pages,
-  onPage,
-}: {
-  page: number;
-  pages: number;
-  onPage: (next: number) => void;
-}): JSX.Element | null {
-  if (pages < 2) return null;
-  return (
-    <div className="mt-4 flex items-center justify-center gap-3 font-mono text-xs text-muted">
-      <button
-        type="button"
-        onClick={() => onPage(Math.max(0, page - 1))}
-        disabled={page === 0}
-        className="rounded border border-line-1 px-2 py-1 hover:bg-wash disabled:opacity-40"
-      >
-        Prev
-      </button>
-      <span>
-        {page + 1} / {pages}
-      </span>
-      <button
-        type="button"
-        onClick={() => onPage(Math.min(pages - 1, page + 1))}
-        disabled={page >= pages - 1}
-        className="rounded border border-line-1 px-2 py-1 hover:bg-wash disabled:opacity-40"
-      >
-        Next
-      </button>
-    </div>
-  );
 }

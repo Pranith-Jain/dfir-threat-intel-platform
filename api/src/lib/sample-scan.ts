@@ -27,7 +27,7 @@ export interface PublicSandbox {
 
 const SHA256 = 'sha256' as const;
 
-export const PUBLIC_SANDBOXES: ReadonlyArray<PublicSandbox> = [
+const PUBLIC_SANDBOXES: ReadonlyArray<PublicSandbox> = [
   {
     name: 'VirusTotal',
     description: '70+ engine scan with community comments. Free 4 lookups/minute per IP.',

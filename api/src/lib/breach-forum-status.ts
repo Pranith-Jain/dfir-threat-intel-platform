@@ -256,7 +256,7 @@ export async function readLatestSnapshot(db: D1Database): Promise<StatusSnapshot
   return readSnapshotAt(db, tsRow.latest);
 }
 
-export async function readSnapshotAt(db: D1Database, observedAt: string): Promise<StatusSnapshot> {
+async function readSnapshotAt(db: D1Database, observedAt: string): Promise<StatusSnapshot> {
   const result = await db
     .prepare('SELECT name, source, status, url, onion, category FROM breach_forum_status WHERE observed_at = ?')
     .bind(observedAt)
@@ -285,17 +285,6 @@ export async function readSnapshotAt(db: D1Database, observedAt: string): Promis
  * test env can land here without 0016 having run. The cron route's
  * `db.batch` will silently no-op if the table is missing otherwise.
  */
-export async function ensureBreachForumStatusTable(db: D1Database): Promise<void> {
-  await db
-    .prepare(
-      'CREATE TABLE IF NOT EXISTS breach_forum_status (name TEXT NOT NULL, source TEXT NOT NULL, status TEXT NOT NULL, url TEXT, onion INTEGER NOT NULL DEFAULT 0, category TEXT, observed_at TEXT NOT NULL)'
-    )
-    .run();
-  await db.prepare('CREATE INDEX IF NOT EXISTS idx_bfs_observed_at ON breach_forum_status (observed_at)').run();
-  await db
-    .prepare('CREATE INDEX IF NOT EXISTS idx_bfs_name_recent ON breach_forum_status (name, observed_at DESC)')
-    .run();
-}
 
 /**
  * Ensure the current-state + snapshot-log tables exist.
@@ -456,20 +445,6 @@ function chunk<T>(items: T[], size: number): T[][] {
  * one costs five row-writes — this is the function that took the account past
  * its daily write budget. Superseded by `upsertStatusSnapshot` above.
  */
-export async function upsertStatusSnapshotLegacy(db: D1Database, snapshot: StatusSnapshot): Promise<void> {
-  await ensureBreachForumStatusTable(db);
-  if (snapshot.rows.length === 0) return;
-  const stmt = db.prepare(
-    'INSERT OR REPLACE INTO breach_forum_status (name, source, status, url, onion, category, observed_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
-  );
-  const batch = snapshot.rows.map((r) =>
-    stmt.bind(r.name, r.source, r.status, r.url ?? null, r.onion ? 1 : 0, r.category ?? null, snapshot.observed_at)
-  );
-  // D1 batch limit is 100 statements per call. 30-row snapshots fit; if
-  // the curated list grows past that we'll need chunking, but right now
-  // we're at ~30 forums and 50 ddc entries — well within one batch.
-  await db.batch(batch);
-}
 
 /**
  * Persist the transitions computed for a snapshot.

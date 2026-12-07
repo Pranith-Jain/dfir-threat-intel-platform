@@ -12,7 +12,7 @@
  */
 
 export const FLOWVIZ_MAX_ARTICLE_CHARS = 50000;
-export const FLOWVIZ_MAX_SOURCE_CHARS = 150000;
+const FLOWVIZ_MAX_SOURCE_CHARS = 150000;
 
 const INSTRUCTIONS = `You are an expert in cyber threat intelligence and MITRE ATT&CK. Analyze this article and create React Flow nodes and edges directly.
 

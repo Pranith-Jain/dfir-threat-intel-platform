@@ -76,16 +76,6 @@ export function findCveIds(type: unknown, title: string, evidence: Record<string
  * FAQ. `fixed` is null when the record only gives a lower bound, which is
  * itself worth knowing (it usually means "all current releases").
  */
-export interface VersionRange {
-  vendor: string;
-  product: string;
-  /** The version in the CPE, or '*' when the record names no specific one. */
-  version: string;
-  startIncluding?: string;
-  startExcluding?: string;
-  endIncluding?: string;
-  endExcluding?: string;
-}
 
 /**
  * Parse CPE 2.3 criteria + its version-range siblings out of an NVD
@@ -95,30 +85,6 @@ export interface VersionRange {
  * [cpe, 2.3, part, vendor, product, version, ...]. Range bounds live on the
  * match object rather than in the criteria string.
  */
-export function parseVersionRange(
-  criteria: string,
-  bounds: {
-    versionStartIncluding?: string;
-    versionStartExcluding?: string;
-    versionEndIncluding?: string;
-    versionEndExcluding?: string;
-  } = {}
-): VersionRange | null {
-  const parts = criteria.split(':');
-  if (parts.length < 6 || parts[0] !== 'cpe') return null;
-  const vendor = (parts[3] ?? '').replace(/_/g, ' ');
-  const product = (parts[4] ?? '').replace(/_/g, ' ');
-  if (!vendor && !product) return null;
-  return {
-    vendor,
-    product,
-    version: parts[5] === '*' ? '' : (parts[5] ?? ''),
-    startIncluding: bounds.versionStartIncluding,
-    startExcluding: bounds.versionStartExcluding,
-    endIncluding: bounds.versionEndIncluding,
-    endExcluding: bounds.versionEndExcluding,
-  };
-}
 
 /**
  * Flatten `lookupCve`'s `affected_products` (a list of CPE criteria strings)
@@ -127,7 +93,7 @@ export function parseVersionRange(
  * states it in prose ("before 14.1-73.41"). Guessing bounds from a wildcard
  * CPE would be worse than not claiming them.
  */
-export function productLabels(cpeCriteria: string[]): string[] {
+function productLabels(cpeCriteria: string[]): string[] {
   const out: string[] = [];
   const seen = new Set<string>();
   for (const c of cpeCriteria) {

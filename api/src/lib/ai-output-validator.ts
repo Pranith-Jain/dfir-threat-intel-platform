@@ -133,7 +133,7 @@ const TRUSTED_HOSTS = new Set([
   'commons.wikimedia.org',
 ]);
 
-export function isTrustedUrl(url: string): boolean {
+function isTrustedUrl(url: string): boolean {
   try {
     const host = new URL(url).hostname.toLowerCase().replace(/^www\./, '');
     return TRUSTED_HOSTS.has(host) || [...TRUSTED_HOSTS].some((h) => host.endsWith('.' + h));
@@ -748,7 +748,7 @@ const VALID_ATTACK_IDS = new Set([
   'T1464',
 ]);
 
-export function extractMitreIds(text: string): string[] {
+function extractMitreIds(text: string): string[] {
   return [...new Set(text.match(MITRE_ID_REGEX) ?? [])];
 }
 
@@ -782,7 +782,7 @@ export function findInvalidMitreIds(text: string): string[] {
 
 // ── Quality scoring ──────────────────────────────────────────────────────
 
-export interface QualityScore {
+interface QualityScore {
   score: number; // 0-100
   wordCount: number;
   hasSections: boolean;
@@ -805,7 +805,7 @@ export interface QualityScore {
  * @param sourceData The source data that was fed to the LLM (for grounding checks).
  * @param opts Optional overrides for scoring thresholds.
  */
-export function scoreQuality(
+function scoreQuality(
   text: string,
   sourceData: string = '',
   opts?: { minWords?: number; requireCitations?: boolean }

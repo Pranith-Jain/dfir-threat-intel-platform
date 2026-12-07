@@ -28,7 +28,7 @@ interface RipeWhois {
   };
 }
 
-export interface AsnLookupResponse {
+interface AsnLookupResponse {
   asn: number;
   name?: string;
   description?: string;

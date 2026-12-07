@@ -22,7 +22,7 @@ export interface InfrastructureArtifact {
 
 // ── Tool definitions ─────────────────────────────────────────────────────
 
-export interface AgentToolParam {
+interface AgentToolParam {
   name: string;
   type: 'string' | 'number' | 'enum' | 'boolean';
   description: string;
@@ -40,8 +40,8 @@ export interface AgentTool {
 
 // ── Agent state ──────────────────────────────────────────────────────────
 
-export type AgentStepStatus = 'pending' | 'running' | 'done' | 'error';
-export type AgentSessionStatus = 'running' | 'done' | 'error';
+type AgentStepStatus = 'pending' | 'running' | 'done' | 'error';
+type AgentSessionStatus = 'running' | 'done' | 'error';
 
 export interface AgentToolCall {
   tool: string;
@@ -203,7 +203,7 @@ export interface AgentState {
 }
 
 /** Structured log entry for the investigation loop. */
-export interface InvestigationLogEntry {
+interface InvestigationLogEntry {
   ts: string;
   role: 'planner' | 'specialist' | 'observer' | 'synthesizer' | 'qa-verifier' | 'system';
   message: string;
@@ -276,7 +276,7 @@ export interface ActionItem {
   stakeholders?: ActionStakeholder[];
 }
 
-export interface ReportVerdict {
+interface ReportVerdict {
   /** 1-line "in plain English" verdict. */
   headline: string;
   /** Confidence in the verdict. */
@@ -380,16 +380,3 @@ export interface SynthesizerOutput {
 }
 
 // ── D1 row shape ─────────────────────────────────────────────────────────
-
-export interface AgentSessionRow {
-  id: string;
-  query: string;
-  query_type: string;
-  status: string;
-  steps_json: string | null;
-  report_json: string | null;
-  model_used: string | null;
-  total_steps: number;
-  created_at: string;
-  updated_at: string;
-}

@@ -83,7 +83,7 @@ async function fetchFromCollection(collectionId: string, stixId: string): Promis
   }
 }
 
-export interface StixFetchResponse {
+interface StixFetchResponse {
   found: boolean;
   stix_id: string;
   /** Source TAXII collection. */

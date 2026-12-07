@@ -23,22 +23,10 @@ export interface ScannerRule {
   cwe?: string;
 }
 
-const SEVERITY_ORDER: Record<Severity, number> = {
-  critical: 0,
-  high: 1,
-  medium: 2,
-  low: 3,
-  info: 4,
-};
-
-export function severityOrder(s: Severity): number {
-  return SEVERITY_ORDER[s];
-}
-
 // ---------------------------------------------------------------------------
 // Python SAST rules
 // ---------------------------------------------------------------------------
-export const PYTHON_RULES: ScannerRule[] = [
+const PYTHON_RULES: ScannerRule[] = [
   {
     id: 'MEDUSA-PY-001',
     name: 'eval() usage',
@@ -198,7 +186,7 @@ export const PYTHON_RULES: ScannerRule[] = [
 // ---------------------------------------------------------------------------
 // JavaScript / TypeScript SAST rules
 // ---------------------------------------------------------------------------
-export const JAVASCRIPT_RULES: ScannerRule[] = [
+const JAVASCRIPT_RULES: ScannerRule[] = [
   {
     id: 'MEDUSA-JS-001',
     name: 'eval() usage',
@@ -336,7 +324,7 @@ export const JAVASCRIPT_RULES: ScannerRule[] = [
 // ---------------------------------------------------------------------------
 // Go SAST rules
 // ---------------------------------------------------------------------------
-export const GO_RULES: ScannerRule[] = [
+const GO_RULES: ScannerRule[] = [
   {
     id: 'MEDUSA-GO-001',
     name: 'SQL injection via fmt.Sprintf',
@@ -408,7 +396,7 @@ export const GO_RULES: ScannerRule[] = [
 // ---------------------------------------------------------------------------
 // Rust SAST rules (Medusa's native Rust rules)
 // ---------------------------------------------------------------------------
-export const RUST_RULES: ScannerRule[] = [
+const RUST_RULES: ScannerRule[] = [
   {
     id: 'MEDUSA-RS-001',
     name: 'unwrap() usage',
@@ -502,7 +490,7 @@ export const RUST_RULES: ScannerRule[] = [
 // ---------------------------------------------------------------------------
 // PHP SAST rules (Medusa's native PHP rules)
 // ---------------------------------------------------------------------------
-export const PHP_RULES: ScannerRule[] = [
+const PHP_RULES: ScannerRule[] = [
   {
     id: 'MEDUSA-PHP-001',
     name: 'mysql_* / mysqli_* raw query',
@@ -607,7 +595,7 @@ export const PHP_RULES: ScannerRule[] = [
 // ---------------------------------------------------------------------------
 // Infrastructure-as-Code (Terraform / K8s / Docker)
 // ---------------------------------------------------------------------------
-export const IAC_RULES: ScannerRule[] = [
+const IAC_RULES: ScannerRule[] = [
   {
     id: 'MEDUSA-IAC-001',
     name: 'S3 bucket public access',
@@ -713,7 +701,7 @@ export const IAC_RULES: ScannerRule[] = [
 // ---------------------------------------------------------------------------
 // Secret scanner patterns (port of Medusa's secret_patterns.py)
 // ---------------------------------------------------------------------------
-export const SECRET_RULES: ScannerRule[] = [
+const SECRET_RULES: ScannerRule[] = [
   {
     id: 'MEDUSA-SECRET-ANTHROPIC',
     name: 'Anthropic API key',
@@ -952,7 +940,7 @@ export const SECRET_RULES: ScannerRule[] = [
 // ---------------------------------------------------------------------------
 // AI Context / Prompt injection rules (port of AIContextScanner)
 // ---------------------------------------------------------------------------
-export const AI_CONTEXT_RULES: ScannerRule[] = [
+const AI_CONTEXT_RULES: ScannerRule[] = [
   {
     id: 'MEDUSA-PI-001',
     name: 'Direct instruction override',
@@ -1099,7 +1087,7 @@ export const AI_CONTEXT_RULES: ScannerRule[] = [
 // ---------------------------------------------------------------------------
 // Universal / generic patterns
 // ---------------------------------------------------------------------------
-export const UNIVERSAL_RULES: ScannerRule[] = [
+const UNIVERSAL_RULES: ScannerRule[] = [
   {
     id: 'MEDUSA-UNV-001',
     name: 'TODO / FIXME / HACK / XXX',
@@ -1148,25 +1136,6 @@ export const ALL_RULES: ScannerRule[] = [
 // ---------------------------------------------------------------------------
 // Language detection
 // ---------------------------------------------------------------------------
-export interface LanguageInfo {
-  name: string;
-  extensions: string[];
-  rules: ScannerRule[];
-}
-
-export const LANGUAGE_RULES: Record<string, ScannerRule[]> = {
-  python: PYTHON_RULES,
-  javascript: JAVASCRIPT_RULES,
-  typescript: JAVASCRIPT_RULES,
-  go: GO_RULES,
-  rust: RUST_RULES,
-  php: PHP_RULES,
-  terraform: IAC_RULES,
-  kubernetes: IAC_RULES,
-  dockerfile: IAC_RULES,
-  markdown: AI_CONTEXT_RULES,
-  text: AI_CONTEXT_RULES,
-};
 
 export function detectLanguage(filename: string, content: string): string {
   const ext = filename.split('.').pop()?.toLowerCase() || '';

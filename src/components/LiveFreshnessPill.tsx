@@ -1,6 +1,6 @@
 import { Radio } from 'lucide-react';
 
-export type FreshnessTone = 'live' | 'fresh' | 'recent' | 'stale' | 'cold' | 'unknown';
+type FreshnessTone = 'live' | 'fresh' | 'recent' | 'stale' | 'cold' | 'unknown';
 
 const TONE_CLS: Record<FreshnessTone, string> = {
   live: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',

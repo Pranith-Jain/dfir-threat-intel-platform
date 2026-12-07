@@ -11,7 +11,7 @@
  * asset fetch per isolate.
  */
 
-export interface RulehoundTactic {
+interface RulehoundTactic {
   tactic: string;
   tacticId: string | null;
 }
@@ -30,7 +30,7 @@ export interface RulehoundRule {
   tactics: RulehoundTactic[];
 }
 
-export interface RulehoundTab {
+interface RulehoundTab {
   tactic: string;
   tacticId: string | null;
   rows: number;
@@ -39,7 +39,7 @@ export interface RulehoundTab {
   url: string;
 }
 
-export interface RulehoundSourceStat {
+interface RulehoundSourceStat {
   name: string;
   rules: number;
   commit: string | null;

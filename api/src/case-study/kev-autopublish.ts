@@ -36,7 +36,7 @@ import type { Candidate, DedupRecord } from './types';
 import { cveKey } from './stable-keys';
 import { recencyScore, severityScore, noveltyScore, finalScore } from './scoring';
 
-export const KEV_FEED_URL = 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json';
+const KEV_FEED_URL = 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json';
 
 /** The subset of CISA's KEV record this module consumes. */
 export interface KevEntry {

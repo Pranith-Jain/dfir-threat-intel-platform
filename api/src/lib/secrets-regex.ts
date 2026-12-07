@@ -19,7 +19,7 @@
  * the existing enrichment pipeline without a network call.
  */
 
-export type FindingSource = 'url_string' | 'response_body';
+type FindingSource = 'url_string' | 'response_body';
 
 export interface SecretFinding {
   /** Stable rule id (e.g. 'aws-key', 'jwt-token', 'slack-webhook'). */

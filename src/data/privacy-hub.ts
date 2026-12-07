@@ -42,7 +42,7 @@ export interface Article {
   citation?: string;
 }
 
-export interface BreachNotification {
+interface BreachNotification {
   /** Short label - e.g. "72 h to authority". */
   summary: string;
   /** Body text expanded. */

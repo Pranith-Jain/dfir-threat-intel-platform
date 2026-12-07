@@ -6,7 +6,7 @@ import { badGateway } from '../lib/api-error';
 const FEED_JSON_URL = 'https://ai-honeypots.com/feeds/iocs.json';
 const CACHE_TTL = 30 * 60;
 
-export interface HoneypotIndicator {
+interface HoneypotIndicator {
   ioc_type: string;
   value: string;
   tlp: string;
@@ -28,7 +28,7 @@ export interface HoneypotIndicator {
   honeypot_context: string;
 }
 
-export interface HoneypotFeedResponse {
+interface HoneypotFeedResponse {
   feed_id: string;
   feed_name: string;
   description: string;

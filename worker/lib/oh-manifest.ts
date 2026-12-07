@@ -14,7 +14,7 @@
  * only structured metadata is stored and every row deep-links upstream.
  */
 
-export interface OhActor {
+interface OhActor {
   name: string;
   note: string | null;
 }
@@ -41,14 +41,14 @@ export interface OhHarnessSlim {
   incidentCount: number;
 }
 
-export interface OhUse {
+interface OhUse {
   tag: string;
   basis: string | null;
   source: string | null;
   quote: string | null;
 }
 
-export interface OhIncidentLink {
+interface OhIncidentLink {
   id: string;
   title: string;
   date: string;
@@ -81,7 +81,7 @@ export interface OhReference {
   discovery?: boolean;
 }
 
-export interface OhStats {
+interface OhStats {
   tracked: number;
   evidenceRows: number;
   fieldRows: number;

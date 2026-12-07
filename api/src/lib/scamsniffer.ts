@@ -61,36 +61,10 @@ async function loadList(): Promise<Set<string>> {
   return new Set(addresses.map((a) => a.toLowerCase()));
 }
 
-export interface ScamSnifferCheck {
-  flagged: boolean;
-  source: string;
-  source_url: string;
-  list_size?: number;
-}
-
 /**
  * Exposes the lowercase address set so callers (e.g. the crypto-trace handler)
  * can cross-reference token-transfer counterparties without re-fetching.
  */
 export async function loadScamSnifferSet(): Promise<Set<string>> {
   return loadList();
-}
-
-export async function checkScamSniffer(address: string): Promise<ScamSnifferCheck> {
-  // ScamSniffer's database is EVM-only — bail out early on non-EVM shapes.
-  if (!/^0x[a-fA-F0-9]{40}$/.test(address)) {
-    return {
-      flagged: false,
-      source: 'ScamSniffer scam-database',
-      source_url: 'https://github.com/scamsniffer/scam-database',
-    };
-  }
-  const set = await loadList();
-  const flagged = set.has(address.toLowerCase());
-  return {
-    flagged,
-    source: 'ScamSniffer scam-database',
-    source_url: 'https://github.com/scamsniffer/scam-database',
-    list_size: set.size,
-  };
 }

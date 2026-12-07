@@ -22,14 +22,14 @@ const PER_TERM_LIMIT = 25;
 const MIN_LIQUIDITY = 50; // drop dead/no-stakes markets
 const TIMEOUT_MS = 12_000;
 
-export type Bucket = 'cyber' | 'tech' | 'ai';
+type Bucket = 'cyber' | 'tech' | 'ai';
 
-export interface PredictionOutcome {
+interface PredictionOutcome {
   name: string;
   price: number;
 }
 
-export interface PredictionMarket {
+interface PredictionMarket {
   question: string;
   slug: string;
   url: string;

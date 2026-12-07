@@ -21,7 +21,7 @@
  */
 import type { Node, Edge } from '@xyflow/react';
 
-export interface FlowvizStixObject {
+interface FlowvizStixObject {
   type: string;
   spec_version: '2.1';
   id: string;

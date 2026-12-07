@@ -52,7 +52,7 @@ export interface SiQueryIndexEntry {
   sizeBytes: number;
 }
 
-export interface SiAutomationIndexEntry {
+interface SiAutomationIndexEntry {
   slug: string;
   title: string;
   filename: string;
@@ -238,7 +238,7 @@ export function _resetSiCacheForTests(): void {
 
 // ─── New content types: docs, ref data, routing prompt ───────────────
 
-export interface SiDocIndexEntry {
+interface SiDocIndexEntry {
   slug: string;
   title: string;
   filename: string;
@@ -322,7 +322,7 @@ export function clearDocsCache(): void {
 
 // ─── PowerShell + detection-manifest scripts ─────────────────────────
 
-export interface SiScriptIndexEntry {
+interface SiScriptIndexEntry {
   name: string;
   sizeBytes: number;
 }

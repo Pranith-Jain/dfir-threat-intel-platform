@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { clearVisits, readVisits, recordVisit, type RecentEntry } from '../lib/recentTools';
+import { clearVisits, readVisits, type RecentEntry } from '../lib/recentTools';
 
 /**
  * React hook around the localStorage-backed "recently visited" list.
@@ -32,5 +32,3 @@ export function useRecentTools(
 
   return { entries, isHydrated, clear };
 }
-
-export { recordVisit };

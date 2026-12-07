@@ -80,7 +80,7 @@ interface RecentEntry {
   discovered?: string;
 }
 
-export interface OnionMirror {
+interface OnionMirror {
   slug: string;
   fqdn: string;
   title?: string;
@@ -93,7 +93,7 @@ export interface OnionMirror {
   is_fs?: boolean;
 }
 
-export interface OnionGroup {
+interface OnionGroup {
   group: string;
   /** Most-recent victim claim across all locations, ISO. */
   last_active?: string;
@@ -102,7 +102,7 @@ export interface OnionGroup {
   mirrors: OnionMirror[];
 }
 
-export interface OnionWatchResponse {
+interface OnionWatchResponse {
   generated_at: string;
   source: string;
   source_url: string;

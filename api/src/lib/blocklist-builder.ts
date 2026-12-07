@@ -1,6 +1,5 @@
 import { LIVE_IOCS_CACHE_KEY, fetchLiveIocs, type LiveIocsResponse } from '../routes/live-iocs';
 
-export const BLOCKLIST_KV_PREFIX = 'blocklist:';
 /** Single consolidated KV key — previously 4 separate keys (pfsense,
  *  iptables, suricata, meta) cost 4 writes/day. One key costs 1. */
 export const BLOCKLIST_KV_ALL_KEY = 'blocklist:all';

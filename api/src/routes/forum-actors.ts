@@ -60,7 +60,7 @@ async function hashEmail(email: string, salt: string): Promise<string> {
     .slice(0, 32);
 }
 
-export interface ForumActorHit {
+interface ForumActorHit {
   uid: string;
   username: string;
   usergroup?: string;

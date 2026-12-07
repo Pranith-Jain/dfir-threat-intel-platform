@@ -68,7 +68,7 @@ export type Env = {
 };
 
 /** Shape every MCP tool callback must return. */
-export type McpToolResult = { content: Array<{ type: string; text: string }> };
+type McpToolResult = { content: Array<{ type: string; text: string }> };
 
 /**
  * The subset of `DfirMcpServer` that tool registrars use.

@@ -25,7 +25,7 @@ import { md5HexFromBytes } from './md5';
 const MAX_INPUT = 10 * 1024 * 1024;
 const MAX_PART_BYTES = 5 * 1024 * 1024;
 
-export interface EmlHeader {
+interface EmlHeader {
   name: string;
   value: string;
 }

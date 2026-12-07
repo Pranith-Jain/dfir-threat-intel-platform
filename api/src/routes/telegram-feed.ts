@@ -395,7 +395,7 @@ export function dedupeFeedItems(items: TelegramFeedItem[]): { items: TelegramFee
   return { items: out, removed };
 }
 
-export interface ChannelQuality {
+interface ChannelQuality {
   /** 0-100. Combined score; higher = healthier signal-to-noise. */
   score: number;
   /** What we used to compute the score — exposed so the UI can show the math. */
@@ -1096,7 +1096,7 @@ export const TELEGRAM_FEED_CACHE_KEY = 'https://telegram-feed-cache.internal/v13
 const BUMP_SHADOW_CACHE_KEY = new Request('https://tg-bump-shadow.internal/v1');
 const BUMP_SHADOW_TTL = 60;
 
-export async function readBumpValue(env: Env): Promise<string | null> {
+async function readBumpValue(env: Env): Promise<string | null> {
   const cache = (caches as unknown as { default: Cache }).default;
   try {
     const shadow = await cache.match(BUMP_SHADOW_CACHE_KEY);
@@ -1216,7 +1216,7 @@ const LIVE_SEARCH_DEFAULTS = [
   'ctiwatch',
 ];
 
-export interface TgLiveSearchHit {
+interface TgLiveSearchHit {
   channel_handle: string;
   channel_name: string;
   permalink: string;

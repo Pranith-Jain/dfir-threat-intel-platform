@@ -28,8 +28,6 @@ function newRequestId(): string {
   return Array.from(b, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export type RequestIdVar = { requestId: string };
-
 /**
  * Read-only accessor for handlers. Returns the request ID set by the
  * request-id middleware, or a fresh fallback if the middleware was

@@ -268,7 +268,7 @@ export async function getTimeline(c: Context<{ Bindings: Env }>): Promise<Respon
 // ── Sharing + branding (Fleet-parity: branded reports, artifact sharing) ──
 
 /** Normalize + validate a branding payload. Returns null when invalid. */
-export function normalizeBranding(input: unknown): Record<string, string> | null {
+function normalizeBranding(input: unknown): Record<string, string> | null {
   if (typeof input !== 'object' || input === null || Array.isArray(input)) return null;
   const out: Record<string, string> = {};
   const allowed: Array<[string, number]> = [

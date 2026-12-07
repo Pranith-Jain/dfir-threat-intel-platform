@@ -11,7 +11,7 @@
  * drops the post rather than injecting a garbage row into a clean feed.
  */
 
-export type SocialClaimKind = 'ransomware' | 'breach' | 'other';
+type SocialClaimKind = 'ransomware' | 'breach' | 'other';
 
 export interface SocialClaim {
   kind: SocialClaimKind;

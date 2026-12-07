@@ -18,7 +18,7 @@
  * is symlinked into the API project (`api/src/lib/url-risk.ts`).
  */
 
-export const SUSPICIOUS_KEYWORDS = [
+const SUSPICIOUS_KEYWORDS = [
   'login',
   'verify',
   'secure',
@@ -32,7 +32,7 @@ export const SUSPICIOUS_KEYWORDS = [
   'confirm',
 ] as const;
 
-export const URL_SHORTENERS = [
+const URL_SHORTENERS = [
   'bit.ly',
   'tinyurl.com',
   't.co',
@@ -185,9 +185,9 @@ export interface UrlRiskInput {
   google_safe_browsing?: Record<string, unknown>;
 }
 
-export type UrlRiskVerdict = 'Critical Risk' | 'High Risk' | 'Suspicious' | 'Low Risk' | 'No Strong Threat Evidence';
+type UrlRiskVerdict = 'Critical Risk' | 'High Risk' | 'Suspicious' | 'Low Risk' | 'No Strong Threat Evidence';
 
-export type RiskProviderName = 'virustotal' | 'urlscan' | 'abuseipdb' | 'whois' | 'google_safe_browsing';
+type RiskProviderName = 'virustotal' | 'urlscan' | 'abuseipdb' | 'whois' | 'google_safe_browsing';
 
 export interface UrlRiskResult {
   risk_score: number;

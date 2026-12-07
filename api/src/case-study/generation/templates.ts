@@ -433,7 +433,7 @@ const FORMAT_GUIDANCE: Record<CaseStudyType, string> = {
  * lead, and the traceability contract — NOT the format guidance, which stays
  * per type.
  */
-export const TYPE_FAMILY: Record<CaseStudyType, VoiceFamily> = {
+const TYPE_FAMILY: Record<CaseStudyType, VoiceFamily> = {
   cve: 'vuln',
   vulnfaq: 'vuln',
   exploit: 'vuln',

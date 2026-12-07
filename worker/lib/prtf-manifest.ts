@@ -14,7 +14,7 @@ export interface PrtfTechnique {
   url: string;
 }
 
-export interface PrtfTactic {
+interface PrtfTactic {
   id: string;
   name: string;
   description: string;

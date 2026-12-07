@@ -29,12 +29,12 @@ import type { RansomwareVictim } from './ransomware-recent';
 
 // v2: evict v1 entries that held pre-parser-fix noisy extractions
 // (verb-as-group "has", count-phrase victims) for the cache TTL.
-export const X_CLAIMS_CACHE_KEY = 'https://x-claims-cache.internal/v2';
+const X_CLAIMS_CACHE_KEY = 'https://x-claims-cache.internal/v2';
 // 1h — matches the hourly cron warm so the ransomware-recent cache-only read
 // stays populated between fires (a shorter TTL left a dead window each hour).
 const CACHE_TTL_SECONDS = 3600;
 
-export interface BreachClaim {
+interface BreachClaim {
   victim?: string;
   country?: string;
   /** Original post text (trimmed) — the UI shows it for context. */
@@ -67,7 +67,14 @@ export async function fetchXClaims(env: Env): Promise<XClaimsResponse> {
   for (let i = 0; i < CLAIM_HANDLES.length; i++) {
     if (i > 0) await new Promise((r) => setTimeout(r, 300));
     try {
-      timelines.push(await fetchAuthedTimeline(env, CLAIM_HANDLES[i]!, { count: 40, sinceDays: 7, includeReplies: false, includePinned: false }));
+      timelines.push(
+        await fetchAuthedTimeline(env, CLAIM_HANDLES[i]!, {
+          count: 40,
+          sinceDays: 7,
+          includeReplies: false,
+          includePinned: false,
+        })
+      );
     } catch {
       timelines.push(null);
     }

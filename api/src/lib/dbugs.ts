@@ -45,7 +45,7 @@ const FETCH_TIMEOUT_MS = 12_000;
 const SHARED_CACHE_TTL_SECONDS = 30 * 60;
 const CACHE_BASE = 'https://dbugs-cache.internal/v1';
 
-export type DbugsSeverity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'UNKNOWN';
+type DbugsSeverity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'UNKNOWN';
 
 /** One parsed dbu.gs row, narrowed to the fields the platform consumes. */
 export interface DbugsVuln {
@@ -225,7 +225,7 @@ function cacheKey(page: number): string {
  * `limit` is clamped to DBUGS_MAX_LIMIT rather than trusted from the caller —
  * over-asking is the silent-empty-payload failure mode documented above.
  */
-export async function fetchDbugsPage(page = 1): Promise<DbugsVuln[] | null> {
+async function fetchDbugsPage(page = 1): Promise<DbugsVuln[] | null> {
   const p = Number.isFinite(page) && page >= 1 ? Math.floor(page) : 1;
   const limit = DBUGS_MAX_LIMIT;
   try {

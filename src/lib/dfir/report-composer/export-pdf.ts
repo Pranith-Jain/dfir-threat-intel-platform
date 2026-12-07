@@ -32,10 +32,6 @@ function fmtDate(iso: string): string {
   }
 }
 
-function escapeXml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
 /** Strip simple markdown bold markers. Heading/bullet logic handled separately. */
 function cleanInline(s: string): string {
   return s.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1');
@@ -245,5 +241,3 @@ export { downloadBlob } from '../../download';
 export function pdfFilename(report: ReportDoc): string {
   return `${slug(report.meta.caseId || report.meta.title || 'report')}.pdf`;
 }
-
-export { escapeXml };

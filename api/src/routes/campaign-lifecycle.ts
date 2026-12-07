@@ -92,31 +92,6 @@ export interface CampaignPhase {
   confidence: number;
 }
 
-export interface CampaignPrediction {
-  campaign_id: string;
-  predictions: {
-    next_target: {
-      sector: string;
-      region: string;
-      confidence: number;
-      rationale: string;
-    };
-    timing: {
-      estimated_days: number;
-      confidence: number;
-      basis: string;
-    };
-    escalation: {
-      probability: number;
-      indicators: string[];
-    };
-    conclusion: {
-      estimated_days: number;
-      likely_outcome: string;
-    };
-  };
-}
-
 // ── Analysis Functions ──────────────────────────────────────────────────
 
 /**
@@ -230,52 +205,11 @@ export function predictCampaignMoves(campaign: Campaign): Campaign['predictions'
 /**
  * Find related campaigns based on shared indicators.
  */
-export function findRelatedCampaigns(campaign: Campaign, allCampaigns: Campaign[]): Campaign['related_campaigns'] {
-  const related: Campaign['related_campaigns'] = [];
-
-  const campaignIndicators = new Set([
-    ...campaign.indicators.ips,
-    ...campaign.indicators.domains,
-    ...campaign.indicators.hashes,
-  ]);
-
-  for (const other of allCampaigns) {
-    if (other.campaign_id === campaign.campaign_id) continue;
-
-    const otherIndicators = new Set([...other.indicators.ips, ...other.indicators.domains, ...other.indicators.hashes]);
-
-    // Find shared indicators
-    const shared = [...campaignIndicators].filter((i) => otherIndicators.has(i));
-
-    if (shared.length > 0) {
-      let relationship: Campaign['related_campaigns'][0]['relationship'] = 'shared_infrastructure';
-      let confidence = Math.min(95, shared.length * 20);
-
-      // Check if same actor
-      if (
-        campaign.attribution.actor &&
-        other.attribution.actor &&
-        campaign.attribution.actor === other.attribution.actor
-      ) {
-        relationship = 'same_actor';
-        confidence = Math.min(95, confidence + 20);
-      }
-
-      related.push({
-        campaign_id: other.campaign_id,
-        relationship,
-        confidence,
-      });
-    }
-  }
-
-  return related.sort((a, b) => b.confidence - a.confidence);
-}
 
 /**
  * Calculate campaign metrics.
  */
-export function calculateCampaignMetrics(campaign: Campaign): Campaign['metrics'] {
+function calculateCampaignMetrics(campaign: Campaign): Campaign['metrics'] {
   const allIndicators = [
     ...campaign.indicators.ips,
     ...campaign.indicators.domains,

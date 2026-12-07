@@ -56,11 +56,3 @@ export const COUNTRIES: Country[] = [
   { code: 'US', name: 'United States', region: 'NA', lat: 37.09, lng: -95.713, nation: 'US' },
   { code: 'KR', name: 'South Korea', region: 'EA', lat: 35.908, lng: 127.767, nation: 'KR' },
 ];
-
-export function getCountry(code: string): Country | undefined {
-  return COUNTRIES.find((c) => c.code === code);
-}
-
-export function getNation(code: string) {
-  return NATION_PALETTE[code] ?? NATION_PALETTE.XX;
-}

@@ -145,13 +145,13 @@ interface ForumRow {
   note?: string;
 }
 
-export interface BreachForumsResponse {
+interface BreachForumsResponse {
   generated_at: string;
   rows: ForumRow[];
   totals: { directory: number; curated: number };
 }
 
-export async function buildBreachForums(env: Env, ctx: ExecutionContext): Promise<BreachForumsResponse> {
+async function buildBreachForums(env: Env, ctx: ExecutionContext): Promise<BreachForumsResponse> {
   const rows: ForumRow[] = [];
 
   // 1. deepdarkCTI forum/market directory rows (metadata only).

@@ -372,7 +372,7 @@ export async function upsertEdge(
 /**
  * Find a node by value (fuzzy match on type + value).
  */
-export async function findNode(db: D1Database, type: NodeType, value: string): Promise<GraphNode | null> {
+async function findNode(db: D1Database, type: NodeType, value: string): Promise<GraphNode | null> {
   return db
     .prepare(
       'SELECT id, type, value, properties, first_seen, last_seen, confidence, sources FROM graph_nodes WHERE type = ? AND value = ?'

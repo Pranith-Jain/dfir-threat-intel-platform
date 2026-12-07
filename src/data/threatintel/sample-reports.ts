@@ -140,5 +140,3 @@ export const SAMPLE_REPORTS: SampleReport[] = [
     text: PHISHING_KIT_TEXT,
   },
 ];
-
-export const SAMPLE_BY_ID: Record<string, SampleReport> = Object.fromEntries(SAMPLE_REPORTS.map((r) => [r.id, r]));

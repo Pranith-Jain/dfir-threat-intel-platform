@@ -10,7 +10,7 @@ import type { EnrichResult } from '../lib/si-enrich';
 import { signInternalToken } from '../../api/src/lib/internal-token';
 import { errMessage } from '../lib/err';
 
-export const API_BASE_DEFAULT = 'https://pranithjain.qzz.io';
+const API_BASE_DEFAULT = 'https://pranithjain.qzz.io';
 
 /**
  * Minimal host shape `adminApiFetch` needs. `McpToolHost` satisfies it

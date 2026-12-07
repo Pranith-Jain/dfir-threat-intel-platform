@@ -259,10 +259,6 @@ export async function verifyUrls(
   return results;
 }
 
-export function statusLabel(s: LinkStatus): string {
-  return s === 'ok' ? 'verified' : s === 'broken' ? 'broken' : 'unchecked';
-}
-
 /**
  * Canonical authority records do not need a liveness probe: the lookup that
  * produced the URL already established the record exists. Probing NVD/KEV/

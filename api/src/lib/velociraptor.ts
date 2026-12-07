@@ -80,7 +80,7 @@ async function veloCall<T>(
 
 // ── Proto shapes (subset we consume) ───────────────────────────────────────
 
-export interface VeloClientSummary {
+interface VeloClientSummary {
   client_id?: string;
   hostname?: string;
   os_info?: { system?: string; release?: string; machine?: string; fqdn?: string };
@@ -89,7 +89,7 @@ export interface VeloClientSummary {
   online?: boolean;
 }
 
-export interface VeloFlowSummary {
+interface VeloFlowSummary {
   flow_id?: string;
   artifacts?: Array<{ artifact?: string; parameters?: { env?: Array<{ key?: string; value?: string }> } }>;
   state?: 'RUNNING' | 'FINISHED' | 'ERROR' | 'PENDING' | string;
@@ -97,7 +97,7 @@ export interface VeloFlowSummary {
   request?: { artifacts?: string[] };
 }
 
-export interface VeloTableResult {
+interface VeloTableResult {
   columns?: string[];
   rows?: Array<Record<string, unknown>>;
   total_rows?: number;
@@ -336,7 +336,7 @@ export async function veloGetFlowResults(
 
 // ── Hunts (fleet-wide sweeps) ───────────────────────────────────────────────
 
-export interface HuntSummary {
+interface HuntSummary {
   hunt_id?: string;
   hunt_description?: string;
   state?: 'RUNNING' | 'PAUSED' | 'STOPPED' | string;

@@ -43,7 +43,7 @@ export type ScoreBand = 'critical' | 'high' | 'medium' | 'low' | 'informational'
  * colour them red, all with the same `>= 70` / `>= 40` thresholds. A single
  * colour helper would have made half of them wrong.
  */
-export type ScorePolarity = 'risk' | 'confidence';
+type ScorePolarity = 'risk' | 'confidence';
 
 /**
  * Lower bound of each band on a 0-100 scale. Strictly decreasing.
@@ -70,7 +70,7 @@ export const SCORE_BAND_LABEL: Record<ScoreBand, string> = {
 };
 
 /** Suggested Tailwind classes per band, for consistent rendering everywhere. */
-export const SCORE_BAND_CLASS: Record<ScoreBand, string> = {
+const SCORE_BAND_CLASS: Record<ScoreBand, string> = {
   critical: 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/20',
   high: 'bg-orange-500/10 text-orange-700 dark:text-orange-300 border-orange-500/20',
   medium: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20',
@@ -88,7 +88,7 @@ export const SCORE_BAND_CLASS: Record<ScoreBand, string> = {
  * `unknown` is identical in both, deliberately. Not knowing is neither good
  * nor bad, and giving it a calm colour would imply absence of risk.
  */
-export const CONFIDENCE_CLASS: Record<ScoreBand, string> = {
+const CONFIDENCE_CLASS: Record<ScoreBand, string> = {
   critical: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20',
   high: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20',
   medium: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20',
@@ -102,7 +102,7 @@ export const CONFIDENCE_CLASS: Record<ScoreBand, string> = {
  * `lib/confidence.ts` already returns, so a band and a `Confidence` level can
  * never disagree about wording.
  */
-export const CONFIDENCE_LABEL: Record<ScoreBand, string> = {
+const CONFIDENCE_LABEL: Record<ScoreBand, string> = {
   critical: 'Very high confidence',
   high: 'High confidence',
   medium: 'Moderate confidence',

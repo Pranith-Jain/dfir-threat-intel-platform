@@ -52,7 +52,7 @@ export interface ActorBody extends ActorIndexEntry {
   subgroups: { name: string; period: string | null }[];
 }
 
-export interface AptmapNode {
+interface AptmapNode {
   id: string;
   name: string;
   description?: string;
@@ -60,7 +60,7 @@ export interface AptmapNode {
   color?: string;
 }
 
-export interface AptmapLink {
+interface AptmapLink {
   source: string;
   target: string;
   color?: string;

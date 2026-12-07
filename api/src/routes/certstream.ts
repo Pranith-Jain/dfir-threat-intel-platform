@@ -42,7 +42,7 @@ interface CrtshRow {
   serial_number?: string;
 }
 
-export interface CertStreamItem {
+interface CertStreamItem {
   id: number;
   common_name: string;
   dns_names: string[];
@@ -53,7 +53,7 @@ export interface CertStreamItem {
   crtsh_url: string;
 }
 
-export interface CertStreamResponse {
+interface CertStreamResponse {
   keyword: string;
   since: number;
   high_water: number;

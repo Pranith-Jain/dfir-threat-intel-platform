@@ -131,7 +131,7 @@ const maxToolsPerStep: Guardrail<CtiLoopView, AgentToolCall> = {
  * execution — preventive rather than advisory. Defaults to empty so callers
  * that don't supply it (incl. the parity test) are unaffected.
  */
-export function buildCtiLoopEngine(
+function buildCtiLoopEngine(
   validToolNames: Set<string>,
   degradedTools: Set<string> = new Set()
 ): LoopEngine<CtiLoopView, AgentToolCall> {

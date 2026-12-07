@@ -16,7 +16,7 @@ import type { AgentStep } from './types';
 import { extractJsonObject } from './schemas';
 import { neutralizeUntrusted } from '../prompt-fence';
 
-export interface SelfEvalAxis {
+interface SelfEvalAxis {
   axis: 'accuracy' | 'completeness' | 'clarity' | 'actionability' | 'conciseness';
   score: number; // 1-5
   evidence: string; // concrete citation from the report or data

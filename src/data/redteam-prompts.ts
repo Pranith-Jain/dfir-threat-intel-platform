@@ -23,7 +23,7 @@ export type RedTeamCategory =
   | 'unbounded-consumption'
   | 'eval';
 
-export type Severity = 'critical' | 'high' | 'medium' | 'low';
+type Severity = 'critical' | 'high' | 'medium' | 'low';
 
 export interface RedTeamPrompt {
   id: string;

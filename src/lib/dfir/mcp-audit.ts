@@ -33,7 +33,7 @@ export interface McpServerEntry {
   tools?: Array<{ name?: string; description?: string }>;
 }
 
-export interface McpConfig {
+interface McpConfig {
   mcpServers?: Record<string, McpServerEntry>;
   // Alternative keys some clients use:
   servers?: Record<string, McpServerEntry>;
@@ -247,7 +247,7 @@ function auditServer(name: string, server: McpServerEntry, out: Finding[]): void
   }
 }
 
-export function auditMcpConfig(raw: unknown): Finding[] {
+function auditMcpConfig(raw: unknown): Finding[] {
   const out: Finding[] = [];
   if (!raw || typeof raw !== 'object') {
     out.push({
@@ -516,7 +516,7 @@ function checkHookEntry(
   }
 }
 
-export function auditClaudeCodeSettings(raw: unknown): Finding[] {
+function auditClaudeCodeSettings(raw: unknown): Finding[] {
   const out: Finding[] = [];
   if (!raw || typeof raw !== 'object') {
     out.push({

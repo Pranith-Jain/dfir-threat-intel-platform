@@ -38,7 +38,7 @@ function cacheKeyFor(tool: string, args: Record<string, unknown>): string {
   return `agent-tool:${raw.length}:${raw.slice(0, 128)}`;
 }
 
-export interface CacheEntry<T = unknown> {
+interface CacheEntry<T = unknown> {
   data: T;
   cachedAt: number;
   tool: string;
@@ -90,34 +90,3 @@ export async function setCachedResult(tool: string, args: Record<string, unknown
 /**
  * Get cache stats for observability.
  */
-export async function getCacheStats(): Promise<{ tools: Record<string, number>; totalEntries: number }> {
-  try {
-    const cache = (caches as unknown as { default: Cache }).default;
-    // Cache.keys() is available in Cloudflare Workers runtime but not in standard types
-    const keys = await (cache as unknown as { keys: (req?: Request) => Promise<Request[]> }).keys(
-      new Request('https://agent-cache.internal/v1/')
-    );
-    const tools: Record<string, number> = {};
-    let totalEntries = 0;
-    for (const req of keys) {
-      const url = new URL(req.url);
-      const path = url.pathname;
-      if (path.startsWith('/agent-cache.internal/v1/agent-tool:')) {
-        totalEntries++;
-        // Extract tool name from the key pattern
-        const match = path.match(/agent-tool:(\d+):(.+)/);
-        if (match) {
-          const raw = match[2] as string;
-          const colonIdx = raw.indexOf(':');
-          if (colonIdx > 0) {
-            const tool = raw.slice(0, colonIdx);
-            tools[tool] = (tools[tool] ?? 0) + 1;
-          }
-        }
-      }
-    }
-    return { tools, totalEntries };
-  } catch {
-    return { tools: {}, totalEntries: 0 };
-  }
-}

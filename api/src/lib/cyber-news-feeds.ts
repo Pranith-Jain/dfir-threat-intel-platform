@@ -2,7 +2,7 @@ import { fetchResilient } from './fetch-resilient';
 import { extractCveIds } from './cve-id';
 import { unwrapBingNewsLink } from './rss-parser';
 
-export interface CyberNewsItem {
+interface CyberNewsItem {
   title: string;
   link: string;
   description: string;
@@ -266,50 +266,3 @@ export async function fetchCyberNews(opts?: {
  * Items with no extractable CVE are returned under a single `unattributed`
  * bucket rather than dropped, so the totals still reconcile.
  */
-export function clusterNewsByCve(articles: CyberNewsItem[]): Array<{
-  cveId: string | null;
-  count: number;
-  sources: number;
-  firstSeen: string;
-  lastSeen: string;
-  items: CyberNewsItem[];
-}> {
-  const groups = new Map<string, CyberNewsItem[]>();
-
-  for (const article of articles) {
-    const ids = article.cves ?? [];
-    // An item naming several CVEs belongs to each of them; there is no way to
-    // tell which is the subject from a headline, and dropping it from the others
-    // would under-report coverage of a multi-bug advisory.
-    if (ids.length === 0) {
-      const list = groups.get('') ?? [];
-      list.push(article);
-      groups.set('', list);
-      continue;
-    }
-    for (const id of ids) {
-      const list = groups.get(id) ?? [];
-      list.push(article);
-      groups.set(id, list);
-    }
-  }
-
-  return [...groups.entries()]
-    .map(([cveId, items]) => {
-      const dates = items
-        .map((i) => i.pub_date)
-        .filter(Boolean)
-        .sort();
-      return {
-        cveId: cveId === '' ? null : cveId,
-        count: items.length,
-        // Distinct publishers, which is the signal that this is genuinely
-        // corroborating coverage rather than one outlet posting repeatedly.
-        sources: new Set(items.map((i) => i.source)).size,
-        firstSeen: dates[0] ?? '',
-        lastSeen: dates[dates.length - 1] ?? '',
-        items,
-      };
-    })
-    .sort((a, b) => b.count - a.count || b.sources - a.sources || (a.cveId ?? '').localeCompare(b.cveId ?? ''));
-}

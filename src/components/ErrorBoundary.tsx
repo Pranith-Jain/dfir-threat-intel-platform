@@ -319,66 +319,9 @@ function ErrorFallback({ error, errorInfo, isExpanded, onReset, onToggleDetails 
 }
 
 // Hook to use error boundary functionality in function components
-import { useState, useCallback } from 'react';
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function useErrorBoundary() {
-  const [error, setError] = useState<Error | null>(null);
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  const resetError = useCallback(() => {
-    setError(null);
-    setIsExpanded(false);
-  }, []);
-
-  // Store the error in state so ErrorComponent can render the fallback UI.
-  // Do NOT re-throw - throwError is called from callbacks / async code where
-  // a thrown error would become an unhandled rejection and crash the app.
-  const throwError = useCallback((err: Error) => {
-    setError(err);
-  }, []);
-
-  const toggleDetails = useCallback(() => {
-    setIsExpanded((v) => !v);
-  }, []);
-
-  const ErrorComponent = useCallback(
-    ({ children }: { children: ReactNode }) => {
-      if (error) {
-        return (
-          <ErrorFallback
-            error={error}
-            errorInfo={{ componentStack: '' }}
-            isExpanded={isExpanded}
-            onReset={resetError}
-            onToggleDetails={toggleDetails}
-          />
-        );
-      }
-      return <>{children}</>;
-    },
-    [error, resetError, isExpanded, toggleDetails]
-  );
-
-  return {
-    error,
-    throwError,
-    resetError,
-    ErrorComponent,
-  };
-}
+import { useCallback } from 'react';
 
 // Lazy loading wrapper with error boundary
-// eslint-disable-next-line react-refresh/only-export-components
-export function withErrorBoundary<P extends object>(WrappedComponent: React.ComponentType<P>, fallback?: ReactNode) {
-  return function WithErrorBoundary(props: P) {
-    return (
-      <ErrorBoundary fallback={fallback}>
-        <WrappedComponent {...props} />
-      </ErrorBoundary>
-    );
-  };
-}
 
 // Section-specific error boundaries
 export function SectionErrorBoundary({ sectionName, children }: { sectionName: string; children: ReactNode }) {

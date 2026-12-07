@@ -49,7 +49,7 @@ export interface GitHubSecurityResponse {
   timestamp: string;
 }
 
-export const GHSA_KV_KEY = 'ghsa:recent:v1';
+const GHSA_KV_KEY = 'ghsa:recent:v1';
 export const GHSA_META_KV_KEY = 'ghsa:recent:meta:v1';
 /** Cached list is valid for this long before the handler tries a
  *  background revalidation. 6h × 4 cron fires/day = up to 4
@@ -58,12 +58,12 @@ export const GHSA_META_KV_KEY = 'ghsa:recent:meta:v1';
 export const GHSA_FRESH_TTL_S = 60 * 60 * 6; // 6h
 /** KV entries are kept this long even after they go stale, so a
  *  week-long GitHub outage still surfaces the last-known good list. */
-export const GHSA_KV_TTL_S = 60 * 60 * 24 * 7; // 7d
+const GHSA_KV_TTL_S = 60 * 60 * 24 * 7; // 7d
 
 /** Cold-start seed. Empty by design — we never fabricate advisory
  *  data. The page shows the empty state with a useful message
  *  until the first cron fires. */
-export const GHSA_SEED: GitHubSecurityResponse = {
+const GHSA_SEED: GitHubSecurityResponse = {
   total: 0,
   advisories: [],
   query: '',
@@ -294,7 +294,7 @@ export async function syncGitHubAdvisories(env: Env): Promise<SyncResult> {
 }
 
 /** Read the cached list from KV. Returns the SEED if no cache exists. */
-export async function readCachedRecentAdvisories(env: Env): Promise<{
+async function readCachedRecentAdvisories(env: Env): Promise<{
   payload: GitHubSecurityResponse;
   ageSeconds: number;
   ok: boolean;

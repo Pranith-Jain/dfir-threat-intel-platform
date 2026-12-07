@@ -89,7 +89,7 @@ export const TID_CMM_META = {
   author: 'Reza Adineh',
 } as const;
 
-export interface TidCmmSubcap {
+interface TidCmmSubcap {
   id: string;
   name: string;
   weight: number;
@@ -1787,7 +1787,7 @@ export interface TidScoreInput {
   ti2Lifted?: boolean;
 }
 
-export interface TidDomainResult {
+interface TidDomainResult {
   domainId: string;
   raw: number;
   adjusted: number;
@@ -2006,19 +2006,6 @@ export function scoreTidCmm(input: TidScoreInput): TidOverallResult {
   if (sawC1) constraintsApplied.push('C1 validation ceiling');
 
   return { overall, band: bandFor(overall), domains: domainDetails, constraintsApplied };
-}
-
-export function tidCmmDomainScore(
-  subcaps: TidCmmSubcap[],
-  _scores: Record<string, number | 'NA' | null>,
-  adjustedSub: Record<string, { v: number | null; na: boolean; cappedBy: string | null }>
-): number | null {
-  const entries = subcaps.map((s) => {
-    const adj = adjustedSub[s.id];
-    if (!adj || adj.na) return { id: s.id, raw: null as number | null, weight: s.weight, na: true };
-    return { id: s.id, raw: adj.v, weight: s.weight, na: false };
-  });
-  return weightedMean(entries);
 }
 
 export const TID_STORAGE_KEY = 'dfir.frameworks.tid-cmm.v1';

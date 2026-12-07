@@ -215,7 +215,7 @@ export function parseCount(numStr: string, suffix: string | undefined): number |
 
 // ── Upstream fetch ──────────────────────────────────────────────────────────
 
-export async function fetchTgstatSearch(query: string): Promise<string | null> {
+async function fetchTgstatSearch(query: string): Promise<string | null> {
   const url = `${TGSTAT_BASE}/en/search?q=${encodeURIComponent(query)}`;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
@@ -248,7 +248,7 @@ function cache(): Cache | null {
   }
 }
 
-export function searchCacheKey(query: string): Request {
+function searchCacheKey(query: string): Request {
   return new Request(`${CACHE_KEY_PREFIX}/q=${encodeURIComponent(query.toLowerCase())}`);
 }
 

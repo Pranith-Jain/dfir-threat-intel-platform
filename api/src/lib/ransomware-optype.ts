@@ -75,5 +75,3 @@ const OPTYPE: Record<string, OpType> = {
 export function optypeForGroup(slug: string): OpType {
   return OPTYPE[slug.trim().toLowerCase()] ?? 'Unclassified';
 }
-
-export const ALL_OPTYPES: OpType[] = ['RaaS', 'Extortion-only', 'Unclassified'];

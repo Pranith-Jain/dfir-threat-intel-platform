@@ -4366,7 +4366,7 @@ export const ACTORS: Actor[] = [
 
 // Build the edge graph at module load: connect actors that share
 // malware, CVEs, or ≥3 TTPs. Edges are weighted 1..N.
-export function buildEdges(actors: Actor[]) {
+function buildEdges(actors: Actor[]) {
   const edges: {
     source: string;
     target: string;

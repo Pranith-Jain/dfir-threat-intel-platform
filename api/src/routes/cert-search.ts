@@ -42,7 +42,7 @@ interface CertSpotterIssuance {
   revoked?: boolean;
 }
 
-export interface CertSearchResponse {
+interface CertSearchResponse {
   domain: string;
   include_subdomains: boolean;
   total: number;

@@ -37,10 +37,9 @@ import { OG_BUILD_VERSION } from './og-version.generated';
 const OG_ROUTE_RE = /^\/api\/v1\/og-image\/(?:v[a-z0-9]+\/)?(briefing|blog|report)\/([a-z0-9][a-z0-9-]{0,199})\.png$/i;
 
 /** Pathname of the generic per-page card endpoint (legacy query form). */
-export const OG_PAGE_PATH = '/api/v1/og-image/page.png';
+const OG_PAGE_PATH = '/api/v1/og-image/page.png';
 
 /** Path prefix of the dot-encoded per-page card endpoint (legacy, unversioned). */
-export const OG_PAGE_PREFIX = '/api/v1/og-image/page/';
 
 const OG_PAGE_DOT_RE =
   /^\/(?:api\/v1\/)?og-image(?:\/v[a-z0-9]+)?\/page\/([a-z0-9][a-z0-9-]*(?:\.[a-z0-9][a-z0-9-]*)*)\.png$/i;

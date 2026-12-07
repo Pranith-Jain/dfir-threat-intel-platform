@@ -26,13 +26,13 @@ import { fenceUntrusted } from './prompt-fence';
 /** Upper bound on source text sent to the LLM per call. */
 export const TIMINDMAP_MAX_SOURCE_CHARS = 50_000;
 /** Tweet summary stays inside a two-tweet budget. */
-export const TIMINDMAP_MAX_TWEET_CHARS = 280;
+const TIMINDMAP_MAX_TWEET_CHARS = 280;
 /** Hard caps on the generations san Mermaid text. */
-export const TIMINDMAP_MAX_NODES = 60;
-export const TIMINDMAP_MAX_DEPTH = 4;
-export const TIMINDMAP_SOFT_BRANCH_CAP = 4; // upstream methodology: ≤4 themes
+const TIMINDMAP_MAX_NODES = 60;
+const TIMINDMAP_MAX_DEPTH = 4;
+const TIMINDMAP_SOFT_BRANCH_CAP = 4; // upstream methodology: ≤4 themes
 export const TIMINDMAP_HARD_BRANCH_CAP = 8;
-export const TIMINDMAP_MAX_NODE_LABEL = 60;
+const TIMINDMAP_MAX_NODE_LABEL = 60;
 
 export interface MermaidTree {
   label: string;
@@ -102,7 +102,7 @@ interface RawLine {
 }
 
 /** Parse indented mindmap lines into raw depth/label rows. Pure. */
-export function parseMermaidTreeLines(text: string): RawLine[] | null {
+function parseMermaidTreeLines(text: string): RawLine[] | null {
   const lines = text.split(/\r?\n/).map((l) => l.replace(/\t/g, '  '));
   // Find the `mindmap` header (tolerate a "mermaid" fence-word before it).
   let i = lines.findIndex(
@@ -144,7 +144,7 @@ export function parseMermaidTreeLines(text: string): RawLine[] | null {
 }
 
 /** Build a nested tree from raw rows, clamping depth jumps. */
-export function parseMermaidTree(rows: RawLine[]): MermaidTree | null {
+function parseMermaidTree(rows: RawLine[]): MermaidTree | null {
   const rootRow = rows.find((r) => r.depth === 0) ?? { depth: 0, label: 'Threat Report' };
   const root: MermaidTree = { label: rootRow.label, depth: 0, children: [] };
   // Stack of ancestors; stack[0] is always the root, every element's
@@ -292,14 +292,14 @@ export function buildMermaidTimeline(ordered: TtpHit[], title = 'TTP Execution T
 }
 
 /** ATT&CK technique-id shape check used across this port. */
-export function sanitizeTechniqueId(id: string): string {
+function sanitizeTechniqueId(id: string): string {
   const m = /^\s*(T\d{4}(?:\.\d{3})?)\b/i.exec(id ?? '');
   return m ? m[1]!.toUpperCase() : '';
 }
 
 // ── ATT&CK Navigator layer ─────────────────────────────────────────────
 
-export interface NavigatorTechnique {
+interface NavigatorTechnique {
   techniqueID: string;
   score: number;
   comment?: string;

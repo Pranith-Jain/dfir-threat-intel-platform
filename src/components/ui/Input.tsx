@@ -44,7 +44,6 @@ const BASE_INPUT =
  * Prefer the component. Reach for this only when the element itself has to
  * stay a native tag.
  */
-export const INPUT_CLASS = BASE_INPUT;
 
 const MONO = 'font-mono';
 

@@ -395,7 +395,3 @@ export const OWASP_ITEMS: OwaspItem[] = [
     attack: ['T1499'],
   },
 ];
-
-export function itemsByList(list: OwaspList): OwaspItem[] {
-  return OWASP_ITEMS.filter((i) => i.list === list);
-}

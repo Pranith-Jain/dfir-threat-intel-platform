@@ -12,7 +12,7 @@
  * body deep-links its upstream YAML, which is the canonical test source.
  */
 
-export interface ArtTest {
+interface ArtTest {
   name: string;
   guid: string;
   description: string;

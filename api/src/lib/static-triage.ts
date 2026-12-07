@@ -27,10 +27,9 @@
  *                        Office macro markers). Case-insensitive throughout.
  */
 
-export type FileFamily =
-  'pe' | 'elf' | 'macho' | 'pdf' | 'zip' | 'ooxml' | 'rtf' | 'script' | 'pcap' | 'pcapng' | 'unknown';
+type FileFamily = 'pe' | 'elf' | 'macho' | 'pdf' | 'zip' | 'ooxml' | 'rtf' | 'script' | 'pcap' | 'pcapng' | 'unknown';
 
-export interface PeSectionInfo {
+interface PeSectionInfo {
   name: string;
   virtualSize: number;
   rawSize: number;
@@ -38,7 +37,7 @@ export interface PeSectionInfo {
   characteristics: string[];
 }
 
-export interface PeInfo {
+interface PeInfo {
   machine: 'x86' | 'x64' | 'ARM64';
   timestamp: number;
   subsystem: number;
@@ -52,7 +51,7 @@ export interface PeInfo {
   overlaySize?: number;
 }
 
-export type PackerSignalName =
+type PackerSignalName =
   | 'UPX'
   | 'high_entropy_sections'
   | 'few_imports'
@@ -60,19 +59,19 @@ export type PackerSignalName =
   | 'overlay_high_entropy'
   | 'low_imports_no_kernel32';
 
-export interface PackerSignal {
+interface PackerSignal {
   name: PackerSignalName;
   evidence: string;
   severity: 'info' | 'low' | 'medium' | 'high';
 }
 
-export interface EmbeddedArtifact {
+interface EmbeddedArtifact {
   kind: 'embedded_pe' | 'nested_zip' | 'ole_cdf';
   offset: number;
   note: string;
 }
 
-export interface ScriptIndicators {
+interface ScriptIndicators {
   powershellEnc: boolean;
   powershellHidden: boolean;
   iex: boolean;
@@ -237,7 +236,7 @@ function hexLE32(v: number): string {
 }
 
 /** MD5 digest hex, implemented locally because crypto.subtle omits MD5. */
-export function md5Hex(bytes: Uint8Array): string {
+function md5Hex(bytes: Uint8Array): string {
   const origLen = bytes.length;
   const bitLenLow = (origLen << 3) >>> 0;
   const bitLenHigh = Math.floor(origLen / 0x20000000);

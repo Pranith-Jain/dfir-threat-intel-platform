@@ -18,9 +18,9 @@ import { fetchRansomwareRecent } from '../routes/ransomware-recent';
 import { runCompletion } from '../case-study/generation/ai-client';
 import type { Env } from '../env';
 
-export type LandscapeSeverity = 'critical' | 'high' | 'medium' | 'low' | 'unknown';
+type LandscapeSeverity = 'critical' | 'high' | 'medium' | 'low' | 'unknown';
 
-export interface LandscapeSection {
+interface LandscapeSection {
   id: string;
   title: string;
   blurb: string;
@@ -60,8 +60,6 @@ export interface ThreatLandscapeReport {
   };
   sources: string[];
 }
-
-export const BRIEFING_LANDSCAPE_TYPE = 'landscape' as const;
 
 function pad2(n: number): string {
   return n < 10 ? `0${n}` : String(n);

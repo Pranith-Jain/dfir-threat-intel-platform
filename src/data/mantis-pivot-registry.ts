@@ -26,7 +26,7 @@ export interface PivotArchetype {
   isPassive: boolean;
 }
 
-export const PIVOT_REGISTRY: Record<string, PivotArchetype> = {
+const PIVOT_REGISTRY: Record<string, PivotArchetype> = {
   // ── Hash pivots ─────────────────────────────────────────────────
   hash_to_similar_samples: {
     pivotType: 'hash_to_similar_samples',
@@ -348,17 +348,10 @@ export const PIVOT_REGISTRY: Record<string, PivotArchetype> = {
 };
 
 /** All valid passive pivot types. */
-export function getSupportedPivotTypes(): string[] {
-  return Object.keys(PIVOT_REGISTRY);
-}
 
 /** Registration metadata for one pivot type. */
-export function getPivotDefinition(pivotType: string): PivotArchetype | undefined {
+function getPivotDefinition(pivotType: string): PivotArchetype | undefined {
   return PIVOT_REGISTRY[String(pivotType).trim().toLowerCase()];
-}
-
-export function isValidPivotType(pivotType: string): boolean {
-  return String(pivotType).trim().toLowerCase() in PIVOT_REGISTRY;
 }
 
 /** All pivot archetypes matching the given indicator input type (exact + `auto`). */
@@ -382,27 +375,3 @@ export function resolveSourcesForPivot(pivotType: string, availableSources?: str
  * Classify an arbitrary indicator string into the registry's input types.
  * Mirrors the IOC Investigate auto-detect lanes so callers can branch on it.
  */
-export function classifyIndicator(value: string): PivotInputType | null {
-  const t = value.trim();
-  if (!t) return null;
-  if (httpsUrlRe.test(t)) return 'url';
-  if (certFpRe.test(t) || jarmRe.test(t)) return 'infra';
-  if (shaRe.test(t) || sha1Re.test(t) || md5Re.test(t)) return 'hash';
-  if (cidrRe.test(t) || asnRe.test(t)) return 'infra';
-  if (ipv4Re.test(t)) return 'ip';
-  if (cveRe.test(t)) return 'keyword';
-  if (domainRe.test(t)) return 'domain';
-  return null; // free-text keyword — callers decide (actor/family/CVE)
-}
-
-const shaRe = /^[a-f\d]{64}$/i;
-const sha1Re = /^[a-f\d]{40}$/i;
-const md5Re = /^[a-f\d]{32}$/i;
-const certFpRe = /^[a-f\d]{64,128}$/i;
-const jarmRe = /^[a-f\d]{62}$/i;
-const ipv4Re = /^(?:\d{1,3}\.){3}\d{1,3}$/;
-const cidrRe = /^(?:\d{1,3}\.){3}\d{1,3}\/\d{1,2}$/;
-const asnRe = /^AS\d{1,10}$/i;
-const cveRe = /^CVE-\d{4}-\d{4,7}$/i;
-const domainRe = /^[a-zA-Z\d](?:[a-zA-Z\d-]*[a-zA-Z\d])?(?:\.[a-zA-Z\d](?:[a-zA-Z\d-]*[a-zA-Z\d])?)*\.[a-zA-Z]{2,}$/;
-const httpsUrlRe = /^https?:\/\//i;

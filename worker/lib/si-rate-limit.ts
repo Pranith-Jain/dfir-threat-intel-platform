@@ -67,7 +67,7 @@ export const PROVIDER_QUOTAS: Record<RateLimitedProvider, ProviderQuota> = {
   phantomcandle: { provider: 'phantomcandle', windowMs: 24 * 60 * 60 * 1000, maxPerWindow: 50, enabled: true },
 };
 
-export interface RateLimitDecision {
+interface RateLimitDecision {
   /** Whether the call is allowed to proceed. */
   allowed: boolean;
   /** Current count after this call (only meaningful when `allowed`). */
@@ -234,8 +234,4 @@ export function createSiRateLimiter(_kv?: unknown, now: () => number = () => Dat
       }
     },
   };
-}
-
-export interface RateLimitEnv {
-  KV_CACHE?: unknown;
 }

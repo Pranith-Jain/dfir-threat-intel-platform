@@ -282,7 +282,7 @@ const CV_CATEGORY: Record<string, UnifiedCategory> = {
  * self-statements win, then a publisher named in the validation note, then
  * the first URL. Never invent a source for an event with no links.
  */
-export function pickPrimarySource(e: CyberViewLike): { name: string; url: string } | null {
+function pickPrimarySource(e: CyberViewLike): { name: string; url: string } | null {
   const links = (e.sources ?? []).filter((s) => s?.url && s.url.startsWith('http'));
   if (!links.length) return null;
   const note = String(e.validation?.note ?? '').toLowerCase();
@@ -404,7 +404,7 @@ export interface UnifiedFilter {
   kinds?: Set<string>;
 }
 
-export const WINDOW_MS: Record<Exclude<UnifiedFilter['window'], undefined | 'all'>, number> = {
+const WINDOW_MS: Record<Exclude<UnifiedFilter['window'], undefined | 'all'>, number> = {
   '24h': 86_400_000,
   '7d': 7 * 86_400_000,
   '30d': 30 * 86_400_000,

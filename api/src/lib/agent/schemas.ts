@@ -22,8 +22,6 @@ export const PlannerOutputSchema = z.object({
   shouldSynthesize: z.boolean().optional().default(false),
 });
 
-export type PlannerOutputValidated = z.infer<typeof PlannerOutputSchema>;
-
 // ── Observer output ───────────────────────────────────────────────────────
 
 export const ObserverOutputSchema = z.object({
@@ -48,8 +46,6 @@ export const ObserverOutputSchema = z.object({
     .default([]),
 });
 
-export type ObserverOutputValidated = z.infer<typeof ObserverOutputSchema>;
-
 // ── Report header (synthesizer) ──────────────────────────────────────────
 
 export const ReportHeaderSchema = z.object({
@@ -69,8 +65,6 @@ export const ReportHeaderSchema = z.object({
   primary_indicator: z.object({ type: z.string(), value: z.string() }).nullable().optional(),
   time_to_act: z.string().nullable().optional(),
 });
-
-export type ReportHeaderValidated = z.infer<typeof ReportHeaderSchema>;
 
 // ── QA verifier output ───────────────────────────────────────────────────
 
@@ -125,18 +119,6 @@ export function extractJsonObject(raw: string): string {
  * result on success, or the provided fallback on any error (parse,
  * validation, or schema mismatch). Never throws.
  */
-export function safeParseWithFallback<T>(raw: string, schema: z.ZodSchema<T>, fallback: T): T {
-  try {
-    const json = extractJsonObject(raw);
-    const parsed = JSON.parse(json);
-    const result = schema.safeParse(parsed);
-    if (result.success) return result.data;
-    // Schema validation failed — log and return fallback
-    return fallback;
-  } catch {
-    return fallback;
-  }
-}
 
 /**
  * Parse LLM JSON through a Zod schema with structured error info.

@@ -22,7 +22,7 @@ const JA4X_PATTERN = /^[a-z\d]{12}_[a-z\d]{12}_[a-z\d]{12}$/;
 
 // ─── Signal weights (SIGNAL_WEIGHTS) ────────────────────────────────────────
 
-export const SIGNAL_WEIGHTS: Record<string, number> = {
+const SIGNAL_WEIGHTS: Record<string, number> = {
   certificate_sha256: 35,
   ja4x: 25,
   http_body_hash: 18,
@@ -77,7 +77,7 @@ export const EXPANSION_PROVIDERS: Record<string, ExpansionProvider> = {
 
 // ─── Built-in signature packs (BUILTIN_SIGNATURES + DB row shape) ───────────
 
-export interface SignaturePackSeed {
+interface SignaturePackSeed {
   slug: string;
   name: string;
   family: string;
@@ -88,7 +88,7 @@ export interface SignaturePackSeed {
 }
 
 /** Seed definitions — as shipped in MANTIS's BUILTIN_SIGNATURES. */
-export const BUILTIN_SIGNATURES: SignaturePackSeed[] = [
+const BUILTIN_SIGNATURES: SignaturePackSeed[] = [
   {
     slug: 'asyncrat-default-tls',
     name: 'AsyncRAT default TLS',
@@ -145,7 +145,7 @@ export interface SignaturePack extends SignaturePackSeed {
 }
 
 /** Python _utcnow() — seconds-precision UTC with a +00:00 offset suffix. */
-export function utcNowIso(now = new Date()): string {
+function utcNowIso(now = new Date()): string {
   const floored = new Date(Math.floor(now.getTime() / 1000) * 1000);
   return floored.toISOString().replace('Z', '+00:00');
 }
@@ -167,13 +167,13 @@ export function builtinSignaturePacks(nowIso: string = utcNowIso()): SignaturePa
 
 // ─── Feature extraction (extract_features + _walk + _add) ───────────────────
 
-export interface FeatureRow {
+interface FeatureRow {
   value: string;
   path: string;
   provider?: string;
 }
 
-export interface RankedFeature {
+interface RankedFeature {
   kind: string;
   value: string;
   path: string;
@@ -181,7 +181,7 @@ export interface RankedFeature {
   weight: number;
 }
 
-export interface FeatureCategories {
+interface FeatureCategories {
   certificates: RankedFeature[];
   web: RankedFeature[];
   network: RankedFeature[];
@@ -539,7 +539,7 @@ export function engineSearchUrl(provider: string, query: string): string {
 
 // ─── Query composition (compose_queries) ────────────────────────────────────
 
-export interface HuntSignal {
+interface HuntSignal {
   kind: string;
   value: string;
   weight: number;

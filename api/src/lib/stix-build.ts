@@ -64,7 +64,7 @@ export interface StixCommon {
   [k: string]: unknown;
 }
 
-export interface StixBundle {
+interface StixBundle {
   type: 'bundle';
   spec_version: '2.1';
   id: string;
@@ -73,7 +73,7 @@ export interface StixBundle {
 
 // ---------- Denormalized view (what the card reads) ----------
 
-export interface IntelView {
+interface IntelView {
   reportId: string;
   bundleId: string;
   title: string;

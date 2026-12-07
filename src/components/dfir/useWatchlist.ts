@@ -12,9 +12,9 @@ import { useEffect, useState } from 'react';
  * one route, navigates here, and the change should reflect on next render.
  */
 
-export const WATCHLIST_KEY = 'dfir.darkweb.watchlist';
+const WATCHLIST_KEY = 'dfir.darkweb.watchlist';
 
-export function loadWatchlist(): string[] {
+function loadWatchlist(): string[] {
   if (typeof window === 'undefined') return [];
   try {
     const raw = window.localStorage.getItem(WATCHLIST_KEY);

@@ -1,4 +1,4 @@
-export interface ArticleSource {
+interface ArticleSource {
   id: number;
   title: string;
   url: string;
@@ -25,7 +25,7 @@ export interface ActorProfile {
   sources: number[];
 }
 
-export interface DashboardCve {
+interface DashboardCve {
   cve: string;
   product: string;
   vendor: string;
@@ -118,5 +118,3 @@ export const NEWS_FEEDS = [
 ] as const;
 
 export const SUPPLY_CHAIN_FEED = 'https://www.supplychainattack.org/';
-
-export const IMPACT_LEVELS = ['Critical', 'High', 'Medium', 'Low'] as const;

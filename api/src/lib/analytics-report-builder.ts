@@ -9,7 +9,7 @@ import type { AnalyzerOutput, ExtractedIoc, ExtractedCve } from './report-analyz
 import type { TtpHit } from './ttp-extract';
 import { severityEmoji } from './report-analyzer-markdown';
 
-export interface CorrelatedSource {
+interface CorrelatedSource {
   title: string;
   url?: string;
   date: string;
