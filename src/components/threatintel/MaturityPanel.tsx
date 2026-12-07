@@ -237,5 +237,3 @@ export function MaturityPanel(): JSX.Element {
     </DataState>
   );
 }
-
-export default MaturityPanel;

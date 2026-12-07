@@ -1,6 +1,6 @@
 # DFIR-ThreatIntel MCP - tool catalog
 
-**479 tools** | live at `https://pranithjain.qzz.io/api/mcp` (streamable HTTP).
+**484 tools** | live at `https://pranithjain.qzz.io/api/mcp` (streamable HTTP).
 
 ## Quick start
 
@@ -14,7 +14,7 @@
 
 ## Tools by category
 
-### other (362)
+### other (367)
 
 - `aad_attack_coverage` - Return the consolidated ATT&CK Navigator layer: 124 techniques scored by how many rules name each one, with the rule descriptions in the comments. Identifies which attacker techniques are best covered by agentic attack detections.
 - `aad_get_framework` - Return one agentic attack framework: coverage counts, ATT&CK techniques with rule-count scores, sourced indicators (value, confidence, context, publication) and an upstream deep link. Use aad_list_frameworks first to discover slugs.
@@ -257,6 +257,11 @@
 - `rh_get_rule` - Return one Rulehound detection rule by its Rule ID (UUID), including all MITRE ATT&CK tactics and techniques it maps to and its upstream repository URL.
 - `rh_search_rules` - Search the Rulehound catalog of ~12k MITRE ATT&CK detection rules from Sigma, Splunk, Elastic, Sublime, Panther and Anvilogic. Filter by free text, rule source, severity, ATT&CK tactic/technique ID, or platform/log source. Returns slim rules with upstream source URLs — the rule body itself stays at its repository.
 - `rh_stats` - Rulehound catalog stats: unique rule count, per-tactic tab counts, rule-source breakdown, severity distribution and edge cache state.
+- `rs_get_source` - One recon source by id, with its mirrored section where one exists (asset-discovery entries, honeypot detections, API endpoint catalogs, dashboard slugs, article metadata).
+- `rs_list_asset_discovery` - Search the CC0 Awesome Asset Discovery mirror (~89 tools in 13 categories: subdomain, port scanning, cloud buckets, leaks…). Names, URLs and short descriptions.
+- `rs_list_sources` - List the 12 integrated external recon sources (Awesome Asset Discovery CC0, ArtexPot, AI Honeypot feed, offensive.agency API, Offensive AI Intel, ARTEX.sh, ScanMalware, MaxIntel, OSINT.link, vulnlookup.ndaal.eu, aitmpl, HackLLM). Filter by kind (repo/site/api/feed/directory), access (mirror/live/feed/deep-link) or keyword, with each source licence.
+- `rs_recent_detections` - Recent AI-honeypot detections (reworr): which AI hacking agents the public honeypots caught, with date and a one-line summary. From the upstream Atom feed.
+- `rs_stats` - Counts for the recon-sources vertical: sources by access mode, mirrored entries per source, and live-API endpoint catalogs.
 - `sc_feed` - SecurityContext 30-day escalation feed: newly known exploited CVEs, first public exploits/nuclei templates, severity raises and NVD rejections. Filter by changed, severity, exploit, ecosystem, vendor or product.
 - `sc_get` - Get one SecurityContext object: a repository (owner/name, its whole security report), CVE, package (ecosystem/name), organization, library or NVD product. Use sc_search first to discover exact keys.
 - `sc_index` - SecurityContext dataset index: provenance, scope, counts (repositories, packages, CVEs, advisories), finding totals, source freshness and what changed in the last 7 days. Call this first to orient before other sc_* tools.

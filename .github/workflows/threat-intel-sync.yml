@@ -349,12 +349,17 @@ jobs:
         if: steps.pr.outputs.pull-request-number != '' && env.CLOUDFLARE_API_TOKEN != ''
         run: |
           sleep 4
-          json=$(curl -sS -A "Mozilla/5.0 (compatible; smoke/1.0)" "https://pranithjain.qzz.io/data/threatfeed-reader/index.json")
+          # Download to a temp file, not `json=$(curl...); node -e ... "$json"`:
+          # the mirror index is ~2 MB, which exceeds the kernel argv limit
+          # ("Argument list too long", exit 126) when passed as a shell arg.
+          tmp=$(mktemp)
+          curl -sS -A "Mozilla/5.0 (compatible; smoke/1.0)" -o "$tmp" "https://pranithjain.qzz.io/data/threatfeed-reader/index.json"
           node -e '
-            const j = JSON.parse(process.argv[1]);
+            const j = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
             const n = j.counts?.articles ?? 0;
             const ageH = (Date.now() - Date.parse(j.generatedAt ?? "")) / 3600000;
             console.log(`threatfeed-reader: ${n} articles, upstream snapshot ${ageH.toFixed(1)}h old`);
             if (n < 2000) { console.error("::error::reader mirror lost its articles"); process.exit(1); }
             if (ageH > 36) { console.error("::error::reader upstream snapshot is over 36h old"); process.exit(1); }
-          ' "$json"
+          ' "$tmp"
+          rm -f "$tmp"

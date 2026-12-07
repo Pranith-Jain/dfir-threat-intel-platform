@@ -99,6 +99,13 @@ import { bttCacheStats, filterBttTools, loadBttIndex } from '../lib/blue-team-to
 import { filterPrtfTechniques, getPrtfTechnique, loadPrtfIndex } from '../lib/prtf-manifest';
 import { filterAiCtiRows, loadAiCtiIndex } from '../lib/ai-cti-feed-manifest';
 import { filterThreatFeeds, loadThreatFeedIndex } from '../lib/threatfeed-manifest';
+import {
+  filterNamedLinks,
+  filterReconSources,
+  getReconSource,
+  loadReconSourcesIndex,
+  reconSourcesCacheStats,
+} from '../lib/recon-sources-manifest';
 // AAD — ThreatDefence agentic attack detections (MIT) + ART — Atomic Red Team.
 import {
   aadCacheStats,
@@ -927,6 +934,110 @@ export function registerDfirManifestsTools(h: McpToolHost): void {
     const idx = await loadThreatFeedIndex(ASSETS);
     return untrustedToolResult({ counts: idx.counts, categories: idx.categories, license: idx.license });
   });
+
+  // ── Recon sources (rs_*) — 12 external recon/OSINT/AI-security surfaces.
+  // CC0 asset-discovery mirror + AI-honeypot feed; keyless APIs (offensive.agency,
+  // scanmalware) are proxied over REST, not MCP. Rest is metadata + deep links.
+  h.tools(
+    'rs_list_sources',
+    'List the 12 integrated external recon sources (Awesome Asset Discovery CC0, ArtexPot, AI Honeypot feed, offensive.agency API, Offensive AI Intel, ARTEX.sh, ScanMalware, MaxIntel, OSINT.link, vulnlookup.ndaal.eu, aitmpl, HackLLM). Filter by kind (repo/site/api/feed/directory), access (mirror/live/feed/deep-link) or keyword, with each source licence.',
+    {
+      kind: z.string().optional().describe('repo | site | api | feed | directory'),
+      access: z.string().optional().describe('mirror | live | feed | deep-link'),
+      q: z.string().optional().describe('Keyword across name, summary and tags'),
+      limit: z.number().int().min(1).max(100).optional().describe('Max sources (default 50)'),
+    },
+    async ({ kind, access, q, limit }) => {
+      const idx = await loadReconSourcesIndex(ASSETS);
+      const sources = filterReconSources(idx, { kind, access, q, limit: limit ?? 50 });
+      return untrustedToolResult({ total: idx.counts.sources, returned: sources.length, sources });
+    }
+  );
+
+  h.tools(
+    'rs_get_source',
+    'One recon source by id, with its mirrored section where one exists (asset-discovery entries, honeypot detections, API endpoint catalogs, dashboard slugs, article metadata).',
+    { id: z.string().describe('Source id, e.g. offensive-agency, ai-honeypot, artexpot') },
+    async ({ id }) => {
+      const idx = await loadReconSourcesIndex(ASSETS);
+      const source = getReconSource(idx, id);
+      if (!source) return untrustedToolResult({ error: 'source_not_found', id });
+      const section =
+        source.id === 'awesome-asset-discovery'
+          ? idx.assetDiscovery
+          : source.id === 'artexpot'
+            ? idx.artexPot
+            : source.id === 'ai-honeypot'
+              ? idx.aiHoneypot
+              : source.id === 'offensive-agency'
+                ? idx.offensiveAgency
+                : source.id === 'scanmalware'
+                  ? idx.scanmalware
+                  : source.id === 'vulnlookup-ndaal'
+                    ? idx.vulnlookup
+                    : source.id === 'offensive-ai-intel'
+                      ? idx.offensiveAiIntel
+                      : source.id === 'osint-link'
+                        ? idx.osintLink
+                        : source.id === 'maxintel'
+                          ? idx.maxintel
+                          : source.id === 'aitmpl'
+                            ? idx.aitmpl
+                            : source.id === 'hackllm'
+                              ? idx.hackllm
+                              : source.id === 'artex-sh'
+                                ? idx.artexSh
+                                : null;
+      return untrustedToolResult({ source, section });
+    }
+  );
+
+  h.tools(
+    'rs_list_asset_discovery',
+    'Search the CC0 Awesome Asset Discovery mirror (~89 tools in 13 categories: subdomain, port scanning, cloud buckets, leaks…). Names, URLs and short descriptions.',
+    {
+      category: z.string().optional().describe('Category, e.g. "Domain / Subdomain Discovery"'),
+      q: z.string().optional().describe('Keyword across name, URL and description'),
+      limit: z.number().int().min(1).max(200).optional().describe('Max entries (default 100)'),
+    },
+    async ({ category, q, limit }) => {
+      const idx = await loadReconSourcesIndex(ASSETS);
+      const entries = filterNamedLinks(idx.assetDiscovery.entries, { category, q, limit: limit ?? 100 });
+      return untrustedToolResult({
+        total: idx.counts.assetDiscoveryEntries,
+        categories: idx.assetDiscovery.categories,
+        returned: entries.length,
+        entries,
+      });
+    }
+  );
+
+  h.tools(
+    'rs_recent_detections',
+    'Recent AI-honeypot detections (reworr): which AI hacking agents the public honeypots caught, with date and a one-line summary. From the upstream Atom feed.',
+    { limit: z.number().int().min(1).max(50).optional().describe('Max detections (default 20)') },
+    async ({ limit }) => {
+      const idx = await loadReconSourcesIndex(ASSETS);
+      return untrustedToolResult({
+        feedUrl: idx.aiHoneypot.feedUrl,
+        detections: idx.aiHoneypot.detections.slice(0, limit ?? 20),
+      });
+    }
+  );
+
+  h.tools(
+    'rs_stats',
+    'Counts for the recon-sources vertical: sources by access mode, mirrored entries per source, and live-API endpoint catalogs.',
+    {},
+    async () => {
+      const idx = await loadReconSourcesIndex(ASSETS);
+      return untrustedToolResult({
+        counts: idx.counts,
+        generatedAt: idx.generatedAt,
+        cache: reconSourcesCacheStats(),
+      });
+    }
+  );
 
   // OWASP GenAI Threat Intelligence Initiative — public STIX 2.1 feed.
   h.tools(

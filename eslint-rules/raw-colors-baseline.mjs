@@ -61,7 +61,6 @@ export const RAW_COLORS_BASELINE = [
   "src/components/threatintel/FeedSummaryPanel.tsx",
   "src/components/threatintel/ThreatAnalysisPanel.tsx",
   "src/components/threatintel/XClaimsPanel.tsx",
-  "src/components/threatintel/cti/CtiGlobe.tsx",
   "src/components/threatintel/soc/SocCharts.tsx",
   "src/pages/Cloak.tsx",
   "src/pages/DFIR.tsx",

@@ -1,0 +1,1 @@
+../../../worker/lib/recon-sources-manifest.ts

@@ -142,6 +142,7 @@ import { loadBttIndex, filterBttTools, bttCacheStats } from '../blue-team-tools-
 import { loadPrtfIndex, filterPrtfTechniques, getPrtfTechnique } from '../prtf-manifest';
 import { loadAiCtiIndex, filterAiCtiRows } from '../ai-cti-feed-manifest';
 import { loadThreatFeedIndex, filterThreatFeeds } from '../threatfeed-manifest';
+import { filterNamedLinks, filterReconSources, getReconSource, loadReconSourcesIndex } from '../recon-sources-manifest';
 
 // AAD — ThreatDefence agentic attack detections (MIT) + ART — Atomic Red Team.
 import {
@@ -4133,6 +4134,118 @@ export function bridgeMcpTools(
       if (!assets) throw new Error('ASSETS binding unavailable');
       const idx = await loadThreatFeedIndex(assets);
       return { counts: idx.counts, categories: idx.categories };
+    },
+  });
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  Recon sources (rs_*) — 12 external recon/OSINT/AI-security surfaces.
+  // ══════════════════════════════════════════════════════════════════════
+  add({
+    name: 'rs_list_sources',
+    description:
+      'List the 12 integrated external recon sources (CC0 asset discovery, ArtexPot, AI honeypot feed, offensive.agency + ScanMalware live APIs, Offensive AI Intel, ARTEX.sh, MaxIntel, OSINT.link, vulnlookup.ndaal, aitmpl, HackLLM) with kind, access mode and licence. Filter by kind/access/keyword.',
+    params: [
+      { name: 'kind', type: 'string', description: 'repo | site | api | feed | directory', required: false },
+      { name: 'access', type: 'string', description: 'mirror | live | feed | deep-link', required: false },
+      { name: 'q', type: 'string', description: 'Keyword across name, summary and tags', required: false },
+      { name: 'limit', type: 'number', description: 'Max sources (default 50)', required: false },
+    ],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const idx = await loadReconSourcesIndex(assets);
+      return {
+        total: idx.counts.sources,
+        sources: filterReconSources(idx, {
+          kind: args.kind as string | undefined,
+          access: args.access as string | undefined,
+          q: args.q as string | undefined,
+          limit: (args.limit as number) ?? 50,
+        }),
+      };
+    },
+  });
+
+  add({
+    name: 'rs_get_source',
+    description:
+      'One recon source by id with its mirrored section (asset-discovery entries, honeypot detections, API endpoint catalogs, dashboard slugs, article metadata).',
+    params: [{ name: 'id', type: 'string', description: 'Source id, e.g. offensive-agency', required: true }],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const idx = await loadReconSourcesIndex(assets);
+      const source = getReconSource(idx, String(args.id ?? ''));
+      if (!source) return { error: 'source_not_found' };
+      const section =
+        source.id === 'awesome-asset-discovery'
+          ? idx.assetDiscovery
+          : source.id === 'artexpot'
+            ? idx.artexPot
+            : source.id === 'ai-honeypot'
+              ? idx.aiHoneypot
+              : source.id === 'offensive-agency'
+                ? idx.offensiveAgency
+                : source.id === 'scanmalware'
+                  ? idx.scanmalware
+                  : source.id === 'vulnlookup-ndaal'
+                    ? idx.vulnlookup
+                    : source.id === 'offensive-ai-intel'
+                      ? idx.offensiveAiIntel
+                      : source.id === 'osint-link'
+                        ? idx.osintLink
+                        : source.id === 'maxintel'
+                          ? idx.maxintel
+                          : source.id === 'aitmpl'
+                            ? idx.aitmpl
+                            : source.id === 'hackllm'
+                              ? idx.hackllm
+                              : source.id === 'artex-sh'
+                                ? idx.artexSh
+                                : null;
+      return { source, section };
+    },
+  });
+
+  add({
+    name: 'rs_list_asset_discovery',
+    description: 'Search the CC0 Awesome Asset Discovery mirror (~89 tools, 13 categories) by category or keyword.',
+    params: [
+      { name: 'category', type: 'string', description: 'Category name', required: false },
+      { name: 'q', type: 'string', description: 'Keyword', required: false },
+      { name: 'limit', type: 'number', description: 'Max entries (default 100)', required: false },
+    ],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const idx = await loadReconSourcesIndex(assets);
+      return {
+        total: idx.counts.assetDiscoveryEntries,
+        entries: filterNamedLinks(idx.assetDiscovery.entries, {
+          category: args.category as string | undefined,
+          q: args.q as string | undefined,
+          limit: (args.limit as number) ?? 100,
+        }),
+      };
+    },
+  });
+
+  add({
+    name: 'rs_recent_detections',
+    description: 'Recent AI-honeypot detections (reworr Atom feed): caught AI agents with date and one-line summary.',
+    params: [{ name: 'limit', type: 'number', description: 'Max detections (default 20)', required: false }],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const idx = await loadReconSourcesIndex(assets);
+      return { detections: idx.aiHoneypot.detections.slice(0, (args.limit as number) ?? 20) };
+    },
+  });
+
+  add({
+    name: 'rs_stats',
+    description: 'Counts for the recon-sources vertical.',
+    params: [],
+    execute: async () => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const idx = await loadReconSourcesIndex(assets);
+      return { counts: idx.counts, generatedAt: idx.generatedAt };
     },
   });
 

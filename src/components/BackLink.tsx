@@ -39,5 +39,3 @@ export function BackLink({ to, className, children, ...rest }: BackLinkProps): J
     </Link>
   );
 }
-
-export default BackLink;
