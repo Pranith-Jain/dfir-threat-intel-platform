@@ -28,6 +28,49 @@ describe('canonical normalisation', () => {
   });
 });
 
+describe('per-route keywords', () => {
+  const SHELL = `<html><head><title>x</title>
+  <meta name="keywords" content="cyber security, MITRE ATT&amp;CK" />
+  </head><body><div id="root"></div></body></html>`;
+
+  it('merges route-specific keywords, preserving base list + not double-escaping', () => {
+    const out = rewriteHtml(
+      SHELL,
+      { title: 'CVE Lookup', description: 'Search published CVEs, KEV entries and exploit intelligence.' },
+      'https://pranithjain.qzz.io/threatintel/cve-triage',
+      undefined,
+      '/threatintel/cve-triage'
+    );
+    const content = (/name="keywords"\s+content="([^"]*)"/.exec(out) || [])[1] ?? '';
+    expect(content).toContain('cyber security');
+    expect(content).toContain('MITRE ATT&amp;CK');
+    expect(content).not.toContain('&amp;amp;');
+    expect(content.toLowerCase()).toContain('cve');
+    expect(content.toLowerCase()).toContain('lookup');
+    expect(content.toLowerCase()).toContain('triage');
+    expect(content.toLowerCase()).toContain('exploit');
+    expect(content.toLowerCase()).toContain('intelligence');
+  });
+
+  it('injects a keywords tag when none exists', () => {
+    const out = rewriteHtml(
+      '<html><head><title>x</title></head><body></body></html>',
+      null,
+      'https://x.test/osint',
+      undefined,
+      '/osint'
+    );
+    expect(out).toMatch(/name="keywords"\s+content="[^"]*osint[^"]*"/i);
+  });
+
+  it('adds nothing when there is nothing to merge beyond existing keywords', () => {
+    const out = rewriteHtml(SHELL, null, 'https://x.test/', undefined, '/');
+    const content = (/name="keywords"\s+content="([^"]*)"/.exec(out) || [])[1] ?? '';
+    expect(content).toContain('cyber security');
+    expect(content).toContain('MITRE ATT&amp;CK');
+  });
+});
+
 describe('thin-content SEO fallback', () => {
   it('does not add a second h1 to pages whose app renders its own', () => {
     const thin = '<main id="main-content"><div class="animate-fade-in-up">Loading…</div></main>';

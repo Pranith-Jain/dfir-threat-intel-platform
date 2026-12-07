@@ -428,6 +428,110 @@ export function injectSeoContent(html: string, pathname?: string): string {
  * to guess which to consolidate. Keeping the first and dropping later ones
  * also fixes pages whose canonical is missing entirely.
  */
+// ── Per-route SEO keywords ────────────────────────────────────────────────
+// `index.html` ships a global `<meta name="keywords">` list; per-page keyword
+// meta was previously identical on every route (and absent on most). Each
+// served page now MERGES route-specific keywords (slug tokens + per-page
+// title/description tokens) into that list, preserving the base keywords,
+// de-duplicating case-insensitively. Bounded to keep the tag reasonable.
+const KEYWORD_STOPWORDS = new Set([
+  'the',
+  'and',
+  'for',
+  'with',
+  'from',
+  'this',
+  'that',
+  'page',
+  'home',
+  'into',
+  'your',
+  'all',
+  'are',
+  'how',
+  'what',
+  'view',
+  'list',
+  'detail',
+  'threatintel',
+  'dfir',
+  'tools',
+  'tool',
+  'security',
+  'platform',
+  'which',
+  'when',
+  'where',
+  'who',
+  'why',
+  'not',
+  'new',
+  'get',
+  'use',
+  'using',
+  'used',
+  'make',
+  'more',
+  'most',
+  'over',
+  'per',
+  'via',
+  'our',
+  'you',
+  'has',
+  'have',
+  'will',
+  'can',
+  'any',
+]);
+
+function keywordTokens(text: string, max = 6): string[] {
+  const words = text.toLowerCase().match(/[a-z][a-z0-9-]{2,}/g) ?? [];
+  const out: string[] = [];
+  for (const w of words) {
+    if (KEYWORD_STOPWORDS.has(w)) continue;
+    if (!out.includes(w)) out.push(w);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+/** Route-specific keyword candidates for one rendered page. */
+export function routeKeywords(pathname: string, override: OgOverride | null): string[] {
+  const kw: string[] = [];
+  kw.push(...keywordTokens(override?.title ?? '', 4));
+  kw.push(...keywordTokens(override?.description ?? '', 8));
+  for (const seg of pathname.split('/').filter(Boolean)) {
+    kw.push(...keywordTokens(seg.replace(/-/g, ' ').replace(/_/g, ' '), 3));
+  }
+  return kw;
+}
+
+function decodeAttr(s: string): string {
+  return s
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+}
+
+function mergeKeywords(existing: string, extra: string[]): string {
+  const seen = new Set<string>();
+  const merged: string[] = [];
+  const push = (raw: string) => {
+    const k = raw.trim();
+    if (!k) return;
+    const key = k.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    merged.push(k);
+  };
+  for (const k of decodeAttr(existing).split(',')) push(k);
+  for (const k of extra) push(k);
+  return merged.slice(0, 40).join(', ');
+}
+
 export function normalizeCanonicals(html: string, canonicalUrl: string): string {
   const tag = `<link rel="canonical" href="${canonicalUrl}" />`;
   const re = /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/gi;
@@ -513,6 +617,16 @@ export function rewriteHtml(
         );
     }
   }
+  // Per-route keyword enrichment: merge route-specific keywords into any
+  // existing `<meta name="keywords">`, preserving the base list.
+  const kwRe = /<meta\s+name="keywords"\s+content="([^"]*)"\s*\/?>/i;
+  const kwMatch = kwRe.exec(out);
+  const mergedKeywords = mergeKeywords(kwMatch?.[1] ?? '', routeKeywords(pathname ?? '', override));
+  if (mergedKeywords) {
+    const kwTag = `<meta name="keywords" content="${escapeAttr(mergedKeywords)}" />`;
+    out = kwMatch ? out.replace(kwRe, kwTag) : out.replace(/<\/head>/i, `${kwTag}</head>`);
+  }
+
   if (nonce) {
     out = out.replace(/<script>/g, `<script nonce="${nonce}">`);
   }

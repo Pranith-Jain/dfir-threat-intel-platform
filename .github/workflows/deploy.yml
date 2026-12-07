@@ -215,3 +215,9 @@ jobs:
       - name: Smoke — full suite
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.SMOKE_API_KEY != '' }}
         run: node scripts/smoke.mjs
+
+      # Notify IndexNow (Bing, Yandex, Seznam, …) that sitemap URLs changed.
+      # Proven by public/<key>.txt. Non-blocking — never fails a deploy.
+      - name: Submit IndexNow
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        run: node scripts/submit-indexnow.mjs
