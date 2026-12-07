@@ -46,5 +46,3 @@ cloakRouter.get('/cloak/stats', async (c) => {
   if (!index) return c.json({ error: 'CLOAK data unavailable' }, 503);
   return c.json({ counts: index.counts, tacticCount: index.tacticIndex.length }, 200, JSON_HEADERS);
 });
-
-export default cloakRouter;

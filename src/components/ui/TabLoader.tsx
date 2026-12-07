@@ -23,5 +23,3 @@ export function TabLoader() {
     </div>
   );
 }
-
-export default TabLoader;

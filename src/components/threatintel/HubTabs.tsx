@@ -271,5 +271,3 @@ export function HubTabs(): JSX.Element {
     </section>
   );
 }
-
-export default HubTabs;

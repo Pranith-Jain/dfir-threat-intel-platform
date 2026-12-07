@@ -1540,11 +1540,6 @@ export const landingIndustryFeeds = [
   'gnews-infosec-startup',
 ];
 
-export const landingGeneralTechFeeds = ['ars-tech', 'mit-tech-review', 'hn-frontpage', 'hn-ask', 'hn-show', 'yc-blog'];
-
-/** Backward-compat alias retained for any older callers. */
-export const defaultTechFeeds = landingGeneralTechFeeds;
-
 /**
  * Threat-feeds surface - used as the dedicated /threatintel/threat-feeds page.
  * The /dfir landing page used to host these via the standalone
