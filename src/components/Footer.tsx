@@ -65,7 +65,7 @@ export const Footer = memo(function Footer({ personalInfo }: FooterProps) {
               <span className="text-sm font-semibold tracking-tight text-heading">{personalInfo.name}</span>
             </Link>
             <p className="mt-3 max-w-xs text-xs text-muted leading-relaxed">
-              Threat intel, email defense, and edge-native security tooling. Reference only - verify indicators in your
+              Threat intelligence, AI security, and edge-native DFIR tooling. Reference only - verify indicators in your
               own environment.
             </p>
             <div className="mt-4 flex items-center gap-2">

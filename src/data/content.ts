@@ -15,7 +15,7 @@ export const personalInfo = {
     'Associate Cyber Security Analyst: CERT Threat and Vulnerability Intelligence Group, AI Threats & Security Automation',
   // Short form, used in tight UI like the profile card to avoid overflow.
   shortTitle: 'Associate Cyber Security Analyst · Capgemini CERT',
-  headline: 'Building at the intersection of AI, threat intelligence, and edge-native security tooling.',
+  headline: 'Building at the intersection of AI, threat intelligence, and edge-native DFIR tooling.',
   // Plain-text bio. Used as-is by StructuredData (SEO schema). The Hero
   // renders this same string. Keep it short enough to read: this is the
   // hero's only prose block, and the previous 62-word single-sentence

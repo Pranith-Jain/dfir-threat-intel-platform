@@ -29,7 +29,7 @@ export function Skills({ skills }: SkillsProps) {
         <div className="mb-3 text-eyebrow font-mono uppercase tracking-[0.2em] text-muted">Expertise</div>
         <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-heading">Core competencies</h2>
         <p className="mt-3 text-base sm:text-lg text-muted leading-relaxed">
-          Focused on threat intelligence, cyber criminology, email security, and cloud-identity defense.
+          Focused on threat intelligence, cyber criminology, AI security, and cloud-identity defense.
         </p>
       </div>
 

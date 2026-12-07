@@ -26,7 +26,7 @@ export function Hero({ personalInfo }: HeroProps) {
           <h1 className="font-display text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.04em] sm:text-5xl lg:text-[3.25rem] text-heading">
             Building at the intersection of{' '}
             <span className="text-brand-600 dark:text-brand-400">
-              AI, threat intelligence, and edge-native security tooling.
+              AI, threat intelligence, and edge-native DFIR tooling.
             </span>
           </h1>
 
@@ -47,7 +47,7 @@ export function Hero({ personalInfo }: HeroProps) {
               Same information, no dead headline weight. */}
           <dl className="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2">
             {[
-              ['60+', 'tools'],
+              ['98+', 'tools'],
               ['30+', 'live feeds'],
             ].map(([k, v]) => (
               <div key={v} className="flex items-baseline gap-1.5">
