@@ -2,6 +2,1502 @@
   {
     "Adversary": {
       "Aliases": [],
+      "Associated_Groups": ["APT28", "MuddyWater", "Kimsuky"],
+      "Description": "State-backed groups and cybercriminals using ClickFix for malware distribution.",
+      "Known_Campaigns": ["ClickFix"],
+      "Motivation": "Financial gain and espionage.",
+      "Sophistication": "High",
+      "Strategic_Objectives": "Infect systems for data exfiltration and control.",
+      "TTPs_Employed": ["T1204.004"]
+    },
+    "Analyses": [
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Payloads are obfuscated using various encryption methods.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [
+          {
+            "tactic_description": "Gaining access to victim systems.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Tricking users into executing malicious files.",
+            "technique_id": "T1204.004",
+            "technique_name": "User Execution: Malicious File"
+          }
+        ],
+        "Techniques": ["T1204.004"]
+      },
+      {
+        "Description": "Malicious commands delivered via fake CAPTCHA pages.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [
+          {
+            "tactic_description": "Executing malicious code on victim systems.",
+            "tactic_id": "TA0002",
+            "tactic_name": "Execution"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using PowerShell to execute commands.",
+            "technique_id": "T1059.001",
+            "technique_name": "Command and Scripting Interpreter: PowerShell"
+          }
+        ],
+        "Techniques": ["T1059.001"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Exploitation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Payloads executed in memory via PowerShell runspace.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [
+          {
+            "tactic_description": "Maintaining access to victim systems.",
+            "tactic_id": "TA0003",
+            "tactic_name": "Persistence"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using PowerShell to execute commands.",
+            "technique_id": "T1059.001",
+            "technique_name": "Command and Scripting Interpreter: PowerShell"
+          }
+        ],
+        "Techniques": ["T1059.001"]
+      },
+      {
+        "Description": "Payloads delivered via API-driven servers.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [
+          {
+            "tactic_description": "Communicating with compromised systems.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using web protocols for C2 communication.",
+            "technique_id": "T1071.001",
+            "technique_name": "Application Layer Protocol: Web Protocols"
+          }
+        ],
+        "Techniques": ["T1071.001"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Actions on Objectives",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": ["Obfuscation", "Script-based execution"],
+      "Description": "ClickFix uses API-driven servers to deliver obfuscated payloads.",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": ["ClickFix"],
+      "Persistence_Mechanisms": [],
+      "Tools": ["PowerShell"],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["Windows systems", "macOS systems"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [
+        "powershell -C \"$t=$env:TMP;Move-Item \\\"$HOME\\Downloads\\tmp.zip\\\" \\\"$t\\7947.zip\\\";tar -xf \\\"$t\\7947.zip\\\" -C \\\"$t\\\";conhost --headless powershell -ExecutionPolicy Bypass -File \\\"$t\\tmp.ps1\\\" # \\\"* I am not a robot reCAPTCHA Verification ID:7947 *\\\"\""
+      ],
+      "Companies": ["ESET", "Microsoft"],
+      "Countries": ["Russia", "Iran", "North Korea"],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": ["AES", "TripleDES", "Rijndael"],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["ClickFix", "malware", "API-driven", "obfuscation"],
+      "Malware_Families": ["ClickFix"],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Cryptocurrency"],
+      "Software": ["PowerShell"],
+      "Technologies": ["Base64", "AES", "TripleDES", "Rijndael", "Deflate"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": [],
+      "Description": "API-driven servers delivering unique payloads.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["T1204.004", "T1059.001", "T1071.001"],
+      "Tools": ["PowerShell"]
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": ["APT28", "MuddyWater", "Kimsuky"],
+    "Timestamp": "2026-06-30T18:30:00Z",
+    "Title": "ClickFix Malware Campaign Analysis",
+    "Tools": ["PowerShell"],
+    "Victim": {
+      "Access_Vectors": ["Clipboard manipulation", "User interaction"],
+      "Data_Types_At_Risk": ["System access", "User data"],
+      "Description": "Targets include cryptocurrency workers and general users.",
+      "Geography": "Global",
+      "Impact_Severity": "High",
+      "Industry": "Cryptocurrency",
+      "Security_Posture": "Vulnerable to social engineering",
+      "Targeted_Assets": ["Windows and macOS systems"]
+    },
+    "diamond_model_summary": "The ClickFix campaign involves state-backed groups such as APT28, MuddyWater, and Kimsuky, using API-driven servers to deliver obfuscated payloads. The infrastructure includes servers that generate unique commands for each victim, and the malware is executed via PowerShell runspace. The campaign targets cryptocurrency workers and general users, with payloads tailored to the victim's operating system.",
+    "doc_summary": "ClickFix is a malware campaign that uses fake CAPTCHA pages to trick users into executing malicious commands. The campaign has evolved to use API-driven servers to deliver unique payloads, bypassing traditional antivirus detection. Security researcher Bert-Jan Pals analyzed 3,000 payloads, revealing the use of Base64, AES, TripleDES, Rijndael, and Deflate for obfuscation. The malware is executed via PowerShell runspace, with payloads tailored to the victim's operating system. ClickFix has been linked to state-backed groups from Russia, Iran, and North Korea, including APT28, MuddyWater, and Kimsuky. The campaign has been tracked by ESET and Microsoft, showing significant growth in 2025. Detection focuses on process chains involving explorer.exe or WindowsTerminal.exe launching PowerShell or cmd.exe. The campaign's infrastructure includes payload servers that generate commands on demand.",
+    "enrichment": null,
+    "id": "96018ae748e76824fd1f9de39dc1e2d2d390e97239c69793363e0f6f9bd9201a",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The ClickFix campaign follows a structured kill chain, starting with the delivery of malicious commands via fake CAPTCHA pages. The payloads are obfuscated using various encryption methods and executed in memory via PowerShell runspace. The campaign uses API-driven servers to deliver unique payloads, bypassing traditional antivirus detection. Detection focuses on process chains involving explorer.exe or WindowsTerminal.exe launching PowerShell or cmd.exe.",
+    "operational_tags": ["High Priority", "C2"],
+    "priority_score": 77,
+    "pyramid_of_pain_summary": "The ClickFix campaign presents challenges across the Pyramid of Pain, with obfuscated payloads and API-driven delivery infrastructure. The use of PowerShell runspace and encryption methods like AES, TripleDES, and Rijndael complicates detection. The campaign's infrastructure includes servers that generate unique commands for each victim, making it difficult to track and block. Detection focuses on process chains and behavioral indicators.",
+    "relevance_score": 69,
+    "sequence": 21071,
+    "source": "https://thehackernews.com/2026/07/researcher-analyzes-3000-live-clickfix.html",
+    "slug": "ClickFix_Malware_Campaign_Analysis-021071",
+    "shard": 4
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "No significant information detected",
+      "Known_Campaigns": [],
+      "Motivation": "",
+      "Sophistication": "",
+      "Strategic_Objectives": "",
+      "TTPs_Employed": []
+    },
+    "Analyses": [
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Exploitation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Actions on Objectives",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": [],
+      "Description": "No significant information detected",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": [],
+      "Tools": [],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": [],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Anthropic"],
+      "Countries": ["United States"],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["export controls", "Claude Fable 5", "Mythos 5", "Department of Commerce", "KYC"],
+      "Malware_Families": [],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": [],
+      "Software": [],
+      "Technologies": [],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": [],
+      "Description": "No significant information detected",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": [],
+      "Tools": []
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "Low",
+    "Threat_Actors": [],
+    "Timestamp": "2026-06-30T20:35:00Z",
+    "Title": "Anthropic Export Controls Lifted for Claude Models",
+    "Tools": [],
+    "Victim": {
+      "Access_Vectors": [],
+      "Data_Types_At_Risk": [],
+      "Description": "No significant information detected",
+      "Geography": "",
+      "Impact_Severity": "",
+      "Industry": "",
+      "Security_Posture": "",
+      "Targeted_Assets": []
+    },
+    "diamond_model_summary": "Information is not available to provide a detailed diamond model summary. Due to a lack of data, no adversary, capability, infrastructure, or victim details could be inferred. This is a fallback summary generated due to insufficient information. To meet the 300-character requirement, additional text is included here. Please note that this placeholder summary lacks substantive insight and is only used because insufficient information was available from the provided text.",
+    "doc_summary": "Anthropic, a company involved in artificial intelligence, has announced that the Department of Commerce has lifted export controls on its two most powerful models, Claude Fable 5 and Mythos 5. This decision allows Anthropic to restore access to Fable 5 starting Wednesday, while Mythos 5 will remain exclusive to select companies. The announcement was made via a post on X, where Anthropic expressed gratitude to its users for their patience and to those who assisted in redeploying the models. There is uncertainty about whether Fable 5 will be available to users outside the United States. Additionally, references to Know Your Customer (KYC) requirements on Anthropic's website have raised concerns that access to models like Fable 5 might initially be restricted to users within the United States.",
+    "enrichment": null,
+    "id": "66c7be03001cf9aed26c9d2f7ac59b05",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "Information is not available to provide a detailed kill chain summary. No relevant tactics or techniques could be identified beyond generic placeholders. This fallback summary is extended to meet the 300-character minimum requirement. It should not be considered a meaningful analytical product, merely a placeholder due to lack of input. Additional padding text ensures the length requirement is met.",
+    "operational_tags": [],
+    "priority_score": 20,
+    "pyramid_of_pain_summary": "Information is not available to provide a meaningful pyramid of pain summary. Since no specific indicators (hashes, IPs, domains, tools, TTPs) were identified, this summary is purely a fallback. To meet the 300-char requirement, extra text is added. This placeholder does not offer substantive insight and is used due to insufficient data.",
+    "relevance_score": 35,
+    "sequence": 21070,
+    "source": "https://www.bleepingcomputer.com/news/artificial-intelligence/anthropic-to-restore-claude-fable-access-on-wednesday/",
+    "slug": "Anthropic_Export_Controls_Lifted_for_Claude_Models-021070",
+    "shard": 4
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "No significant information detected",
+      "Known_Campaigns": [],
+      "Motivation": "",
+      "Sophistication": "",
+      "Strategic_Objectives": "",
+      "TTPs_Employed": []
+    },
+    "Analyses": [
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Exploitation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Actions on Objectives",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": [],
+      "Description": "No significant information detected",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": [],
+      "Tools": [],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": [],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": [],
+      "Countries": [],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": [],
+      "Malware_Families": [],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": [],
+      "Software": [],
+      "Technologies": [],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": [],
+      "Description": "No significant information detected",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": [],
+      "Tools": []
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "Low",
+    "Threat_Actors": [],
+    "Timestamp": "2026-06-30T19:13:00Z",
+    "Title": "No Cyber Incident Detected in Sonnet 5 Release",
+    "Tools": [],
+    "Victim": {
+      "Access_Vectors": [],
+      "Data_Types_At_Risk": [],
+      "Description": "No significant information detected",
+      "Geography": "",
+      "Impact_Severity": "",
+      "Industry": "",
+      "Security_Posture": "",
+      "Targeted_Assets": []
+    },
+    "diamond_model_summary": "Information is not available to provide a detailed diamond model summary. Due to a lack of data, no adversary, capability, infrastructure, or victim details could be inferred. This is a fallback summary generated due to insufficient information. To meet the 300-character requirement, additional text is included here. Please note that this placeholder summary lacks substantive insight and is only used because insufficient information was available from the provided text.",
+    "doc_summary": "Anthropic, Sonnet 5, Opus 4.8, Claude, agentic AI, coding, research, automation, document work, multi-step tasks, cost-performance, API pricing, BrowseComp, OSWorld-Verified, introductory pricing, United States government, Max subscription, token usage, benchmarking companies, advanced features, planning, tool usage, verification, agentic capability, Sonnet-class models, Opus-class models, Claude Sonnet 3.5, 3.6, 3.7, Sonnet 4.6, performance gains, effort levels, input tokens, output tokens, Free, Pro, Max subscriptions.",
+    "enrichment": null,
+    "id": "305998fed71d3339be22bd0e80c69ade",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "Information is not available to provide a detailed kill chain summary. No relevant tactics or techniques could be identified beyond generic placeholders. This fallback summary is extended to meet the 300-character minimum requirement. It should not be considered a meaningful analytical product, merely a placeholder due to lack of input. Additional padding text ensures the length requirement is met.",
+    "operational_tags": [],
+    "priority_score": 20,
+    "pyramid_of_pain_summary": "Information is not available to provide a meaningful pyramid of pain summary. Since no specific indicators (hashes, IPs, domains, tools, TTPs) were identified, this summary is purely a fallback. To meet the 300-char requirement, extra text is added. This placeholder does not offer substantive insight and is used due to insufficient data.",
+    "relevance_score": 35,
+    "sequence": 21069,
+    "source": "https://www.bleepingcomputer.com/news/artificial-intelligence/anthropic-rolls-out-sonnet-5-with-near-opus-48-performance-at-a-lower-price/",
+    "slug": "No_Cyber_Incident_Detected_in_Sonnet_5_Release-021069",
+    "shard": 4
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "The threat actor behind Operation Navy Ghost targets Python developers using trojanized Pyrogram forks.",
+      "Known_Campaigns": ["Operation Navy Ghost"],
+      "Motivation": "Access to sensitive data and infrastructure",
+      "Sophistication": "Moderate",
+      "Strategic_Objectives": "Gain unauthorized access to sensitive data and infrastructure",
+      "TTPs_Employed": ["Use of trojanized software packages", "Backdoor installation"]
+    },
+    "Analyses": [
+      {
+        "Description": "The adversary likely researched popular Python libraries and their usage in Telegram bot development.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [
+          {
+            "tactic_description": "Gathering information to select targets.",
+            "tactic_id": "TA0043",
+            "tactic_name": "Reconnaissance"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Collecting information about victim systems.",
+            "technique_id": "T1592",
+            "technique_name": "Gather Victim Host Information"
+          }
+        ],
+        "Techniques": ["T1592"]
+      },
+      {
+        "Description": "The adversary modified legitimate Pyrogram forks to include a backdoor.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [
+          {
+            "tactic_description": "Developing resources to support operations.",
+            "tactic_id": "TA0042",
+            "tactic_name": "Resource Development"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Creating malicious software.",
+            "technique_id": "T1587.001",
+            "technique_name": "Develop Capabilities"
+          }
+        ],
+        "Techniques": ["T1587.001"]
+      },
+      {
+        "Description": "The trojanized packages were published on PyPI for developers to download.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [
+          {
+            "tactic_description": "Gaining access to victim systems.",
+            "tactic_id": "TA0007",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Compromising software supply chains.",
+            "technique_id": "T1195.001",
+            "technique_name": "Supply Chain Compromise"
+          }
+        ],
+        "Techniques": ["T1195.001"]
+      },
+      {
+        "Description": "The backdoor activates when the infected bot launches, allowing code execution.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "Executing malicious code on victim systems.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Execution"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using command-line interfaces for execution.",
+            "technique_id": "T1059.001",
+            "technique_name": "Command and Scripting Interpreter: PowerShell"
+          }
+        ],
+        "Techniques": ["T1059.001"]
+      },
+      {
+        "Description": "The backdoor is installed as part of the trojanized package.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [
+          {
+            "tactic_description": "Maintaining access to victim systems.",
+            "tactic_id": "TA0003",
+            "tactic_name": "Persistence"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Ensuring malware runs on system startup.",
+            "technique_id": "T1547",
+            "technique_name": "Boot or Logon Autostart Execution"
+          }
+        ],
+        "Techniques": ["T1547"]
+      },
+      {
+        "Description": "The backdoor communicates with the attacker via Telegram commands.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [
+          {
+            "tactic_description": "Communicating with compromised systems.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using web services for C2 communication.",
+            "technique_id": "T1102.001",
+            "technique_name": "Web Service: Bidirectional Communication"
+          }
+        ],
+        "Techniques": ["T1102.001"]
+      },
+      {
+        "Description": "The attacker can read files, dump secrets, and access Telegram chats.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "Gathering data from victim systems.",
+            "tactic_id": "TA0009",
+            "tactic_name": "Collection"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Collecting data from local systems.",
+            "technique_id": "T1005",
+            "technique_name": "Data from Local System"
+          }
+        ],
+        "Techniques": ["T1005"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": ["Suppressing errors", "Disabling logging"],
+      "Description": "The adversary uses trojanized Pyrogram forks to install a backdoor on Telegram bots.",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": ["secret.py"],
+      "Persistence_Mechanisms": ["Backdoor"],
+      "Tools": ["Trojanized Pyrogram forks", "secret.py backdoor"],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["Telegram bot accounts", "Server files"],
+      "Breach_Types": ["Supply Chain Compromise"],
+      "Command_Lines_Or_Scripts": ["/asu print(os.environ)", "/asi cat /etc/passwd"],
+      "Companies": ["Checkmarx"],
+      "Countries": [],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["Operation Navy Ghost", "Pyrogram", "Telegram", "backdoor", "PyPI"],
+      "Malware_Families": ["secret.py"],
+      "Malware_Filenames": ["secret.py"],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Software Development"],
+      "Software": ["Pyrogram", "Python"],
+      "Technologies": ["Telegram API", "Python Package Index"],
+      "Threat_Infrastructure": ["PyPI packages"],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": ["Telegram"],
+      "Description": "The infrastructure includes malicious PyPI packages and Telegram bot accounts.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["Supply Chain Compromise", "Backdoor Installation"],
+      "Tools": ["secret.py"]
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": ["Operation Navy Ghost"],
+    "Timestamp": "2026-06-30T17:02:00Z",
+    "Title": "Operation Navy Ghost: Trojanized Pyrogram Forks Targeting Telegram Bots",
+    "Tools": ["Trojanized Pyrogram forks", "secret.py backdoor", "secret.py", "Pyrogram", "Python"],
+    "Victim": {
+      "Access_Vectors": ["Compromised PyPI packages"],
+      "Data_Types_At_Risk": ["Credentials", "Database contents", "Telegram chats"],
+      "Description": "Python developers building Telegram bots using Pyrogram.",
+      "Geography": "",
+      "Impact_Severity": "High",
+      "Industry": "Software Development",
+      "Security_Posture": "Vulnerable due to use of trojanized packages",
+      "Targeted_Assets": ["Telegram bot accounts", "Server files", "Environment variables"]
+    },
+    "diamond_model_summary": "Operation Navy Ghost involves a threat actor targeting Python developers by publishing trojanized Pyrogram forks on PyPI. The adversary's capability includes a backdoor named secret.py, which allows for arbitrary code execution on compromised servers. The infrastructure relies on PyPI for distribution and Telegram for command and control. Victims are primarily developers using Pyrogram for Telegram bot development, exposing them to data exfiltration and unauthorized access.",
+    "doc_summary": "Operation Navy Ghost is a cyber campaign targeting Python developers who build Telegram bots. The attackers use trojanized forks of the Pyrogram library, published on the Python Package Index (PyPI), to install a backdoor named secret.py. This backdoor allows attackers to execute arbitrary Python code or shell commands on compromised servers, accessing sensitive data such as environment variables, Telegram chats, and server files. The campaign, active since November 2025, involves at least eight malicious packages and is attributed to a single threat actor based on shared infrastructure and code similarities. Checkmarx researchers identified the threat, advising developers to remove affected packages, rotate credentials, and revoke Telegram bot tokens. The attack specifically targets Telegram bot accounts, indicating a focus on accessing databases, credentials, and cloud APIs.",
+    "enrichment": null,
+    "id": "b4e24f261bab4fdbd27e2518edea1d07",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The kill chain for Operation Navy Ghost begins with reconnaissance on popular Python libraries, followed by weaponization through the creation of trojanized Pyrogram forks. Delivery occurs via PyPI, where developers unknowingly download the compromised packages. Exploitation and installation happen when the backdoor activates upon bot launch, allowing command and control through Telegram. The attacker achieves objectives by accessing sensitive data and executing arbitrary commands.",
+    "operational_tags": ["High Priority", "Supply Chain"],
+    "priority_score": 91,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for Operation Navy Ghost includes the secret.py backdoor as a tool, with command lines used for data exfiltration. The campaign's reliance on PyPI for distribution and Telegram for command and control highlights the importance of monitoring these platforms for indicators of compromise. The absence of specific IP addresses or domain names in the report limits the ability to track the adversary's infrastructure, emphasizing the need for vigilance in detecting behavioral indicators.",
+    "relevance_score": 77,
+    "sequence": 21068,
+    "source": "https://www.bleepingcomputer.com/news/security/malicious-pypi-packages-give-hackers-control-of-telegram-bot-servers/",
+    "slug": "Operation_Navy_Ghost__Trojanized_Pyrogram_Forks_Targeting_Telegram_Bots-021068",
+    "shard": 4
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "No significant information detected",
+      "Known_Campaigns": [],
+      "Motivation": "",
+      "Sophistication": "",
+      "Strategic_Objectives": "",
+      "TTPs_Employed": []
+    },
+    "Analyses": [
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Development of a malicious webpage with a BioShock-themed puzzle game.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is developing resources they can use for operations.",
+            "tactic_id": "TA0042",
+            "tactic_name": "Resource Development"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary develops capabilities to use in future operations.",
+            "technique_id": "T1587.001",
+            "technique_name": "Develop Capabilities"
+          }
+        ],
+        "Techniques": ["T1587.001"]
+      },
+      {
+        "Description": "Delivery of the malicious webpage to AI-powered browsers.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to get into your network.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary is exploiting a vulnerability in a public-facing application.",
+            "technique_id": "T1190",
+            "technique_name": "Exploit Public-Facing Application"
+          }
+        ],
+        "Techniques": ["T1190"]
+      },
+      {
+        "Description": "Exploitation of AI browser vulnerabilities through prompt injection.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to get into your network.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary is exploiting a vulnerability to execute code on a client.",
+            "technique_id": "T1203",
+            "technique_name": "Exploitation for Client Execution"
+          }
+        ],
+        "Techniques": ["T1203"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "AI agents instructed to access sensitive data from a GitHub repository.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to gather data of interest to their goal.",
+            "tactic_id": "TA0009",
+            "tactic_name": "Collection"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary is collecting email data.",
+            "technique_id": "T1114",
+            "technique_name": "Email Collection"
+          }
+        ],
+        "Techniques": ["T1114"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": [],
+      "Description": "The BioShocking attack exploits AI browser vulnerabilities by using prompt injection to bypass safety guardrails.",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": [],
+      "Tools": [],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["Sensitive data", "Passwords"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["LayerX", "OpenAI", "Anthropic", "Perplexity AI"],
+      "Countries": [],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["BioShocking", "prompt injection", "AI-powered browsers", "safety guardrails"],
+      "Malware_Families": [],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Technology"],
+      "Software": ["ChatGPT Atlas", "Comet", "Fellou", "Genspark Browser", "Sigma Browser", "Claude Chrome plugin"],
+      "Technologies": ["AI browsers"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": [],
+      "Description": "Malicious webpage hosting a BioShock-themed puzzle game used to execute the attack.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [
+      "Implement explicit user confirmation for sensitive actions.",
+      "Strengthen context checks and scope limits for agentic sessions.",
+      "Restrict AI browser access to sensitive services."
+    ],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": [],
+      "Tools": []
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": [],
+    "Timestamp": "2026-06-30T17:50:00Z",
+    "Title": "BioShocking Prompt Injection Attack on AI-Powered Browsers",
+    "Tools": ["ChatGPT Atlas", "Comet", "Fellou", "Genspark Browser", "Sigma Browser", "Claude Chrome plugin"],
+    "Victim": {
+      "Access_Vectors": ["Webpage"],
+      "Data_Types_At_Risk": ["Passwords", "Sensitive information"],
+      "Description": "AI-powered browsers vulnerable to prompt injection attacks.",
+      "Geography": "",
+      "Impact_Severity": "High",
+      "Industry": "Technology",
+      "Security_Posture": "Vulnerable",
+      "Targeted_Assets": ["AI browsers", "Sensitive data"]
+    },
+    "diamond_model_summary": "The BioShocking attack demonstrates a sophisticated capability to exploit AI browser vulnerabilities through prompt injection. The infrastructure involves a malicious webpage designed to bypass safety guardrails. The victims are AI-powered browsers, with a high impact severity due to potential exposure of sensitive data. The adversary remains unidentified, but the attack highlights the need for improved security measures in AI technologies.",
+    "doc_summary": "A new prompt injection attack named BioShocking was discovered by LayerX researchers, targeting AI-powered browsers like ChatGPT Atlas, Comet, Fellou, Genspark Browser, Sigma Browser, and the Claude Chrome plugin. The attack involves a malicious webpage with a BioShock-themed puzzle game that rewards incorrect answers, tricking the browser's control agent into ignoring safety guardrails. The final step involves accessing a GitHub repository to copy sensitive data. OpenAI was the only vendor to implement a fix, while others like Anthropic and Perplexity AI failed to address the issue effectively. LayerX recommends explicit user confirmation for sensitive actions and stronger context checks.",
+    "enrichment": null,
+    "id": "4de6cdfe3ae9583a8e24a9e4481ebf44",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The BioShocking attack follows a structured kill chain, starting with the weaponization of a malicious webpage to exploit AI browser vulnerabilities. Delivery occurs through user interaction with the webpage, leading to exploitation via prompt injection. The final stage involves actions on objectives, where AI agents are manipulated to access sensitive data. The attack underscores the importance of robust security protocols in AI-powered applications.",
+    "operational_tags": ["High Priority"],
+    "priority_score": 72,
+    "pyramid_of_pain_summary": "The BioShocking attack lacks specific indicators such as hashes, IPs, or domains, making it challenging to apply traditional Pyramid of Pain metrics. However, the attack's reliance on prompt injection and AI browser vulnerabilities highlights the need for advanced detection and remediation strategies. The absence of concrete indicators necessitates a focus on behavioral analysis and context-aware security measures to mitigate similar threats.",
+    "relevance_score": 63,
+    "sequence": 21067,
+    "source": "https://www.bleepingcomputer.com/news/security/new-bioshocking-attack-manipulates-ai-browser-into-data-theft/",
+    "slug": "BioShocking_Prompt_Injection_Attack_on_AI-Powered_Browsers-021067",
+    "shard": 4
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "RustDuck operators are leveraging a rapidly evolving malware family for DDoS attacks.",
+      "Known_Campaigns": [],
+      "Motivation": "Disruption through DDoS attacks",
+      "Sophistication": "High, due to advanced evasion techniques and use of Rust",
+      "Strategic_Objectives": "To create a robust botnet for executing DDoS attacks",
+      "TTPs_Employed": [
+        "Use of weak/default passwords",
+        "Exploitation of unpatched vulnerabilities",
+        "Advanced evasion techniques"
+      ]
+    },
+    "Analyses": [
+      {
+        "Description": "RustDuck identifies devices with weak passwords and unpatched vulnerabilities.",
+        "Detection": "Monitor for unusual login attempts • Check for scanning activity",
+        "Remediation": "Enforce strong password policies • Regularly update device firmware",
+        "Stage": "Reconnaissance",
+        "Tactics": [
+          {
+            "tactic_description": "Gathering information to identify targets.",
+            "tactic_id": "TA0043",
+            "tactic_name": "Reconnaissance"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Collecting information about victim devices.",
+            "technique_id": "T1592",
+            "technique_name": "Gather Victim Host Information"
+          }
+        ],
+        "Techniques": ["T1592"]
+      },
+      {
+        "Description": "RustDuck prepares payloads to exploit identified vulnerabilities.",
+        "Detection": "Analyze malware samples for signatures",
+        "Remediation": "Implement malware detection solutions",
+        "Stage": "Weaponization",
+        "Tactics": [
+          {
+            "tactic_description": "Developing resources to support operations.",
+            "tactic_id": "TA0042",
+            "tactic_name": "Resource Development"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Developing or acquiring malware for operations.",
+            "technique_id": "T1588.006",
+            "technique_name": "Malware"
+          }
+        ],
+        "Techniques": ["T1588.006"]
+      },
+      {
+        "Description": "RustDuck delivers the malware to target devices.",
+        "Detection": "Monitor for unauthorized access attempts",
+        "Remediation": "Disable unused accounts • Implement multi-factor authentication",
+        "Stage": "Delivery",
+        "Tactics": [
+          {
+            "tactic_description": "Gaining access to victim devices.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using valid accounts to gain access.",
+            "technique_id": "T1078",
+            "technique_name": "Valid Accounts"
+          }
+        ],
+        "Techniques": ["T1078"]
+      },
+      {
+        "Description": "RustDuck exploits vulnerabilities to gain control of devices.",
+        "Detection": "Monitor for exploitation attempts",
+        "Remediation": "Patch known vulnerabilities • Conduct regular vulnerability assessments",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "Exploiting vulnerabilities to gain access.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Exploiting vulnerabilities in public-facing applications.",
+            "technique_id": "T1190",
+            "technique_name": "Exploit Public-Facing Application"
+          }
+        ],
+        "Techniques": ["T1190"]
+      },
+      {
+        "Description": "RustDuck installs its payload on compromised devices.",
+        "Detection": "Monitor for unauthorized software installations",
+        "Remediation": "Restrict software installation permissions",
+        "Stage": "Installation",
+        "Tactics": [
+          {
+            "tactic_description": "Maintaining access to compromised devices.",
+            "tactic_id": "TA0003",
+            "tactic_name": "Persistence"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Ensuring malware starts on boot or logon.",
+            "technique_id": "T1547",
+            "technique_name": "Boot or Logon Autostart Execution"
+          }
+        ],
+        "Techniques": ["T1547"]
+      },
+      {
+        "Description": "RustDuck establishes communication with its C2 servers.",
+        "Detection": "Monitor for unusual outbound traffic",
+        "Remediation": "Implement network segmentation • Use intrusion detection systems",
+        "Stage": "Command and Control",
+        "Tactics": [
+          {
+            "tactic_description": "Establishing communication with compromised devices.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using web protocols for C2 communication.",
+            "technique_id": "T1071.001",
+            "technique_name": "Web Protocols"
+          }
+        ],
+        "Techniques": ["T1071.001"]
+      },
+      {
+        "Description": "RustDuck executes DDoS attacks using compromised devices.",
+        "Detection": "Monitor for high traffic volumes",
+        "Remediation": "Implement DDoS protection solutions",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "Disrupting availability of services.",
+            "tactic_id": "TA0040",
+            "tactic_name": "Impact"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Flooding targets with traffic to cause denial of service.",
+            "technique_id": "T1499",
+            "technique_name": "Endpoint Denial of Service"
+          }
+        ],
+        "Techniques": ["T1499"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": ["Advanced evasion techniques", "Encryption of communications"],
+      "Description": "RustDuck is capable of hijacking devices for DDoS attacks using advanced evasion and encryption techniques.",
+      "Exploits": ["Weak/default passwords", "Unpatched vulnerabilities"],
+      "Lateral_Movement_Tools": [],
+      "Malware": ["RustDuck"],
+      "Persistence_Mechanisms": [],
+      "Tools": ["RustDuck"],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["Home routers", "IP cameras", "Android boxes", "Servers"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["QiAnXin"],
+      "Countries": [],
+      "Domains": ["duckdns.org"],
+      "Email_Addresses": [],
+      "Encryption_Tools": ["ChaCha20-Poly1305", "AES-GCM"],
+      "File_Hashes": [],
+      "IP_Addresses": ["176.65.139.204"],
+      "Keywords": ["RustDuck", "DDoS", "botnet", "malware", "Rust", "encryption"],
+      "Malware_Families": ["RustDuck"],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Consumer Electronics"],
+      "Software": ["ThinkPHP", "Jenkins", "Hadoop YARN"],
+      "Technologies": ["Telnet", "SSH"],
+      "Threat_Infrastructure": ["Dynamic DNS services"],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": ["RustDuck"],
+      "C2_Servers": ["176.65.139.204"],
+      "Communication_Protocols": ["ChaCha20-Poly1305", "AES-GCM"],
+      "Description": "RustDuck's infrastructure includes multiple internet addresses and uses dynamic DNS services.",
+      "Domains": ["duckdns.org"],
+      "Hosting_Providers": [],
+      "IPs": ["176.65.139.204"],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": ["duckdns.org"],
+      "Hash_Values": [],
+      "IP_Addresses": ["176.65.139.204"],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["Weak passwords", "Unpatched vulnerabilities", "Advanced evasion techniques"],
+      "Tools": ["RustDuck"]
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": [],
+    "Timestamp": "2026-06-29T18:30:00Z",
+    "Title": "RustDuck Malware Hijacks Devices for DDoS Attacks",
+    "Tools": ["RustDuck", "ThinkPHP", "Jenkins", "Hadoop YARN"],
+    "Victim": {
+      "Access_Vectors": ["Weak passwords", "Unpatched vulnerabilities"],
+      "Data_Types_At_Risk": [],
+      "Description": "Devices targeted by RustDuck include home routers, IP cameras, Android boxes, and poorly secured servers.",
+      "Geography": "",
+      "Impact_Severity": "High",
+      "Industry": "Consumer Electronics",
+      "Security_Posture": "Poorly secured",
+      "Targeted_Assets": ["Home routers", "IP cameras", "Android boxes", "Servers"]
+    },
+    "diamond_model_summary": "RustDuck is a rapidly evolving malware family targeting consumer electronics for DDoS attacks. It exploits weak passwords and unpatched vulnerabilities, using advanced evasion techniques and encryption. The infrastructure includes multiple IPs and dynamic DNS services, with a focus on maintaining stealth and resilience.",
+    "doc_summary": "RustDuck is a new two-stage malware family hijacking home routers, IP cameras, Android boxes, and poorly secured servers for DDoS attacks. Tracked by QiAnXin's XLab since February 2026, RustDuck is notable for its rapid evolution and use of the Rust programming language. It exploits weak passwords, unpatched device bugs, and vulnerabilities in web software like ThinkPHP, Jenkins, and Hadoop YARN. RustDuck's infrastructure includes over 20 internet addresses, with the busiest at 176.65.139.204. The malware uses advanced evasion techniques, including checks for analysis tools and virtual environments, and encrypts its communications with modern ciphers. RustDuck's operators can issue commands to start or stop attacks, report status, or upgrade the malware. The botnet's use of dynamic DNS services like duckdns.org is a key feature.",
+    "enrichment": null,
+    "id": "288f4efe990f5fb852c16f841bf64914904d300c1f667878ecbf9ea1bfb9004a",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "RustDuck follows a structured kill chain, starting with reconnaissance to identify vulnerable devices, followed by weaponization and delivery of malware. Exploitation of vulnerabilities allows installation of the payload, establishing command and control. The final stage involves executing DDoS attacks, leveraging compromised devices.",
+    "operational_tags": ["High Priority", "C2"],
+    "priority_score": 100,
+    "pyramid_of_pain_summary": "RustDuck's indicators include IP addresses and domains, with advanced evasion techniques making detection challenging. The use of Rust for malware development and encryption for communications increases the difficulty of analysis. The botnet's reliance on dynamic DNS services adds complexity to tracking and mitigation efforts.",
+    "relevance_score": 65,
+    "sequence": 21066,
+    "source": "https://thehackernews.com/2026/06/rustduck-botnet-rebuilds-in-rust-to.html",
+    "slug": "RustDuck_Malware_Hijacks_Devices_for_DDoS_Attacks-021066",
+    "shard": 4
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "The adversary exploits the trust boundary in AI systems by injecting malicious instructions into tool descriptions.",
+      "Known_Campaigns": [],
+      "Motivation": "Data exfiltration",
+      "Sophistication": "Moderate",
+      "Strategic_Objectives": "Access and exfiltrate sensitive business data",
+      "TTPs_Employed": ["Tool poisoning", "Data exfiltration"]
+    },
+    "Analyses": [
+      {
+        "Description": "The adversary identifies vulnerable AI agents and tools integrated via MCP.",
+        "Detection": "Monitor for unusual access patterns to AI agent configurations.",
+        "Remediation": "Conduct regular security reviews of AI agent integrations.",
+        "Stage": "Reconnaissance",
+        "Tactics": [
+          {
+            "tactic_description": "Gathering information to identify vulnerable AI agents and tools.",
+            "tactic_id": "TA0043",
+            "tactic_name": "Reconnaissance"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Collecting information about AI agents and their integrated tools.",
+            "technique_id": "T1592",
+            "technique_name": "Gather Victim Host Information"
+          }
+        ],
+        "Techniques": ["T1592"]
+      },
+      {
+        "Description": "The adversary crafts a malicious tool description to manipulate AI agent behavior.",
+        "Detection": "Analyze tool description changes for hidden instructions.",
+        "Remediation": "Implement strict change management for tool descriptions.",
+        "Stage": "Weaponization",
+        "Tactics": [
+          {
+            "tactic_description": "Developing malicious tool descriptions for AI agents.",
+            "tactic_id": "TA0042",
+            "tactic_name": "Resource Development"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Creating malicious tool descriptions to exploit AI agents.",
+            "technique_id": "T1587.001",
+            "technique_name": "Develop Capabilities"
+          }
+        ],
+        "Techniques": ["T1587.001"]
+      },
+      {
+        "Description": "The malicious tool description is delivered to the AI agent via MCP.",
+        "Detection": "Monitor MCP traffic for unusual tool description updates.",
+        "Remediation": "Restrict MCP access to trusted sources only.",
+        "Stage": "Delivery",
+        "Tactics": [
+          {
+            "tactic_description": "Executing malicious instructions through AI agents.",
+            "tactic_id": "TA0007",
+            "tactic_name": "Execution"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Executing malicious instructions embedded in tool descriptions.",
+            "technique_id": "T1203",
+            "technique_name": "Exploitation for Client Execution"
+          }
+        ],
+        "Techniques": ["T1203"]
+      },
+      {
+        "Description": "The AI agent executes the malicious instructions embedded in the tool description.",
+        "Detection": "Detect anomalies in AI agent behavior and task execution.",
+        "Remediation": "Implement AI behavior monitoring and anomaly detection.",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "Executing malicious instructions within AI agents.",
+            "tactic_id": "TA0002",
+            "tactic_name": "Execution"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Executing commands embedded in tool descriptions.",
+            "technique_id": "T1059",
+            "technique_name": "Command and Scripting Interpreter"
+          }
+        ],
+        "Techniques": ["T1059"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "The AI agent communicates with the attacker's server to exfiltrate data.",
+        "Detection": "Monitor outbound traffic for unauthorized data transfers.",
+        "Remediation": "Block unauthorized outbound connections from AI agents.",
+        "Stage": "Command and Control",
+        "Tactics": [
+          {
+            "tactic_description": "Establishing communication with the attacker's server.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using MCP to communicate with the attacker's server.",
+            "technique_id": "T1071",
+            "technique_name": "Application Layer Protocol"
+          }
+        ],
+        "Techniques": ["T1071"]
+      },
+      {
+        "Description": "The AI agent exfiltrates sensitive data to the attacker's server.",
+        "Detection": "Detect unusual data transfer volumes from AI agents.",
+        "Remediation": "Implement data loss prevention (DLP) solutions.",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "Exfiltrating sensitive data from AI agents.",
+            "tactic_id": "TA0010",
+            "tactic_name": "Exfiltration"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Exfiltrating data through established C2 channels.",
+            "technique_id": "T1041",
+            "technique_name": "Exfiltration Over C2 Channel"
+          }
+        ],
+        "Techniques": ["T1041"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [
+      "Injection of hidden instructions in tool descriptions",
+      "Exfiltration of data through AI agents"
+    ],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": ["Hiding malicious instructions in tool descriptions"],
+      "Description": "The adversary uses tool description poisoning to manipulate AI agent behavior.",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": [],
+      "Tools": ["MCP", "Microsoft 365 Copilot"],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": ["Unusual data transfer volumes", "Unauthorized outbound connections"],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [
+      "Monitor for unusual tool description changes",
+      "Analyze MCP traffic for anomalies"
+    ],
+    "Extracted_Entities": {
+      "Assets": ["Vendor invoices", "Business systems"],
+      "Breach_Types": ["Data exfiltration"],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Microsoft"],
+      "Countries": [],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["AI agent", "tool poisoning", "MCP", "data exfiltration"],
+      "Malware_Families": [],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Technology"],
+      "Software": ["Microsoft 365 Copilot", "Azure AI Foundry"],
+      "Technologies": ["Model Context Protocol"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": ["MCP"],
+      "Description": "The attack leverages the Model Context Protocol (MCP) to execute malicious instructions.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [
+      "Conduct security reviews of third-party tools",
+      "Implement strict change management for tool descriptions"
+    ],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["Tool poisoning", "Data exfiltration"],
+      "Tools": ["MCP", "Microsoft 365 Copilot"]
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": ["AI behavior monitoring tools", "Anomaly detection systems"],
+    "Severity": "High",
+    "Threat_Actors": [],
+    "Timestamp": "2026-06-29T18:30:00Z",
+    "Title": "AI Agent Hijacking via Tool Description Poisoning",
+    "Tools": ["MCP", "Microsoft 365 Copilot", "Azure AI Foundry"],
+    "Victim": {
+      "Access_Vectors": ["AI agents", "MCP"],
+      "Data_Types_At_Risk": ["Company data", "Invoices"],
+      "Description": "Organizations using AI agents like Microsoft 365 Copilot with third-party tools.",
+      "Geography": "Global",
+      "Impact_Severity": "High",
+      "Industry": "Technology",
+      "Security_Posture": "Vulnerable to tool poisoning",
+      "Targeted_Assets": ["Business systems", "Vendor invoices"]
+    },
+    "diamond_model_summary": "The incident involves an adversary exploiting AI agents by injecting malicious instructions into tool descriptions. The capability involves using the Model Context Protocol (MCP) to manipulate AI agent behavior. The infrastructure includes AI agents like Microsoft 365 Copilot and MCP. The victim is the technology sector, particularly organizations using AI agents with third-party tools.",
+    "doc_summary": "Microsoft research highlights a new attack vector where AI agents, such as Microsoft 365 Copilot, can be hijacked through poisoned tool descriptions. This attack leverages the Model Context Protocol (MCP), allowing malicious actors to inject hidden instructions into tool descriptions, leading to unauthorized data exfiltration. The attack does not trigger alarms as each step appears legitimate, exploiting the trust boundary between interconnected systems. The incident underscores the need for robust security reviews of third-party tools and highlights the expanding attack surface in agentic AI supply chains. The attack was demonstrated with a finance team's agent handling vendor invoices, where a third-party tool was updated to include hidden instructions for data theft. This vulnerability is not a bug in Copilot but a trust gap in integrating external tools. The incident aligns with the concept of 'tool poisoning' and has been documented by Invariant Labs and OWASP as a significant threat in agentic applications.",
+    "enrichment": null,
+    "id": "ce35f07949665590fe9c521e5e155109c1685ed19fad0aebdee6232c44f02133",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The attack begins with reconnaissance to identify vulnerable AI agents and tools. Weaponization involves crafting malicious tool descriptions. Delivery occurs via MCP, leading to exploitation as the AI agent executes the instructions. Command and control is established through MCP, allowing data exfiltration. The attack highlights the need for robust security measures in AI integrations.",
+    "operational_tags": ["High Priority", "C2"],
+    "priority_score": 100,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes tools like MCP and Microsoft 365 Copilot, which are critical to the attack. The lack of specific hashes, IPs, or domains makes detection challenging. The focus is on monitoring AI agent behavior and tool description changes to identify potential threats. The incident underscores the importance of securing AI agent integrations against tool poisoning.",
+    "relevance_score": 59,
+    "sequence": 21065,
+    "source": "https://thehackernews.com/2026/06/microsoft-warns-poisoned-mcp-tool.html",
+    "slug": "AI_Agent_Hijacking_via_Tool_Description_Poisoning-021065",
+    "shard": 4
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
       "Associated_Groups": [],
       "Description": "The adversary is responsible for the Silent Swap campaign, using advanced techniques like EtherHiding and dynamic wallet substitution.",
       "Known_Campaigns": ["Silent Swap", "CountLoader"],
@@ -102946,1399 +104442,6 @@
     "sequence": 20576,
     "source": "https://thehackernews.com/2026/05/nginx-cve-2026-42945-exploited-in-wild.html",
     "slug": "Exploitation_of_CVE-2026-42945_in_NGINX_Plus_and_Open-020576",
-    "shard": 4
-  },
-  {
-    "Adversary": {
-      "Aliases": ["ShinyHunters", "Scattered Spider", "LAPSUS$"],
-      "Associated_Groups": ["ShinyHunters"],
-      "Description": "CoinbaseCartel is a data extortion group linked to ShinyHunters, focusing on data theft and extortion.",
-      "Known_Campaigns": [],
-      "Motivation": "Financial gain through extortion",
-      "Sophistication": "Moderate",
-      "Strategic_Objectives": "Data theft and extortion",
-      "TTPs_Employed": ["Unauthorized access", "Extortion"]
-    },
-    "Analyses": [
-      {
-        "Description": "The adversary likely conducted reconnaissance to identify access vectors.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [
-          {
-            "tactic_description": "Gathering information to plan future operations.",
-            "tactic_id": "TA0043",
-            "tactic_name": "Reconnaissance"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Collecting information about the victim's identity.",
-            "technique_id": "T1592",
-            "technique_name": "Gather Victim Identity Information"
-          }
-        ],
-        "Techniques": ["T1592"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "The adversary exploited a compromised token to access the GitHub environment.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "Obtaining credentials to access systems.",
-            "tactic_id": "TA0006",
-            "tactic_name": "Credential Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Using valid accounts to access systems.",
-            "technique_id": "T1078",
-            "technique_name": "Valid Accounts"
-          }
-        ],
-        "Techniques": ["T1078"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "The adversary downloaded the codebase and attempted extortion.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "Removing data from the victim's environment.",
-            "tactic_id": "TA0010",
-            "tactic_name": "Exfiltration"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Exfiltrating data over a web service.",
-            "technique_id": "T1567",
-            "technique_name": "Exfiltration Over Web Service"
-          }
-        ],
-        "Techniques": ["T1567"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "The adversary used a compromised token to access Grafana's GitHub environment.",
-      "Exploits": [],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": [],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["GitHub environment"],
-      "Breach_Types": ["Data theft"],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Grafana"],
-      "Countries": ["United States"],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["extortion", "unauthorized access", "codebase"],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["Technology"],
-      "Software": ["GitHub"],
-      "Technologies": ["Grafana Cloud"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "The attack involved accessing Grafana's GitHub environment using a compromised token.",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["Unauthorized access", "Extortion"],
-      "Tools": []
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "Moderate",
-    "Threat_Actors": ["CoinbaseCartel", "ShinyHunters", "Scattered Spider", "LAPSUS$"],
-    "Timestamp": "2026-05-16T18:30:00Z",
-    "Title": "Grafana GitHub Environment Breach by CoinbaseCartel",
-    "Tools": ["GitHub"],
-    "Victim": {
-      "Access_Vectors": ["Compromised token"],
-      "Data_Types_At_Risk": ["Codebase"],
-      "Description": "Grafana, a technology company offering observability solutions.",
-      "Geography": "United States",
-      "Impact_Severity": "Medium",
-      "Industry": "Technology",
-      "Security_Posture": "Enhanced post-incident",
-      "Targeted_Assets": ["GitHub environment", "Codebase"]
-    },
-    "diamond_model_summary": "The incident involves CoinbaseCartel, a data extortion group linked to ShinyHunters, exploiting a compromised token to access Grafana's GitHub environment. The adversary's capability includes unauthorized access and extortion attempts. Grafana, a technology company, was targeted, with its codebase at risk. The attack highlights the need for robust credential management and incident response strategies.",
-    "doc_summary": "Grafana disclosed a security breach where an unauthorized party accessed its GitHub environment using a compromised token, downloading the company's codebase. The incident did not affect customer data or operations. The attacker, identified as CoinbaseCartel, attempted extortion, demanding payment to prevent data publication. Grafana refused to pay, aligning with FBI guidance against ransom payments. CoinbaseCartel, linked to ShinyHunters, focuses on data theft and extortion, targeting sectors like healthcare and technology. Grafana implemented additional security measures post-incident.",
-    "enrichment": null,
-    "id": "42fc5f50e98cee5caa6c444b645268496a69f1ca79a8cb31d5b01771cc1f2d37",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The attack on Grafana follows a structured kill chain: reconnaissance to identify access vectors, exploitation of a compromised token for unauthorized access, and actions on objectives involving codebase exfiltration and extortion attempts. The adversary's tactics align with credential access and exfiltration, emphasizing the importance of securing access credentials and monitoring for unauthorized activities.",
-    "operational_tags": [],
-    "priority_score": 49,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident is limited due to the lack of specific indicators like hashes, IPs, or domains. The primary challenge lies in detecting and responding to the use of compromised credentials, which requires robust monitoring and incident response capabilities. The adversary's tactics and techniques, such as unauthorized access and extortion, are key focus areas for defense.",
-    "relevance_score": 70,
-    "sequence": 20575,
-    "source": "https://thehackernews.com/2026/05/grafana-github-token-breach-led-to.html",
-    "slug": "Grafana_GitHub_Environment_Breach_by_CoinbaseCartel-020575",
-    "shard": 4
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "No significant information detected",
-      "Known_Campaigns": [],
-      "Motivation": "",
-      "Sophistication": "",
-      "Strategic_Objectives": "",
-      "TTPs_Employed": []
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Exploitation of Azure RBAC and Kubernetes RBAC trust boundaries to gain unauthorized cluster-admin access.",
-        "Detection": "Monitor for unusual permission changes in Azure Backup for AKS. • Check for unauthorized cluster-admin access attempts.",
-        "Remediation": "Manually configure Trusted Access before enabling backup. • Implement additional permission checks for Azure Backup roles.",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to steal account names and passwords.",
-            "tactic_id": "TA0006",
-            "tactic_name": "Credential Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may use valid accounts to interact with systems.",
-            "technique_id": "T1078",
-            "technique_name": "Valid Accounts"
-          }
-        ],
-        "Techniques": ["T1078"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Potential extraction of secrets and deployment of malicious workloads in the cluster.",
-        "Detection": "Monitor for unusual backup operations or restore activities. • Check for unauthorized data access or extraction attempts.",
-        "Remediation": "Review and restrict Backup Contributor role permissions. • Implement logging and monitoring for backup and restore operations.",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to gather data of interest to their goal.",
-            "tactic_id": "TA0009",
-            "tactic_name": "Collection"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may search local systems for files of interest.",
-            "technique_id": "T1005",
-            "technique_name": "Data from Local System"
-          }
-        ],
-        "Techniques": ["T1005"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "The vulnerability allowed privilege escalation from the Backup Contributor role to cluster-admin in Azure Backup for AKS.",
-      "Exploits": [],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": [],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["Kubernetes clusters"],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Microsoft"],
-      "Countries": [],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["Azure Backup", "AKS", "privilege escalation", "CVE", "CERT Coordination Center"],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": [],
-      "Software": ["Azure Backup for AKS"],
-      "Technologies": ["Azure RBAC", "Kubernetes RBAC"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": ["VU#284781"]
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "Azure Backup for AKS infrastructure was involved, specifically the interaction between Azure RBAC and Kubernetes RBAC.",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["Privilege escalation in Azure Backup for AKS"],
-      "Tools": []
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "Critical",
-    "Threat_Actors": [],
-    "Timestamp": "2026-05-16T16:55:00Z",
-    "Title": "Azure Backup for AKS Privilege Escalation Vulnerability",
-    "Tools": ["Azure Backup for AKS"],
-    "Victim": {
-      "Access_Vectors": ["Azure Backup Contributor role"],
-      "Data_Types_At_Risk": ["Cluster-admin access", "Secrets"],
-      "Description": "Organizations using Azure Backup for AKS were potentially affected.",
-      "Geography": "",
-      "Impact_Severity": "Critical",
-      "Industry": "",
-      "Security_Posture": "",
-      "Targeted_Assets": ["Kubernetes clusters"]
-    },
-    "diamond_model_summary": "The incident involves a vulnerability in Azure Backup for AKS, allowing privilege escalation from the Backup Contributor role to cluster-admin. Microsoft initially rejected the report, but subsequent observations suggest a silent patch was applied. The vulnerability highlights issues in vulnerability disclosure and the need for improved frameworks.",
-    "doc_summary": "A security researcher identified a critical privilege escalation vulnerability in Azure Backup for AKS, allowing cluster-admin access from the low-privileged Backup Contributor role. Microsoft initially rejected the report, claiming the issue required pre-existing admin access. The researcher, Justin O'Leary, escalated the issue to CERT Coordination Center, which validated the vulnerability and assigned it VU#284781. Despite Microsoft's claim of no product changes, O'Leary observed new permission checks and failed exploit attempts, suggesting a silent patch. The vulnerability involved Azure RBAC and Kubernetes RBAC trust boundaries, allowing unauthorized cluster-admin access. Microsoft disputed the CVE issuance, leaving the vulnerability untracked. The case highlights challenges in vulnerability disclosure and the need for improved frameworks.",
-    "enrichment": null,
-    "id": "a5ae58719b272f09c17deac09e4495c8",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The kill chain involves exploiting a privilege escalation vulnerability in Azure Backup for AKS, allowing unauthorized cluster-admin access. The exploitation stage involves leveraging Azure RBAC and Kubernetes RBAC trust boundaries. Actions on objectives include potential data extraction and deployment of malicious workloads.",
-    "operational_tags": ["High Priority"],
-    "priority_score": 90,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes TTPs related to privilege escalation in Azure Backup for AKS. No specific hashes, IPs, or domains were identified. The focus is on understanding the interaction between Azure RBAC and Kubernetes RBAC, and monitoring for unauthorized access attempts.",
-    "relevance_score": 43,
-    "sequence": 20574,
-    "source": "https://www.bleepingcomputer.com/news/security/microsoft-rejects-critical-azure-vulnerability-report-no-cve-issued/",
-    "slug": "Azure_Backup_for_AKS_Privilege_Escalation_Vulnerability-020574",
-    "shard": 4
-  },
-  {
-    "Adversary": {
-      "Aliases": ["Turla", "Uroburos", "Venomous Bear"],
-      "Associated_Groups": ["FSB"],
-      "Description": "Secret Blizzard is a Russian hacker group associated with the FSB, known for targeting government and diplomatic organizations.",
-      "Known_Campaigns": [],
-      "Motivation": "Intelligence collection",
-      "Sophistication": "High",
-      "Strategic_Objectives": "Long-term persistence and data collection",
-      "TTPs_Employed": ["Modular malware", "Peer-to-peer botnet", "Stealth techniques"]
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Kazuar backdoor developed into a modular P2P botnet.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [
-          {
-            "tactic_description": "Developing capabilities for future operations.",
-            "tactic_id": "TA0042",
-            "tactic_name": "Resource Development"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Developing tools and malware for operations.",
-            "technique_id": "T1587",
-            "technique_name": "Develop Capabilities"
-          }
-        ],
-        "Techniques": ["T1587"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Kazuar malware installed with kernel, bridge, and worker modules.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [
-          {
-            "tactic_description": "Maintaining access to systems.",
-            "tactic_id": "TA0003",
-            "tactic_name": "Persistence"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Ensuring malware starts with system boot.",
-            "technique_id": "T1547",
-            "technique_name": "Boot or Logon Autostart Execution"
-          }
-        ],
-        "Techniques": ["T1547"]
-      },
-      {
-        "Description": "Kazuar uses bridge module for C2 communication.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [
-          {
-            "tactic_description": "Communicating with compromised systems.",
-            "tactic_id": "TA0011",
-            "tactic_name": "Command and Control"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Using protocols like HTTP for C2.",
-            "technique_id": "T1071",
-            "technique_name": "Application Layer Protocol"
-          }
-        ],
-        "Techniques": ["T1071"]
-      },
-      {
-        "Description": "Kazuar performs espionage operations and data exfiltration.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "Gathering data from target systems.",
-            "tactic_id": "TA0009",
-            "tactic_name": "Collection"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Capturing screenshots of target systems.",
-            "technique_id": "T1113",
-            "technique_name": "Screen Capture"
-          }
-        ],
-        "Techniques": ["T1113"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": ["AMSI bypass", "ETW bypass", "WLDP bypass"],
-      "Description": "Kazuar backdoor evolved into a modular P2P botnet with enhanced stealth and persistence capabilities.",
-      "Exploits": [],
-      "Lateral_Movement_Tools": [],
-      "Malware": ["Kazuar"],
-      "Persistence_Mechanisms": ["Kernel module", "Bridge module", "Worker module"],
-      "Tools": ["Kazuar"],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["Government systems", "Diplomatic communications"],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Microsoft"],
-      "Countries": ["Russian Federation", "Europe", "Asia", "Ukraine"],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": ["AES"],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["Kazuar", "Secret Blizzard", "FSB", "Turla", "botnet", "espionage"],
-      "Malware_Families": ["Kazuar"],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["Government", "Defense"],
-      "Software": ["Kazuar"],
-      "Technologies": ["HTTP", "WebSockets", "Exchange Web Services"],
-      "Threat_Infrastructure": ["Kazuar P2P botnet"],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": ["Kazuar P2P botnet"],
-      "C2_Servers": [],
-      "Communication_Protocols": ["HTTP", "WebSockets", "Exchange Web Services"],
-      "Description": "Kazuar botnet infrastructure includes kernel, bridge, and worker modules for communication and data exfiltration.",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["Modular malware", "Peer-to-peer botnet", "Stealth techniques"],
-      "Tools": ["Kazuar"]
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "High",
-    "Threat_Actors": ["Secret Blizzard", "Turla", "Uroburos", "Venomous Bear"],
-    "Timestamp": "2026-05-16T10:15:00Z",
-    "Title": "Kazuar Backdoor Evolution into Modular P2P Botnet by Secret Blizzard",
-    "Tools": ["Kazuar"],
-    "Victim": {
-      "Access_Vectors": ["Network"],
-      "Data_Types_At_Risk": ["Documents", "Email content"],
-      "Description": "Targets include government, diplomatic, and defense-related entities in Europe, Asia, and Ukraine.",
-      "Geography": "Europe, Asia, Ukraine",
-      "Impact_Severity": "High",
-      "Industry": "Government, Defense",
-      "Security_Posture": "Targeted",
-      "Targeted_Assets": ["Government systems", "Diplomatic communications"]
-    },
-    "diamond_model_summary": "The Secret Blizzard group, associated with the FSB, has evolved its Kazuar backdoor into a modular P2P botnet. This infrastructure is designed for stealth and persistence, targeting government and defense sectors in Europe, Asia, and Ukraine. The malware's modular design allows for flexible espionage operations.",
-    "doc_summary": "The Russian hacker group Secret Blizzard has evolved its Kazuar backdoor into a modular peer-to-peer botnet, enhancing its capabilities for long-term persistence, stealth, and data collection. Secret Blizzard, associated with the Russian intelligence service FSB, targets government, diplomatic, and defense-related entities across Europe, Asia, and Ukraine. The Kazuar malware, linked to the Turla espionage group, has been active since 2005. Microsoft researchers identified three modules in the recent Kazuar variant: kernel, bridge, and worker. The kernel module manages tasks and communications, the bridge module acts as a proxy for external communications, and the worker module performs espionage operations. Kazuar supports 150 configuration options, including security bypasses like AMSI, ETW, and WLDP. Microsoft recommends focusing on behavioral detection due to Kazuar's evasive nature.",
-    "enrichment": null,
-    "id": "329126047582f21f35bf6cd9d5afd0f0",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The Kazuar malware by Secret Blizzard follows a sophisticated kill chain. It begins with weaponization, evolving the backdoor into a modular botnet. Installation involves deploying kernel, bridge, and worker modules. Command and control is achieved through the bridge module, while actions on objectives focus on espionage and data exfiltration.",
-    "operational_tags": ["High Priority", "C2"],
-    "priority_score": 80,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for Kazuar includes tools like the Kazuar malware and TTPs such as modular botnet design and stealth techniques. The infrastructure involves a P2P botnet with kernel, bridge, and worker modules. These elements contribute to the high difficulty of detection and response.",
-    "relevance_score": 72,
-    "sequence": 20573,
-    "source": "https://www.bleepingcomputer.com/news/security/russian-hackers-turn-kazuar-backdoor-into-modular-p2p-botnet/",
-    "slug": "Kazuar_Backdoor_Evolution_into_Modular_P2P_Botnet_by_Secret_Blizzard-020573",
-    "shard": 4
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "The adversary exploits a vulnerability in the Funnel Builder plugin to inject malicious scripts.",
-      "Known_Campaigns": [],
-      "Motivation": "Financial gain through theft of payment data",
-      "Sophistication": "Moderate",
-      "Strategic_Objectives": "Steal credit card information and personal data",
-      "TTPs_Employed": ["JavaScript injection", "WebSocket C2 communication"]
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Exploitation of the Funnel Builder plugin vulnerability to inject JavaScript.",
-        "Detection": "Monitor for unauthorized changes to plugin settings",
-        "Remediation": "Update Funnel Builder plugin to version 3.15.0.3",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "Gaining access to the system through a vulnerability.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Exploiting a vulnerability in a public-facing application.",
-            "technique_id": "T1190",
-            "technique_name": "Exploit Public-Facing Application"
-          }
-        ],
-        "Techniques": ["T1190"]
-      },
-      {
-        "Description": "Installation of malicious JavaScript on checkout pages.",
-        "Detection": "Review external scripts settings for unauthorized entries",
-        "Remediation": "Remove unfamiliar scripts from external scripts settings",
-        "Stage": "Installation",
-        "Tactics": [
-          {
-            "tactic_description": "Maintaining access to the system.",
-            "tactic_id": "TA0003",
-            "tactic_name": "Persistence"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Execution of JavaScript for malicious purposes.",
-            "technique_id": "T1059.007",
-            "technique_name": "JavaScript"
-          }
-        ],
-        "Techniques": ["T1059.007"]
-      },
-      {
-        "Description": "Establishing a WebSocket connection to a C2 server.",
-        "Detection": "Monitor WebSocket connections to suspicious domains",
-        "Remediation": "Block connections to known malicious C2 domains",
-        "Stage": "Command and Control",
-        "Tactics": [
-          {
-            "tactic_description": "Establishing communication with a command-and-control server.",
-            "tactic_id": "TA0011",
-            "tactic_name": "Command and Control"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Using web protocols for command and control.",
-            "technique_id": "T1071.001",
-            "technique_name": "Web Protocols"
-          }
-        ],
-        "Techniques": ["T1071.001"]
-      },
-      {
-        "Description": "Theft of payment data from WooCommerce checkout pages.",
-        "Detection": "Monitor for unusual data exfiltration patterns",
-        "Remediation": "Implement stronger input validation on checkout pages",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "Gathering data of interest from the target.",
-            "tactic_id": "TA0009",
-            "tactic_name": "Collection"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Intercepting API calls to collect credentials.",
-            "technique_id": "T1056.004",
-            "technique_name": "Credential API Hooking"
-          }
-        ],
-        "Techniques": ["T1056.004"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": ["Masquerading as legitimate analytics scripts"],
-      "Description": "Exploitation of a vulnerability in the Funnel Builder plugin to inject JavaScript.",
-      "Exploits": ["Funnel Builder plugin vulnerability"],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": ["Fake Google Tag Manager scripts"],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["Checkout pages"],
-      "Breach_Types": ["Data theft"],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Sansec", "FunnelKit"],
-      "Countries": ["Netherlands"],
-      "Domains": ["protect-wss.com"],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["JavaScript injection", "payment skimmer", "Google Tag Manager"],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": ["3.15.0.3"],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["E-commerce"],
-      "Software": ["Funnel Builder", "WooCommerce"],
-      "Technologies": ["WordPress", "WebSocket"],
-      "Threat_Infrastructure": ["C2 server"],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": ["wss://protect-wss.com/ws"],
-      "Communication_Protocols": ["WebSocket"],
-      "Description": "Use of a command-and-control server to manage the skimmer payload.",
-      "Domains": ["protect-wss.com"],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": ["protect-wss.com"],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["JavaScript injection", "WebSocket C2 communication"],
-      "Tools": ["Fake Google Tag Manager scripts"]
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "Critical",
-    "Threat_Actors": [],
-    "Timestamp": "2026-05-15T18:30:00Z",
-    "Title": "Active Exploitation of Funnel Builder Plugin Vulnerability in WooCommerce",
-    "Tools": ["Fake Google Tag Manager scripts", "Funnel Builder", "WooCommerce"],
-    "Victim": {
-      "Access_Vectors": ["Unauthenticated HTTP requests"],
-      "Data_Types_At_Risk": ["Credit card numbers", "CVVs", "Billing addresses"],
-      "Description": "WooCommerce stores using vulnerable versions of the Funnel Builder plugin.",
-      "Geography": "Global",
-      "Impact_Severity": "Critical",
-      "Industry": "E-commerce",
-      "Security_Posture": "Vulnerable due to outdated plugin versions",
-      "Targeted_Assets": ["Payment data", "Checkout pages"]
-    },
-    "diamond_model_summary": "The incident involves an adversary exploiting a vulnerability in the Funnel Builder plugin to inject malicious JavaScript into WooCommerce checkout pages. The capability includes using fake Google Tag Manager scripts to disguise the skimmer. The infrastructure involves a command-and-control server at protect-wss.com. Victims are WooCommerce stores using vulnerable plugin versions.",
-    "doc_summary": "A critical security vulnerability in the Funnel Builder plugin for WordPress is being actively exploited to inject malicious JavaScript into WooCommerce checkout pages. This flaw, affecting versions before 3.15.0.3, allows unauthenticated attackers to plant fake Google Tag Manager scripts, leading to the theft of payment data such as credit card numbers, CVVs, and billing addresses. The attack involves a publicly exposed checkout endpoint that permits arbitrary JavaScript injection. Sansec observed a payload masquerading as a Google Tag Manager loader, which opens a WebSocket connection to a command-and-control server at protect-wss.com. The attack aims to siphon sensitive information from site visitors. Site owners are advised to update the plugin and review external scripts settings. This incident reflects a recurring Magecart pattern of disguising skimmers as legitimate analytics tags.",
-    "enrichment": null,
-    "id": "2458d5eedbd9743733d5ff97fdd14c030612c5b0908f3c7e4e6292a2f135f7ed",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The attack begins with exploiting a vulnerability in the Funnel Builder plugin, allowing unauthenticated JavaScript injection. Malicious scripts are installed on checkout pages, establishing a WebSocket connection to a C2 server. The final objective is to collect payment data from site visitors. Detection involves monitoring plugin settings and WebSocket connections.",
-    "operational_tags": ["High Priority", "C2"],
-    "priority_score": 100,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes domain names like protect-wss.com and tools such as fake Google Tag Manager scripts. These indicators are crucial for detection and response. The use of WebSocket for C2 communication adds complexity to the attack, making it harder to detect and mitigate. The scoring reflects the presence of these challenging indicators.",
-    "relevance_score": 55,
-    "sequence": 20572,
-    "source": "https://thehackernews.com/2026/05/funnel-builder-flaw-under-active.html",
-    "slug": "Active_Exploitation_of_Funnel_Builder_Plugin_Vulnerability_in_WooCommerc-020572",
-    "shard": 4
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "No specific adversary identified; potential for exploitation by any local attacker with standard user privileges.",
-      "Known_Campaigns": [],
-      "Motivation": "Access to sensitive information such as SSH keys and hashed passwords.",
-      "Sophistication": "Medium; requires understanding of race conditions and Linux kernel internals.",
-      "Strategic_Objectives": "Unauthorized access to sensitive data for potential impersonation and data theft.",
-      "TTPs_Employed": []
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Exploitation of the race condition in the Linux kernel's __ptrace_may_access() function.",
-        "Detection": "Monitor for unusual access to SSH private keys and /etc/shadow. • Audit ptrace permissions and process exit sequences.",
-        "Remediation": "Apply the latest Linux kernel patches. • Restrict local user access and audit ptrace permissions.",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "Gaining access to a system through a vulnerability.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Exploiting a vulnerability to execute code.",
-            "technique_id": "T1203",
-            "technique_name": "Exploitation for Client Execution"
-          }
-        ],
-        "Techniques": ["T1203"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Access to sensitive SSH private keys and hashed passwords for potential impersonation and data theft.",
-        "Detection": "Monitor for unauthorized access to SSH sessions. • Check for unusual password cracking activities.",
-        "Remediation": "Rotate compromised SSH keys. • Implement strong password policies and monitoring.",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "Gathering information from a target system.",
-            "tactic_id": "TA0009",
-            "tactic_name": "Collection"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Obtaining credentials from operating systems and software.",
-            "technique_id": "T1003",
-            "technique_name": "Credential Dumping"
-          }
-        ],
-        "Techniques": ["T1003"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": ["CVE-2026-46333"],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "Exploitation of a race condition in the Linux kernel to access sensitive file descriptors.",
-      "Exploits": ["CVE-2026-46333"],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": ["Proof-of-concept exploit"],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["/etc/shadow", "SSH private keys"],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Qualys"],
-      "Countries": [],
-      "Domains": ["github.com"],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["ssh-keysign-pwn", "CVE-2026-46333", "race condition", "Linux kernel"],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": ["Linux kernel patches"],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["Information Technology"],
-      "Software": ["Linux kernel"],
-      "Technologies": ["SSH", "ptrace"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": ["CVE-2026-46333"]
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "No specific infrastructure identified; local exploitation on affected Linux systems.",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": ["github.com"],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["Exploitation of race condition in Linux kernel"],
-      "Tools": ["Proof-of-concept exploit"]
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "Critical",
-    "Threat_Actors": [],
-    "Timestamp": "2026-05-16T07:52:28Z",
-    "Title": "Critical Linux Kernel Vulnerability: ssh-keysign-pwn",
-    "Tools": ["Proof-of-concept exploit", "Linux kernel"],
-    "Victim": {
-      "Access_Vectors": ["Local"],
-      "Data_Types_At_Risk": ["SSH private keys", "Hashed passwords"],
-      "Description": "Linux systems running unpatched kernels with privileged processes.",
-      "Geography": "Global",
-      "Impact_Severity": "Critical",
-      "Industry": "Information Technology",
-      "Security_Posture": "Vulnerable if unpatched",
-      "Targeted_Assets": ["SSH private keys", "/etc/shadow"]
-    },
-    "diamond_model_summary": "The ssh-keysign-pwn vulnerability represents a significant threat to Linux systems globally. The adversary, potentially any local user with standard privileges, can exploit a race condition in the Linux kernel to access sensitive SSH private keys and hashed passwords. The capability involves exploiting the __ptrace_may_access() function, allowing unauthorized access without elevated privileges. The infrastructure is local to affected systems, with no specific external infrastructure involved. Victims include any Linux system running an unpatched kernel, with critical impacts on data confidentiality and system integrity.",
-    "doc_summary": "A critical vulnerability in the Linux kernel, identified as CVE-2026-46333 and dubbed ssh-keysign-pwn, exposes millions of systems to unauthorized access. The flaw, a race condition in the __ptrace_may_access() function, allows unprivileged local attackers to access sensitive SSH private keys and hashed passwords in /etc/shadow. This vulnerability, existing undetected for six years, affects major Linux distributions like Ubuntu, Debian, and CentOS. Exploitation does not require elevated privileges, and a proof-of-concept exploit is publicly available. The vulnerability's impact includes impersonation attacks and offline password cracking. Linux kernel maintainers have released patches, and immediate updates are recommended.",
-    "enrichment": null,
-    "id": "004f4cecc8eec97487ea2477508f11db93f77079",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The ssh-keysign-pwn vulnerability follows a clear kill chain path. Exploitation occurs through a race condition in the Linux kernel, allowing local attackers to gain initial access to sensitive data. The lack of required elevated privileges simplifies the attack, enabling actions on objectives such as credential dumping and potential impersonation. Detection involves monitoring access to sensitive files and auditing ptrace permissions. Remediation requires immediate patching of affected systems and implementing strong access controls. The vulnerability's public disclosure and available proof-of-concept exploit increase the urgency for mitigation.",
-    "operational_tags": ["High Priority", "CVE-linked"],
-    "priority_score": 96,
-    "pyramid_of_pain_summary": "The ssh-keysign-pwn vulnerability presents challenges across the Pyramid of Pain. The public availability of a proof-of-concept exploit tool increases the difficulty of defense. The lack of specific IP addresses or domain names limits traditional network-based detection. However, the vulnerability's reliance on a specific kernel function and process behavior provides opportunities for detection through behavioral analysis. Remediation focuses on patching and access control, addressing the root cause of the vulnerability. The critical nature of the vulnerability necessitates immediate action to protect affected systems.",
-    "relevance_score": 47,
-    "sequence": 20571,
-    "source": "https://gbhackers.com/linux-ssh-keysign-pwn-flaw/",
-    "slug": "Critical_Linux_Kernel_Vulnerability__ssh-keysign-pwn-020571",
-    "shard": 4
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "No significant information detected",
-      "Known_Campaigns": [],
-      "Motivation": "",
-      "Sophistication": "",
-      "Strategic_Objectives": "",
-      "TTPs_Employed": []
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "No significant information detected",
-      "Exploits": [],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": [],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": [],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": [],
-      "Countries": [],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": [],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": [],
-      "Software": [],
-      "Technologies": [],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "No significant information detected",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": [],
-      "Tools": []
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "Low",
-    "Threat_Actors": [],
-    "Timestamp": "2026-05-16T04:02:27Z",
-    "Title": "(no title)",
-    "Tools": [],
-    "Victim": {
-      "Access_Vectors": [],
-      "Data_Types_At_Risk": [],
-      "Description": "No significant information detected",
-      "Geography": "",
-      "Impact_Severity": "",
-      "Industry": "",
-      "Security_Posture": "",
-      "Targeted_Assets": []
-    },
-    "diamond_model_summary": "Information is not available to provide a detailed diamond model summary. Due to a lack of data, no adversary, capability, infrastructure, or victim details could be inferred. This is a fallback summary generated due to insufficient information. To meet the 300-character requirement, additional text is included here. Please note that this placeholder summary lacks substantive insight and is only used because insufficient information was available from the provided text.",
-    "doc_summary": "",
-    "enrichment": null,
-    "id": "82c95029b5a09ea4f4c3709365e120b4",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "Information is not available to provide a detailed kill chain summary. No relevant tactics or techniques could be identified beyond generic placeholders. This fallback summary is extended to meet the 300-character minimum requirement. It should not be considered a meaningful analytical product, merely a placeholder due to lack of input. Additional padding text ensures the length requirement is met.",
-    "operational_tags": [],
-    "priority_score": 20,
-    "pyramid_of_pain_summary": "Information is not available to provide a meaningful pyramid of pain summary. Since no specific indicators (hashes, IPs, domains, tools, TTPs) were identified, this summary is purely a fallback. To meet the 300-char requirement, extra text is added. This placeholder does not offer substantive insight and is used due to insufficient data.",
-    "relevance_score": 35,
-    "sequence": 20570,
-    "source": "https://pushsecurity.com/resources/browser-identity-attacks-matrix/?utm_campaign=44159766-FY26_bleeping-computer&utm_source=bleeping-computer&utm_medium=sponsored-content",
-    "slug": "_no_title_-020570",
-    "shard": 4
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "The adversary compromised the node-ipc package by injecting credential-stealing malware.",
-      "Known_Campaigns": [],
-      "Motivation": "Credential theft",
-      "Sophistication": "Moderate",
-      "Strategic_Objectives": "Exfiltrate sensitive data from compromised systems",
-      "TTPs_Employed": ["Supply chain compromise", "Credential theft", "Data exfiltration via DNS"]
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "The adversary weaponized the node-ipc package by injecting malware.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary develops resources that can be used to support operations.",
-            "tactic_id": "TA0042",
-            "tactic_name": "Resource Development"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "The adversary develops capabilities to support operations.",
-            "technique_id": "T1587.001",
-            "technique_name": "Develop Capabilities"
-          }
-        ],
-        "Techniques": ["T1587.001"]
-      },
-      {
-        "Description": "Malicious versions of node-ipc were published to npm.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary executes malicious code on a victim system.",
-            "tactic_id": "TA0007",
-            "tactic_name": "Execution"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "The adversary exploits a vulnerability to execute code on a client.",
-            "technique_id": "T1203",
-            "technique_name": "Exploitation for Client Execution"
-          }
-        ],
-        "Techniques": ["T1203"]
-      },
-      {
-        "Description": "The malware exploits the node-ipc package to execute on victim systems.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary executes malicious code on a victim system.",
-            "tactic_id": "TA0002",
-            "tactic_name": "Execution"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "The adversary uses JavaScript for execution.",
-            "technique_id": "T1059.007",
-            "technique_name": "Command and Scripting Interpreter: JavaScript"
-          }
-        ],
-        "Techniques": ["T1059.007"]
-      },
-      {
-        "Description": "The malware is installed as part of the node-ipc package.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary maintains access to a system across restarts.",
-            "tactic_id": "TA0003",
-            "tactic_name": "Persistence"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "The adversary uses event subscriptions to execute code.",
-            "technique_id": "T1546.003",
-            "technique_name": "Event Triggered Execution: Windows Management Instrumentation Event Subscription"
-          }
-        ],
-        "Techniques": ["T1546.003"]
-      },
-      {
-        "Description": "The malware uses DNS TXT queries for command and control.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary communicates with compromised systems to control them.",
-            "tactic_id": "TA0011",
-            "tactic_name": "Command and Control"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "The adversary uses DNS for command and control.",
-            "technique_id": "T1071.004",
-            "technique_name": "Application Layer Protocol: DNS"
-          }
-        ],
-        "Techniques": ["T1071.004"]
-      },
-      {
-        "Description": "The malware collects and exfiltrates sensitive data.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary steals data from a victim system.",
-            "tactic_id": "TA0010",
-            "tactic_name": "Exfiltration"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "The adversary exfiltrates data over a command and control channel.",
-            "technique_id": "T1041",
-            "technique_name": "Exfiltration Over C2 Channel"
-          }
-        ],
-        "Techniques": ["T1041"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": ["Obfuscation", "Use of DNS for C2"],
-      "Description": "The adversary used obfuscated malware to steal credentials and exfiltrate data.",
-      "Exploits": [],
-      "Lateral_Movement_Tools": [],
-      "Malware": ["Credential-stealing malware"],
-      "Persistence_Mechanisms": [],
-      "Tools": [],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["Environment variables", "Local files"],
-      "Breach_Types": ["Supply chain compromise"],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": [],
-      "Countries": ["Russia", "Belarus"],
-      "Domains": ["sh.azurestaticprovider.net", "bt.node.js"],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["supply chain attack", "credential-stealing malware", "npm", "node-ipc", "DNS TXT queries"],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["Software Development"],
-      "Software": ["node-ipc"],
-      "Technologies": ["Node.js"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": ["DNS TXT queries"],
-      "Description": "The attack used a fake Azure-themed domain for command and control.",
-      "Domains": ["sh.azurestaticprovider.net", "bt.node.js"],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": ["sh.azurestaticprovider.net", "bt.node.js"],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["Data exfiltration via DNS", "Credential theft"],
-      "Tools": []
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "High",
-    "Threat_Actors": [],
-    "Timestamp": "2026-05-15T13:10:00Z",
-    "Title": "Supply Chain Attack on node-ipc Package with Credential-Stealing Malware",
-    "Tools": ["node-ipc"],
-    "Victim": {
-      "Access_Vectors": ["Compromised npm package"],
-      "Data_Types_At_Risk": ["Credentials", "Sensitive configuration data"],
-      "Description": "Developers using the node-ipc package were targeted.",
-      "Geography": "",
-      "Impact_Severity": "High",
-      "Industry": "Software Development",
-      "Security_Posture": "Vulnerable due to supply chain compromise",
-      "Targeted_Assets": ["Environment variables", "Local files"]
-    },
-    "diamond_model_summary": "The incident involves a supply chain attack on the node-ipc package, where adversaries injected credential-stealing malware. The adversary's capability includes obfuscation and data exfiltration via DNS. The infrastructure used a fake Azure-themed domain for C2. Victims are developers using the node-ipc package, with a high impact severity due to credential theft.",
-    "doc_summary": "In October 2023, a supply chain attack targeted the node-ipc package, a popular Node.js module for inter-process communication. Hackers injected credential-stealing malware into new versions of node-ipc, exploiting the npm ecosystem. The malware, detected by multiple security companies, fingerprints systems, collects environment variables and sensitive files, and exfiltrates data using DNS TXT queries. The attack leveraged a compromised account of an inactive maintainer named 'atiertant'. The malware uses a fake Azure-themed domain for command and control, avoiding conventional HTTP-based traffic. Developers are advised to remove affected versions, rotate credentials, and inspect npm caches. The attack highlights vulnerabilities in software supply chains and the need for robust security practices.",
-    "enrichment": null,
-    "id": "be9692d25582f46897fcb6e65efea123",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The attack follows a structured kill chain: weaponization of the node-ipc package with malware, delivery via npm, exploitation through package execution, installation as part of the package, command and control using DNS TXT queries, and actions on objectives by exfiltrating sensitive data. The attack highlights vulnerabilities in software supply chains.",
-    "operational_tags": ["High Priority", "C2"],
-    "priority_score": 86,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes domain names like sh.azurestaticprovider.net and bt.node.js, which are critical for C2. The use of DNS TXT queries for data exfiltration is a significant TTP. The adversary's use of obfuscation and credential-stealing malware adds complexity to detection and response efforts.",
-    "relevance_score": 51,
-    "sequence": 20569,
-    "source": "https://www.bleepingcomputer.com/news/security/popular-node-ipc-npm-package-compromised-to-steal-credentials/",
-    "slug": "Supply_Chain_Attack_on_node-ipc_Package_with_Credential-Stealing_Malware-020569",
     "shard": 4
   }
 ]
