@@ -7,6 +7,7 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { observableTypeToCategory, indicatorValue, normalizeIndicator, mergeIndicators } from './sync-dphish.mjs';
+import { dphishShardForSlug, DPHISH_SHARDS } from './build-dphish.mjs';
 
 function stixIndicator(overrides = {}) {
   return {
@@ -90,4 +91,14 @@ test('mergeIndicators ignores incoming without a stixId', () => {
   const a = normalizeIndicator(stixIndicator({ id: 'indicator--a' }));
   const junk = [{ stixId: null, value: 'x' }];
   assert.equal(mergeIndicators([a], junk).length, 1);
+});
+
+test('body shards are stable and bounded (Workers asset cap guard)', () => {
+  // The worker loader pins the same hard-coded values; together they keep
+  // build and runtime hashes in lockstep. 64 shards replaced 10k+ per-body
+  // files that broke the 20,000 static-asset cap in Dec 2026.
+  assert.equal(DPHISH_SHARDS, 64);
+  assert.equal(dphishShardForSlug('melbetegypt.com-1a2b3c'), 'shard-061');
+  assert.equal(dphishShardForSlug('phish.example.com-4d5e6f'), 'shard-003');
+  assert.equal(dphishShardForSlug('MELBETEGYPT.COM-1A2B3C'), 'shard-061');
 });

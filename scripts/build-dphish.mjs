@@ -6,17 +6,39 @@
  * Reads staging in ./threat-intel-staging/dphish/ (created by
  * `node scripts/sync-dphish.mjs`) and emits:
  *   index.json                     (slim — source meta, counts, slim entries)
- *   indicators/<slug>.json         (one per STIX indicator, full body)
+ *   indicators/shard-NNN.json      (64 hash buckets, each a slug → body map)
+ *
+ * Bodies are SHARDED, not one-file-per-indicator: the dPhish TAXII collection
+ * grew from ~300 to 10k+ indicators in a week, and 10k per-body files alone
+ * blew the Workers Free 20,000 static-asset cap (deploy error 10304). The
+ * shard function MUST stay in sync with `dphishShardForSlug` in
+ * worker/lib/threat-intel-manifest.ts — both use djb2 over the lowercase
+ * slug, mod DPHISH_SHARDS.
  *
  * The manifest is read at runtime by worker/lib/threat-intel-manifest.ts
  * through env.ASSETS — no D1, no KV, no public fetch.
  */
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const ROOT = process.cwd();
 const STAGING = join(ROOT, 'threat-intel-staging', 'dphish');
 const OUT = join(ROOT, 'public', 'data', 'threat-intel', 'dphish');
+
+export const DPHISH_SHARDS = 64;
+
+/**
+ * Deterministic shard name for an indicator slug. Kept identical to
+ * `dphishShardForSlug` in worker/lib/threat-intel-manifest.ts — changing the
+ * hash here without changing the loader makes every body unreadable.
+ */
+export function dphishShardForSlug(slug) {
+  const s = String(slug).toLowerCase();
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return `shard-${(h % DPHISH_SHARDS).toString().padStart(3, '0')}`;
+}
 
 function hashString(s) {
   let h = 5381;
@@ -77,14 +99,21 @@ function main() {
 
   const slim = [];
   const byCategory = {};
+  const shards = new Map();
   let active = 0;
   for (const ind of indicators) {
     const slug = indicatorSlug(ind.value, ind.stixId);
     const body = { ...ind, slug, active: !ind.revoked, sizeBytes: Buffer.byteLength(JSON.stringify(ind), 'utf8') };
-    writeFileSync(join(OUT, 'indicators', `${safeFilename(slug)}.json`), JSON.stringify(body));
+    const shard = dphishShardForSlug(slug);
+    if (!shards.has(shard)) shards.set(shard, {});
+    // Lowercase key: the loader always looks slugs up case-insensitively.
+    shards.get(shard)[slug.toLowerCase()] = body;
     slim.push(toSlim(ind, slug));
     byCategory[ind.category] = (byCategory[ind.category] ?? 0) + 1;
     if (!ind.revoked) active += 1;
+  }
+  for (const [shard, bodies] of shards) {
+    writeFileSync(join(OUT, 'indicators', `${shard}.json`), JSON.stringify(bodies));
   }
 
   const index = {
@@ -105,10 +134,12 @@ function main() {
   };
   writeFileSync(join(OUT, 'index.json'), JSON.stringify(index));
 
-  console.log(`    ✔ index.json (${indicators.length} indicators, ${active} active)`);
+  console.log(`    ✔ index.json (${indicators.length} indicators, ${active} active) + ${shards.size} shard(s)`);
   for (const [cat, n] of Object.entries(byCategory).sort((a, b) => b[1] - a[1])) {
     console.log(`      ${cat.padEnd(10)} ${String(n).padStart(3)}`);
   }
 }
 
-main();
+// Only build when invoked directly — the shard helpers are imported by the
+// parity test, which must not wipe/rebuild the manifest on import.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

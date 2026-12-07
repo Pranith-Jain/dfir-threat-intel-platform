@@ -921,7 +921,10 @@ const tcExploitCache: BodyCache<TcExploitBody> = { map: new Map(), hits: 0, miss
 const tcVictimCache: BodyCache<TcVictimBody> = { map: new Map(), hits: 0, misses: 0 };
 const tcEntityCache: BodyCache<TcEntityBody> = { map: new Map(), hits: 0, misses: 0 };
 const tiActorCache: BodyCache<TiThreaticonActorBody> = { map: new Map(), hits: 0, misses: 0 };
-const dphishBodyCache: BodyCache<DphishIndicatorBody> = { map: new Map(), hits: 0, misses: 0 };
+// Sharded bodies: one fetch per 64-bucket file instead of one per indicator.
+// The map is cached (not individual bodies) so every detail lookup within a
+// bucket after the first is free — LRU of 64 buckets covers the whole feed.
+const dphishShardCache: BodyCache<Record<string, DphishIndicatorBody>> = { map: new Map(), hits: 0, misses: 0 };
 const offseqThreatCache: BodyCache<OffseqThreatBody> = { map: new Map(), hits: 0, misses: 0 };
 let cachedOffseqIndex: OffseqThreatIndex | null = null;
 let cachedOffseqIndexAt: number | null = null;
@@ -1280,16 +1283,35 @@ export async function loadDphishIndex(assets: Fetcher, opts: { forceRefresh?: bo
   return idx;
 }
 
+/**
+ * Number of shards in the dPhish body tree. MUST stay in sync with
+ * DPHISH_SHARDS in scripts/build-dphish.mjs — both use djb2 over the
+ * lowercase slug, mod 64.
+ */
+export const DPHISH_SHARDS = 64;
+
+/** Shard name for a dPhish indicator slug (see scripts/build-dphish.mjs). */
+export function dphishShardForSlug(slug: string): string {
+  const s = slug.toLowerCase();
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return `shard-${(h % DPHISH_SHARDS).toString().padStart(3, '0')}`;
+}
+
 export async function getDphishIndicator(assets: Fetcher, slug: string): Promise<DphishIndicatorBody | null> {
   const key = slug.toLowerCase();
-  const hit = trackHit(dphishBodyCache, key);
-  if (hit) return hit;
-  const body = await fetchJson<DphishIndicatorBody>(
-    assets,
-    `${DATA_PREFIX}/dphish/indicators/${safeFilename(key)}.json`
-  );
-  if (!body) return null;
-  return recordHit(dphishBodyCache, key, body, MAX_BODY_CACHE);
+  const shard = dphishShardForSlug(key);
+  const hit = trackHit(dphishShardCache, shard);
+  const bodies =
+    hit ??
+    (await fetchJson<Record<string, DphishIndicatorBody>>(
+      assets,
+      `${DATA_PREFIX}/dphish/indicators/${shard}.json`
+    ));
+  if (!bodies) return null;
+  const body = bodies[key] ?? null;
+  if (!hit) recordHit(dphishShardCache, shard, bodies, DPHISH_SHARDS);
+  return body;
 }
 
 // ─── OffSeq loaders ────────────────────────────────────────────────────
@@ -2328,7 +2350,7 @@ export function tiCacheStats(): {
   dphish: {
     indexLoaded: boolean;
     indexAgeMs: number | null;
-    bodies: { size: number; hits: number; misses: number };
+    shards: { size: number; hits: number; misses: number };
   };
   offseq: {
     indexLoaded: boolean;
@@ -2409,7 +2431,11 @@ export function tiCacheStats(): {
     dphish: {
       indexLoaded: cachedDphishIndex !== null,
       indexAgeMs: cachedDphishIndexAt ? Date.now() - cachedDphishIndexAt : null,
-      bodies: { size: dphishBodyCache.map.size, hits: dphishBodyCache.hits, misses: dphishBodyCache.misses },
+      shards: {
+        size: dphishShardCache.map.size,
+        hits: dphishShardCache.hits,
+        misses: dphishShardCache.misses,
+      },
     },
     offseq: {
       indexLoaded: cachedOffseqIndex !== null,
@@ -2499,8 +2525,8 @@ export function _resetTiCacheForTests(): void {
   cachedTiMalware = null;
   cachedTiCoverage = null;
   cachedTiMap = null;
-  dphishBodyCache.map.clear();
-  dphishBodyCache.hits = dphishBodyCache.misses = 0;
+  dphishShardCache.map.clear();
+  dphishShardCache.hits = dphishShardCache.misses = 0;
   cachedDphishIndex = null;
   cachedDphishIndexAt = null;
   offseqThreatCache.map.clear();
