@@ -165,7 +165,7 @@ export default function ReconSources(): JSX.Element {
     >
       <PageMeta
         title="Recon Sources — asset discovery, AI honeypots, live intel APIs"
-        description="Integrated catalog of Awesome Asset Discovery (CC0), ArtexPot, AI Honeypot detections, offensive.agency and ScanMalware live APIs, MaxIntel, OSINT.link and more."
+        description="Awesome Asset Discovery (CC0), ArtexPot, AI Honeypot detections, live offensive.agency + ScanMalware APIs, MaxIntel and OSINT.link — integrated."
         section="Threat Intel"
         canonicalPath="/threatintel/recon-sources"
       />
