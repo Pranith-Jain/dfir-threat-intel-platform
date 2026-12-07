@@ -131,7 +131,6 @@ async function main() {
     return;
   }
 
-  const keyLocation = `${SITE_ORIGIN}/${key}.txt`;
   const sitemapPath = process.env.SITEMAP_PATH || join(ROOT, 'public', 'sitemap.xml');
   if (!existsSync(sitemapPath)) {
     console.warn(`IndexNow: sitemap not found at ${sitemapPath} — nothing to submit.`);
@@ -143,31 +142,46 @@ async function main() {
     return;
   }
 
-  // Only submit URLs on our host; crawlers reject cross-host lists (422).
-  const host = new URL(SITE_ORIGIN).host;
-  const sameHost = urls.filter((u) => {
+  // IndexNow requires `host` + `keyLocation` to match the host of every URL
+  // in `urlList`. This site serves several hosts from one worker (apex +
+  // tool subdomains crucible./panopticon./scout.…) — and the key file at
+  // `<host>/<key>.txt` is served on each — so group URLs per host and submit
+  // one (or more, batched) payload per host instead of filtering to one.
+  const byHost = new Map();
+  let invalid = 0;
+  for (const u of urls) {
     try {
-      return new URL(u).host === host;
+      const p = new URL(u);
+      if (p.protocol !== 'http:' && p.protocol !== 'https:') { invalid += 1; continue; }
+      if (!byHost.has(p.host)) byHost.set(p.host, []);
+      byHost.get(p.host).push(u);
     } catch {
-      return false;
+      invalid += 1;
     }
-  });
-  const skipped = urls.length - sameHost.length;
-  if (skipped > 0) console.warn(`IndexNow: skipping ${skipped} off-host URL(s); ${sameHost.length} remain.`);
-  if (sameHost.length === 0) return;
+  }
+  if (invalid > 0) console.warn(`IndexNow: skipping ${invalid} invalid/off-protocol URL(s).`);
+  if (byHost.size === 0) return;
 
-  const batches = chunk(sameHost);
-  console.log(`IndexNow: submitting ${sameHost.length} URL(s) in ${batches.length} batch(es) → ${ENDPOINT}`);
+  const batches = []; // [{ host, keyLocation, urls }]
+  for (const [host, hostUrls] of byHost) {
+    const keyLocation = `https://${host}/${key}.txt`;
+    for (const slice of chunk(hostUrls)) batches.push({ host, keyLocation, urls: slice });
+  }
+
+  const total = urls.length - invalid;
+  console.log(`IndexNow: submitting ${total} URL(s) across ${byHost.size} host(s) in ${batches.length} batch(es) → ${ENDPOINT}`);
+  for (const [host, hostUrls] of byHost) console.log(`  ${host}: ${hostUrls.length}`);
   let failed = 0;
   for (let i = 0; i < batches.length; i++) {
-    const payload = buildIndexNowPayload({ host, key, keyLocation, urlList: batches[i] });
+    const b = batches[i];
+    const payload = buildIndexNowPayload({ host: b.host, key, keyLocation: b.keyLocation, urlList: b.urls });
     try {
       const r = await submitBatch(payload);
-      console.log(`  batch ${i + 1}/${batches.length}: HTTP ${r.status} ${r.ok ? 'OK' : `(${r.body})`}`);
+      console.log(`  batch ${i + 1}/${batches.length} [${b.host}]: HTTP ${r.status} ${r.ok ? 'OK' : `(${r.body})`}`);
       if (!r.ok) failed += 1;
     } catch (e) {
       failed += 1;
-      console.warn(`  batch ${i + 1}/${batches.length}: request failed — ${e instanceof Error ? e.message : e}`);
+      console.warn(`  batch ${i + 1}/${batches.length} [${b.host}]: request failed — ${e instanceof Error ? e.message : e}`);
     }
   }
   if (failed > 0) {
