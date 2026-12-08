@@ -1,0 +1,136 @@
+{
+  "type": "cyber",
+  "date": "2026-12-08",
+  "threatLevel": "",
+  "executiveSummary": "Active intrusion activity targeting Siemens S7 PLCs uses AI-generated Python tooling (snap7/S7comm) for read/write access across water, energy, and manufacturing. Immediate isolation of Internet-exposed PLCs and S7 hardening is required. Security Advisory A critical unauthenticated RCE in CODESYS Control (\"PLC2Shell\") enables takeover of diverse industrial controllers without a password; patching is incomplete on some platforms-restrict online services and segment engineering access. View Article Enterprise identity and email remain high-risk pivot layers: an on-prem Exchange OWA zero-day (CVE-2026-145693) is actively exploited; Azure API Management (Classic) and PingIDM flaws are in KEV with energy-sector targeting reported. View Article Supporting Report Remote access edge exposure is increasing: Ivanti Connect Secure (ICS) VPN vulnerabilities are under active exploitation-patch immediately, rotate secrets, and validate for compromise before/after remediation. Security Advisory Network filtering bypass and embedded auth weaknesses heighten perimeter risk: a Linux Netfilter IPv6 flaw bypasses firewalling via crafted fragments; OpenSSH on musl without PAM allows trivial password-auth bypass on OT-adjacent systems. View Article Security Advisory Software supply-chain pressure is rising: TeamCity auth-bypass attempts enable agent hijack and artifact tampering; HashiCorp CI breach risks signed release integrity (Terraform/Vault). Freeze auto-updates and verify checksums/signatures. View Article Supporting Report Multiple OT/IIoT advisories (Advantech gateways, Baylan smart meters, Eclipse Arrowhead/Ditto, OPC UA Milo) represent direct control-path exposure; prioritize segmentation, auth, and rapid patching. CISA SB26-264 CISA SB26-236 Bottom line: Expect opportunistic probing of Internet-exposed OT/DMZ assets, rapid exploitation of identity/email perimeters, and increased speed from agentic-AI-assisted adversaries. Reduce exposure, patch quickly, and enforce strict IT/OT separation.",
+  "keyFindings": [],
+  "dashboard": {
+    "kpis": [
+      {
+        "value": "HIGH",
+        "label": "Overall OT Threat Level"
+      },
+      {
+        "value": "8+",
+        "label": "Actively Exploited Items"
+      },
+      {
+        "value": "10+",
+        "label": "OT/ICS-Critical CVEs"
+      },
+      {
+        "value": "Water, Energy, Mfg",
+        "label": "Sectors Impacted"
+      },
+      {
+        "value": "Observed",
+        "label": "Agentic-AI Use by Adversaries"
+      },
+      {
+        "value": "0-72 hrs",
+        "label": "Priority Window"
+      }
+    ],
+    "activelyExploited": [],
+    "vendors": [
+      "Siemens S7 (1200/1500/300/400) CODESYS runtimes (Win/Linux/VxWorks/QNX) WAGO OS Linux (routing/PROFIBUS) Advantech EKI gateways Azure API Management (Classic) Ping Identity PingIDM Microsoft Exchange OWA (on-prem SE) Ivanti Connect Secure VPN Linux Netfilter (conntrack IPv6) OpenSSH (musl, no PAM) TeamCity On-Prem HashiCorp Terraform/Vault CI OPC UA Milo (Java) NGINX HTTP/2 Acronis Backup plugins (KEV) Zimbra Collaboration Suite"
+    ],
+    "sectors": [
+      "Water and Wastewater Systems (WWS) Electric Power and Energy (generation, distribution) Critical Manufacturing and Industrial Production Government services and DIB (identity/email pivots) Healthcare (backup, Zimbra/OpenEMR adjacency) Transportation and Rail (rail detection systems)"
+    ]
+  },
+  "topThreats": [
+    {
+      "title": "1) Siemens S7 PLCs - Active AI-assisted attacks",
+      "action": "",
+      "sources": [
+        {
+          "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-231a",
+          "label": "Security Advisory"
+        }
+      ]
+    },
+    {
+      "title": "2) CODESYS Control Unauth RCE (PLC2Shell)",
+      "action": "",
+      "sources": [
+        {
+          "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
+          "label": "View Article"
+        }
+      ]
+    },
+    {
+      "title": "3) Linux Netfilter IPv6 Firewall Bypass",
+      "action": "",
+      "sources": [
+        {
+          "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
+          "label": "View Article"
+        }
+      ]
+    },
+    {
+      "title": "4) Ivanti Connect Secure - Actively Exploited",
+      "action": "",
+      "sources": [
+        {
+          "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-013/",
+          "label": "Security Advisory"
+        }
+      ]
+    },
+    {
+      "title": "5) TeamCity Auth Bypass - Build Agent Hijack",
+      "action": "",
+      "sources": [
+        {
+          "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
+          "label": "View Article"
+        }
+      ]
+    }
+  ],
+  "threatActors": [],
+  "relevance": "Direct OT impact: Siemens S7 AI-assisted attacks and CODESYS PLC unauth RCE allow manipulation of process logic and data paths, risking safety and operations. Edge/DMZ pathways: Linux Netfilter IPv6 and OpenSSH musl issues weaken host/network perimeters frequently present in gateways, firewalls, and OT-adjacent servers. Identity/API pivots: Active APIM/PingIDM and Exchange OWA exploitation can lead to enterprise compromise and lateral movement through vendor access and jump hosts into OT. Supply chain risk: TeamCity hijack attempts and HashiCorp CI breach pressure software assurance for tools used to build, deploy, or administer OT-linked infrastructure. Vendor/IIoT exposure: Advantech gateways, smart meter management, and OPC UA stacks (Milo) continue to reveal remotely exploitable flaws in control-path systems.",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "CODESYS Control unauth RCE (multi-OS runtimes; viz 4.11.0.0+; Linux/QNX fixes pending in 4.24). View Article",
+        "Siemens S7 targeting (AI-generated scripts; snap7). CISA Advisory",
+        "Advantech EKI gateways (edgserver/OPC/firmware auth gaps). CISA SB26-264",
+        "OPC UA Milo library flaws (auth bypass/DoS/cred issues). CISA SB26-222",
+        "WAGO OS Linux routing/PROFIBUS changes (firmware 4.10.0+). CISA ICS Advisory",
+        "Linux Netfilter IPv6 conntrack bypass (multiple fixed branches). View Article",
+        "OpenSSH musl w/o PAM auth bypass (trivial). CERT-FR",
+        "TeamViewer multi-platform unauth RCE chain (CVSS 10). heise online",
+        "NGINX HTTP/2 RCE (PoC known); disable HTTP/2 until patched. CERT-FR",
+        "PHP & Brotli actively exploited on edge stacks (web shells/PoCs). JPCERT PHP JPCERT Brotli"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Initial Access: Exploit Public-Facing Application (T1190), Valid Accounts (T1078); ICS: Remote Services (T0886)",
+      "Execution/Privilege: Web shell deployment (T1505.003), Build agent hijack, PLC logic write via S7comm (ICS: Command Message)",
+      "Persistence: OAuth/app passcodes (Zimbra), Reverse proxy/C2 via GitHub/SharePoint/Ably",
+      "Discovery/Collection: AI-generated scripts for PLC memory access; mailbox enumeration (T1114)",
+      "Defense Evasion: Living-off-the-Land, request smuggling/HTTP/2 evasion, credential caches",
+      "Impact: Inhibit Response Function (ICS), Modify Control Logic (ICS), Data Encrypted for Impact (ransomware adjacencies)"
+    ],
+    "mitreIds": [
+      "T1190",
+      "T1078",
+      "T0886",
+      "T1505.003",
+      "T1114"
+    ]
+  },
+  "outlook72h": "Priority-1: Isolate any Internet-exposed PLCs/HMIs/OT gateways; enforce Siemens S7 protections; deploy ICS IDS signatures for unauthorized writes. Priority-1: Apply Exchange OWA EM/EOMT mitigations and restrict external access; patch Azure APIM/PingIDM and rotate secrets. Priority-1: Patch Ivanti ICS VPN; check for compromise; rotate credentials and reimage if persistence is suspected. Priority-2: Patch/mitigate CODESYS runtimes; harden engineering workstations and restrict programming modes to maintenance windows. Priority-2: Kernel/SSH perimeter hardening (Netfilter IPv6, OpenSSH musl). Validate host exposure in OT DMZs. Priority-2: Validate CI/CD integrity (TeamCity/HashiCorp); pin versions and verify signatures before promoting artifacts.",
+  "relatedCves": [
+    "CVE-2026-145693",
+    "CVE-2026-136858"
+  ]
+}
