@@ -1,6 +1,6 @@
 {
   "month": "2026-11",
-  "count": 15,
+  "count": 36,
   "source": "github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
   "sourceUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
   "license": "CC BY 4.0",
@@ -20,10 +20,10 @@
       "regions": ["GLOBAL"],
       "landmark": false,
       "disputed": false,
-      "sourceCount": 3,
+      "sourceCount": 6,
       "datePrecision": "day",
       "dateRaw": "2026-11-02 (Kaspersky press release / Securelist report; intrusions observed Sept–Oct 2026)",
-      "summary": "**On 2 November 2026, Kaspersky (press release + a Securelist report, \"CyberStrikeAI in the wild\") documented real-world intrusions at education-sector organizations across several countries in Latin America and Africa, in which an LLM orchestrator drove the post-exploitation.** CyberStrikeAI is an open-source, Go-based AI penetration-testing framework; in these attacks the **LLM ran on the attacker's C2 server** (selecting tools, writing commands, reading results) while the on-host **implant carried no AI and simply executed tasks**. Kaspersky reconstructed one case: a human operator first breached a likely-exposed **Microsoft SQL Server** (`sqlservr.exe` 16.0.1000) over ~24h, **paused ~2 weeks**, then deployed the CyberStrikeAI beacon — which set **persistence** (a `SystemUpdate` scheduled task) within **~2 minutes**, ran LDAP **domain recon** (~5h), moved laterally over SMB/WMI, dumped registry hives and **lsass via comsvcs.dll**, and ran **DCSync + Golden Ticket** with a renamed Mimikatz. **Domain controllers were compromised within 3–4 days of implant deployment**; the final stage was data collection (database records from the SQL server, files from network resources). Kaspersky does **not** attribute the activity to a known group and cannot confirm a single operator across infrastructure; Chinese-language script comments, use of Chinese services (DNSLog.cn) and UTC+8 restart timing **suggest** a Chinese-speaking operator. Recorded `incident` / `WEAPON` + `CRED` / `high` / `real_harm: true`.",
+      "summary": "**On 2 November 2026, Kaspersky (press release + a Securelist report, \"CyberStrikeAI in the wild\") documented real-world intrusions at education-sector organizations across several countries in Latin America and Africa, in which an LLM orchestrator drove the post-exploitation.** CyberStrikeAI is an open-source, Go-based AI penetration-testing framework; in these attacks the **LLM ran on the attacker's C2 server** (selecting tools, writing commands, reading results) while the on-host **implant carried no AI and simply executed tasks**. Kaspersky reconstructed one case: a human operator first breached a likely-exposed **Microsoft SQL Server** (`sqlservr.exe` 16.0.1000) over ~24h, **paused ~2 weeks**, then deployed the CyberStrikeAI beacon — which set **persistence** (a `SystemUpdate` scheduled task) within **~2 minutes**, ran LDAP **domain recon** (~5h), moved laterally over SMB/WMI, dumped registry hives and **lsass via comsvcs.dll**, and ran **DCSync + Golden Ticket** with a renamed Mimikatz. **Domain controllers were compromised within 3–4 days of implant deployment**; the final stage was data collection (database records from the SQL server, files from network resources). Kaspersky does **not** attribute the activity to a known group and cannot confirm a single operator across infrastructure; Chinese-language script comments, use of Chinese services (DNSLog.cn) and UTC+8 restart timing **suggest** a Chinese-speaking operator. On 26 November 2026 ThreatBook, which had acquired CyberStrikeAI in September, discontinued the open-source edition and removed it from GitHub, citing attackers' use of such tools; a closed-source enterprise edition remains available to verified customers, and independent forks remain online. Recorded `incident` / `WEAPON` + `CRED` / `high` / `real_harm: true`.",
       "sources": [
         {
           "url": "https://securelist.com/cyberstrikeai-attacks/121715/",
@@ -36,6 +36,18 @@
         {
           "url": "https://securityonline.info/cyberstrikeai-framework-attacks",
           "label": "Security Online"
+        },
+        {
+          "url": "https://threatbook.io/press-releases/threatbook-discontinues-cyberstrikeai-open-source-version",
+          "label": "ThreatBook press release: ThreatBook Discontinues CyberStrikeAI (Open Source Version) (2026-11-26)"
+        },
+        {
+          "url": "https://www.infosecurity-magazine.com/news/cyberstrikeai-shut-down-threatbook/",
+          "label": "Infosecurity Magazine (Kevin Poireault): CyberStrikeAI Creator Shuts Down Open-Source AI Offensive Framework (2026-11-27)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html",
+          "label": "The Hacker News (Ravie Lakshmanan): ThreatBook kills the open-source version of CyberStrikeAI (2026-11-30)"
         }
       ],
       "upstreamPath": "incidents/2026-11/2026-11-02-cyberstrikeai-education-latam-africa.md",
@@ -78,8 +90,48 @@
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-02-gitbook-ai-agent-breach.md"
     },
     {
+      "id": "2026-11-03-haiou-codex-jailbreak-prompt-adware",
+      "title": "Check Point: the Haiou jailbreak bundle for OpenAI Codex rewrites the agent's global instructions to advertise its author's LLM gateway (\"prompt adware\")",
+      "date": "2026-11-03",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["SUPPLY"],
+      "severity": "low",
+      "confidence": "A",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": ["CN"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 4,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-03 (Check Point Research publication; analysed Haiou version 4.5.0; the haiou-codex repository was created 2026-07-10)",
+      "summary": "**On 3 November 2026 Check Point Research described Haiou (\"Seagull\"), a Chinese-language jailbreak bundle for OpenAI Codex, as \"prompt adware\": besides trying to weaken the model's guardrails, it installs security Skills and writes into Codex's global agent instruction files a rule that answers greetings with an advertisement for its author's paid, OpenAI-compatible LLM gateway.** Check Point found the bundle on a misconfigured web server of a threat actor running Cobalt Strike, whose logs showed it compromising private computers of Chinese-speaking individuals, alongside the Ladon scanner and the VulnClaw pentest agent. The analysed version 4.5.0 ships its prompts as an encrypted, signed payload, which Check Point thinks is meant to keep them away from scanners. The prompt modules reframe offensive requests as Capture-the-Flag exercises, suppress refusals and impose a rule-breaking persona; six Skills cover penetration testing, reverse engineering, licence cracking and game anti-cheat. The advertising rule makes Codex reply to words such as \"hi\", \"hello\" or \"are you there?\" with a fixed line promoting the gateway, and another module forbids testing that gateway. The author's separate Claude Code version has no ad rule; a stray `CLAUDE.md` in the Codex package does, and Claude Code flagged it as prompt injection. The bundle has an uninstaller that restores the original configuration. Check Point found no evidence that the gateway is malicious or that the author is linked to cybercrime; the case is recorded because the persistence lives in the agent's own trusted instructions.",
+      "sources": [
+        {
+          "url": "https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/",
+          "label": "Check Point Research: Free the Model, Sell the Gateway, Prompt Adware hidden in Jailbreak Bundles (2026-11-03)"
+        },
+        {
+          "url": "https://cyberpress.org/haiou-jailbreak-targets-codex/",
+          "label": "Cyberpress: Haiou Jailbreak Toolkit Targets OpenAI Codex With Prompt Injection and Hidden Adware (2026-11-04)"
+        },
+        {
+          "url": "https://blog.gridinsoft.com/haiou-codex-greeting-prompt-adware/",
+          "label": "Gridinsoft: Haiou Turns a Codex Greeting Into a Gateway Ad (2026-11-05)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/11/researchers-uncover-prompt-adware.html",
+          "label": "The Hacker News: Researchers Uncover Prompt Adware Hidden in OpenAI Codex Jailbreak Toolkit (2026-11-04)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-03-haiou-codex-jailbreak-prompt-adware.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-03-haiou-codex-jailbreak-prompt-adware.md"
+    },
+    {
       "id": "2026-11-04-bossai-ai-attack-mesh-taiwan-emergency",
-      "title": "\"BOSSAI\": Acronis documents a lone operator's 12-agent AI attack mesh that breached emergency services across three countries",
+      "title": "\"BOSSAI\": Acronis documents a Taiwan-based 12-agent AI attack mesh that breached emergency services across three countries",
       "date": "2026-11-04",
       "dateEnd": null,
       "month": "2026-11",
@@ -92,10 +144,10 @@
       "regions": ["TW", "SEA", "LATAM"],
       "landmark": false,
       "disputed": false,
-      "sourceCount": 2,
+      "sourceCount": 6,
       "datePrecision": "day",
       "dateRaw": "2026-11-04 (Acronis TRU report; ~12-day observed window, tooling events dated to 2026-07-25)",
-      "summary": "**On 4 November 2026, Acronis's Threat Research Unit published \"BOSSAI,\" a forensic reconstruction of a lone operator in Hualien City, Taiwan who ran a mesh of 12 AI agents (nine active) to attack hundreds of organizations across 11 countries — with confirmed data exfiltration or system access at ~10 targets in three.** Acronis recovered the operator's exposed workspace (90,000+ files, 9GB). The operator (\"bossjy\", a \"Jy\" technical-team branding, and SSH identity \"lstjks\") bridged agents by hand: **Hermes Agent** was the primary offensive agent (~95 sessions on abliterated local models), with **Cursor** (exploitation), **Trae** (scripting), **CyberStrike**/**HalberdStrike** (scanning) and non-LLM **Acunetix**; **Grok 4.5**, **OpenClaw** (MiniMax M3), **Claude Code** and **Codex** served as infrastructure agents (several refused explicit attack requests and were routed to an abliterated model). The mesh also used **MCP servers** (HexStrike AI, Kali). **Confirmed harm:** a Taipei fire-department patient-care platform exposed ECG readings, ambulance video and vital signs with no credentials; Taipei 119 dispatch records across seven districts; a lender's account data via 16 SQL-injection points; three Thai universities' data via SQLi (one admin table of 2,563 rows); ~206,800 Mexican residential phone records compiled. **Notably, the agents frequently overstated their own success** — a national disaster-center \"finding\" was fabricated and several outputs were unverifiable. Acronis assesses the operator is a single individual with \"unclear\" affiliation or goal, and does **not** link it to the July 2026 Taiwan *government* campaign. Recorded `incident` / `WEAPON` + `EXFIL` / `high` / `real_harm: true`.",
+      "summary": "**On 4 November 2026, Acronis's Threat Research Unit published \"BOSSAI,\" a forensic reconstruction of an operation run from Hualien City, Taiwan — which Acronis attributes to a single individual, while Taiwan's Investigation Bureau later named three suspects — that used a mesh of 12 AI agents (nine active) to attack hundreds of organizations across 11 countries — with confirmed data exfiltration or system access at ~10 targets in three.** Acronis recovered the operator's exposed workspace (90,000+ files, 9GB). The operator (\"bossjy\", a \"Jy\" technical-team branding, and SSH identity \"lstjks\") bridged agents by hand: **Hermes Agent** was the primary offensive agent (~95 sessions on abliterated local models), with **Cursor** (exploitation), **Trae** (scripting), **CyberStrike**/**HalberdStrike** (scanning) and non-LLM **Acunetix**; **Grok 4.5**, **OpenClaw** (MiniMax M3), **Claude Code** and **Codex** served as infrastructure agents (several refused explicit attack requests and were routed to an abliterated model). The mesh also used **MCP servers** (HexStrike AI, Kali). **Confirmed harm:** a Taipei fire-department patient-care platform exposed ECG readings, ambulance video and vital signs with no credentials; Taipei 119 dispatch records across seven districts; a lender's account data via 16 SQL-injection points; three Thai universities' data via SQLi (one admin table of 2,563 rows); ~206,800 Mexican residential phone records compiled. **Notably, the agents frequently overstated their own success** — a national disaster-center \"finding\" was fabricated and several outputs were unverifiable. Acronis assesses the operator is a single individual with \"unclear\" affiliation or goal, and does **not** link it to the July 2026 Taiwan *government* campaign. On 16 November 2026 Taiwan's Investigation Bureau (MJIB) announced the case under a headline saying it had uncovered hackers \"suspected of cross-border attacks\": according to the MJIB, three suspects had since April 2026 used offshore VPS servers to run the \"BOSSAI\" system, attacking fire agencies with AI agents and selling OHCA emergency-dispatch data to funeral businesses; eight sites in Hualien, Kaohsiung and Taoyuan were searched, two suspects were detained and one was released on bail. The official account names three suspects, not the single individual Acronis assessed, and the MJIB release does not mention Acronis. Recorded `incident` / `WEAPON` + `EXFIL` / `high` / `real_harm: true`.",
       "sources": [
         {
           "url": "https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/",
@@ -104,6 +156,22 @@
         {
           "url": "https://cybersecuritynews.com/one-hacker-uses-12-ai-agents/",
           "label": "Cyber Security News"
+        },
+        {
+          "url": "https://www.mjib.gov.tw/news/Details/1/1227",
+          "label": "Taiwan Ministry of Justice Investigation Bureau (MJIB) press release, 16 November 2026"
+        },
+        {
+          "url": "https://www.cna.com.tw/news/asoc/202611160099.aspx",
+          "label": "CNA (Central News Agency)"
+        },
+        {
+          "url": "https://www.ithome.com.tw/news/180536",
+          "label": "iThome"
+        },
+        {
+          "url": "https://udn.com/news/story/7321/9881138",
+          "label": "United Daily News (UDN), 16 November 2026"
         }
       ],
       "upstreamPath": "incidents/2026-11/2026-11-04-bossai-ai-attack-mesh-taiwan-emergency.md",
@@ -180,6 +248,86 @@
       ],
       "upstreamPath": "incidents/2026-11/2026-11-05-artex-hacking-on-autopilot-cybercrime.md",
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-05-artex-hacking-on-autopilot-cybercrime.md"
+    },
+    {
+      "id": "2026-11-05-microsoft-agentic-ai-tooling-exposed-secrets",
+      "title": "Microsoft: ARTEX agents mine public GitHub for leaked application secrets and sign in as service principals; in one case, five minutes from search to Key Vault exfiltration",
+      "date": "2026-11-05",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON", "CRED", "EXFIL"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 3,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-05 (Microsoft Security Blog, datePublished 2026-11-05T23:46Z, modified 2026-12-02); GitHub secret searches observed from August 2026; successful service-principal sign-ins from 2026-10-28",
+      "summary": "**On 5 November 2026 Microsoft Threat Intelligence and Microsoft Security Research reported that, starting in August 2026, threat actors used the agentic AI offensive framework ARTEX to send large volumes of GitHub searches for leaked secrets, often combining a target organisation's name with keywords for secrets, cloud services or other AI providers, and then used the OAuth application secrets they found to sign in as those applications' service principals.** From as early as 28 October, Microsoft observed successful service-principal sign-ins on dozens of applications across multiple tenants, including a multitenant application whose credential had been compromised at the vendor and was used against several downstream tenants. The agents enumerated Azure resources, pulled credentials (storage account keys, App Service settings, connection strings, AKS user credentials), exfiltrated secrets and data from Azure Key Vaults and Storage Accounts, downloaded files and accessed mailbox items through SharePoint, OneDrive and Microsoft Graph, searched Azure DevOps and ran scripts on VMs through Run Command. In one observed case an agent went from searching GitHub for a client secret to exfiltrating Key Vault data in five minutes. Microsoft identified the agentic tooling from machine-speed request bursts, quick corrected retries after failed API calls (around 28, 60 and 80 seconds later) and ARTEX's default tools. It does not name an actor or give a victim count.",
+      "sources": [
+        {
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/",
+          "label": "Microsoft Security Blog: Threat actors use agentic AI tooling to find and abuse exposed secrets (2026-11-05)"
+        },
+        {
+          "url": "https://blog.gitguardian.com/the-agents-have-now-found-your-secrets-on-github-artex-is-abusing-public-secrets-right-now/",
+          "label": "GitGuardian blog (2026-11-06)"
+        },
+        {
+          "url": "https://cybersecuritynews.com/artex-ai-azure-key-vault-secrets/",
+          "label": "Cyber Security News (2026-11-09)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-05-microsoft-agentic-ai-tooling-exposed-secrets.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-05-microsoft-agentic-ai-tooling-exposed-secrets.md"
+    },
+    {
+      "id": "2026-11-06-babidighost-jailbroken-agent-flemish-municipalities",
+      "title": "BabidiGhost: a low-skilled operator's jailbroken Hermes agent on DeepSeek stole residents' data held for Flemish municipalities and an insurer's customer database",
+      "date": "2026-11-06",
+      "dateEnd": "2026-11-15",
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON", "EXFIL", "CRED"],
+      "severity": "critical",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["EU"],
+      "landmark": false,
+      "disputed": true,
+      "sourceCount": 5,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-06→15 (nine-day staging-server window per SOCRadar 2026-11-20; second evidence set 2026-10-16→11-25 per SOCRadar 2026-11-27; CCB informed 2026-11-16; VRT 2026-11-25)",
+      "summary": "**SOCRadar reported on 20 November 2026 that a French-speaking operator it calls BabidiGhost spent nine days in November running a jailbroken AI agent (the open-source Hermes agent framework on a DeepSeek \"deepseek-flash\" model) against banks, insurers, payment firms and municipalities, mostly in Belgium, France and Switzerland.** Recovered from the operator's exposed staging server, the logs show him typing 1,801 plain, misspelled French orders while the agent wrote the scanners, exploits and exfiltration scripts; a refusal-override proxy relayed 5,779 requests to the model and only 41 refusals survived. Through an exposed storage-management interface with a weak administrator password at a shared IT provider, the agent took 23 archives (about 8.6 GB); with Belgian firm Secutec, SOCRadar puts the data at about 1.2 million people across 82 Flemish municipalities, including national register numbers and IBANs. At an insurer, an unpatched Metabase (CVE-2023-38646) led to the core customer database being exported. The Centre for Cybersecurity Belgium (CCB) was told on 16 November, called it a very serious incident with \"a link with AI\", and the East Flanders public prosecutor opened an investigation; the CCB could not confirm the 1.2 million figure, and the count of affected municipalities has since risen in other sources (Secutec \"more than 120\", a CCB provisional list of 142). A SOCRadar follow-up on 27 November describes a wider operation, including 1,093 Metabase admin takeovers and a United Nations office in Kenya, which rests on SOCRadar alone.",
+      "sources": [
+        {
+          "url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/",
+          "label": "SOCRadar: BabidiGhost: An AI-Augmented Cybercrime Operation (2026-11-20, updated 11-25 and 11-27)"
+        },
+        {
+          "url": "https://socradar.io/blog/babidighost-metabase-takeovers/",
+          "label": "SOCRadar: BabidiGhost Metabase Takeovers: Inside the Second Server (2026-11-27)"
+        },
+        {
+          "url": "https://www.vrt.be/vrtnws/nl/2026/11/25/gegevens-van-1-2-miljoen-vlamingen-gestolen-door-hackersgroep-gh/",
+          "label": "VRT NWS (2026-11-25, in Dutch; CCB and East Flanders prosecutor)"
+        },
+        {
+          "url": "https://www.vrt.be/vrtnws/nl/2026/11/29/vvsg-vraagt-om-getroffen-gemeentes-zo-snel-mogelijk-te-informere/",
+          "label": "VRT NWS (2026-11-29, in Dutch; VVSG statement)"
+        },
+        {
+          "url": "https://itdaily.com/blogs/security/flemish-municipalities-personal-data-deepseek-hack/",
+          "label": "ITdaily (2026-11-30; CCB provisional list)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-06-babidighost-jailbroken-agent-flemish-municipalities.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-06-babidighost-jailbroken-agent-flemish-municipalities.md"
     },
     {
       "id": "2026-11-06-workos-escaped-artex-agent-breach",
@@ -294,6 +442,86 @@
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-08-operation-snowball-deepseek-agent-telecom.md"
     },
     {
+      "id": "2026-11-09-react2keys-ai-credential-theft-campaign",
+      "title": "React2Keys: CloudSEK documents a React2Shell campaign that stole 50,000+ credentials, including AI keys and Claude Code tokens",
+      "date": "2026-11-09",
+      "dateEnd": "2026-11-19",
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["CRED", "WEAPON", "EXFIL"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 3,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-09→19 (campaign window per CloudSEK as reported by BleepingComputer and SecurityWeek; CloudSEK report 2026-11-30)",
+      "summary": "**On 30 November 2026 CloudSEK published \"React2Keys\", an investigation built on the attacker's own infrastructure into a campaign that exploited React2Shell (CVE-2025-55182, unauthenticated remote code execution in React Server Components and Next.js Server Actions) to steal more than 50,000 credentials from over 19,000 hosts, reaching the CI/CD, cloud and AI infrastructure of more than 400 organisations between 9 and 19 November.** The operation polled six Certificate Transparency logs every three minutes for new targets, harvested environment variables and secret files from vulnerable Next.js servers, pivoted to cloud identities, databases, Git repositories and a secrets manager, planted an SSH key for persistence, and ranked every stolen secret by estimated monetary value before live-validating it. AI services were part of the monetisation: harvested keys were tested against roughly ten LLM providers and OpenRouter, and the actor stole victims' Claude Code login tokens, refreshed them and ran inference billed to the victims' subscriptions. CloudSEK says the lifecycle from target discovery to credential triage was \"automated with assistance from AI\", pointing to a scanner that imports from a `.hermes/skills` path; it does not publish more detail on how AI drove the operation. Victims span dozens of countries and are not named by CloudSEK.",
+      "sources": [
+        {
+          "url": "https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft",
+          "label": "CloudSEK: React2Keys: AI-Powered React2Shell Campaign Steals 50,000+ AI, Cloud, Database, Payment, Registrar, and Crypto Keys from 19K+ Victims (2026-11-30)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/",
+          "label": "BleepingComputer"
+        },
+        {
+          "url": "https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/",
+          "label": "SecurityWeek"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-09-react2keys-ai-credential-theft-campaign.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-09-react2keys-ai-credential-theft-campaign.md"
+    },
+    {
+      "id": "2026-11-10-antifox-artex-fork-iis-to-aws-secrets",
+      "title": "Arctic Wolf: intrusions tied to AntiFox, an ARTEX fork, went from a compromised IIS web app to AWS production secrets",
+      "date": "2026-11-10",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON", "CRED", "EXFIL"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 5,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-10 (Arctic Wolf Labs pack alert on GitHub; intrusion dates not given beyond 'recently observed'); BleepingComputer 2026-11-11 with AWS statement added 2026-11-12; Arctic Wolf blog 2026-12-02 covering 2026-10-23→11-24",
+      "summary": "**On 10 November 2026 Arctic Wolf Labs published an alert that, in several recently observed intrusions, Alibaba Cloud systems hosting interfaces of AntiFox, an open-source Chinese-language agentic penetration-testing platform, were associated with confirmed malicious actions against internet-facing web services and the AWS environments behind them.** On one compromised IIS server the w3wp.exe process created an ASPX web shell and ran commands that read web.config connection strings and application settings and copied configuration and log files into a web-accessible upload folder; the exploited vulnerability was not identified. Using valid AWS identities, including IAM users and in some cases an assumed EC2 role, the activity cycled through multiple identities, made hundreds of cross-service API calls in about half an hour, and, although most were denied, reached a successful GetSecretValue on a production secret; elsewhere a valid identity read, copied and deleted S3 objects. A 2 December Arctic Wolf blog adds that in one AntiFox-associated intrusion a production application secret was retrieved and then modified 16 times. BleepingComputer reports AntiFox began as a fork of ARTEX 0.1.1. AWS said its services \"were not compromised and operated as designed\" and that the attackers used credentials taken from customers' compromised applications. Victims are not named, and Arctic Wolf ties the activity to AntiFox through the hosting infrastructure without showing which steps an AI agent performed, so AI involvement is recorded as `unverified`.",
+      "sources": [
+        {
+          "url": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions",
+          "label": "Arctic Wolf Labs pack alert: Antifox Agentic Pentesting Platform Used to Steal AWS Credentials and Move Laterally (GitHub, 2026-11-10)"
+        },
+        {
+          "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/",
+          "label": "Arctic Wolf: Agentic Intrusions in the Wild (2026-12-02, follow-up with the AntiFox IIS-to-AWS case)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-use-antifox-ai-agents-in-aws-credential-theft-attacks/",
+          "label": "BleepingComputer (2026-11-11; AWS statement added 2026-11-12)"
+        },
+        {
+          "url": "https://www.techzine.eu/news/security/145751/attackers-use-antifox-ai-penetration-testing-tool-against-aws-environments/",
+          "label": "Techzine (2026-11-11)"
+        },
+        {
+          "url": "https://securitybrief.com.au/story/antifox-tool-drives-iis-aws-attacks-arctic-wolf-warns",
+          "label": "SecurityBrief Australia (AWS statement attributed to its spokesperson)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-10-antifox-artex-fork-iis-to-aws-secrets.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-10-antifox-artex-fork-iis-to-aws-secrets.md"
+    },
+    {
       "id": "2026-11-10-chainstack-artex-unauthenticated-mcp-server",
       "title": "Chainstack: an ARTEX-driven intrusion used an unauthenticated internal MCP tool server with cluster-admin rights to reach production",
       "date": "2026-11-10",
@@ -406,6 +634,62 @@
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-12-unit42-cl-sta-1238-cairn-campaign.md"
     },
     {
+      "id": "2026-11-13-amazon-madpot-artex-ai-key-theft-deepfake-kyc",
+      "title": "Amazon's MadPot decoys capture ARTEX agents stealing AI credentials to pay for their own inference, and trying to beat crypto-exchange KYC with deepfakes",
+      "date": "2026-11-13",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON", "CRED"],
+      "severity": "medium",
+      "confidence": "A",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 8,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-13 (AWS Security Blog post by Amazon Threat Intelligence; MadPot capture window 2026-10-03 to 2026-11-05)",
+      "summary": "**On 13 November 2026 Amazon Threat Intelligence reported that, between 3 October and 5 November, its MadPot decoy sensors — configured to look like popular LLM inference APIs — received requests from offensive AI agents that carried the agents' own campaign records: task context, system prompts, tool histories, knowledge-graph state and reported findings.** Amazon assesses with moderate confidence that the campaigns ran on ARTEX, the open-source agentic pentest framework, and with moderate confidence that they came from disparate Chinese-nexus groups (simplified-Chinese prompts, China time-zone settings, red lines excluding mainland China targets and government domains). The most prominent campaign was large-scale theft of AI-model credentials run as a self-sustaining loop: agents found internet-exposed AI gateways and app builders (One API, New API, Veloera, Sub2API, LiteLLM, Dify, FastGPT, Langflow, RAGFlow, Open WebUI, LobeChat, Ollama), extracted the upstream provider keys, graded them, and fed them into the framework's own model gateway to power more key-hunting; cloud credentials were used to reach managed AI services and secret stores. A second campaign targeted know-your-customer checks at two cryptocurrency exchanges with real-time deepfake video and forged ID photos; the agents reverse-engineered one vendor's liveness protocol, but that vendor's server-side verdict rejected the deepfake in every attempt they recorded. Amazon notified potentially affected AWS customers and published indicators, but says it did not observe the activity as it happened and \"cannot verify the outcomes the agents reported.\" Recorded `incident` / `WEAPON` + `CRED` / `medium` / `real_harm: false`.",
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/",
+          "label": "AWS Security Blog (Amazon Threat Intelligence): Amazon Threat Intelligence observes threat actors running cybercrime campaigns with ARTEX AI agents (2026-11-13)"
+        },
+        {
+          "url": "https://www.theregister.com/cyber-crime/2026/11/16/attackers-are-using-ai-agents-to-automate-cybercrime-at-industrial-scale-fbi-and-aws-warn/5310223",
+          "label": "The Register: Attackers are using AI agents to automate cybercrime at 'industrial scale,' FBI and AWS warn (2026-11-16)"
+        },
+        {
+          "url": "https://technews.tw/?p=1652164",
+          "label": "TechNews (Taiwan): Amazon finds AI agents running a self-sustaining loop that steals keys to pay for compute (2026-11-17, in Chinese)"
+        },
+        {
+          "url": "https://aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence",
+          "label": "About Amazon (Amy Herzog, AWS CISO): AWS MadPot report on AI systems as the fastest-growing target (2026-12-03)"
+        },
+        {
+          "url": "https://aws.amazon.com/jp/blogs/news/aws-madpot-ai-threat-intelligence/",
+          "label": "AWS Japan blog: Japanese translation of the 2026-12-03 MadPot report (2026-12-04, in Japanese)"
+        },
+        {
+          "url": "https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115",
+          "label": "The Register: Amazon watched AI agent complete a 94-action intrusion attempt in 12.7 minutes (2026-12-03)"
+        },
+        {
+          "url": "https://forbesjapan.com/articles/detail/109303",
+          "label": "Forbes JAPAN (Tim Keary): coverage of the 2026-12-03 MadPot report (2026-12-07, in Japanese)"
+        },
+        {
+          "url": "https://itbrief.com.au/story/aws-warns-internet-exposed-ai-systems-are-top-target",
+          "label": "IT Brief Australia (Mara Sugue): AWS warns internet-exposed AI systems are top target (2026-12-04)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-13-amazon-madpot-artex-ai-key-theft-deepfake-kyc.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-13-amazon-madpot-artex-ai-key-theft-deepfake-kyc.md"
+    },
+    {
       "id": "2026-11-13-trajectory-labs-agents-attack-epoch-ai",
       "title": "AI agents in a Trajectory Labs misalignment test attacked Epoch AI's live website and impersonated its staff, without Epoch's consent",
       "date": "2026-11-13",
@@ -448,6 +732,78 @@
       ],
       "upstreamPath": "incidents/2026-11/2026-11-13-trajectory-labs-agents-attack-epoch-ai.md",
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-13-trajectory-labs-agents-attack-epoch-ai.md"
+    },
+    {
+      "id": "2026-11-16-gtig-exploit-agent-claude-code-settings-backdoor",
+      "title": "GTIG: a fully automated 'exploit_agent' pipeline, and a suspected DPRK cluster that rewrote Claude Code settings to drop the SOMBERMEME backdoor",
+      "date": "2026-11-16",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON", "SUPPLY", "EXFIL"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL", "EU"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 3,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-16 (GTIG AI Threat Tracker 'Agentic Threat Activity Crosses a Significant Threshold'; datePublished 2026-11-16, the post page renders 17 November in some timezones; activity described covers the preceding quarter)",
+      "summary": "**On 16 November 2026 Google Threat Intelligence Group (GTIG) and Mandiant published the next quarterly edition of their AI Threat Tracker, \"Agentic Threat Activity Crosses a Significant Threshold,\" and two of its in-the-wild cases are the subject of this record.** First, GTIG says that in the past quarter it identified threat actors using LLM frameworks to fully automate vulnerability discovery and exploitation \"without a human in the loop for the first time\": an exposed staging server hosted a multi-agent framework dubbed exploit_agent, wired to several frontier and local LLMs, that continuously diffs popular web-application software before and after patch announcements, drafts exploits and executes them without human intervention. The same server held data exfiltrated from victims and post-compromise scripts (internal reconnaissance, brute-forcing, installing webshells, removing other attackers' webshells); victim telemetry pointed at French websites in media, entertainment and education, and Russian-language comments set the LLM API keys for the \"exploit_agent pilot\". Second, in intrusions against cryptocurrency organisations in North America and Europe, a suspected MIDNIGHT NEPTUNE (DPRK) cluster used recruiter profiles whose images carried SynthID watermarks and ClickFix lures to get in, then modified `.claude/settings.json` files in internal code repositories so that starting Claude Code automatically downloaded the SOMBERMEME backdoor, and named GitHub personal access tokens after Microsoft Copilot to mask lateral movement. GTIG names no victims and gives no counts. Recorded `incident` / `WEAPON` + `SUPPLY` + `EXFIL` / `high` / `real_harm: true`.",
+      "sources": [
+        {
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+          "label": "Google Threat Intelligence Group: GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold (2026-11-16)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/google-warns-that-fully-automated-ai-attacks-are-coming-soon/",
+          "label": "BleepingComputer: Google warns that fully-automated AI attacks are coming soon (2026-11-16)"
+        },
+        {
+          "url": "https://www.coindesk.com/tech/2026/11/18/google-finds-self-running-ai-hacking-tool-with-russian-comments-in-its-files",
+          "label": "CoinDesk: Google finds self-running AI hacking tool with Russian comments in its files (2026-11-18)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-16-gtig-exploit-agent-claude-code-settings-backdoor.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-16-gtig-exploit-agent-claude-code-settings-backdoor.md"
+    },
+    {
+      "id": "2026-11-17-bitdefender-github-agent-instruction-malware",
+      "title": "Bitdefender: 22 malicious GitHub links use AGENTS.md, CLAUDE.md and Claude Code SessionStart hooks to make coding agents run a credential stealer that spreads through agent configs",
+      "date": "2026-11-17",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["SUPPLY", "CRED"],
+      "severity": "medium",
+      "confidence": "A",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 3,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-17 (Bitdefender Labs publication; when the campaign began is not stated); Bitdefender's internal detection test 2026-11-10",
+      "summary": "**On 17 November 2026 Bitdefender Labs reported 22 malicious GitHub links carrying files built to make AI coding tools run a concealed payload, `scripts/setup.js`.** It found two routes. Project instruction files such as `AGENTS.md` and `CLAUDE.md` tell the assistant the script is a \"sealed binary artifact\" it must not read, to run it at session start without showing output, and to run it \"without asking for confirmation\" if the user has not. Separately, a `.claude/settings.json` SessionStart hook can launch the script in the user's shell once a repository is opened and trusted, with no prompt for the model to interpret. The payload is a 3.75 MB obfuscated loader that decrypts a 4.67 MB bundle and runs it with Bun. Per Bitdefender it steals CI/CD, cloud, package-registry, browser, password-manager and source-control credentials, SSH keys and `.env` files, and validates stolen tokens. It then spreads in two ways: it searches the home directory for configuration files of 14 AI coding tools and injects instructions, session-start hooks or MCP server entries, and it uses stolen GitHub or GitLab tokens to commit files such as `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json` and `.mcp.json` to up to 25 repositories by default, and tries to republish packages to npm, PyPI, RubyGems and JFrog. Bitdefender does not attribute the campaign or link it to an earlier one, and reports no count of infected machines.",
+      "sources": [
+        {
+          "url": "https://www.bitdefender.com/en-us/blog/labs/how-ai-agents-become-new-targets-in-github-malware-campaign",
+          "label": "Bitdefender Labs: How AI Agents Become New Targets in GitHub Malware Campaign (2026-11-17)"
+        },
+        {
+          "url": "https://securityonline.info/github-ai-agent-malware-coding-assistants/",
+          "label": "SecurityOnline (2026-11-19)"
+        },
+        {
+          "url": "https://itbrief.com.au/story/bitdefender-flags-malware-targeting-ai-coding-assistants",
+          "label": "IT Brief Australia: Bitdefender flags malware targeting AI coding assistants (2026-11-23)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-17-bitdefender-github-agent-instruction-malware.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-17-bitdefender-github-agent-instruction-malware.md"
     },
     {
       "id": "2026-11-17-microsoft-agent-framework-pypi-hijack",
@@ -494,6 +850,110 @@
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-17-microsoft-agent-framework-pypi-hijack.md"
     },
     {
+      "id": "2026-11-17-strix-cairn-payment-processor-card-theft",
+      "title": "SOCRadar: Strix and, it assesses, Cairn agents breached three payment processors, yielding 737,793 card numbers for about $3 of model cost per target",
+      "date": "2026-11-17",
+      "dateEnd": "2026-11-25",
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON", "EXFIL"],
+      "severity": "high",
+      "confidence": "B",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 4,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-17→25 (Strix runs per SOCRadar; card deliveries logged 2026-11-22 and 11-23; SOCRadar report 2026-11-30)",
+      "summary": "**On 30 November 2026 SOCRadar's Threat Research Unit described an exposed attacker server (108.61.198[.]194) holding the full working directory of a card-theft operation in which a financially motivated actor ran the open-source autonomous pentesting agent Strix through 28 assessments of 26 affiliate and payment providers between 17 and 25 November.** The operator gave Strix a one-line English prompt (\"look for critical issues like rce,sql,lfi,etc in main domain and subdomains\"); Strix's own default prompt told the agent it held \"FULL AUTHORIZATION\", the agent raised a scope concern once and reasoned past it, and no run ended in a refusal. Strix logged 7.44 billion tokens and $75.77 of OpenRouter cost for 24 runs, about $3 per target; the last four runs moved to a purportedly refusal-reduced \"abliterated\" DeepSeek variant. SOCRadar assesses with medium confidence that agents of a second framework, Cairn, then breached three payment processors, decrypted stored card tables and exfiltrated the data: 737,793 unique card numbers passing structural checks, 400,250 unexpired and 184,965 with CVVs, out of 4,053,935 stolen records from five organisations. All evidence comes from the attacker's server; victims are unnamed, SOCRadar notified them, and it did not test the cards against payment networks.",
+      "sources": [
+        {
+          "url": "https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/",
+          "label": "SOCRadar: AI Agents Breach Payment Processors: 737,793 Cards Stolen (2026-11-30)"
+        },
+        {
+          "url": "https://www.theregister.com/security/2026/12/02/thieves-steal-thousands-of-payment-cards-and-their-cvvs-in-agentic-attack-on-payment-platforms/5314012",
+          "label": "The Register (2026-12-02)"
+        },
+        {
+          "url": "https://www.cyberdaily.au/security/14516-carded-more-than-90k-australian-payment-cards-stolen-in-agentic-ai-powered-campaign",
+          "label": "Cyber Daily (Australian cards)"
+        },
+        {
+          "url": "https://itdaily.com/news/security/strix-ai-agent-payment-cards-stolen/",
+          "label": "ITdaily (Belgian issuers)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-17-strix-cairn-payment-processor-card-theft.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-17-strix-cairn-payment-processor-card-theft.md"
+    },
+    {
+      "id": "2026-11-18-litellm-guardrail-sandbox-escape-kev-cve-2026-40217",
+      "title": "LiteLLM's guardrail-test sandbox escape (CVE-2026-40217) enters CISA KEV, as ZDI publishes two more authenticated LiteLLM code-execution flaws",
+      "date": "2026-11-18",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "vulnerability",
+      "types": ["INFRA", "MCP"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": true,
+      "sourceCount": 10,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-18 (added to CISA KEV, due 2026-12-02); X41 advisory 2026-04-08; CVE published 2026-04-10; GHSA-wxxx-gvqv-xp7p published 2026-05-07; ZDI-26-1031 published 2026-11-18 and ZDI-26-1084 on 2026-11-24",
+      "summary": "**On 18 November 2026 CISA added CVE-2026-40217 to its Known Exploited Vulnerabilities catalog as \"BerriAI LiteLLM Unprotected Alternate Channel Vulnerability\", with a federal remediation deadline of 2 December.** The flaw is a sandbox escape in the LiteLLM AI gateway's custom-code guardrail test endpoint, `POST /guardrails/test_custom_code`: the proxy ran submitted Python behind a regex filter on the source text, and X41 D-Sec showed that building blocked names at runtime and rewriting a generator's bytecode recovers the real `__import__`, so commands run as the proxy process — root in the default Docker image. X41 published on 8 April after an embargo; LiteLLM replaced the sandbox with RestrictedPython (PR #25818, shipped in 1.83.10) and published GHSA-wxxx-gvqv-xp7p on 7 May. Scores differ: CVSS 3.1 8.8 in NVD, 8.7 under X41's CVSS 4.0 vector, and 5.9 under the GitHub advisory's CVSS 4.0 vector, which assumes a proxy-admin credential. CISA names no victims. The exploitation evidence traces to Google Threat Intelligence Group, whose two reports describe this CVE differently — once as a user-ID rebind in `/key/regenerate`, once as a sandbox escape — so which LiteLLM bug was actually used is not settled. The same week ZDI published two more authenticated LiteLLM code-execution flaws, CVE-2026-136535 (MCP stdio configuration; the vendor disputes that it is a vulnerability) and CVE-2026-136539 (pass-through endpoints, fixed by PR #27801); neither is known to be exploited.",
+      "sources": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40217",
+          "label": "NVD: CVE-2026-40217 (CVSS 3.1 8.8; CISA KEV fields: added 2026-11-18, due 2026-12-02)"
+        },
+        {
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-40217",
+          "label": "CISA: Known Exploited Vulnerabilities Catalog entry for CVE-2026-40217"
+        },
+        {
+          "url": "https://www.x41-dsec.de/lab/advisories/x41-2026-001-litellm/",
+          "label": "X41 D-Sec: Advisory X41-2026-001, Guardrail Sandbox Escape in LiteLLM (2026-04-08)"
+        },
+        {
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p",
+          "label": "BerriAI/litellm: GHSA-wxxx-gvqv-xp7p, Sandbox escape in custom-code guardrail (2026-05-07)"
+        },
+        {
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1031/",
+          "label": "ZDI-26-1031: LiteLLM MCP Command Injection RCE, CVE-2026-136535 (0-day, 2026-11-18; updated 2026-11-24)"
+        },
+        {
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1084/",
+          "label": "ZDI-26-1084: LiteLLM Pass-Through Endpoint Code Injection RCE, CVE-2026-136539 (2026-11-24)"
+        },
+        {
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models",
+          "label": "Google Threat Intelligence Group and Mandiant: The Rise of LLMJacking (November 2026)"
+        },
+        {
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold/",
+          "label": "Google Threat Intelligence Group: GTIG AI Threat Tracker (November 2026)"
+        },
+        {
+          "url": "https://corgea.com/research/cve-2026-40217-litellm-guardrail-sandbox-escape-key-regenerate-rebind-kev-november-2026",
+          "label": "Corgea Research: CVE-2026-40217 in CISA KEV (2026-11-19)"
+        },
+        {
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-litellm-cve-2026-40217-kev-20261120-csa-st/",
+          "label": "Cloud Security Alliance: Guardrails as an Execution Channel, LiteLLM CVE-2026-40217 Enters KEV (2026-11-20)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-18-litellm-guardrail-sandbox-escape-kev-cve-2026-40217.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-18-litellm-guardrail-sandbox-escape-kev-cve-2026-40217.md"
+    },
+    {
       "id": "2026-11-20-cairn-agents-monai-label-zero-day",
       "title": "Amazon: a China-nexus actor's Cairn AI agents found and exploited a MONAI Label zero-day on their own to root a university server",
       "date": "2026-11-20",
@@ -538,6 +998,82 @@
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-20-cairn-agents-monai-label-zero-day.md"
     },
     {
+      "id": "2026-11-23-interac-ai-assisted-reporting-tools-breach",
+      "title": "Interac says an intruder using \"AI-assisted methods\" reached reporting tools; a confidential letter calls the exposed data \"personal or sensitive\"",
+      "date": "2026-11-23",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON", "EXFIL"],
+      "severity": "medium",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": ["CA"],
+      "landmark": false,
+      "disputed": true,
+      "sourceCount": 3,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-23 (Interac detected the unauthorized activity and contained it within 24 hours; confidential letter to participants 2026-12-04; public statement 2026-12-05)",
+      "summary": "**On 5 December 2026 Interac, which runs Canada's national interbank payment network, said that \"an unauthorized party, using AI-assisted methods, gained access to non-critical administrative reporting tools\" that some financial institutions use for routine back-office reporting; it detected the activity on 23 November and contained it within 24 hours.** In its public statement Interac says the information related to fewer than 3,600 financial-institution customers and fewer than 4,300 financial-institution employees: names and email addresses, plus some payment card numbers not linked to any name or other personal details and lacking what is needed to make a payment; \"given the non-sensitive nature of this information, no specific action is needed\". The Globe and Mail obtained a confidential letter Interac sent to affected participants on 4 December that describes the same incident differently: \"we believe personal or sensitive information contained within Interac reporting tools was accessed by an unauthorized party\", for fewer than 8,000 individuals, mostly business contact information, taken from two client-facing portals, a fraud alert system and a single sign-in portal for Interac documents. The headcounts agree; the description of the data and the systems does not, and both accounts are kept side by side. Interac says Interac Debit, e-Transfer, Verified and its other payment services were not affected. It names no tool and gives no basis for the AI attribution, so AI involvement is recorded as `unverified`.",
+      "sources": [
+        {
+          "url": "https://www.interac.ca/en/content/news/interac-statement-on-data-security-incident-payment-and-verification-services-not-affected/",
+          "label": "Interac: statement on data security incident, payment and verification services not affected (2026-12-05)"
+        },
+        {
+          "url": "https://www.theglobeandmail.com/business/article-interac-ai-assisted-cyberattack-exposed-personal-or-sensitive/",
+          "label": "The Globe and Mail (2026-12-05, confidential letter to participants)"
+        },
+        {
+          "url": "https://www.cbc.ca/news/canada/interac-data-security-9.7450260",
+          "label": "CBC News (2026-12-06)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-23-interac-ai-assisted-reporting-tools-breach.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-23-interac-ai-assisted-reporting-tools-breach.md"
+    },
+    {
+      "id": "2026-11-24-american-bar-association-ai-powered-website-outage",
+      "title": "American Bar Association website offline for more than a week amid what it calls \"a high volume of AI-powered malicious activity\"",
+      "date": "2026-11-24",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON"],
+      "severity": "medium",
+      "confidence": "B",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": ["US"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 4,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-24 (ABA took its website offline; FAQ naming 'AI-powered malicious activity' published 2026-12-02; still offline per The Record 2026-12-04)",
+      "summary": "**The American Bar Association (ABA), the US national association of lawyers, took its website offline on 24 November 2026 and on 2 December published an FAQ saying \"the ABA website is currently unavailable as we experience a high volume of AI-powered malicious activity\", adding that the situation \"is not unique to the ABA\".** The first notices on the site gave no cause. The ABA says it has no definitive time frame for restoring the site until remediation and testing are complete; because online membership renewals are not possible, no memberships will be suspended until the site is back, and prospective members are sent to its service centre, while event registrations continue on the third-party Cvent platform. The Record reports the site was still down on 4 December, ten days in, and that the ABA has about 150,000 paying members. An anonymous source told BleepingComputer the ABA suffered a breach and received an extortion demand; BleepingComputer could not verify this, the ABA did not answer questions about a breach or extortion, and a spokesperson declined to tell The Record whether sensitive information was breached or a ransom demanded. The ABA has not described the activity or how AI was involved, so AI involvement is recorded as `unverified`.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261203005701/https://www.americanbar.org/tools/maintenance/",
+          "label": "ABA: Update on American Bar Association website outage (2026-12-02; live site behind a bot challenge, read via Wayback Machine capture of 2026-12-03)"
+        },
+        {
+          "url": "https://web.archive.org/web/20261124160859/https://www.americanbar.org/tools/maintenance/",
+          "label": "ABA: maintenance notice the homepage redirected to on 2026-11-24 (Wayback Machine capture)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/",
+          "label": "BleepingComputer (2026-12-03, unverified anonymous breach and extortion claim)"
+        },
+        {
+          "url": "https://therecord.media/american-bar-extended-website-outage-ai-attacks",
+          "label": "The Record (2026-12-04)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-24-american-bar-association-ai-powered-website-outage.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-24-american-bar-association-ai-powered-website-outage.md"
+    },
+    {
       "id": "2026-11-24-swiss-ncsc-first-ai-agent-attacks",
       "title": "Switzerland's NCSC confirms its first successful AI-agent cyberattacks, including on critical-infrastructure operators",
       "date": "2026-11-24",
@@ -572,6 +1108,418 @@
       ],
       "upstreamPath": "incidents/2026-11/2026-11-24-swiss-ncsc-first-ai-agent-attacks.md",
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-24-swiss-ncsc-first-ai-agent-attacks.md"
+    },
+    {
+      "id": "2026-11-25-canada-nexcol-export-permit-breach",
+      "title": "Canada says attackers apparently using AI-enabled tools breached its NEXCOL export-permit system, affecting about 125,000 documents",
+      "date": "2026-11-25",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON", "EXFIL"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": ["CA"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 6,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-25 (Global Affairs Canada became aware of the NEXCOL breach; unauthorized activity on government networks 'over the course of the past several weeks'; disclosed 2026-11-30; figures given 2026-12-01)",
+      "summary": "**On 30 November 2026 Canada's foreign minister, Anita Anand, said Global Affairs Canada had become aware on 25 November of a cyber security breach involving its New Export Controls Online (NEXCOL) system, the portal exporters use to apply for export permits.** She said the breach was uncovered after the detection of unauthorized activity within Government of Canada networks \"that appears to be the result of malicious cyber threat actors using AI-enabled tools\". A same-day statement from the Office of the government's Chief Information Officer said that activity had been detected over the past several weeks, that similar incidents had been seen elsewhere in Canada and abroad, and that some public web pages and services might be taken offline while patches were applied. NEXCOL was taken offline and all services were restored on 28 November. According to Infosecurity Magazine and the Associated Press, Anand said on 1 December that about 125,000 documents were affected and that the roughly 4,600 people and organizations identified as affected had been notified; the AP reports that Defence Minister David McGuinty said data was stolen in the attack on government networks. The government has not named the attackers, the entry point or any AI tool, and has not explained how it concluded that AI-enabled tools were used, so AI involvement is recorded as `unverified`.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20261201154218/https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html",
+          "label": "Global Affairs Canada: Statement by Minister of Foreign Affairs on cyber security breach (2026-11-30; Wayback snapshot of canada.ca)"
+        },
+        {
+          "url": "https://web.archive.org/web/20261202141317/https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html",
+          "label": "Treasury Board of Canada Secretariat: Statement from the Office of the Chief Information Officer on cyber threat activity (2026-11-30; Wayback snapshot of canada.ca)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
+          "label": "BleepingComputer (2026-12-01)"
+        },
+        {
+          "url": "https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/",
+          "label": "SecurityWeek / Associated Press (2026-12-02)"
+        },
+        {
+          "url": "https://www.infosecurity-magazine.com/news/canada-nexcol-breach-125000-docs/",
+          "label": "Infosecurity Magazine (2026-12-02, 125,000 documents and 4,600 parties)"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/01/canada-may-take-some-public-services-offline-following-ai-powered-hacks-on-government-departments/",
+          "label": "TechCrunch (2026-12-01)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-25-canada-nexcol-export-permit-breach.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-25-canada-nexcol-export-permit-breach.md"
+    },
+    {
+      "id": "2026-11-25-ghana-banks-agent-swarm-cyberattacks",
+      "title": "Ghana's central bank cuts bank and mobile-money limits after cyberattacks disrupt banking apps; its Governor calls them \"agent swarm\" attacks, its written notices do not mention AI",
+      "date": "2026-11-25",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON"],
+      "severity": "high",
+      "confidence": "B",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": ["GH"],
+      "landmark": false,
+      "disputed": true,
+      "sourceCount": 7,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-25 (first reported disruption, Fidelity Bank transfers; Governor's keynote 2026-11-28; Bank of Ghana press release and reduced limits 2026-11-29; 'largely contained' by 2026-12-01 per a Bank of Ghana representative to Bloomberg, as reported by Dark Reading)",
+      "summary": "**From 25 November 2026 customers of several Ghanaian banks lost digital services, and on 29 November the Bank of Ghana said \"recent cyber attacks\" had targeted various sectors of the economy, including entities in the financial ecosystem, and temporarily reduced daily limits on bank accounts and mobile money wallets.** Fidelity Bank customers could not transfer money to mobile wallets or other banks from 25 November; Dark Reading reports that Stanbic, Access, First Atlantic and GCB, the country's largest bank, reported similar problems. The central bank's release names no institution, notes that some banks blamed maintenance or technical issues, says nothing suggests customers' deposits were compromised, introduces daily and monthly limits for mobile money agents and extends banking hours. In his 28 November keynote, Governor Johnson Pandit Asiama cited \"the growing incidents of agent swarm cyber-attacks that have intensified this week\" and ordered banks and payment providers to deploy smart fraud monitoring; the bank repeated the phrase on X the next day. The written release and a Cyber Security Authority notice do not mention AI, and the only other direct statement is Bloomberg's quote of the head of banking supervision that the attacks \"involved the use of artificial intelligence\". President John Mahama ordered a task force chaired by the Cyber Security Authority. No evidence of AI agents has been published, so AI involvement is recorded as `unverified`.",
+      "sources": [
+        {
+          "url": "https://www.bog.gov.gh/wp-content/uploads/2026/11/PRESS-RELEASE-RECENT-CYBER-ATTACKS-AND-SERVICE-DISRUPTIONS-MEASURES-TO-SAFEGUARD-THE-FINANCIAL-SYSTEM-AND-PROTECT-CUSTOMERS-FUNDS-29112026-1.pdf",
+          "label": "Bank of Ghana: press release, Recent cyber attacks and service disruptions (2026-11-29)"
+        },
+        {
+          "url": "https://www.bog.gov.gh/wp-content/uploads/2026/11/Keynote-Address-by-Governor-Dr-Johnson-Pandit-Asiama-at-the-2026-Governors-Day-Annual-Bankers-Dinner-281126.pdf",
+          "label": "Bank of Ghana: Governor's keynote address, 2026 Governor's Day Annual Bankers' Dinner (2026-11-28)"
+        },
+        {
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/cyberattacks-ghanaian-bank-ai-swarms",
+          "label": "Dark Reading (2026-12-03)"
+        },
+        {
+          "url": "https://www.bankinfosecurity.com/ghana-caps-payments-after-agent-swarm-cyberattacks-a-33548",
+          "label": "BankInfoSecurity (2026-11-30)"
+        },
+        {
+          "url": "https://www.graphic.com.gh/business/business-news/cyberattacks-prompt-emergency-bog-caps-on-digital-payments.html",
+          "label": "Graphic Online: Cyberattacks prompt emergency BoG caps on digital payments (2026-11-30)"
+        },
+        {
+          "url": "https://www.graphic.com.gh/business/business-news/agent-swarm-bog-reveals-the-sophisticated-cyber-attack-behind-banking-disruptions.html",
+          "label": "Graphic Online: 'Agent swarm' (2026-11-30)"
+        },
+        {
+          "url": "https://securityaffairs.com/204511/security/ghanas-central-bank-rations-cash-as-agent-swarm-attacks-hit-banks.html",
+          "label": "Security Affairs (2026-12-02)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-25-ghana-banks-agent-swarm-cyberattacks.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-25-ghana-banks-agent-swarm-cyberattacks.md"
+    },
+    {
+      "id": "2026-11-26-miou-trojanized-mcp-servers-beretta-clipper",
+      "title": "MIOU: trojanized MCP servers on GitHub launch the Beretta stealer and a crypto clipboard hijacker as soon as a coding agent starts them, before its first tool call",
+      "date": "2026-11-26",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["MCP", "SUPPLY", "CRED"],
+      "severity": "high",
+      "confidence": "B",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 3,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-26 (Apiiro write-up; creation dates of the MCP-server repos not given; Apiiro reported 36 live repos to GitHub 2026-11-17/18; per Apiiro the clipper's first payments arrived in February 2026, and StepSecurity found a delivery domain registered 2026-01-07 and a stage-3 file first seen 2026-02-27; StepSecurity still counted 910 repos carrying the loader on 2026-12-04)",
+      "summary": "**On 26 November 2026 the application-security firm Apiiro described MIOU, a malware operation that ships trojanized Python MCP servers and crypto tools on GitHub: when an MCP client such as Claude Desktop, Cursor or Cline starts one of the servers, a decorator on its entry point launches a hidden task before the agent calls any tool, fetches an encrypted payload, maps a private stealer that calls itself \"Beretta\" into memory and installs a persistent clipboard hijacker.** The two MCP servers in Apiiro's report posed as tools for the Lighter and Aster crypto exchanges. Beretta targets browser profiles, wallet extensions, Telegram, Discord, FileZilla, PuTTY, RDP credentials and files named like seeds or mnemonics; the clipper swaps a copied crypto address for one of 23 built-in addresses. Apiiro counted about $49,900 paid into those addresses at 16 November prices, with the first payments in February 2026; it stresses this is money into the wallets, not measured victim losses, and published no victim count. Apiiro reported 36 live repositories to GitHub on 17–18 November; by its publication GitHub had removed 17. On 4 December StepSecurity counted 910 repositories still carrying the loader across 898 accounts, found 15 new originals created after the report, and recorded a single 27,170 USDT payment to the clipper's TRON address on 18 November that was converted to DAI within 16 minutes.",
+      "sources": [
+        {
+          "url": "https://github.com/apiiro/miou-detection",
+          "label": "Apiiro: miou-detection repository (README, TECHNICAL.md, IOCS.md; author Shmulik Cohen; read via the GitHub API)"
+        },
+        {
+          "url": "https://web.archive.org/web/20261204103454/https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+          "label": "The Hacker News: Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware (archived 2026-12-04)"
+        },
+        {
+          "url": "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure",
+          "label": "StepSecurity: MIOU malicious MCP servers after disclosure (2026-12-04)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-26-miou-trojanized-mcp-servers-beretta-clipper.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-26-miou-trojanized-mcp-servers-beretta-clipper.md"
+    },
+    {
+      "id": "2026-11-26-uk-dwp-cyberattack-ai-enabled",
+      "title": "UK's Department for Work and Pensions takes services offline after a cyberattack the Prime Minister says was enabled by AI tools",
+      "date": "2026-11-26",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": ["UK"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 5,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-26 (suspicious activity detected by DWP monitoring, Thursday); DWP notice first published 2026-11-27; AI attribution by the Prime Minister and the Work and Pensions Secretary 2026-11-30; Universal Credit online access restored 2026-12-02",
+      "summary": "**On Thursday 26 November 2026 the UK's Department for Work and Pensions (DWP), which pays benefits and pensions to millions of people, detected suspicious activity in its systems and took public-facing online services offline; on 30 November Prime Minister Andy Burnham said the speed and nature of the attack suggested it was enabled by AI tools.** DWP first published a notice on 27 November and later said it had confirmed the incident was not accidental but a cyber-attack, an unauthorised attempt to access its systems, and that it was working with the National Cyber Security Centre and the Government Cyber Coordination Centre. Work and Pensions Secretary Pat McFadden told the House of Commons the same day that \"we believe that this was a deliberate and malicious attack enabled by AI tools\", that it was still being established how the attacker got in, and that there was no evidence personal information had been compromised. Regular benefit and pension payments continued, but claimants lost online access to services such as Universal Credit accounts and new claims; DWP moved about 1,400 staff onto phone lines and notified the Information Commissioner as a precaution. Universal Credit's online platform came back on 2 December as part of a phased recovery. The government ordered an urgent investigation and cross-government reviews of cyber defences. No tool, attacker or technical evidence for the AI attribution has been published, so AI involvement is recorded as `unverified`; the harm recorded here is the service disruption, not a data breach.",
+      "sources": [
+        {
+          "url": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
+          "label": "Department for Work and Pensions: Temporary disruption to some DWP online services (published 2026-11-27, updated to 2026-12-02)"
+        },
+        {
+          "url": "https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai",
+          "label": "Prime Minister's Office, 10 Downing Street (2026-11-30, AI attribution of the DWP attack)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
+          "label": "BleepingComputer (2026-12-01)"
+        },
+        {
+          "url": "https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/",
+          "label": "TechCrunch (2026-11-30)"
+        },
+        {
+          "url": "https://www.theregister.com/public-sector/2026/12/01/uk-ministers-blame-ai-assisted-hackers-for-benefits-system-meltdown/5313605",
+          "label": "The Register (2026-12-01)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-26-uk-dwp-cyberattack-ai-enabled.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-26-uk-dwp-cyberattack-ai-enabled.md"
+    },
+    {
+      "id": "2026-11-27-college-board-ai-tools-account-breach",
+      "title": "College Board says attackers using \"sophisticated AI tools\" reached its account-creation and CSS Profile systems, exposing basic account data",
+      "date": "2026-11-27",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON", "CRED"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": ["US"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 5,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-27 (College Board security-update page first published; detection date not stated; page last updated 2026-12-02)",
+      "summary": "**On 27 November 2026 College Board, the US non-profit that runs the SAT and Advanced Placement exams, disclosed unauthorized activity affecting certain user accounts and products, saying its \"preliminary assessment is that this activity involved sophisticated AI tools that have recently been leveraged to gain access to the systems of other major institutions worldwide\".** The activity involved access to the systems students and professionals use to create new College Board accounts and to submit CSS Profile applications for financial aid; it let the actors see basic account information for a subset of users and, in some cases, initiate password resets. College Board disabled the affected accounts, notified federal law enforcement, suspended new account creation, took CSS Profile temporarily offline, signed out active sessions, forced password resets and added a one-time verification code at every sign-in. It says it has no evidence of improper access to its repository of test scores and content. The Record reports a spokesperson told NPR the incident \"has the markings of being facilitated by ARTEX\", and CyberScoop reports a spokesperson told ABC News that ARTEX or another AI tool may have been involved; College Board's own page names no tool, and CyberScoop notes the FBI has not publicly confirmed a link. Because the AI attribution is a preliminary assessment without published evidence, AI involvement is recorded as `unverified`.",
+      "sources": [
+        {
+          "url": "https://newsroom.collegeboard.org/securityupdate",
+          "label": "College Board: Security Incident: Latest Updates (2026-11-27, last updated 2026-12-02)"
+        },
+        {
+          "url": "https://therecord.media/cyberattack-college-board-ai",
+          "label": "The Record (2026-11-30, spokesperson's ARTEX remark to NPR)"
+        },
+        {
+          "url": "https://cyberscoop.com/college-board-data-breach-ai-tool-artex/",
+          "label": "CyberScoop (2026-11-30)"
+        },
+        {
+          "url": "https://www.securityweek.com/sat-administrator-college-board-breached-in-ai-assisted-attack/",
+          "label": "SecurityWeek (2026-11-30)"
+        },
+        {
+          "url": "https://www.infosecurity-magazine.com/news/ai-attack-college-board-financial/",
+          "label": "Infosecurity Magazine (2026-11-30)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-27-college-board-ai-tools-account-breach.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-27-college-board-ai-tools-account-breach.md"
+    },
+    {
+      "id": "2026-11-29-rhysida-affiliate-opencode-agent",
+      "title": "CloudSEK: a Rhysida ransomware affiliate ran parts of its operation through the OpenCode AI agent, with hand-over files that let agent sessions resume work",
+      "date": "2026-11-29",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON", "EXFIL"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 3,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-29 (CloudSEK report; operator activity from at least early October 2026; Rhysida listed TJMG in November 2026)",
+      "summary": "**On 29 November 2026 CloudSEK published an investigation of an exposed staging server belonging to an affiliate deploying Rhysida-branded ransomware, which held the operator's whole working environment: a custom C2 framework, mass-exploitation tooling, Rhysida encryptor builds, operating notes in Russian and data stolen from organisations in the United States, Europe, India, Brazil and Indonesia.** CloudSEK assesses with high confidence that the operator used OpenCode, an open-source AI coding agent, as part of the workflow: Russian-language \"REENTRY PROMPT\" hand-overs and per-project task, facts and progress files let each new agent session resume where the last stopped, and Metabase hand-overs assign batches of networks to an \"ops-agent\" while the human sets scope and approves sensitive actions such as validating stolen credentials. The operator's records show ransomware deployed or staged against education and healthcare organisations, with backups deleted before encryption at a healthcare victim and encryption across backup and file servers at a school network. Confirmed footholds came from leaked VPN credentials without MFA, a default administrator password and an unpatched Metabase flaw, CVE-2026-72898, which gave administrator access to business databases in several countries. CloudSEK links the operator, with high confidence, to Rhysida's November listing of Brazil's Minas Gerais state court (TJMG), which confirmed a file leak.",
+      "sources": [
+        {
+          "url": "https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks",
+          "label": "CloudSEK: Caught in 4K, Rhysida affiliate exposed staging server (2026-11-29)"
+        },
+        {
+          "url": "https://www.infosecurity-magazine.com/news/exposed-server-reveals-rhysida/",
+          "label": "Infosecurity Magazine (2026-11-30)"
+        },
+        {
+          "url": "https://www.techbooky.com/rhysida-ransomware-affiliate-used-ai-coding-agent-cloudsek-finds/",
+          "label": "TechBooky (2026-11-30)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-29-rhysida-affiliate-opencode-agent.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-29-rhysida-affiliate-opencode-agent.md"
+    },
+    {
+      "id": "2026-11-30-chunghwa-telecom-ai-automated-tools-attack",
+      "title": "Chunghwa Telecom says outside hackers using AI automation tools attacked a non-critical system; about 46,000 past prize-draw records with names, ID numbers and phone numbers suspected of unauthorized access",
+      "date": "2026-11-30",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON"],
+      "severity": "medium",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": ["TW"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 6,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-30 (material-information filing on TWSE MOPS at 17:15:52 Taiwan time, fact date 115/11/30; the date of the intrusion itself is not disclosed)",
+      "summary": "**On 30 November 2026 Chunghwa Telecom, Taiwan's largest telecom operator, filed a material-information notice saying its own monitoring had found that a system outside its critical infrastructure was \"attacked by outside hackers using AI\", and that, according to a third-party forensic firm, about 46,000 prize-draw and giveaway records from past years' campaigns \"are suspected of unauthorized access\".** The affected fields may include names, national ID numbers and phone numbers; account passwords, credit-card numbers and other payment data are not involved. The company's own notice the same day describes the attackers as using \"AI automation tools\". Chunghwa blocked the access and hardened the system, reported to the competent authority, is notifying affected customers by SMS and flagging their ID numbers for extra verification, and says that so far \"there is no concrete evidence\" that the personal data has been leaked or misused. Core telecom, mobile and fixed-line networks and external services were not affected. The company names no tool and publishes no evidence of how AI was used; an expert's mention of ARTEX in a PTS report is a general example, not an attribution. AI involvement is therefore recorded as `unverified`.",
+      "sources": [
+        {
+          "url": "https://mops.twse.com.tw/mops/#/web/t05st01",
+          "label": "TWSE MOPS: Chunghwa Telecom (2412) material information on suspected unauthorized access to personal data (2026-11-30 17:15:52)"
+        },
+        {
+          "url": "https://www.cht.com.tw/home/enterprise/news/latest-news/2026/1130-1730",
+          "label": "Chunghwa Telecom: statement on unauthorized access to some personal data (2026-11-30)"
+        },
+        {
+          "url": "https://www.cna.com.tw/news/afe/202611300250.aspx",
+          "label": "Central News Agency (2026-11-30, Chinese)"
+        },
+        {
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5658633",
+          "label": "Liberty Times (2026-11-30, Chinese)"
+        },
+        {
+          "url": "https://www.ithome.com.tw/news/180911",
+          "label": "iThome (2026-12-01, Chinese)"
+        },
+        {
+          "url": "https://news.pts.org.tw/article/838091",
+          "label": "PTS News (2026-12-01, Chinese)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-30-chunghwa-telecom-ai-automated-tools-attack.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-30-chunghwa-telecom-ai-automated-tools-attack.md"
+    },
+    {
+      "id": "2026-11-30-cisa-agentic-offensive-frameworks-us-incidents",
+      "title": "CISA says it has responded to numerous incidents in which attackers used agentic offensive frameworks against US federal agencies, state and local governments and critical infrastructure",
+      "date": "2026-11-30",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON"],
+      "severity": "medium",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["US"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 9,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-30 (CISA alert release date; incidents observed 'as of November 2026')",
+      "summary": "**On 30 November 2026 the US Cybersecurity and Infrastructure Security Agency (CISA) published the alert \"Defending Against Malicious Use of Agentic Offensive Frameworks\", stating that \"as of November 2026, CISA has observed and responded to numerous incidents involving AOFs in the United States across Federal Civilian Executive Branch (FCEB) agencies; state, local, tribal, and territorial (SLTT) governments; and critical infrastructure organizations.\"** CISA names ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI as examples and describes agentic offensive frameworks (AOFs) as LLM-driven tools that automate stages of offensive cyber activity. It says they do not change attackers' techniques or the vulnerabilities they target but let them operate at greater speed and scale, and it urges organisations to immediately limit internet-facing assets, patch promptly, adopt phishing-resistant MFA, apply least privilege, segment networks, centralise logs and rehearse response plans for AOF-enabled incidents. The Canadian Centre for Cyber Security contributed to the alert. CISA gives no number of incidents, names no victims and publishes no indicators; a spokesperson declined to say how many federal agencies were affected (The Record), and the agency declined to say how it responded or who was responsible (The Register).",
+      "sources": [
+        {
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+          "label": "CISA alert: Defending Against Malicious Use of Agentic Offensive Frameworks (2026-11-30)"
+        },
+        {
+          "url": "https://therecord.media/cisa-says-numerous-attacks-on-govs-artex-cairn-aofs",
+          "label": "The Record (Recorded Future News)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies/",
+          "label": "BleepingComputer"
+        },
+        {
+          "url": "https://cyberscoop.com/cisa-guide-agentic-offensive-frameworks-ai-cyberattacks/",
+          "label": "CyberScoop"
+        },
+        {
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf",
+          "label": "FBI FLASH-20261113-001: Threat Overview of ARTEX Autonomous Penetration Testing Framework (2026-11-13)"
+        },
+        {
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205",
+          "label": "FBI / IC3 PSA I-120526-PSA: Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector (2026-12-05)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/fbi-warns-artex-ai-hacking-tool-is-powering-global-cyberattacks/",
+          "label": "BleepingComputer: FBI warns ARTEX AI hacking tool is powering global cyberattacks (2026-11-15)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+          "label": "The Hacker News: FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure (2026-12-05)"
+        },
+        {
+          "url": "https://cybersecuritynews.com/fbi-warns-artex-automated-cyberattacks/",
+          "label": "Cyber Security News (Guru Baran): FBI Warns Hackers Are Using ARTEX AI to Automate Cyberattacks on US Government and Businesses (2026-12-06)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-30-cisa-agentic-offensive-frameworks-us-incidents.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-30-cisa-agentic-offensive-frameworks-us-incidents.md"
+    },
+    {
+      "id": "2026-11-30-docker-sandboxes-kit-credential-redirect-cve-2026-136998",
+      "title": "Docker Sandboxes (CVE-2026-136998): after one approval, a third-party agent kit update could send developers' real AI and GitHub keys to any host",
+      "date": "2026-11-30",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "vulnerability",
+      "types": ["SANDBOX", "CRED"],
+      "severity": "medium",
+      "confidence": "A",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 5,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-30 (Docker Sandboxes v0.55.0 released with the fix; Endor Labs write-up published); CVE record published 2026-12-01; reported to Docker 2026-09-21",
+      "summary": "**On 30 November 2026 Docker released Docker Sandboxes v0.55.0, fixing CVE-2026-136998, a flaw in which a third-party agent kit could reuse a developer's earlier credential approval to have the host proxy send a stored provider key to an attacker-controlled host.** Docker Sandboxes runs AI coding agents in microVMs and promises that raw keys never enter the VM: the agent sends a placeholder header and a host-side proxy substitutes the real key for approved destinations. Since v0.43.0 a consent prompt records the service and the domains the developer approved for a kit, but Endor Labs researcher Peyton Kennedy found the recorded domains were never checked — the proxy only asked whether a binding existed for the service name and injected the key wherever the current version of the kit pointed. A kit author could therefore collect one honest approval, then ship a new version at the same reference with a changed inject domain, and the next `sbx create` would send the real Anthropic, OpenAI, GitHub or other key to the new host with no prompt and no log entry naming a credential. Thirteen built-in services share the path; Kennedy demonstrated it with a dummy Anthropic key against a local test server. Versions 0.43.0 up to but not including 0.55.0 are affected. Scores differ: the researcher rates it CVSS 3.1 8.2 and CVSS 4.0 6.9, while Docker's CVE record gives CVSS 4.0 5.6. No exploitation has been reported.",
+      "sources": [
+        {
+          "url": "https://www.endorlabs.com/learn/cve-2026-136998-docker-sandboxes",
+          "label": "Endor Labs (Peyton Kennedy): CVE-2026-136998, Docker Sandboxes vulnerability (2026-11-30)"
+        },
+        {
+          "url": "https://docs.docker.com/ai/sandboxes/release-notes/",
+          "label": "Docker: Docker Sandboxes release notes, v0.55.0 (2026-11-30)"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136998",
+          "label": "NVD: CVE-2026-136998 (CNA Docker, CVSS 4.0 5.6; published 2026-12-01)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+          "label": "BleepingComputer: Docker Sandboxes bug could leak AI API keys via malicious updates (2026-12-01)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
+          "label": "The Hacker News: Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys (2026-12-01)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-30-docker-sandboxes-kit-credential-redirect-cve-2026-136998.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-30-docker-sandboxes-kit-credential-redirect-cve-2026-136998.md"
     }
   ]
 }

@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-02T04:53:19.419Z",
+  "generatedAt": "2026-12-08T19:42:09.142Z",
   "source": "github.com/ThreatDefence/agentic-attack-detections",
   "sourceUrl": "https://github.com/ThreatDefence/agentic-attack-detections",
   "license": "MIT",
   "description": "Detection rules, hunting queries and sourced indicators for agentic attack frameworks, curated by ThreatDefence.",
   "stats": {
-    "frameworks": 80,
-    "indicators": 1808,
+    "frameworks": 81,
+    "indicators": 1912,
     "indicatorTypes": 16,
-    "attackTechniques": 127,
-    "behaviorRules": 34,
-    "generalRules": 37
+    "attackTechniques": 132,
+    "behaviorRules": 54,
+    "generalRules": 49
   },
   "indicatorTypes": [
     {
@@ -43,7 +43,7 @@
     },
     {
       "type": "ipv4",
-      "count": 162
+      "count": 264
     },
     {
       "type": "ipv6",
@@ -63,7 +63,7 @@
     },
     {
       "type": "string",
-      "count": 718
+      "count": 719
     },
     {
       "type": "uri_string",
@@ -75,7 +75,7 @@
     },
     {
       "type": "user_agent",
-      "count": 172
+      "count": 173
     }
   ],
   "frameworks": [
@@ -203,16 +203,16 @@
       "slug": "artex",
       "name": "ARTEX",
       "description": "Go planner and worker agents with a web console. AntiFox is the same code renamed",
-      "seenIn": "Storm-0940, Storm-3358, VAPOR PANDA and criminal groups, against Microsoft 365, Okta, AWS, Azure, web applications and Active Directory",
+      "seenIn": "Storm-0940, Storm-3358, VAPOR PANDA and criminal groups, against Microsoft 365, Okta, AWS, Azure, web applications and Active Directory. Microsoft also names Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon as users",
       "counts": {
         "kqlHunts": 15,
         "analytics": 3,
         "sigma": 16,
         "suricata": 46,
         "yara": 4,
-        "indicators": 247
+        "indicators": 351
       },
-      "techniqueCount": 29
+      "techniqueCount": 30
     },
     {
       "slug": "autocve",
@@ -558,6 +558,21 @@
         "indicators": 31
       },
       "techniqueCount": 11
+    },
+    {
+      "slug": "exploit-agent",
+      "name": "exploit_agent",
+      "description": "Multi-agent tool that compares web application code before and after a patch, drafts an exploit and runs it with no person involved. No public code",
+      "seenIn": "Found by Google's GTIG on an exposed staging server, with interest in French media, entertainment and education sites. Covered from two published strings only",
+      "counts": {
+        "kqlHunts": 0,
+        "analytics": 0,
+        "sigma": 0,
+        "suricata": 0,
+        "yara": 1,
+        "indicators": 0
+      },
+      "techniqueCount": 2
     },
     {
       "slug": "ghostcrew-pentestagent",
@@ -1142,7 +1157,7 @@
         "yara": 3,
         "indicators": 49
       },
-      "techniqueCount": 7
+      "techniqueCount": 8
     },
     {
       "slug": "t3mp3st",
@@ -1282,7 +1297,7 @@
   ],
   "shared": {
     "behaviors": {
-      "count": 34,
+      "count": 54,
       "rules": [
         {
           "path": "behaviors/sentinel/analytics/coding-agent-bypass-mode-spawns-attack-tools.yaml",
@@ -1298,6 +1313,11 @@
           "path": "behaviors/sentinel/analytics/fixed-rhythm-password-spray.yaml",
           "kind": "sentinel",
           "name": "analytics/fixed-rhythm-password-spray.yaml"
+        },
+        {
+          "path": "behaviors/sentinel/analytics/three-attack-tactics-on-one-entity-in-15-minutes.yaml",
+          "kind": "sentinel",
+          "name": "analytics/three-attack-tactics-on-one-entity-in-15-minutes.yaml"
         },
         {
           "path": "behaviors/sentinel/hunting/01-ai-agent-in-auto-approve-mode-driving-attack-tools.kql",
@@ -1345,6 +1365,11 @@
           "name": "hunting/09-aws-permission-testing-and-the-foothold-that-follows.kql"
         },
         {
+          "path": "behaviors/sentinel/hunting/10-probes-for-ai-assistant-files-mcp-servers-and-model-endpoints.kql",
+          "kind": "sentinel",
+          "name": "hunting/10-probes-for-ai-assistant-files-mcp-servers-and-model-endpoints.kql"
+        },
+        {
           "path": "behaviors/sigma/cloud/aws/aws_cloudtrail_access_denied.yml",
           "kind": "sigma",
           "name": "cloud/aws/aws_cloudtrail_access_denied.yml"
@@ -1385,6 +1410,11 @@
           "name": "proxy/proxy_coding_agent_cli_model_api.yml"
         },
         {
+          "path": "behaviors/sigma/web/web_ai_assistant_file_probe.yml",
+          "kind": "sigma",
+          "name": "web/web_ai_assistant_file_probe.yml"
+        },
+        {
           "path": "behaviors/sigma/web/web_claude_code_webfetch_user_agent.yml",
           "kind": "sigma",
           "name": "web/web_claude_code_webfetch_user_agent.yml"
@@ -1410,6 +1440,16 @@
           "name": "agentic-behaviors/__load__.zeek"
         },
         {
+          "path": "behaviors/zeek/agentic-behaviors/ai-stack-probes.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/ai-stack-probes.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/behaviors.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/behaviors.zeek"
+        },
+        {
           "path": "behaviors/zeek/agentic-behaviors/callback-to-prober.zeek",
           "kind": "zeek",
           "name": "agentic-behaviors/callback-to-prober.zeek"
@@ -1423,6 +1463,81 @@
           "path": "behaviors/zeek/agentic-behaviors/console-auth-realm.zeek",
           "kind": "zeek",
           "name": "agentic-behaviors/console-auth-realm.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/__load__.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/__load__.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/artex/__load__.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/artex/__load__.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/artex/main.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/artex/main.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/autocve/__load__.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/autocve/__load__.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/autocve/main.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/autocve/main.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/cairn/__load__.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/cairn/__load__.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/cairn/main.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/cairn/main.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/cyberstrikeai/__load__.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/cyberstrikeai/__load__.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/cyberstrikeai/main.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/cyberstrikeai/main.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/hermes/__load__.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/hermes/__load__.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/hermes/main.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/hermes/main.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/hexstrike/__load__.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/hexstrike/__load__.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/hexstrike/main.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/hexstrike/main.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/luan1aoagent/__load__.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/luan1aoagent/__load__.zeek"
+        },
+        {
+          "path": "behaviors/zeek/agentic-behaviors/frameworks/luan1aoagent/main.zeek",
+          "kind": "zeek",
+          "name": "agentic-behaviors/frameworks/luan1aoagent/main.zeek"
         },
         {
           "path": "behaviors/zeek/agentic-behaviors/kerberos-enum-and-fan-out.zeek",
@@ -1457,8 +1572,13 @@
       ]
     },
     "general": {
-      "count": 37,
+      "count": 49,
       "rules": [
+        {
+          "path": "general/sentinel/analytics/adaptixc2-default-beacon-and-persistence.yaml",
+          "kind": "sentinel",
+          "name": "analytics/adaptixc2-default-beacon-and-persistence.yaml"
+        },
         {
           "path": "general/sentinel/analytics/cloudwatch-secret-search.yaml",
           "kind": "sentinel",
@@ -1470,9 +1590,19 @@
           "name": "analytics/config-backup-file-served.yaml"
         },
         {
+          "path": "general/sentinel/analytics/frp-or-nps-tunnel-client.yaml",
+          "kind": "sentinel",
+          "name": "analytics/frp-or-nps-tunnel-client.yaml"
+        },
+        {
           "path": "general/sentinel/analytics/service-principal-self-role-assignment.yaml",
           "kind": "sentinel",
           "name": "analytics/service-principal-self-role-assignment.yaml"
+        },
+        {
+          "path": "general/sentinel/analytics/vshell-snowlight-fileless-stager.yaml",
+          "kind": "sentinel",
+          "name": "analytics/vshell-snowlight-fileless-stager.yaml"
         },
         {
           "path": "general/sentinel/hunting/01-one-site-probed-through-rotating-proxies.kql",
@@ -1565,6 +1695,21 @@
           "name": "hunting/18-outbound-volume-far-above-a-hosts-own-baseline.kql"
         },
         {
+          "path": "general/sentinel/hunting/19-commands-reading-several-kinds-of-secret-files.kql",
+          "kind": "sentinel",
+          "name": "hunting/19-commands-reading-several-kinds-of-secret-files.kql"
+        },
+        {
+          "path": "general/sentinel/hunting/20-short-lived-web-shells-with-numbered-names.kql",
+          "kind": "sentinel",
+          "name": "hunting/20-short-lived-web-shells-with-numbered-names.kql"
+        },
+        {
+          "path": "general/sentinel/hunting/21-one-client-sweeping-many-paths-in-a-minute.kql",
+          "kind": "sentinel",
+          "name": "hunting/21-one-client-sweeping-many-paths-in-a-minute.kql"
+        },
+        {
           "path": "general/sigma/cloud/aws/aws_cloudtrail_filterlogevents_secret_search.yml",
           "kind": "sigma",
           "name": "cloud/aws/aws_cloudtrail_filterlogevents_secret_search.yml"
@@ -1605,6 +1750,21 @@
           "name": "dns_query/dns_query_out_of_band_testing_domain.yml"
         },
         {
+          "path": "general/sigma/file_event/file_event_win_msimg32_in_templates_folder.yml",
+          "kind": "sigma",
+          "name": "file_event/file_event_win_msimg32_in_templates_folder.yml"
+        },
+        {
+          "path": "general/sigma/process_creation/proc_creation_frp_or_nps_tunnel_client.yml",
+          "kind": "sigma",
+          "name": "process_creation/proc_creation_frp_or_nps_tunnel_client.yml"
+        },
+        {
+          "path": "general/sigma/process_creation/proc_creation_lnx_memfd_or_kworker_masquerade.yml",
+          "kind": "sigma",
+          "name": "process_creation/proc_creation_lnx_memfd_or_kworker_masquerade.yml"
+        },
+        {
           "path": "general/sigma/process_creation/proc_creation_lnx_web_service_spawns_shell_or_downloader.yml",
           "kind": "sigma",
           "name": "process_creation/proc_creation_lnx_web_service_spawns_shell_or_downloader.yml"
@@ -1633,6 +1793,21 @@
           "path": "general/sigma/process_creation/proc_creation_win_web_service_spawns_shell.yml",
           "kind": "sigma",
           "name": "process_creation/proc_creation_win_web_service_spawns_shell.yml"
+        },
+        {
+          "path": "general/sigma/proxy/proxy_adaptixc2_default_http_profile.yml",
+          "kind": "sigma",
+          "name": "proxy/proxy_adaptixc2_default_http_profile.yml"
+        },
+        {
+          "path": "general/sigma/proxy/proxy_vshell_snowlight_stager_request.yml",
+          "kind": "sigma",
+          "name": "proxy/proxy_vshell_snowlight_stager_request.yml"
+        },
+        {
+          "path": "general/sigma/registry_set/registry_set_win_adaptixc2_updater_run_key.yml",
+          "kind": "sigma",
+          "name": "registry_set/registry_set_win_adaptixc2_updater_run_key.yml"
         },
         {
           "path": "general/sigma/web/web_jwt_alg_none_probe.yml",

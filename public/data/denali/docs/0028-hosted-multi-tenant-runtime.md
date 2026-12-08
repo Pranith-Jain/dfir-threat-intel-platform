@@ -25,7 +25,11 @@ Clerk Organizations
   -> FastAPI JWT verification and active-organization resolution
 ```
 
-Vercel serves static frontend assets and proxies `/api/*` to the Modal origin. The browser attaches
+Vercel serves static frontend assets and proxies `/api/*` to the Modal origin. Its
+server-side rewrite adds an environment-specific Modal proxy credential. The
+Modal web function requires proxy authentication before requests reach FastAPI.
+This transport credential is separate from the Clerk session and cannot select
+an organization, establish membership or authorize a mutation. The browser attaches
 the current Clerk session token to every API request and does not know the Neon DSN, Clerk backend
 key, or provider integration secrets. Keeping the API same-origin gives the application one public
 domain for authenticated requests and provider callbacks.
@@ -46,7 +50,9 @@ Organization switching, and existing membership resources. Privileged member onb
 the same-origin API boundary instead of exposing the Clerk secret in Vercel:
 
 - `POST /v1/profile/organization/invitations/bulk` sends at most 50 normalized, unique invitations
-  and returns a per-address result so partial failure can be retried.
+  with a server-configured `DENALI_WEB_URL` invitation redirect and returns a per-address result
+  so partial failure can be retried. Clerk's shared Account Portal must not choose another
+  Transilience application as the invitation destination.
 - `POST /v1/profile/organization/users` creates a Clerk user and adds it to the active Organization.
   The initial password is accepted only as transient request material, forwarded to Clerk, and is
   never persisted, logged, or returned by the Denali API. If membership creation fails after user
@@ -169,7 +175,7 @@ not emit a custom `aud` claim. `CLERK_AUDIENCE` is therefore intentionally absen
 `denali-dev`; adding an application-specific audience would break other applications sharing that
 development instance.
 
-Vercel receives only:
+Vercel receives the following public configuration:
 
 | Variable                     | Purpose                                    | Secret                   |
 | ---------------------------- | ------------------------------------------ | ------------------------ |
@@ -177,6 +183,15 @@ Vercel receives only:
 | `MODAL_API_ORIGIN`           | Server-side rewrite target                 | No                       |
 | `VITE_POSTHOG_PROJECT_TOKEN` | Optional anonymous browser event ingestion | No; public project token |
 | `VITE_POSTHOG_HOST`          | Optional PostHog ingestion origin          | No                       |
+
+The approved server-only exception is `DENALI_MODAL_API_PROXY_KEY` and
+`DENALI_MODAL_API_PROXY_SECRET`. Vercel resolves these only in the outbound
+rewrite's `Modal-Key` and `Modal-Secret` request headers. They must never enter
+the Vite bundle, response headers, logs or the repository. Use a dedicated pair
+per environment, distinct from deployment API tokens and Denali's outbound
+Platform credential. The protected deployment environment has the matching pair
+only for transport smoke checks. See the
+[authenticated ingress runbook](../development/authenticated-modal-ingress.md).
 
 PostHog receives only sanitized browser usage metadata. Its random browser/session identifiers
 are not linked to Clerk users, Organizations, Denali tenants, or customer records. Page paths
@@ -258,6 +273,29 @@ function is not configured for collection in development.
 Local Compose mode remains supported for development with one configured tenant and no Clerk
 authorization. Local mode is not a production topology and must not weaken hosted defaults.
 
+### Fixed workspace ownership after migration cancellation
+
+The proposed move to `transilience-dev` was cancelled on 2 December 2026. Both
+hosted environments remain in `transilience`; the public routing manifest and
+normal release tooling reject any other workspace. The dedicated handoff
+workflow and its write-capable operator entrypoints are retired. See the
+[cancellation record](../development/modal-workspace-migration.md).
+
+Normal releases authenticate the actual source workspace, require one deployed
+source App, verify its reviewed revision/history and protected database identity,
+and retain same-origin callbacks, Clerk authorization and Modal proxy
+authentication. They require only source credentials. Production remains active;
+development currently remains standby and defaults to standby if its protected
+mode configuration is missing. The main cleanup PR does not push or activate
+`dev`; a subsequent reviewed standby promotion updates its release guards
+without activating development work.
+
+Deployment-local read-only/standby fences and explicit database pins remain
+useful safeguards. Private source identity/readiness diagnostics remain bounded
+and read-only. Destination transfer, handoff diagnostics and job-expiry functions
+are removed; no connection, provider permission, job or evidence is changed by
+cancellation. Existing CLI/MCP and Platform receiver routing remain unchanged.
+
 ## Observability and acceptance
 
 Structured logs may carry Denali tenant UUID, connection UUID, job UUID, route, status, and bounded
@@ -274,7 +312,9 @@ are separate acceptance planes; one cannot stand in for the other.
 
 ## Consequences
 
-- Vercel is replaceable static delivery and routing, not a trusted backend or secret store.
+- Vercel is replaceable static delivery and routing. It holds only the dedicated
+  Modal ingress credential in addition to public configuration. FastAPI remains
+  the application authorization boundary and owns all customer data access.
 - Modal API containers may scale or restart without losing authoritative state.
 - Clerk Organization switching changes the server-resolved tenant without changing domain keys.
 - Neon stays compatible with the existing PostgreSQL repository and transaction semantics.

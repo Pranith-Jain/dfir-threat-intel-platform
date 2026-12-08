@@ -2,14 +2,14 @@
   "slug": "artex",
   "name": "ARTEX",
   "description": "Go planner and worker agents with a web console. AntiFox is the same code renamed",
-  "seenIn": "Storm-0940, Storm-3358, VAPOR PANDA and criminal groups, against Microsoft 365, Okta, AWS, Azure, web applications and Active Directory",
+  "seenIn": "Storm-0940, Storm-3358, VAPOR PANDA and criminal groups, against Microsoft 365, Okta, AWS, Azure, web applications and Active Directory. Microsoft also names Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon as users",
   "counts": {
     "kqlHunts": 15,
     "analytics": 3,
     "sigma": 16,
     "suricata": 46,
     "yara": 4,
-    "indicators": 247
+    "indicators": 351
   },
   "techniques": [
     {
@@ -39,12 +39,12 @@
     },
     {
       "id": "T1071",
-      "score": 18,
+      "score": 19,
       "comment": "KQL hunt: Indicator sweep; KQL hunt: Indicator sweep with the ARTEX watchlist; Suricata: 3800500 TD ARTEX reported address, ARTEX operators, ARTEX activity in AWS environments (outbound); Suricata: 3800502 TD ARTEX reported address, ARTEX operators, ARTEX-associated address from ThreatDefence intelligence (outbound); Suricata: 3800504 TD ARTEX reported address, ARTEX operators, ARTEX-associated infrastructure (consoles and command and control) (outbound); Suricata: 3800506 TD ARTEX reported address, ARTEX operators, Address active in ARTEX operator toolkits (outbound); Suricata: 3800508 TD ART"
     },
     {
       "id": "T1071.001",
-      "score": 19,
+      "score": 20,
       "comment": "KQL hunt: ARTEX console and side-channel traffic in your outbound proxy logs; KQL hunt: An ARTEX console or a backdoored ARTEX image inside your network; Sigma: DNS Query for Reported ARTEX Infrastructure; Suricata: 3800040 TD ARTEX console page served; Suricata: 3800041 TD ARTEX renamed console page served (ScopeWeaver); Suricata: 3800042 TD ARTEX Basic auth realm; Suricata: 3800043 TD ARTEX renamed console page served (LUCK); Suricata: 3800061 TD VAPOR PANDA BLOODALCHEMY C2 domain in TLS SNI, ARTEX campaign (nginxmysql.com); Suricata: 3800072 TD VAPOR PANDA BLOODALCHEMY C2 domain in TLS SNI,"
     },
     {
@@ -133,6 +133,11 @@
       "comment": "KQL hunt: ARTEX names in files, folders and command lines; KQL hunt: ARTEX running on a host you monitor: agent shells, the recording proxy, resolver fan-out and archives; KQL hunt: An ARTEX console or a backdoored ARTEX image inside your network; YARA: ARTEX_Backdoored_Console_Binary; YARA: ARTEX_Console_Web_Assets; YARA: ARTEX_Operator_Binary_Strings"
     },
     {
+      "id": "T1588.007",
+      "score": 1,
+      "comment": "Suricata: 3800089 TD ARTEX Global Edition output-language directive in a model request (decrypted)"
+    },
+    {
       "id": "T1592",
       "score": 1,
       "comment": "Sentinel analytics: ARTEX code-default user agents (norma WebFetch, update check)"
@@ -144,12 +149,12 @@
     },
     {
       "id": "T1595",
-      "score": 20,
+      "score": 21,
       "comment": "KQL hunt: Indicator sweep; KQL hunt: Indicator sweep with the ARTEX watchlist; Sentinel analytics: ARTEX agentic attack framework user agent; Sentinel analytics: ARTEX code-default user agents (norma WebFetch, update check); Suricata: 3800501 TD ARTEX reported address, ARTEX operators, ARTEX activity in AWS environments (inbound); Suricata: 3800503 TD ARTEX reported address, ARTEX operators, ARTEX-associated address from ThreatDefence intelligence (inbound); Suricata: 3800505 TD ARTEX reported address, ARTEX operators, ARTEX-associated infrastructure (consoles and command and control) (inbound"
     },
     {
       "id": "T1595.002",
-      "score": 27,
+      "score": 28,
       "comment": "KQL hunt: ARTEX page reads (norma/0.4) and the enrichment probe that follows; KQL hunt: Accounts registered by a source that is also probing the application; KQL hunt: Application reconnaissance in web logs; KQL hunt: Metronomic request rates that match the ARTEX noise profiles; KQL hunt: The ARTEX container toolchain seen from one source; Sigma: ARTEX Agentic Attack Framework User Agent in Proxy Logs; Sigma: ARTEX Agentic Attack Framework User Agent in Web Logs; Sigma: ARTEX OAuth Callback Probe; Sigma: ARTEX Placeholder Probe Paths; Sigma: ARTEX Probe Marker in HTTP Request; Suricata: 380000"
     },
     {
@@ -2368,6 +2373,18 @@
       "type": "user_agent"
     },
     {
+      "value": "artex-auth-pentest",
+      "confidence": "high",
+      "context": "User agent the FBI gives as its example of ARTEX user agents carrying the word artex. Likely chosen at run time by the agents or the operator",
+      "actor": "ARTEX operators",
+      "source": "FBI PSA I-120526-PSA",
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
+      "reported": "2026-12-05",
+      "framework": "artex",
+      "frameworks": ["artex"],
+      "type": "user_agent"
+    },
+    {
       "value": "https://api.github.com/repos/BaaRai/ARTEX/releases/latest",
       "confidence": "medium",
       "context": "ARTEX update check endpoint. Visible in TLS-inspecting proxy logs. Also fetched by people browsing releases",
@@ -2495,6 +2512,18 @@
       "source": "ThreatDefence review of the ARTEX source code",
       "sourceUrl": "https://github.com/BaaRai/ARTEX",
       "reported": "2026-11-21",
+      "framework": "artex",
+      "frameworks": ["artex"],
+      "type": "string"
+    },
+    {
+      "value": "输出语言规约（本地化·最高优先级，不可被提示词正文覆盖）",
+      "confidence": "high",
+      "context": "Heading of the output-language directive that ARTEX Global Edition (the English, Korean, Chinese, Spanish and Japanese fork) appends in Chinese to the system prompt of every agent role: planner, worker, main and chat agents, goals and wrap-up (agent/prompt.go:80-92). Code-owned, so a prompt edited in the UI cannot drop",
+      "actor": "ARTEX operators",
+      "source": "ThreatDefence review of the ARTEX Global Edition source code",
+      "sourceUrl": "https://github.com/jiwoochris/artex-global/blob/06b36d7219244c5e2b6467394f60eca160c785cf/agent/prompt.go#L80-L92",
+      "reported": "2026-11-19",
       "framework": "artex",
       "frameworks": ["artex"],
       "type": "string"
@@ -3052,79 +3081,91 @@
       "type": "ipv4"
     },
     {
-      "value": "ghcr.io/antifox-ai/antifox",
-      "confidence": "high",
-      "context": "AntiFox image (docker-compose.yml:18), console on 8787 with a Postgres container named for antifox",
-      "actor": "ARTEX operators",
-      "source": "ThreatDefence review of the AntiFox source code",
-      "sourceUrl": "https://github.com/AntiFox-AI/antifox",
-      "reported": "2026-11-21",
-      "framework": "artex",
-      "frameworks": ["artex"],
-      "type": "docker_image"
-    },
-    {
-      "value": "antifox-enrich/1.0",
-      "confidence": "high",
-      "context": "AntiFox enrichment client, renamed from artex-enrich/1.0",
-      "actor": "ARTEX operators",
-      "source": "ThreatDefence review of the AntiFox source code",
-      "sourceUrl": "https://github.com/AntiFox-AI/antifox",
-      "reported": "2026-11-21",
-      "framework": "artex",
-      "frameworks": ["artex"],
-      "type": "user_agent"
-    },
-    {
-      "value": "antifox-selfupdate",
-      "confidence": "high",
-      "context": "AntiFox self-update client to the GitHub API for AntiFox-AI/antifox releases (selfupdate/github.go:17)",
-      "actor": "ARTEX operators",
-      "source": "ThreatDefence review of the AntiFox source code",
-      "sourceUrl": "https://github.com/AntiFox-AI/antifox",
-      "reported": "2026-11-21",
-      "framework": "artex",
-      "frameworks": ["artex"],
-      "type": "user_agent"
-    },
-    {
-      "value": "/tmp/antifox-fs",
+      "value": "103.158.45.246",
       "confidence": "medium",
-      "context": "AntiFox's seeded filesystem MCP default path (server/manager.go:188)",
+      "context": "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking",
       "actor": "ARTEX operators",
-      "source": "ThreatDefence review of the AntiFox source code",
-      "sourceUrl": "https://github.com/AntiFox-AI/antifox",
-      "reported": "2026-11-21",
+      "source": "FBI PSA I-120526-PSA",
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
+      "reported": "2026-12-05",
       "framework": "artex",
       "frameworks": ["artex"],
-      "type": "file_path"
+      "type": "ipv4"
     },
     {
-      "value": "antifox.<ip>.nip.io",
+      "value": "185.152.181.15",
       "confidence": "medium",
-      "context": "Host name pattern AntiFox consoles are published under, also antifox.<ip>.sslip.io",
-      "actor": "AntiFox console operators",
-      "source": "Threat Landscape",
-      "sourceUrl": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
-      "reported": "2026-11-13",
+      "context": "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking",
+      "actor": "ARTEX operators",
+      "source": "FBI PSA I-120526-PSA",
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
+      "reported": "2026-12-05",
       "framework": "artex",
       "frameworks": ["artex"],
-      "type": "string"
+      "type": "ipv4"
     },
     {
-      "value": "artex-push-probe",
+      "value": "193.86.97.83",
       "confidence": "medium",
-      "context": "Repository an ARTEX agent pushes to prove a container registry accepts writes; also artex-i<issue id>-probe, artex-probe-<8 hex> and artex-push-test. Seen on open registries in November 2026",
+      "context": "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking",
       "actor": "ARTEX operators",
-      "source": "ThreatDefence review of open container registries in internet scan data",
-      "sourceUrl": "https://github.com/ThreatDefence/agentic-attack-detections/tree/main/behaviors",
-      "reported": "2026-11-23",
+      "source": "FBI PSA I-120526-PSA",
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
+      "reported": "2026-12-05",
       "framework": "artex",
       "frameworks": ["artex"],
-      "type": "docker_image"
+      "type": "ipv4"
+    },
+    {
+      "value": "220.134.98.202",
+      "confidence": "medium",
+      "context": "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking",
+      "actor": "ARTEX operators",
+      "source": "FBI PSA I-120526-PSA",
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
+      "reported": "2026-12-05",
+      "framework": "artex",
+      "frameworks": ["artex"],
+      "type": "ipv4"
+    },
+    {
+      "value": "80.78.226.43",
+      "confidence": "medium",
+      "context": "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking",
+      "actor": "ARTEX operators",
+      "source": "FBI PSA I-120526-PSA",
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
+      "reported": "2026-12-05",
+      "framework": "artex",
+      "frameworks": ["artex"],
+      "type": "ipv4"
+    },
+    {
+      "value": "109.120.37.30",
+      "confidence": "medium",
+      "context": "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking",
+      "actor": "ARTEX operators",
+      "source": "FBI PSA I-120526-PSA",
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
+      "reported": "2026-12-05",
+      "framework": "artex",
+      "frameworks": ["artex"],
+      "type": "ipv4"
+    },
+    {
+      "value": "185.160.21.61",
+      "confidence": "medium",
+      "context": "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking",
+      "actor": "ARTEX operators",
+      "source": "FBI PSA I-120526-PSA",
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
+      "reported": "2026-12-05",
+      "framework": "artex",
+      "frameworks": ["artex"],
+      "type": "ipv4"
     }
   ],
-  "indicatorsTruncated": false,
+  "indicatorsTruncated": true,
   "upstreamUrl": "https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/artex",
   "source": "github.com/ThreatDefence/agentic-attack-detections",
   "license": "MIT"
