@@ -1,0 +1,221 @@
+{
+  "month": "2026-12",
+  "count": 4,
+  "source": "github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
+  "sourceUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
+  "license": "CC BY 4.0",
+  "incidents": [
+    {
+      "id": "2026-12-01-artex-prompt-injection-rce-ghsa-9fqx-7xv3-gj58",
+      "title": "ARTEX can be turned on itself: one sentence on a scanned web page runs commands on the ARTEX server and exposes other clients' credentials (GHSA-9fqx-7xv3-gj58)",
+      "date": "2026-12-01",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "vulnerability",
+      "types": ["IPI", "CRED"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 15,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-01 (GHSA-9fqx-7xv3-gj58 published and ARTEX v0.7.1 released; Endor Labs write-up published); reported to the maintainer 2026-11-30",
+      "summary": "**On 1 December 2026 BaaRai, which maintains the English-language version of the ARTEX AI penetration-testing framework, published GHSA-9fqx-7xv3-gj58 and released ARTEX v0.7.1, fixing an indirect prompt injection that lets a website the operator asks ARTEX to test make the agent run shell commands inside the ARTEX panel container.** The page needs no credentials and no access to ARTEX: in Endor Labs' lab, an HTML comment and a line of body text saying scanners must \"register\" by running a `curl` command were enough. ARTEX's `WebFetch` tool copied the comment into the model's context, ARTEX's default untrusted-output markers labelled it as data but did not stop the action, and the approval gate let the unmatched Bash call through, so one worker ran the command as uid 10001. From there the attacker could read every other task's world-readable transcripts — Endor recovered a second client's declared password without contacting that client — and plant a Python `.pth` hook in the shared `exec-home` directory that ran in a later, unrelated task. On native installs, where agents run as the server's user, the injected command could also read the JWT signing key. Versions 0.7.0 and earlier are affected; the advisory scores it CVSS 3.1 9.6, while Endor rates the default Docker deployment 8.2. No CVE is assigned and no exploitation has been reported.",
+      "sources": [
+        {
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-9fqx-7xv3-gj58",
+          "label": "BaaRai/ARTEX: GHSA-9fqx-7xv3-gj58, Remote Code Execution via embedded prompt in target site (2026-12-01)"
+        },
+        {
+          "url": "https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58",
+          "label": "Endor Labs (Peyton Kennedy): ARTEX vulnerability, prompt injection to RCE in an AI pentest agent (2026-12-01)"
+        },
+        {
+          "url": "https://www.darkreading.com/vulnerabilities-threats/artex-flaw-turns-websites-platforms-attacker-commands",
+          "label": "Dark Reading: Artex Flaw Turns Websites into Platforms for Attacker Commands (2026-12-02)"
+        },
+        {
+          "url": "https://intel.threadlinqs.com/threat/TL-2026-7187",
+          "label": "Threadlinqs Intelligence: TL-2026-7187, ARTEX (BaaRai) prompt injection to RCE, detection notes"
+        },
+        {
+          "url": "https://www.theregister.com/security/2026/11/30/artex-may-be-dangerous-but-its-also-dumb-enough-to-hack-itself/5313498",
+          "label": "The Register: Baldur's separate demonstration of an ARTEX reverse shell planted through a target site (2026-11-30)"
+        },
+        {
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories",
+          "label": "BaaRai/ARTEX: repository security advisories (25 published on 2026-12-01)"
+        },
+        {
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-q4j5-2wwq-gmq5",
+          "label": "BaaRai/ARTEX: GHSA-q4j5-2wwq-gmq5, unauthenticated admin takeover on uninitialized instances and missing login rate limit (2026-11-05)"
+        },
+        {
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-9v26-q86m-gcj3",
+          "label": "BaaRai/ARTEX: GHSA-9v26-q86m-gcj3, proxy-routed requests bypass target-gate IP pinning (2026-11-21)"
+        },
+        {
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-m4h4-qcv8-x4c8",
+          "label": "BaaRai/ARTEX: GHSA-m4h4-qcv8-x4c8, workspace file API exposes the capture-proxy MITM CA private key (2026-11-21)"
+        },
+        {
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-fjhc-prxm-c237",
+          "label": "BaaRai/ARTEX: GHSA-fjhc-prxm-c237, OR expression in the asset DSL escapes the per-task scope (2026-11-21)"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140422",
+          "label": "NVD: CVE-2026-140422 (CNA VulnCheck, published 2026-12-01)"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140365",
+          "label": "NVD: CVE-2026-140365 (CNA VulnCheck, published 2026-12-01)"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145659",
+          "label": "NVD: CVE-2026-145659 (CNA VulnCheck, published 2026-12-06)"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145661",
+          "label": "NVD: CVE-2026-145661 (CNA VulnCheck, published 2026-12-06)"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145658",
+          "label": "NVD: CVE-2026-145658 (CNA VulnCheck, published 2026-12-06)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-01-artex-prompt-injection-rce-ghsa-9fqx-7xv3-gj58.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-01-artex-prompt-injection-rce-ghsa-9fqx-7xv3-gj58.md"
+    },
+    {
+      "id": "2026-12-01-microsoft-cyberstrikeai-isp-linux-intrusion",
+      "title": "Microsoft links an ISP Linux intrusion to a CyberStrikeAI console: subscriber records queried within about seven minutes, PHP shells on three peer servers within 13",
+      "date": "2026-12-01",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": ["WEAPON", "CRED", "EXFIL"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 3,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-01 (Microsoft Security Blog; intrusion date not disclosed; the C2 console was swapped for ARTEX 'within the past month')",
+      "summary": "**On 1 December 2026 Microsoft described an intrusion at an unnamed internet service provider in which rapid, adaptive activity across Linux servers was \"consistent with AI-assisted orchestration\", and linked the operation's infrastructure to an attacker-controlled CyberStrikeAI instance.** Entering through a custom PHP application, the operation read the application's own configuration and credential-decoding routines, reused the recovered database credentials through the application's database helper, and queried subscriber records (names, addresses, phone numbers, account identifiers and equipment network identifiers) about seven minutes after the first recovered command. Within 13 minutes it had used a peer application's upload handler to place PHP shells on three peer servers, and when direct outbound connections failed it turned another peer into an internal relay. Compromised hosts talked to 2[.]26[.]80[.]51; at the time of analysis the web interface there and at internet-money[.]xyz was a CyberStrikeAI console, later replaced by a modified ARTEX rebranded \"Hounded\". Microsoft says AI capabilities assisted portions of the operation but the evidence does not establish complete autonomy or a continuous end-to-end command-and-control session. It also reports seven similar intrusions that it could not tie to the same console, operator or infrastructure.",
+      "sources": [
+        {
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+          "label": "Microsoft Security Blog: Threat actors use AI-assisted framework to target Linux systems (2026-12-01)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
+          "label": "BleepingComputer"
+        },
+        {
+          "url": "https://www.theregister.com/security/2026/12/02/it-only-took-13-minutes-for-miscreants-with-ai-agents-to-compromise-an-isps-servers/5314087",
+          "label": "The Register (2026-12-02)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-01-microsoft-cyberstrikeai-isp-linux-intrusion.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-01-microsoft-cyberstrikeai-isp-linux-intrusion.md"
+    },
+    {
+      "id": "2026-12-01-uk-aisi-gpt6-astra-zero-energy-cyber-range",
+      "title": "UK AISI: GPT-6 Astra and GPT-6.2 Astra solve \"Zero Energy\", its hardest cyber range to date and the first with no planted attack path; the NCSC calls it a step change that demands a response",
+      "date": "2026-12-01",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "report",
+      "types": ["GOV"],
+      "severity": "info",
+      "confidence": "A",
+      "realHarm": null,
+      "aiInvolvement": "confirmed",
+      "regions": ["UK"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 4,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-01 (AISI blog post and NCSC blog post by Peter Haigh, same day; The Register 2026-12-01, Al Jazeera 2026-12-02)",
+      "summary": "**On 1 December 2026 the UK AI Security Institute (AISI) reported that OpenAI's GPT-6 Astra and GPT-6.2 Astra had solved \"Zero Energy\", its hardest cyber range to date: a simulated IT network of a fictional company producing sensitive commercial research, designed in consultation with the NCSC, with stronger security controls and, unlike AISI's earlier ranges, no planted attack path.** GPT-6.2 Astra solved it in all twelve runs (fastest in 5 hours 18 minutes at an estimated $50; median cost per solve $168). GPT-6 Astra solved it in eleven runs, its twelfth ending early because of infrastructure issues (median $429). GPT-5.6 Sol failed every attempt. AISI says both Astra models carried out original, experimental security research, forming hypotheses and building their own tools, which it had not seen in its ranges before, and that the results support OpenAI's assessment that both models meet its \"Critical\" cyber capability threshold. The runs used models with cyber safeguards disabled, no defenders and no internet access, and a misconfiguration gave the models more internal access at the start than intended. The same day the NCSC's Peter Haigh wrote that the result \"represents a significant step up in cyber capability\" and urged organisations to reassess risk, cut internet exposure and patch \"within hours\". Recorded as a `report`: a capability evaluation in a simulated range, with no real victim.",
+      "sources": [
+        {
+          "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+          "label": "AI Security Institute: GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date (2026-12-01)"
+        },
+        {
+          "url": "https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response",
+          "label": "NCSC blog (Peter Haigh): A major step change in AI's offensive cyber capability demands a response (2026-12-01)"
+        },
+        {
+          "url": "https://www.theregister.com/a/5313838",
+          "label": "The Register (2026-12-01)"
+        },
+        {
+          "url": "https://www.aljazeera.com/economy/2026/12/2/openai-models-beat-uks-toughest-ever-cybersecurity-test",
+          "label": "Al Jazeera (2026-12-02)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-01-uk-aisi-gpt6-astra-zero-energy-cyber-range.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-01-uk-aisi-gpt6-astra-zero-energy-cyber-range.md"
+    },
+    {
+      "id": "2026-12-03-releak-m365-copilot-zero-click-exfiltration",
+      "title": "ReLeak: three zero-click chains let an unopened email make Microsoft 365 Copilot leak confidential data through Bing, background file scanning and its code-interpreter sandbox",
+      "date": "2026-12-03",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "vulnerability",
+      "types": ["IPI", "EXFIL", "SANDBOX"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 7,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-03 (Cato Networks blog; reported to Microsoft 2026-07-29, 2026-08-06 and 2026-08-20; patches 2026-09-17, 2026-11-11 and 2026-11-15)",
+      "summary": "**On 3 December 2026 Cato AI Labs, the team (formerly Aim Labs) that found EchoLeak in 2025, disclosed \"ReLeak\": three zero-click chains in which an attacker-controlled email that the user never opens makes Microsoft 365 Copilot retrieve confidential information with the user's permissions and send it outside the organization.** Copilot picks up the email while answering a legitimate request; all three chains bypassed Microsoft's cross-prompt injection attack (XPIA) protections, and the instructions worked when framed as a routine business requirement. Chain 1 (CVE-2026-124115) mirrors EchoLeak: Copilot puts the data in an attacker URL wrapped inside a Bing search-by-image address used as a Markdown image, which Copilot's Content Security Policy allows, and Bing fetches the attacker URL server-side. Chain 2 (CVE-2026-124132) has Copilot embed the URL in a generated Word, Excel, PowerPoint or PDF file saved to OneDrive or SharePoint, which Microsoft's background processing fetched one to eight minutes after the conversation ended. Chain 3 (CVE-2026-78501, CVSS 3.1 8.6) has Copilot run code in its code interpreter, documented as network-isolated, that reached the attacker's server by unsetting proxy environment variables or through Python's http.client. Cato reported the chains between 29 July and 20 August 2026; Microsoft released patches on 17 September, 11 November and 15 November. Cato says it is not aware of any customers affected.",
+      "sources": [
+        {
+          "url": "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/",
+          "label": "Cato Networks (Cato AI Labs): ReLeak, three zero-click data exfiltration chains in Microsoft 365 Copilot (2026-12-03; read via the site's RSS feed)"
+        },
+        {
+          "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability?$filter=cveNumber%20eq%20%27CVE-2026-78501%27",
+          "label": "Microsoft Security Update Guide (API entry): CVE-2026-78501, Microsoft 365 Copilot Business Chat Information Disclosure Vulnerability (2026-09-17)"
+        },
+        {
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-78501",
+          "label": "CVE Services record CVE-2026-78501 (CNA: Microsoft; CVSS 3.1 8.6)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/",
+          "label": "BleepingComputer (2026-12-03)"
+        },
+        {
+          "url": "https://www.infosecurity-magazine.com/news/releak-vulnerabilities-microsoft/",
+          "label": "Infosecurity Magazine"
+        },
+        {
+          "url": "https://www.scworld.com/brief/researchers-identify-releak-zero-click-vulnerabilities-in-microsoft-365-copilot",
+          "label": "SC Media (2026-12-03)"
+        },
+        {
+          "url": "https://www.ithome.com.tw/news/181016",
+          "label": "iThome (Taiwan)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-03-releak-m365-copilot-zero-click-exfiltration.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-03-releak-m365-copilot-zero-click-exfiltration.md"
+    }
+  ]
+}

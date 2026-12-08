@@ -528,10 +528,10 @@
       "regions": ["GLOBAL"],
       "landmark": true,
       "disputed": false,
-      "sourceCount": 3,
+      "sourceCount": 13,
       "datePrecision": "day",
       "dateRaw": "2026-04-24",
-      "summary": "Google advisory **GHSA-wpqr-6v78-jr5g**, **CVSS 3.1 score 10.0**, **no CVE assigned**. Two design gaps combine: (1) **headless mode automatically trusts any workspace directory it processes** — a malicious `.gemini/` config is loaded without user consent; (2) **`--yolo` mode ignores the fine-grained tool allowlist** — a prompt injection can invoke arbitrary shell commands.\nResult: **an unprivileged outsider (say, a contributor submitting a PR) can execute commands on the CI runner before the Gemini sandbox initialises**, obtaining secrets, credentials and source code from the workflow environment. Fixed in: `@google/gemini-cli` v0.39.1+ (preview line v0.40.0-preview.3), `google-github-actions/run-gemini-cli` v0.1.22+",
+      "summary": "Google advisory **GHSA-wpqr-6v78-jr5g**, **CVSS 3.1 score 10.0**, **CVE-2026-12537** (assigned later; NVD published 2026-06-24). Two design gaps combine: (1) **headless mode automatically trusts any workspace directory it processes** — a malicious `.gemini/` config is loaded without user consent; (2) **`--yolo` mode ignores the fine-grained tool allowlist** — a prompt injection can invoke arbitrary shell commands.\nResult: **an unprivileged outsider (say, a contributor submitting a PR) can execute commands on the CI runner before the Gemini sandbox initialises**, obtaining secrets, credentials and source code from the workflow environment. Fixed in: `@google/gemini-cli` v0.39.1+ (preview line v0.40.0-preview.3), `google-github-actions/run-gemini-cli` v0.1.22+",
       "sources": [
         {
           "url": "https://thehackernews.com/2026/04/google-fixes-cvss-10-gemini-cli-ci-rce.html",
@@ -544,6 +544,46 @@
         {
           "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-gemini-cli-rce-cvss10-ai-tool-security-202/",
           "label": "CSA"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-wpqr-6v78-jr5g",
+          "label": "GitHub Advisory Database (GHSA-wpqr-6v78-jr5g, linked to CVE-2026-12537)"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85259",
+          "label": "NVD: CVE-2026-85259 (published 2026-12-01; CISA enrichment: exploitation none)"
+        },
+        {
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-85259",
+          "label": "CVE record CVE-2026-85259 (CNA GoogleCloud; reporter credit: Dan Lisichkin)"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-g6vw-c6rx-j9ph",
+          "label": "GitHub Advisory Database: GHSA-g6vw-c6rx-j9ph (CVE-2026-85259, CVSS 4.0 10.0)"
+        },
+        {
+          "url": "https://github.com/google-gemini/gemini-cli/pull/26897",
+          "label": "google-gemini/gemini-cli PR #26897: persist-credentials false in 33 workflows (merged 2026-05-12)"
+        },
+        {
+          "url": "https://github.com/google-github-actions/run-gemini-cli/pull/518",
+          "label": "google-github-actions/run-gemini-cli PR #518: persist-credentials false in six workflows (merged 2026-05-11)"
+        },
+        {
+          "url": "https://www.stepsecurity.io/blog/cve-2026-85259-gemini-cli-triage-flaw-lets-issue-authors-run-code-in-github-actions",
+          "label": "StepSecurity: CVE-2026-85259 Gemini CLI triage flaw lets issue authors run code in GitHub Actions (2026-12-03)"
+        },
+        {
+          "url": "https://www.security-next.com/193685",
+          "label": "Security NEXT (2026-12-03, in Japanese)"
+        },
+        {
+          "url": "https://pillar.security/blog/my-agentic-trust-issues-from-prompt-injection-to-supply-chain-compromise-on-gemini-cli",
+          "label": "Pillar Security (Dan Lisichkin): My Agentic Trust Issues, from prompt injection to supply-chain compromise on Gemini CLI (2026-05-05)"
+        },
+        {
+          "url": "https://www.pillar.security/blog/a-wif-of-fresh-access-how-a-github-issue-on-gemini-cli-led-to-gcp-project-compromise",
+          "label": "Pillar Security (Dan Lisichkin): A WIF of fresh access, how a GitHub issue on Gemini CLI led to GCP project compromise (2026-08-18)"
         }
       ],
       "upstreamPath": "incidents/2026-04/2026-04-24-gemini-cli-pr-ci.md",
