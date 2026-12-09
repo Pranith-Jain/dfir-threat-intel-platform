@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T02:01:41.240Z",
+  "generatedAt": "2026-12-09T15:18:18.246Z",
   "upstream": {
     "site": "https://tldrcve.com",
     "list": "https://tldrcve.com/cves/",
@@ -8,12 +8,12 @@
     "scale": "https://tldrcve.com/how-we-rate/"
   },
   "stats": {
-    "cves": 67,
-    "details": 67,
+    "cves": 68,
+    "details": 68,
     "versions": 62,
     "byVerdict": {
       "Patch now": 25,
-      "Patch now if…": 36,
+      "Patch now if…": 37,
       "Next cycle": 6
     }
   },
@@ -5728,6 +5728,125 @@
           }
         ],
         "url": "https://tldrcve.com/teamviewer-rce/"
+      }
+    },
+    {
+      "slug": "iis2bleed",
+      "name": "iis2bleed",
+      "meta": "Windows HTTP.sys (IIS) · CVE-2026-145705",
+      "line": "No login, IIS over HTTP/2. Exploit shown, not public.",
+      "verdict": "Patch now if…",
+      "scareLevel": 2.6,
+      "meterLabel": "Check today",
+      "disclosed": "2026-12-08",
+      "url": "https://tldrcve.com/iis2bleed/",
+      "detail": {
+        "slug": "iis2bleed",
+        "kicker": "Windows HTTP.sys (IIS) · CVE-2026-145705",
+        "name": "iis2bleed",
+        "verdict": "Patch now if…",
+        "verdictHint": "No login, IIS over HTTP/2. Exploit shown, not public.",
+        "summary": "",
+        "meterLabel": "Check today",
+        "meterHint": "Find out if you're affected. If you are, patch.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1,3"
+          },
+          {
+            "yes": false,
+            "text": "No attacks seen yet 1"
+          },
+          {
+            "yes": false,
+            "text": "Not on CISA's exploited list 4"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "Windows without the December update",
+            "hint": null,
+            "body": "Microsoft lists Windows Server 2019, 2022 and 2025, Windows 10 (1809, 21H2, 22H2) and Windows 11 (24H2, 25H2, 26H1, 26H2). Fixed builds include Server 2019 10.0.17763.9623, Server 2022 10.0.20348.6016 and Server 2025 10.0.26100.34029. 1,2",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "It serves HTTP/2 or HTTP/3",
+            "hint": "command",
+            "body": "IIS, or another app on http.sys, answers over HTTP/2 or HTTP/3; HTTP/1.1 isn't affected. The researchers say HTTP/2 is the default for HTTPS sites on IIS 10, and HTTP/3 is off on Server 2022 unless it was turned on. Their check below prints 2 when HTTP/2 is on. It doesn't test HTTP/3: they say to assume HTTP/3 is on as well on recent Windows versions. Behind a CDN it tests the CDN, not your server. 3 curl -so /dev/null -w '%{http_version}\\n' --http2 https://your-site/",
+            "code": [
+              "curl -so /dev/null -w '%{http_version}\\n' --http2 https://your-site/"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Install the December update",
+            "hint": null,
+            "body": "Install the 8 Dec 2026 Windows security update for your version; Microsoft's advisory lists the update for each one. We'd plan a restart. 1,3",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Can't patch yet: turn off HTTP/2",
+            "hint": null,
+            "body": "The researchers say turning off HTTP/2 and HTTP/3 is the only workaround that stops the leak and the crash. Set EnableHttp2Tls , EnableHttp2Cleartext and EnableHttp3 to 0 under HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters and reboot; note the current values first. It applies to every site and service on the machine. Their other steps (blocking ~ in URLs, stripping 8.3 short file names) only block the short-name route to web.config and page source; the leak of other cached files and the crash remain. 3",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Change secrets if you were exposed",
+            "hint": null,
+            "body": "Reading web.config needs it to have an 8.3 short name and ASP.NET not to handle every request ( runAllManagedModulesForAllRequests not set to true). If such a server answered over HTTP/2 or HTTP/3 before you patched, the researchers say to change the secrets in the file, such as connection-string passwords, after closing the leak. If web.config has an explicit <machineKey> , which the code execution route needs, rotate it too. 3",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Look for it in the logs",
+            "hint": null,
+            "body": "The researchers say to look in IIS logs for 404s on short names such as WEB~1.CON followed by 206 replies to the same client. The 404s alone can come from ordinary short-name scanners; the 206s that follow are what point to this attack. 3",
+            "code": []
+          },
+          {
+            "num": "5",
+            "title": "What would make it Patch now",
+            "hint": null,
+            "body": "Attacks seen, a CISA KEV listing, or the exploit's release: the researchers say they'll publish it later, with no date, to give admins time to update. We'll check again by 11 Dec 2026. 3,4",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+            "title": "Microsoft MSRC: CVE-2026-145705, HTTP.sys Information Disclosure Vulnerability",
+            "date": "2026-12-08"
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-145705",
+            "title": "CVE record: CVE-2026-145705, affected and fixed Windows builds",
+            "date": "2026-12-08"
+          },
+          {
+            "url": "https://iis2bleed.com/",
+            "title": "iis2bleed.com: the researchers' write-up, conditions, workarounds and detection",
+            "date": "2026-12-08"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA: Known Exploited Vulnerabilities catalog (not listed)",
+            "date": null
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-09",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/iis2bleed/"
       }
     },
     {
