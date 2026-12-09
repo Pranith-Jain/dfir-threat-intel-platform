@@ -1,0 +1,359 @@
+{
+  "type": "cyber",
+  "date": "2026-12-09",
+  "threatLevel": "",
+  "executiveSummary": "Direct OT risk: Active targeting of Siemens S7 PLCs with AI-generated Python scripts leveraging snap7/S7comm elevates the likelihood of unauthorized memory reads/writes and process manipulation across multiple CI sectors; immediate network isolation of TCP/102 and validation of PLC configurations is recommended. Security Advisory Critical unauthenticated RCE in CODESYS Control runtimes (CVE-2026-127148) allows takeover of PLCs without credentials across common industrial platforms (Windows/Linux/VxWorks/QNX); apply vendor updates, remove internet exposure, and strictly limit online services from trusted engineering hosts only. View Article Multiple OT/IIoT gateway and OPC UA ecosystem issues (Advantech EKI-1242 series unauth management and code execution; Eclipse Milo authorization/DoS flaws) expand high-impact paths to field assets; isolate management protocols, enforce strong TLS validation, and patch immediately where fixes exist. CISA Bulletin CISA Bulletin Enterprise-to-OT pivot risk: Actively exploited Exchange OWA XSS (CVE-2026-145693) and Azure API Management authorization flaws enable mailbox/session abuse and secrets exposure; enforce mitigations, patch on release, rotate credentials, and curb public exposure of OWA/APIM. View Article View Article Edge/perimeter resilience: A Linux Netfilter/conntrack IPv6 flaw enables firewall bypass of stateful rules, and a musl/OpenSSH bug allows trivial password auth bypass on PAM-less builds; patch kernels and OpenSSH, disable password auth, and block abnormal IPv6 extension headers. View Article Security Advisory AI-enabled intrusion acceleration: Government and vendor reporting confirm use of autonomous agentic frameworks (e.g., ARTEX) and LLM-assisted campaigns (e.g., Apereo CAS SSO intrusions), reducing defender time-to-detect/contain; emphasize identity hardening, behavior-based detections, and automated containment with human review. Security Advisory View Article Crypto ecosystem transition: Browser distrust of P-256 CA chains by March 2027 and AI-assisted cryptanalysis disclosures necessitate immediate crypto-inventory and PQC/hybrid migration planning across OT/enterprise interfaces to avoid outages and reduce long-term risk. View Article Supporting Report",
+  "keyFindings": [
+    {
+      "title": "AI-generated scripts actively target Siemens S7 PLCs; S7comm memory read/write a",
+      "summary": "AI-generated scripts actively target Siemens S7 PLCs; S7comm memory read/write attempts observed. Security Advisory"
+    },
+    {
+      "title": "CODESYS Control unauthenticated RCE (CVE-2026-127148) affects widely deployed PL",
+      "summary": "CODESYS Control unauthenticated RCE (CVE-2026-127148) affects widely deployed PLC ecosystems; patch to fixed runtimes and remove internet exposure. View Article"
+    },
+    {
+      "title": "Advantech EKI-1242* gateways",
+      "summary": "unauth OS command execution and critical management functions over TCP/5058 enable remote takeover. CISA Bulletin"
+    },
+    {
+      "title": "OPC UA (Eclipse Milo) flaws allow denied method execution in batches, diagnostic",
+      "summary": "OPC UA (Eclipse Milo) flaws allow denied method execution in batches, diagnostics leakage, and DoS; harden policies and update libraries. CISA Bulletin"
+    },
+    {
+      "title": "Exchange OWA CVE-2026-145693 under active attack; emergency mitigations required",
+      "summary": "Exchange OWA CVE-2026-145693 under active attack; emergency mitigations required pending patches; restrict public OWA. View Article"
+    },
+    {
+      "title": "Linux Netfilter/conntrack IPv6 flaw enables firewall bypass of stateful rules; p",
+      "summary": "Linux Netfilter/conntrack IPv6 flaw enables firewall bypass of stateful rules; patch kernels and restrict IPv6 extension headers. View Article"
+    },
+    {
+      "title": "OpenSSH on musl without PAM",
+      "summary": "trivial password-auth bypass; disable password auth and upgrade immediately. Security Advisory"
+    },
+    {
+      "title": "AI-enabled agentic frameworks (ARTEX et al.) confirmed by FBI/CISA; measurable s",
+      "summary": "AI-enabled agentic frameworks (ARTEX et al.) confirmed by FBI/CISA; measurable speed/scale gains across kill chains. Security Advisory"
+    },
+    {
+      "title": "Crypto transition risk",
+      "summary": "Chrome/Edge to distrust P-256 CA keys in 2027; begin CNSA/PQC-hybrid planning now. View Article"
+    }
+  ],
+  "dashboard": {
+    "kpis": [
+      {
+        "value": "HIGH",
+        "label": "Overall OT Threat Level",
+        "trend": "Driven by active PLC targeting and unauth OT RCE paths"
+      },
+      {
+        "value": "18",
+        "label": "Items to Escalate (Priority Action)",
+        "trend": "Includes PLC, gateways, Exchange/APIM, VPN, kernel/SSH"
+      },
+      {
+        "value": "10+",
+        "label": "Actively Exploited/KEV-Aligned",
+        "trend": "Exchange OWA, PingIDM, APIM, Acronis, Danfoss, more"
+      },
+      {
+        "value": "Confirmed",
+        "label": "AI-Assisted Adversary Activity",
+        "trend": "Agentic frameworks & SSO-focused intrusions"
+      }
+    ],
+    "activelyExploited": [],
+    "vendors": [
+      "Siemens S7 PLCs (S7-1200/1500/300/400)",
+      "CODESYS Control runtimes",
+      "Advantech EKI-1242EIMS/IEIMS",
+      "Eclipse Milo (OPC UA)",
+      "Microsoft Exchange OWA",
+      "Microsoft Azure APIM (Classic)",
+      "Ivanti Connect Secure VPN",
+      "Linux Kernel (Netfilter/conntrack)",
+      "OpenSSH (musl builds, no PAM)",
+      "Apereo CAS (SSO)",
+      "HashiCorp Terraform/Vault (supply chain)"
+    ],
+    "sectors": [
+      "Critical Manufacturing, Energy, Water and Wastewater Systems, Chemical, Food & Agriculture, Transportation/Logistics, Healthcare, Public Sector/Government IT."
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [],
+  "relevance": "- Direct asset impact: Siemens S7 PLC memory manipulation attempts and CODESYS unauth RCE pose immediate safety, reliability, and integrity risks to industrial processes. - OT gateway/edge exposure: Unauthenticated management and firmware update weaknesses on Advantech gateways create remote takeover paths inside control zones. - Protocol/stack risks: OPC UA server-side authorization/DoS defects (Eclipse Milo) and S7comm misuse increase the need for strict segmentation, method-policy hardening, and ICS-aware monitoring. - Enterprise-to-OT pivot: Actively exploited Exchange OWA, Azure APIM, VPN (Ivanti), OpenSSH/Kernels expand initial-access, credential theft, and lateral movement into OT-connected environments. PLC: Siemens S7-1200/1500 (+ S7-300/400) PLC Runtime: CODESYS Control (multi-OS) Gateways: Advantech EKI-1242* OPC UA: Eclipse Milo libs Identity & Email: OWA/APIM/CAS",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Siemens S7 PLC targeting via S7comm/snap7 (active operations). Security Advisory",
+        "CODESYS Control RCE CVE-2026-127148 (unauth, multi-OS/runtime). View Article",
+        "Advantech EKI-1242 EIMS/IEIMS: unauth command exec/firmware manipulation; OPC UA DoS noted. CISA Bulletin",
+        "Eclipse Milo (OPC UA) role/DoS issues across 0.6.0-1.1.4; update/harden method policies. CISA Bulletin",
+        "Danfoss AK-SM 800A (KEV): exploited flaws on industrial refrigeration/HVAC controllers. CISA KEV"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "title": "",
+      "severity": "escalate",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-231a",
+          "label": "Security Advisory"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "escalate",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
+          "label": "View Article"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "escalate",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://www.cisa.gov/news-events/bulletins/sb26-264",
+          "label": "CISA Bulletin"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "escalate",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html",
+          "label": "View Article"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "escalate",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
+          "label": "View Article"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "escalate",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-015/",
+          "label": "Security Advisory"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "escalate",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+          "label": "View Article"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "escalate",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+          "label": "View Article"
+        },
+        {
+          "url": "https://www.infosecurity-magazine.com/news/attacker-ai-target-companies-via/",
+          "label": "Supporting Report"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "escalate",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://www.infosecurity-magazine.com/news/hashicorp-ci-breach-signing-keys/",
+          "label": "View Article"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "escalate",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-194a",
+          "label": "Joint Advisory"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "escalate",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+          "label": "View Article"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "escalate",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://www.cisa.gov/news-events/bulletins/sb26-222",
+          "label": "CISA Bulletin"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "monitor",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html",
+          "label": "View Article"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "monitor",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-08",
+          "label": "Security Advisory"
+        },
+        {
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-09",
+          "label": "Security Advisory"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "monitor",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-07",
+          "label": "Security Advisory"
+        },
+        {
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-05",
+          "label": "Security Advisory"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "monitor",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-02",
+          "label": "Security Advisory"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "monitor",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-017/",
+          "label": "CERT-FR Alert"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "monitor",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/",
+          "label": "CERT-FR Alert"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "monitor",
+      "text": "",
+      "chips": [],
+      "sources": [
+        {
+          "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/",
+          "label": "CERT-FR Alert"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "severity": "ignore",
+      "text": "",
+      "chips": [],
+      "sources": []
+    }
+  ],
+  "ttps": {
+    "descriptions": [],
+    "mitreIds": []
+  },
+  "outlook72h": "- Expect continued exploitation of Exchange OWA and opportunistic pivots through VPNs and exposed PHP/HTTP stacks; prioritize mitigations and credential rotations now. - Increased probing of PLC endpoints and OT gateways likely as public reporting spreads; tighten ACLs, review logs for anomalous S7comm/OPC UA traffic, and prepare offline restore paths for key controllers. - Supply-chain vigilance: pause automated provider upgrades (Terraform/Vault) until signing key rotations are confirmed; verify attestations before deployment. - Network controls: enforce IPv6 ingress filtering and fragment policies while kernel updates propagate across fleets.",
+  "relatedCves": [
+    "CVE-2026-127148",
+    "CVE-2026-145693",
+    "CVE-2026-109618"
+  ]
+}
