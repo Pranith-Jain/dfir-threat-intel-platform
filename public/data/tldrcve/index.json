@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T15:18:18.246Z",
+  "generatedAt": "2026-12-10T05:54:02.565Z",
   "upstream": {
     "site": "https://tldrcve.com",
     "list": "https://tldrcve.com/cves/",
@@ -8,12 +8,12 @@
     "scale": "https://tldrcve.com/how-we-rate/"
   },
   "stats": {
-    "cves": 68,
-    "details": 68,
-    "versions": 62,
+    "cves": 69,
+    "details": 69,
+    "versions": 63,
     "byVerdict": {
-      "Patch now": 25,
-      "Patch now if…": 37,
+      "Patch now": 27,
+      "Patch now if…": 36,
       "Next cycle": 6
     }
   },
@@ -429,6 +429,177 @@
           }
         ],
         "url": "https://tldrcve.com/citrix-netscaler/"
+      }
+    },
+    {
+      "slug": "nemesiis",
+      "name": "NemesIIS",
+      "meta": ".NET Framework (IIS) · CVE-2026-142748",
+      "line": "Exploited, no login, default IIS. In CISA KEV.",
+      "verdict": "Patch now",
+      "scareLevel": 3.7,
+      "meterLabel": "Drop everything",
+      "disclosed": "2026-12-08",
+      "url": "https://tldrcve.com/nemesiis/",
+      "detail": {
+        "slug": "nemesiis",
+        "kicker": ".NET Framework (IIS) · CVE-2026-142748",
+        "name": "NemesIIS",
+        "verdict": "Patch now",
+        "verdictHint": "Exploited, no login, default IIS. In CISA KEV.",
+        "summary": "",
+        "meterLabel": "Drop everything",
+        "meterHint": "Attackers are already on it. Patch now.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1"
+          },
+          {
+            "yes": true,
+            "text": "✓ Public exploit code is out 8,9"
+          },
+          {
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 8,9,7"
+          },
+          {
+            "yes": true,
+            "text": "✓ On CISA's exploited list (fix by 12 Dec) 7"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "Windows server running ASP.NET",
+            "hint": null,
+            "body": "An ASP.NET site on .NET Framework (Web Forms, MVC or Web Pages). Microsoft says the app must allow runtime compilation. Searchlight confirmed it on a fresh Windows install with IIS and ASP.NET turned on and the default website unchanged, and says Windows Server 2012 to 2025 are vulnerable; you don't need a custom site. ASP.NET Core and .NET 5 and later aren't affected. 1,3,6",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "December update not installed",
+            "hint": null,
+            "body": "Microsoft lists updates for .NET Framework 3.5 and 4.6.2 to 4.8.1 on Windows 10, Windows 11 and Windows Server 2016 to 2025. Fixed builds: 4.8.1 at 4.8.9366.0 (4.8.10011.0 on Windows 11 26H2), 4.8 at 4.8.4813.0, 4.6.2 to 4.7.2 at 4.7.4152.0, and 3.5 at 2.0.50727.9192 (.8990 or .9077 in some bundles). 1,2,4",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Install the update, then restart",
+            "hint": null,
+            "body": "Install the December 2026 .NET Framework security update for your Windows version (the KB Microsoft lists for it in the advisory), then restart the server. Rapid7 says to do it as an emergency, outside normal patch cycles. We'd start with servers reachable from the internet. 1,5,8",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Windows Server 2012: no listed update",
+            "hint": null,
+            "body": "Searchlight says Windows Server 2012 is vulnerable. Akamai says Microsoft's patches cover systems \"starting with Windows Server 2012\", but Microsoft's own list of updates has no entry for 2012 or 2012 R2. Until Microsoft says otherwise, we'd put those sites behind one of the WAF rules below, or take them off the internet, and plan the move to a supported version. 1,3,6",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Update third-party ASP.NET apps",
+            "hint": null,
+            "body": "Microsoft says the bug is in the compilation pipeline other apps and frameworks use too, and to update third-party ASP.NET-based apps to versions with the fix. 1,5",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Can't patch yet: block at the edge",
+            "hint": null,
+            "body": "Searchlight shared mitigations with Cloudflare and Akamai; Akamai's is rule 3000993. Microsoft published custom Azure WAF rules for Front Door and Application Gateway, and says they complement patching and don't replace it. Our note: a WAF only covers traffic that goes through it. 3,5,6",
+            "code": []
+          },
+          {
+            "num": "5",
+            "title": "Legacy path handling",
+            "hint": null,
+            "body": "watchTowr says legacy path handling is \"currently believed to be a requirement\", and Akamai's interim advice is to make apps target .NET Framework 4.6.2 or later to turn it off where they're compatible. Unit 42 lists turning it off, like WAF rules, only as temporary cover. Searchlight says default setups are affected. We'd patch rather than rely on it. 3,4,6,9",
+            "code": []
+          },
+          {
+            "num": "6",
+            "title": "Look for signs of a break-in",
+            "hint": null,
+            "body": "Rapid7 says to check internet-facing servers for signs of a break-in, and Unit 42 gives hunting advice; we'd check even servers you've patched. Unit 42 says an attack can succeed even when IIS logs an HTTP 500 error, and to watch w3wp.exe for unexpected vbc.exe compiler runs, child shells or odd file writes. Rapid7 lists files named C:\\Windows\\TEMP\\o_<6 chars>.txt , NEMESIIS strings in cmd.exe command lines, findstr searches for machineKey and queries of the AutoGenKeys registry key, plus attacker IP addresses and a Cobalt Strike server ( 38.33.137[.]165 ) in its post. 8,9",
+            "code": []
+          },
+          {
+            "num": "7",
+            "title": "If you were hit, change the machine key",
+            "hint": null,
+            "body": "Rapid7 says attackers went after the servers' ASP.NET machine keys \"to establish persistence after a patch\". It doesn't say to rotate them; we would on any server that shows signs of a break-in, along with treating the server as compromised. 8",
+            "code": []
+          },
+          {
+            "num": "8",
+            "title": "Why it's Patch now",
+            "hint": null,
+            "body": "Attackers are using it (Rapid7, Unit 42), CISA added it to KEV on 9 Dec 2026, public exploit code is out, and researchers say default IIS setups with ASP.NET are affected. 3,7,8,9",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+            "title": "Microsoft MSRC: CVE-2026-142748, .NET Framework Remote Code Execution Vulnerability",
+            "date": "2026-12-08"
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-142748",
+            "title": "CVE record: CVE-2026-142748, affected and fixed .NET Framework builds",
+            "date": "2026-12-08"
+          },
+          {
+            "url": "https://www.slcyber.io/research/nemesiis",
+            "title": "Searchlight Cyber: NemesIIS, pre-authentication RCE in IIS and ASP.NET Framework",
+            "date": "2026-12-08"
+          },
+          {
+            "url": "https://watchtowr.com/intelligence/nemesiis-microsoft-iis-cve-2026-142748-faq/",
+            "title": "watchTowr: NemesIIS FAQ, conditions and exploitation status",
+            "date": "2026-12-08"
+          },
+          {
+            "url": "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359",
+            "title": "Microsoft Azure Network Security blog: upgrade guidance and Azure WAF mitigations",
+            "date": "2026-12-08"
+          },
+          {
+            "url": "https://www.akamai.com/blog/security-research/cve-2026-142748-unauthenticated-rce-nemesiis",
+            "title": "Akamai: defending against NemesIIS, rule 3000993 and interim advice",
+            "date": "2026-12-08"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA: Known Exploited Vulnerabilities catalog, added 9 Dec 2026",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://www.rapid7.com/blog/post/etr-nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework/",
+            "title": "Rapid7: exploitation seen at customers, machine-key theft, Cobalt Strike, indicators",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+            "title": "Unit 42 (Palo Alto Networks): exploitation within hours, public PoCs, detection advice",
+            "date": "2026-12-09"
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-10",
+            "text": "Now Patch now: attackers are using it (Rapid7, Unit 42), public exploit code is out, and CISA added it to KEV on 9 Dec 2026. Added signs of a break-in to look for and our advice to change the machine key on servers that were hit."
+          },
+          {
+            "date": "2026-12-09",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/nemesiis/"
       }
     },
     {
@@ -1587,6 +1758,146 @@
           }
         ],
         "url": "https://tldrcve.com/4everable2shell/"
+      }
+    },
+    {
+      "slug": "apereo-cas-rce",
+      "name": "Apereo CAS RCE",
+      "meta": "Apereo CAS · No CVE yet",
+      "line": "Exploited, no login. No CVE, not in KEV.",
+      "verdict": "Patch now",
+      "scareLevel": 3.4,
+      "meterLabel": "Drop everything",
+      "disclosed": "2026-09-08",
+      "url": "https://tldrcve.com/apereo-cas-rce/",
+      "detail": {
+        "slug": "apereo-cas-rce",
+        "kicker": "Apereo Foundation (CAS project)",
+        "name": "Apereo CAS RCE",
+        "verdict": "Patch now",
+        "verdictHint": "Exploited, no login. No CVE, not in KEV.",
+        "summary": "",
+        "meterLabel": "Drop everything",
+        "meterHint": "Attackers are already on it. Patch now.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1"
+          },
+          {
+            "yes": false,
+            "text": "No public exploit 3"
+          },
+          {
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 3"
+          },
+          {
+            "yes": false,
+            "text": "Not on CISA's exploited list 6"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "CAS 7.3 before 7.3.8.3",
+            "hint": null,
+            "body": "Apereo names 7.3 as the affected line and says its best effort shows the other maintained lines (8.0) aren't affected. It doesn't say whether lines older than 7.3 are, and it treats them as end-of-life, with no fixes. The version is the cas.version property in your CAS overlay's gradle.properties . 1,4",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Its login page is reachable",
+            "hint": null,
+            "body": "The attacker sends the request to CAS's public login endpoint and needs no account. Apereo says \"You are affected if you simply run CAS\": no feature, extension or custom theme matters. 1",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Update CAS",
+            "hint": "command",
+            "body": "Set cas.version in gradle.properties to the newest release on your line and rebuild; Apereo says patch releases are drop-in replacements. 7.3.8.3 fixes this bug, and 7.3.9 or 8.0.5 also fixes the 4 Dec bugs. Apereo ends all fixes for 7.3 on 31 Dec 2026. If you override CAS's own Java code, check your changes don't undo the fix. 1,2,4,5 ./gradlew clean build Latest safe versions checked 9 Dec Apereo CAS → 8.0 8.0.5 7.3 (security fixes only) 7.3.9 Apereo considers every line older than 7.3 end-of-life, with no fixes: move to 8.0.",
+            "code": [
+              "./gradlew clean build"
+            ]
+          },
+          {
+            "num": "2",
+            "title": "SAML2, OAuth or OIDC on 8.0",
+            "hint": null,
+            "body": "The 4 Dec fixes cover 7.3 and 8.0 servers acting as a SAML2 identity provider or an OAuth or OpenID Connect provider. Apereo is holding back details, and lists no CVE or attacks for them. Update to 8.0.5. 2",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Look for signs of a break-in",
+            "hint": null,
+            "body": "CrowdStrike lists the attacker's server 84.75.40[.]95 (ports 8443 and 8444, and SSH over 443), the SSH key comment root@blackfyre and the token KANAL-TEST-blackfyre . In one case the attacker also wrote a Linux privilege-escalation and container-escape tool to /tmp/poc (SHA-256 a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b ). CrowdStrike also says to watch for unusual child processes of the CAS Java process. 3",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Updated late? Rotate secrets",
+            "hint": null,
+            "body": "CrowdStrike doesn't say to rotate anything. We would if a CAS 7.3 server ran without 7.3.8.3 after 8 Sep 2026, because in its cases the attacker took TOTP MFA seeds, SAML signing keys, OAuth/JWT signing material, Kerberos keytabs, directory and service-account passwords and a TLS private key: replace the signing keys, re-enroll MFA, and change the passwords and keys CAS could reach. 3",
+            "code": []
+          },
+          {
+            "num": "5",
+            "title": "Limit what CAS can reach",
+            "hint": null,
+            "body": "CrowdStrike says to allow CAS only the outbound connections it needs, and suggests running it in a minimal container and disabling or restricting interpreters such as JShell and Python where they aren't needed. 3",
+            "code": []
+          },
+          {
+            "num": "6",
+            "title": "Why it's Patch now",
+            "hint": null,
+            "body": "CrowdStrike reports break-ins at three companies, every CAS 7.3 server is exposed through its login page, and the attacker needs no account. It isn't on CISA's KEV list, and it has no CVE yet. 1,3,6",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://apereo.github.io/2026/09/08/vuln/",
+            "title": "Apereo CAS: 8 Sep 2026 disclosure, 7.3.x affected, fixed in 7.3.8.3",
+            "date": "2026-09-08"
+          },
+          {
+            "url": "https://apereo.github.io/2026/12/04/vuln/",
+            "title": "Apereo CAS: 4 Dec 2026 disclosure, SAML2 and OAuth/OIDC fixes in 7.3.9 and 8.0.5",
+            "date": "2026-12-04"
+          },
+          {
+            "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+            "title": "CrowdStrike: LLM-assisted campaign against Apereo CAS, victims, what was taken, indicators",
+            "date": "2026-12-07"
+          },
+          {
+            "url": "https://apereo.github.io/cas/developer/Maintenance-Policy.html",
+            "title": "Apereo CAS maintenance policy: 8.0 and 7.3 supported, older lines end-of-life",
+            "date": null
+          },
+          {
+            "url": "https://repo1.maven.org/maven2/org/apereo/cas/cas-server-core/maven-metadata.xml",
+            "title": "Maven Central: CAS releases 7.3.8.3, 7.3.9 and 8.0.5",
+            "date": null
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA: Known Exploited Vulnerabilities catalog (not listed)",
+            "date": null
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-09",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/apereo-cas-rce/"
       }
     },
     {
@@ -4267,145 +4578,6 @@
           }
         ],
         "url": "https://tldrcve.com/cacti-4http2root/"
-      }
-    },
-    {
-      "slug": "nemesiis",
-      "name": "NemesIIS",
-      "meta": ".NET Framework (IIS) · CVE-2026-142748",
-      "line": "No login, default IIS setups. Exploit shown, not public.",
-      "verdict": "Patch now if…",
-      "scareLevel": 2.9,
-      "meterLabel": "Check today",
-      "disclosed": "2026-12-08",
-      "url": "https://tldrcve.com/nemesiis/",
-      "detail": {
-        "slug": "nemesiis",
-        "kicker": ".NET Framework (IIS) · CVE-2026-142748",
-        "name": "NemesIIS",
-        "verdict": "Patch now if…",
-        "verdictHint": "No login, default IIS setups. Exploit shown, not public.",
-        "summary": "",
-        "meterLabel": "Check today",
-        "meterHint": "Find out if you're affected. If you are, patch.",
-        "checklist": [
-          {
-            "yes": true,
-            "text": "✓ Works without logging in 1"
-          },
-          {
-            "yes": false,
-            "text": "No attacks seen yet 1,4"
-          },
-          {
-            "yes": false,
-            "text": "Not on CISA's exploited list 7"
-          }
-        ],
-        "affected": [
-          {
-            "num": "1",
-            "title": "Windows server running ASP.NET",
-            "hint": null,
-            "body": "An ASP.NET site on .NET Framework (Web Forms, MVC or Web Pages). Microsoft says the app must allow runtime compilation. Searchlight confirmed it on a fresh Windows install with IIS and ASP.NET turned on and the default website unchanged, and says Windows Server 2012 to 2025 are vulnerable; you don't need a custom site. ASP.NET Core and .NET 5 and later aren't affected. 1,3,6",
-            "code": []
-          },
-          {
-            "num": "2",
-            "title": "December update not installed",
-            "hint": null,
-            "body": "Microsoft lists updates for .NET Framework 3.5 and 4.6.2 to 4.8.1 on Windows 10, Windows 11 and Windows Server 2016 to 2025. Fixed builds: 4.8.1 at 4.8.9366.0 (4.8.10011.0 on Windows 11 26H2), 4.8 at 4.8.4813.0, 4.6.2 to 4.7.2 at 4.7.4152.0, and 3.5 at 2.0.50727.9192 (.8990 or .9077 in some bundles). 1,2,4",
-            "code": []
-          }
-        ],
-        "actions": [
-          {
-            "num": "1",
-            "title": "Install the update, then restart",
-            "hint": null,
-            "body": "Install the December 2026 .NET Framework security update for your Windows version (the KB Microsoft lists for it in the advisory), then restart the server. Microsoft says to do this on every affected Windows and Windows Server system. We'd start with servers reachable from the internet. 1,5",
-            "code": []
-          },
-          {
-            "num": "2",
-            "title": "Windows Server 2012: no listed update",
-            "hint": null,
-            "body": "Searchlight says Windows Server 2012 is vulnerable. Akamai says Microsoft's patches cover systems \"starting with Windows Server 2012\", but Microsoft's own list of updates has no entry for 2012 or 2012 R2. Until Microsoft says otherwise, we'd put those sites behind one of the WAF rules below, or take them off the internet, and plan the move to a supported version. 1,3,6",
-            "code": []
-          },
-          {
-            "num": "3",
-            "title": "Update third-party ASP.NET apps",
-            "hint": null,
-            "body": "Microsoft says the bug is in the compilation pipeline other apps and frameworks use too, and to update third-party ASP.NET-based apps to versions with the fix. 1,5",
-            "code": []
-          },
-          {
-            "num": "4",
-            "title": "Can't patch yet: block at the edge",
-            "hint": null,
-            "body": "Searchlight shared mitigations with Cloudflare and Akamai; Akamai's is rule 3000993. Microsoft published custom Azure WAF rules for Front Door and Application Gateway, and says they complement patching and don't replace it. Our note: a WAF only covers traffic that goes through it. 3,5,6",
-            "code": []
-          },
-          {
-            "num": "5",
-            "title": "Legacy path handling",
-            "hint": null,
-            "body": "watchTowr says legacy path handling is \"currently believed to be a requirement\", and Akamai's interim advice is to make apps target .NET Framework 4.6.2 or later to turn it off where they're compatible. Searchlight says default setups are affected, and neither Microsoft nor Searchlight names this setting. We'd patch rather than rely on it. 3,4,6",
-            "code": []
-          },
-          {
-            "num": "6",
-            "title": "What would make it Patch now",
-            "hint": null,
-            "body": "Attacks seen, a CISA KEV listing, or public exploit code. Searchlight is holding back its write-up, with no date, because of \"the easy-to-exploit nature of the vulnerability\". We'll check again by 11 Dec 2026. 3,7",
-            "code": []
-          }
-        ],
-        "sources": [
-          {
-            "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
-            "title": "Microsoft MSRC: CVE-2026-142748, .NET Framework Remote Code Execution Vulnerability",
-            "date": "2026-12-08"
-          },
-          {
-            "url": "https://www.cve.org/CVERecord?id=CVE-2026-142748",
-            "title": "CVE record: CVE-2026-142748, affected and fixed .NET Framework builds",
-            "date": "2026-12-08"
-          },
-          {
-            "url": "https://www.slcyber.io/research/nemesiis",
-            "title": "Searchlight Cyber: NemesIIS, pre-authentication RCE in IIS and ASP.NET Framework",
-            "date": "2026-12-08"
-          },
-          {
-            "url": "https://watchtowr.com/intelligence/nemesiis-microsoft-iis-cve-2026-142748-faq/",
-            "title": "watchTowr: NemesIIS FAQ, conditions and exploitation status",
-            "date": "2026-12-08"
-          },
-          {
-            "url": "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359",
-            "title": "Microsoft Azure Network Security blog: upgrade guidance and Azure WAF mitigations",
-            "date": "2026-12-08"
-          },
-          {
-            "url": "https://www.akamai.com/blog/security-research/cve-2026-142748-unauthenticated-rce-nemesiis",
-            "title": "Akamai: defending against NemesIIS, rule 3000993 and interim advice",
-            "date": "2026-12-08"
-          },
-          {
-            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-            "title": "CISA: Known Exploited Vulnerabilities catalog (not listed)",
-            "date": null
-          }
-        ],
-        "changes": [
-          {
-            "date": "2026-12-09",
-            "text": "Published."
-          }
-        ],
-        "url": "https://tldrcve.com/nemesiis/"
       }
     },
     {
@@ -11728,6 +11900,23 @@
         }
       ],
       "url": "https://tldrcve.com/versions/tomcat/"
+    },
+    {
+      "slug": "apereo-cas",
+      "name": "Apereo CAS",
+      "meta": "1 bug · checked 9 Dec",
+      "nofix": false,
+      "chips": [
+        {
+          "line": "8.0",
+          "version": "8.0.5"
+        },
+        {
+          "line": "7.3 (security fixes only)",
+          "version": "7.3.9"
+        }
+      ],
+      "url": "https://tldrcve.com/versions/apereo-cas/"
     },
     {
       "slug": "brotli-python",
