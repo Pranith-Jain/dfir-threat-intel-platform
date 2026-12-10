@@ -1,0 +1,96 @@
+{
+  "type": "cyber",
+  "date": "2026-12-10",
+  "threatLevel": "",
+  "executiveSummary": "Overall OT cyber threat level: CRITICAL Multiple concurrent, high-severity developments elevate near-term risk to critical infrastructure operations: an active ICS-targeting campaign (\"TURNTAG\") modified alarm and safety-related tag values on internet-exposed Rockwell PLCs across water/wastewater, energy, and manufacturing; mass exploitation of a pre-authentication RCE in Microsoft IIS/ASP.NET (\"NemesIIS\") provides rapid enterprise footholds; and actively exploited edge/service vulnerabilities (F5 BIG-IP APM, Palo Alto PAN-OS SAML, Cisco Secure Email Gateway) threaten remote access, identity, and monitoring tiers that bridge IT to OT. View Article Security Advisory View Article PLC/OT software exposures of systemic importance continue to emerge. CERT-FR warns of newly disclosed CODESYS vulnerabilities (including an unauthenticated RCE) affecting PLCs from hundreds of vendors, while CISA bulletins highlight exploitable weaknesses in OPC UA (Eclipse Milo) stacks and field gateways (Advantech EKI-1242), enabling unauthorized control, data theft, or disruption in industrial environments. Supporting Report CISA Bulletin CISA Bulletin Edge and identity infrastructure remains heavily targeted. Active exploitation is confirmed for Exchange OWA XSS zero-day (CVE-2026-145693), Cisco Secure Email Gateway RCE, and F5 BIG-IP APM RCE (VDI). PAN-OS SAML exploitation attempts are disrupting firewalls. These present high-likelihood, high-impact ingress points with potential OT pivot paths. View Article View Article View Article AI-assisted operations are increasingly reported. CISA and FBI warn of adversary use of agentic offensive frameworks (e.g., ARTEX) to accelerate intrusion chains, and research highlights indirect prompt-injection and coding-agent abuse. These trends compress defender response windows and raise the chance of automated discovery/exploitation across exposed enterprise and OT-adjacent systems. CISA Alert View Article",
+  "keyFindings": [
+    {
+      "title": "TURNTAG ICS malware changed alarm/limit tags and safety-relevant settings on exp",
+      "summary": "TURNTAG ICS malware changed alarm/limit tags and safety-relevant settings on exposed Rockwell PLCs; attacks required no credentials and were blocked where CIP Security was enabled. View Article"
+    },
+    {
+      "title": "\"NemesIIS\" (CVE-2026-142748) pre-auth RCE in IIS/ASP.NET is being exploited at s",
+      "summary": "\"NemesIIS\" (CVE-2026-142748) pre-auth RCE in IIS/ASP.NET is being exploited at scale for webshells, machineKey theft, and ransomware staging, affecting Exchange/SharePoint front-ends. Security Advisory"
+    },
+    {
+      "title": "CODESYS PLC vulnerabilities (incl. unauth RCE) and exploitable OPC UA (Eclipse M",
+      "summary": "CODESYS PLC vulnerabilities (incl. unauth RCE) and exploitable OPC UA (Eclipse Milo) flaws raise risk of unauthorized control or disruption across many ICS deployments. Supporting Report CISA Bulletin"
+    },
+    {
+      "title": "Actively exploited edge/identity paths",
+      "summary": "F5 BIG-IP APM pre-auth RCE (VDI profile), Cisco Secure Email Gateway RCE-to-root, and Exchange OWA XSS zero-day with no initial patch. View Article View Article View Article"
+    },
+    {
+      "title": "Supply-chain risk",
+      "summary": "HashiCorp CI intrusion exfiltrated signing/ release credentials; customers should pause auto-upgrades, pin providers, rotate secrets, and hunt IOCs. View Article"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [
+      "Rockwell/Allen-Bradley PLCs (MicroLogix/CompactLogix/ControlLogix), CODESYS PLC ecosystem, Advantech EKI-1242 gateways, OPC UA (Eclipse Milo), Microsoft IIS/ASP.NET, Microsoft Exchange/OWA, F5 BIG-IP APM, Palo Alto PAN-OS (SAML), Cisco Secure Email Gateway, HashiCorp Terraform/Vault CI tooling, Siemens/Schneider (advisories monitored), Danfoss AK-SM 800A (KEV), NGINX HTTP/2."
+    ],
+    "sectors": [
+      "Water and Wastewater Systems, Energy, Critical Manufacturing, Government Services, Transportation (rail signaling noted in CISA bulletins), Healthcare (email gateways), and IT/Cloud Service Providers supporting OT."
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "Russia-linked \"Caspian Raven\" targeted energy/defense/government entities via VPN/OWA credential abuse and Cloudflare/Plink tunneling; mailbox exfiltration confirmed. View Article",
+        "Multi-nation advisory: FSB Center 16 continues router exploitation using SNMP defaults, TFTP exfiltration, and Cisco device abuses-tighten device hardening and management plane protections. CISA Advisory",
+        "Russian \"Void Blizzard/LAUNDRY BEAR\" Zimbra phishing/XSS zero-day campaign stole mail, GAL, app passwords, and 2FA scratch codes at scale. CISA Advisory"
+      ]
+    }
+  ],
+  "relevance": "Direct OT impact is confirmed: TURNTAG actively modified PLC tag values over EtherNet/IP without using vulnerabilities, demonstrating that mere internet exposure (port 44818) can enable adversary manipulation of alarm limits and safety thresholds. CIP Security prevented successful attacks where enabled. View Article CODESYS/OPC UA issues materially increase unauthorized command/data risks across industrial control stacks. Operators should prioritize vendor patches, disable anonymous UA endpoints, require SignAndEncrypt, and remove any internet exposure of engineering/management ports. Supporting Report CISA Bulletin IT-edge compromises (IIS RCE, F5 BIG-IP APM, PAN-OS SAML, Cisco SEG RCE, Exchange OWA XSS) threaten identity, remote access, and email tiers that commonly bridge to OT. Segmented, brokered jump-hosts with MFA, deny-by-default inter-zone policies, and tight egress from DMZ/web tiers are necessary to contain blast radius. F5 BIG-IP PAN-OS NemesIIS",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Microsoft IIS/ASP.NET NemesIIS (CVE-2026-142748) - pre-auth RCE; mass exploitation. Security Advisory",
+        "Exchange OWA XSS (CVE-2026-145693) - actively exploited; temporary mitigations re-enabled. View Article",
+        "F5 BIG-IP APM RCE (CVE-2026-145717) - KEV; hotfixes available. View Article",
+        "Cisco Secure Email Gateway RCE-to-root (CVE-2026-131530) - KEV; exploitation observed. View Article",
+        "Linux kernel BPF reuseport (CVE-2026-52910) - KEV; update kernels or disable unprivileged BPF. CISA KEV",
+        "CODESYS PLC RCE & ecosystem vulns - vendor fixes rolling; remove internet exposure. CERT-FR",
+        "OPC UA Eclipse Milo - role/permission bypass, padding-oracle, resource exhaustion. CISA Bulletin",
+        "Advantech EKI-1242EIMS/IEIMS - unauth device control; restrict TCP/5058. CISA Bulletin",
+        "PAN-OS SAML (CVE-2026-0342) - attacks observed; patch/disable SAML if needed. heise online",
+        "NGINX HTTP/2 RCE (CVE-2026-123007/123633) - PoC public; consider disabling HTTP/2. CERT-FR"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Initial Access: Exploit Public-Facing Application (T1190) - IIS/ASP.NET RCE; Exchange OWA XSS; NGINX HTTP/2 RCE; PHP RCE on appliances.",
+      "Valid Accounts (T1078) & Abuse of Remote Services (T1021): VPN/OWA credential abuse; BIG-IP APM/VDI access; PAN-OS SAML misuse.",
+      "Command and Control (T1071/T1090): Cloud tunnels (Cloudflare Tunnel/Plink), webshells on IIS, covert GitHub/Ably channels (research reporting).",
+      "Credential Access (TA0006): machineKey and web.config theft; mailbox/OAuth token theft; router SNMP/TFTP config exfiltration.",
+      "Lateral Movement (TA0008): SMB/RDP/WMI/PsExec; abuse of identity providers (SAML/OAuth keys).",
+      "Impact (TA0040): PLC tag manipulation (TURNTAG), email service disruption, firewall DoS (PAN-OS SAML crafted responses)."
+    ],
+    "mitreIds": [
+      "T1190",
+      "T1078",
+      "T1021",
+      "T1071",
+      "T1090"
+    ]
+  },
+  "outlook72h": "Day 0-1: Patch/hotfix NemesIIS and F5 BIG-IP APM; implement Exchange OWA mitigations; remove any direct PLC/ICS exposure to the internet; isolate suspicious IIS/Exchange hosts for forensics. Day 1-2: Enforce UA SignAndEncrypt and disable anonymous endpoints; deploy rules to detect PLC tag writes outside MOC windows; rotate machineKeys/identity secrets; restrict PAN-OS SAML or patch as available. Day 2-3: Complete secret/token rotations per HashiCorp guidance; validate backups and run restore drills; expand threat hunting for webshells/tunnels; review OT jump-path ACLs and confirm one-way flows.",
+  "relatedCves": [
+    "CVE-2026-145693",
+    "CVE-2026-142748",
+    "CVE-2026-145717",
+    "CVE-2026-131530",
+    "CVE-2026-52910",
+    "CVE-2026-0342",
+    "CVE-2026-123007",
+    "CVE-2026-67280"
+  ]
+}
