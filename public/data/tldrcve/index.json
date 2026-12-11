@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:04:52.491Z",
+  "generatedAt": "2026-12-11T11:42:18.827Z",
   "upstream": {
     "site": "https://tldrcve.com",
     "list": "https://tldrcve.com/cves/",
@@ -8,12 +8,12 @@
     "scale": "https://tldrcve.com/how-we-rate/"
   },
   "stats": {
-    "cves": 69,
-    "details": 69,
-    "versions": 63,
+    "cves": 73,
+    "details": 73,
+    "versions": 65,
     "byVerdict": {
-      "Patch now": 27,
-      "Patch now if…": 36,
+      "Patch now": 30,
+      "Patch now if…": 37,
       "Next cycle": 6
     }
   },
@@ -789,6 +789,119 @@
       }
     },
     {
+      "slug": "cisco-esa-antispam",
+      "name": "Cisco ESA root RCE",
+      "meta": "Cisco Secure Email Gateway · CVE-2026-131530",
+      "line": "Exploited, one email, root. In CISA KEV.",
+      "verdict": "Patch now",
+      "scareLevel": 3.6,
+      "meterLabel": "Drop everything",
+      "disclosed": "2026-12-09",
+      "url": "https://tldrcve.com/cisco-esa-antispam/",
+      "detail": {
+        "slug": "cisco-esa-antispam",
+        "kicker": "Cisco Secure Email Gateway · CVE-2026-131530",
+        "name": "Cisco ESA root RCE",
+        "verdict": "Patch now",
+        "verdictHint": "Exploited, one email, root. In CISA KEV.",
+        "summary": "",
+        "meterLabel": "Drop everything",
+        "meterHint": "Attackers are already on it. Patch now.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1"
+          },
+          {
+            "yes": false,
+            "text": "No public exploit 1,4"
+          },
+          {
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 1"
+          },
+          {
+            "yes": true,
+            "text": "✓ On CISA's exploited list (fix by 12 Dec) 3"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "Anti-Spam engine before 3.13.3-118",
+            "hint": "command",
+            "body": "On any physical or virtual Secure Email Gateway, \"regardless of device configuration\". The engine version decides it, not the AsyncOS version. This command shows the engine version on the CASE Core Files line ( multiscan instead of ironport if you use that engine); Cisco's vulnerable example shows 3.13.3-107_1 . The Cloud Gateway already runs the fixed engine, and Secure Email and Web Manager isn't affected. 1 antispamstatus ironport",
+            "code": [
+              "antispamstatus ironport"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Update the Anti-Spam engine",
+            "hint": "command",
+            "body": "Gateways with automatic service updates on get 3.13.3-118 by themselves, with no AsyncOS upgrade or restart. Otherwise force the update with Cisco's command ( antispamupdate multiscan force for that engine), or turn automatic updates on under Security Services > Service Updates. Cisco says there are no workarounds. 1 antispamupdate ironport force",
+            "code": [
+              "antispamupdate ironport force"
+            ]
+          },
+          {
+            "num": "2",
+            "title": "Check for compromise",
+            "hint": "command",
+            "body": "Run this on every gateway in a cluster. A line starting \"System Security: Suspected compromise indicator was found\" means compromised; \"System Security: Security scan did not complete\" means contact Cisco TAC. Cisco warns attackers may hide evidence, so also check network and firewall logs off the device. If a virtual gateway was compromised, Cisco says to save forensic data first (upgrading or rebooting can destroy it), then rebuild it on a new VM and renew its credentials and keys; for a physical one, contact Cisco TAC with remote access turned on. Cisco says to restore every member of a cluster that has a compromised gateway, because the keys members use to log in to each other could be stolen. 1 grep \"System Security\" system_logs",
+            "code": [
+              "grep \"System Security\" system_logs"
+            ]
+          },
+          {
+            "num": "3",
+            "title": "Cloud customers Cisco contacted",
+            "hint": null,
+            "body": "Cisco says it contacted Secure Email Cloud customers whose gateways showed malicious activity, and recommends they renew credentials and keys. 1,4",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Why it's Patch now",
+            "hint": null,
+            "body": "Cisco reports attacks, CISA added it to KEV on 9 Dec 2026, it needs no login, and every on-premises gateway with an older engine is affected whatever its configuration. 1,3",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+            "title": "Cisco: cisco-sa-esa-code-inj-8zUTerfW, Secure Email Gateway Anti-Spam engine code injection",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-131530",
+            "title": "CVE record: CVE-2026-131530",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA: Known Exploited Vulnerabilities catalog, added 9 Dec 2026",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/",
+            "title": "SecurityWeek: Cisco warns of another exploited Secure Email Gateway vulnerability",
+            "date": "2026-12-10"
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-11",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/cisco-esa-antispam/"
+      }
+    },
+    {
       "slug": "roller-xmlrpc",
       "name": "Roller XML-RPC",
       "meta": "Apache Roller · CVE-2026-129448, CVE-2026-82384",
@@ -1331,6 +1444,157 @@
       }
     },
     {
+      "slug": "fortimanager-auth-bypass",
+      "name": "FortiManager RCE",
+      "meta": "FortiManager · CVE-2026-147577, CVE-2026-149137",
+      "line": "One exploited, no login. In CISA KEV.",
+      "verdict": "Patch now",
+      "scareLevel": 3.5,
+      "meterLabel": "Drop everything",
+      "disclosed": "2026-12-09",
+      "url": "https://tldrcve.com/fortimanager-auth-bypass/",
+      "detail": {
+        "slug": "fortimanager-auth-bypass",
+        "kicker": "FortiManager · CVE-2026-147577 · CVE-2026-149137",
+        "name": "FortiManager RCE",
+        "verdict": "Patch now",
+        "verdictHint": "One exploited, no login. In CISA KEV.",
+        "summary": "",
+        "meterLabel": "Drop everything",
+        "meterHint": "Attackers are already on it. Patch now.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1,2,8"
+          },
+          {
+            "yes": false,
+            "text": "No public exploit 7"
+          },
+          {
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 1"
+          },
+          {
+            "yes": true,
+            "text": "✓ On CISA's exploited list (fix by 13 Dec) 3"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "An older release",
+            "hint": null,
+            "body": "FortiManager, FortiAnalyzer or their Cloud editions before 8.0.3, 7.6.9, 7.4.12 or 7.2.13. The exploited bug (CVE-2026-147577) affects 8.0.1 to 8.0.2 and 7.6.8; CVE-2026-149137 affects 8.0.0 to 8.0.1, 7.6.0 to 7.6.7, 7.4.0 to 7.4.11 and 7.2.0 to 7.2.12. 1,2,8,9",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Reachable over the network",
+            "hint": null,
+            "body": "The attacker needs no login. For CVE-2026-147577 it sends crafted HTTP or HTTPS requests to the admin GUI; Fortinet's record for CVE-2026-149137 says only \"specially crafted packets\". 1,8",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Update",
+            "hint": null,
+            "body": "Update to 8.0.3, 7.6.9, 7.4.12 or 7.2.13 or later, on both FortiManager and FortiAnalyzer. 1,4,5,8,9,10,11 Latest safe versions checked 11 Dec FortiManager/FortiAnalyzer → 8.0 8.0.3 7.6 7.6.9 7.4 7.4.13 7.2 7.2.13",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Can't update yet: lock down the GUI",
+            "hint": null,
+            "body": "For the exploited bug, Fortinet gives these workarounds: on FortiManager only, local-in policies that allow only your administrators' IP addresses to reach the admin port; or trusted hosts for every administrator (if even one is unrestricted, the unit still accepts admin access attempts on any interface with admin access turned on); or turning off the HTTP/HTTPS interface. Fortinet gives no workaround for CVE-2026-149137. 1,9",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Check for signs of attack",
+            "hint": "command",
+            "body": "Fortinet lists the source IPs 166.88.100[.]226 , 13.193.195[.]208 , 96.126.191[.]254 and 107.149.105[.]246 , and an added file /tmp/a_auth_keys.bak . This command lists that folder. 1 diagnose system filesystem list tmp",
+            "code": [
+              "diagnose system filesystem list tmp"
+            ]
+          },
+          {
+            "num": "4",
+            "title": "Why it's Patch now",
+            "hint": null,
+            "body": "Fortinet says CVE-2026-147577 is exploited on FortiManager, CISA added it to KEV on 10 Dec 2026, and the attacker needs no login, only access to the admin interface. 1,3",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.fortiguard.com/psirt/FG-IR-26-290",
+            "title": "Fortinet PSIRT: FG-IR-26-290, affected and fixed versions, workarounds, indicators",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-147577",
+            "title": "CVE record: CVE-2026-147577",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA: Known Exploited Vulnerabilities catalog, added 10 Dec 2026",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://docs.fortinet.com/document/fortimanager/8.0.3/release-notes/441895/change-log",
+            "title": "Fortinet: FortiManager 8.0.3 release notes, change log (released 30 Nov 2026)",
+            "date": null
+          },
+          {
+            "url": "https://docs.fortinet.com/document/fortimanager/7.6.9/release-notes/441895/change-log",
+            "title": "Fortinet: FortiManager 7.6.9 release notes, change log (released 30 Nov 2026)",
+            "date": null
+          },
+          {
+            "url": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/",
+            "title": "SecurityWeek: Fortinet warns of exploited FortiManager vulnerability",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://zerohunt.ai/blog/fortimanager-cve-2026-147577-auth-bypass-exploited/",
+            "title": "zerohunt.ai: no public exploit as of 10 Dec 2026",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-149137",
+            "title": "CVE record: CVE-2026-149137, path traversal, affected versions",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://www.fortiguard.com/psirt/FG-IR-26-295",
+            "title": "Fortinet PSIRT: FG-IR-26-295, CVE-2026-149137",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://docs.fortinet.com/document/fortianalyzer/8.0.3/release-notes/441895/change-log",
+            "title": "Fortinet: FortiAnalyzer 8.0.3 release notes, change log (released 30 Nov 2026)",
+            "date": null
+          },
+          {
+            "url": "https://docs.fortinet.com/document/fortianalyzer/7.6.9/release-notes/441895/change-log",
+            "title": "Fortinet: FortiAnalyzer 7.6.9 release notes, change log (released 30 Nov 2026)",
+            "date": null
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-11",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/fortimanager-auth-bypass/"
+      }
+    },
+    {
       "slug": "mitel-micollab",
       "name": "Mitel MiCollab",
       "meta": "Mitel MiCollab · 5 CVEs",
@@ -1590,6 +1854,126 @@
           }
         ],
         "url": "https://tldrcve.com/redcap-survey-rce/"
+      }
+    },
+    {
+      "slug": "teamcity-agent-takeover",
+      "name": "TeamCity takeover",
+      "meta": "JetBrains TeamCity · CVE-2026-136858",
+      "line": "Exploited, no login. In CISA KEV.",
+      "verdict": "Patch now",
+      "scareLevel": 3.5,
+      "meterLabel": "Drop everything",
+      "disclosed": "2026-12-02",
+      "url": "https://tldrcve.com/teamcity-agent-takeover/",
+      "detail": {
+        "slug": "teamcity-agent-takeover",
+        "kicker": "JetBrains TeamCity · CVE-2026-136858",
+        "name": "TeamCity takeover",
+        "verdict": "Patch now",
+        "verdictHint": "Exploited, no login. In CISA KEV.",
+        "summary": "",
+        "meterLabel": "Drop everything",
+        "meterHint": "Attackers are already on it. Patch now.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1"
+          },
+          {
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 3,4"
+          },
+          {
+            "yes": true,
+            "text": "✓ On CISA's exploited list (fix by 13 Dec) 5"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "TeamCity On-Premises, unpatched",
+            "hint": null,
+            "body": "Every On-Premises version before 2026.1.7, 2026.2.3 and 2026.3, unless JetBrains' security patch plugin is installed. TeamCity Cloud customers don't need to do anything. 1,2",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "An attacker can reach the server",
+            "hint": null,
+            "body": "The attacker needs no TeamCity account, only network access to the server, including its agent path /app/agents . 1",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Update or patch",
+            "hint": null,
+            "body": "Update to 2026.3, 2026.2.3 or 2026.1.7; JetBrains says the patch plugin fixes only this bug; the 2026.2.3 release notes list 16 security fixes, and JetBrains says bulletins typically follow a few days after release. If you can't update, the plugin fixes this bug on 2021.2 and later without restarting the server: on 2026.2.2 and later with \"Install automatically\" on, the server installs it itself; from 2024.03 to 2026.2.1, use Administration | Updates, Available security updates; on older versions, download and install the plugin by hand. Our note: check that it installed. 1,6 Latest safe versions checked 11 Dec TeamCity → 2026.3 2026.3 2026.2 2026.2.3 2026.1 2026.1.7 Older versions from 2021.2 on can take JetBrains' security patch plugin for CVE-2026-136858; TeamCity Cloud is updated by JetBrains.",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Limit who reaches the agent path",
+            "hint": null,
+            "body": "JetBrains says to allow /app/agents and its subpaths at your reverse proxy only from your build agents' addresses, including the outbound addresses of cloud agents and any NAT gateways they connect through, and to keep the server on trusted networks or a VPN. 1",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Look for takeover attempts",
+            "hint": null,
+            "body": "JetBrains says to search teamcity-server.log for of the existing agent, but different authorization token ; a non-empty token there may mean an attempt to take over an agent, and empty tokens are normal. If you suspect one, keep the logs and build results, patch, rotate credentials passed to affected builds, and treat their artifacts as untrusted until checked. 1",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Why it's Patch now",
+            "hint": null,
+            "body": "watchTowr saw exploitation attempts a day after disclosure, CISA added it to KEV on 10 Dec 2026, every On-Premises version is affected, and the attacker needs no account. 1,3,5",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/",
+            "title": "JetBrains: CVE-2026-136858, fixed versions, patch plugin, mitigation and detection",
+            "date": "2026-12-02"
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-136858",
+            "title": "CVE record: CVE-2026-136858",
+            "date": "2026-12-02"
+          },
+          {
+            "url": "https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/",
+            "title": "watchTowr: exploitation attempts seen on 3 Dec 2026",
+            "date": "2026-12-04"
+          },
+          {
+            "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
+            "title": "SecurityWeek: TeamCity vulnerability exploited one day after disclosure",
+            "date": "2026-12-04"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA: Known Exploited Vulnerabilities catalog, added 10 Dec 2026",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://www.jetbrains.com/help/teamcity/2026.2/teamcity-2026-2-3-release-notes.html",
+            "title": "JetBrains: TeamCity 2026.2.3 release notes, 16 security problems fixed",
+            "date": "2026-12-02"
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-11",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/teamcity-agent-takeover/"
       }
     },
     {
@@ -4578,6 +4962,142 @@
           }
         ],
         "url": "https://tldrcve.com/cacti-4http2root/"
+      }
+    },
+    {
+      "slug": "iis-access-bypass",
+      "name": "IIS access bypass",
+      "meta": "Windows IIS · CVE-2026-105519",
+      "line": "Exploited, no login; Forms auth sites. In CISA KEV.",
+      "verdict": "Patch now if…",
+      "scareLevel": 2.9,
+      "meterLabel": "Check today",
+      "disclosed": "2026-12-10",
+      "url": "https://tldrcve.com/iis-access-bypass/",
+      "detail": {
+        "slug": "iis-access-bypass",
+        "kicker": "Windows IIS · CVE-2026-105519",
+        "name": "IIS access bypass",
+        "verdict": "Patch now if…",
+        "verdictHint": "Exploited, no login; Forms auth sites. In CISA KEV.",
+        "summary": "",
+        "meterLabel": "Check today",
+        "meterHint": "Find out if you're affected. If you are, patch.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1,3"
+          },
+          {
+            "yes": false,
+            "text": "No public exploit 5"
+          },
+          {
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 1,2"
+          },
+          {
+            "yes": true,
+            "text": "✓ On CISA's exploited list (fix by 13 Dec) 6"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "IIS serves an ASP.NET app",
+            "hint": null,
+            "body": "On Windows 10, Windows 11 or Windows Server 2016 to 2025, the versions Microsoft lists. 1",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Forms auth with config-based rules",
+            "hint": null,
+            "body": "Microsoft says exploitation needs \"an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint\", and that these settings \"are not present in every deployment\". 1",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "10 Dec update not installed",
+            "hint": null,
+            "body": "The out-of-band updates of 10 Dec 2026, for example KB5143584 for Server 2022, KB5143580 for Server 2025, KB5143582 for Server 2019 and KB5143581 for Server 2016. Microsoft says \"You are not protected until the restart is complete\". 1",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Install the update, then restart",
+            "hint": null,
+            "body": "Install the 10 Dec 2026 out-of-band update for your Windows version, listed in Microsoft's advisory, and restart. Microsoft says to update all affected systems, not only internet-facing or business-critical ones. If you haven't installed the 8 Dec Patch Tuesday update yet, the out-of-band update includes it, with one restart. It's separate from the 8 Dec .NET Framework update for NemesIIS : Microsoft says to install both. It also says configuration changes and perimeter controls \"aren't substitutes for the security update\". 1,2,7",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Hotpatched machines",
+            "hint": null,
+            "body": "Hotpatch updates fix it without a restart, at lower build numbers than the regular updates: 26100.10187, 26200.10187 and 26300.10187 on Windows 11 24H2, 25H2 and 26H2 (KB5143587), and 26100.33922 on Server 2025 (KB5143588). Server 2022 Hotpatch machines get the regular KB5143584, which needs a restart. Our note: scanners that compare build numbers may wrongly flag a hotpatched machine as vulnerable. 1,2",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Can't patch yet: Azure WAF",
+            "hint": null,
+            "body": "Microsoft published Azure WAF steps as a stopgap: turn on managed rules 930100 and 930110 and add its custom rule CVE2026105519 . 4",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Look for signs of a break-in",
+            "hint": null,
+            "body": "Microsoft Defender detects Exploit:Win32/IISMemLeak.BT , and Defender for Endpoint alerts include \"Possible IIS web shell\" and \"Suspicious IIS worker process behavior\". If you suspect a break-in on a classic ASP.NET server, Microsoft says to check whether its machine keys were exposed and rotate any that were, because \"Attackers may use stolen machine keys to maintain access after the security update is installed\"; it adds that rotating keys alone doesn't remove an attacker. 2",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+            "title": "Microsoft MSRC: CVE-2026-105519, IIS Remote Code Execution Vulnerability, affected versions and updates",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
+            "title": "Microsoft MSRC blog: customer guidance for the out-of-band IIS update",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-105519",
+            "title": "CVE record: CVE-2026-105519",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-105519-upgrade-guidance-and-azure-waf-mitigations/4581166",
+            "title": "Microsoft Azure Network Security blog: upgrade guidance and Azure WAF mitigations",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
+            "title": "Tenable: CVE-2026-105519 FAQ, unverified proof-of-concept claim",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA: Known Exploited Vulnerabilities catalog, added 10 Dec 2026",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://support.microsoft.com/help/5143584",
+            "title": "Microsoft support: KB5143584, Windows Server 2022 out-of-band update",
+            "date": "2026-12-10"
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-11",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/iis-access-bypass/"
       }
     },
     {
@@ -12162,6 +12682,31 @@
       "url": "https://tldrcve.com/versions/exchange/"
     },
     {
+      "slug": "fortimanager",
+      "name": "FortiManager/FortiAnalyzer",
+      "meta": "1 bug · checked 11 Dec",
+      "nofix": false,
+      "chips": [
+        {
+          "line": "8.0",
+          "version": "8.0.3"
+        },
+        {
+          "line": "7.6",
+          "version": "7.6.9"
+        },
+        {
+          "line": "7.4",
+          "version": "7.4.13"
+        },
+        {
+          "line": "7.2",
+          "version": "7.2.13"
+        }
+      ],
+      "url": "https://tldrcve.com/versions/fortimanager/"
+    },
+    {
       "slug": "geoserver",
       "name": "GeoServer",
       "meta": "1 bug · checked 3 Dec",
@@ -12977,6 +13522,27 @@
         }
       ],
       "url": "https://tldrcve.com/versions/synology-dsm/"
+    },
+    {
+      "slug": "teamcity",
+      "name": "TeamCity",
+      "meta": "1 bug · checked 11 Dec",
+      "nofix": false,
+      "chips": [
+        {
+          "line": "2026.3",
+          "version": "2026.3"
+        },
+        {
+          "line": "2026.2",
+          "version": "2026.2.3"
+        },
+        {
+          "line": "2026.1",
+          "version": "2026.1.7"
+        }
+      ],
+      "url": "https://tldrcve.com/versions/teamcity/"
     },
     {
       "slug": "teamviewer",
