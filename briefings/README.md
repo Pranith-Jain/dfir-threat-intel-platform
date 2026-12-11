@@ -2,7 +2,7 @@
 
 Automated CTI briefings from [PANOPTICON](https://pranithjain.qzz.io/threatintel/briefings).
 
-> Last synced: 2026-12-10 · 61 briefings archived (permanent on GitHub; website lists the last 30 days)
+> Last synced: 2026-12-11 · 62 briefings archived (permanent on GitHub; website lists the last 30 days)
 
 ## Briefings
 
@@ -13,6 +13,7 @@ Automated CTI briefings from [PANOPTICON](https://pranithjain.qzz.io/threatintel
 - [weekly-2026-W45](./weekly-2026-W45.md)
 - [weekly-2026-W44](./weekly-2026-W44.md)
 - [weekly-2026-W43](./weekly-2026-W43.md)
+- [daily-2026-12-10](./daily-2026-12-10.md)
 - [daily-2026-12-09](./daily-2026-12-09.md)
 - [daily-2026-12-08](./daily-2026-12-08.md)
 - [daily-2026-12-07](./daily-2026-12-07.md)
