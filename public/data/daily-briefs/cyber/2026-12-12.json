@@ -1,0 +1,117 @@
+{
+  "type": "cyber",
+  "date": "2026-12-12",
+  "threatLevel": "",
+  "executiveSummary": "Verify controller exposure and integrity first. Dragos, as cited by The Hacker News, reported unauthorized value changes on internet-exposed Rockwell CompactLogix PLCs and loss of operator view and control in a separate MicroLogix wave. The report does not document physical damage. Supporting Report An August advisory attributed to U.S. agencies reports reconnaissance against Siemens S7 controllers, including in sectors relevant to water operations. It does not establish a water-service disruption or renewed December activity. Security Advisory Check the systems that broker access to OT. Reported exploitation of F5 BIG-IP APM and reported attempts against PAN-OS warrant prompt exposure checks where those products support industrial remote access or segmentation. Neither report documents a water-sector outage. F5 Report · PAN-OS Report For exposed IIS systems, verify the separate reported updates and investigate possible persistence rather than treating patching as proof of eradication. Security Advisory AI attribution remains uneven. Trade reporting attributes ARTEX observations in some IIS incidents to Microsoft and other responders, but does not establish how autonomously the tool operated. Supporting Report Possible LLM assistance in TURNTAG preparation is low confidence and is not evidence of autonomous process control. Supporting Report",
+  "keyFindings": [
+    {
+      "title": "Configuration integrity is the immediate Rockwell concern. TURNTAG reportedly ab",
+      "summary": "Configuration integrity is the immediate Rockwell concern. TURNTAG reportedly abused native controller functions; a patch-only response would miss exposed services and unauthorized changes. Source"
+    },
+    {
+      "title": "Alarm history can fail without an obvious gateway alert. The Cirrus Link Ignitio",
+      "summary": "Alarm history can fail without an obvious gateway alert. The Cirrus Link Ignition advisory describes potential loss of alarm persistence or telemetry buffering without a gateway log entry. No exploitation is reported. Security Advisory"
+    },
+    {
+      "title": "A firmware upgrade is not proof that a compromised appliance is clean. Plume Cas",
+      "summary": "A firmware upgrade is not proof that a compromised appliance is clean. Plume Castle reporting describes a NetScaler implant reportedly able to survive upgrades; the initial NetScaler access path remains unconfirmed. Supporting Report"
+    },
+    {
+      "title": "Probing and compromise are different evidence levels. IIS2Bleed probes were repo",
+      "summary": "Probing and compromise are different evidence levels. IIS2Bleed probes were reported without confirmed success; the higher server counts in the same coverage refer to the separate NemesIIS activity. Source"
+    },
+    {
+      "title": "OT DMZ egress controls can contain enterprise spillover. An authorized CISA exer",
+      "summary": "OT DMZ egress controls can contain enterprise spillover. An authorized CISA exercise reached a water operator's jump host, but outbound restrictions blocked the callback. No controller access or interruption of treatment or distribution was reported. Supporting Report"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [
+      "Controllers, drives, and avionics: Rockwell Automation CompactLogix and MicroLogix; Siemens S7 with associated engineering software; Danfoss iC7; Dynon SkyView HDX. The Rockwell report mentions ControlLogix 5590 in exposure counts, not as a confirmed target. Industrial communications, monitoring, and power: Cirrus Link modules for Inductive Automation Ignition, Sungrow Logger1000A, CyberPower PowerPanel Business, Systerel S2OPC, Advantech WISE and EKI gateways, Eclipse Milo/Arrowhead/aeriOS/Ditto, and AVEVA Pipeline Integrity Monitor. Belden products are unspecified. OT-adjacent boundary, identity, and recovery: F5 BIG-IP APM, Palo Alto Networks PAN-OS, Fortinet FortiManager/FortiAnalyzer, Cisco Secure Email Gateway and ASA/FTD, Citrix NetScaler, Microsoft IIS/.NET/Exchange/SharePoint/Azure API Management, Ping Identity PingIDM, Acronis Backup, and JetBrains TeamCity. Product mentions do not imply deployment or vulnerability at a particular site."
+    ],
+    "sectors": [
+      "Controllers, drives, and avionics: Rockwell Automation CompactLogix and MicroLogix; Siemens S7 with associated engineering software; Danfoss iC7; Dynon SkyView HDX. The Rockwell report mentions ControlLogix 5590 in exposure counts, not as a confirmed target. Industrial communications, monitoring, and power: Cirrus Link modules for Inductive Automation Ignition, Sungrow Logger1000A, CyberPower PowerPanel Business, Systerel S2OPC, Advantech WISE and EKI gateways, Eclipse Milo/Arrowhead/aeriOS/Ditto, and AVEVA Pipeline Integrity Monitor. Belden products are unspecified. OT-adjacent boundary, identity, and recovery: F5 BIG-IP APM, Palo Alto Networks PAN-OS, Fortinet FortiManager/FortiAnalyzer, Cisco Secure Email Gateway and ASA/FTD, Citrix NetScaler, Microsoft IIS/.NET/Exchange/SharePoint/Azure API Management, Ping Identity PingIDM, Acronis Backup, and JetBrains TeamCity. Product mentions do not imply deployment or vulnerability at a particular site."
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "Struvite: Dragos attributes TURNTAG to Struvite. Reported overlap with Cyber Aveng3rs/Bauxite does not establish Iranian state direction. Source",
+        "Russia-linked reporting: A multinational advisory attributes router targeting to FSB Center 16. Separately, Microsoft reportedly links Storm-2453 to Secret Blizzard/Turla with moderate confidence. The Caspian Raven report does not establish equivalence to APT28. Router Advisory · ShadowWraith Report · Caspian Raven Report",
+        "China-linked reporting: A joint advisory describes unnamed actors reportedly enabled by Integrity Technology Group. Treat this separately from suspected China-nexus cluster Plume Castle; the reported overlap with Storm-2562 does not establish that the names are interchangeable. Joint Advisory · Plume Castle Report",
+        "Extortion: SafePay, Gunra, Qilin, and AuditTeam reporting supports monitoring enterprise access and backup resilience. Keep leak-site claims separate from verified victims. SafePay Advisory · Gunra Advisory"
+      ]
+    }
+  ],
+  "relevance": "Direct process and visibility risk: Rockwell and Siemens reports concern controller access or integrity. Cirrus Link and Sungrow disclosures concern alarm history, telemetry, or equipment monitoring; potential loss of visibility is not evidence of a process outage. Indirect access and recovery risk: Firewalls, VPNs, IIS portals, identity services, build systems, and backup platforms matter most where they administer OT, share privileged identities, or support safe recovery. Determine what operations would lose if each service were unavailable before patching or isolating it. Water-sector readiness: The EPA inspector general audit, as reported by Cybersecurity Dive, highlights gaps in federal assistance and assessments. It is a readiness finding, not evidence of a new intrusion. Supporting Report Affected Sectors Water and wastewater: Controller targeting and exposure leads; an authorized OT DMZ exercise; no documented treatment or distribution disruption in the supplied material. Energy, oil and gas, and manufacturing: Controller and industrial communications exposure; energy-specific Sungrow telemetry risk; separate reported enterprise targeting. Transportation and aviation: Dynon flight-display and autopilot safety exposure, not a reported attack. The supplied S2OPC advisory also identifies transportation as a relevant sector. Government, communications, healthcare, defense, and finance: Reported enterprise targeting or advisory-defined exposure, depending on the event. Nestlé's reported data breach concerns food and beverage manufacturing, with no reported production disruption.",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Cirrus Link / Ignition: CVE-2026-134908; verify installed modules and test alarm persistence and store-and-forward operation after changes. Security Advisory",
+        "Sungrow Logger1000A: Four disclosed flaws, two reported at CVSS 9.9. Verify firmware and stage LOGGER-SV300.001.00.P065B002 or later. No known public exploitation reported. Security Advisory",
+        "Dynon SkyView HDX: CVE-2026-126927 through CVE-2026-126930. No fix is listed in the supplied advisory. Refer affected avionics to qualified personnel and Dynon. Security Advisory",
+        "CyberPower and Systerel: PowerPanel Business 4.12.4 includes CVE-2026-123004; verify the 4.13 update. S2OPC CVE-2026-142466 applies to the non-default OPC UA Discovery Server role; verify the 1.7.4 update or disable that role if operationally feasible. PowerPanel Advisory · S2OPC Advisory",
+        "Older disclosures still worth matching to inventory: Danfoss iC7 drives (CVE-2026-15203), Eclipse Milo OPC UA, Advantech WISE-6610 (CVE-2026-79697 and CVE-2026-79698), Advantech EKI gateways, and AVEVA Pipeline Integrity Monitor (CVE-2026-81821 and CVE-2026-81822). Advantech EKI model labels conflict in the excerpt; verify exact hardware before deploying firmware. See linked digest coverage"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "ICS process manipulation and loss of view: Reconcile controller logic, values, and alarms with approved baselines and work orders. Validate suspect HMI readings against independent instrumentation. TURNTAG Report",
+      "Credential access and persistence: Correlate unexpected IIS worker-process activity, new web files, privileged account changes, and unusual access to application secrets with request and endpoint logs. Security Advisory",
+      "Discovery and collection at the network edge: Alert on unexpected configuration exports, unauthorized management activity, and changes to management access policy. Router Advisory",
+      "Impact and recovery inhibition: Correlate backup deletion, identity changes, and abnormal remote access; validate that isolated backups can restore critical services. Gunra Advisory"
+    ],
+    "mitreIds": []
+  },
+  "outlook72h": "0-24 hours: Reconcile controller inventory and exposure with network observations; verify alert provenance, live KEV status, and applicable vendor updates. Assign an owner and record whether each priority has a confirmed local exposure. 24-48 hours: Review controller-write, jump-host, gateway, IIS, and identity telemetry. Patch or restrict verified exposures under change control. Validate access to alarms, monitoring, and operational fallback before and after changes. 48-72 hours: Confirm remediation on the running systems, review unresolved compromise leads, and test selected restore paths. If telemetry remains clean, retain monitoring; missing logs or incomplete asset coverage do not establish eradication. Escalation triggers: Unapproved controller logic or setpoint changes, unreliable operator view, verified exploitation on an exposed OT access dependency, loss of an essential service, or credible evidence of persistence or credential abuse. Use site safety procedures and operations-led containment when process integrity is in doubt.",
+  "relatedCves": [
+    "CVE-2026-145717",
+    "CVE-2026-0342",
+    "CVE-2026-142748",
+    "CVE-2026-105519",
+    "CVE-2026-131530",
+    "CVE-2026-147577",
+    "CVE-2026-136858",
+    "CVE-2026-140097",
+    "CVE-2026-145693",
+    "CVE-2026-139934",
+    "CVE-2026-80325",
+    "CVE-2026-80326",
+    "CVE-2026-87887",
+    "CVE-2026-134908",
+    "CVE-2026-126927",
+    "CVE-2026-126930",
+    "CVE-2026-123004",
+    "CVE-2026-142466",
+    "CVE-2026-15203",
+    "CVE-2026-79697",
+    "CVE-2026-79698",
+    "CVE-2026-81821",
+    "CVE-2026-81822",
+    "CVE-2026-144435",
+    "CVE-2026-56164",
+    "CVE-2026-145705",
+    "CVE-2026-124194",
+    "CVE-2026-125615",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-143204",
+    "CVE-2026-143466",
+    "CVE-2026-136270",
+    "CVE-2026-132225",
+    "CVE-2026-107189",
+    "CVE-2026-67280",
+    "CVE-2026-141248",
+    "CVE-2026-127118",
+    "CVE-2026-71412",
+    "CVE-2026-113585",
+    "CVE-2026-40554"
+  ]
+}
