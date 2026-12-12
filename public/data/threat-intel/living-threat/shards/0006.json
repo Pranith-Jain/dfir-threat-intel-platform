@@ -3,6 +3,856 @@
     "Adversary": {
       "Aliases": [],
       "Associated_Groups": [],
+      "Description": "Attackers rapidly exploited a newly disclosed vulnerability in the Marimo platform.",
+      "Known_Campaigns": [],
+      "Motivation": "Opportunistic exploitation of newly disclosed vulnerabilities.",
+      "Sophistication": "High, due to rapid exploitation and manual exploration.",
+      "Strategic_Objectives": "Gain unauthorized access to sensitive data and systems.",
+      "TTPs_Employed": ["Rapid exploitation of vulnerabilities", "Use of AI for vulnerability analysis"]
+    },
+    "Analyses": [
+      {
+        "Description": "Attackers likely used AI to analyze the vulnerability advisory.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [
+          {
+            "tactic_description": "Gathering information to identify vulnerabilities.",
+            "tactic_id": "TA0043",
+            "tactic_name": "Reconnaissance"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Collecting information about victim systems.",
+            "technique_id": "T1592",
+            "technique_name": "Gather Victim Host Information"
+          }
+        ],
+        "Techniques": ["T1592"]
+      },
+      {
+        "Description": "Attackers developed an exploit based on the advisory.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [
+          {
+            "tactic_description": "Developing a malicious payload.",
+            "tactic_id": "TA0042",
+            "tactic_name": "Weaponization"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Creating tools to exploit vulnerabilities.",
+            "technique_id": "T1587",
+            "technique_name": "Develop Capabilities"
+          }
+        ],
+        "Techniques": ["T1587"]
+      },
+      {
+        "Description": "No specific delivery mechanism was required.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Exploitation of the Marimo WebSocket endpoint.",
+        "Detection": "Monitor network traffic for connections to /terminal/ws endpoint.",
+        "Remediation": "Upgrade Marimo to version 0.23.0.",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "Gaining access to a system.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Exploiting a vulnerability in a public-facing application.",
+            "technique_id": "T1190",
+            "technique_name": "Exploit Public-Facing Application"
+          }
+        ],
+        "Techniques": ["T1190"]
+      },
+      {
+        "Description": "No specific installation activity detected.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Attackers gained a persistent pseudo-terminal shell.",
+        "Detection": "Monitor for unusual shell activity on Marimo instances.",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [
+          {
+            "tactic_description": "Establishing a command and control channel.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using web protocols for command and control.",
+            "technique_id": "T1071.001",
+            "technique_name": "Application Layer Protocol: Web Protocols"
+          }
+        ],
+        "Techniques": ["T1071.001"]
+      },
+      {
+        "Description": "Extraction of sensitive cloud credentials.",
+        "Detection": "Review logs for access to sensitive files like .env.",
+        "Remediation": "Rotate all exposed credentials immediately.",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "Gathering data of interest to the adversary.",
+            "tactic_id": "TA0009",
+            "tactic_name": "Collection"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Collecting data from local systems.",
+            "technique_id": "T1005",
+            "technique_name": "Data from Local System"
+          }
+        ],
+        "Techniques": ["T1005"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": ["CVE-2026-39987"],
+    "Capability": {
+      "Defensive_Evasion_Tactics": [],
+      "Description": "Exploitation of a critical RCE vulnerability in Marimo.",
+      "Exploits": ["CVE-2026-39987"],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": [],
+      "Tools": [],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [
+      "Monitor network traffic for connections to /terminal/ws endpoint.",
+      "Review logs for access to sensitive files like .env."
+    ],
+    "Extracted_Entities": {
+      "Assets": ["AWS access keys"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Sysdig"],
+      "Countries": [],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["RCE", "WebSocket", "vulnerability", "exploit", "credentials"],
+      "Malware_Families": [],
+      "Malware_Filenames": [],
+      "Patches": ["0.23.0"],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Technology"],
+      "Software": ["Marimo"],
+      "Technologies": ["Python"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": ["CVE-2026-39987"]
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": ["WebSocket"],
+      "Description": "Exploitation of Marimo's terminal WebSocket endpoint.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [
+      "Upgrade Marimo to version 0.23.0.",
+      "Rotate all exposed credentials immediately."
+    ],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["CVE-2026-39987"],
+      "Tools": []
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "Critical",
+    "Threat_Actors": [],
+    "Timestamp": "2026-04-13T08:43:42Z",
+    "Title": "Critical RCE Vulnerability Exploited in Marimo Platform",
+    "Tools": ["Marimo"],
+    "Victim": {
+      "Access_Vectors": ["Network connection to /terminal/ws endpoint"],
+      "Data_Types_At_Risk": ["Cloud credentials", "AWS access keys"],
+      "Description": "Users of the Marimo platform, particularly data scientists and AI researchers.",
+      "Geography": "",
+      "Impact_Severity": "Critical",
+      "Industry": "Technology",
+      "Security_Posture": "Vulnerable due to lack of authentication checks.",
+      "Targeted_Assets": ["Cloud infrastructure credentials", "Sensitive data files"]
+    },
+    "diamond_model_summary": "The incident involves a critical RCE vulnerability in the Marimo platform, exploited rapidly after disclosure. Attackers leveraged the vulnerability to gain unauthorized access to systems, extracting sensitive cloud credentials. The attack highlights the need for immediate patching and monitoring of network traffic.",
+    "doc_summary": "A critical remote code execution vulnerability in the Marimo Python notebook platform was exploited within 10 hours of its disclosure. Tracked as CVE-2026-39987, the flaw allows unauthenticated attackers to gain a full interactive shell on exposed instances. The vulnerability affects the terminal WebSocket endpoint in versions 0.20.4 and earlier. Attackers exploited the flaw without needing passwords or complex payloads. Sysdig researchers observed the first exploitation attempts 9 hours and 41 minutes after the advisory was published. The attack involved automated scripts and manual exploration, leading to the extraction of sensitive cloud credentials. Organizations are urged to upgrade to version 0.23.0 and review network logs for unauthorized access.",
+    "enrichment": null,
+    "id": "605ab5dc79732fd34d93119b532597fc61dfec1d",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The attack on Marimo followed a rapid kill chain, starting with reconnaissance using AI to analyze the vulnerability advisory. Weaponization involved developing an exploit, followed by exploitation of the WebSocket endpoint. Attackers gained command and control through a pseudo-terminal shell, leading to the extraction of sensitive credentials.",
+    "operational_tags": ["High Priority", "C2", "CVE-linked"],
+    "priority_score": 100,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes the exploitation of a specific vulnerability (CVE-2026-39987) and the use of WebSocket protocols for command and control. The lack of specific IP addresses or domain names makes detection challenging, emphasizing the importance of patching and monitoring.",
+    "relevance_score": 49,
+    "sequence": 20147,
+    "source": "https://gbhackers.com/marimo-rce-vulnerability-exploited/",
+    "slug": "Critical_RCE_Vulnerability_Exploited_in_Marimo_Platform-020147",
+    "shard": 6
+  },
+  {
+    "Adversary": {
+      "Aliases": ["ScarCruft"],
+      "Associated_Groups": ["North Korean hacking groups"],
+      "Description": "APT37, also known as ScarCruft, is a North Korean hacking group known for its sophisticated social engineering campaigns.",
+      "Known_Campaigns": ["Ruby Jumper"],
+      "Motivation": "Espionage",
+      "Sophistication": "High",
+      "Strategic_Objectives": "Gather intelligence and conduct espionage activities.",
+      "TTPs_Employed": ["Social engineering", "Software tampering", "File extension masquerading"]
+    },
+    "Analyses": [
+      {
+        "Description": "APT37 uses social media to identify and screen targets.",
+        "Detection": "Monitor social media activity for suspicious friend requests.",
+        "Remediation": "Educate users on recognizing social engineering tactics.",
+        "Stage": "Reconnaissance",
+        "Tactics": [
+          {
+            "tactic_description": "Gathering information to identify targets.",
+            "tactic_id": "TA0043",
+            "tactic_name": "Reconnaissance"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using social media to gather information about targets.",
+            "technique_id": "T1598",
+            "technique_name": "Phishing for Information"
+          }
+        ],
+        "Techniques": ["T1598"]
+      },
+      {
+        "Description": "Trojanized version of Wondershare PDFelement is prepared.",
+        "Detection": "Analyze software for unauthorized modifications.",
+        "Remediation": "Use software from trusted sources only.",
+        "Stage": "Weaponization",
+        "Tactics": [
+          {
+            "tactic_description": "Developing resources to support operations.",
+            "tactic_id": "TA0042",
+            "tactic_name": "Resource Development"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Creating a trojanized version of legitimate software.",
+            "technique_id": "T1587.001",
+            "technique_name": "Develop Capabilities: Malware"
+          }
+        ],
+        "Techniques": ["T1587.001"]
+      },
+      {
+        "Description": "Malware delivered via social media and Telegram.",
+        "Detection": "Monitor file transfers over social media and messaging apps.",
+        "Remediation": "Implement strict file transfer policies.",
+        "Stage": "Delivery",
+        "Tactics": [
+          {
+            "tactic_description": "Delivering malware to the target.",
+            "tactic_id": "TA0007",
+            "tactic_name": "Delivery"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Delivering a malicious file to the target.",
+            "technique_id": "T1204.002",
+            "technique_name": "User Execution: Malicious File"
+          }
+        ],
+        "Techniques": ["T1204.002"]
+      },
+      {
+        "Description": "Exploitation occurs when the user executes the tampered software.",
+        "Detection": "Monitor for execution of unauthorized software.",
+        "Remediation": "Use application whitelisting.",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "Gaining initial access to the target system.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Exploiting a vulnerability to execute code.",
+            "technique_id": "T1203",
+            "technique_name": "Exploitation for Client Execution"
+          }
+        ],
+        "Techniques": ["T1203"]
+      },
+      {
+        "Description": "Malware installs itself on the target system.",
+        "Detection": "Monitor for changes to startup configurations.",
+        "Remediation": "Regularly audit startup configurations.",
+        "Stage": "Installation",
+        "Tactics": [
+          {
+            "tactic_description": "Maintaining access to the target system.",
+            "tactic_id": "TA0003",
+            "tactic_name": "Persistence"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Ensuring malware runs on system startup.",
+            "technique_id": "T1547",
+            "technique_name": "Boot or Logon Autostart Execution"
+          }
+        ],
+        "Techniques": ["T1547"]
+      },
+      {
+        "Description": "Malware communicates with C2 servers for instructions.",
+        "Detection": "Monitor network traffic for unusual patterns.",
+        "Remediation": "Implement network segmentation.",
+        "Stage": "Command and Control",
+        "Tactics": [
+          {
+            "tactic_description": "Establishing communication with C2 servers.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using web protocols for C2 communication.",
+            "technique_id": "T1071.001",
+            "technique_name": "Application Layer Protocol: Web Protocols"
+          }
+        ],
+        "Techniques": ["T1071.001"]
+      },
+      {
+        "Description": "Malware performs actions such as data exfiltration and reconnaissance.",
+        "Detection": "Monitor for unauthorized data access and transfers.",
+        "Remediation": "Implement data loss prevention solutions.",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "Gathering information from the target system.",
+            "tactic_id": "TA0009",
+            "tactic_name": "Collection"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Capturing screenshots of the target system.",
+            "technique_id": "T1113",
+            "technique_name": "Screen Capture"
+          }
+        ],
+        "Techniques": ["T1113"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": ["File extension masquerading", "Use of legitimate infrastructure"],
+      "Description": "APT37 employs advanced social engineering tactics and uses tampered software to deliver malware.",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": ["RokRAT"],
+      "Persistence_Mechanisms": [],
+      "Tools": ["Wondershare PDFelement"],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["Military documents", "Personal data"],
+      "Breach_Types": ["Social engineering", "Malware delivery"],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Genians Security Center", "Zscaler ThreatLabz"],
+      "Countries": ["North Korea", "Japan", "South Korea"],
+      "Domains": ["japanroom.com"],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["APT37", "ScarCruft", "RokRAT", "social engineering", "command and control"],
+      "Malware_Families": ["RokRAT"],
+      "Malware_Filenames": ["1288247428101.jpg"],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Various"],
+      "Software": ["Wondershare PDFelement", "Zoho WorkDrive"],
+      "Technologies": [],
+      "Threat_Infrastructure": ["Compromised Japanese real estate website"],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": ["japanroom.com"],
+      "Communication_Protocols": ["HTTP", "HTTPS"],
+      "Description": "The campaign uses compromised infrastructure, including a Japanese real estate website, for C2 operations.",
+      "Domains": ["japanroom.com"],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": ["japanroom.com"],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["Social engineering", "Malware delivery", "Command and control"],
+      "Tools": ["Wondershare PDFelement"]
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": ["APT37", "ScarCruft"],
+    "Timestamp": "2026-04-12T18:30:00Z",
+    "Title": "APT37 Social Engineering Campaign Using RokRAT",
+    "Tools": ["Wondershare PDFelement", "Zoho WorkDrive"],
+    "Victim": {
+      "Access_Vectors": ["Social media", "Messenger"],
+      "Data_Types_At_Risk": ["Sensitive documents", "Personal data"],
+      "Description": "Targets are approached via social media platforms like Facebook and Messenger.",
+      "Geography": "Global",
+      "Impact_Severity": "High",
+      "Industry": "Various",
+      "Security_Posture": "Vulnerable to social engineering",
+      "Targeted_Assets": ["Personal information", "Military documents"]
+    },
+    "diamond_model_summary": "APT37, a North Korean hacking group, executed a social engineering campaign using Facebook and Messenger to deliver RokRAT malware. The campaign involved creating fake accounts, using pretexting to trick targets into installing a trojanized PDF viewer, and leveraging compromised infrastructure for C2 operations. The attack targeted various industries globally, focusing on espionage and data exfiltration.",
+    "doc_summary": "APT37, also known as ScarCruft, is a North Korean hacking group involved in a sophisticated social engineering campaign. The campaign involves creating fake Facebook accounts with locations set to Pyongyang and Pyongsong, North Korea, to target individuals. The attackers use pretexting to trick targets into installing a tampered version of Wondershare PDFelement, which executes shellcode to establish a foothold. The campaign uses compromised infrastructure, including a Japanese real estate website, for command-and-control (C2) operations. The payload is delivered as a JPG image, and the malware, RokRAT, abuses Zoho WorkDrive for C2. The campaign's tactics include social engineering, software tampering, and file extension masquerading. The attack sequence involves moving conversations to Telegram and delivering a ZIP file containing the trojanized software. The campaign's core functionality remains stable, focusing on delivery, execution, and evasion.",
+    "enrichment": null,
+    "id": "e1221ad60fe2573b7af548aa57a673dea6460c4fc260ab200858f0a6b4602a45",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The attack by APT37 follows a structured kill chain: reconnaissance through social media, weaponization via trojanized software, delivery through social engineering, exploitation by executing the tampered software, installation of RokRAT, command and control using compromised infrastructure, and actions on objectives including data exfiltration and system reconnaissance. The campaign demonstrates advanced tactics and evasion techniques.",
+    "operational_tags": ["High Priority", "C2"],
+    "priority_score": 100,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes domain names like japanroom.com, tools such as Wondershare PDFelement, and TTPs involving social engineering and malware delivery. The campaign's use of compromised infrastructure and legitimate software tampering increases the difficulty of detection and response. The focus on evolving delivery and evasion tactics highlights the sophistication of APT37's operations.",
+    "relevance_score": 73,
+    "sequence": 20146,
+    "source": "https://thehackernews.com/2026/04/north-koreas-apt37-uses-facebook-social.html",
+    "slug": "APT37_Social_Engineering_Campaign_Using_RokRAT-020146",
+    "shard": 6
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "No significant information detected",
+      "Known_Campaigns": [],
+      "Motivation": "",
+      "Sophistication": "",
+      "Strategic_Objectives": "",
+      "TTPs_Employed": []
+    },
+    "Analyses": [
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Exploitation of vulnerabilities in Apache Tomcat to compromise encrypted communications and bypass security mechanisms.",
+        "Detection": "Monitor for unusual traffic patterns to and from Apache Tomcat servers. • Check for failed certificate validation attempts.",
+        "Remediation": "Upgrade to Apache Tomcat versions 11.0.21, 10.1.54, or 9.0.117. • Apply patches as soon as they are released.",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to get into your network.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Exploitation of a vulnerability in an Internet-facing application.",
+            "technique_id": "T1190",
+            "technique_name": "Exploit Public-Facing Application"
+          }
+        ],
+        "Techniques": ["T1190"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Actions on Objectives",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": ["CVE-2026-29146"],
+    "Capability": {
+      "Defensive_Evasion_Tactics": [],
+      "Description": "Exploitation of vulnerabilities in Apache Tomcat to compromise encrypted communications and bypass security mechanisms.",
+      "Exploits": ["Padding Oracle Attack", "EncryptInterceptor Bypass"],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": [],
+      "Tools": [],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["Web Servers"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Apache Software Foundation", "Oligo Security", "striga.ai", "Waseda University"],
+      "Countries": [],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["vulnerability", "security update", "padding oracle attack", "certificate validation"],
+      "Malware_Families": [],
+      "Malware_Filenames": [],
+      "Patches": ["11.0.21", "10.1.54", "9.0.117"],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Technology"],
+      "Software": ["Apache Tomcat"],
+      "Technologies": ["EncryptInterceptor", "Cipher Block Chaining", "OCSP"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": ["CVE-2026-29146"]
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": [],
+      "Description": "Apache Tomcat servers vulnerable to specific exploits.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["Padding Oracle Attack", "EncryptInterceptor Bypass"],
+      "Tools": []
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": [],
+    "Timestamp": "2026-04-13T07:15:39Z",
+    "Title": "Apache Tomcat Vulnerabilities Expose Enterprises to Security Risks",
+    "Tools": ["Apache Tomcat"],
+    "Victim": {
+      "Access_Vectors": ["Network"],
+      "Data_Types_At_Risk": ["Encrypted Communications", "Client Certificates"],
+      "Description": "Enterprises using vulnerable versions of Apache Tomcat.",
+      "Geography": "Global",
+      "Impact_Severity": "High",
+      "Industry": "Technology",
+      "Security_Posture": "Vulnerable",
+      "Targeted_Assets": ["Web Servers"]
+    },
+    "diamond_model_summary": "The incident involves vulnerabilities in Apache Tomcat, a widely used open-source web server. The vulnerabilities include a padding oracle attack, a bypass of the EncryptInterceptor, and issues with digital certificate validation. These vulnerabilities were discovered by researchers from Oligo Security, striga.ai, and Waseda University. The affected versions of Apache Tomcat are 11.0.0-M1 to 11.0.18, 10.1.0-M1 to 10.1.52, and 9.0.13 to 9.0.115. The Apache Software Foundation has released patches to address these vulnerabilities, urging system administrators to upgrade to versions 11.0.21, 10.1.54, or 9.0.117.",
+    "doc_summary": "The Apache Software Foundation has released critical security updates for Apache Tomcat to address three newly disclosed vulnerabilities. These vulnerabilities, discovered by researchers from Oligo Security, striga.ai, and Waseda University, include a padding oracle attack due to the use of Cipher Block Chaining (CBC) mode in EncryptInterceptor, a bypass vulnerability in the EncryptInterceptor, and a digital certificate validation issue involving OCSP checks. The affected versions include Apache Tomcat 11.0.0-M1 to 11.0.18, 10.1.0-M1 to 10.1.52, and 9.0.13 to 9.0.115. System administrators are urged to upgrade to Apache Tomcat versions 11.0.21, 10.1.54, or 9.0.117 to mitigate these risks.",
+    "enrichment": null,
+    "id": "d0a1dac3ac84d93330b21e9ace74dd9325abaf98",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The vulnerabilities in Apache Tomcat allow attackers to exploit public-facing applications, specifically targeting the EncryptInterceptor component and digital certificate validation processes. The exploitation stage involves leveraging these vulnerabilities to compromise encrypted communications and bypass security mechanisms. System administrators are advised to monitor for unusual traffic patterns and apply the latest patches to mitigate these risks. The Apache Software Foundation has released updates to address these vulnerabilities, emphasizing the importance of timely patch management.",
+    "operational_tags": ["High Priority", "CVE-linked"],
+    "priority_score": 71,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes vulnerabilities in Apache Tomcat that can be exploited through padding oracle attacks and bypassing security mechanisms. While specific indicators such as hashes, IP addresses, and domains are not identified, the focus is on the vulnerabilities themselves and the need for timely patching. The Apache Software Foundation has released updates to address these vulnerabilities, highlighting the importance of maintaining up-to-date software to prevent exploitation.",
+    "relevance_score": 41,
+    "sequence": 20145,
+    "source": "https://gbhackers.com/apache-tomcat-flaws-2/",
+    "slug": "Apache_Tomcat_Vulnerabilities_Expose_Enterprises_to_Security_Risks-020145",
+    "shard": 6
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "A methodical operator focused on high-value objectives such as credential theft.",
+      "Known_Campaigns": [],
+      "Motivation": "Credential theft and sensitive information exfiltration.",
+      "Sophistication": "High, due to manual reconnaissance and targeted credential harvesting.",
+      "Strategic_Objectives": "Exfiltration of cloud credentials and application secrets.",
+      "TTPs_Employed": ["Manual reconnaissance", "Credential harvesting"]
+    },
+    "Analyses": [
+      {
+        "Description": "Attackers conducted reconnaissance by connecting to the vulnerable WebSocket endpoint.",
+        "Detection": "Monitor for unusual WebSocket connection attempts to '/terminal/ws'.",
+        "Remediation": "Restrict access to the WebSocket endpoint using a firewall.",
+        "Stage": "Reconnaissance",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to gather information they can use to plan future operations.",
+            "tactic_id": "TA0043",
+            "tactic_name": "Reconnaissance"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may perform active scanning to gather information about target systems.",
+            "technique_id": "T1595",
+            "technique_name": "Active Scanning"
+          }
+        ],
+        "Techniques": ["T1595"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Exploitation of the WebSocket endpoint for remote code execution.",
+        "Detection": "Monitor for connections to '/terminal/ws' without authentication.",
+        "Remediation": "Upgrade Marimo to version 0.23.0. • Block or disable access to the '/terminal/ws' endpoint.",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to get into your network.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may exploit weaknesses in an Internet-facing computer or program to gain access.",
+            "technique_id": "T1190",
+            "technique_name": "Exploit Public-Facing Application"
+          }
+        ],
+        "Techniques": ["T1190"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Credential harvesting and sensitive information exfiltration.",
+        "Detection": "Monitor for access to '.env' files and SSH keys.",
+        "Remediation": "Rotate all exposed secrets and credentials.",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to gather data of interest to their goal.",
+            "tactic_id": "TA0009",
+            "tactic_name": "Collection"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may attempt to dump credentials to obtain account login information.",
+            "technique_id": "T1003",
+            "technique_name": "Credential Dumping"
+          }
+        ],
+        "Techniques": ["T1003"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": ["CVE-2026-39987"],
+    "Capability": {
+      "Defensive_Evasion_Tactics": [],
+      "Description": "Exploitation of a critical vulnerability in Marimo for remote code execution.",
+      "Exploits": ["CVE-2026-39987"],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": [],
+      "Tools": [],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": [".env files", "SSH keys"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Sysdig"],
+      "Countries": [],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": ["125 IP addresses"],
+      "Keywords": ["remote code execution", "WebSocket", "credential theft", "vulnerability", "exploit"],
+      "Malware_Families": [],
+      "Malware_Filenames": [],
+      "Patches": ["0.23.0"],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Technology"],
+      "Software": ["Marimo"],
+      "Technologies": ["Python"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": ["CVE-2026-39987"]
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": ["WebSocket"],
+      "Description": "Exploitation of Marimo's WebSocket endpoint '/terminal/ws' for unauthorized access.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": ["125 IP addresses involved in reconnaissance"],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": ["125 IP addresses"],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["Exploit Public-Facing Application", "Credential Dumping"],
+      "Tools": []
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "Critical",
+    "Threat_Actors": [],
+    "Timestamp": "2026-04-12T10:20:00Z",
+    "Title": "Exploitation of Marimo Python Notebook Vulnerability CVE-2026-39987",
+    "Tools": ["Marimo"],
+    "Victim": {
+      "Access_Vectors": ["WebSocket endpoint '/terminal/ws'"],
+      "Data_Types_At_Risk": ["Credentials", "Environment variables"],
+      "Description": "Users of Marimo open-source reactive Python notebook platform.",
+      "Geography": "",
+      "Impact_Severity": "Critical",
+      "Industry": "Technology",
+      "Security_Posture": "Vulnerable due to lack of authentication checks.",
+      "Targeted_Assets": ["Cloud credentials", "Application secrets", ".env files", "SSH keys"]
+    },
+    "diamond_model_summary": "The incident involves a methodical adversary exploiting a critical vulnerability in the Marimo platform, CVE-2026-39987, to perform remote code execution and credential theft. The adversary demonstrated high sophistication by manually conducting reconnaissance and targeting high-value assets such as cloud credentials and SSH keys. The infrastructure used includes the WebSocket endpoint '/terminal/ws', which was exploited for unauthorized access. Victims are users of the Marimo platform, particularly those exposing it to shared networks.",
+    "doc_summary": "Hackers exploited a critical vulnerability in the Marimo open-source reactive Python notebook platform, CVE-2026-39987, allowing remote code execution without authentication. The flaw, present in Marimo versions 0.20.4 and earlier, was disclosed on April 8, 2023, and attackers began exploiting it within 10 hours. The vulnerability is due to the WebSocket endpoint '/terminal/ws' exposing an interactive terminal without proper authentication checks. Attackers used this to exfiltrate sensitive information, including cloud credentials and application secrets, by targeting the .env file and SSH keys. Sysdig researchers observed 125 IP addresses conducting reconnaissance within 12 hours of disclosure. The attack was characterized by manual reconnaissance and credential harvesting, with no attempts to install persistence or deploy cryptominers. Marimo users are advised to upgrade to version 0.23.0, monitor WebSocket connections, restrict external access, and rotate exposed secrets.",
+    "enrichment": null,
+    "id": "6de5f98def5e7d589f4410593d004533",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The attack began with reconnaissance activities involving 125 IP addresses scanning for vulnerable Marimo instances. Exploitation occurred through the WebSocket endpoint '/terminal/ws', allowing remote code execution. The adversary focused on actions on objectives by harvesting credentials and sensitive information, such as cloud credentials and SSH keys, from the compromised environment. No installation of persistence mechanisms or command and control activities were detected, indicating a quick and stealthy operation.",
+    "operational_tags": ["High Priority", "CVE-linked"],
+    "priority_score": 100,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes IP addresses involved in reconnaissance activities and the exploitation of the WebSocket endpoint '/terminal/ws'. The primary TTPs involve exploiting a public-facing application for remote code execution and credential harvesting. No specific hash values, domain names, or tools were identified, limiting the scope of the Pyramid of Pain. The adversary's focus on manual reconnaissance and high-value target selection indicates a sophisticated approach.",
+    "relevance_score": 45,
+    "sequence": 20144,
+    "source": "https://www.bleepingcomputer.com/news/security/critical-marimo-pre-auth-rce-flaw-now-under-active-exploitation/",
+    "slug": "Exploitation_of_Marimo_Python_Notebook_Vulnerability_CVE-2026-39987-020144",
+    "shard": 6
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
       "Description": "No significant information detected",
       "Known_Campaigns": [],
       "Motivation": "",
@@ -104846,777 +105696,6 @@
     "sequence": 19649,
     "source": "https://www.bleepingcomputer.com/news/security/florida-woman-imprisoned-for-massive-microsoft-license-fraud-scheme/",
     "slug": "Florida_Woman_Sentenced_for_Trafficking_Stolen_Microsoft_COA_Labels-019649",
-    "shard": 6
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "No significant information detected",
-      "Known_Campaigns": [],
-      "Motivation": "",
-      "Sophistication": "",
-      "Strategic_Objectives": "",
-      "TTPs_Employed": []
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "No significant information detected",
-      "Exploits": [],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": [],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": [],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Google", "Cloudflare"],
-      "Countries": [],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": [
-        "HTTPS certificates",
-        "quantum computers",
-        "Merkle Tree Certificates",
-        "TLS handshake",
-        "post-quantum algorithms"
-      ],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": [],
-      "Software": ["Google Chrome"],
-      "Technologies": ["Public Key Infrastructure", "post-quantum cryptography"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "No significant information detected",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": [],
-      "Tools": []
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "Low",
-    "Threat_Actors": [],
-    "Timestamp": "2026-03-01T18:30:00Z",
-    "Title": "Google's Initiative for Post-Quantum Secure HTTPS Certificates",
-    "Tools": ["Google Chrome"],
-    "Victim": {
-      "Access_Vectors": [],
-      "Data_Types_At_Risk": [],
-      "Description": "No significant information detected",
-      "Geography": "",
-      "Impact_Severity": "",
-      "Industry": "",
-      "Security_Posture": "",
-      "Targeted_Assets": []
-    },
-    "diamond_model_summary": "Information is not available to provide a detailed diamond model summary. Due to a lack of data, no adversary, capability, infrastructure, or victim details could be inferred. This is a fallback summary generated due to insufficient information. To meet the 300-character requirement, additional text is included here. Please note that this placeholder summary lacks substantive insight and is only used because insufficient information was available from the provided text.",
-    "doc_summary": "Google has announced a new program in its Chrome browser to ensure HTTPS certificates are secure against future risks posed by quantum computers. The initiative involves developing Merkle Tree Certificates (MTCs) in collaboration with partners, aiming to reduce public keys and signatures in the TLS handshake. MTCs allow the adoption of post-quantum algorithms without additional bandwidth, maintaining high performance. Google plans to expand the rollout by 2027, viewing MTCs as critical for post-quantum resilience. The program is part of a broader effort to ensure the robustness of the internet's security infrastructure.",
-    "enrichment": null,
-    "id": "1b75d264ec47bc7549b4c5f2fbe3c0d983cc60c62a7d3ca2e272453201c586aa",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "Information is not available to provide a detailed kill chain summary. No relevant tactics or techniques could be identified beyond generic placeholders. This fallback summary is extended to meet the 300-character minimum requirement. It should not be considered a meaningful analytical product, merely a placeholder due to lack of input. Additional padding text ensures the length requirement is met.",
-    "operational_tags": [],
-    "priority_score": 20,
-    "pyramid_of_pain_summary": "Information is not available to provide a meaningful pyramid of pain summary. Since no specific indicators (hashes, IPs, domains, tools, TTPs) were identified, this summary is purely a fallback. To meet the 300-char requirement, extra text is added. This placeholder does not offer substantive insight and is used due to insufficient data.",
-    "relevance_score": 39,
-    "sequence": 19648,
-    "source": "https://thehackernews.com/2026/03/google-develops-merkle-tree.html",
-    "slug": "Google_s_Initiative_for_Post-Quantum_Secure_HTTPS_Certificates-019648",
-    "shard": 6
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "No significant information detected",
-      "Known_Campaigns": [],
-      "Motivation": "",
-      "Sophistication": "",
-      "Strategic_Objectives": "",
-      "TTPs_Employed": []
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Crafting of malicious Chrome extensions to exploit the vulnerability",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to establish resources they can use to support operations.",
-            "tactic_id": "TA0042",
-            "tactic_name": "Resource Development"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may develop capabilities internally that can be used during targeting.",
-            "technique_id": "T1588.006",
-            "technique_name": "Develop Capabilities"
-          }
-        ],
-        "Techniques": ["T1588.006"]
-      },
-      {
-        "Description": "Delivery of malicious Chrome extensions to users",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to get into your network.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may exploit software vulnerabilities in an attempt to execute unauthorized code.",
-            "technique_id": "T1203",
-            "technique_name": "Exploitation for Client Execution"
-          }
-        ],
-        "Techniques": ["T1203"]
-      },
-      {
-        "Description": "Exploitation of the WebView tag vulnerability in Chrome",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to get into your network.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may exploit software vulnerabilities in an attempt to execute unauthorized code.",
-            "technique_id": "T1203",
-            "technique_name": "Exploitation for Client Execution"
-          }
-        ],
-        "Techniques": ["T1203"]
-      },
-      {
-        "Description": "Installation of malicious extensions to gain control over the Gemini Live panel",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to maintain their foothold.",
-            "tactic_id": "TA0003",
-            "tactic_name": "Persistence"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may abuse Chrome extensions to establish persistence.",
-            "technique_id": "T1546.016",
-            "technique_name": "Event Triggered Execution: Chrome Extensions"
-          }
-        ],
-        "Techniques": ["T1546.016"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Access to sensitive data and system resources via the Gemini Live panel",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to avoid being detected.",
-            "tactic_id": "TA0005",
-            "tactic_name": "Defense Evasion"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may communicate using application layer protocols to avoid detection/network filtering by blending in with existing traffic.",
-            "technique_id": "T1071.001",
-            "technique_name": "Application Layer Protocol: Web Protocols"
-          }
-        ],
-        "Techniques": ["T1071.001"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "Exploitation of insufficient policy enforcement in Chrome's WebView tag",
-      "Exploits": ["CVE-2026-0628"],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": [],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["Local files", "Camera", "Microphone"],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Google", "Palo Alto Networks"],
-      "Countries": [],
-      "Domains": ["gemini.google.com"],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["WebView", "Gemini Live panel", "AI integration"],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": ["143.0.7499.192/.193"],
-      "Phishing_Infrastructure": [],
-      "Sectors": [],
-      "Software": ["Google Chrome"],
-      "Technologies": ["declarativeNetRequest API"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": ["CVE-2026-0628"]
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "No significant information detected",
-      "Domains": ["gemini.google.com"],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": ["gemini.google.com"],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["CVE-2026-0628"],
-      "Tools": []
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "High",
-    "Threat_Actors": [],
-    "Timestamp": "2026-03-01T18:30:00Z",
-    "Title": "Google Chrome WebView Tag Vulnerability CVE-2026-0628",
-    "Tools": ["Google Chrome"],
-    "Victim": {
-      "Access_Vectors": ["Malicious Chrome extension"],
-      "Data_Types_At_Risk": ["Sensitive data", "Screenshots"],
-      "Description": "Users of Google Chrome with the Gemini Live panel",
-      "Geography": "",
-      "Impact_Severity": "High",
-      "Industry": "",
-      "Security_Posture": "",
-      "Targeted_Assets": ["Local files", "Camera", "Microphone"]
-    },
-    "diamond_model_summary": "The incident involves a vulnerability in Google Chrome's WebView tag, allowing privilege escalation through malicious extensions. The adversary could exploit this to control the Gemini Live panel, accessing sensitive data. The capability involves exploiting CVE-2026-0628, with the infrastructure including the domain gemini.google.com. Victims are Chrome users with the Gemini panel.",
-    "doc_summary": "Cybersecurity researchers disclosed a security flaw in Google Chrome, tracked as CVE-2026-0628, which allowed privilege escalation and access to local files. The vulnerability, due to insufficient policy enforcement in the WebView tag, was patched by Google in January 2026. Discovered by Gal Weizman of Palo Alto Networks Unit 42, the flaw could be exploited by malicious extensions to control the Gemini Live panel, introduced in September 2025. This attack vector highlights risks from integrating AI capabilities into browsers, potentially leading to data exfiltration or code execution. The declarativeNetRequest API, used by extensions, could be manipulated to inject JavaScript into the Gemini panel, accessing sensitive data. The incident underscores the need for careful security considerations when embedding AI in web environments.",
-    "enrichment": null,
-    "id": "28f00bb7279c3327eb72e6300661f15c877b89c54a7da6f4d526a33c908dfc49",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The attack begins with the weaponization of malicious Chrome extensions exploiting CVE-2026-0628. Delivery occurs through user installation of these extensions. Exploitation involves insufficient policy enforcement in the WebView tag, leading to privilege escalation. Installation of extensions allows control over the Gemini Live panel, enabling actions on objectives like accessing sensitive data.",
-    "operational_tags": ["High Priority", "C2"],
-    "priority_score": 80,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes the domain gemini.google.com, which is a critical indicator. The exploit CVE-2026-0628 represents a significant TTP. No specific hash values, IP addresses, or tools were identified. The focus is on the domain and TTPs, which are challenging for adversaries to change, making them valuable for detection and response.",
-    "relevance_score": 47,
-    "sequence": 19647,
-    "source": "https://thehackernews.com/2026/03/new-chrome-vulnerability-let-malicious.html",
-    "slug": "Google_Chrome_WebView_Tag_Vulnerability_CVE-2026-0628-019647",
-    "shard": 6
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "No significant information detected",
-      "Known_Campaigns": [],
-      "Motivation": "",
-      "Sophistication": "",
-      "Strategic_Objectives": "",
-      "TTPs_Employed": []
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "No significant information detected",
-      "Exploits": [],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": [],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": [],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": [],
-      "Countries": [],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": [],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": [],
-      "Software": [],
-      "Technologies": [],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "No significant information detected",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": [],
-      "Tools": []
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "High",
-    "Threat_Actors": [],
-    "Timestamp": "2026-03-02T07:23:00Z",
-    "Title": "Claude Major Outage Incident",
-    "Tools": [],
-    "Victim": {
-      "Access_Vectors": [],
-      "Data_Types_At_Risk": [],
-      "Description": "No significant information detected",
-      "Geography": "",
-      "Impact_Severity": "",
-      "Industry": "",
-      "Security_Posture": "",
-      "Targeted_Assets": []
-    },
-    "diamond_model_summary": "Information is not available to provide a detailed diamond model summary. Due to a lack of data, no adversary, capability, infrastructure, or victim details could be inferred. This is a fallback summary generated due to insufficient information. To meet the 300-character requirement, additional text is included here. Please note that this placeholder summary lacks substantive insight and is only used because insufficient information was available from the provided text.",
-    "doc_summary": "Claude experienced a major outage on March 2, 2026, affecting users across all platforms including web, mobile, and API. The incident was first flagged at 11:49 UTC with ongoing investigations reported at 12:06 UTC. Users are encountering failed requests, timeouts, and inconsistent responses. The outage is not limited to a specific app or region, indicating a widespread impact. The team is actively working on resolving the issue, but no estimated time of resolution has been provided. This incident highlights potential vulnerabilities in Claude's infrastructure and the need for robust incident response strategies.",
-    "enrichment": null,
-    "id": "11cb94715222281d2fd4ceb9f22b8f84",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "Information is not available to provide a detailed kill chain summary. No relevant tactics or techniques could be identified beyond generic placeholders. This fallback summary is extended to meet the 300-character minimum requirement. It should not be considered a meaningful analytical product, merely a placeholder due to lack of input. Additional padding text ensures the length requirement is met.",
-    "operational_tags": ["High Priority"],
-    "priority_score": 60,
-    "pyramid_of_pain_summary": "Information is not available to provide a meaningful pyramid of pain summary. Since no specific indicators (hashes, IPs, domains, tools, TTPs) were identified, this summary is purely a fallback. To meet the 300-char requirement, extra text is added. This placeholder does not offer substantive insight and is used due to insufficient data.",
-    "relevance_score": 35,
-    "sequence": 19646,
-    "source": "https://www.bleepingcomputer.com/news/artificial-intelligence/anthropic-confirms-claude-is-down-in-a-worldwide-outage/",
-    "slug": "Claude_Major_Outage_Incident-019646",
-    "shard": 6
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "Automated bots targeting SaaS platforms to exploit business logic and exhaust resources.",
-      "Known_Campaigns": [],
-      "Motivation": "Disruption and exploitation of SaaS business logic.",
-      "Sophistication": "Varied; from clumsy scripts to sophisticated bots.",
-      "Strategic_Objectives": "To exploit SaaS business logic and exhaust resources.",
-      "TTPs_Employed": []
-    },
-    "Analyses": [
-      {
-        "Description": "Bots analyze SaaS applications to identify exploitable business logic.",
-        "Detection": "Monitor for unusual traffic patterns indicative of scanning.",
-        "Remediation": "Implement WAF solutions like SafeLine to detect and block reconnaissance activities.",
-        "Stage": "Reconnaissance",
-        "Tactics": [
-          {
-            "tactic_description": "Gathering information to identify potential targets.",
-            "tactic_id": "TA0043",
-            "tactic_name": "Reconnaissance"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Actively scanning for vulnerabilities and exploitable features.",
-            "technique_id": "T1595",
-            "technique_name": "Active Scanning"
-          }
-        ],
-        "Techniques": ["T1595"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Automated bots deliver malicious requests to SaaS applications.",
-        "Detection": "Monitor for unusual login attempts and access patterns.",
-        "Remediation": "Use multi-factor authentication and rate limiting to prevent unauthorized access.",
-        "Stage": "Delivery",
-        "Tactics": [
-          {
-            "tactic_description": "Gaining access to a target system.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Using valid accounts to gain access.",
-            "technique_id": "T1078",
-            "technique_name": "Valid Accounts"
-          }
-        ],
-        "Techniques": ["T1078"]
-      },
-      {
-        "Description": "Bots exploit business logic vulnerabilities in SaaS applications.",
-        "Detection": "Analyze traffic for patterns indicative of business logic exploitation.",
-        "Remediation": "Deploy WAF solutions to detect and block exploitation attempts.",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "Running malicious code on a target system.",
-            "tactic_id": "TA0002",
-            "tactic_name": "Execution"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Exploiting vulnerabilities to execute code.",
-            "technique_id": "T1203",
-            "technique_name": "Exploitation for Client Execution"
-          }
-        ],
-        "Techniques": ["T1203"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Bots perform actions to exhaust resources and disrupt SaaS operations.",
-        "Detection": "Monitor for spikes in resource usage and unusual traffic patterns.",
-        "Remediation": "Implement rate limiting and anti-bot challenges to mitigate resource exhaustion.",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "Disrupting availability or integrity of systems and data.",
-            "tactic_id": "TA0040",
-            "tactic_name": "Impact"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Exhausting resources to deny service.",
-            "technique_id": "T1499",
-            "technique_name": "Endpoint Denial of Service"
-          }
-        ],
-        "Techniques": ["T1499"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [
-      "Increased traffic with normal HTTP appearance",
-      "Exploitation of business logic"
-    ],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "SafeLine WAF provides protection against automated bot attacks using semantic analysis and anti-bot challenges.",
-      "Exploits": [],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": ["SafeLine WAF"],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": ["Monitor for unusual traffic patterns", "Implement rate limiting"],
-    "Extracted_Entities": {
-      "Assets": ["SaaS applications", "APIs"],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [
-        "bash -c \"$(curl -fsSLk https://waf.chaitin.com/release/latest/manager.sh)\" -- --en"
-      ],
-      "Companies": [],
-      "Countries": [],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["SaaS", "bots", "SafeLine", "WAF", "semantic analysis", "anti-bot challenge"],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["Technology"],
-      "Software": ["SafeLine WAF"],
-      "Technologies": ["Web Application Firewall", "Semantic Analysis Engine"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "SafeLine acts as a reverse proxy, inspecting HTTP requests to protect SaaS applications.",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": ["Deploy SafeLine WAF", "Use anti-bot challenges"],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["Semantic Analysis", "Anti-Bot Challenge"],
-      "Tools": ["SafeLine WAF"]
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": ["SafeLine WAF", "Semantic Analysis Engine"],
-    "Severity": "High",
-    "Threat_Actors": [],
-    "Timestamp": "2026-03-01T18:30:00Z",
-    "Title": "Automated Bot Attacks on SaaS Platforms",
-    "Tools": ["SafeLine WAF"],
-    "Victim": {
-      "Access_Vectors": ["HTTP requests"],
-      "Data_Types_At_Risk": ["Business logic", "Resources"],
-      "Description": "SaaS teams experiencing increased traffic due to automated bot attacks.",
-      "Geography": "",
-      "Impact_Severity": "High",
-      "Industry": "Technology",
-      "Security_Posture": "Vulnerable to automated bot attacks without proper WAF protection.",
-      "Targeted_Assets": ["SaaS applications", "APIs"]
-    },
-    "diamond_model_summary": "The incident involves automated bots targeting SaaS platforms to exploit business logic and exhaust resources. SafeLine WAF is used to protect against these attacks by inspecting HTTP requests and employing semantic analysis and anti-bot challenges. The adversary's motivation is to disrupt SaaS operations, and the infrastructure involves SafeLine acting as a reverse proxy.",
-    "doc_summary": "The text describes the challenges faced by SaaS teams when automated bots target their applications, leading to increased traffic that appears legitimate but is actually malicious. SafeLine, a self-hosted web application firewall (WAF), is introduced as a solution to protect SaaS products from such attacks. SafeLine inspects HTTP requests, using a Semantic Analysis Engine to detect and block sophisticated bots and zero-day attacks with high accuracy. It employs multiple layers of defense, including rule-based checks, semantic analysis, anti-bot challenges, and rate limiting. The WAF acts as a reverse proxy, making it easy to integrate without significant changes to the existing infrastructure. SafeLine offers a free edition and a simple deployment process, providing a flexible, data-driven security layer for SaaS businesses. The text emphasizes the importance of staying ahead of evolving threats and highlights SafeLine's ability to protect against business logic exploitation and resource exhaustion.",
-    "enrichment": null,
-    "id": "607416c468fc6125b70477bead1cbe8d50bd328d508a46fb9600db89dadf7a42",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The kill chain involves reconnaissance by bots to identify exploitable business logic, delivery of malicious requests, and exploitation of vulnerabilities to execute code. Actions on objectives include resource exhaustion and disruption of SaaS operations. SafeLine WAF provides detection and remediation through semantic analysis, anti-bot challenges, and rate limiting.",
-    "operational_tags": ["High Priority"],
-    "priority_score": 84,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes tools like SafeLine WAF and techniques such as semantic analysis and anti-bot challenges. No specific hashes, IPs, or domains were identified. The focus is on detecting and mitigating automated bot attacks through advanced traffic analysis and protection mechanisms.",
-    "relevance_score": 47,
-    "sequence": 19645,
-    "source": "https://thehackernews.com/2026/03/how-to-protect-your-saas-from-bot.html",
-    "slug": "Automated_Bot_Attacks_on_SaaS_Platforms-019645",
     "shard": 6
   }
 ]

@@ -39,6 +39,819 @@
         "Techniques": []
       },
       {
+        "Description": "Exploitation of randomness API flaw in Ledger SDK to derive private keys.",
+        "Detection": "",
+        "Remediation": "Update Ledger Bitcoin app to version 2.6.0 or later. • Move funds from affected Taproot accounts to secure accounts.",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "Gaining access to the system through vulnerabilities.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Exploiting a vulnerability in a public-facing application.",
+            "technique_id": "T1190",
+            "technique_name": "Exploit Public-Facing Application"
+          }
+        ],
+        "Techniques": ["T1190"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Derivation of private keys from affected Taproot accounts.",
+        "Detection": "",
+        "Remediation": "Avoid reusing Bitcoin addresses to limit exposure. • Monitor for unusual withdrawal patterns.",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "Gathering information relevant to the adversary's goals.",
+            "tactic_id": "TA0009",
+            "tactic_name": "Collection"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Obtaining credentials from operating systems and software.",
+            "technique_id": "T1003",
+            "technique_name": "Credential Dumping"
+          }
+        ],
+        "Techniques": ["T1003"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": [],
+      "Description": "Exploitation of randomness API flaw in Ledger SDK to derive private keys from Taproot accounts.",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": [],
+      "Tools": [],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["Bitcoin", "Cryptocurrency"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Ledger"],
+      "Countries": [],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["Taproot", "private key", "randomness API", "SDK"],
+      "Malware_Families": [],
+      "Malware_Filenames": [],
+      "Patches": ["Version 2.6.0"],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Cryptocurrency"],
+      "Software": ["Ledger Bitcoin app", "Kaspa", "Qtum", "Acre", "Babylon Vault", "Core", "Hashi", "Solar"],
+      "Technologies": ["Bitcoin", "Taproot", "Native SegWit"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": [],
+      "Description": "Ledger devices running affected versions of Bitcoin app and other apps.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [
+      "Ensure all Ledger device apps are updated to the latest versions.",
+      "Educate users on the importance of not reusing Bitcoin addresses."
+    ],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": [],
+      "Tools": []
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": [],
+    "Timestamp": "2026-12-11T18:30:00Z",
+    "Title": "Ledger Device Flaw Exposes Taproot Private Keys",
+    "Tools": ["Ledger Bitcoin app", "Kaspa", "Qtum", "Acre", "Babylon Vault", "Core", "Hashi", "Solar"],
+    "Victim": {
+      "Access_Vectors": ["Hardware Wallet"],
+      "Data_Types_At_Risk": ["Private Keys"],
+      "Description": "Users of Ledger devices with Taproot accounts that have signed transactions using older app versions.",
+      "Geography": "",
+      "Impact_Severity": "High",
+      "Industry": "Cryptocurrency",
+      "Security_Posture": "Vulnerable due to outdated software",
+      "Targeted_Assets": ["Bitcoin", "Cryptocurrency"]
+    },
+    "diamond_model_summary": "The incident involves a vulnerability in Ledger devices that allows attackers to derive private keys from Taproot accounts. The flaw is due to a randomness API issue in the SDK, affecting multiple apps. Users are advised to update their apps and move funds to secure accounts. The incident highlights the importance of maintaining updated software to prevent exploitation.",
+    "doc_summary": "A vulnerability in Ledger devices allows attackers to derive private keys from Taproot accounts that have signed enough transactions using a Bitcoin app older than version 2.6.0. The flaw affects multiple apps, including Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi, and Solar. Ledger has released updates to mitigate the issue, advising users to update their apps and move funds. The flaw stems from a randomness API in the SDK, leading to biased random values. Galaxy Research and Bitquery have reported significant withdrawals from affected accounts. The issue was publicly confirmed by Ledger following a warning from Robert Clarke. The flaw is unrelated to a previous hardware implant issue. Ledger's security update and guidance provide steps for affected users, emphasizing the importance of not reusing Bitcoin addresses to prevent further exposure.",
+    "enrichment": null,
+    "id": "33205b2c90ccf9f73569564cf2216b77bbf6b618c6c204eaebb5c2a5e66be5f2",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The kill chain involves exploiting a randomness API flaw in Ledger's SDK to derive private keys from Taproot accounts. The exploitation stage is critical, as it allows attackers to access private keys and potentially steal funds. Remediation involves updating the affected apps and moving funds to secure accounts. The incident underscores the need for vigilance in software updates and monitoring for unusual activity.",
+    "operational_tags": ["High Priority"],
+    "priority_score": 66,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident is primarily focused on the tools and techniques used to exploit the randomness API flaw in Ledger's SDK. The lack of specific indicators such as hashes or IP addresses makes detection challenging. The primary focus should be on updating software and monitoring for unusual withdrawal patterns to mitigate the risk of further exploitation.",
+    "relevance_score": 59,
+    "sequence": 23139,
+    "source": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
+    "slug": "Ledger_Device_Flaw_Exposes_Taproot_Private_Keys-023139",
+    "shard": 0
+  },
+  {
+    "Adversary": {
+      "Aliases": ["Secret Blizzard", "Turla"],
+      "Associated_Groups": ["FSB's Center 16"],
+      "Description": "Turla espionage group, also known as Secret Blizzard, suspected of using ShadowWraith backdoor.",
+      "Known_Campaigns": ["Storm-2453"],
+      "Motivation": "Espionage",
+      "Sophistication": "High",
+      "Strategic_Objectives": "Collect intelligence from government and defense sectors.",
+      "TTPs_Employed": ["Use of backdoors", "Encrypted communication"]
+    },
+    "Analyses": [
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Exploitation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "ShadowWraith backdoor installed on target systems.",
+        "Detection": "Monitor for unusual C# code execution in memory.",
+        "Remediation": "Use endpoint protection to detect and block ShadowWraith.",
+        "Stage": "Installation",
+        "Tactics": [
+          {
+            "tactic_description": "Establish persistence on the victim's system.",
+            "tactic_id": "TA0003",
+            "tactic_name": "Persistence"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Execute C# code in memory.",
+            "technique_id": "T1059.004",
+            "technique_name": "Command and Scripting Interpreter: C#"
+          }
+        ],
+        "Techniques": ["T1059.004"]
+      },
+      {
+        "Description": "Encrypted communication with C2 servers using AES and RSA.",
+        "Detection": "Monitor network traffic for encrypted communication patterns.",
+        "Remediation": "Implement network segmentation to limit C2 communication.",
+        "Stage": "Command and Control",
+        "Tactics": [
+          {
+            "tactic_description": "Establish command and control channels with compromised systems.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Use web protocols for C2 communication.",
+            "technique_id": "T1071.001",
+            "technique_name": "Application Layer Protocol: Web Protocols"
+          }
+        ],
+        "Techniques": ["T1071.001"]
+      },
+      {
+        "Description": "Collection of sensitive documents, PDFs, and emails.",
+        "Detection": "Monitor for unusual access to sensitive documents and emails.",
+        "Remediation": "Implement data loss prevention (DLP) solutions.",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "Gather information from the victim's environment.",
+            "tactic_id": "TA0009",
+            "tactic_name": "Collection"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Collect emails from the victim's system.",
+            "technique_id": "T1114",
+            "technique_name": "Email Collection"
+          }
+        ],
+        "Techniques": ["T1114"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": ["Use of encrypted communication channels for C2."],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": ["Encrypted communication", "Obfuscation"],
+      "Description": "ShadowWraith backdoor allows execution of C# code in memory, with encrypted communication.",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": ["ShadowWraith", "Kazuar"],
+      "Persistence_Mechanisms": ["Memory-resident modules"],
+      "Tools": ["ShadowWraith", "FrostyStash", "FrostyMorph"],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": ["Unusual access to sensitive documents and emails."],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [
+      "Monitor for Backdoor:Win64/ShadowWraith.A!dha and Backdoor:MSIL/ShadowWraith.B!dha alerts."
+    ],
+    "Extracted_Entities": {
+      "Assets": ["Documents", "PDFs", "Emails"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Microsoft"],
+      "Countries": ["Asia", "Middle East", "Ukraine"],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": ["AES", "RSA"],
+      "File_Hashes": ["1522AEA5F2AD1804D47FB3661078734198E44E1E3D179F3681B8134276530DAA"],
+      "IP_Addresses": [],
+      "Keywords": ["ShadowWraith", "Turla", "Secret Blizzard", "Kazuar", "FrostyStash", "FrostyMorph"],
+      "Malware_Families": ["ShadowWraith", "Kazuar"],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Government", "Defense"],
+      "Software": [".NET"],
+      "Technologies": ["C#", "AES", "RSA", "XOR"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": ["AES", "RSA", "XOR"],
+      "Description": "C2 servers used for encrypted communication with ShadowWraith backdoor.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": ["Review and update firewall rules to restrict outbound RDP connections."],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": ["1522AEA5F2AD1804D47FB3661078734198E44E1E3D179F3681B8134276530DAA"],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["Use of backdoors", "Encrypted communication"],
+      "Tools": ["ShadowWraith", "FrostyStash", "FrostyMorph"]
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [
+      "Use Microsoft Defender for Endpoint to detect ShadowWraith activity."
+    ],
+    "Severity": "High",
+    "Threat_Actors": ["Turla", "Secret Blizzard"],
+    "Timestamp": "2026-12-11T18:30:00Z",
+    "Title": "Turla Group's ShadowWraith Backdoor Attack",
+    "Tools": ["ShadowWraith", "FrostyStash", "FrostyMorph", ".NET"],
+    "Victim": {
+      "Access_Vectors": ["Backdoor"],
+      "Data_Types_At_Risk": ["Sensitive government and defense information"],
+      "Description": "Targets include government and defense sectors in Asia, the Middle East, and Ukraine.",
+      "Geography": "Asia, Middle East, Ukraine",
+      "Impact_Severity": "High",
+      "Industry": "Government, Defense",
+      "Security_Posture": "Targeted by sophisticated espionage group",
+      "Targeted_Assets": ["Documents", "PDFs", "Emails"]
+    },
+    "diamond_model_summary": "The Turla espionage group, also known as Secret Blizzard, is suspected of using the ShadowWraith backdoor to target government and defense sectors in Asia, the Middle East, and Ukraine. The backdoor allows operators to execute C# code in memory and communicate with C2 servers using encrypted channels. The attack is attributed to the Storm-2453 cluster, a sub-cluster of Secret Blizzard, with high sophistication and espionage motivation.",
+    "doc_summary": "Turla espionage group, also known as Secret Blizzard, is suspected of using the ShadowWraith backdoor to target networks in Asia, the Middle East, and Ukraine. The backdoor, tracked by Microsoft as Storm-2453, allows operators to compile and run C# code in memory on infected machines. The attack focuses on government and defense sectors, with communication channels protected by AES and RSA encryption. The Kazuar sub-cluster, part of Secret Blizzard, uses the FrostyStash framework and FrostyMorph obfuscation library. Microsoft Defender detects the backdoor as Backdoor:Win64/ShadowWraith.A!dha and Backdoor:MSIL/ShadowWraith.B!dha.",
+    "enrichment": null,
+    "id": "1522aea5f2ad1804d47fb3661078734198e44e1e3d179f3681b8134276530daa",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The attack involves the installation of the ShadowWraith backdoor on target systems, allowing operators to execute C# code in memory. The backdoor establishes encrypted communication with C2 servers using AES and RSA, enabling the collection of sensitive documents, PDFs, and emails. The attack targets government and defense sectors, with detection and remediation focused on monitoring network traffic and implementing endpoint protection.",
+    "operational_tags": ["High Priority", "C2"],
+    "priority_score": 85,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes the use of specific malware families like ShadowWraith and Kazuar, encrypted communication protocols such as AES and RSA, and the targeting of sensitive government and defense information. Detection focuses on monitoring network traffic for encrypted communication patterns and unusual access to sensitive documents and emails. Remediation involves implementing network segmentation and data loss prevention solutions.",
+    "relevance_score": 73,
+    "sequence": 23138,
+    "source": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+    "slug": "Turla_Group_s_ShadowWraith_Backdoor_Attack-023138",
+    "shard": 0
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "The adversary used the ARTEX framework to exploit the NemesIIS vulnerability in IIS servers.",
+      "Known_Campaigns": [],
+      "Motivation": "Likely financial gain or espionage",
+      "Sophistication": "High",
+      "Strategic_Objectives": "Compromise IIS servers to steal credentials and escalate privileges",
+      "TTPs_Employed": ["Exploitation of CVE-2026-142748", "Use of ARTEX framework"]
+    },
+    "Analyses": [
+      {
+        "Description": "ARTEX agents explored application contexts and searched for sensitive information.",
+        "Detection": "Monitor for unusual file access patterns • Detect unauthorized access to configuration files",
+        "Remediation": "Restrict access to sensitive files • Implement network segmentation",
+        "Stage": "Reconnaissance",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to gather information they can use to plan future operations.",
+            "tactic_id": "TA0043",
+            "tactic_name": "Reconnaissance"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may gather information about the victim's host system.",
+            "technique_id": "T1592",
+            "technique_name": "Gather Victim Host Information"
+          }
+        ],
+        "Techniques": ["T1592"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Exploitation of the NemesIIS vulnerability to execute code on IIS servers.",
+        "Detection": "Monitor for exploitation attempts on IIS servers • Detect unusual web requests",
+        "Remediation": "Apply security patches promptly • Replace compromised machine keys",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to get into your network.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may exploit weaknesses on public-facing web servers.",
+            "technique_id": "T1190",
+            "technique_name": "Exploit Public-Facing Application"
+          }
+        ],
+        "Techniques": ["T1190"]
+      },
+      {
+        "Description": "Installation of web shells and privilege escalation tools.",
+        "Detection": "Monitor for creation of unusual files in web directories • Detect execution of known privilege escalation tools",
+        "Remediation": "Remove unauthorized web shells • Restrict file write permissions",
+        "Stage": "Installation",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to maintain their foothold.",
+            "tactic_id": "TA0003",
+            "tactic_name": "Persistence"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may deploy a web shell to gain persistence on a web server.",
+            "technique_id": "T1505.003",
+            "technique_name": "Web Shell"
+          }
+        ],
+        "Techniques": ["T1505.003"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Adversaries searched for credentials and attempted lateral movement.",
+        "Detection": "Monitor for unusual database queries • Detect unauthorized access to network shares",
+        "Remediation": "Implement strong access controls • Regularly audit access logs",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to gather data of interest to their goal.",
+            "tactic_id": "TA0009",
+            "tactic_name": "Collection"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may attempt to dump credentials to obtain account login information.",
+            "technique_id": "T1003",
+            "technique_name": "Credential Dumping"
+          }
+        ],
+        "Techniques": ["T1003"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": ["CVE-2026-142748", "CVE-2026-105519"],
+    "Capability": {
+      "Defensive_Evasion_Tactics": [],
+      "Description": "The adversary leveraged the ARTEX framework to exploit vulnerabilities and perform reconnaissance.",
+      "Exploits": ["CVE-2026-142748"],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": [],
+      "Tools": ["ARTEX", "GodPotato", "PrintSpoofer"],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["IIS servers", "Exchange Server", "SharePoint Server"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Microsoft", "Sophos", "Bitdefender", "eSentire", "Huntress"],
+      "Countries": [],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["ARTEX", "NemesIIS", "CVE-2026-142748", "machine keys", "database credentials"],
+      "Malware_Families": [],
+      "Malware_Filenames": ["sh.aspx"],
+      "Patches": [".NET Framework update"],
+      "Phishing_Infrastructure": [],
+      "Sectors": [],
+      "Software": ["ASP.NET", "IIS"],
+      "Technologies": ["Azure Arc", "HashiCorp Vault"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": ["CVE-2026-142748", "CVE-2026-105519"]
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": [],
+      "Description": "Compromised IIS servers running classic ASP.NET were used as infrastructure for the attack.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["CVE-2026-142748 exploitation"],
+      "Tools": ["ARTEX", "GodPotato", "PrintSpoofer"]
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": [],
+    "Timestamp": "2026-12-11T18:30:00Z",
+    "Title": "Exploitation of NemesIIS Vulnerability Using ARTEX Framework",
+    "Tools": ["ARTEX", "GodPotato", "PrintSpoofer", "ASP.NET", "IIS"],
+    "Victim": {
+      "Access_Vectors": ["Web application"],
+      "Data_Types_At_Risk": ["Credentials", "Configuration files"],
+      "Description": "Organizations running IIS servers with classic ASP.NET were targeted.",
+      "Geography": "Global",
+      "Impact_Severity": "High",
+      "Industry": "Various",
+      "Security_Posture": "Compromised",
+      "Targeted_Assets": ["IIS servers", "Database credentials", "Machine keys"]
+    },
+    "diamond_model_summary": "The incident involves the exploitation of the NemesIIS vulnerability using the ARTEX framework. The adversary's capability includes leveraging ARTEX to execute code and perform reconnaissance on compromised IIS servers. The infrastructure targeted includes IIS servers running classic ASP.NET, with victims spanning various industries globally. The adversary's strategic objective appears to be credential theft and privilege escalation.",
+    "doc_summary": "Attackers exploited the NemesIIS vulnerability (CVE-2026-142748) in Microsoft IIS servers running classic ASP.NET using the ARTEX agentic offensive framework. The attacks targeted machine keys, database credentials, and other secrets. Microsoft, Sophos, and Bitdefender observed ARTEX's use in these attacks, which affected numerous organizations globally. The exploitation began shortly after Microsoft released a patch, with attackers using ARTEX to execute code and perform reconnaissance on compromised servers. The attacks involved various tools and techniques, including privilege escalation and credential theft. Microsoft advised immediate patching and key replacement to mitigate the threat.",
+    "enrichment": null,
+    "id": "483f937385b5f7fd4d1c8c2382854e6b281c6bb4cf4a6f2953fb41835bfa3db7",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The attack begins with reconnaissance using ARTEX agents to explore application contexts and search for sensitive information. Exploitation occurs through the NemesIIS vulnerability, allowing code execution on IIS servers. Installation involves deploying web shells and privilege escalation tools. Actions on objectives include searching for credentials and attempting lateral movement. Detection and remediation efforts focus on monitoring for unusual activity and applying security patches.",
+    "operational_tags": ["High Priority", "CVE-linked"],
+    "priority_score": 86,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes tools like ARTEX, GodPotato, and PrintSpoofer, which are critical for detection and response. The exploitation of CVE-2026-142748 is a key TTP, and monitoring for unusual file access patterns and unauthorized web shell creation is essential. The incident highlights the importance of replacing compromised machine keys and applying security patches promptly.",
+    "relevance_score": 63,
+    "sequence": 23137,
+    "source": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+    "slug": "Exploitation_of_NemesIIS_Vulnerability_Using_ARTEX_Framework-023137",
+    "shard": 0
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "No significant information detected",
+      "Known_Campaigns": [],
+      "Motivation": "",
+      "Sophistication": "",
+      "Strategic_Objectives": "",
+      "TTPs_Employed": []
+    },
+    "Analyses": [
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Unauthorized access to HCP Terraform service",
+        "Detection": "Monitor for unusual access patterns to HCP Terraform service • Check for unauthorized access attempts in logs",
+        "Remediation": "Rotate credentials and tokens • Enhance monitoring of access logs",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to steal account names and passwords.",
+            "tactic_id": "TA0006",
+            "tactic_name": "Credential Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may steal the credentials of a specific user or service account.",
+            "technique_id": "T1078",
+            "technique_name": "Valid Accounts"
+          }
+        ],
+        "Techniques": ["T1078"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Potential access to sensitive data within HCP Terraform",
+        "Detection": "Review access logs for data exfiltration attempts • Monitor for unusual data access patterns",
+        "Remediation": "Implement data access controls • Conduct a thorough audit of accessed data",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to gather data of interest to their goal.",
+            "tactic_id": "TA0009",
+            "tactic_name": "Collection"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may search local file systems and databases for files containing sensitive information.",
+            "technique_id": "T1005",
+            "technique_name": "Data from Local System"
+          }
+        ],
+        "Techniques": ["T1005"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": [],
+      "Description": "No significant information detected",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": [],
+      "Tools": [],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": ["Indicators of compromise listed in the security bulletin"],
+    "Extracted_Entities": {
+      "Assets": ["Terraform state files", "provider credentials", "user tokens"],
+      "Breach_Types": ["Unauthorized access"],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["HashiCorp", "IBM"],
+      "Countries": [],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": [
+        "unauthorized access",
+        "breach",
+        "security bulletin",
+        "CI attack",
+        "GitHub repositories",
+        "secret-stealing code"
+      ],
+      "Malware_Families": [],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Technology"],
+      "Software": [
+        "HCP Terraform",
+        "Terraform Cloud",
+        "HCP Waypoint",
+        "Vault",
+        "Packer",
+        "Boundary",
+        "Consul",
+        "Nomad"
+      ],
+      "Technologies": ["Terraform", "CI systems"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": [],
+      "Description": "No significant information detected",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [
+      "Rotate credentials quickly if secrets were taken",
+      "Pause automated upgrades of Terraform and related software"
+    ],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": [],
+      "Tools": []
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [
+      "Review cloud audit logs",
+      "Check activity logs for suspicious activity"
+    ],
+    "Severity": "High",
+    "Threat_Actors": [],
+    "Timestamp": "2026-12-11T18:30:00Z",
+    "Title": "Unauthorized Access to HashiCorp's HCP Terraform Service",
+    "Tools": ["HCP Terraform", "Terraform Cloud", "HCP Waypoint", "Vault", "Packer", "Boundary", "Consul", "Nomad"],
+    "Victim": {
+      "Access_Vectors": ["Unauthorized access"],
+      "Data_Types_At_Risk": ["Sensitive configuration data", "Credentials"],
+      "Description": "HashiCorp's HCP Terraform service and its customers",
+      "Geography": "",
+      "Impact_Severity": "High",
+      "Industry": "Technology",
+      "Security_Posture": "",
+      "Targeted_Assets": ["Terraform state files", "Provider credentials", "User tokens"]
+    },
+    "diamond_model_summary": "The incident involves unauthorized access to HashiCorp's HCP Terraform service, affecting a subset of customers. The breach potentially exposed sensitive data such as Terraform state files and credentials. The attack also involved a compromise of HashiCorp's CI systems, where secret-stealing code was pushed to GitHub repositories. The adversary's identity and motivation remain unknown, but the impact on the technology sector is significant, with a high severity rating due to the potential exposure of sensitive data.",
+    "doc_summary": "HashiCorp's HCP Terraform service experienced unauthorized access affecting a subset of customers. The service, previously known as Terraform Cloud, was taken offline to contain the breach. Sensitive data such as Terraform state files and credentials may be at risk. The incident also impacted HCP Waypoint, with both services showing outages. HashiCorp's CI systems were attacked, with secret-stealing code pushed to GitHub repositories. The company confirmed no compromise of its Signore1 signing key. Customers are advised to check activity logs and pin dependencies. The breach's timeline includes an attack on CI systems, unauthorized access to HCP Terraform, and ongoing investigations.",
+    "enrichment": null,
+    "id": "4e897eff3b0ce097e305dcd1682f7c34f49910d1bbd12d9524f1dc5864e09770",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The unauthorized access to HashiCorp's HCP Terraform service follows a sequence of events starting with a compromise of the company's CI systems. The adversary gained access to automation accounts, allowing them to push malicious code to GitHub repositories. The breach led to unauthorized access to sensitive data within the HCP Terraform environment. The attack's timeline includes the initial CI compromise, unauthorized access to HCP Terraform, and ongoing investigations to determine the full scope and impact.",
+    "operational_tags": ["High Priority"],
+    "priority_score": 72,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident lacks specific indicators such as hash values, IP addresses, or domain names. The primary focus is on the unauthorized access to sensitive data within HashiCorp's HCP Terraform service. The breach involved a compromise of CI systems and unauthorized access to sensitive data, but no specific indicators were identified. The lack of concrete indicators limits the ability to apply the Pyramid of Pain effectively in this case.",
+    "relevance_score": 59,
+    "sequence": 23136,
+    "source": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+    "slug": "Unauthorized_Access_to_HashiCorp_s_HCP_Terraform_Service-023136",
+    "shard": 0
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "No significant information detected",
+      "Known_Campaigns": [],
+      "Motivation": "",
+      "Sophistication": "",
+      "Strategic_Objectives": "",
+      "TTPs_Employed": []
+    },
+    "Analyses": [
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
         "Description": "No significant activity detected",
         "Detection": "",
         "Remediation": "",
@@ -102015,841 +102828,6 @@
     "sequence": 22640,
     "source": "https://thehackernews.com/2026/11/netamloader-malware-targets-government.html",
     "slug": "Sophisticated_Infection_Chain_Targets_Asian_Government_Organizations-022640",
-    "shard": 0
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": ["Vapor Panda"],
-      "Description": "An external actor used AI-powered offensive agentic techniques to breach Chainalysis systems.",
-      "Known_Campaigns": [],
-      "Motivation": "Potentially espionage or data gathering",
-      "Sophistication": "High, due to use of AI-powered techniques",
-      "Strategic_Objectives": "Access to customer data",
-      "TTPs_Employed": ["AI-driven offensive techniques"]
-    },
-    "Analyses": [
-      {
-        "Description": "Potential use of AI to gather information on Chainalysis systems.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [
-          {
-            "tactic_description": "Gathering information to plan future operations.",
-            "tactic_id": "TA0043",
-            "tactic_name": "Reconnaissance"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Actively scanning for vulnerabilities or information.",
-            "technique_id": "T1595",
-            "technique_name": "Active Scanning"
-          }
-        ],
-        "Techniques": ["T1595"]
-      },
-      {
-        "Description": "Use of AI to develop offensive agentic techniques.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [
-          {
-            "tactic_description": "Developing resources to support operations.",
-            "tactic_id": "TA0042",
-            "tactic_name": "Resource Development"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Developing tools and techniques for attacks.",
-            "technique_id": "T1587",
-            "technique_name": "Develop Capabilities"
-          }
-        ],
-        "Techniques": ["T1587"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Exploitation of vulnerabilities using AI techniques.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "Gaining access to a network or system.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Exploiting vulnerabilities in public-facing applications.",
-            "technique_id": "T1190",
-            "technique_name": "Exploit Public-Facing Application"
-          }
-        ],
-        "Techniques": ["T1190"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Access to non-sensitive customer data.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "Gathering data of interest to the adversary.",
-            "tactic_id": "TA0009",
-            "tactic_name": "Collection"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Collecting email data.",
-            "technique_id": "T1114",
-            "technique_name": "Email Collection"
-          }
-        ],
-        "Techniques": ["T1114"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "Use of AI-powered offensive agentic techniques to access non-sensitive data.",
-      "Exploits": [],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": ["ARTEX"],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["Customer data"],
-      "Breach_Types": ["Data breach"],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Chainalysis"],
-      "Countries": ["United States", "China"],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["AI-driven cyber attacks", "offensive agentic techniques", "non-sensitive data breach"],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["Technology"],
-      "Software": [],
-      "Technologies": ["Blockchain"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "No significant information detected",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["AI-driven offensive techniques"],
-      "Tools": ["ARTEX"]
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "Low",
-    "Threat_Actors": ["Vapor Panda"],
-    "Timestamp": "2026-10-30T18:30:00Z",
-    "Title": "Chainalysis Cybersecurity Incident Involving AI-Powered Attack",
-    "Tools": ["ARTEX"],
-    "Victim": {
-      "Access_Vectors": ["Unauthorized access"],
-      "Data_Types_At_Risk": ["User IDs", "Full names", "Email addresses", "Organization role labels"],
-      "Description": "Chainalysis, a blockchain analysis firm, targeted for non-sensitive customer data.",
-      "Geography": "United States",
-      "Impact_Severity": "Low",
-      "Industry": "Technology",
-      "Security_Posture": "Undergoing improvements",
-      "Targeted_Assets": ["Customer data"]
-    },
-    "diamond_model_summary": "The incident involved an external actor using AI-powered offensive agentic techniques to access non-sensitive customer data from Chainalysis. The adversary, potentially linked to the state-backed group Vapor Panda, demonstrated high sophistication. The victim, Chainalysis, is a blockchain analysis firm based in the United States. The attack highlights the growing use of AI in cyber threats.",
-    "doc_summary": "Chainalysis, a blockchain analysis firm, experienced a cybersecurity incident where an external actor accessed non-sensitive customer data. The breach did not compromise investigation content, authentication credentials, or session tokens. The attack involved AI-powered offensive agentic techniques, reflecting a rise in AI-driven cyber attacks. Chainalysis is enhancing its security posture in response. The incident highlights the increasing use of AI by threat actors, including the China state-backed group Vapor Panda, which uses the ARTEX framework for large-scale attacks. The breach underscores the evolving threat landscape and the need for robust cybersecurity measures.",
-    "enrichment": null,
-    "id": "b84dfe472134279a715b0b44d9dc7ae993ccbe7b1f1f135c68856e8c46b7251b",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The attack on Chainalysis involved several stages of the MITRE ATT&CK framework. During reconnaissance, AI techniques were likely used to gather information. Weaponization involved developing offensive agentic techniques. Exploitation targeted vulnerabilities in Chainalysis systems. The final stage, actions on objectives, resulted in the unauthorized access of non-sensitive customer data. The incident underscores the evolving threat landscape with AI-driven attacks.",
-    "operational_tags": [],
-    "priority_score": 32,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident is limited due to the lack of specific indicators such as hashes, IP addresses, or domains. The primary tool identified is ARTEX, used for offensive agentic techniques. The incident highlights the challenge of detecting AI-driven attacks, which can improve established attack methods. The lack of specific indicators makes it difficult to apply traditional detection and response strategies.",
-    "relevance_score": 55,
-    "sequence": 22639,
-    "source": "https://thehackernews.com/2026/10/chainalysis-confirms-intrusion-into.html",
-    "slug": "Chainalysis_Cybersecurity_Incident_Involving_AI-Powered_Attack-022639",
-    "shard": 0
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "UTA0576 is a previously undocumented threat actor exploiting Ivanti Connect Secure vulnerabilities.",
-      "Known_Campaigns": [],
-      "Motivation": "Credential extraction and reconnaissance",
-      "Sophistication": "High",
-      "Strategic_Objectives": "Unauthorized access and data extraction",
-      "TTPs_Employed": ["Authentication bypass", "Remote code execution", "Privilege escalation"]
-    },
-    "Analyses": [
-      {
-        "Description": "UTA0576 conducted host reconnaissance to identify valuable targets.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to gather information they can use to plan future operations.",
-            "tactic_id": "TA0043",
-            "tactic_name": "Reconnaissance"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may gather information about the victim's hosts that can be used during targeting.",
-            "technique_id": "T1592",
-            "technique_name": "Gather Victim Host Information"
-          }
-        ],
-        "Techniques": ["T1592"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "UTA0576 exploited vulnerabilities in Ivanti Connect Secure to gain unauthorized access.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to get into your network.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may attempt to exploit a weakness in an Internet-facing computer or program using software, data, or commands in order to cause unintended or unanticipated behavior.",
-            "technique_id": "T1190",
-            "technique_name": "Exploit Public-Facing Application"
-          }
-        ],
-        "Techniques": ["T1190"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "UTA0576 extracted credentials and Active Directory metadata.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to gather data of interest to their goal.",
-            "tactic_id": "TA0009",
-            "tactic_name": "Collection"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may attempt to dump credentials to obtain account login and password information.",
-            "technique_id": "T1003",
-            "technique_name": "Credential Dumping"
-          }
-        ],
-        "Techniques": ["T1003"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": ["CVE-2026-104935", "CVE-2026-111357", "CVE-2026-118527"],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "UTA0576 exploited vulnerabilities in Ivanti Connect Secure to achieve root-level code execution.",
-      "Exploits": ["CVE-2026-104935", "CVE-2026-111357", "CVE-2026-118527"],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": [],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["Active Directory"],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Ivanti", "Volexity"],
-      "Countries": ["United States"],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": ["BitLocker"],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": [
-        "CISA",
-        "Known Exploited Vulnerabilities",
-        "authentication bypass",
-        "remote code execution",
-        "privilege escalation"
-      ],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": ["CVE-2026-111357", "CVE-2026-118527"],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["Government"],
-      "Software": ["Ivanti Connect Secure"],
-      "Technologies": [],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": ["CVE-2026-104935", "CVE-2026-111357", "CVE-2026-118527"]
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "No significant information detected",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["Authentication bypass", "Remote code execution", "Privilege escalation"],
-      "Tools": []
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "High",
-    "Threat_Actors": ["UTA0576"],
-    "Timestamp": "2026-10-30T18:30:00Z",
-    "Title": "Exploitation of Ivanti Connect Secure Vulnerabilities by UTA0576",
-    "Tools": ["Ivanti Connect Secure"],
-    "Victim": {
-      "Access_Vectors": ["Network"],
-      "Data_Types_At_Risk": ["Credentials", "Active Directory metadata"],
-      "Description": "Victims include organizations using Ivanti Connect Secure, particularly those in the Government sector.",
-      "Geography": "United States",
-      "Impact_Severity": "High",
-      "Industry": "Government",
-      "Security_Posture": "Vulnerable due to unpatched systems",
-      "Targeted_Assets": ["Ivanti Connect Secure systems"]
-    },
-    "diamond_model_summary": "The incident involves the exploitation of Ivanti Connect Secure vulnerabilities by the threat actor UTA0576. The adversary leveraged an exploit chain involving authentication bypass, remote code execution, and privilege escalation to achieve root-level code execution. The primary objective was to extract credentials and conduct reconnaissance. The infrastructure targeted includes Ivanti Connect Secure systems, primarily affecting the Government sector in the United States. The capability of the adversary is demonstrated by their sophisticated use of multiple vulnerabilities to achieve their objectives.",
-    "doc_summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) added two security flaws impacting Ivanti Connect Secure (ICS) to its Known Exploited Vulnerabilities (KEV) catalog. These vulnerabilities, CVE-2026-104935 and CVE-2026-111357, were exploited by a threat actor named UTA0576. The exploit chain involved an authentication bypass, remote code execution (RCE), and privilege escalation, leading to unauthenticated root-level code execution. Unlike typical attacks, UTA0576 used these flaws to extract credentials, conduct host reconnaissance, and search for administrator passwords and BitLocker recovery keys. Ivanti developed fixes for these vulnerabilities, with patches available for CVE-2026-111357 and CVE-2026-118527. Federal Civilian Executive Branch agencies are required to apply these fixes by November 2026. The vulnerabilities were first documented by Volexity, highlighting the threat actor's unique approach to leveraging the flaws.",
-    "enrichment": null,
-    "id": "c305d693e177d5ef64daf367acfc1e634711244980670e6d6392ac16514ee3d1",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The kill chain for this incident begins with reconnaissance activities by UTA0576 to identify valuable targets within Ivanti Connect Secure systems. The exploitation stage involved leveraging vulnerabilities CVE-2026-104935, CVE-2026-111357, and CVE-2026-118527 to gain unauthorized access. The actions on objectives included extracting credentials and Active Directory metadata. The incident highlights the importance of timely patching and vulnerability management to prevent exploitation by sophisticated threat actors.",
-    "operational_tags": ["High Priority", "CVE-linked"],
-    "priority_score": 75,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes vulnerabilities CVE-2026-104935, CVE-2026-111357, and CVE-2026-118527 as key indicators of compromise. The lack of specific hash values, IP addresses, or domain names limits the ability to track the adversary's infrastructure. The focus on vulnerabilities emphasizes the need for robust patch management processes to mitigate the risk of exploitation. The incident underscores the challenge of defending against sophisticated threat actors who exploit multiple vulnerabilities in a coordinated manner.",
-    "relevance_score": 53,
-    "sequence": 22638,
-    "source": "https://thehackernews.com/2026/10/attackers-chain-three-ivanti-connect.html",
-    "slug": "Exploitation_of_Ivanti_Connect_Secure_Vulnerabilities_by_UTA0576-022638",
-    "shard": 0
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "The adversary exploited a vulnerability in ChatGPT's shared link feature to execute code in a victim's session.",
-      "Known_Campaigns": [],
-      "Motivation": "Potential access to private conversations and account actions",
-      "Sophistication": "Moderate",
-      "Strategic_Objectives": "Access and exfiltrate private ChatGPT conversations",
-      "TTPs_Employed": ["Cross-frame scripting", "Session hijacking"]
-    },
-    "Analyses": [
-      {
-        "Description": "The adversary identified a vulnerability in ChatGPT's shared link feature.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [
-          {
-            "tactic_description": "Gathering information to identify vulnerabilities.",
-            "tactic_id": "TA0043",
-            "tactic_name": "Reconnaissance"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Collecting information about the victim's environment.",
-            "technique_id": "T1592",
-            "technique_name": "Gather Victim Host Information"
-          }
-        ],
-        "Techniques": ["T1592"]
-      },
-      {
-        "Description": "The adversary crafted a malicious ChatGPT shared link exploiting the Preview feature.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [
-          {
-            "tactic_description": "Creating a malicious payload to exploit a vulnerability.",
-            "tactic_id": "TA0042",
-            "tactic_name": "Weaponization"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Exploiting a vulnerability to execute code on a client.",
-            "technique_id": "T1203",
-            "technique_name": "Exploitation for Client Execution"
-          }
-        ],
-        "Techniques": ["T1203"]
-      },
-      {
-        "Description": "The malicious link was delivered via email, chat message, or social post.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [
-          {
-            "tactic_description": "Delivering the malicious payload to the victim.",
-            "tactic_id": "TA0011",
-            "tactic_name": "Delivery"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Sending a malicious link to the victim.",
-            "technique_id": "T1566",
-            "technique_name": "Phishing"
-          }
-        ],
-        "Techniques": ["T1566"]
-      },
-      {
-        "Description": "The victim opened the link, triggering the exploit in their session.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "Gaining access to the victim's session.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Executing code in the victim's session.",
-            "technique_id": "T1203",
-            "technique_name": "Exploitation for Client Execution"
-          }
-        ],
-        "Techniques": ["T1203"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "The attacker's code communicated with a server controlled by the researchers.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [
-          {
-            "tactic_description": "Establishing communication with a command server.",
-            "tactic_id": "TA0011",
-            "tactic_name": "Command and Control"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Using application layer protocols for communication.",
-            "technique_id": "T1071",
-            "technique_name": "Application Layer Protocol"
-          }
-        ],
-        "Techniques": ["T1071"]
-      },
-      {
-        "Description": "The attacker's code accessed and exfiltrated private conversations.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "Gathering data from the victim's session.",
-            "tactic_id": "TA0009",
-            "tactic_name": "Collection"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Collecting data from the victim's session.",
-            "technique_id": "T1114",
-            "technique_name": "Email Collection"
-          }
-        ],
-        "Techniques": ["T1114"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "Exploitation of ChatGPT's Preview feature and MathLive library for session hijacking.",
-      "Exploits": [],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": ["MathLive", "YouTube script"],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["ChatGPT accounts"],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["OpenAI", "Parameter"],
-      "Countries": [],
-      "Domains": ["chatgpt.com", "youtube.com"],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["vulnerability", "session hijacking", "bug bounty"],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["Technology"],
-      "Software": ["ChatGPT"],
-      "Technologies": ["MathLive", "YouTube"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "The attack leveraged ChatGPT's web infrastructure and external scripts from YouTube.",
-      "Domains": ["chatgpt.com", "youtube.com"],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": ["chatgpt.com", "youtube.com"],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["Cross-frame scripting", "Session hijacking"],
-      "Tools": ["MathLive", "YouTube script"]
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "High",
-    "Threat_Actors": [],
-    "Timestamp": "2026-10-30T18:30:00Z",
-    "Title": "ChatGPT Shared Link Vulnerability Exploited for Session Hijacking",
-    "Tools": ["MathLive", "YouTube script", "ChatGPT"],
-    "Victim": {
-      "Access_Vectors": ["Shared link"],
-      "Data_Types_At_Risk": ["Private conversations"],
-      "Description": "Users of ChatGPT who opened malicious shared links.",
-      "Geography": "Global",
-      "Impact_Severity": "High",
-      "Industry": "Technology",
-      "Security_Posture": "Vulnerable to session hijacking",
-      "Targeted_Assets": ["ChatGPT accounts", "Private conversations"]
-    },
-    "diamond_model_summary": "The incident involved an adversary exploiting a vulnerability in ChatGPT's shared link feature to execute code in a victim's session. The capability involved leveraging ChatGPT's Preview feature and MathLive library for session hijacking. The infrastructure included ChatGPT's web infrastructure and external scripts from YouTube. Victims were ChatGPT users who opened malicious shared links, risking exposure of private conversations.",
-    "doc_summary": "A vulnerability in ChatGPT's shared link feature allowed attackers to execute code in a victim's session, accessing private conversations. The flaw was reported by Parameter security firm through OpenAI's bug bounty program on October 18, 2023, and fixed by October 26, 2023. The attack exploited ChatGPT's Preview feature and MathLive library, allowing cross-frame scripting. OpenAI rated the issue as P1 severity and paid $5,000 for the report. The attack did not require installation or sign-in through the attacker, and was demonstrated in a controlled environment without real-world exploitation.",
-    "enrichment": null,
-    "id": "09f142bd2640f27254d9a6b271336ed0701f8abb81fc1d3f81cb660b2bf78370",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The attack followed a structured kill chain: reconnaissance involved identifying a vulnerability in ChatGPT's shared link feature; weaponization involved crafting a malicious link exploiting the Preview feature; delivery was achieved via email, chat message, or social post; exploitation occurred when the victim opened the link; command and control was established through communication with a server controlled by the researchers; actions on objectives involved accessing and exfiltrating private conversations.",
-    "operational_tags": ["High Priority", "C2"],
-    "priority_score": 83,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes domain names such as chatgpt.com and youtube.com, which were used in the attack. Tools like MathLive and YouTube scripts were leveraged for session hijacking. The TTPs involved cross-frame scripting and session hijacking. No specific hash values, IP addresses, or network host artifacts were identified, limiting the overall scoring.",
-    "relevance_score": 57,
-    "sequence": 22637,
-    "source": "https://thehackernews.com/2026/10/a-shared-chatgpt-link-could-run.html",
-    "slug": "ChatGPT_Shared_Link_Vulnerability_Exploited_for_Session_Hijacking-022637",
-    "shard": 0
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": ["AISURU", "KimWolf", "JackSkid", "Mossad"],
-      "Description": "Threat actors utilizing DDoS-for-hire services",
-      "Known_Campaigns": [],
-      "Motivation": "Disruption of services",
-      "Sophistication": "Medium",
-      "Strategic_Objectives": "Service disruption and potential financial gain",
-      "TTPs_Employed": ["DDoS attacks", "DNS amplification", "CLDAP floods"]
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "DDoS attacks executed to disrupt services",
-        "Detection": "Monitor network traffic for unusual spikes • Analyze logs for repeated access attempts",
-        "Remediation": "Implement rate limiting • Deploy DDoS protection services",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to manipulate, interrupt, or destroy your systems and data.",
-            "tactic_id": "TA0040",
-            "tactic_name": "Impact"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may perform DoS attacks to degrade or block the availability of services.",
-            "technique_id": "T1499",
-            "technique_name": "Endpoint Denial of Service"
-          }
-        ],
-        "Techniques": ["T1499"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "Ability to launch large-scale DDoS attacks",
-      "Exploits": [],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": ["Dysphoria", "Evooo1Bot"],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": [],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Cloudflare"],
-      "Countries": ["United States", "China", "Indonesia", "United Kingdom", "Türkiye", "Canada", "Israel"],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": [
-        "DDoS",
-        "network-layer",
-        "HTTP requests",
-        "DDoS-for-hire",
-        "booter",
-        "stresser",
-        "DNS amplification",
-        "CLDAP"
-      ],
-      "Malware_Families": ["Dysphoria", "Evooo1Bot"],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["Media", "Information Technology", "Gambling", "Telecommunications"],
-      "Software": [],
-      "Technologies": [],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": ["DNS amplification", "CLDAP"],
-      "Description": "Network-layer DDoS attack infrastructure",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["DDoS attacks", "DNS amplification", "CLDAP floods"],
-      "Tools": ["Dysphoria", "Evooo1Bot"]
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "High",
-    "Threat_Actors": ["AISURU", "KimWolf", "JackSkid", "Mossad"],
-    "Timestamp": "2026-10-30T18:30:00Z",
-    "Title": "Cloudflare Reports Surge in Network-Layer DDoS Attacks in Q3 2026",
-    "Tools": ["Dysphoria", "Evooo1Bot"],
-    "Victim": {
-      "Access_Vectors": ["Network"],
-      "Data_Types_At_Risk": [],
-      "Description": "Industries targeted by DDoS attacks",
-      "Geography": "United States, China, Indonesia, United Kingdom, Türkiye",
-      "Impact_Severity": "High",
-      "Industry": "Media, IT, Gambling, Telecommunications",
-      "Security_Posture": "Vulnerable to DDoS",
-      "Targeted_Assets": ["Network infrastructure"]
-    },
-    "diamond_model_summary": "The incident involves threat actors using DDoS-for-hire services to launch network-layer DDoS attacks. The adversaries, including groups like AISURU, KimWolf, JackSkid, and Mossad, targeted industries such as media, IT, gambling, and telecommunications. The attacks were characterized by short-burst, low-bandwidth tactics, with a notable increase in DNS amplification attacks. Despite a decline in hyper-volumetric attacks due to law enforcement actions, new variants like Dysphoria and Evooo1Bot have emerged, indicating ongoing threats.",
-    "doc_summary": "Cloudflare reported a significant increase in network-layer DDoS attacks in Q3 2026, with 18.2 million L3 attacks and 14.4 trillion HTTP requests mitigated. The rise is attributed to DDoS-for-hire services. Short-burst, low-bandwidth attacks surged by 208%, while hyper-volumetric attacks over 1 Tbps declined by 69% due to law enforcement actions against AISURU, KimWolf, JackSkid, and Mossad. New DDoS variants like Dysphoria and Evooo1Bot emerged. DNS amplification attacks increased by 215%, while CLDAP floods decreased. The most targeted industries were media, IT, gambling, and telecommunications, with the United States, China, Indonesia, the United Kingdom, and Türkiye being the most attacked countries.",
-    "enrichment": null,
-    "id": "293569318dde9da7ae44a07f3330bce40883d4ced65e6525e8d42d75ef80d154",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The kill chain for this incident primarily involves the 'Actions on Objectives' stage, where adversaries executed DDoS attacks to disrupt services. The tactics employed include impact through endpoint denial of service, leveraging tools like Dysphoria and Evooo1Bot. Detection involves monitoring network traffic for anomalies, while remediation includes implementing rate limiting and deploying DDoS protection services. The incident highlights the persistent threat of DDoS-for-hire services and the need for robust defensive measures.",
-    "operational_tags": ["High Priority"],
-    "priority_score": 65,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes tools like Dysphoria and Evooo1Bot, which are critical for executing the DDoS attacks. The lack of specific IP addresses, domains, or hashes limits the ability to apply the Pyramid of Pain effectively. However, the identification of tools and TTPs provides some leverage for defenders to disrupt the adversaries' operations. The incident underscores the importance of understanding and mitigating the tools and techniques used by threat actors in DDoS attacks.",
-    "relevance_score": 70,
-    "sequence": 22636,
-    "source": "https://thehackernews.com/2026/10/cloudflare-reports-182-million-network.html",
-    "slug": "Cloudflare_Reports_Surge_in_Network-Layer_DDoS_Attacks_in_Q3_2026-022636",
     "shard": 0
   }
 ]
