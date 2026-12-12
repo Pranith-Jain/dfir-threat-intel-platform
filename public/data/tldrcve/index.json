@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T11:42:18.827Z",
+  "generatedAt": "2026-12-12T05:18:55.335Z",
   "upstream": {
     "site": "https://tldrcve.com",
     "list": "https://tldrcve.com/cves/",
@@ -8,12 +8,12 @@
     "scale": "https://tldrcve.com/how-we-rate/"
   },
   "stats": {
-    "cves": 73,
-    "details": 73,
-    "versions": 65,
+    "cves": 78,
+    "details": 78,
+    "versions": 67,
     "byVerdict": {
-      "Patch now": 30,
-      "Patch now if…": 37,
+      "Patch now": 31,
+      "Patch now if…": 41,
       "Next cycle": 6
     }
   },
@@ -2277,6 +2277,10 @@
         ],
         "changes": [
           {
+            "date": "2026-12-12",
+            "text": "Linked the page for the Linux kernel bug the attacker tried to use (CVE-2026-52910)."
+          },
+          {
             "date": "2026-12-09",
             "text": "Published."
           }
@@ -3880,6 +3884,188 @@
       }
     },
     {
+      "slug": "pan-os-saml",
+      "name": "PAN-OS SAML",
+      "meta": "Palo Alto Networks PAN-OS · CVE-2026-0342",
+      "line": "Attacks on SAML sign-in. No login needed. In CISA KEV.",
+      "verdict": "Patch now",
+      "scareLevel": 3.2,
+      "meterLabel": "Drop everything",
+      "disclosed": "2026-12-09",
+      "url": "https://tldrcve.com/pan-os-saml/",
+      "detail": {
+        "slug": "pan-os-saml",
+        "kicker": "Palo Alto Networks PAN-OS · CVE-2026-0342",
+        "name": "PAN-OS SAML",
+        "verdict": "Patch now",
+        "verdictHint": "Attacks on SAML sign-in. No login needed. In CISA KEV.",
+        "summary": "",
+        "meterLabel": "Drop everything",
+        "meterHint": "Attackers are already on it. Patch now.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1,2"
+          },
+          {
+            "yes": false,
+            "text": "No public exploit 1,5,6"
+          },
+          {
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 1,2,3,5"
+          },
+          {
+            "yes": true,
+            "text": "✓ On CISA's exploited list (fix by 24 Dec) 2"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "You run a vulnerable build",
+            "hint": null,
+            "body": "Check PA-Series and VM-Series firewalls and Panorama (virtual and M-Series) against the fixes below. Prisma Access has separate fixes and default protection. Cloud NGFW is unaffected. 1,5",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "You have a SAML sign-in profile",
+            "hint": null,
+            "body": "Under Device > Authentication Profile , look for type SAML . A saved profile alone doesn’t count. 1",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "An active service uses that profile",
+            "hint": null,
+            "body": "Check GlobalProtect portals (including Clientless VPN) and gateways, firewall and Panorama admin access, Captive Portal and authentication policy rules. One example is GlobalProtect with Microsoft Entra single sign-on. Palo Alto says restricting management and Captive Portal to trusted internal IP addresses partly reduces the risk. We wouldn’t assume those restrictions also protect GlobalProtect. 1,7",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Install the hotfix for your build",
+            "hint": null,
+            "body": "Match all three numbers before -h . For 11.1.16, the fix starts at 11.1.16-h8. For builds missing below, check Palo Alto’s Solution table. Move unsupported systems to a supported fixed release. CISA added this bug on 10 Dec 2026 and lists 24 Dec 2026 as the due date for US federal civilian agencies. 1,2,4 Latest safe versions checked 12 Dec PAN-OS hotfixes → 12.2.4 12.2.4-h5 12.1.11 12.1.11-h1 12.1.10 12.1.10-h7 12.1.7 12.1.7-h16 12.1.4 12.1.4-h16 11.2.16 11.2.16-h4 11.2.10 11.2.10-h20 11.2.7 11.2.7-h26 11.1.16 11.1.16-h9 11.1.13 11.1.13-h19 11.1.10 11.1.10-h39 11.1.6 11.1.6-h43 10.2.18 10.2.18-h16 10.2.10 10.2.10-h46",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "If your hotfix is still pending",
+            "hint": null,
+            "body": "Palo Alto expects 11.2.4-h26, 11.2.13-h7, 11.1.4-h41, 11.1.7-h15, 10.2.7-h42, 10.2.13-h30 and 10.2.16-h15 on 16 Dec 2026. You can move to a fixed release on the same branch now (11.2.16-h4, 11.1.16-h8 or 10.2.18-h16 or later). 1",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "If you can’t patch, switch away from SAML",
+            "hint": null,
+            "body": "Set up another authentication method. Replace every active SAML reference in GlobalProtect portal and gateway rules, firewall and Panorama admin settings, Captive Portal and authentication policies. Changing just one service can leave another exposed. 1",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Apply Threat Prevention to GlobalProtect",
+            "hint": null,
+            "body": "With a subscription, enable Threat IDs 510056, 510059 and 510060 in Applications and Threats content 9183-10399 or later. Apply the signatures to GlobalProtect interfaces. On PAN-OS 12.2.4 and later, Palo Alto also recommends enabling PAN-OS Shield. These signatures require SSL Decryption for management traffic, including management on a dataplane interface. GlobalProtect portals, gateways and Clientless VPN don’t require it. Captive Portal has no coverage from these signatures. Patch it or change sign-in methods. 1,12",
+            "code": []
+          },
+          {
+            "num": "5",
+            "title": "Check Frontier Virtual Patching rules",
+            "hint": null,
+            "body": "Palo Alto says Frontier Virtual Patching (ATP Plus) on PAN-OS 12.2.4 and later provided early coverage on 5 Dec 2026. Install ATP signatures as they become available. On 12.2.4 and 12.2.5, Frontier Virtual Patching can interrupt GlobalProtect SAML sign-in (PAN-341106). Palo Alto says to keep profiles with that feature enabled off rules for client traffic to the firewall’s GlobalProtect portals and gateways. In our reading, that workaround removes Frontier Virtual Patching protection for that GlobalProtect traffic. We’d install the hotfix and use the Threat Prevention signatures above with PAN-OS Shield until then. 1,10,11",
+            "code": []
+          },
+          {
+            "num": "6",
+            "title": "For Prisma Access, check with support",
+            "hint": null,
+            "body": "Palo Alto says the default vulnerability profiles mitigate the issue. If you still need an upgrade, ask Support or your account team to schedule one. The fixes start at 12.1.10-h7, 11.2.7-h26 and 10.2.10-h46 on their respective branches. 1",
+            "code": []
+          },
+          {
+            "num": "7",
+            "title": "The hotfixes also cover an admin bug",
+            "hint": null,
+            "body": "All 14 PAN-OS hotfixes released for this SAML bug also fix CVE-2026-0343. That separate flaw lets a logged-in administrator with network access run code as root. Palo Alto reports no known attacks on it. 1,8,9",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://security.paloaltonetworks.com/CVE-2026-0342",
+            "title": "Palo Alto Networks advisory on affected SAML profiles, attack attempts, fixes and workarounds, updated 11 Dec",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-0342",
+            "title": "CISA KEV entry for CVE-2026-0342, added 10 Dec and due 24 Dec",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog/reducing-significant-risk-known-exploited-vulnerabilities",
+            "title": "CISA’s KEV criteria include attempted exploitation",
+            "date": null
+          },
+          {
+            "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+            "title": "CISA directive BOD 26-04 and the federal systems it covers",
+            "date": null
+          },
+          {
+            "url": "https://cveawg.mitre.org/api/cve/CVE-2026-0342",
+            "title": "Palo Alto Networks’ CVE record and CISA’s active exploitation assessment",
+            "date": null
+          },
+          {
+            "url": "https://www.tenable.com/cve/CVE-2026-0342",
+            "title": "Tenable’s CVE-2026-0342 reference list and reports of attacks",
+            "date": null
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity/saas-apps/palo-alto-networks-globalprotect-tutorial",
+            "title": "Microsoft’s instructions for GlobalProtect single sign-on with Entra ID and SAML",
+            "date": null
+          },
+          {
+            "url": "https://security.paloaltonetworks.com/CVE-2026-0343",
+            "title": "Palo Alto Networks on CVE-2026-0343, the matching fixes and no known attacks",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-2/pan-os-12-2-4-known-and-addressed-issues/pan-os-12-2-4-h5-addressed-issues",
+            "title": "Palo Alto Networks names both CVEs in its hotfix notes, shown here for 12.2.4-h5",
+            "date": null
+          },
+          {
+            "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-2/pan-os-12-2-4-known-and-addressed-issues/pan-os-12-2-4-known-issues",
+            "title": "Palo Alto Networks on GlobalProtect sign-in failures with Frontier Virtual Patching in 12.2.4 (PAN-341106)",
+            "date": null
+          },
+          {
+            "url": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-2/pan-os-12-2-5-known-and-addressed-issues/pan-os-12-2-5-known-issues",
+            "title": "Palo Alto Networks lists the same sign-in issue in 12.2.5",
+            "date": null
+          },
+          {
+            "url": "https://docs.paloaltonetworks.com/ngfw/administration/security-settings/panos-shield",
+            "title": "Palo Alto Networks on PAN-OS Shield protection for GlobalProtect",
+            "date": null
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-12",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/pan-os-saml/"
+      }
+    },
+    {
       "slug": "synology-dsm",
       "name": "Synology DSM RCE",
       "meta": "Synology DSM (BeeStation) · CVE-2024-10441",
@@ -4965,6 +5151,151 @@
       }
     },
     {
+      "slug": "f5-apm-vdi-rce",
+      "name": "F5 APM VDI RCE",
+      "meta": "F5 BIG-IP APM · CVE-2026-145717",
+      "line": "Exploited, no login, VDI profiles. In CISA KEV.",
+      "verdict": "Patch now if…",
+      "scareLevel": 2.9,
+      "meterLabel": "Check today",
+      "disclosed": "2026-12-09",
+      "url": "https://tldrcve.com/f5-apm-vdi-rce/",
+      "detail": {
+        "slug": "f5-apm-vdi-rce",
+        "kicker": "F5 BIG-IP APM · CVE-2026-145717",
+        "name": "F5 APM VDI RCE",
+        "verdict": "Patch now if…",
+        "verdictHint": "Exploited, no login, VDI profiles. In CISA KEV.",
+        "summary": "",
+        "meterLabel": "Check today",
+        "meterHint": "Find out if you're affected. If you are, patch.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1"
+          },
+          {
+            "yes": false,
+            "text": "No public exploit 4,5"
+          },
+          {
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 4,6,2"
+          },
+          {
+            "yes": true,
+            "text": "✓ On CISA's exploited list (fix by 12 Dec) 2"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "BIG-IP 21.1.0, 17.5.0–17.5.1 or 17.1.0–17.1.3",
+            "hint": "command",
+            "body": "Without F5's hotfix. Versions past end of technical support weren't evaluated; CERT-EU says to treat them as potentially vulnerable. Other BIG-IP modules aren't affected on their own, and F5 lists BIG-IQ, F5OS, NGINX and Distributed Cloud as not affected. This shows the version. 1,3,4 tmsh show sys version",
+            "code": [
+              "tmsh show sys version"
+            ]
+          },
+          {
+            "num": "2",
+            "title": "APM with a VDI profile",
+            "hint": "command",
+            "body": "APM must be provisioned and a VDI profile configured. CERT-EU gives these read-only checks: a level of \"none\" means APM isn't provisioned; tmsh list apm profile vdi one-line lists VDI profiles, and tmsh list ltm virtual one-line shows which virtual servers use them. Profiles can have custom names, so match names rather than searching for \"vdi\". 1,3 tmsh list sys provision apm level",
+            "code": [
+              "tmsh list sys provision apm level"
+            ]
+          },
+          {
+            "num": "3",
+            "title": "Its virtual server is reachable",
+            "hint": null,
+            "body": "The attacker needs no login, only network access to the virtual server. CERT-EU: \"Because the issue is in the data plane, restricting access to the management interface does not reduce exposure.\" 1,3",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Install F5's hotfix",
+            "hint": null,
+            "body": "F5 has engineering hotfixes for each line: Hotfix-BIGIP-21.1.0.4.0.48.3-ENG, Hotfix-BIGIP-17.5.1.11.0.177.12-ENG or 17.5.1.10.0.104.35-ENG, and Hotfix-BIGIP-17.1.3.7.0.57.4-ENG or 17.1.3.6.0.17.20-ENG. F5 article K000164487 says which hotfix fits which build. A device on an earlier engineering hotfix, including the builds F5 listed for its 18 Nov 2026 TMM fixes, isn't necessarily fixed: install the matching hotfix from K000164487, or, if its build isn't listed there, ask F5 Support for a new one. 1,3,4,5",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Can't patch yet: ask for the iRule",
+            "hint": null,
+            "body": "F5 says to \"Contact F5 support for an iRule mitigation\"; the iRule isn't public. CERT-EU adds that where a VDI profile is configured but not in use, removing it from the virtual server removes the condition F5 describes. 1,3",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Check for compromise",
+            "hint": null,
+            "body": "F5's indicators, as CERT-EU and Kudelski list them: changes under /etc/bigstart/scripts/ , especially wocplugin and wocplugin.startup.pre ; an info soap[<PID>]: src=127.0.0.1, user= log line with an empty user close to bigstart start wocplugin ; TCL error: PLUGIN ; a TMM SIGSEGV with Fault address: 0x4 ; DNS lookups for hostnames or IPs found in a tampered script; and outbound SSH connections from the BIG-IP. F5 notes that not every hacked system shows the same signs and that attackers may remove traces, so treat a device as compromised if in doubt, and treat its keys, certificates and credentials as exposed. CERT-EU says to check every affected device, including ones already patched, and where compromise is suspected to save logs and evidence before upgrading. 3,4",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Why it isn't Patch now for everyone",
+            "hint": null,
+            "body": "F5 says it's exploited and CISA added it to KEV on 9 Dec 2026, but it needs APM with a VDI profile, which you can check. If you have one, treat it as urgent. 1,2,4",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-145717",
+            "title": "CVE record: CVE-2026-145717 (F5), affected versions, hotfixes, iRule mitigation",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA: Known Exploited Vulnerabilities catalog, added 9 Dec 2026",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://cert.europa.eu/publications/security-advisories/2026-025/",
+            "title": "CERT-EU: security advisory 2026-025, checks and indicators",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://kudelskisecurity.com/research/f5-big-ip-apm-vdi-eval-injection-leading-to-unauthenticated-rce",
+            "title": "Kudelski Security: F5 BIG-IP APM VDI eval injection, F5's exploitation statement and indicators",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://censys.com/advisory/cve-2026-145717/",
+            "title": "Censys: CVE-2026-145717 exposure, no public exploit",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://advisories.ncsc.nl/2026/ncsc-2026-0552.html",
+            "title": "NCSC-NL: advisory NCSC-2026-0552",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://my.f5.com/manage/s/article/K000163963",
+            "title": "F5: K000163963, security advisory for CVE-2026-145717",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://my.f5.com/manage/s/article/K000164487",
+            "title": "F5: K000164487, which hotfix fits which build",
+            "date": null
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-12",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/f5-apm-vdi-rce/"
+      }
+    },
+    {
       "slug": "iis-access-bypass",
       "name": "IIS access bypass",
       "meta": "Windows IIS · CVE-2026-105519",
@@ -5098,6 +5429,341 @@
           }
         ],
         "url": "https://tldrcve.com/iis-access-bypass/"
+      }
+    },
+    {
+      "slug": "linux-bpf-reuseport",
+      "name": "BPF reuseport root",
+      "meta": "Linux kernel · CVE-2026-52910",
+      "line": "Local user to root. Public exploit, in CISA KEV.",
+      "verdict": "Patch now if…",
+      "scareLevel": 2.9,
+      "meterLabel": "Check today",
+      "disclosed": "2026-04-26",
+      "url": "https://tldrcve.com/linux-bpf-reuseport/",
+      "detail": {
+        "slug": "linux-bpf-reuseport",
+        "kicker": "Linux kernel · CVE-2026-52910",
+        "name": "BPF reuseport root",
+        "verdict": "Patch now if…",
+        "verdictHint": "Local user to root. Public exploit, in CISA KEV.",
+        "summary": "",
+        "meterLabel": "Check today",
+        "meterHint": "Find out if you're affected. If you are, patch.",
+        "checklist": [
+          {
+            "yes": false,
+            "text": "Needs A way to run code on the machine as any local user, including inside a container. first 3,5"
+          },
+          {
+            "yes": true,
+            "text": "✓ Public exploit code is out 5"
+          },
+          {
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 5,6"
+          },
+          {
+            "yes": true,
+            "text": "✓ On CISA's exploited list (fix by 12 Dec) 6"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "Linux 4.5 or later, unpatched",
+            "hint": "command",
+            "body": "Upstream fixes are in 5.10.259, 5.15.210, 6.1.176, 6.6.143, 6.12.94, 6.18.36, 7.0.13 and 7.1. Distro kernels carry the fix under their own versions (see the Safe versions box). Red Hat lists RHEL 10 as affected with no fix yet. What counts is the kernel you're running: a fixed package only helps after a reboot, unless Ubuntu Livepatch has patched it live (LSN-0123-1 includes this bug), in which case uname -r still shows the old version; canonical-livepatch status shows your kernel type and Livepatch version, and you're covered at 123.8 or later if Ubuntu lists your kernel type. This shows the running kernel. 1,2,3,4,7,8 uname -r",
+            "code": [
+              "uname -r"
+            ]
+          },
+          {
+            "num": "2",
+            "title": "Someone untrusted can run code",
+            "hint": null,
+            "body": "The attacker needs to run code on the machine as an ordinary user: a shared or multi-user host, a container or CI job, or an app an attacker has already broken into. Red Hat says creating UDP sockets is enough, with no special capability. 3,5",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Update the kernel and reboot",
+            "hint": null,
+            "body": "Install your distro's fixed kernel and reboot. Red Hat says \"The system must be rebooted for this update to take effect.\" Fixed: Debian 13 6.12.94-1, Debian 12 6.1.176-1, Ubuntu 26.04 7.0.0-31.31, 24.04 6.8.0-146.146 and 22.04 5.15.0-198.208, RHEL 9.9 5.14.0-741.35.1.el9_9 and RHEL 8.10 4.18.0-553.197.1.el8_10. On Ubuntu, a host with Livepatch turned on is covered without a reboot once it has Livepatch version 123.8 or later, for the kernel types Ubuntu lists (LSN-0123-1). 2,3,4,8 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "RHEL 10: no fix yet",
+            "hint": null,
+            "body": "Red Hat lists RHEL 10, RHEL for NVIDIA 26 and OpenShift 4 and 5 as affected, with no fixed kernel yet and no mitigation. Our advice until it ships: limit who and what can run code on those hosts. We'll check again by 15 Dec 2026. 3",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Settings won't help",
+            "hint": null,
+            "body": "Red Hat says the bug \"is not gated by kernel.unprivileged_bpf_disabled \" and needs no capability, and it lists no mitigation. Patching is the fix. 3",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-52910",
+            "title": "CVE record: CVE-2026-52910, affected kernels and stable fixes",
+            "date": "2026-06-19"
+          },
+          {
+            "url": "https://security-tracker.debian.org/tracker/CVE-2026-52910",
+            "title": "Debian security tracker: CVE-2026-52910, fixed in bullseye, bookworm and trixie",
+            "date": null
+          },
+          {
+            "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-52910.json",
+            "title": "Red Hat: CVE-2026-52910, no capability needed, fixed RHEL 8 and 9 kernels, RHEL 10 affected",
+            "date": null
+          },
+          {
+            "url": "https://ubuntu.com/security/CVE-2026-52910",
+            "title": "Ubuntu: CVE-2026-52910, fixed kernels for 22.04, 24.04 and 26.04",
+            "date": null
+          },
+          {
+            "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+            "title": "CrowdStrike: LLM-assisted campaign against Apereo CAS, attempted use of CVE-2026-52910",
+            "date": "2026-12-07"
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA: Known Exploited Vulnerabilities catalog, added 9 Dec 2026",
+            "date": "2026-12-09"
+          },
+          {
+            "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/patch/?id=18fc650ccd7fe3376eca89203668cfb8268f60df",
+            "title": "Linux kernel: mainline fix for the reuseport cBPF use-after-free",
+            "date": null
+          },
+          {
+            "url": "https://ubuntu.com/security/notices/LSN-0123-1",
+            "title": "Ubuntu: Livepatch notice LSN-0123-1, includes CVE-2026-52910",
+            "date": "2026-11-30"
+          },
+          {
+            "url": "https://patchwork.kernel.org/project/netdevbpf/patch/20260426012647.3233119-1-kuniyu@google.com/",
+            "title": "Patchwork: the fix posted to the bpf list, 26 Apr 2026",
+            "date": "2026-04-26"
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-12",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/linux-bpf-reuseport/"
+      }
+    },
+    {
+      "slug": "orjson",
+      "name": "orjson",
+      "meta": "Python orjson · 5 CVEs",
+      "line": "Public code shows a field mix-up. No upstream fix.",
+      "verdict": "Patch now if…",
+      "scareLevel": 2.9,
+      "meterLabel": "Check today",
+      "disclosed": "2026-12-08",
+      "url": "https://tldrcve.com/orjson/",
+      "detail": {
+        "slug": "orjson",
+        "kicker": "Python orjson · 5 CVEs",
+        "name": "orjson",
+        "verdict": "Patch now if…",
+        "verdictHint": "Public code shows a field mix-up. No upstream fix.",
+        "summary": "",
+        "meterLabel": "Check today",
+        "meterHint": "Find out if you're affected. If you are, patch.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Public exploit code is out 1"
+          },
+          {
+            "yes": false,
+            "text": "No attacks seen yet 3,4,5"
+          },
+          {
+            "yes": false,
+            "text": "Not on CISA's exploited list 11"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "Your Python app uses orjson, even indirectly",
+            "hint": "command",
+            "body": "Run this in the app’s Python environment. Check Version for the installed release and Required-by for packages that depend on it. The latest release, 3.13.0, has all five flaws. The field mix-up goes back to 2.0.10. 1,3,4,5,6,7,9,15 python3 -m pip show orjson",
+            "code": [
+              "python3 -m pip show orjson"
+            ]
+          },
+          {
+            "num": "2",
+            "title": "orjson handles data you don’t fully control",
+            "hint": null,
+            "body": "Trace user input through the app, including values it sends back. When reading JSON, loads can put a value under the wrong key (CVE-2026-111182, 2.0.10 through 3.13.0). When writing JSON, dumps can corrupt memory while processing lists and arrays. 1,2,3,4",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Switch libraries, even if you only read JSON",
+            "hint": null,
+            "body": "Upstream has no fix. Trail of Bits recommends Python’s built-in json if it fits your app. For parsing, it also suggests jiter . Update imports and dependencies, run your tests and check Required-by again. Look for updates to packages that still pull in orjson. Don’t downgrade. 1,9,10,12",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "If you need orjson’s API for now",
+            "hint": null,
+            "body": "Trail of Bits offers meteorjson , a temporary fork with the orjson 3.13 API. Its import hook can fail and doesn’t remove orjson. Check your dependencies again after switching. Plan to move off the fork before its promised security support ends on 31 May 2027. 1",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Check the fork’s own advisories",
+            "hint": null,
+            "body": "The fork’s changelog lists extra fixes for memory handling and recursion. In meteorjson 3.13.0, temporary dataclasses can still tie up memory on CPython 3.12 and later, and an error calculating a time zone offset can crash the app. Both fixes reached the main branch on 11 Dec 2026. Neither advisory lists a patched release. On 12 Dec 2026, PyPI still offered only 3.13.0. 13,14,16,17,18,19",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Reduce risk while you migrate",
+            "hint": null,
+            "body": "For dumps , CERT/CC recommends validating inputs, keeping nesting below 200 levels and checking NumPy array sizes and values. Limit the app’s privileges and isolate it. These precautions focus on writing JSON. In 3.12.0 and 3.13.0, even writing a mixed list or tuple of strings and numbers can cause a crash, leak data or allow code execution (CVE-2026-111186). 2,4",
+            "code": []
+          },
+          {
+            "num": "5",
+            "title": "Check for a separate programming error",
+            "hint": null,
+            "body": "Even with trusted data, check that the app never passes a released memoryview to loads . If the underlying storage has been freed, this can crash the app or expose another request’s data (CVE-2026-111189, 3.5.0 through 3.13.0). 5",
+            "code": []
+          },
+          {
+            "num": "6",
+            "title": "Where the IDs and versions disagree",
+            "hint": null,
+            "body": "CERT/CC’s note assigns CVE-2026-120505 to nested arrays and CVE-2026-120506 to NumPy float64 arrays. Its machine-readable advisory lists 3.11.9, 3.12.0 and 3.13.0 for nested arrays, and 3.12.0 and 3.13.0 for NumPy. The published CVE-2026-120506 record instead describes nested arrays in 3.10.6 through 3.13.0 and some 3.8.x builds. CVE-2026-120505 was still marked reserved on 12 Dec 2026. 2,6,7,8",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+            "title": "Trail of Bits and OpenAI on field substitution, code execution in tests and migration advice updated 11 Dec",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://www.kb.cert.org/vuls/id/691395",
+            "title": "CERT/CC VU#691395 on the two array bugs, code execution and interim precautions",
+            "date": "2026-12-08"
+          },
+          {
+            "url": "https://cveawg.mitre.org/api/cve/CVE-2026-111182",
+            "title": "OpenAI’s CVE-2026-111182 record on field substitution across requests from 2.0.10",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://cveawg.mitre.org/api/cve/CVE-2026-111186",
+            "title": "OpenAI’s CVE-2026-111186 record on mixed lists and tuples in 3.12.0 and 3.13.0",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://cveawg.mitre.org/api/cve/CVE-2026-111189",
+            "title": "OpenAI’s CVE-2026-111189 record on reading a released memoryview from 3.5.0",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://cveawg.mitre.org/api/cve/CVE-2026-120506",
+            "title": "CERT/CC’s CVE-2026-120506 record names nested arrays and lists the affected builds",
+            "date": "2026-12-08"
+          },
+          {
+            "url": "https://www.kb.cert.org/vuls/api/691395/csaf/",
+            "title": "CERT/CC’s machine-readable advisory on the IDs and versions for both array bugs",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://cveawg.mitre.org/api/cve-id/CVE-2026-120505",
+            "title": "CVE Program status for CVE-2026-120505",
+            "date": null
+          },
+          {
+            "url": "https://pypi.org/pypi/orjson/json",
+            "title": "PyPI release history for orjson",
+            "date": null
+          },
+          {
+            "url": "https://github.com/ijl/orjson/releases",
+            "title": "Upstream orjson releases on GitHub",
+            "date": null
+          },
+          {
+            "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "title": "CISA’s Known Exploited Vulnerabilities catalog, checked for all five IDs",
+            "date": null
+          },
+          {
+            "url": "https://pypi.org/pypi/jiter/json",
+            "title": "PyPI’s jiter project description and Python parsing API",
+            "date": null
+          },
+          {
+            "url": "https://github.com/trailofbits/meteorjson/security/advisories/GHSA-qqhf-38q8-r27p",
+            "title": "Trail of Bits advisory on meteorjson retaining memory for temporary dataclasses",
+            "date": "2026-12-11"
+          },
+          {
+            "url": "https://github.com/trailofbits/meteorjson/security/advisories/GHSA-qrww-563p-hxwh",
+            "title": "Trail of Bits advisory on a meteorjson crash when calculating a time zone offset",
+            "date": "2026-12-11"
+          },
+          {
+            "url": "https://pip.pypa.io/en/stable/cli/pip_show/",
+            "title": "pip documentation for checking an installed package and its version",
+            "date": null
+          },
+          {
+            "url": "https://github.com/trailofbits/meteorjson/blob/v3.13.0/CHANGELOG.md",
+            "title": "Trail of Bits’ meteorjson 3.13.0 changelog on reference lifetimes, output sizes and the recursion limit for tuples",
+            "date": null
+          },
+          {
+            "url": "https://github.com/trailofbits/meteorjson/commit/a874568856f4460d5c267dd8050eefdc19665035",
+            "title": "Trail of Bits merged the meteorjson dataclass memory fix",
+            "date": "2026-12-11"
+          },
+          {
+            "url": "https://github.com/trailofbits/meteorjson/commit/f52efcd203a4d44fb876d7ac1eb5277e9c22dda6",
+            "title": "Trail of Bits merged the meteorjson time zone error fix",
+            "date": "2026-12-11"
+          },
+          {
+            "url": "https://pypi.org/pypi/meteorjson/json",
+            "title": "PyPI release history for meteorjson",
+            "date": null
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-12",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/orjson/"
       }
     },
     {
@@ -5908,6 +6574,169 @@
       }
     },
     {
+      "slug": "vite-dev-server",
+      "name": "Vite dev server",
+      "meta": "Vite · CVE-2026-140097",
+      "line": "Exploited on exposed dev servers. In CISA KEV.",
+      "verdict": "Patch now if…",
+      "scareLevel": 2.8,
+      "meterLabel": "Check today",
+      "disclosed": "2026-11-10",
+      "url": "https://tldrcve.com/vite-dev-server/",
+      "detail": {
+        "slug": "vite-dev-server",
+        "kicker": "Vite · CVE-2026-140097",
+        "name": "Vite dev server",
+        "verdict": "Patch now if…",
+        "verdictHint": "Exploited on exposed dev servers. In CISA KEV.",
+        "summary": "",
+        "meterLabel": "Check today",
+        "meterHint": "Find out if you're affected. If you are, patch.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1,2"
+          },
+          {
+            "yes": true,
+            "text": "✓ Public exploit code is out 1"
+          },
+          {
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 12,13"
+          },
+          {
+            "yes": true,
+            "text": "✓ On CISA's exploited list (fix by 14 Dec) 7,13"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "Vite 4.0 or later without the fix",
+            "hint": null,
+            "body": "Affected: 4.0.0 through 6.4.5, 7.0.0 through 7.3.7, 8.0.0 through 8.1.6, 8.2.0 through 8.2.4 and 8.3.0 through 8.3.6, plus vite-plus before 1.5.1. Vite 8.4 isn't listed. On Vite 8 the faulty code is in the Rolldown bundler that Vite uses, and the fixed Vite releases pull in a fixed Rolldown. Check which Vite your project installs with npm ls vite . 1,2,9",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "The dev server is exposed",
+            "hint": null,
+            "body": "Only the dev server is affected. Vite's advisory says only dev servers started with --host or with server.host set are affected; without them the server listens on localhost only. Unit 42 says attackers also target reverse proxies, so a localhost-only dev server that a proxy forwards traffic to counts as exposed too. Look for --host in your dev script, server.host in vite.config.* , and any proxy in front of the dev server's port. 1,5,12",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "An attacker can reach that port",
+            "hint": null,
+            "body": "No login is needed: one crafted HTTP request to the dev server can trigger it. With --host (or server.host set to true or '0.0.0.0' ) it listens on all addresses, \"including LAN and public addresses\", so anyone on the same network, or the internet if the port is open, can send that request. A reverse proxy in front of the dev server's port gives the same reach. 1,2,5,12",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Update Vite",
+            "hint": null,
+            "body": "First fixed: 8.3.7, 8.2.6, 8.1.7, 7.3.8 and 6.4.6; Vite 8.4 isn't listed as affected. Vite's advisory names 8.2.5, which is tagged on GitHub but isn't on npm; 8.2.6 has the same fix. 8.1.7 has the fix too, but Vite no longer supports 8.1 or older, so on Vite 4, 5 or an older 8.x line move to a supported one. vite-plus is fixed in 1.5.1. 1,3,4,6,10 Latest safe versions checked 12 Dec Vite → 8.4 8.4.2 8.3 8.3.8 8.2 8.2.6 7.3 7.3.8 6.4 6.4.6 Vite says all versions before these are no longer supported. Check with npm ls vite .",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Exposed it? Look for a break-in",
+            "hint": null,
+            "body": "Unit 42 lists the attacker address 185.189.160[.]75 , a download from 167.254.242[.]39 of cellbudget.exe (SHA-256 ed8381e7d14b8df61dc73133c030d1cce3e51c867853f192792cf5f1518516f0 ), and connections to verify.windows-upgrade[.]app ; the implant can hollow out dllhost.exe to load shell.dll . Unit 42 gives no cleanup advice, but CISA's KEV entry calls for forensic triage, checking for a compromise from before the patch. Ours: if a dev server was reachable from the internet before you updated, updating doesn't remove an attacker, so check the machine and change any secrets the dev server process could read. 12,7,13",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Keep the dev server private",
+            "hint": null,
+            "body": "In our view, a dev server shouldn't face the network. If you need --host , for example in a container, we'd keep its port reachable only from your own machine, and stop the server when you're done. 1,5",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+            "title": "Vite GHSA-p4f5: Critical, CVSS 4.0 9.1; only dev servers exposed with --host or server.host; PoC; fixed in 8.3.7, 8.2.5, 8.1.7, 7.3.8, 6.4.6, vite-plus 1.5.1",
+            "date": "10 Nov"
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-140097",
+            "title": "CVE record: CVE-2026-140097, network-exposed development server, file disclosure and code execution",
+            "date": "30 Nov"
+          },
+          {
+            "url": "https://github.com/vitejs/vite/releases/tag/v8.3.7",
+            "title": "Vite 8.3.7 release, 9 Nov 2026",
+            "date": "9 Nov"
+          },
+          {
+            "url": "https://registry.npmjs.org/vite",
+            "title": "npm registry: Vite releases; 8.2.6 published 9 Nov, no 8.2.5",
+            "date": null
+          },
+          {
+            "url": "https://vite.dev/config/server-options",
+            "title": "Vite docs: server.host defaults to localhost; --host or 0.0.0.0 listens on all addresses",
+            "date": null
+          },
+          {
+            "url": "https://vite.dev/releases",
+            "title": "Vite: supported versions; everything before 8.4, 8.3, 8.2, 7.3 and 6.4 is unsupported",
+            "date": null
+          },
+          {
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "title": "CISA KEV catalog: CVE-2026-140097 added 11 Dec 2026; CVE-2025-31125 added 22 Jan 2026",
+            "date": "2026-12-11"
+          },
+          {
+            "url": "https://github.com/vitejs/vite/security/advisories/GHSA-4r4m-qw57-chr8",
+            "title": "Vite GHSA-4r4m (CVE-2025-31125): only dev servers exposed with --host or server.host",
+            "date": null
+          },
+          {
+            "url": "https://docs.npmjs.com/cli/commands/npm-ls/",
+            "title": "npm docs: npm ls lists installed packages",
+            "date": null
+          },
+          {
+            "url": "https://github.com/vitejs/vite/blob/v8.2.6/packages/vite/CHANGELOG.md",
+            "title": "Vite 8.2.6 changelog: same Rolldown update as 8.2.5",
+            "date": null
+          },
+          {
+            "url": "https://x.com/cvedotnow/status/2127541281035317707",
+            "title": "cvedotnow on X: shares it as Critical 9.1, 30 Nov 2026",
+            "date": "30 Nov"
+          },
+          {
+            "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt",
+            "title": "Unit 42: in-the-wild exploitation of CVE-2026-140097, payloads and indicators",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+            "title": "CISA: adds one known exploited vulnerability to the catalog, 11 Dec 2026",
+            "date": "2026-12-11"
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-12",
+            "text": "Attackers are exploiting exposed Vite dev servers (Unit 42, 10 Dec), and CISA added it to KEV on 11 Dec 2026. Dev servers behind a reverse proxy count as exposed too (Unit 42). Scare level raised; added signs of a break-in to look for."
+          },
+          {
+            "date": "2026-12-01",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/vite-dev-server/"
+      }
+    },
+    {
       "slug": "wp-rocket-rce",
       "name": "WP Rocket RCE",
       "meta": "WP Rocket · CVE-2026-125812",
@@ -6423,6 +7252,202 @@
       }
     },
     {
+      "slug": "apache-2-4-72",
+      "name": "Apache Dec fixes Roundup",
+      "meta": "Apache httpd · 14 CVEs",
+      "line": "HTTP/2 plus name lookups for h2oodwink; TLS risk too.",
+      "verdict": "Patch now if…",
+      "scareLevel": 2.6,
+      "meterLabel": "Check today",
+      "disclosed": "2026-12-09",
+      "url": "https://tldrcve.com/apache-2-4-72/",
+      "detail": {
+        "slug": "apache-2-4-72",
+        "kicker": "Apache httpd · Release roundup · 14 CVEs",
+        "name": "Apache Dec fixes",
+        "verdict": "Patch now if…",
+        "verdictHint": "HTTP/2 plus name lookups for h2oodwink; TLS risk too.",
+        "summary": "",
+        "meterLabel": "Check today",
+        "meterHint": "Find out if you're affected. If you are, patch.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 1,4"
+          },
+          {
+            "yes": false,
+            "text": "No attacks seen yet 4"
+          },
+          {
+            "yes": false,
+            "text": "Not on CISA's exploited list 6"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "An unfixed Apache httpd build",
+            "hint": "command",
+            "body": "For h2oodwink, upstream 2.4.17 through 2.4.71. Distro fixes can keep an older version number: use your distributor's advisory to check the package. This checklist covers h2oodwink, the leading bug; the other 13 have different conditions. In particular, CVE-2026-130807 needs TLS and HTTP/2 but no name lookup. 1,4,7,8,18 apachectl -v",
+            "code": [
+              "apachectl -v"
+            ]
+          },
+          {
+            "num": "2",
+            "title": "HTTP/2 is enabled",
+            "hint": null,
+            "body": "The active server or virtual-host configuration offers h2 or h2c in Protocols ; a loaded module alone doesn't mean it is enabled. Upstream defaults to http/1.1 . The researcher says httpd disables HTTP/2 under prefork, and the 2.4.71 source marks prefork unsupported. A reverse proxy removes this condition only when it terminates HTTP/2 and sends HTTP/1.1 to Apache. 4,9,19",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "A name lookup runs during a request",
+            "hint": null,
+            "body": "Any one of these is enough: Require host ; legacy Allow from or Deny from with hostnames; HostnameLookups On or Double plus something reading the name during processing, such as REMOTE_HOST in a RewriteCond or a CGI handler; or UseCanonicalName DNS . Logging %h alone isn't enough. Require host still does DNS lookups with HostnameLookups Off , and host restrictions in .htaccess count too. The attacker needs no account; most paths need control of the connecting address's reverse-DNS record, but UseCanonicalName DNS looks up the server's name instead. 3,4,11",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Upgrade to 2.4.72 or a fixed distro package",
+            "hint": null,
+            "body": "Released 9 Dec 2026, 2.4.72 fixes all 14 bugs. Ubuntu's 10 Dec advisory lists fixed packages for 22.04, 24.04, 26.04 and 26.10 with older upstream numbers. Even if you don't perform name lookups, check the other bugs below: TLS with HTTP/2 has a separate code-execution risk, and client-certificate checks can be bypassed under specific configurations. 1,2,7 Latest safe versions checked 11 Dec Apache httpd → 2.4 2.4.72 Standalone mod_h2 gets no fix: use the module built into httpd. Distro packages carry fixes under their own version numbers.",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Can't upgrade yet? Turn off HTTP/2",
+            "hint": "command",
+            "body": "The researcher gives this Protocols setting as a workaround for h2oodwink. Apply it to the server and virtual hosts that offer HTTP/2, then restart Apache. This also removes the HTTP/2 condition for CVE-2026-130807; it does not fix the other bugs that work over HTTP/1.1, including CVE-2026-121991. To keep HTTP/2 enabled, the researcher instead recommends removing its name-lookup paths: replace Require host with Require ip , use IP addresses rather than hostnames in Allow from and Deny from , keep HostnameLookups Off , and avoid UseCanonicalName DNS . These narrower workarounds address h2oodwink only; they do not fix CVE-2026-130807. 1,4,9 Protocols http/1.1",
+            "code": [
+              "Protocols http/1.1"
+            ]
+          },
+          {
+            "num": "3",
+            "title": "Replace standalone mod_h2",
+            "hint": null,
+            "body": "Apache says all GitHub releases of the standalone HTTP/2 module are affected by h2oodwink. That repository is archived and has no fixed release; use the module bundled with fixed httpd instead. 1,12",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Where sources disagree",
+            "hint": null,
+            "body": "For the mmap bug, CVE-2026-137884, the release notes and original mailing-list announcement say to upgrade to 2.4.71 while listing it as affected. Apache's security page says 2.4.72, and the linked fix is present in 2.4.72 rather than 2.4.71. Ubuntu also describes possible code execution for CVE-2026-121991, CVE-2026-136280, CVE-2026-137884, CVE-2026-138785 and CVE-2026-58577; Apache describes crashes, a stale stream reference (CVE-2026-58577), or a certificate-authentication bypass (CVE-2026-121991). We use Apache's narrower descriptions below; both sources recommend updating. Apache's HTTP/2 guide says HTTP/2 works with all bundled multi-processing modules, with \"severe restrictions\" under prefork. The researcher says HTTP/2 is disabled there, and the 2.4.71 source marks prefork unsupported. 1,7,13,14,15,16,17,4,10,19",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://httpd.apache.org/security/vulnerabilities_24.html",
+            "title": "Apache: all 14 advisories, affected versions, ratings and fixes",
+            "date": "9 Dec"
+          },
+          {
+            "url": "https://httpd.apache.org/download.cgi",
+            "title": "Apache: latest stable release 2.4.72, released 9 Dec 2026",
+            "date": null
+          },
+          {
+            "url": "https://www.striga.ai/research/h2oodwink",
+            "title": "Bartłomiej Dmitruk: h2oodwink research and code execution with ASLR",
+            "date": "10 Dec"
+          },
+          {
+            "url": "https://h2oodwink.com",
+            "title": "Researcher FAQ: configurations, workarounds, no known exploitation, RCE code withheld",
+            "date": null
+          },
+          {
+            "url": "https://github.com/striga-ai/CVE-2026-137827",
+            "title": "Researcher repository: public crash reproducer, no code-execution payload",
+            "date": null
+          },
+          {
+            "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "title": "CISA KEV catalog: none of these 14 CVEs listed at the 11 Dec check",
+            "date": null
+          },
+          {
+            "url": "https://ubuntu.com/security/notices/USN-9784-1",
+            "title": "Ubuntu USN-9784-1: fixed packages and broader code-execution descriptions",
+            "date": "10 Dec"
+          },
+          {
+            "url": "https://httpd.apache.org/docs/2.4/programs/apachectl.html",
+            "title": "Apache apachectl documentation: passes arguments to httpd; -v prints version",
+            "date": null
+          },
+          {
+            "url": "https://httpd.apache.org/docs/2.4/mod/core.html#protocols",
+            "title": "Apache core documentation: Protocols defaults to HTTP/1.1",
+            "date": null
+          },
+          {
+            "url": "https://httpd.apache.org/docs/2.4/howto/http2.html",
+            "title": "Apache HTTP/2 guide: Protocols and a conflicting description of prefork support",
+            "date": null
+          },
+          {
+            "url": "https://httpd.apache.org/docs/2.4/mod/mod_authz_host.html#reqhost",
+            "title": "Apache mod_authz_host: Require host always does a double reverse-DNS lookup",
+            "date": null
+          },
+          {
+            "url": "https://github.com/icing/mod_h2",
+            "title": "Standalone mod_h2 repository: archived, releases stop at 2.0.42",
+            "date": null
+          },
+          {
+            "url": "https://downloads.apache.org/httpd/CHANGES_2.4.72",
+            "title": "Apache 2.4.72 release notes: mmap fix-version inconsistency",
+            "date": null
+          },
+          {
+            "url": "https://seclists.org/oss-sec/2026/q4/1073",
+            "title": "Apache announcement: 14 fixes, original mmap recommendation says 2.4.71",
+            "date": "9 Dec"
+          },
+          {
+            "url": "https://github.com/apache/httpd/commit/5e79ccf5e04116caa4b6e276b7986f466dd8572b",
+            "title": "Apache mmap fix: copy MMAP buckets instead of sharing them across threads",
+            "date": null
+          },
+          {
+            "url": "https://github.com/apache/httpd/blob/2.4.71/modules/http2/h2_bucket_beam.c",
+            "title": "Apache 2.4.71 source: MMAP buckets still shared",
+            "date": null
+          },
+          {
+            "url": "https://github.com/apache/httpd/blob/2.4.72/modules/http2/h2_bucket_beam.c",
+            "title": "Apache 2.4.72 source: MMAP buckets copied",
+            "date": null
+          },
+          {
+            "url": "https://httpd.apache.org/docs/2.4/programs/httpd.html",
+            "title": "Apache httpd options: -v displays the version and exits",
+            "date": null
+          },
+          {
+            "url": "https://github.com/apache/httpd/blob/2.4.71/modules/http2/h2_c2.c#L98",
+            "title": "Apache 2.4.71 source: prefork sets mpm_supported to zero",
+            "date": null
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-11",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/apache-2-4-72/"
+      }
+    },
+    {
       "slug": "iis2bleed",
       "name": "iis2bleed",
       "meta": "Windows HTTP.sys (IIS) · CVE-2026-145705",
@@ -6747,7 +7772,7 @@
             "num": "1",
             "title": "Update the kernel and reboot",
             "hint": null,
-            "body": "Install your distro's fixed kernel (listed below), then reboot. Ubuntu 20.04 (5.4.0-247.267) and 18.04 (4.15.0-263.275) fixes are in Ubuntu Pro only. Debian 12's linux-6.12: 6.12.113-1~deb12u1. Cloud and HWE kernels have their own versions. 8,9,10,14 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.29.1.el9_9 RHEL 8 4.18.0-553.191.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
+            "body": "Install your distro's fixed kernel (listed below), then reboot. Ubuntu 20.04 (5.4.0-247.267) and 18.04 (4.15.0-263.275) fixes are in Ubuntu Pro only. Debian 12's linux-6.12: 6.12.113-1~deb12u1. Cloud and HWE kernels have their own versions. 8,9,10,14 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
             "code": []
           },
           {
@@ -6961,7 +7986,7 @@
             "num": "1",
             "title": "Update the kernel and reboot",
             "hint": null,
-            "body": "Fixed so far: Debian 13 in 6.12.117-1, Debian 12 in 6.1.192-3 (and its optional linux-6.12 kernel in 6.12.117-1~deb12u1), RHEL 8 in 4.18.0-553.190.1.el8_10 (26 Nov), RHEL 10.2 in 6.12.0-211.78.1.el10_2 (27 Nov), RHEL 9 in 5.14.0-741.29.1.el9_9 (issued 1 Dec; 2 Dec in Red Hat's CVE data) and RHEL 10.3 in 6.12.0-264.22.1.el10_3 (1 Dec). Red Hat also fixed RHEL 7 Extended Life and its older 8.4, 8.6, 8.8, 9.2, 9.4, 9.6, 9.8 and 10.0 streams; it still lists RHEL 6 as affected. Ubuntu lists its main kernel as vulnerable on 16.04, 18.04, 20.04, 22.04, 24.04, 26.04 and 26.10, with fixes in progress for 26.04 (7.0.0-45.45) and 26.10 (7.3.0-12.13); Ubuntu gives no date for them. On other distros, OpenSec's advice is to install the kernel update that lists CVE-2026-99362. 11,14,15,16,10,8,2,1 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.29.1.el9_9 RHEL 8 4.18.0-553.191.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
+            "body": "Fixed so far: Debian 13 in 6.12.117-1, Debian 12 in 6.1.192-3 (and its optional linux-6.12 kernel in 6.12.117-1~deb12u1), RHEL 8 in 4.18.0-553.190.1.el8_10 (26 Nov), RHEL 10.2 in 6.12.0-211.78.1.el10_2 (27 Nov), RHEL 9 in 5.14.0-741.29.1.el9_9 (issued 1 Dec; 2 Dec in Red Hat's CVE data) and RHEL 10.3 in 6.12.0-264.22.1.el10_3 (1 Dec). Red Hat also fixed RHEL 7 Extended Life and its older 8.4, 8.6, 8.8, 9.2, 9.4, 9.6, 9.8 and 10.0 streams; it still lists RHEL 6 as affected. Ubuntu lists its main kernel as vulnerable on 16.04, 18.04, 20.04, 22.04, 24.04, 26.04 and 26.10, with fixes in progress for 26.04 (7.0.0-45.45) and 26.10 (7.3.0-12.13); Ubuntu gives no date for them. On other distros, OpenSec's advice is to install the kernel update that lists CVE-2026-99362. 11,14,15,16,10,8,2,1 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
             "code": []
           },
           {
@@ -7511,7 +8536,7 @@
             "num": "1",
             "title": "Update the kernel and reboot",
             "hint": null,
-            "body": "Fixed in the current releases: Debian 12 6.1.192-1, Debian 13 6.12.117-1, RHEL 8 4.18.0-553.189.1.el8_10, RHEL 9.9 5.14.0-741.26.1.el9_9 and RHEL 10.3 6.12.0-264.19.1.el10_3. Red Hat also fixed older update streams: RHEL 8.8 for Telecommunications Update Service and SAP customers in 4.18.0-477.181.1.el8_8 (24 Nov 2026), and RHEL 8.6 (AUS and EUS Long-Life) in 4.18.0-372.230.1.el8_6 and RHEL 10.0 EUS in 6.12.0-55.121.1.el10_0 (27 Nov 2026); it lists no fix yet for other older update streams, such as 9.8 and 10.2. Ubuntu lists fixes in progress for its main kernel on every release from 16.04 to 26.10; most of its other kernels (cloud, HWE, Raspberry Pi and others) are still listed as vulnerable on the releases they ship for, with no fix in progress yet. On Arm and POWER, a netdev review bot asked for this fix to be backported together with the Linux 9.8 race fix, because without it the crash might still be reachable there; no maintainer has confirmed that, and older stable kernels (5.10 to 6.6) have only this fix so far. 3,4,5,6,12,13,14,15 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.29.1.el9_9 RHEL 8 4.18.0-553.191.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
+            "body": "Fixed in the current releases: Debian 12 6.1.192-1, Debian 13 6.12.117-1, RHEL 8 4.18.0-553.189.1.el8_10, RHEL 9.9 5.14.0-741.26.1.el9_9 and RHEL 10.3 6.12.0-264.19.1.el10_3. Red Hat also fixed older update streams: RHEL 8.8 for Telecommunications Update Service and SAP customers in 4.18.0-477.181.1.el8_8 (24 Nov 2026), and RHEL 8.6 (AUS and EUS Long-Life) in 4.18.0-372.230.1.el8_6 and RHEL 10.0 EUS in 6.12.0-55.121.1.el10_0 (27 Nov 2026); it lists no fix yet for other older update streams, such as 9.8 and 10.2. Ubuntu lists fixes in progress for its main kernel on every release from 16.04 to 26.10; most of its other kernels (cloud, HWE, Raspberry Pi and others) are still listed as vulnerable on the releases they ship for, with no fix in progress yet. On Arm and POWER, a netdev review bot asked for this fix to be backported together with the Linux 9.8 race fix, because without it the crash might still be reachable there; no maintainer has confirmed that, and older stable kernels (5.10 to 6.6) have only this fix so far. 3,4,5,6,12,13,14,15 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
             "code": []
           },
           {
@@ -9015,7 +10040,7 @@
             "num": "1",
             "title": "Upgrade httpd",
             "hint": null,
-            "body": "To 2.4.71, or your distro's fixed package. Standalone mod_h2 has no fixed release; switch to the built-in module. 1,5 Latest safe versions checked 3 Dec Apache httpd → 2.4 2.4.71 Standalone mod_h2 gets no fix: use the module built into httpd. Distro packages carry fixes under their own version numbers.",
+            "body": "To 2.4.71, or your distro's fixed package. Standalone mod_h2 has no fixed release; switch to the built-in module. 1,5 Latest safe versions checked 11 Dec Apache httpd → 2.4 2.4.72 Standalone mod_h2 gets no fix: use the module built into httpd. Distro packages carry fixes under their own version numbers.",
             "code": []
           },
           {
@@ -9078,9 +10103,18 @@
             "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-164/",
             "title": "CSA Singapore AL-2026-164: \"reportedly\" exploited, no source named",
             "date": "19 Nov"
+          },
+          {
+            "url": "https://h2oodwink.com",
+            "title": "Researcher: 2.4.71 fixes CVE-2026-119618 but does not cover h2oodwink",
+            "date": "10 Dec"
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-11",
+            "text": "2.4.71 fixes this CVE, but not the separate h2oodwink bug, CVE-2026-137827. See Apache 2.4.72 for the newer fixes and conditions; update to 2.4.72 or a fixed distro package."
+          },
           {
             "date": "2026-11-24",
             "text": "Ubuntu 20.04's 2.4.41 is affected too; its fix comes only through Ubuntu Pro."
@@ -10084,148 +11118,6 @@
           }
         ],
         "url": "https://tldrcve.com/spring-2026-11-19/"
-      }
-    },
-    {
-      "slug": "vite-dev-server",
-      "name": "Vite dev server",
-      "meta": "Vite · CVE-2026-140097",
-      "line": "Only dev servers opened to the network.",
-      "verdict": "Patch now if…",
-      "scareLevel": 1.8,
-      "meterLabel": "Keep an eye on it",
-      "disclosed": "2026-11-10",
-      "url": "https://tldrcve.com/vite-dev-server/",
-      "detail": {
-        "slug": "vite-dev-server",
-        "kicker": "Vite · CVE-2026-140097",
-        "name": "Vite dev server",
-        "verdict": "Patch now if…",
-        "verdictHint": "Only dev servers opened to the network.",
-        "summary": "",
-        "meterLabel": "Keep an eye on it",
-        "meterHint": "Patch on schedule. Watch for news.",
-        "checklist": [
-          {
-            "yes": true,
-            "text": "✓ Works without logging in 1,2"
-          },
-          {
-            "yes": true,
-            "text": "✓ Public exploit code is out 1"
-          },
-          {
-            "yes": false,
-            "text": "No attacks seen yet 7"
-          },
-          {
-            "yes": false,
-            "text": "Not on CISA's exploited list 7"
-          }
-        ],
-        "affected": [
-          {
-            "num": "1",
-            "title": "Vite 4.0 or later without the fix",
-            "hint": null,
-            "body": "Affected: 4.0.0 through 6.4.5, 7.0.0 through 7.3.7, 8.0.0 through 8.1.6, 8.2.0 through 8.2.4 and 8.3.0 through 8.3.6, plus vite-plus before 1.5.1. Vite 8.4 isn't listed. On Vite 8 the faulty code is in the Rolldown bundler that Vite uses, and the fixed Vite releases pull in a fixed Rolldown. Check which Vite your project installs with npm ls vite . 1,2,9",
-            "code": []
-          },
-          {
-            "num": "2",
-            "title": "The dev server is exposed",
-            "hint": null,
-            "body": "Only the dev server is affected, and only when started with --host or with server.host set in the Vite config. Without them it listens on localhost only. Look for --host in your dev script and server.host in vite.config.* . 1,5",
-            "code": []
-          },
-          {
-            "num": "3",
-            "title": "An attacker can reach that port",
-            "hint": null,
-            "body": "No login is needed: one crafted HTTP request to the dev server can trigger it. With --host (or server.host set to true or '0.0.0.0' ) it listens on all addresses, \"including LAN and public addresses\", so anyone on the same network, or the internet if the port is open, can send that request. 1,2,5",
-            "code": []
-          }
-        ],
-        "actions": [
-          {
-            "num": "1",
-            "title": "Update Vite",
-            "hint": null,
-            "body": "First fixed: 8.3.7, 8.2.6, 8.1.7, 7.3.8 and 6.4.6; Vite 8.4 isn't listed as affected. Vite's advisory names 8.2.5, which is tagged on GitHub but isn't on npm; 8.2.6 has the same fix. 8.1.7 has the fix too, but Vite no longer supports 8.1 or older, so on Vite 4, 5 or an older 8.x line move to a supported one. vite-plus is fixed in 1.5.1. 1,3,4,6,10 Latest safe versions checked 3 Dec Vite → 8.4 8.4.1 8.3 8.3.8 8.2 8.2.6 7.3 7.3.8 6.4 6.4.6 Vite says all versions before these are no longer supported. Check with npm ls vite .",
-            "code": []
-          },
-          {
-            "num": "2",
-            "title": "Keep the dev server private",
-            "hint": null,
-            "body": "In our view, a dev server shouldn't face the network. If you need --host , for example in a container, we'd keep its port reachable only from your own machine, and stop the server when you're done. 1,5",
-            "code": []
-          }
-        ],
-        "sources": [
-          {
-            "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
-            "title": "Vite GHSA-p4f5: Critical, CVSS 4.0 9.1; only dev servers exposed with --host or server.host; PoC; fixed in 8.3.7, 8.2.5, 8.1.7, 7.3.8, 6.4.6, vite-plus 1.5.1",
-            "date": "10 Nov"
-          },
-          {
-            "url": "https://www.cve.org/CVERecord?id=CVE-2026-140097",
-            "title": "CVE record: CVE-2026-140097, network-exposed development server, file disclosure and code execution",
-            "date": "30 Nov"
-          },
-          {
-            "url": "https://github.com/vitejs/vite/releases/tag/v8.3.7",
-            "title": "Vite 8.3.7 release, 9 Nov 2026",
-            "date": "9 Nov"
-          },
-          {
-            "url": "https://registry.npmjs.org/vite",
-            "title": "npm registry: Vite releases; 8.2.6 published 9 Nov, no 8.2.5",
-            "date": null
-          },
-          {
-            "url": "https://vite.dev/config/server-options",
-            "title": "Vite docs: server.host defaults to localhost; --host or 0.0.0.0 listens on all addresses",
-            "date": null
-          },
-          {
-            "url": "https://vite.dev/releases",
-            "title": "Vite: supported versions; everything before 8.4, 8.3, 8.2, 7.3 and 6.4 is unsupported",
-            "date": null
-          },
-          {
-            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-            "title": "CISA KEV catalog: CVE-2026-140097 not listed; CVE-2025-31125 added 22 Jan 2026",
-            "date": null
-          },
-          {
-            "url": "https://github.com/vitejs/vite/security/advisories/GHSA-4r4m-qw57-chr8",
-            "title": "Vite GHSA-4r4m (CVE-2025-31125): only dev servers exposed with --host or server.host",
-            "date": null
-          },
-          {
-            "url": "https://docs.npmjs.com/cli/commands/npm-ls/",
-            "title": "npm docs: npm ls lists installed packages",
-            "date": null
-          },
-          {
-            "url": "https://github.com/vitejs/vite/blob/v8.2.6/packages/vite/CHANGELOG.md",
-            "title": "Vite 8.2.6 changelog: same Rolldown update as 8.2.5",
-            "date": null
-          },
-          {
-            "url": "https://x.com/cvedotnow/status/2127541281035317707",
-            "title": "cvedotnow on X: shares it as Critical 9.1, 30 Nov 2026",
-            "date": "30 Nov"
-          }
-        ],
-        "changes": [
-          {
-            "date": "2026-12-01",
-            "text": "Published."
-          }
-        ],
-        "url": "https://tldrcve.com/vite-dev-server/"
       }
     },
     {
@@ -11247,7 +12139,7 @@
             "num": "1",
             "title": "Update the kernel and reboot",
             "hint": null,
-            "body": "Fixed: Debian 13 in 6.12.113-1 (DSA-6568-1) and Debian 12's optional linux-6.12 kernel in 6.12.113-1~deb12u1; Ubuntu 26.04 in 7.0.0-42.42, 24.04 in 6.8.0-149.149 and 22.04's 6.8 HWE kernel in 6.8.0-149.149~22.04.1; RHEL 10.3 in 6.12.0-264.19.1.el10_3 and RHEL 10.2 EUS in 6.12.0-211.76.1.el10_2 (both 23 Nov), RHEL 9 in 5.14.0-741.24.1.el9_9 (19 Nov; 20 Nov in Red Hat's CVE data) and RHEL 9.8 EUS in 5.14.0-687.69.1.el9_8 (24 Nov). A few Ubuntu kernels for NVIDIA and Xilinx hardware are still pending (no date given). For a device with its own vendor kernel, Drivesec says to look for the vendor's advisory for CVE-2026-98232 or for fix commit 3d676e458fe0 in its source. 11,10,9,1,3 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.29.1.el9_9 RHEL 8 4.18.0-553.191.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
+            "body": "Fixed: Debian 13 in 6.12.113-1 (DSA-6568-1) and Debian 12's optional linux-6.12 kernel in 6.12.113-1~deb12u1; Ubuntu 26.04 in 7.0.0-42.42, 24.04 in 6.8.0-149.149 and 22.04's 6.8 HWE kernel in 6.8.0-149.149~22.04.1; RHEL 10.3 in 6.12.0-264.19.1.el10_3 and RHEL 10.2 EUS in 6.12.0-211.76.1.el10_2 (both 23 Nov), RHEL 9 in 5.14.0-741.24.1.el9_9 (19 Nov; 20 Nov in Red Hat's CVE data) and RHEL 9.8 EUS in 5.14.0-687.69.1.el9_8 (24 Nov). A few Ubuntu kernels for NVIDIA and Xilinx hardware are still pending (no date given). For a device with its own vendor kernel, Drivesec says to look for the vendor's advisory for CVE-2026-98232 or for fix commit 3d676e458fe0 in its source. 11,10,9,1,3 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
             "code": []
           },
           {
@@ -11880,7 +12772,7 @@
             "num": "1",
             "title": "Update the kernel as usual",
             "hint": null,
-            "body": "Debian 13 has the fix in 6.12.118-1 (DSA-6652-1). Debian 12, Ubuntu 20.04 to 26.10 and Ubuntu 18.04's 5.4 kernels ( linux-hwe-5.4 and the cloud and Raspberry Pi 5.4 kernels) are still listed as vulnerable, and Red Hat has deferred the fix for RHEL 9 and 10, so take it when your distro ships it. Red Hat, Ubuntu and Debian list no workaround. 4,5,6 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.29.1.el9_9 RHEL 8 4.18.0-553.191.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
+            "body": "Debian 13 has the fix in 6.12.118-1 (DSA-6652-1). Debian 12, Ubuntu 20.04 to 26.10 and Ubuntu 18.04's 5.4 kernels ( linux-hwe-5.4 and the cloud and Raspberry Pi 5.4 kernels) are still listed as vulnerable, and Red Hat has deferred the fix for RHEL 9 and 10, so take it when your distro ships it. Red Hat, Ubuntu and Debian list no workaround. 4,5,6 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
             "code": []
           },
           {
@@ -12377,12 +13269,12 @@
     {
       "slug": "apache-httpd",
       "name": "Apache httpd",
-      "meta": "1 bug · checked 3 Dec",
+      "meta": "2 bugs · checked 11 Dec",
       "nofix": true,
       "chips": [
         {
           "line": "2.4",
-          "version": "2.4.71"
+          "version": "2.4.72"
         }
       ],
       "url": "https://tldrcve.com/versions/apache-httpd/"
@@ -12852,7 +13744,7 @@
     {
       "slug": "linux-kernel",
       "name": "Linux kernel",
-      "meta": "6 bugs · checked 3 Dec",
+      "meta": "7 bugs · checked 3 Dec",
       "nofix": true,
       "chips": [
         {
@@ -12885,11 +13777,11 @@
         },
         {
           "line": "RHEL 9",
-          "version": "5.14.0-741.29.1.el9_9"
+          "version": "5.14.0-741.35.1.el9_9"
         },
         {
           "line": "RHEL 8",
-          "version": "4.18.0-553.191.1.el8_10"
+          "version": "4.18.0-553.197.1.el8_10"
         }
       ],
       "url": "https://tldrcve.com/versions/linux-kernel/"
@@ -13237,6 +14129,79 @@
         }
       ],
       "url": "https://tldrcve.com/versions/openvox/"
+    },
+    {
+      "slug": "orjson",
+      "name": "orjson",
+      "meta": "1 bug · checked 12 Dec",
+      "nofix": true,
+      "chips": [],
+      "url": "https://tldrcve.com/versions/orjson/"
+    },
+    {
+      "slug": "pan-os",
+      "name": "PAN-OS hotfixes",
+      "meta": "1 bug · checked 12 Dec",
+      "nofix": true,
+      "chips": [
+        {
+          "line": "12.2.4",
+          "version": "12.2.4-h5"
+        },
+        {
+          "line": "12.1.11",
+          "version": "12.1.11-h1"
+        },
+        {
+          "line": "12.1.10",
+          "version": "12.1.10-h7"
+        },
+        {
+          "line": "12.1.7",
+          "version": "12.1.7-h16"
+        },
+        {
+          "line": "12.1.4",
+          "version": "12.1.4-h16"
+        },
+        {
+          "line": "11.2.16",
+          "version": "11.2.16-h4"
+        },
+        {
+          "line": "11.2.10",
+          "version": "11.2.10-h20"
+        },
+        {
+          "line": "11.2.7",
+          "version": "11.2.7-h26"
+        },
+        {
+          "line": "11.1.16",
+          "version": "11.1.16-h9"
+        },
+        {
+          "line": "11.1.13",
+          "version": "11.1.13-h19"
+        },
+        {
+          "line": "11.1.10",
+          "version": "11.1.10-h39"
+        },
+        {
+          "line": "11.1.6",
+          "version": "11.1.6-h43"
+        },
+        {
+          "line": "10.2.18",
+          "version": "10.2.18-h16"
+        },
+        {
+          "line": "10.2.10",
+          "version": "10.2.10-h46"
+        }
+      ],
+      "url": "https://tldrcve.com/versions/pan-os/"
     },
     {
       "slug": "php",
@@ -13622,12 +14587,12 @@
     {
       "slug": "vite",
       "name": "Vite",
-      "meta": "1 bug · checked 3 Dec",
+      "meta": "1 bug · checked 12 Dec",
       "nofix": false,
       "chips": [
         {
           "line": "8.4",
-          "version": "8.4.1"
+          "version": "8.4.2"
         },
         {
           "line": "8.3",
