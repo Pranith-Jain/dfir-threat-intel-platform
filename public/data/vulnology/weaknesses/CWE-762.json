@@ -1,0 +1,60 @@
+{
+  "id": "CWE-762",
+  "name": "Mismatched Memory Management Routines",
+  "abstraction": "Variant",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 2,
+  "theoremCount": 62,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.MismatchedMemoryRelease",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-762",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-762.lean",
+  "definition": "CWE.MismatchedMemoryRelease",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["MemoryRelease.origin", "MemoryRelease.invokes", "MemoryRelease.paired"],
+      "theorems": [
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_actual_bound",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_stack_free_is_nonheap_call",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_static_free_is_nonheap_call",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_interior_free_is_same_heap_buffer_nonstart",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_new_free_is_actual_allocator_mismatch",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_known_bad_call_violates_complete_contract",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_stack_call_is_invalid_release",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_interior_call_is_invalid_release",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_mismatched_call_is_invalid_release",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_wrong_count_is_independent_invalid_release",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_wrong_count_is_not_nonheap",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_wrong_count_is_not_nonstart"
+      ]
+    },
+    {
+      "source": "technical_nuance",
+      "models": [
+        "MemoryRelease.Bound",
+        "MemoryRelease.contract",
+        "mismatchedMemoryRelease_with_same_contract_implies_invalidMemoryRelease",
+        "freeOfNonstart_with_same_contract_implies_invalidMemoryRelease"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_actual_bound",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_stack_free_is_nonheap_call",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_static_free_is_nonheap_call",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_interior_free_is_same_heap_buffer_nonstart",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_new_free_is_actual_allocator_mismatch",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_known_bad_call_violates_complete_contract",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_stack_call_is_invalid_release",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_interior_call_is_invalid_release",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_mismatched_call_is_invalid_release",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_wrong_count_is_independent_invalid_release",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_wrong_count_is_not_nonheap",
+        "VulnologyTests.Proofs.MemoryRelease.memory_release_wrong_count_is_not_nonstart"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

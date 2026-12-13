@@ -1,0 +1,64 @@
+{
+  "id": "CWE-285",
+  "name": "Improper Authorization",
+  "abstraction": "Class",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 4,
+  "theoremCount": 10,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.ImproperAuthorization",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-285",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-285.lean",
+  "definition": "CWE.ImproperAuthorization",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["Authorization.Applies"],
+      "theorems": [
+        "VulnologyTests.Proofs.AccessControl.public_resource",
+        "VulnologyTests.Rejections.AccessControl#public_resource_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "Authorization.CheckCorrect",
+        "improperAuthorization_iff_missing_or_incorrect",
+        "KeyLookup.bound_check_is_correct"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.AccessControl.missing_check",
+        "VulnologyTests.Proofs.AccessControl.incorrect_allow",
+        "VulnologyTests.Proofs.AccessControl.incorrect_deny",
+        "VulnologyTests.Proofs.AccessControl.authorization_overlap",
+        "VulnologyTests.Proofs.AccessControl.lookup_correct_check",
+        "VulnologyTests.Rejections.AccessControl#missing_closed_correct_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "CWE.Authorization.Observation.model",
+        "CWE.ServerAuthorization.read",
+        "CWE.ServerAuthorization.checked_classification"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.AuthorizationObservation.authorization_absent_observation",
+        "VulnologyTests.Proofs.AuthorizationObservation.authorization_performed_observation"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "CWE.PreviewAuthorization.inspect",
+        "CWE.Authorization.CheckRecord.evaluated_iff",
+        "CWE.Authorization.Rule.holds"
+      ],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

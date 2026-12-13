@@ -1,0 +1,177 @@
+{
+  "id": "CWE-459",
+  "name": "Incomplete Cleanup",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 9,
+  "theoremCount": 52,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.IncompleteCleanup",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-459",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-459.lean",
+  "definition": "CWE.IncompleteCleanup",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "SupportingResourceCleanup",
+        "IncompleteCleanup",
+        "IncompleteCleanupRuntime.acquire",
+        "IncompleteCleanupRuntime.use",
+        "IncompleteCleanupRuntime.endUse",
+        "IncompleteCleanupRuntime.observeLiteral"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_actual_use_and_host_end_with_omitted_erasure_is_459",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_literal_omission_requires_no_multistep_routine",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_literal_cleanup_does_not_require_sensitivity_or_multistep_evidence",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_allocation_without_actual_use_is_not_459",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_still_needed_resource_has_no_fabricated_cleanup_deadline",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_ordinary_permanent_resource_is_outside_literal_supporting_role",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_unused_as_defect",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_permanent_as_supporting",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_use_as_cleanup_boundary"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "IncompleteCleanupOperations.erase",
+        "IncompleteCleanupOperations.read",
+        "IncompleteCleanupOperations.release",
+        "IncompleteCleanupRuntime.primitive",
+        "IncompleteCleanupRuntime.erased",
+        "IncompleteCleanupRuntime.completed"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_safe_implementation_genuinely_reads_overwrites_and_releases",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_completed_actual_cleanup_excludes_literal_defect",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_partial_overwrite_keeps_prior_cells_and_stops_before_release",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_release_before_clear_preserves_actual_residue_and_first_error",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_partial_erasure_and_omitted_release_are_distinct_literal_defects",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_positively_known_cleanup_failures_preserve_literal_defects",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_equal_final_zero_bytes_do_not_replace_actual_required_erasure",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_completed_as_defect",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_partial_overwrite_as_completed",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_same_value_bytes_as_erasure"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "IncompleteCleanupRuntime.ActualRun",
+        "IncompleteCleanupRuntime.replay",
+        "IncompleteCleanupRuntime.capture",
+        "IncompleteCleanupRuntime.observeLiteral",
+        "IncompleteCleanupRuntime.observeMultistep",
+        "IncompleteCleanupRuntime.summary"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_address_reuse_uses_newest_backing_without_changing_historical_fact",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_later_host_metadata_does_not_reinterpret_original_obligation",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_unknown_body_is_retained_in_runtime_and_inspection_diagnostics",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_ordered_audit_and_preexisting_inspection_errors_are_retained",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_first_error_blocks_later_host_effects_and_audit_replacement",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_unknown_or_ambiguous_host_metadata_never_allocates_a_fabricated_resource",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_unsupported_source_is_an_explicit_error_with_full_stopped_suffix",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_unknown_body_as_known",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_first_error_as_success",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_repair_revokes_historical_defect",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_changed_host_revokes_original_obligation"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": [
+        "MultistepSupportingCleanup",
+        "IncompleteMultistepCleanup",
+        "IncompleteCleanupRuntime.CleanupStage",
+        "IncompleteCleanupRuntime.releasedBeforeErasureFailure",
+        "IncompleteCleanupRuntime.observeMultistep"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_omission_in_actual_two_stage_process_retains_original_sensitive_cell",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_actual_release_makes_required_same_lifetime_erasure_impossible",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_no_executed_cleanup_stage_does_not_establish_the_relationship_refinement",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_unknown_sensitive_data_or_process_is_an_explicit_refinement_error",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_ambiguous_sensitivity_remains_an_error_even_if_values_agree",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_no_stage_as_multistep",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_unknown_process_as_known",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_unknown_sensitivity_as_known"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": [
+        "IncompleteCleanupRuntime.usedResourceCells",
+        "IncompleteCleanupRuntime.erasedPrefix",
+        "IncompleteCleanupRuntime.observeMultistep"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_using_one_public_field_still_requires_removing_other_sensitive_resource_data",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_overwriting_the_same_numeric_word_removes_original_information",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_same_value_overwrite_as_residue",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_unread_sensitive_cell_as_safe"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": [
+        "IncompleteCleanupRuntime.runBody",
+        "IncompleteCleanupRuntime.observeLiteral",
+        "completed_cleanup_excludes_459",
+        "unknown_cleanup_excludes_459"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_handler_error_does_not_invent_missing_already_completed_cleanup",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_successful_return_retains_stopped_suffix_without_inventing_its_errors"
+      ]
+    },
+    {
+      "source": "relationships",
+      "models": [
+        "multistep_cleanup_implies_literal_under_alignment",
+        "SupportingResourceCleanup",
+        "MultistepSupportingCleanup"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_release_before_clear_preserves_actual_residue_and_first_error",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_partial_erasure_and_omitted_release_are_distinct_literal_defects",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_completed_actual_cleanup_excludes_literal_defect"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "IncompleteCleanupRuntime.afterLastUse",
+        "IncompleteCleanupRuntime.actualErasurePrefix",
+        "IncompleteCleanupRuntime.latestResourceUse",
+        "IncompleteCleanupRuntime.Information"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_completed_erasure_survives_retry_without_revoking_prior_incomplete_release",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_another_pointer_erasure_never_satisfies_this_resource_obligation",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_actual_new_use_requires_fresh_cleanup_without_resurrecting_old_same_value_epoch",
+        "VulnologyTests.Proofs.IncompleteCleanupExamples.incomplete_cleanup_first_error_blocks_even_a_later_cleanup_retry",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_retry_completion_as_defect",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_cross_pointer_erasure_as_completion",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_old_same_value_epoch_as_current",
+        "VulnologyTests.Rejections.IncompleteCleanupExamples#incomplete_cleanup_old_erasure_as_fresh_use_completion"
+      ]
+    },
+    {
+      "source": "mapping_notes",
+      "models": [
+        "IncompleteCleanupRuntime.Code",
+        "IncompleteCleanupRuntime.Input",
+        "IncompleteCleanupRuntime.Operation",
+        "IncompleteCleanupOperations.Erasure"
+      ],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

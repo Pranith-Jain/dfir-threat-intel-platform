@@ -1,0 +1,56 @@
+{
+  "id": "CWE-828",
+  "name": "Signal Handler with Functionality that is not Asynchronous-Safe",
+  "abstraction": "Variant",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 9,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.SignalHandlerAsyncUnsafe",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-828",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-828.lean",
+  "definition": "CWE.SignalHandlerAsyncUnsafe",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "SignalHandlerCode.AsyncUnsafeAt",
+        "SignalHandlerCode.nonReentrantSequence",
+        "SignalHandlerCode.interruptionUnsafe",
+        "non_reentrant_handler_call_implies_async_unsafe"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_call_is_async_unsafe",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_non_reentrant_sequence",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_non_atomic_shared",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_safely_interruptible",
+        "VulnologyTests.Rejections.SignalHandlerCodeExamples#signal_code_safe_interruption_is_unsafe_overclaim"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": ["SignalHandlerCode.contains", "SignalHandlerCode.interruptionUnsafe"],
+      "theorems": [
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_non_call_is_not_479",
+        "VulnologyTests.Rejections.SignalHandlerCodeExamples#signal_code_non_call_is_call_overclaim",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_non_atomic_shared"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": [
+        "SignalHandlerCode.AsyncUnsafeAt",
+        "SignalHandlerCode.requiresAtMostOnce",
+        "SignalHandlerCode.canRepeat"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_repeat_intended_once",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_repeat_prevented"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

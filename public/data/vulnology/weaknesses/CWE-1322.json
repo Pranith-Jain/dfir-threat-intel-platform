@@ -1,0 +1,79 @@
+{
+  "id": "CWE-1322",
+  "name": "Use of Blocking Code in Single-threaded, Non-blocking Context",
+  "abstraction": "Base",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 24,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.BlockingCodeInNonblockingContext",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-1322",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-1322.lean",
+  "definition": "CWE.BlockingCodeInNonblockingContext",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "NonblockingContext.usesNonblockingModel",
+        "NonblockingContext.reliesOnSingleThread",
+        "NonblockingContext.containsCode",
+        "NonblockingContext.invokedOnLoop",
+        "NonblockingContext.canBlock"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_reference_has_feasible_blocking_capability",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_successful_serial_observation_does_not_disprove_capability",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_empty_observation_does_not_disprove_capability",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_external_owner_is_not_a_second_event_loop_thread",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_worker_label_alone_cannot_hide_actual_inline_capability",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_single_actor_trace_does_not_establish_single_thread_design",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_nonblocking_design_is_independent",
+        "VulnologyTests.Rejections.BlockingContextExamples#blocking_context_reject_atomic_cannot_borrow_blocking_witness"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "BlockingContext.invoked",
+        "BlockingContext.blocks",
+        "SynchronizationRuntime.move",
+        "SynchronizationRuntime.step"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_real_block_is_a_new_original_operation",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_empty_observation_does_not_disprove_capability",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_disabled_syntactic_lock_is_not_a_real_invocation",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_old_blocked_record_cannot_be_reattributed",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_legacy_empty_schedule_preserves_failure_without_new_invocation",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_raw_invalid_actor_retains_exact_partial_state_and_error"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "BlockingContext.worker_offload_excludes_1322",
+        "BlockingContext.atomic_all_states_and_schedules_safe",
+        "BlockingContext.missing_all_states_and_schedules_safe",
+        "BlockingContext.observeDesign"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_successful_serial_observation_does_not_disprove_capability",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_empty_observation_does_not_disprove_capability",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_worker_offload_keeps_actual_blocking_code",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_worker_label_alone_cannot_hide_actual_inline_capability",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_atomic_actual_effect_does_not_block_under_contention",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_atomic_safe_for_all_initial_states_and_schedules",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_no_lock_program_safe_for_1322_all_initial_states",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_missing_design_is_logged",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_missing_thread_model_is_logged",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_missing_progress_model_is_logged",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_missing_loop_actor_is_logged",
+        "VulnologyTests.Proofs.BlockingContextExamples.blocking_context_missing_placement_is_logged"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

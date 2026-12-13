@@ -1,0 +1,116 @@
+{
+  "id": "CWE-364",
+  "name": "Signal Handler Race Condition",
+  "abstraction": "Base",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 5,
+  "theoremCount": 43,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.SignalHandlerRace",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-364",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-364.lean",
+  "definition": "CWE.SignalHandlerRace",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "SignalExecution",
+        "SignalHandlerRace",
+        "SignalTimingRace",
+        "SignalReturnRace",
+        "SignalCardinalityRace"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_timing_establishes_364",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_nonlocal_establishes_364",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_sequential_once_establishes_364",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_safe_multiple_signal_association",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_nonreentrant_static_call_does_not_prove_dynamic_race",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_async_unsafe_static_code_does_not_prove_dynamic_race",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_observation_without_signal_does_not_exclude_capability",
+        "VulnologyTests.Rejections.SignalRaceExamples#signal_race_static_479_is_dynamic_race_overclaim",
+        "VulnologyTests.Rejections.SignalRaceExamples#signal_race_static_828_is_dynamic_race_overclaim",
+        "VulnologyTests.Rejections.SignalRaceExamples#signal_race_safe_831_is_dynamic_race_overclaim"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": [
+        "SignalTimingContract.sensitiveWork",
+        "SignalTimingContract.access",
+        "SignalTimingContract.permitted",
+        "SignalExecution.suspended"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_regular_interrupted_observation",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_temporary_inconsistency_precedes_signal",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_handler_interrupted_by_other_handler",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_same_handler_two_signals_reenter",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_guard_rejects_before_second_entry",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_guard_rejects_before_observation",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_masking_blocks_delivery_without_entry",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_atomic_access_is_real_and_permitted",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_unrelated_resource_cannot_borrow_window",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_unrelated_handler_cannot_borrow_action",
+        "VulnologyTests.Rejections.SignalRaceExamples#signal_race_masked_request_is_actual_entry_overclaim",
+        "VulnologyTests.Rejections.SignalRaceExamples#signal_race_guard_refusal_is_actual_observation_overclaim"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": ["SignalReturnContract.required", "SignalReturnContract.allowed", "SignalReturnContract.transfers"],
+      "theorems": [
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_actual_nonlocal_transfer_violates_return",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_nonlocal_error_retains_actual_destination",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_approved_nonlocal_transfer_is_not_return_race",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_nonlocal_establishes_364",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_refused_jump_is_not_actual_transfer",
+        "VulnologyTests.Rejections.SignalRaceExamples#signal_race_refused_jump_is_transfer_overclaim"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": [
+        "SignalCardinalitySubject",
+        "SignalCountedOccurrence",
+        "SignalCardinalityContract.requiresAtMostOnce",
+        "TransitionSystem.History.Valid",
+        "TransitionSystem.History.to_runs"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_sequential_single_signal_entry_once",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_nested_effect_only_cardinality",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_nested_effect_error_preserves_both_effects",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_cardinality_subjects_are_distinct",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_sequential_once_establishes_364",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_repeated_idempotent_effect_has_no_once_requirement",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_foreign_epoch_does_not_consume_current_budget",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_independent_paths_do_not_form_one_history",
+        "VulnologyTests.Rejections.SignalRaceExamples#signal_race_entry_count_borrows_unexecuted_effect_overclaim",
+        "VulnologyTests.Rejections.SignalRaceExamples#signal_race_independent_paths_are_one_history_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "SignalRaceRuntime.step",
+        "SignalRaceRuntime.perform",
+        "SignalRaceRuntime.performed",
+        "RaceExecution.Output"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_unknown_signal_retains_error_and_suffix",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_wrong_activation_does_not_execute_code",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_late_failure_retains_actual_effect_and_history",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_unregistered_signal_is_audited",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_all_prior_trace_preserved",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_every_halted_step_retains_actual_state",
+        "VulnologyTests.Rejections.SignalRaceExamples#signal_race_late_error_erases_actual_effect_overclaim"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

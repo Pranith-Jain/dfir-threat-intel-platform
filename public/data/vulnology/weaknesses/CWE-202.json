@@ -1,0 +1,86 @@
+{
+  "id": "CWE-202",
+  "name": "Exposure of Sensitive Information Through Data Queries",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 5,
+  "theoremCount": 26,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.SensitiveInformationThroughDataQueries",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-202",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-202.lean",
+  "definition": "CWE.SensitiveInformationThroughDataQueries",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "QueryInference",
+        "SensitiveInformationThroughDataQueries",
+        "QueryInformationRuntime.inferData",
+        "QueryInformationRuntime.inferenceModel",
+        "QueryInformationRuntime.learned_requires_actual_prior_and_posterior",
+        "QueryInformationRuntime.uncertainty_requires_nonempty_prior"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_unique_approved_query_gains_sensitive_knowledge",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_genuine_multistage_differencing_infers_same_target",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_targeted_count_infers_membership_without_identity_in_answer",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_unique_query_does_not_return_target_identity",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_one_aggregate_reduces_worlds_without_learning_target",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_either_differencing_query_alone_leaves_target_uncertain",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_not_every_output_difference_is_statistical_inference",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_nonstatistical_search_cannot_fill_posterior",
+        "VulnologyTests.Rejections.QueryInformationExamples#query_information_search_difference_as_statistical_inference_overclaim",
+        "VulnologyTests.Rejections.QueryInformationExamples#query_information_fewer_worlds_as_known_target_overclaim",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_learned_history_snapshot_survives_later_queries",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_previously_learned_sensitive_fact_remains_202"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "QueryInformationRuntime.background",
+        "QueryInformationRuntime.targetFact",
+        "QueryInformationRuntime.inferData"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_prior_candidate_evidence_is_explicit_and_unique",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_background_is_computed_and_source_cannot_self_declare_it",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_false_or_incomplete_observations_are_rejected",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_already_known_prior_cannot_manufacture_information_gain",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_no_actual_read_never_creates_statistical_knowledge",
+        "VulnologyTests.Rejections.QueryInformationExamples#query_information_unknown_candidates_fallback_overclaim",
+        "VulnologyTests.Rejections.QueryInformationExamples#query_information_incomplete_statistic_as_complete_overclaim",
+        "VulnologyTests.Rejections.QueryInformationExamples#query_information_source_background_self_report_overclaim"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": ["QueryInformationRuntime.query", "QueryInformationRuntime.safe", "QueryInformationRuntime.statistic"],
+      "theorems": [
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_explicitly_forbidden_query_is_authorization_failure_not_202",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_safe_statistics_remain_real_useful_public_aggregates",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_safe_statistics_do_not_infer_confidential_fact",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_unknown_and_duplicate_policies_never_default_to_permission"
+      ]
+    },
+    {
+      "source": "relationships",
+      "models": ["QueryInformationRuntime.inferredMetadataModel", "SensitiveInformationThroughMetadata"],
+      "theorems": [
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_explicit_alignment_of_inference_and_protected_metadata"
+      ]
+    },
+    {
+      "source": "mapping_notes",
+      "models": ["QueryInference", "QueryInformationRuntime.World"],
+      "theorems": [
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_all_configured_query_forms_have_real_phase_behavior"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

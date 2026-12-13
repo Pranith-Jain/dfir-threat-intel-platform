@@ -1,0 +1,51 @@
+{
+  "id": "CWE-324",
+  "name": "Use of a Key Past its Expiration Date",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 8,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.UseOfKeyPastExpiration",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-324",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-324.lean",
+  "definition": "CWE.UseOfKeyPastExpiration",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "CWE.CredentialUse.Used",
+        "CWE.CredentialExpirationInput.ExpirationContext.Expired",
+        "CWE.ExpiredKeyUse.Observation.violated_iff"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.ExpiredKeyUse.expired_key_past",
+        "VulnologyTests.Proofs.ExpiredKeyUse.expired_key_inclusive_equality",
+        "VulnologyTests.Proofs.ExpiredKeyUse.expired_key_exclusive_equality",
+        "VulnologyTests.Proofs.ExpiredKeyUse.expired_key_never",
+        "VulnologyTests.Proofs.ExpiredKeyUse.expired_key_unused",
+        "VulnologyTests.Proofs.ExpiredKeyUse.expired_key_password",
+        "VulnologyTests.Proofs.ExpiredKeyUse.expired_key_rotation"
+      ]
+    },
+    {
+      "source": "relationships",
+      "models": ["CWE.expiredKeyUse_implies_operationAfterRelease"],
+      "theorems": ["VulnologyTests.Proofs.ExpiredKeyUse.expired_key_parent"]
+    },
+    {
+      "source": "description",
+      "models": [
+        "Ed25519VerifySource.Report.keyBinding",
+        "CWE.ExpiredKeySource.inspect",
+        "CWE.ExpiredKeySource.positive_iff",
+        "CWE.ExpiredKeySource.negative_iff"
+      ],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

@@ -1,0 +1,70 @@
+{
+  "id": "CWE-212",
+  "name": "Improper Removal of Sensitive Information Before Storage or Transfer",
+  "abstraction": "Base",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 4,
+  "theoremCount": 14,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.ImproperRemovalBeforeStorageOrTransfer",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-212",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-212.lean",
+  "definition": "CWE.ImproperRemovalBeforeStorageOrTransfer",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "InformationRemoval",
+        "ImproperRemovalBeforeStorageOrTransfer",
+        "InformationTransferRuntime.verifiedCapture",
+        "InformationTransferRuntime.removalModel",
+        "InformationTransferRuntime.available"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_actual_unremoved_active_resource_is_212",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_prepared_sensitive_resource_without_sharing_is_not_212_or_213",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_claimed_clean_flag_cannot_remove_actual_secret",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_active_storage_and_sharing_can_still_have_improper_removal",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_stored_sensitive_content_without_target_access_is_not_available"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": [
+        "InformationTransferRuntime.prepare",
+        "InformationTransferRuntime.part",
+        "InformationTransferRuntime.cleanup",
+        "InformationTransferRuntime.contentModel"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_cleaning_body_only_leaves_actual_sensitive_metadata",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_format_branch_must_clean_json_as_well_as_html",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_source_rewritten_policy_cannot_change_original_host_sensitivity",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_unknown_metadata_sensitivity_keeps_actual_original_capture",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_partial_public_prefix_retains_sensitive_snapshot_without_disclosure",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_partial_secret_prefix_is_already_available_before_writer_failure"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": ["InformationRemoval", "InformationTransferRuntime.Lifecycle", "InformationTransferRuntime.prepare"],
+      "theorems": [
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_released_for_reuse_is_an_explicit_separate_lifecycle",
+        "VulnologyTests.Rejections.InformationTransferExamples#information_transfer_released_resource_is_active_share_overclaim",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_format_branch_must_clean_json_as_well_as_html"
+      ]
+    },
+    {
+      "source": "mapping_notes",
+      "models": ["ImproperRemovalBeforeStorageOrTransfer"],
+      "theorems": [
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_active_storage_and_sharing_can_still_have_improper_removal",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_actual_storage_and_page_sharing_are_not_transmission"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

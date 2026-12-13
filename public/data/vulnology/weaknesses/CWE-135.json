@@ -1,0 +1,60 @@
+{
+  "id": "CWE-135",
+  "name": "Incorrect Calculation of Multi-Byte String Length",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 12,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.IncorrectMultibyteStringLength",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-135",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-135.lean",
+  "definition": "CWE.IncorrectMultibyteStringLength",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "CWE.StringLengthCalculation",
+        "CWE.UnicodeStringLength.UnitOfLength.measure",
+        "CWE.UnicodeStringLength.Observation.violated_iff"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.MultibyteStringLength.string_length_utf8_as_scalars",
+        "VulnologyTests.Proofs.MultibyteStringLength.string_length_utf16_as_bytes",
+        "VulnologyTests.Proofs.MultibyteStringLength.string_length_scalars_as_utf16",
+        "VulnologyTests.Proofs.MultibyteStringLength.string_length_ascii",
+        "VulnologyTests.Proofs.MultibyteStringLength.string_length_unicode_scalar",
+        "VulnologyTests.Proofs.MultibyteStringLength.string_length_utf16_pair",
+        "VulnologyTests.Proofs.MultibyteStringLength.string_length_no_normalization",
+        "VulnologyTests.Proofs.MultibyteStringLength.string_length_unicode_utf8"
+      ]
+    },
+    {
+      "source": "relationships",
+      "models": [
+        "CWE.incorrectStringLength_implies_incorrectCalculation",
+        "CWE.StringLengthSource.assessed_parent_iff"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.MultibyteStringLength.string_length_unused_parent",
+        "VulnologyTests.Proofs.MultibyteStringLength.string_length_used_parent",
+        "VulnologyTests.Proofs.StringLengthConsumption.string_length_assessed_parent"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "CWE.StringLengthSource.Report.read",
+        "CWE.StringLengthSource.inspect",
+        "CWE.StringLengthSource.positive_iff",
+        "CWE.StringLengthSource.negative_iff",
+        "CWE.StringLengthSource.assessed_negative_iff"
+      ],
+      "theorems": ["VulnologyTests.Proofs.StringLengthConsumption.string_length_assessed_negative"]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

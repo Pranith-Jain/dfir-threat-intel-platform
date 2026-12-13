@@ -1,0 +1,113 @@
+{
+  "id": "CWE-841",
+  "name": "Improper Enforcement of Behavioral Workflow",
+  "abstraction": "Class",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 7,
+  "theoremCount": 29,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.ImproperWorkflowEnforcement",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-841",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-841.lean",
+  "definition": "CWE.ImproperWorkflowEnforcement",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "ActorWorkflow",
+        "ImproperWorkflowEnforcement",
+        "WorkflowSatisfied",
+        "ActorWorkflowRuntime.model",
+        "ActorWorkflowRuntime.step",
+        "ActorWorkflowRuntime.inspect"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_faithful_gate_excludes_841",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_wrong_sequence_is_841",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_omission_is_841",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_forbidden_interruption_is_841",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_late_behavior_is_841",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_legal_input_releases_actual_right",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_complete_sequence_is_independently_approved",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_unfinished_prefix_has_no_omission",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_prefix_at_deadline_is_not_omission",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_omission_due_at_real_release",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_interruption_violates_before_commit",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_approved_pause_is_recoverable"
+      ]
+    },
+    {
+      "source": "technical_nuance",
+      "models": ["ActorWorkflow.sequenceSatisfied", "ActorWorkflowRuntime.sequenceCheck"],
+      "theorems": [
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_wrong_sequence_is_841",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_complete_sequence_is_independently_approved",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_rejected_invalid_actions_have_no_effect"
+      ]
+    },
+    {
+      "source": "technical_nuance",
+      "models": [
+        "ActorWorkflow.completionDue",
+        "ActorWorkflow.requiredPerformed",
+        "ActorWorkflowRuntime.completionCheck"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_omission_is_841",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_omission_due_at_real_release",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_unfinished_prefix_has_no_omission",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_prefix_at_deadline_is_not_omission",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_approved_cancel_is_terminal_without_release",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_expiration_removes_continuation_rights"
+      ]
+    },
+    {
+      "source": "technical_nuance",
+      "models": [
+        "ActorWorkflow.interruptionSatisfied",
+        "ActorWorkflowRuntime.interruptionCheck",
+        "ActorWorkflowRuntime.candidate"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_forbidden_interruption_is_841",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_interruption_violates_before_commit",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_approved_pause_is_recoverable",
+        "VulnologyTests.Rejections.ActorWorkflowExamples#actor_workflow_forbidden_pause_safety_overclaim"
+      ]
+    },
+    {
+      "source": "technical_nuance",
+      "models": [
+        "ActorWorkflow.timeframeSatisfied",
+        "ActorWorkflowRuntime.timeframeCheck",
+        "ActorWorkflowRuntime.step_clock_monotone"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_late_behavior_is_841",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_late_admission_is_actual_not_a_report",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_deadline_is_inclusive_and_clock_is_actual",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_every_transition_has_monotone_clock",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_expiration_removes_continuation_rights"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": ["ActorWorkflow", "ActorWorkflowRuntime.model"],
+      "theorems": [
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_legal_input_releases_actual_right",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_foreign_actor_or_session_cannot_complete_another_workflow",
+        "VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_false_denial_alone_is_not_841",
+        "VulnologyTests.Rejections.ActorWorkflowExamples#actor_workflow_false_denial_weakness_overclaim"
+      ]
+    },
+    {
+      "source": "mapping_notes",
+      "models": ["ActorWorkflow", "ImproperWorkflowEnforcement"],
+      "theorems": ["VulnologyTests.Proofs.ActorWorkflowExamples.actor_workflow_faithful_gate_excludes_841"]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

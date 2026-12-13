@@ -1,0 +1,49 @@
+{
+  "id": "CWE-666",
+  "name": "Operation on Resource in Wrong Phase of Lifetime",
+  "abstraction": "Class",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 9,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.OperationInWrongPhase",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-666",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-666.lean",
+  "definition": "CWE.OperationInWrongPhase",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["CWE.ResourcePhasePolicy", "CWE.OperationInWrongPhase"],
+      "theorems": [
+        "VulnologyTests.Proofs.ResourcePhaseExamples.resource_phase_configure",
+        "VulnologyTests.Proofs.ResourcePhaseExamples.resource_phase_read",
+        "VulnologyTests.Proofs.ResourcePhaseExamples.resource_phase_no_operation",
+        "VulnologyTests.Proofs.ResourcePhaseExamples.resource_phase_other_generation",
+        "VulnologyTests.Rejections.ResourcePhaseExamples#resource_phase_reject_read_as_configure",
+        "VulnologyTests.Rejections.ResourcePhaseExamples#resource_phase_reject_unexecuted"
+      ]
+    },
+    {
+      "source": "relationships",
+      "models": [
+        "CWE.ResourcePhasePolicy.resourceControl_iff_reachable_wrongPhase",
+        "CWE.operationAfterRelease_iff_wrongInvalidationPhase",
+        "CWE.prematureRelease_iff_wrongReleasePhase"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.ResourcePhaseExamples.resource_phase_reachable",
+        "VulnologyTests.Proofs.ResourcePhaseExamples.resource_phase_revoked_use",
+        "VulnologyTests.Proofs.ResourcePhaseExamples.resource_phase_no_later_use"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["CWE.PoolReleaseSource.positive_phase_iff", "CWE.PoolReleaseSource.negative_phase_iff"],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "CWE-612",
+  "name": "Improper Authorization of Index Containing Sensitive Information",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 5,
+  "theoremCount": 16,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.ImproperAuthorizationOfSensitiveIndex",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-612",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-612.lean",
+  "definition": "CWE.ImproperAuthorizationOfSensitiveIndex",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "SensitiveSearchIndex",
+        "ImproperAuthorizationOfSensitiveIndex",
+        "QueryInformationRuntime.build",
+        "QueryInformationRuntime.actualAnswer",
+        "QueryInformationRuntime.indexModel"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_actual_index_exposes_surrounding_sensitive_text",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_directly_protected_does_not_imply_index_protected",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_private_search_and_metadata_have_independent_policies",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_corrupted_index_is_an_error_and_never_a_fallback_search",
+        "VulnologyTests.Rejections.QueryInformationExamples#query_information_direct_protection_as_index_protection_overclaim",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_searches_only_consume_matching_document_acl"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "QueryInformationRuntime.original",
+        "QueryInformationRuntime.query",
+        "QueryInformationRuntime.write",
+        "QueryInformationRuntime.verifiedObservation"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_safe_index_and_metadata_enforce_original_acl",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_all_missing_or_ambiguous_derived_policies_are_errors",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_unknown_and_duplicate_policies_never_default_to_permission",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_partial_public_prefix_preserves_pending_without_sensitive_access",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_partial_snippet_can_already_expose_surrounding_secret"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": ["SensitiveSearchIndex", "QueryInference"],
+      "theorems": [
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_nonstatistical_search_cannot_fill_posterior",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_not_every_output_difference_is_statistical_inference"
+      ]
+    },
+    {
+      "source": "relationships",
+      "models": ["SensitiveSearchIndex", "DerivedInformation"],
+      "theorems": [
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_actual_index_exposes_surrounding_sensitive_text",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_actual_metadata_derivation_exposes_original_sensitive_fact"
+      ]
+    },
+    {
+      "source": "mapping_notes",
+      "models": ["QueryInformationRuntime.capture", "QueryInformationRuntime.actualAnswer"],
+      "theorems": [
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_all_configured_query_forms_have_real_phase_behavior",
+        "VulnologyTests.Proofs.QueryInformationExamples.query_information_invalid_expressions_and_ambiguous_originals_are_explicit_errors"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

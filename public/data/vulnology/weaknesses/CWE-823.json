@@ -1,0 +1,76 @@
+{
+  "id": "CWE-823",
+  "name": "Use of Out-of-range Pointer Offset",
+  "abstraction": "Base",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 19,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.OutOfRangePointerOffset",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-823",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-823.lean",
+  "definition": "CWE.OutOfRangePointerOffset",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "CWE.PointerOffset",
+        "CWE.BufferPositionRange.Permitted",
+        "CWE.permittedPointerOffsets_exclude_823",
+        "CWE.PointerExpressionProtocol.offsetModel",
+        "CWE.PointerExpressionProtocol.checked_no_823",
+        "CWE.PointerExpressionProtocol.repaired_no_823",
+        "CWE.PointerArithmeticSource.inspect",
+        "CWE.PointerArithmeticSource.Evidence.violated_iff",
+        "CWE.PointerArithmeticSource.positive_assessment_iff",
+        "CWE.PointerArithmeticSource.negative_assessment_iff",
+        "CWE.PointerArithmeticSource.assessment_preserves_exact_error",
+        "CWE.PointerArithmeticSource.every_assessment_retains_history"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_before_start",
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_beyond_end",
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_wrong_offset_does_not_invent_a_native_result",
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_one_past_is_permitted",
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_zero_offset_is_permitted",
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_enclosing_allocation_does_not_replace_intended_range",
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_same_position_can_be_approved_end_or_forbidden_access",
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_scaling_defect_can_stay_in_range",
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_offset_defect_need_not_be_a_scaling_defect",
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_rejected_arithmetic_is_not_a_witness",
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_invalid_base_is_rejected",
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_constant_is_not_arithmetic"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": [
+        "CWE.OutOfRangePointerOffset",
+        "CWE.PointerOffset.target",
+        "CWE.PointerOffsetExamples.scaling_defect_can_stay_in_range",
+        "CWE.PointerOffsetExamples.offset_defect_need_not_be_a_scaling_defect",
+        "CWE.PointerOffsetExamples.formation_does_not_manufacture_access"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_scaling_defect_can_stay_in_range",
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_offset_defect_need_not_be_a_scaling_defect",
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_formation_does_not_manufacture_access"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": [
+        "CWE.outOfRangeOffset_with_access_implies_improperBounds",
+        "CWE.PointerOffsetExamples.formation_does_not_manufacture_access"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.PointerOffsetExamples.pointer_offset_formation_does_not_manufacture_access",
+        "VulnologyTests.Rejections.PointerOffsetExamples#pointer_offset_reject_formation_as_access"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

@@ -1,0 +1,1 @@
+../../../worker/lib/vulnology-manifest.ts

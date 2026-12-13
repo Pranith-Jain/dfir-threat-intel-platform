@@ -1,0 +1,48 @@
+{
+  "id": "CWE-30",
+  "name": "Path Traversal: '\\dir\\..\\filename'",
+  "abstraction": "Variant",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 2,
+  "theoremCount": 10,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.DirectoryParentBackslashTraversal",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-30",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-30.lean",
+  "definition": "CWE.DirectoryParentBackslashTraversal",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "DirectoryParentInput.approvedName",
+        "DirectoryParentInput.normalBinding",
+        "ParentPathSyntax.NormalName",
+        "ParentPathSyntax.Occurrence.DirectoryBefore",
+        "ParentPathInput.sourceBinding"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.DirectoryParentPaths.directory_parent_backslash",
+        "VulnologyTests.Proofs.DirectoryParentPaths.directory_parent_unsupported_delimiter",
+        "VulnologyTests.Proofs.DirectoryParentPaths.directory_parent_empty_not_name",
+        "VulnologyTests.Proofs.DirectoryParentPaths.directory_parent_parent_not_name",
+        "VulnologyTests.Proofs.DirectoryParentPaths.directory_parent_separator_not_name",
+        "VulnologyTests.Proofs.DirectoryParentPaths.directory_parent_unix_literal_backslash",
+        "VulnologyTests.Proofs.DirectoryParentPaths.directory_parent_windows_delimiter_backslash",
+        "VulnologyTests.Proofs.DirectoryParentPaths.directory_parent_guarded_all"
+      ]
+    },
+    {
+      "source": "technical_nuance",
+      "models": ["DirectoryParentInput.Traversal", "ParentPathInput.applied"],
+      "theorems": [
+        "VulnologyTests.Proofs.DirectoryParentPaths.directory_parent_start_only_backslash",
+        "VulnologyTests.Rejections.DirectoryParentPaths#directory_parent_start_only_safe_overclaim",
+        "VulnologyTests.Proofs.DirectoryParentPaths.directory_parent_guarded_all"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

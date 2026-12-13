@@ -1,0 +1,64 @@
+{
+  "id": "CWE-113",
+  "name": "Improper Neutralization of CRLF Sequences in HTTP Headers",
+  "abstraction": "Variant",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 17,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.ImproperHTTPHeaderNeutralization",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-113",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-113.lean",
+  "definition": "CWE.ImproperHTTPHeaderNeutralization",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "HTTPHeaderNeutralization.fromAgent",
+        "HTTPHeaderNeutralization.includedInHeaders",
+        "HTTPHeaderNeutralization.headerUses",
+        "HTTPHeaderDirection",
+        "SpecialElementUse.ResidualAt"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_http_request_header",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_http_response_header",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_http_agent_without_header",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_lf_not_http",
+        "VulnologyTests.Rejections.LineHeaderLogExamples#line_output_display_is_header_overclaim",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_cannot_borrow_source_or_event"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": [
+        "HTTPHeaderNeutralization.headerUses",
+        "LineHeaderLogProtocol.parseHeader",
+        "LineHeaderLogProtocol.decode",
+        "LineHeaderLogProtocol.sourceSpan"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_http_tab_continuation",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_http_space_continuation",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_http_interior_ows_safe",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_http_encoded_tab",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_http_percent_decode",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_percent_no_implicit_decode",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_exact_input_errors",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_http_malformed_framing",
+        "VulnologyTests.Rejections.LineHeaderLogExamples#line_output_ordinary_ows_is_injection_overclaim",
+        "VulnologyTests.Rejections.LineHeaderLogExamples#line_output_percent_implicit_decode_overclaim",
+        "VulnologyTests.Rejections.LineHeaderLogExamples#line_output_unknown_codec_fallback_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["CWE.ImproperHTTPHeaderNeutralization"],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}
