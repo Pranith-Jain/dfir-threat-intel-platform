@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T05:18:55.335Z",
+  "generatedAt": "2026-12-13T09:04:59.586Z",
   "upstream": {
     "site": "https://tldrcve.com",
     "list": "https://tldrcve.com/cves/",
@@ -465,7 +465,7 @@
           },
           {
             "yes": true,
-            "text": "✓ On CISA's exploited list (fix by 12 Dec) 7"
+            "text": "✓ On CISA's exploited list (since 9 Dec) 7"
           }
         ],
         "affected": [
@@ -508,34 +508,41 @@
           },
           {
             "num": "4",
+            "title": "Siemens installations",
+            "hint": null,
+            "body": "Siemens recommends Windows and .NET security updates for Desigo CC family V8, V9 and V10, SiPass and Siveillance Video. Its advisory lists SIPORT only for iis2bleed . 10",
+            "code": []
+          },
+          {
+            "num": "5",
             "title": "Can't patch yet: block at the edge",
             "hint": null,
             "body": "Searchlight shared mitigations with Cloudflare and Akamai; Akamai's is rule 3000993. Microsoft published custom Azure WAF rules for Front Door and Application Gateway, and says they complement patching and don't replace it. Our note: a WAF only covers traffic that goes through it. 3,5,6",
             "code": []
           },
           {
-            "num": "5",
+            "num": "6",
             "title": "Legacy path handling",
             "hint": null,
             "body": "watchTowr says legacy path handling is \"currently believed to be a requirement\", and Akamai's interim advice is to make apps target .NET Framework 4.6.2 or later to turn it off where they're compatible. Unit 42 lists turning it off, like WAF rules, only as temporary cover. Searchlight says default setups are affected. We'd patch rather than rely on it. 3,4,6,9",
             "code": []
           },
           {
-            "num": "6",
+            "num": "7",
             "title": "Look for signs of a break-in",
             "hint": null,
             "body": "Rapid7 says to check internet-facing servers for signs of a break-in, and Unit 42 gives hunting advice; we'd check even servers you've patched. Unit 42 says an attack can succeed even when IIS logs an HTTP 500 error, and to watch w3wp.exe for unexpected vbc.exe compiler runs, child shells or odd file writes. Rapid7 lists files named C:\\Windows\\TEMP\\o_<6 chars>.txt , NEMESIIS strings in cmd.exe command lines, findstr searches for machineKey and queries of the AutoGenKeys registry key, plus attacker IP addresses and a Cobalt Strike server ( 38.33.137[.]165 ) in its post. 8,9",
             "code": []
           },
           {
-            "num": "7",
+            "num": "8",
             "title": "If you were hit, change the machine key",
             "hint": null,
             "body": "Rapid7 says attackers went after the servers' ASP.NET machine keys \"to establish persistence after a patch\". It doesn't say to rotate them; we would on any server that shows signs of a break-in, along with treating the server as compromised. 8",
             "code": []
           },
           {
-            "num": "8",
+            "num": "9",
             "title": "Why it's Patch now",
             "hint": null,
             "body": "Attackers are using it (Rapid7, Unit 42), CISA added it to KEV on 9 Dec 2026, public exploit code is out, and researchers say default IIS setups with ASP.NET are affected. 3,7,8,9",
@@ -587,9 +594,18 @@
             "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
             "title": "Unit 42 (Palo Alto Networks): exploitation within hours, public PoCs, detection advice",
             "date": "2026-12-09"
+          },
+          {
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-774070.html",
+            "title": "Siemens ProductCERT SSA-774070, affected products and recommended updates",
+            "date": null
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-12",
+            "text": "Siemens lists Desigo CC family V8 through V10, SiPass and Siveillance Video as affected. It recommends Windows and .NET updates."
+          },
           {
             "date": "2026-12-10",
             "text": "Now Patch now: attackers are using it (Rapid7, Unit 42), public exploit code is out, and CISA added it to KEV on 9 Dec 2026. Added signs of a break-in to look for and our advice to change the machine key on servers that were hit."
@@ -822,7 +838,7 @@
           },
           {
             "yes": true,
-            "text": "✓ On CISA's exploited list (fix by 12 Dec) 3"
+            "text": "✓ On CISA's exploited list (since 9 Dec) 3"
           }
         ],
         "affected": [
@@ -3598,11 +3614,11 @@
           },
           {
             "yes": true,
-            "text": "✓ Attacks seen in the wild 1,2"
+            "text": "✓ Attacks seen in the wild 1,2,4"
           },
           {
-            "yes": false,
-            "text": "Not on CISA's exploited list 4"
+            "yes": true,
+            "text": "✓ On CISA's exploited list (since 7 Dec) 4"
           }
         ],
         "affected": [
@@ -3624,7 +3640,7 @@
             "num": "3",
             "title": "The mitigation isn't in place",
             "hint": "command",
-            "body": "Microsoft's mitigation (ID M2 , the same as for CVE-2026-42897) blocks the attack except for users on Internet Explorer or Edge in IE mode. This command lists the mitigations applied and blocked on each server; look for M2 under applied, not blocked. Microsoft says servers that still have the May mitigation are covered, but see the first step: its sources disagree on which builds get it. 1,2,3 Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked",
+            "body": "The same mitigation covers the May and December bugs. Check for M2 under applied mitigations. Admins report that M2.1.0 can appear and disappear in the output. We'd also check the active rule with EOMT below. Internet Explorer and Edge in IE mode remain exposed. 1,2,3 Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked",
             "code": [
               "Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked"
             ]
@@ -3635,24 +3651,26 @@
             "num": "1",
             "title": "Check the mitigation applied",
             "hint": null,
-            "body": "Microsoft's blog says the Emergency Mitigation (EM) Service, on by default, applies it automatically on SE servers updated to June 2026 or later, and to confirm it with the Exchange Health Checker script ( aka.ms/ExchangeHealthChecker ), whose HTML report has a section on EM Service results. Microsoft's EM Service documentation disagrees: it lists M2 for SE builds from RTM up to the June 2026 SU only, and Microsoft's fix for the May bug (build 15.02.2562.043) is that update. If your server runs a later update, don't assume the mitigation applied; check. If the EM Service is off, Microsoft says to turn it on. 2,3,5,6",
+            "body": "The Exchange Team says the Emergency Mitigation Service is on by default and delivers this mitigation on SE servers updated to June 2026 or later. Microsoft's Learn table still lists June as the upper limit for M2. Follow the Exchange Team's updated instructions and confirm delivery with Exchange Health Checker ( aka.ms/ExchangeHealthChecker ). Its HTML report shows EM Service results. Microsoft recommends turning the service on if disabled. The June update fixed the May bug (build 15.02.2562.043). 1,2,3,9,5,6",
             "code": []
           },
           {
             "num": "2",
             "title": "No EM Service: run EOMT",
             "hint": "command",
-            "body": "The EM Service can't fetch new mitigations on builds older than June 2026, and some servers can't use it (disconnected or air-gapped). There, download the latest Exchange on-premises Mitigation Tool from aka.ms/UnifiedEOMT and run it in an elevated Exchange Management Shell, naming the May CVE as Microsoft says. For all servers at once: Get-ExchangeServer | Where-Object { $_.ServerRole -ne \"Edge\" } | .\\EOMT.ps1 -CVE \"CVE-2026-42897\" . 2,1 .\\EOMT.ps1 -CVE \"CVE-2026-42897\"",
+            "body": "Servers older than the June 2026 update can't fetch new mitigations. If you can't use the EM Service, download the latest Exchange on-premises Mitigation Tool from aka.ms/UnifiedEOMT and run it in an elevated Exchange Management Shell. Use the December CVE as the Exchange Team now instructs. The MSRC FAQ still names the May CVE, which can make EOMT skip a server that already has the May fix. 2,8,9,1 .\\EOMT.ps1 -CVE \"CVE-2026-145693\"",
             "code": [
-              ".\\EOMT.ps1 -CVE \"CVE-2026-42897\""
+              ".\\EOMT.ps1 -CVE \"CVE-2026-145693\""
             ]
           },
           {
             "num": "3",
-            "title": "If it was skipped",
-            "hint": null,
-            "body": "Two admins commenting on Microsoft's post (6 Dec 2026) report trouble on servers with current updates. One, on the November 2026 update, says EOMT version 26.07.21.1515 skips the server with \"Code fix applied for CVE-2026-42897\", and that M2 was still in MitigationsBlocked after removing the May mitigation, following Microsoft's earlier guidance. The other says the mitigation isn't applied on current updates while the EOMT script is still old, quoting \"The applicability check for mitigations M2.* failed. Skipping mitigations\". One asks Microsoft for a tested procedure; Microsoft hadn't replied when we checked (7 Dec 2026). We think that fits the documentation's June 2026 limit. Until Microsoft answers, we'd treat such servers as unmitigated. 2,3",
-            "code": []
+            "title": "Verify protection with EOMT",
+            "hint": "command",
+            "body": "The Exchange Team updated the automatic mitigation and EOMT on 7 Dec. Use this read-only check even if the tool skipped a server. A red result means protection is missing or needs attention, including a disabled or conflicting rule. 2,8,9 .\\EOMT.ps1 -ShowMitigationStatus -CVE \"CVE-2026-145693\"",
+            "code": [
+              ".\\EOMT.ps1 -ShowMitigationStatus -CVE \"CVE-2026-145693\""
+            ]
           },
           {
             "num": "4",
@@ -3670,28 +3688,35 @@
           },
           {
             "num": "6",
-            "title": "Install the update when it ships",
+            "title": "Keep the mitigation after the December updates",
             "hint": null,
-            "body": "Microsoft says it will release a security update for Exchange SE \"in the future\", with no date given. MSRC's entry lists no update yet, and calls the mitigation \"not a permanent security update\". We'll check again by 10 Dec 2026. 2,1 Latest safe versions checked 7 Dec Exchange Server →",
+            "body": "MSRC's answer about CU1 tells admins to install the December security update after CU1. Its product data labels SE RTM fixed without listing a KB. The Exchange Team explicitly says the December update leaves this bug open. Install the updates and keep the mitigation. CISA says to verify it immediately and apply the permanent fix when it ships. We'll check again by 15 Dec 2026. 1,4,7,9,10,11 Latest safe versions checked 12 Dec Exchange Server →",
             "code": []
           },
           {
             "num": "7",
             "title": "Why it's Patch now",
             "hint": null,
-            "body": "Microsoft says it's exploited, the attacker needs no login, the path is ordinary (an email read in OWA), every SE update level is affected and there's no patch. Microsoft hasn't said which setups the attacks hit, and its own sources disagree on which servers the mitigation reaches. 1,2",
+            "body": "Microsoft reports attacks. The sender needs no account and the user can trigger the bug by viewing an email in OWA. CISA calls for immediate mitigation and verification. MSRC scores exploit maturity as functional. We found no public demonstration or downloadable code. 1,2,4",
+            "code": []
+          },
+          {
+            "num": "8",
+            "title": "Also check Windows Server, .NET and IIS",
+            "hint": null,
+            "body": "Microsoft recommends installing the .NET Framework update on all Exchange servers and calls out the IIS update and a separate Windows Server bug (CVE-2026-135353) that may affect Exchange. 7,9",
             "code": []
           }
         ],
         "sources": [
           {
             "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
-            "title": "Microsoft (MSRC): CVE-2026-145693, Critical, exploited, CVSS vector, no update, mitigation FAQ",
-            "date": "6 Dec"
+            "title": "Microsoft (MSRC) on CVE-2026-145693, exploitation, mitigation and the CU1 update",
+            "date": null
           },
           {
             "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
-            "title": "Exchange Team blog: affected versions, Exchange Online not affected, mitigation options, known issues, update coming with no date (with admins' comments)",
+            "title": "Exchange Team on the updated automatic mitigation and EOMT instructions, affected versions and known issues",
             "date": null
           },
           {
@@ -3700,8 +3725,8 @@
             "date": null
           },
           {
-            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-            "title": "CISA KEV catalog (2026.12.04): CVE-2026-145693 not listed; CVE-2026-42897, Exchange Server cross-site scripting, added 15 May 2026",
+            "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "title": "CISA KEV catalog for both Exchange bugs, including the deadline and mitigation instructions for CVE-2026-145693",
             "date": null
           },
           {
@@ -3713,9 +3738,38 @@
             "url": "https://learn.microsoft.com/en-us/exchange/new-features/build-numbers-and-release-dates",
             "title": "Microsoft Learn: Exchange Server build numbers; SE June 2026 SU is 15.02.2562.043 (9 Jun 2026), November 2026 SU is 15.02.2562.057",
             "date": null
+          },
+          {
+            "url": "https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442",
+            "title": "Exchange Team on the December 2026 security updates and why mitigation is still required",
+            "date": null
+          },
+          {
+            "url": "https://aka.ms/UnifiedEOMT",
+            "title": "Microsoft EOMT documentation and supported CVEs",
+            "date": null
+          },
+          {
+            "url": "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=Exchange",
+            "title": "Exchange Team feed with the 7 Dec mitigation update and December security update FAQ",
+            "date": null
+          },
+          {
+            "url": "https://techcommunity.microsoft.com/blog/exchange/released-exchange-subscription-edition-se-cumulative-update-1/4581076",
+            "title": "Exchange Team announcement of Exchange SE CU1",
+            "date": null
+          },
+          {
+            "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/affectedProduct?$filter=cveNumber%20eq%20%27CVE-2026-145693%27",
+            "title": "Microsoft affected product data for Exchange SE RTM, status and KB list",
+            "date": null
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-12",
+            "text": "CISA added this bug to KEV on 7 Dec 2026. Microsoft updated the automatic mitigation and changed the EOMT instructions to use the December CVE. The December security updates still leave this bug open. Verify the mitigation even after updating."
+          },
           {
             "date": "2026-12-07",
             "text": "Published."
@@ -5184,7 +5238,7 @@
           },
           {
             "yes": true,
-            "text": "✓ On CISA's exploited list (fix by 12 Dec) 2"
+            "text": "✓ On CISA's exploited list (since 9 Dec) 2"
           }
         ],
         "affected": [
@@ -5465,7 +5519,7 @@
           },
           {
             "yes": true,
-            "text": "✓ On CISA's exploited list (fix by 12 Dec) 6"
+            "text": "✓ On CISA's exploited list (since 9 Dec) 6"
           }
         ],
         "affected": [
@@ -5491,7 +5545,7 @@
             "num": "1",
             "title": "Update the kernel and reboot",
             "hint": null,
-            "body": "Install your distro's fixed kernel and reboot. Red Hat says \"The system must be rebooted for this update to take effect.\" Fixed: Debian 13 6.12.94-1, Debian 12 6.1.176-1, Ubuntu 26.04 7.0.0-31.31, 24.04 6.8.0-146.146 and 22.04 5.15.0-198.208, RHEL 9.9 5.14.0-741.35.1.el9_9 and RHEL 8.10 4.18.0-553.197.1.el8_10. On Ubuntu, a host with Livepatch turned on is covered without a reboot once it has Livepatch version 123.8 or later, for the kernel types Ubuntu lists (LSN-0123-1). 2,3,4,8 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
+            "body": "Install your distro's fixed kernel and reboot. Red Hat says \"The system must be rebooted for this update to take effect.\" Fixed: Debian 13 6.12.94-1, Debian 12 6.1.176-1, Ubuntu 26.04 7.0.0-31.31, 24.04 6.8.0-146.146 and 22.04 5.15.0-198.208, RHEL 9.9 5.14.0-741.35.1.el9_9 and RHEL 8.10 4.18.0-553.197.1.el8_10. On Ubuntu, a host with Livepatch turned on is covered without a reboot once it has Livepatch version 123.8 or later, for the kernel types Ubuntu lists (LSN-0123-1). 2,3,4,8 Latest safe versions checked 12 Dec Linux kernel → Debian 13 6.12.121-1 Debian 12 6.1.194-1 Ubuntu 26.04 7.0.0-48.48 Ubuntu 24.04 6.8.0-155.155 Ubuntu 22.04 5.15.0-208.218 RHEL 10.3 6.12.0-264.24.1.el10_3 RHEL 10.2 6.12.0-211.80.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
             "code": []
           },
           {
@@ -5591,7 +5645,7 @@
           },
           {
             "yes": false,
-            "text": "No attacks seen yet 3,4,5"
+            "text": "No attacks seen yet 3,4,5,20"
           },
           {
             "yes": false,
@@ -5603,7 +5657,7 @@
             "num": "1",
             "title": "Your Python app uses orjson, even indirectly",
             "hint": "command",
-            "body": "Run this in the app’s Python environment. Check Version for the installed release and Required-by for packages that depend on it. The latest release, 3.13.0, has all five flaws. The field mix-up goes back to 2.0.10. 1,3,4,5,6,7,9,15 python3 -m pip show orjson",
+            "body": "Using Home Assistant? Check your Core version and follow the update steps below. For your own Python app, run this in its Python environment. Check Version for the installed release and Required-by for packages that depend on it. The latest orjson release, 3.13.0, has all five flaws. The field mix-up goes back to 2.0.10. 1,3,4,5,6,7,9,15,20 python3 -m pip show orjson",
             "code": [
               "python3 -m pip show orjson"
             ]
@@ -5612,51 +5666,72 @@
             "num": "2",
             "title": "orjson handles data you don’t fully control",
             "hint": null,
-            "body": "Trace user input through the app, including values it sends back. When reading JSON, loads can put a value under the wrong key (CVE-2026-111182, 2.0.10 through 3.13.0). When writing JSON, dumps can corrupt memory while processing lists and arrays. 1,2,3,4",
+            "body": "Trace user input through the app, including values it sends back. When reading JSON, loads can put a value under the wrong key (CVE-2026-111182, 2.0.10 through 3.13.0). When writing JSON, dumps can corrupt memory while processing lists and arrays. Home Assistant reports no evidence of exploitation. 1,2,3,4,20",
             "code": []
           }
         ],
         "actions": [
           {
             "num": "1",
-            "title": "Switch libraries, even if you only read JSON",
+            "title": "Update Home Assistant to 2026.12.2 or later",
             "hint": null,
-            "body": "Upstream has no fix. Trail of Bits recommends Python’s built-in json if it fits your app. For parsing, it also suggests jiter . Update imports and dependencies, run your tests and check Required-by again. Look for updates to packages that still pull in orjson. Don’t downgrade. 1,9,10,12",
+            "body": "Install Home Assistant Core 2026.12.2 or later. If the update is missing on Home Assistant OS, go to Settings → ⋮ → Check for updates. This installs Supervisor 2026.12.2 automatically. You still need to install the Core update. For Home Assistant Container, update the container image to 2026.12.2 or later. Core and Supervisor both switched to meteorjson. 20,24,25",
             "code": []
           },
           {
             "num": "2",
+            "title": "If Home Assistant Link stopped working",
+            "hint": null,
+            "body": "Nabu Casa disabled Link remote access on 2026.12.1 and older as a precaution. Local access still works. If you’re away, you can temporarily reconnect from your Nabu Casa Account page. Start the update immediately. Link works normally again on 2026.12.2. 20,21",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Update Music Assistant and ESPHome separately",
+            "hint": null,
+            "body": "Update Music Assistant to 2.10.16 (beta 2.11.0rc6), ESPHome Device Builder to 2026.11.3 (beta 2026.12.0b3) and the ESPHome Desktop App to 1.4.0. Devices running ESPHome firmware are unaffected by these bugs. 20,22,23",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Switch libraries in your own Python apps",
+            "hint": null,
+            "body": "Switch even if you only read JSON. Upstream has no fix. Trail of Bits recommends Python’s built-in json if it fits your app. For parsing, it also suggests jiter . Update imports and dependencies, run your tests and check Required-by again. Look for updates to packages that still pull in orjson. Don’t downgrade. 1,9,10,12",
+            "code": []
+          },
+          {
+            "num": "5",
             "title": "If you need orjson’s API for now",
             "hint": null,
             "body": "Trail of Bits offers meteorjson , a temporary fork with the orjson 3.13 API. Its import hook can fail and doesn’t remove orjson. Check your dependencies again after switching. Plan to move off the fork before its promised security support ends on 31 May 2027. 1",
             "code": []
           },
           {
-            "num": "3",
+            "num": "6",
             "title": "Check the fork’s own advisories",
             "hint": null,
-            "body": "The fork’s changelog lists extra fixes for memory handling and recursion. In meteorjson 3.13.0, temporary dataclasses can still tie up memory on CPython 3.12 and later, and an error calculating a time zone offset can crash the app. Both fixes reached the main branch on 11 Dec 2026. Neither advisory lists a patched release. On 12 Dec 2026, PyPI still offered only 3.13.0. 13,14,16,17,18,19",
+            "body": "The fork’s changelog lists extra fixes for memory handling and recursion. In meteorjson 3.13.0, temporary dataclasses can still tie up memory on CPython 3.12 and later, and an error calculating a time zone offset can crash the app. Both fixes reached the main branch on 11 Dec 2026. Neither advisory lists a patched release. On 13 Dec 2026, PyPI still offered only 3.13.0. 13,14,16,17,18,19",
             "code": []
           },
           {
-            "num": "4",
+            "num": "7",
             "title": "Reduce risk while you migrate",
             "hint": null,
             "body": "For dumps , CERT/CC recommends validating inputs, keeping nesting below 200 levels and checking NumPy array sizes and values. Limit the app’s privileges and isolate it. These precautions focus on writing JSON. In 3.12.0 and 3.13.0, even writing a mixed list or tuple of strings and numbers can cause a crash, leak data or allow code execution (CVE-2026-111186). 2,4",
             "code": []
           },
           {
-            "num": "5",
+            "num": "8",
             "title": "Check for a separate programming error",
             "hint": null,
             "body": "Even with trusted data, check that the app never passes a released memoryview to loads . If the underlying storage has been freed, this can crash the app or expose another request’s data (CVE-2026-111189, 3.5.0 through 3.13.0). 5",
             "code": []
           },
           {
-            "num": "6",
+            "num": "9",
             "title": "Where the IDs and versions disagree",
             "hint": null,
-            "body": "CERT/CC’s note assigns CVE-2026-120505 to nested arrays and CVE-2026-120506 to NumPy float64 arrays. Its machine-readable advisory lists 3.11.9, 3.12.0 and 3.13.0 for nested arrays, and 3.12.0 and 3.13.0 for NumPy. The published CVE-2026-120506 record instead describes nested arrays in 3.10.6 through 3.13.0 and some 3.8.x builds. CVE-2026-120505 was still marked reserved on 12 Dec 2026. 2,6,7,8",
+            "body": "CERT/CC’s note assigns CVE-2026-120505 to nested arrays and CVE-2026-120506 to NumPy float64 arrays. Its machine-readable advisory lists 3.11.9, 3.12.0 and 3.13.0 for nested arrays, and 3.12.0 and 3.13.0 for NumPy. The published CVE-2026-120506 record instead describes nested arrays in 3.10.6 through 3.13.0 and some 3.8.x builds. CVE-2026-120505 was still marked reserved on 13 Dec 2026. 2,6,7,8",
             "code": []
           }
         ],
@@ -5755,9 +5830,43 @@
             "url": "https://pypi.org/pypi/meteorjson/json",
             "title": "PyPI release history for meteorjson",
             "date": null
+          },
+          {
+            "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+            "title": "Home Assistant on Core, Supervisor and Container updates, the switch to meteorjson and no evidence of attacks",
+            "date": "2026-12-11"
+          },
+          {
+            "url": "https://www.nabucasa.com/news/2026-12-10-remote-access-security-update/",
+            "title": "Nabu Casa on the Home Assistant Link cutoff, local access and reconnecting to update",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://www.music-assistant.io/blog/2026/12/11/critical-security-update-in-music-assistant-2-10-16/",
+            "title": "Music Assistant’s stable and beta updates for orjson",
+            "date": "2026-12-11"
+          },
+          {
+            "url": "https://esphome.io/blog/2026/12/11/critical-security-update-in-esphome-2026-11-3/",
+            "title": "ESPHome on Device Builder and Desktop App updates and why devices need no firmware update",
+            "date": "2026-12-11"
+          },
+          {
+            "url": "https://github.com/home-assistant/core/releases/tag/2026.12.2",
+            "title": "Home Assistant Core 2026.12.2 release notes confirm the switch to meteorjson",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://github.com/home-assistant/supervisor/releases/tag/2026.12.2",
+            "title": "Home Assistant Supervisor 2026.12.2 release notes confirm the switch to meteorjson",
+            "date": "2026-12-10"
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-13",
+            "text": "Home Assistant 2026.12.2 replaces orjson. Update to restore Home Assistant Link remote access. Music Assistant and ESPHome have separate updates."
+          },
           {
             "date": "2026-12-12",
             "text": "Published."
@@ -7197,7 +7306,7 @@
             "num": "4",
             "title": "Why it's not Patch now",
             "hint": null,
-            "body": "TeamViewer says there's no sign of exploitation and that the bug wasn't publicly known before its bulletin; no exploit code is public and it's not in CISA's list of exploited bugs. A public exploit or attacks would make it Patch now: TeamViewer itself warns the gap between a fix and the first attacks keeps getting shorter. TeamViewer will publish technical details later; we'll check again then, and by 10 Dec 2026 at the latest. 1,6",
+            "body": "TeamViewer says there's no sign of exploitation and that the bug wasn't publicly known before its bulletin; no exploit code is public and it's not in CISA's list of exploited bugs. A public exploit or attacks would make it Patch now: TeamViewer itself warns the gap between a fix and the first attacks keeps getting shorter. TeamViewer will publish technical details later; we'll check again then, and by 15 Dec 2026 at the latest. 1,6",
             "code": []
           }
         ],
@@ -7239,6 +7348,10 @@
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-12",
+            "text": "TeamViewer's bulletin still withholds the technical details. No CISA KEV listing. The update advice stands."
+          },
           {
             "date": "2026-12-08",
             "text": "Clearer on who is affected: fixed builds on older lines aren't affected, and the Assist AR apps and Android SDK are. TeamViewer's server-side block covers connections through its servers; it doesn't say whether LAN connections are affected. We no longer say a client that isn't running is out of reach; TeamViewer hasn't said how the attack works."
@@ -7508,9 +7621,9 @@
           },
           {
             "num": "2",
-            "title": "Can't patch yet: turn off HTTP/2",
+            "title": "If you can't patch yet, check HTTP/2 and HTTP/3",
             "hint": null,
-            "body": "The researchers say turning off HTTP/2 and HTTP/3 is the only workaround that stops the leak and the crash. Set EnableHttp2Tls , EnableHttp2Cleartext and EnableHttp3 to 0 under HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters and reboot; note the current values first. It applies to every site and service on the machine. Their other steps (blocking ~ in URLs, stripping 8.3 short file names) only block the short-name route to web.config and page source; the leak of other cached files and the crash remain. 3",
+            "body": "The researchers say turning off HTTP/2 and HTTP/3 is the only workaround that stops the leak and the crash. Set EnableHttp2Tls , EnableHttp2Cleartext and EnableHttp3 to 0 under HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters and reboot; note the current values first. It applies to every site and service on the machine. Their other steps (blocking ~ in URLs, stripping 8.3 short file names) only block the short-name route to web.config and page source; the leak of other cached files and the crash remain. Siemens also suggests temporarily disabling both protocols if you can't patch immediately. Check compatibility first and restart affected systems afterwards. 3,5",
             "code": []
           },
           {
@@ -7529,9 +7642,16 @@
           },
           {
             "num": "5",
+            "title": "Check Siemens installations",
+            "hint": null,
+            "body": "Siemens recommends Windows and .NET updates for Desigo CC family V8, V9 and V10, SiPass and Siveillance Video, which are also affected by NemesIIS . For SIPORT it lists only the Windows update. If configuration data may have leaked before patching, check for compromise and rotate potentially exposed secrets, including ASP.NET machine keys. 5",
+            "code": []
+          },
+          {
+            "num": "6",
             "title": "What would make it Patch now",
             "hint": null,
-            "body": "Attacks seen, a CISA KEV listing, or the exploit's release: the researchers say they'll publish it later, with no date, to give admins time to update. We'll check again by 11 Dec 2026. 3,4",
+            "body": "Attacks seen, a CISA KEV listing, or the exploit's release: the researchers say they'll publish it later, with no date, to give admins time to update. We'll check again by 15 Dec 2026. 3,4",
             "code": []
           }
         ],
@@ -7555,9 +7675,18 @@
             "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
             "title": "CISA: Known Exploited Vulnerabilities catalog (not listed)",
             "date": null
+          },
+          {
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-774070.html",
+            "title": "Siemens ProductCERT SSA-774070, product list and Windows and .NET update advice",
+            "date": null
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-12",
+            "text": "Added Siemens product guidance, including the different update requirements for SIPORT and other affected installations."
+          },
           {
             "date": "2026-12-09",
             "text": "Published."
@@ -7772,7 +7901,7 @@
             "num": "1",
             "title": "Update the kernel and reboot",
             "hint": null,
-            "body": "Install your distro's fixed kernel (listed below), then reboot. Ubuntu 20.04 (5.4.0-247.267) and 18.04 (4.15.0-263.275) fixes are in Ubuntu Pro only. Debian 12's linux-6.12: 6.12.113-1~deb12u1. Cloud and HWE kernels have their own versions. 8,9,10,14 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
+            "body": "Install your distro's fixed kernel (listed below), then reboot. Ubuntu 20.04 (5.4.0-247.267) and 18.04 (4.15.0-263.275) fixes are in Ubuntu Pro only. Debian 12's linux-6.12: 6.12.113-1~deb12u1. Cloud and HWE kernels have their own versions. 8,9,10,14 Latest safe versions checked 12 Dec Linux kernel → Debian 13 6.12.121-1 Debian 12 6.1.194-1 Ubuntu 26.04 7.0.0-48.48 Ubuntu 24.04 6.8.0-155.155 Ubuntu 22.04 5.15.0-208.218 RHEL 10.3 6.12.0-264.24.1.el10_3 RHEL 10.2 6.12.0-211.80.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
             "code": []
           },
           {
@@ -7986,7 +8115,7 @@
             "num": "1",
             "title": "Update the kernel and reboot",
             "hint": null,
-            "body": "Fixed so far: Debian 13 in 6.12.117-1, Debian 12 in 6.1.192-3 (and its optional linux-6.12 kernel in 6.12.117-1~deb12u1), RHEL 8 in 4.18.0-553.190.1.el8_10 (26 Nov), RHEL 10.2 in 6.12.0-211.78.1.el10_2 (27 Nov), RHEL 9 in 5.14.0-741.29.1.el9_9 (issued 1 Dec; 2 Dec in Red Hat's CVE data) and RHEL 10.3 in 6.12.0-264.22.1.el10_3 (1 Dec). Red Hat also fixed RHEL 7 Extended Life and its older 8.4, 8.6, 8.8, 9.2, 9.4, 9.6, 9.8 and 10.0 streams; it still lists RHEL 6 as affected. Ubuntu lists its main kernel as vulnerable on 16.04, 18.04, 20.04, 22.04, 24.04, 26.04 and 26.10, with fixes in progress for 26.04 (7.0.0-45.45) and 26.10 (7.3.0-12.13); Ubuntu gives no date for them. On other distros, OpenSec's advice is to install the kernel update that lists CVE-2026-99362. 11,14,15,16,10,8,2,1 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
+            "body": "Fixed so far: Debian 13 in 6.12.117-1, Debian 12 in 6.1.192-3 (and its optional linux-6.12 kernel in 6.12.117-1~deb12u1), RHEL 8 in 4.18.0-553.190.1.el8_10 (26 Nov), RHEL 10.2 in 6.12.0-211.78.1.el10_2 (27 Nov), RHEL 9 in 5.14.0-741.29.1.el9_9 (issued 1 Dec; 2 Dec in Red Hat's CVE data) and RHEL 10.3 in 6.12.0-264.22.1.el10_3 (1 Dec). Red Hat also fixed RHEL 7 Extended Life and its older 8.4, 8.6, 8.8, 9.2, 9.4, 9.6, 9.8 and 10.0 streams; it still lists RHEL 6 as affected. Ubuntu lists its main kernel as vulnerable on 16.04, 18.04, 20.04, 22.04, 24.04, 26.04 and 26.10, with fixes in progress for 26.04 (7.0.0-45.45) and 26.10 (7.3.0-12.13); Ubuntu gives no date for them. On other distros, OpenSec's advice is to install the kernel update that lists CVE-2026-99362. 11,14,15,16,10,8,2,1 Latest safe versions checked 12 Dec Linux kernel → Debian 13 6.12.121-1 Debian 12 6.1.194-1 Ubuntu 26.04 7.0.0-48.48 Ubuntu 24.04 6.8.0-155.155 Ubuntu 22.04 5.15.0-208.218 RHEL 10.3 6.12.0-264.24.1.el10_3 RHEL 10.2 6.12.0-211.80.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
             "code": []
           },
           {
@@ -8536,7 +8665,7 @@
             "num": "1",
             "title": "Update the kernel and reboot",
             "hint": null,
-            "body": "Fixed in the current releases: Debian 12 6.1.192-1, Debian 13 6.12.117-1, RHEL 8 4.18.0-553.189.1.el8_10, RHEL 9.9 5.14.0-741.26.1.el9_9 and RHEL 10.3 6.12.0-264.19.1.el10_3. Red Hat also fixed older update streams: RHEL 8.8 for Telecommunications Update Service and SAP customers in 4.18.0-477.181.1.el8_8 (24 Nov 2026), and RHEL 8.6 (AUS and EUS Long-Life) in 4.18.0-372.230.1.el8_6 and RHEL 10.0 EUS in 6.12.0-55.121.1.el10_0 (27 Nov 2026); it lists no fix yet for other older update streams, such as 9.8 and 10.2. Ubuntu lists fixes in progress for its main kernel on every release from 16.04 to 26.10; most of its other kernels (cloud, HWE, Raspberry Pi and others) are still listed as vulnerable on the releases they ship for, with no fix in progress yet. On Arm and POWER, a netdev review bot asked for this fix to be backported together with the Linux 9.8 race fix, because without it the crash might still be reachable there; no maintainer has confirmed that, and older stable kernels (5.10 to 6.6) have only this fix so far. 3,4,5,6,12,13,14,15 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
+            "body": "Fixed in the current releases: Debian 12 6.1.192-1, Debian 13 6.12.117-1, RHEL 8 4.18.0-553.189.1.el8_10, RHEL 9.9 5.14.0-741.26.1.el9_9 and RHEL 10.3 6.12.0-264.19.1.el10_3. Red Hat also fixed older update streams: RHEL 8.8 for Telecommunications Update Service and SAP customers in 4.18.0-477.181.1.el8_8 (24 Nov 2026), and RHEL 8.6 (AUS and EUS Long-Life) in 4.18.0-372.230.1.el8_6 and RHEL 10.0 EUS in 6.12.0-55.121.1.el10_0 (27 Nov 2026); it lists no fix yet for other older update streams, such as 9.8 and 10.2. Ubuntu lists fixes in progress for its main kernel on every release from 16.04 to 26.10; most of its other kernels (cloud, HWE, Raspberry Pi and others) are still listed as vulnerable on the releases they ship for, with no fix in progress yet. On Arm and POWER, a netdev review bot asked for this fix to be backported together with the Linux 9.8 race fix, because without it the crash might still be reachable there; no maintainer has confirmed that, and older stable kernels (5.10 to 6.6) have only this fix so far. 3,4,5,6,12,13,14,15 Latest safe versions checked 12 Dec Linux kernel → Debian 13 6.12.121-1 Debian 12 6.1.194-1 Ubuntu 26.04 7.0.0-48.48 Ubuntu 24.04 6.8.0-155.155 Ubuntu 22.04 5.15.0-208.218 RHEL 10.3 6.12.0-264.24.1.el10_3 RHEL 10.2 6.12.0-211.80.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
             "code": []
           },
           {
@@ -9536,8 +9665,8 @@
     {
       "slug": "linux-sctp-root",
       "name": "Linux SCTP root",
-      "meta": "Linux kernel · No CVE yet",
-      "line": "Needs code on the box. No stable kernel fix yet.",
+      "meta": "Linux kernel · CVE-2026-143534",
+      "line": "Local user to root. Fixes for five kernel lines.",
       "verdict": "Patch now if…",
       "scareLevel": 2.3,
       "meterLabel": "Check today",
@@ -9545,10 +9674,10 @@
       "url": "https://tldrcve.com/linux-sctp-root/",
       "detail": {
         "slug": "linux-sctp-root",
-        "kicker": "Linux kernel",
+        "kicker": "Linux kernel · CVE-2026-143534",
         "name": "Linux SCTP root",
         "verdict": "Patch now if…",
-        "verdictHint": "Needs code on the box. No stable kernel fix yet.",
+        "verdictHint": "Local user to root. Fixes for five kernel lines.",
         "summary": "",
         "meterLabel": "Check today",
         "meterHint": "Find out if you're affected. If you are, patch.",
@@ -9571,7 +9700,7 @@
             "num": "1",
             "title": "A kernel with the bug, unfixed",
             "hint": "command",
-            "body": "Xint dates the bug to 4.15 (Jan 2018). The fix names the change that caused it, and that change was also copied into older stable kernels in early 2018: 4.14.16, 4.9.79, 4.4.114, 4.1.50, 3.18.93, 3.16.55 and 3.2.100. So an older version number doesn't rule you out. The fix was merged into the main kernel tree on 19 Nov and first came out in 7.4-rc4 (22 Nov), a test release. The newest stable kernels (7.3.6, 6.18.65, 6.12.119, released 23 Nov) don't have it, and on 28 Nov it wasn't in any of the stable queues (7.3, 6.18, 6.12, 6.6, 6.1, 5.15, 5.10); the only distro kernels we found carrying it are Gentoo's kernel sources and Fedora Rawhide's 7.4-rc4 snapshot builds (Rawhide is Fedora's development branch, not a release). Xint hasn't named the fix, but the commit credits Xint's tool and matches its description. 1,2,3,4,5,6,18,20,21,22,24,25,26,27,28,29,30,31,32,33,34 uname -r",
+            "body": "Check for the fix on kernels from 4.15 onwards. The CVE record also lists older branches as affected from 4.14.16, 4.9.79, 4.4.114, 4.1.50, 3.18.93, 3.16.55 and 3.2.100 on each branch. The change that brought this bug back was copied to those branches in 2018. Check your distribution's status because it can backport fixes. 1,2,3,22,28,29,30,31,32,33,34,35 uname -r",
             "code": [
               "uname -r"
             ]
@@ -9596,19 +9725,19 @@
         "actions": [
           {
             "num": "1",
+            "title": "Update the kernel and reboot",
+            "hint": null,
+            "body": "The upstream fixes are in 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8. The CVE record lists no fix on 5.10 or 5.15, which kernel.org marks end of life. Debian 12 fixed it in 6.1.194-1 and Debian 13 in 6.12.121-1. Install your distribution's fixed kernel and reboot. On 12 Dec 2026 Ubuntu still listed its standard kernels from 16.04 through 26.10 as vulnerable and Red Hat listed RHEL 6 through 10 as affected. We'll check again by 16 Dec 2026. 35,36,37,38,4,19 Latest safe versions checked 12 Dec Linux kernel → Debian 13 6.12.121-1 Debian 12 6.1.194-1 Ubuntu 26.04 7.0.0-48.48 Ubuntu 24.04 6.8.0-155.155 Ubuntu 22.04 5.15.0-208.218 RHEL 10.3 6.12.0-264.24.1.el10_3 RHEL 10.2 6.12.0-211.80.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
+            "code": []
+          },
+          {
+            "num": "2",
             "title": "Block SCTP if you don't use it",
             "hint": "command",
             "body": "Put this line in a file under /etc/modprobe.d/ (Ubuntu uses disable-sctp.conf); on Debian and Ubuntu, then run sudo update-initramfs -u . It doesn't unload a module that's already loaded (reboot, or sudo rmmod sctp if nothing uses it) and doesn't help if SCTP is built into the kernel. It breaks telecom signalling and some Kubernetes network plugins. Red Hat's version is install sctp /bin/true plus blacklist sctp . 1,9,10,16 install sctp /bin/false",
             "code": [
               "install sctp /bin/false"
             ]
-          },
-          {
-            "num": "2",
-            "title": "Update the kernel and reboot",
-            "hint": null,
-            "body": "Install your distro's kernel with the fix (\"sctp: do not free a new asoc peeled off while sendmsg slept\") once it ships, then reboot. The 23 Nov stable releases (7.3.6, 6.18.65, 6.12.119) don't have it, and on 28 Nov it wasn't in any of the stable queues (7.3, 6.18, 6.12, 6.6, 6.1, 5.15, 5.10); Debian unstable's 7.3.6-1 doesn't have it either. No release date is announced and the fix has no CVE yet; we'll check again by 2 Dec 2026. 2,3,4,18,19,21,23,24,25",
-            "code": []
           },
           {
             "num": "3",
@@ -9636,7 +9765,7 @@
           },
           {
             "url": "https://www.kernel.org/releases.json",
-            "title": "kernel.org: newest stable kernels, released 23 Nov",
+            "title": "kernel.org stable releases",
             "date": null
           },
           {
@@ -9700,8 +9829,8 @@
             "date": null
           },
           {
-            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-            "title": "CISA KEV catalog: not listed",
+            "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "title": "CISA KEV catalog, CVE-2026-143534 not listed on 12 Dec 2026",
             "date": null
           },
           {
@@ -9711,8 +9840,8 @@
           },
           {
             "url": "https://metadata.ftp-master.debian.org/changelogs/main/l/linux/unstable_changelog",
-            "title": "Debian: linux 7.3.6-1 in unstable, without the SCTP fix",
-            "date": "24 Nov"
+            "title": "Debian kernel changelog, including the SCTP fix in 7.3.8-1",
+            "date": "6 Dec"
           },
           {
             "url": "https://bodhi.fedoraproject.org/updates/FEDORA-2026-09de50554e",
@@ -9788,9 +9917,33 @@
             "url": "https://cdn.kernel.org/pub/linux/kernel/v3.x/ChangeLog-3.2.100",
             "title": "kernel.org: 3.2.100 changelog, includes the change the SCTP fix repairs (a0ff660058b8)",
             "date": "3 Mar 2018"
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-143534",
+            "title": "Linux CVE record for the SCTP fix and stable releases",
+            "date": null
+          },
+          {
+            "url": "https://security-tracker.debian.org/tracker/CVE-2026-143534",
+            "title": "Debian security tracker for the SCTP fix in Debian 12 and 13",
+            "date": null
+          },
+          {
+            "url": "https://ubuntu.com/security/CVE-2026-143534",
+            "title": "Ubuntu status of the SCTP kernel fix",
+            "date": null
+          },
+          {
+            "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-143534.json",
+            "title": "Red Hat status of CVE-2026-143534 in RHEL kernels",
+            "date": null
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-12",
+            "text": "The kernel fix now has an ID, CVE-2026-143534. Stable Linux releases and Debian 12 and 13 have fixes. Update and reboot where a fixed package is available."
+          },
           {
             "date": "2026-11-28",
             "text": "Corrected: an older kernel version doesn't rule you out. The change that caused the bug was also copied into the 4.14.16, 4.9.79, 4.4.114, 4.1.50, 3.18.93, 3.16.55 and 3.2.100 stable kernels in 2018. Rechecked: still no stable kernel with the fix, it's in none of the stable queues, and it has no CVE."
@@ -10314,11 +10467,11 @@
         "checklist": [
           {
             "yes": false,
-            "text": "No public exploit 1,2"
+            "text": "No public exploit 15,16,17"
           },
           {
             "yes": false,
-            "text": "No attacks seen yet 1,2"
+            "text": "No attacks seen yet 15,16,17"
           },
           {
             "yes": false,
@@ -10328,9 +10481,9 @@
         "affected": [
           {
             "num": "1",
-            "title": "Grafana before the 24 Nov 2026 release",
+            "title": "Self-managed Grafana with the login bug",
             "hint": null,
-            "body": "Self-managed Grafana OSS or Enterprise below 13.3.2, 13.2.7, 13.1.11, 13.0.14 or 12.4.16. Lines 12.3 and older are out of support and get no fix. The code doesn't say whether Grafana Cloud was affected. This checklist covers the worst bug, on the login page; the other two are under What to do. 1,5",
+            "body": "Grafana lists affected releases starting with 6.1.6 for CVE-2026-88960. Update OSS or Enterprise to at least 12.4.16, 13.0.14, 13.1.11, 13.2.7 or 13.3.2 on the corresponding line. This checklist covers the login bug. The other two have different conditions below. 1,5,13,17",
             "code": []
           },
           {
@@ -10344,7 +10497,7 @@
             "num": "3",
             "title": "They already have Grafana's encrypted data",
             "hint": null,
-            "body": "The bug only turns ciphertext the instance produced back into plaintext: for example data source passwords and contact point credentials. On its own it reveals nothing, so it matters where a database copy, backup or leaked row is in someone else's hands. 2,9",
+            "body": "The bug only turns ciphertext the instance produced back into plaintext: for example data source passwords and contact point credentials. On its own it reveals nothing, so it matters where a database copy, backup or leaked row is in someone else's hands. 2,9,13",
             "code": []
           }
         ],
@@ -10353,35 +10506,35 @@
             "num": "1",
             "title": "Update Grafana",
             "hint": null,
-            "body": "Update to 13.3.2, 13.2.7, 13.1.11, 13.0.14 or 12.4.16 (24 Nov 2026), which fix all three bugs. On 12.3 or older, move to a supported line. 1,5 Latest safe versions checked 3 Dec Grafana → 13.3 13.3.2 13.2 13.2.7 13.1 13.1.11 13.0 13.0.14 12.4 12.4.16 Grafana supports each minor release for 9 months, and the last minor release of a major version (12.4) for 15 months. Older lines, such as 12.3, get no more patches: upgrade to a supported line.",
+            "body": "Use 13.3.2, 13.2.7, 13.1.11, 13.0.14 or 12.4.16 or later on the corresponding line. The 13.3 line already had the snapshot fix. On 12.3 or older, move to a supported line. 1,5,12,13,14,4 Latest safe versions checked 3 Dec Grafana → 13.3 13.3.2 13.2 13.2.7 13.1 13.1.11 13.0 13.0.14 12.4 12.4.16 Grafana supports each minor release for 9 months, and the last minor release of a major version (12.4) for 15 months. Older lines, such as 12.3, get no more patches: upgrade to a supported line.",
             "code": []
           },
           {
             "num": "2",
             "title": "Our precaution: rotate secrets",
             "hint": null,
-            "body": "Grafana hasn't said to rotate anything; this is our advice. If a copy of Grafana's database or a backup has ever left your control, we'd rotate the data source and contact point credentials stored in Grafana, because the login bug could have turned them into plaintext. If Editors you don't fully trust could test contact points, we'd rotate contact point credentials too, because the contact point bug could have sent them to their own URL. 1,2",
+            "body": "Grafana hasn't said to rotate anything; this is our advice. If a copy of Grafana's database or a backup has ever left your control, we'd rotate the data source and contact point credentials stored in Grafana, because the login bug could have turned them into plaintext. If users you don't fully trust could test contact points, we'd rotate contact point credentials too, because the contact point bug could have sent them to their own URL. 1,2,13,14",
             "code": []
           },
           {
             "num": "3",
-            "title": "The other two fixes",
+            "title": "Check who could test contact points",
             "hint": null,
-            "body": "These matter if someone you don't fully trust has Editor access. Contact point tests: an Editor could test an existing contact point under a different schema version or type, point it at their own URL and have its stored secrets sent there; secrets echoed in notifier errors also came back to the caller. Snapshots (12.4 to 13.2): the newer snapshot API checked only the delete permission Editors have, not \"creator or can edit the dashboard\" like the old API. The 24 Nov releases add that check; 13.3 fixed it in 13.3.0. 2,3,11,4,7,8",
+            "body": "CVE-2026-107561 affects Grafana from 12.4.0 until the fixed releases. Editors can test contact points by default. That let them retrieve stored credentials without permission to change protected fields. We'd also check custom roles with permission to test contact points. 14,2,7",
             "code": []
           },
           {
             "num": "4",
-            "title": "Which CVE is which",
+            "title": "Check for missing snapshots",
             "hint": null,
-            "body": "Grafana hasn't published advisories or CVE records yet. Our reading of the code: the snapshot fix matches CVE-2026-88943, the one ID missing from 13.3.2's notes; the login and contact point fixes are CVE-2026-107561 and CVE-2026-88960, in an order Grafana hasn't said. We'll check again for Grafana's advisory by 2 Dec 2026. 1,2",
+            "body": "CVE-2026-88943 let Editors delete snapshots across their organisation through the newer API, even for dashboards they couldn't see. It affects 12.4.4 through 12.4.15 and the unpatched 13.0 to 13.2 lines. Grafana says this was an incomplete fix for CVE-2026-28380. 12,4,8,11",
             "code": []
           },
           {
             "num": "5",
             "title": "Why it isn't Patch now",
             "hint": null,
-            "body": "No exploit or attacks are known, it isn't on CISA's exploited list, the login bug needs data the attacker would already have to have stolen, and the other two need an Editor login. We'd raise it if an exploit appears or attacks are reported. 1,2,6",
+            "body": "We found no public exploit or reports of attacks. None of the three is on CISA's exploited list. The login bug requires a copy of encrypted data and the other two require specific permissions. 6,15,16,17",
             "code": []
           }
         ],
@@ -10440,9 +10593,43 @@
             "url": "https://github.com/grafana/grafana/commit/19c0190bc45d13529e1a986a20247c832d469895",
             "title": "GitHub: 13.2.7 release commit, adds the snapshot delete check, also on the delete key lookup",
             "date": "24 Nov"
+          },
+          {
+            "url": "https://grafana.com/security/security-advisories/cve-2026-88943/",
+            "title": "Grafana advisory for CVE-2026-88943 on snapshot deletion",
+            "date": null
+          },
+          {
+            "url": "https://grafana.com/security/security-advisories/cve-2026-88960/",
+            "title": "Grafana advisory for CVE-2026-88960 on login page and encrypted secrets",
+            "date": null
+          },
+          {
+            "url": "https://grafana.com/security/security-advisories/cve-2026-107561/",
+            "title": "Grafana advisory for CVE-2026-107561 on contact point test permissions",
+            "date": null
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-107561",
+            "title": "CVE record and CISA exploitation assessment for CVE-2026-107561",
+            "date": null
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-88943",
+            "title": "CVE record and CISA exploitation assessment for CVE-2026-88943",
+            "date": null
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-88960",
+            "title": "CVE record and CISA exploitation assessment for CVE-2026-88960",
+            "date": null
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-12",
+            "text": "Grafana identified all three bugs. The contact point issue requires permission to test a contact point, which Editors have by default. Added affected ranges and the link to an earlier snapshot fix."
+          },
           {
             "date": "2026-11-25",
             "text": "Published."
@@ -12139,7 +12326,7 @@
             "num": "1",
             "title": "Update the kernel and reboot",
             "hint": null,
-            "body": "Fixed: Debian 13 in 6.12.113-1 (DSA-6568-1) and Debian 12's optional linux-6.12 kernel in 6.12.113-1~deb12u1; Ubuntu 26.04 in 7.0.0-42.42, 24.04 in 6.8.0-149.149 and 22.04's 6.8 HWE kernel in 6.8.0-149.149~22.04.1; RHEL 10.3 in 6.12.0-264.19.1.el10_3 and RHEL 10.2 EUS in 6.12.0-211.76.1.el10_2 (both 23 Nov), RHEL 9 in 5.14.0-741.24.1.el9_9 (19 Nov; 20 Nov in Red Hat's CVE data) and RHEL 9.8 EUS in 5.14.0-687.69.1.el9_8 (24 Nov). A few Ubuntu kernels for NVIDIA and Xilinx hardware are still pending (no date given). For a device with its own vendor kernel, Drivesec says to look for the vendor's advisory for CVE-2026-98232 or for fix commit 3d676e458fe0 in its source. 11,10,9,1,3 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
+            "body": "Fixed: Debian 13 in 6.12.113-1 (DSA-6568-1) and Debian 12's optional linux-6.12 kernel in 6.12.113-1~deb12u1; Ubuntu 26.04 in 7.0.0-42.42, 24.04 in 6.8.0-149.149 and 22.04's 6.8 HWE kernel in 6.8.0-149.149~22.04.1; RHEL 10.3 in 6.12.0-264.19.1.el10_3 and RHEL 10.2 EUS in 6.12.0-211.76.1.el10_2 (both 23 Nov), RHEL 9 in 5.14.0-741.24.1.el9_9 (19 Nov; 20 Nov in Red Hat's CVE data) and RHEL 9.8 EUS in 5.14.0-687.69.1.el9_8 (24 Nov). A few Ubuntu kernels for NVIDIA and Xilinx hardware are still pending (no date given). For a device with its own vendor kernel, Drivesec says to look for the vendor's advisory for CVE-2026-98232 or for fix commit 3d676e458fe0 in its source. 11,10,9,1,3 Latest safe versions checked 12 Dec Linux kernel → Debian 13 6.12.121-1 Debian 12 6.1.194-1 Ubuntu 26.04 7.0.0-48.48 Ubuntu 24.04 6.8.0-155.155 Ubuntu 22.04 5.15.0-208.218 RHEL 10.3 6.12.0-264.24.1.el10_3 RHEL 10.2 6.12.0-211.80.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
             "code": []
           },
           {
@@ -12256,7 +12443,7 @@
       "slug": "whatsapp-nov-2026",
       "name": "WhatsApp Nov fixes",
       "meta": "WhatsApp · CVE-2026-23871, CVE-2026-102769, CVE-2026-44908",
-      "line": "An IP leak, a tap-needed bug and a Meta-internal one.",
+      "line": "Android IP leak on CISA's exploited list.",
       "verdict": "Next cycle",
       "scareLevel": 1.3,
       "meterLabel": "Keep an eye on it",
@@ -12267,7 +12454,7 @@
         "kicker": "WhatsApp · CVE-2026-23871 · CVE-2026-102769 · CVE-2026-44908",
         "name": "WhatsApp Nov fixes",
         "verdict": "Next cycle",
-        "verdictHint": "An IP leak, a tap-needed bug and a Meta-internal one.",
+        "verdictHint": "Android IP leak on CISA's exploited list.",
         "summary": "",
         "meterLabel": "Keep an eye on it",
         "meterHint": "Patch on schedule. Watch for news.",
@@ -12278,11 +12465,11 @@
           },
           {
             "yes": true,
-            "text": "✓ Attacks seen in the wild 2,5,6,7"
+            "text": "✓ Attacks seen in the wild 2,5,6,7,8"
           },
           {
-            "yes": false,
-            "text": "Not on CISA's exploited list 8"
+            "yes": true,
+            "text": "✓ On CISA's exploited list (fix by 23 Dec) 8"
           }
         ],
         "affected": [
@@ -12313,7 +12500,7 @@
             "num": "2",
             "title": "Why it isn't Patch now",
             "hint": null,
-            "body": "Attacks were reported only for the IP address bug, and it only reveals an IP address: Meta rates it 3.5 (Low). WhatsApp says it may have been abused with spam messages, and a spokesperson told SecurityWeek \"we believe a scammer was using it to make their scam message seem more credible\". HKCERT says it is being exploited in scattered cases, while CISA's early assessment in the CVE records says no exploitation for all three. Meta rates the other two 6.8 and 4.8 (Medium), and its score for the order-message bug says working exploit code exists; no source links to public code. None of the three is on CISA's list of exploited bugs. 2,3,4,6,7,8",
+            "body": "Only the Android IP leak (CVE-2026-23871) is on CISA's exploited list. HKCERT reports scattered exploitation. Meta rates the bug Low (3.5). A spokesperson told SecurityWeek \"we believe a scammer was using it to make their scam message seem more credible\". We recommend a routine update because the reported exposure is limited to the IP address. Meta rates the other two bugs 6.8 and 4.8 (Medium). Its score for the order-message bug indicates working exploit code, but we found no public code. 2,3,4,6,7,8",
             "code": []
           }
         ],
@@ -12325,7 +12512,7 @@
           },
           {
             "url": "https://www.cve.org/CVERecord?id=CVE-2026-23871",
-            "title": "CVE record: CVE-2026-23871, ad-reply IP leak, may have been abused, Meta 3.5, CISA exploitation none",
+            "title": "CVE record for CVE-2026-23871, affected Android apps, Meta's Low rating and CISA's KEV entry",
             "date": "20 Nov"
           },
           {
@@ -12354,12 +12541,16 @@
             "date": "23 Nov"
           },
           {
-            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-            "title": "CISA KEV catalog: none of the three listed",
+            "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "title": "CISA KEV catalog for CVE-2026-23871, date added and deadline",
             "date": null
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-12",
+            "text": "CISA added the Android IP leak (CVE-2026-23871) to KEV on 9 Dec 2026. The other two bugs remain off the list. Our advice is unchanged."
+          },
           {
             "date": "2026-11-23",
             "text": "Published."
@@ -12404,9 +12595,9 @@
         "affected": [
           {
             "num": "1",
-            "title": "Tomcat before 11.0.29 / 10.1.62 / 9.0.124",
+            "title": "Check your Tomcat release and cluster setup",
             "hint": "command",
-            "body": "Every earlier 11.0, 10.1 and 9.0 release; end-of-life 8.5 and older get no fixes. The critical cluster bug is the exception: it affects only 11.0.29, 10.1.62 and 9.0.124. Spring Boot embeds Tomcat, and its newest releases (4.2.0, 4.1.3 and 4.0.10) still bring in 11.0.27; check with ./mvnw dependency:tree -Dincludes=org.apache.tomcat.embed . 1,2,3,13,14 $CATALINA_HOME/bin/version.sh",
+            "body": "Nine fixes shipped in 11.0.29, 10.1.62 and 9.0.124. Those exact releases have the TLS-PSK bug. Check for the deprecated EncryptInterceptor even on newer versions. Spring Boot embeds Tomcat, so check the version your build uses. 1,2,3,7,8,14,18 $CATALINA_HOME/bin/version.sh",
             "code": [
               "$CATALINA_HOME/bin/version.sh"
             ]
@@ -12424,23 +12615,23 @@
         "actions": [
           {
             "num": "1",
-            "title": "Upgrade to 11.0.29, 10.1.62 or 9.0.124",
+            "title": "Upgrade to 11.0.30, 10.1.63 or 9.0.125 or later",
             "hint": null,
-            "body": "Released 13 to 16 Nov 2026, these fix 9 of the 11 bugs; the two cluster bugs aren't fixed in them (see below). Tomcat 8.5 gets no fixes (end of life since 31 Mar 2024), and 9.0 support ends on 31 Mar 2027. 12,13,1,2,3 Latest safe versions checked 3 Dec Apache Tomcat → 11.0 11.0.29 10.1 10.1.62 9.0 9.0.124 Tomcat 8.5 reached end of life on 31 Mar 2024 and gets no fixes; 10.0 and older are also unsupported. Spring Boot embeds Tomcat and pins its own version.",
+            "body": "Apache released 11.0.30 and 9.0.125 on 8 Dec 2026 and 10.1.63 on 9 Dec. Its security pages still mark the fixes as unreleased, but its release announcements and version table confirm all three shipped. Tomcat 8.5 is unsupported and 9.0 support ends on 31 Mar 2027. 1,2,3,12,13,18 Latest safe versions checked 12 Dec Apache Tomcat → 11.0 11.0.30 10.1 10.1.63 9.0 9.0.125 Tomcat 8.5 reached end of life on 31 Mar 2024 and gets no fixes; 10.0 and older are also unsupported. Spring Boot embeds Tomcat and pins its own version.",
             "code": []
           },
           {
             "num": "2",
             "title": "Spring Boot: set the Tomcat version",
             "hint": null,
-            "body": "No Spring Boot release brings in a fixed Tomcat yet. Set the tomcat.version property to 11.0.29 in your build, the documented way to override a version Spring Boot manages. HTTP/2 is off unless you set server.http2.enabled . 14,15,16",
+            "body": "Spring Boot 4.2.0, 4.1.3 and 4.0.10 all manage Tomcat 11.0.27. In builds using that version, set tomcat.version to 11.0.30 or later. HTTP/2 is off unless you set server.http2.enabled . 14,15,16,18,19,20",
             "code": []
           },
           {
             "num": "3",
-            "title": "Clusters: stay on TLS 1.2",
+            "title": "Clusters using TLS-PSK or EncryptInterceptor",
             "hint": null,
-            "body": "If your cluster uses TLS-PSK, keep it on TLS 1.2: on TLS 1.3 a node without the key can join (CVE-2026-133325). The fix comes in 11.0.30, 10.1.63 and 9.0.125; on 29 Nov Apache still listed them as not yet released, with no date announced. We'll check again by 3 Dec 2026. The old EncryptInterceptor isn't fixed (CVE-2026-95517) and Apache has deprecated it: move to TLS-PSK on TLS 1.2. 1,2,3,7,8",
+            "body": "On the affected releases a node can join a TLS-PSK cluster without the key if you use TLS 1.3 (CVE-2026-133325). Use TLS 1.2 until you update. Apache deprecated EncryptInterceptor (CVE-2026-95517) without fixing it. Move those clusters to TLS-PSK. Apache's affected ranges for EncryptInterceptor stop before the November releases, but the same pages say the flaws remain unaddressed and tell all users to switch. 1,2,3,7,8,12,18",
             "code": []
           },
           {
@@ -12536,9 +12727,28 @@
             "url": "https://tomcat.apache.org/tomcat-11.0-doc/cdi.html",
             "title": "Tomcat docs: the OWB module must be built from source",
             "date": null
+          },
+          {
+            "url": "https://tomcat.apache.org/whichversion.html",
+            "title": "Apache Tomcat release table for all three supported lines",
+            "date": null
+          },
+          {
+            "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.2.0/spring-boot-dependencies-4.2.0.pom",
+            "title": "Spring Boot 4.2.0 dependency list for Tomcat",
+            "date": null
+          },
+          {
+            "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.0.10/spring-boot-dependencies-4.0.10.pom",
+            "title": "Spring Boot 4.0.10 dependency list for Tomcat",
+            "date": null
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-12",
+            "text": "The December releases fix the TLS-PSK cluster bug. If you installed the November update and use TLS-PSK with TLS 1.3, update again. EncryptInterceptor remains unfixed."
+          },
           {
             "date": "2026-11-29",
             "text": "Rechecked: the cluster fix (11.0.30, 10.1.63, 9.0.125) is still not released, and no Spring Boot release brings in a fixed Tomcat yet."
@@ -12772,7 +12982,7 @@
             "num": "1",
             "title": "Update the kernel as usual",
             "hint": null,
-            "body": "Debian 13 has the fix in 6.12.118-1 (DSA-6652-1). Debian 12, Ubuntu 20.04 to 26.10 and Ubuntu 18.04's 5.4 kernels ( linux-hwe-5.4 and the cloud and Raspberry Pi 5.4 kernels) are still listed as vulnerable, and Red Hat has deferred the fix for RHEL 9 and 10, so take it when your distro ships it. Red Hat, Ubuntu and Debian list no workaround. 4,5,6 Latest safe versions checked 3 Dec Linux kernel → Debian 13 6.12.118-1 Debian 12 6.1.192-3 Ubuntu 26.04 7.0.0-44.44 Ubuntu 24.04 6.8.0-151.151 Ubuntu 22.04 5.15.0-204.214 RHEL 10.3 6.12.0-264.22.1.el10_3 RHEL 10.2 6.12.0-211.78.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
+            "body": "Debian 13 has the fix in 6.12.118-1 (DSA-6652-1). Debian 12, Ubuntu 20.04 to 26.10 and Ubuntu 18.04's 5.4 kernels ( linux-hwe-5.4 and the cloud and Raspberry Pi 5.4 kernels) are still listed as vulnerable, and Red Hat has deferred the fix for RHEL 9 and 10, so take it when your distro ships it. Red Hat, Ubuntu and Debian list no workaround. 4,5,6 Latest safe versions checked 12 Dec Linux kernel → Debian 13 6.12.121-1 Debian 12 6.1.194-1 Ubuntu 26.04 7.0.0-48.48 Ubuntu 24.04 6.8.0-155.155 Ubuntu 22.04 5.15.0-208.218 RHEL 10.3 6.12.0-264.24.1.el10_3 RHEL 10.2 6.12.0-211.80.1.el10_2 RHEL 9 5.14.0-741.35.1.el9_9 RHEL 8 4.18.0-553.197.1.el8_10 Ubuntu 26.10: 7.3.0-11.12. Cloud and HWE kernels have their own versions.",
             "code": []
           },
           {
@@ -13092,7 +13302,7 @@
             "num": "2",
             "title": "Something encodes ~1.6 GB at once",
             "hint": null,
-            "body": "A program has to pass more than (INT_MAX / 4) * 3 bytes, about 1.6 GB, to EVP_EncodeBlock() in one call. The fix's pull request named the proxy login of openssl s_client -proxy_pass as a path, but OpenSSL's CVE record now says the command-line tools can't practically be made to do it, and that TLS, QUIC and CMS never encode buffers that size. The fix changes only the base64 code and the HTTP proxy login code. 1,2",
+            "body": "A program has to pass more than (INT_MAX / 4) * 3 bytes, about 1.6 GB, to EVP_EncodeBlock() in one call. The original pull request named the proxy login of openssl s_client -proxy_pass as a path, but OpenSSL's CVE record now says the command-line tools can't practically be made to do it, and that TLS, QUIC and CMS never encode buffers that size. That proposal changes only the base64 code and the HTTP proxy login code. 1,2",
             "code": []
           },
           {
@@ -13108,7 +13318,7 @@
             "num": "1",
             "title": "4.1.1 and 4.0.4 don't fix it",
             "hint": null,
-            "body": "OpenSSL's CVE record still names 4.1.1 and 4.0.4 as the first fixed versions, and both shipped on 1 Dec 2026, but their release notes don't list this CVE and crypto/evp/encode.c is unchanged in both (from 4.1.0 and 4.0.3). The fix is still an open pull request, with changes requested. Updating to 4.1.1 or 4.0.4 is still worth it for the other bugs they fix, but not for this one. We'll check again by 9 Dec 2026. 1,2,10,11,12,13",
+            "body": "OpenSSL's CVE record still names 4.1.1 and 4.0.4 as the first fixed versions, and both shipped on 1 Dec 2026, but their release notes don't list this CVE and crypto/evp/encode.c is unchanged in both (from 4.1.0 and 4.0.3). One proposal changes the existing function, with a separate change for callers. An alternative has approvals but is on hold. It adds two new functions and leaves EVP_EncodeBlock() unchanged. None has merged. Updating to 4.1.1 or 4.0.4 is still worth it for the other bugs they fix, but not for this one. We'll check again by 16 Dec 2026. 1,2,10,11,12,13,14,15",
             "code": []
           },
           {
@@ -13122,7 +13332,7 @@
             "num": "3",
             "title": "Cap input in your own code",
             "hint": null,
-            "body": "If your code calls EVP_EncodeBlock() on data from others, reject inputs over (INT_MAX / 4) * 3 bytes. That's the limit OpenSSL's fix enforces. 2",
+            "body": "If your code calls EVP_EncodeBlock() on data from others, reject inputs over (INT_MAX / 4) * 3 bytes. That's the limit in the original proposal. Don't assume a future upgrade will add that check to the existing function. 2,14",
             "code": []
           }
         ],
@@ -13191,9 +13401,23 @@
             "url": "https://github.com/openssl/openssl/compare/openssl-4.0.3...openssl-4.0.4",
             "title": "GitHub: openssl-4.0.3 to openssl-4.0.4 compare; crypto/evp/encode.c unchanged",
             "date": null
+          },
+          {
+            "url": "https://github.com/openssl/openssl/pull/34093",
+            "title": "OpenSSL pull request 34093 proposes new base64 functions",
+            "date": null
+          },
+          {
+            "url": "https://github.com/openssl/openssl/pull/33710",
+            "title": "OpenSSL pull request 33710 proposes checking the return value in callers",
+            "date": null
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-12",
+            "text": "An alternative proposal would leave the existing function unchanged. We now stress checking input size in your own code. Neither 4.1.1 nor 4.0.4 fixes this bug."
+          },
           {
             "date": "2026-12-02",
             "text": "OpenSSL 4.1.1 and 4.0.4 shipped on 1 Dec without this fix, though the CVE record still names them; the fix is still an open pull request. Debian's tracker also marks its OpenSSL 3.0, 3.5 and 3.6 packages vulnerable, so 3.x users shouldn't rule themselves out."
@@ -13295,20 +13519,20 @@
     {
       "slug": "tomcat",
       "name": "Apache Tomcat",
-      "meta": "1 bug · checked 3 Dec",
+      "meta": "1 bug · checked 12 Dec",
       "nofix": true,
       "chips": [
         {
           "line": "11.0",
-          "version": "11.0.29"
+          "version": "11.0.30"
         },
         {
           "line": "10.1",
-          "version": "10.1.62"
+          "version": "10.1.63"
         },
         {
           "line": "9.0",
-          "version": "9.0.124"
+          "version": "9.0.125"
         }
       ],
       "url": "https://tldrcve.com/versions/tomcat/"
@@ -13568,7 +13792,7 @@
     {
       "slug": "exchange",
       "name": "Exchange Server",
-      "meta": "1 bug · checked 7 Dec",
+      "meta": "1 bug · checked 12 Dec",
       "nofix": true,
       "chips": [],
       "url": "https://tldrcve.com/versions/exchange/"
@@ -13744,36 +13968,36 @@
     {
       "slug": "linux-kernel",
       "name": "Linux kernel",
-      "meta": "7 bugs · checked 3 Dec",
+      "meta": "7 bugs · checked 12 Dec",
       "nofix": true,
       "chips": [
         {
           "line": "Debian 13",
-          "version": "6.12.118-1"
+          "version": "6.12.121-1"
         },
         {
           "line": "Debian 12",
-          "version": "6.1.192-3"
+          "version": "6.1.194-1"
         },
         {
           "line": "Ubuntu 26.04",
-          "version": "7.0.0-44.44"
+          "version": "7.0.0-48.48"
         },
         {
           "line": "Ubuntu 24.04",
-          "version": "6.8.0-151.151"
+          "version": "6.8.0-155.155"
         },
         {
           "line": "Ubuntu 22.04",
-          "version": "5.15.0-204.214"
+          "version": "5.15.0-208.218"
         },
         {
           "line": "RHEL 10.3",
-          "version": "6.12.0-264.22.1.el10_3"
+          "version": "6.12.0-264.24.1.el10_3"
         },
         {
           "line": "RHEL 10.2",
-          "version": "6.12.0-211.78.1.el10_2"
+          "version": "6.12.0-211.80.1.el10_2"
         },
         {
           "line": "RHEL 9",
@@ -14133,7 +14357,7 @@
     {
       "slug": "orjson",
       "name": "orjson",
-      "meta": "1 bug · checked 12 Dec",
+      "meta": "1 bug · checked 13 Dec",
       "nofix": true,
       "chips": [],
       "url": "https://tldrcve.com/versions/orjson/"
