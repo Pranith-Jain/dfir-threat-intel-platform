@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, FileSearch, Search } from 'lucide-react';
 import { DataState } from '../../components/DataState';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface Wordlist {
   id: string;
@@ -116,6 +118,22 @@ export default function PhishingWordlists(): JSX.Element {
         </div>
       )}
 
+      {data && data.lists.length > 0 && (
+        <div className="mt-4 mb-4">
+          <AiSummaryCard
+            surface="Phishing Hunting Wordlists"
+            dayKey={data.generated_at?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={data.lists.slice(0, 20).map((l) => ({
+              title: l.label,
+              body: `${l.blurb} · ${l.line_count.toLocaleString()} entries`,
+              source: 'PhishingSecLists',
+            }))}
+          />
+        </div>
+      )}
+
       {active && (
         <>
           <p className="text-xs text-muted leading-relaxed mb-4">{active.blurb}</p>
@@ -133,6 +151,12 @@ export default function PhishingWordlists(): JSX.Element {
                   aria-label="Filter wordlist entries"
                 />
               </div>
+              <PostAnalysisButton
+                compact
+                title={active.label}
+                description={`${active.blurb} ${active.line_count.toLocaleString()} entries.`}
+                source="PhishingSecLists"
+              />
               <button
                 type="button"
                 onClick={copyList}

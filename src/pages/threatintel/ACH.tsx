@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { errMessage } from '../../lib/log';
 import {
   Brain,
@@ -156,6 +158,20 @@ export default function ACH(): JSX.Element {
             </div>
           </div>
 
+          {result.hypotheses.length > 0 && (
+            <AiSummaryCard
+              surface="Analysis of Competing Hypotheses"
+              dayKey={result.generated_at?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={result.hypotheses.slice(0, 20).map((h) => ({
+                title: h.label,
+                body: h.description ?? '',
+                source: result.topic,
+              }))}
+            />
+          )}
+
           {/* Hypothesis matrix */}
           <div className="space-y-4">
             {result.hypotheses.map((h, i) => {
@@ -211,6 +227,14 @@ export default function ACH(): JSX.Element {
                   {isOpen && (
                     <div className="px-4 pb-5 pt-0 border-t border-line-1">
                       <p className="text-xs text-muted mt-3 leading-relaxed">{h.description}</p>
+                      <div className="mt-2 flex justify-end">
+                        <PostAnalysisButton
+                          compact
+                          title={h.label}
+                          description={h.description ?? ''}
+                          source={result.topic}
+                        />
+                      </div>
 
                       {/* Evidence matrix */}
                       <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">

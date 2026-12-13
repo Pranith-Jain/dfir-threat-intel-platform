@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
 import { MaturityPanel } from '../../components/threatintel/MaturityPanel';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { errMessage } from '../../lib/log';
 // recharts (~540KB) lives behind the `cves` tab only — a static import here
 // would make every IntelDashboard visit parse it even on `tab==='overview'`.
@@ -458,6 +460,22 @@ export default function IntelDashboard(): JSX.Element {
             </section>
           )}
 
+          {feedData?.rows && feedData.rows.length > 0 && (
+            <div className="mb-8">
+              <AiSummaryCard
+                surface="Intel Dashboard feed health"
+                dayKey={feedData.generated_at?.slice(0, 10)}
+                requireAdmin={false}
+                autoFetch={false}
+                items={feedData.rows.slice(0, 20).map((r) => ({
+                  title: r.label,
+                  body: `${r.status}: ${r.reason}`,
+                  source: 'Intel Dashboard',
+                }))}
+              />
+            </div>
+          )}
+
           {/* ── Feed Detail Table ────────────────────────────────────── */}
           {feedData?.rows && feedData.rows.length > 0 && (
             <section className="mb-8">
@@ -533,7 +551,17 @@ export default function IntelDashboard(): JSX.Element {
                         {
                           key: 'reason',
                           header: 'Reason',
-                          render: (row) => <span className="text-xs text-muted line-clamp-1">{row.reason}</span>,
+                          render: (row) => (
+                            <span className="flex items-center gap-2">
+                              <span className="text-xs text-muted line-clamp-1">{row.reason}</span>
+                              <PostAnalysisButton
+                                compact
+                                title={row.label}
+                                description={`${row.status}: ${row.reason}`}
+                                source="Intel Dashboard"
+                              />
+                            </span>
+                          ),
                         },
                       ] as DataTableColumn<(typeof feedData.rows)[number]>[]
                     }
@@ -560,6 +588,14 @@ export default function IntelDashboard(): JSX.Element {
                       <span className="font-mono text-sm font-semibold text-heading">{src.id}</span>
                       <span className="text-xs text-muted ml-2">({src.status})</span>
                       <p className="text-xs text-muted mt-0.5">{src.reason}</p>
+                      <span className="mt-1 inline-block">
+                        <PostAnalysisButton
+                          compact
+                          title={src.id}
+                          description={`${src.status}: ${src.reason}`}
+                          source="Intel Dashboard"
+                        />
+                      </span>
                     </div>
                   </div>
                 ))}

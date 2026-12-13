@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 import { Fingerprint, Search } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { DataState } from '../../components/DataState';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface UsernameMatch {
   username: string;
@@ -162,6 +164,22 @@ export default function ActorUsernames(): JSX.Element {
         </p>
       )}
 
+      {data && data.results.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Actor Username Search"
+            dayKey={data.generated_at?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={data.results.slice(0, 20).map((m) => ({
+              title: m.username,
+              body: m.forums.map((f) => f.forum).join(', '),
+              source: 'Cybercrime forums',
+            }))}
+          />
+        </div>
+      )}
+
       {submitted.trim().length < 2 ? (
         <div className="rounded-xl border border-dashed border-line-2 p-8 text-center text-sm font-mono text-muted">
           Enter at least 2 characters and hit search.
@@ -183,6 +201,12 @@ export default function ActorUsernames(): JSX.Element {
                   <span className="text-mini font-mono text-muted shrink-0">
                     {m.forum_count} forum{m.forum_count === 1 ? '' : 's'}
                   </span>
+                  <PostAnalysisButton
+                    compact
+                    title={m.username}
+                    description={m.forums.map((f) => f.forum).join(', ')}
+                    source="Cybercrime forums"
+                  />
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {m.forums.map((f) => (

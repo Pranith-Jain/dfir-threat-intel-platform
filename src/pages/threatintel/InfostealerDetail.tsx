@@ -4,6 +4,8 @@ import { Bug, Copy, ExternalLink, Radio, Globe, Calendar, Shield, Layers } from 
 import { INFOSTEALER_FAMILIES } from '../../data/threatintel/infostealer-families';
 import { sanitizeUrl } from '../../lib/sanitize-url';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface SampleItem {
   family: string;
@@ -175,7 +177,10 @@ export default function InfostealerDetail(): JSX.Element {
       </div>
 
       <section className="mb-8 animate-fade-in-up">
-        <p className="text-sm text-body leading-relaxed">{family.description}</p>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <p className="min-w-0 flex-1 text-sm text-body leading-relaxed">{family.description}</p>
+          <PostAnalysisButton title={family.name} description={family.description} source="Infostealer families" />
+        </div>
       </section>
 
       <section className="mb-8">
@@ -243,39 +248,59 @@ export default function InfostealerDetail(): JSX.Element {
         ) : samples.length === 0 ? (
           <p className="font-mono text-meta text-muted">No live samples in the current 24h window.</p>
         ) : (
-          <ul className="grid gap-2 md:grid-cols-2">
-            {samples.map((s, i) => (
-              <li key={i} className="surface-card p-3">
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="rounded border border-rose-500/40 bg-rose-500/10 px-1.5 py-0.5 font-mono text-micro uppercase text-rose-700 dark:text-rose-300">
-                    {s.family}
-                  </span>
-                  {s.file_type && <span className="font-mono text-micro text-muted">{s.file_type}</span>}
-                </div>
-                <div className="flex items-center gap-2">
-                  <a
-                    href={sanitizeUrl(s.url)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-mono text-mini text-rose-600 dark:text-rose-400 hover:underline break-all flex-1 min-w-0 transition-colors"
-                  >
-                    <code>{s.sha256.slice(0, 32)}…</code>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => void navigator.clipboard.writeText(s.sha256)}
-                    className="shrink-0 rounded border border-line-1 p-1 text-muted hover:text-rose-600"
-                    aria-label="Copy SHA256"
-                  >
-                    <Copy size={11} />
-                  </button>
-                </div>
-                <p className="font-mono text-micro text-muted mt-1">
-                  {s.reporter ? `by ${s.reporter}` : ''} {s.first_seen ?? ''}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <>
+            <div className="mb-3">
+              <AiSummaryCard
+                surface={`${family.name} live samples`}
+                requireAdmin={false}
+                autoFetch={false}
+                items={samples.slice(0, 20).map((s) => ({
+                  title: s.sha256,
+                  body: `${s.family} sample${s.file_type ? ` (${s.file_type})` : ''}${s.reporter ? ` by ${s.reporter}` : ''}`,
+                  source: 'MalwareBazaar',
+                }))}
+              />
+            </div>
+            <ul className="grid gap-2 md:grid-cols-2">
+              {samples.map((s, i) => (
+                <li key={i} className="surface-card p-3">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="rounded border border-rose-500/40 bg-rose-500/10 px-1.5 py-0.5 font-mono text-micro uppercase text-rose-700 dark:text-rose-300">
+                      {s.family}
+                    </span>
+                    {s.file_type && <span className="font-mono text-micro text-muted">{s.file_type}</span>}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={sanitizeUrl(s.url)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-mini text-rose-600 dark:text-rose-400 hover:underline break-all flex-1 min-w-0 transition-colors"
+                    >
+                      <code>{s.sha256.slice(0, 32)}…</code>
+                    </a>
+                    <PostAnalysisButton
+                      compact
+                      title={s.sha256}
+                      description={`${s.family} sample${s.file_type ? ` (${s.file_type})` : ''}`}
+                      source="MalwareBazaar"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => void navigator.clipboard.writeText(s.sha256)}
+                      className="shrink-0 rounded border border-line-1 p-1 text-muted hover:text-rose-600"
+                      aria-label="Copy SHA256"
+                    >
+                      <Copy size={11} />
+                    </button>
+                  </div>
+                  <p className="font-mono text-micro text-muted mt-1">
+                    {s.reporter ? `by ${s.reporter}` : ''} {s.first_seen ?? ''}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
       </section>
 
@@ -305,6 +330,12 @@ export default function InfostealerDetail(): JSX.Element {
                 </div>
                 <div className="flex items-center gap-2 mt-1">
                   <code className="font-mono text-mini text-muted break-all flex-1 min-w-0">{x.value}</code>
+                  <PostAnalysisButton
+                    compact
+                    title={x.value}
+                    description={`${x.family} ${x.kind} indicator from ${x.source}`}
+                    source="Live C2 / IOCs"
+                  />
                   <button
                     type="button"
                     onClick={() => void navigator.clipboard.writeText(x.value)}

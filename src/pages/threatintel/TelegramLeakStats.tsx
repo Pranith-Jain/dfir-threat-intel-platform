@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { SEVERITY_BAR, type Severity } from '../../components/severity';
 import { AlertTriangle, BarChart3, Activity, Globe, Send, TrendingUp } from 'lucide-react';
 
@@ -57,6 +59,25 @@ export default function TelegramLeakStats(): JSX.Element {
     >
       {stats && (
         <div className="space-y-8">
+          {(stats.top_channels.length > 0 || stats.top_domains.length > 0) && (
+            <AiSummaryCard
+              surface="Telegram Leak Stats"
+              requireAdmin={false}
+              autoFetch={false}
+              items={[
+                ...stats.top_channels.slice(0, 10).map((ch) => ({
+                  title: ch.channel_handle,
+                  body: `${ch.n} leak entries`,
+                  source: 'Telegram leak monitor',
+                })),
+                ...stats.top_domains.slice(0, 10).map((d) => ({
+                  title: d.domain,
+                  body: `${d.count} hits`,
+                  source: 'Telegram leak monitor',
+                })),
+              ]}
+            />
+          )}
           {/* KPI cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="surface-card p-5">
@@ -120,7 +141,15 @@ export default function TelegramLeakStats(): JSX.Element {
                       <span className="truncate text-body">
                         {i + 1}. {ch.channel_handle}
                       </span>
-                      <span className="text-muted shrink-0 ml-2">{ch.n} entries</span>
+                      <span className="flex items-center gap-2 shrink-0 ml-2">
+                        <span className="text-muted">{ch.n} entries</span>
+                        <PostAnalysisButton
+                          compact
+                          title={ch.channel_handle}
+                          description={`${ch.n} leak entries in monitored Telegram channels`}
+                          source="Telegram leak monitor"
+                        />
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -140,7 +169,15 @@ export default function TelegramLeakStats(): JSX.Element {
                       <span className="truncate text-body">
                         {i + 1}. {d.domain}
                       </span>
-                      <span className="text-muted shrink-0 ml-2">{d.count} hits</span>
+                      <span className="flex items-center gap-2 shrink-0 ml-2">
+                        <span className="text-muted">{d.count} hits</span>
+                        <PostAnalysisButton
+                          compact
+                          title={d.domain}
+                          description={`${d.count} hits in monitored Telegram leak entries`}
+                          source="Telegram leak monitor"
+                        />
+                      </span>
                     </div>
                   ))}
                 </div>

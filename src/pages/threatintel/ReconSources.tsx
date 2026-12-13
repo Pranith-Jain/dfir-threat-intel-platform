@@ -25,6 +25,8 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { PageMeta } from '../../components/PageMeta';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { sanitizeUrl } from '../../lib/sanitize-url';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface Source {
   id: string;
@@ -342,7 +344,10 @@ function SourcePanel({ source }: { source: Source }): JSX.Element {
               {source.kind} · {source.license}
             </div>
           </div>
-          <Upstream url={source.url} />
+          <span className="flex shrink-0 items-center gap-2">
+            <PostAnalysisButton title={source.name} description={source.summary} source={source.name} />
+            <Upstream url={source.url} />
+          </span>
         </div>
         <p className="mt-2 text-mini text-muted">{source.summary}</p>
         <div className="mt-2 flex flex-wrap gap-1">
@@ -369,6 +374,7 @@ function SourceBody({ detail }: { detail: SourceDetail }): JSX.Element {
           entries={detail.assetDiscovery?.entries ?? []}
           categories={detail.assetDiscovery?.categories ?? []}
           note="Full mirror of RedHunt Labs' CC0 Awesome Asset Discovery list."
+          sourceLabel={detail.source.name}
         />
       );
     case 'osint-link':
@@ -377,6 +383,7 @@ function SourceBody({ detail }: { detail: SourceDetail }): JSX.Element {
           entries={detail.osintLink?.entries ?? []}
           categories={detail.osintLink?.categories ?? []}
           note="Names and URLs mirrored from the OSINT.link directory; every entry deep-links upstream."
+          sourceLabel={detail.source.name}
         />
       );
     case 'maxintel':
@@ -385,6 +392,7 @@ function SourceBody({ detail }: { detail: SourceDetail }): JSX.Element {
           entries={detail.maxintel?.tools ?? []}
           categories={detail.maxintel?.categories ?? []}
           note="Tool and guide catalog mirrored from the public llms.txt; each entry deep-links upstream."
+          sourceLabel={detail.source.name}
         />
       );
     case 'aitmpl':
@@ -393,6 +401,7 @@ function SourceBody({ detail }: { detail: SourceDetail }): JSX.Element {
           entries={detail.aitmpl?.components ?? []}
           categories={[]}
           note="Component links sampled from the public marketplace homepage — no upstream code vendored."
+          sourceLabel={detail.source.name}
         />
       );
     case 'artexpot':
@@ -425,10 +434,12 @@ function LinkSource({
   entries,
   categories,
   note,
+  sourceLabel = 'Recon source',
 }: {
   entries: NamedLink[];
   categories: string[];
   note: string;
+  sourceLabel?: string;
 }): JSX.Element {
   const [q, setQ] = useState('');
   const [category, setCategory] = useState('all');
@@ -459,10 +470,30 @@ function LinkSource({
           ))}
         </div>
       )}
+      {filtered.length > 0 && (
+        <AiSummaryCard
+          surface={`Recon Sources: ${sourceLabel}`}
+          requireAdmin={false}
+          autoFetch={false}
+          items={filtered.slice(0, 20).map((e) => ({
+            title: e.name,
+            body: e.description ?? '',
+            source: sourceLabel,
+          }))}
+        />
+      )}
       <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((e) => (
           <div key={`${e.url}-${e.name}`} className="surface-card p-2.5">
-            <Upstream url={e.url} label={e.name} />
+            <div className="flex items-start justify-between gap-2">
+              <Upstream url={e.url} label={e.name} />
+              <PostAnalysisButton
+                compact
+                title={e.name}
+                description={e.description ?? e.category ?? ''}
+                source={sourceLabel}
+              />
+            </div>
             {e.description && <p className="mt-1 line-clamp-2 text-micro text-muted">{e.description}</p>}
             {e.category && <div className="mt-1 font-mono text-micro text-muted">{e.category}</div>}
           </div>
@@ -482,6 +513,18 @@ function ArtexPotBody({ data }: { data?: SourceDetail['artexPot'] }): JSX.Elemen
       <p className="text-mini text-muted">
         {data.note} <Upstream url={data.repoUrl} label={`${data.license} repo`} />
       </p>
+      {data.honeypots.length > 0 && (
+        <AiSummaryCard
+          surface="Recon Sources: ArtexPot"
+          requireAdmin={false}
+          autoFetch={false}
+          items={data.honeypots.slice(0, 20).map((h) => ({
+            title: h.name,
+            body: `Class ${h.klass} honeypot.`,
+            source: 'ArtexPot',
+          }))}
+        />
+      )}
       <div className="grid gap-2 sm:grid-cols-2">
         {data.honeypots.map((h) => (
           <div key={h.url} className="surface-card flex items-center justify-between gap-2 p-2.5">
@@ -490,6 +533,12 @@ function ArtexPotBody({ data }: { data?: SourceDetail['artexPot'] }): JSX.Elemen
               <span className="rounded border border-line-1 px-1.5 py-0.5 font-mono text-micro text-muted">
                 class {h.klass}
               </span>
+              <PostAnalysisButton
+                compact
+                title={h.name}
+                description={`Class ${h.klass} honeypot from ArtexPot.`}
+                source="ArtexPot"
+              />
               <Upstream url={h.url} label="" />
             </span>
           </div>
@@ -506,12 +555,27 @@ function AiHoneypotBody({ data }: { data?: SourceDetail['aiHoneypot'] }): JSX.El
       <p className="text-mini text-muted">
         {data.note} <Upstream url={data.homeUrl} label="upstream" /> · <Upstream url={data.feedUrl} label="Atom feed" />
       </p>
+      {data.detections.length > 0 && (
+        <AiSummaryCard
+          surface="Recon Sources: AI Honeypot"
+          requireAdmin={false}
+          autoFetch={false}
+          items={data.detections.slice(0, 20).map((d) => ({
+            title: d.title,
+            body: d.summary,
+            source: 'AI Honeypot',
+          }))}
+        />
+      )}
       <div className="space-y-1.5">
         {data.detections.map((d) => (
           <div key={d.url} className="surface-card p-2.5">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <Upstream url={d.url} label={d.title} />
-              <span className="shrink-0 font-mono text-micro text-muted">{d.date ?? ''}</span>
+              <span className="flex shrink-0 items-center gap-2">
+                <span className="font-mono text-micro text-muted">{d.date ?? ''}</span>
+                <PostAnalysisButton compact title={d.title} description={d.summary} source="AI Honeypot" />
+              </span>
             </div>
             {d.summary && <p className="mt-0.5 text-mini text-muted">{d.summary}</p>}
           </div>
@@ -531,6 +595,18 @@ function OffensiveAiIntelBody({ data }: { data?: SourceDetail['offensiveAiIntel'
   return (
     <div className="space-y-3">
       <SearchBox value={q} onChange={setQ} placeholder="Search articles, category or tool…" />
+      {articles.length > 0 && (
+        <AiSummaryCard
+          surface="Recon Sources: Offensive AI Intel"
+          requireAdmin={false}
+          autoFetch={false}
+          items={articles.slice(0, 20).map((a) => ({
+            title: a.title,
+            body: `${a.category ?? ''} ${a.evidence ?? ''} ${a.tools.join(', ')}`.trim(),
+            source: 'Offensive AI Intel',
+          }))}
+        />
+      )}
       <div className="space-y-1.5">
         {articles.map((a) => (
           <div
@@ -538,8 +614,16 @@ function OffensiveAiIntelBody({ data }: { data?: SourceDetail['offensiveAiIntel'
             className="surface-card flex flex-wrap items-baseline justify-between gap-3 p-2.5"
           >
             <Upstream url={a.url} label={a.title} />
-            <span className="shrink-0 font-mono text-micro text-muted">
-              {a.date ?? ''} {a.evidence ? `· ${a.evidence}` : ''} {a.tools.length ? `· ${a.tools.join(', ')}` : ''}
+            <span className="flex shrink-0 items-center gap-2">
+              <span className="font-mono text-micro text-muted">
+                {a.date ?? ''} {a.evidence ? `· ${a.evidence}` : ''} {a.tools.length ? `· ${a.tools.join(', ')}` : ''}
+              </span>
+              <PostAnalysisButton
+                compact
+                title={a.title}
+                description={`${a.category ?? ''} ${a.evidence ?? ''} ${a.tools.join(', ')}`.trim()}
+                source="Offensive AI Intel"
+              />
             </span>
           </div>
         ))}
@@ -605,6 +689,18 @@ function OffensiveAgencyBody({ data }: { data?: SourceDetail['offensiveAgency'] 
       ) : (
         <p className="text-mini font-mono text-muted">{oaStatus.loading ? 'loading status…' : 'status unavailable'}</p>
       )}
+      {(oaHosts.data?.data ?? []).length > 0 && (
+        <AiSummaryCard
+          surface="Recon Sources: offensive.agency Hosts"
+          requireAdmin={false}
+          autoFetch={false}
+          items={(oaHosts.data?.data ?? []).slice(0, 20).map((h) => ({
+            title: h.ip,
+            body: `${h.network?.country ?? ''} ${h.network?.org ?? ''} ${(h.agents ?? []).map((a) => `${a.name} (${a.level})`).join(', ')}`.trim(),
+            source: 'offensive.agency',
+          }))}
+        />
+      )}
       <div className="space-y-1.5">
         {(oaHosts.data?.data ?? []).map((h) => (
           <div key={h.ip} className="surface-card flex flex-wrap items-baseline gap-x-3 gap-y-0.5 p-2.5">
@@ -618,6 +714,12 @@ function OffensiveAgencyBody({ data }: { data?: SourceDetail['offensiveAgency'] 
               </span>
             ))}
             <span className="ml-auto font-mono text-micro text-muted">seen {h.last_seen ?? ''}</span>
+            <PostAnalysisButton
+              compact
+              title={h.ip}
+              description={`Honeypot-observed host in ${h.network?.country ?? 'unknown country'} (${h.network?.org ?? 'unknown org'}). Agents: ${(h.agents ?? []).map((a) => `${a.name} (${a.level})`).join(', ')}.`}
+              source="offensive.agency"
+            />
           </div>
         ))}
         {oaHosts.loading && !oaHosts.data && <p className="text-mini font-mono text-muted">loading hosts…</p>}
@@ -652,6 +754,18 @@ function ScanMalwareBody({ data }: { data?: SourceDetail['scanmalware'] }): JSX.
         Live API v{data.version ?? '—'}. Submissions go direct to upstream — this proxy is read-only.{' '}
         <Upstream url={data.docsUrl} label="API docs" />
       </p>
+      {(recent.data?.results ?? []).length > 0 && (
+        <AiSummaryCard
+          surface="Recon Sources: ScanMalware Recent"
+          requireAdmin={false}
+          autoFetch={false}
+          items={(recent.data?.results ?? []).slice(0, 20).map((r) => ({
+            title: r.url,
+            body: `Scan ${r.scan_id}, status ${r.status}${r.title ? `, ${r.title}` : ''}`,
+            source: 'ScanMalware',
+          }))}
+        />
+      )}
       <div className="space-y-1.5">
         {(recent.data?.results ?? []).map((r) => (
           <div key={r.scan_id} className="surface-card flex flex-wrap items-baseline gap-x-3 gap-y-0.5 p-2.5">
@@ -660,6 +774,12 @@ function ScanMalwareBody({ data }: { data?: SourceDetail['scanmalware'] }): JSX.
             <span className="ml-auto font-mono text-micro text-muted">
               {r.submitted_at.slice(0, 16).replace('T', ' ')}
             </span>
+            <PostAnalysisButton
+              compact
+              title={r.url}
+              description={`ScanMalware scan ${r.scan_id} of ${r.url}, status ${r.status}${r.title ? `, ${r.title}` : ''}.`}
+              source="ScanMalware"
+            />
           </div>
         ))}
         {recent.loading && !recent.data && <p className="text-mini font-mono text-muted">loading recent scans…</p>}
@@ -695,7 +815,12 @@ function VulnLookupBody({ data }: { data?: SourceDetail['vulnlookup'] }): JSX.El
         {data.note} Route shape: <code className="font-mono text-micro">/dashboards/&#123;source&#125;</code>.{' '}
         <Upstream url={data.openapiUrl} label="OpenAPI spec" />
       </p>
-      <LinkSource entries={entries} categories={[]} note="Vendor and advisory dashboards." />
+      <LinkSource
+        entries={entries}
+        categories={[]}
+        note="Vendor and advisory dashboards."
+        sourceLabel="Vulnerability-Lookup"
+      />
     </div>
   );
 }

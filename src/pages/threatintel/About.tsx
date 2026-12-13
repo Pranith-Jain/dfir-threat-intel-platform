@@ -2,6 +2,7 @@ import { ShieldCheck, Radio, Layers, GitBranch } from 'lucide-react';
 import { personalInfo } from '../../data/content';
 import { DataDisclaimer } from '../../components/DataDisclaimer';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const PRINCIPLES = [
   {
@@ -49,6 +50,13 @@ export default function ThreatIntelAbout(): JSX.Element {
       }
       maxWidthClass="max-w-4xl"
     >
+      <div className="mb-4 flex justify-end">
+        <PostAnalysisButton
+          title="About the threat-intel platform"
+          description={`A live, edge-aggregated threat-intelligence surface by ${personalInfo.name} - ${personalInfo.title}. Built to answer the questions a CTI analyst actually asks, without an account or a vendor portal.`}
+          source="Threat Intel platform"
+        />
+      </div>
       <div className="grid sm:grid-cols-2 gap-3 mb-8">
         {PRINCIPLES.map((p) => {
           const I = p.icon;

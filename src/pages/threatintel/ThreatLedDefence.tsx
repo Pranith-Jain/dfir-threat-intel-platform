@@ -45,6 +45,8 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 // ---------------------------------------------------------------------------
 // The three principles
@@ -306,6 +308,18 @@ export default function ThreatLedDefence(): JSX.Element {
             Sequential and load-bearing. Skipping principle 1 is the most common failure and it invalidates the other
             two.
           </p>
+          <div className="mb-4">
+            <AiSummaryCard
+              surface="BS5055 Principles"
+              requireAdmin={false}
+              autoFetch={false}
+              items={PRINCIPLES.map((p) => ({
+                title: p.name,
+                body: p.summary,
+                source: 'BS5055 Threat Led Defence',
+              }))}
+            />
+          </div>
           <div className="space-y-3">
             {PRINCIPLES.map((p) => {
               const Icon = p.icon;
@@ -322,6 +336,14 @@ export default function ThreatLedDefence(): JSX.Element {
                       </div>
                       <p className="text-xs font-mono text-muted mt-0.5">{p.question}</p>
                       <p className="text-sm text-muted leading-relaxed mt-2">{p.summary}</p>
+                    </div>
+                    <div className="shrink-0">
+                      <PostAnalysisButton
+                        compact
+                        title={p.name}
+                        description={p.summary}
+                        source="BS5055 Threat Led Defence"
+                      />
                     </div>
                   </div>
                   <div className="grid gap-0 md:grid-cols-2 border-t border-line-1">

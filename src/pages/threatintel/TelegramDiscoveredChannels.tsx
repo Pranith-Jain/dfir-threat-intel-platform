@@ -2,6 +2,8 @@ import { errMessage, logCatch } from '../../lib/log';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { DataState } from '../../components/DataState';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { RefreshCw, Radio, ExternalLink, Check, X, Search, Lock } from 'lucide-react';
 import { adminAuthHeaders, readAdminToken, writeAdminToken } from '../../lib/admin-token';
 import { sanitizeUrl } from '../../lib/sanitize-url';
@@ -183,6 +185,21 @@ export default function TelegramDiscoveredChannels(): JSX.Element {
         </select>
       </div>
 
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Discovered Telegram Channels"
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((ch) => ({
+              title: ch.handle,
+              body: `discovered ${ch.discovered_at}`,
+              source: 'Telegram leak monitor',
+            }))}
+          />
+        </div>
+      )}
+
       <DataState loading={loading} error={error} rows={6}>
         {filtered.length === 0 ? (
           <div className="text-center py-16 text-muted">
@@ -226,26 +243,34 @@ export default function TelegramDiscoveredChannels(): JSX.Element {
                   </div>
                 </div>
 
-                {ch.reviewed === 0 && (
-                  <div className="shrink-0 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => mutate(ch.handle, 'approve')}
-                      disabled={busy !== null}
-                      className="text-mini font-mono px-3 py-1.5 rounded border border-emerald-600/40 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10 disabled:opacity-40 inline-flex items-center gap-1.5"
-                    >
-                      <Check size={12} /> {busy === `approve:${ch.handle}` ? 'approving…' : 'approve'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => mutate(ch.handle, 'reject')}
-                      disabled={busy !== null}
-                      className="text-mini font-mono px-3 py-1.5 rounded border border-rose-600/40 text-rose-700 dark:text-rose-400 hover:bg-rose-500/10 disabled:opacity-40 inline-flex items-center gap-1.5"
-                    >
-                      <X size={12} /> {busy === `reject:${ch.handle}` ? 'rejecting…' : 'reject'}
-                    </button>
-                  </div>
-                )}
+                <div className="shrink-0 flex items-center gap-2">
+                  <PostAnalysisButton
+                    compact
+                    title={ch.handle}
+                    description={`Auto-discovered Telegram channel, discovered ${ch.discovered_at}`}
+                    source="Telegram leak monitor"
+                  />
+                  {ch.reviewed === 0 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => mutate(ch.handle, 'approve')}
+                        disabled={busy !== null}
+                        className="text-mini font-mono px-3 py-1.5 rounded border border-emerald-600/40 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10 disabled:opacity-40 inline-flex items-center gap-1.5"
+                      >
+                        <Check size={12} /> {busy === `approve:${ch.handle}` ? 'approving…' : 'approve'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => mutate(ch.handle, 'reject')}
+                        disabled={busy !== null}
+                        className="text-mini font-mono px-3 py-1.5 rounded border border-rose-600/40 text-rose-700 dark:text-rose-400 hover:bg-rose-500/10 disabled:opacity-40 inline-flex items-center gap-1.5"
+                      >
+                        <X size={12} /> {busy === `reject:${ch.handle}` ? 'rejecting…' : 'reject'}
+                      </button>
+                    </>
+                  )}
+                </div>
               </div>
             ))}
           </div>

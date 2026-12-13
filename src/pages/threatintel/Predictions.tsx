@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { TrendingUp, ShieldAlert, Cpu, Brain, ExternalLink } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 type Bucket = 'cyber' | 'tech' | 'ai';
 
@@ -71,26 +73,35 @@ function MarketCard({ m }: { m: PredictionMarket }): JSX.Element {
   const top = m.outcomes[0];
   const pct = Math.round(m.probability * 100);
   return (
-    <a
-      href={m.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group block surface-card-faint p-5 hover:border-rose-300 dark:hover:border-rose-500/40 transition-colors"
-    >
+    <div className="group surface-card-faint p-5 hover:border-rose-300 dark:hover:border-rose-500/40 transition-colors">
       <div className="flex items-start justify-between gap-3 mb-3">
         <span
           className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-mini font-mono border ${meta.accent}`}
         >
           <meta.icon size={11} /> {meta.label}
         </span>
-        <ExternalLink
-          size={13}
-          className="text-muted opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 mt-0.5"
-        />
+        <span className="flex items-center gap-2 shrink-0">
+          <PostAnalysisButton
+            compact
+            title={m.question}
+            description={`${top ? `${top.name} ${pct}%` : `${pct}%`} probability, ${formatVolume(m.volume)} volume, resolves ${formatEndDate(m.end_date)}.`}
+            source="Manifold Markets"
+          />
+          <ExternalLink
+            size={13}
+            className="text-muted opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 mt-0.5"
+          />
+        </span>
       </div>
-      <p className="text-sm font-medium text-heading leading-snug mb-4 line-clamp-3" title={m.question}>
+      <a
+        href={m.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block text-sm font-medium text-heading leading-snug mb-4 line-clamp-3 hover:underline"
+        title={m.question}
+      >
         {m.question}
-      </p>
+      </a>
       <div className="flex items-center justify-between text-xs mb-1.5">
         <span className="font-mono text-muted">{top ? `${top.name} ${pct}%` : `${pct}%`}</span>
         <span className="font-mono text-muted">{formatVolume(m.volume)} vol</span>
@@ -99,7 +110,7 @@ function MarketCard({ m }: { m: PredictionMarket }): JSX.Element {
         <div className={`h-full rounded-full ${meta.bar}`} style={{ width: `${Math.min(100, Math.max(2, pct))}%` }} />
       </div>
       <div className="mt-3 text-mini font-mono text-muted">resolves {formatEndDate(m.end_date)}</div>
-    </a>
+    </div>
   );
 }
 
@@ -184,6 +195,25 @@ export default function Predictions(): JSX.Element {
       emptyMessage="No matching prediction markets right now."
       maxWidthClass="max-w-6xl"
     >
+      {data && (
+        <div className="mb-6">
+          <AiSummaryCard
+            surface="Prediction Markets"
+            dayKey={data.timestamp?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={visibleBuckets
+              .flatMap((b) => data.buckets[b] ?? [])
+              .slice(0, 20)
+              .map((m) => ({
+                title: m.question,
+                body: `${Math.round(m.probability * 100)}% ${m.outcomes[0]?.name ?? ''}, ${formatVolume(m.volume)} volume, resolves ${formatEndDate(m.end_date)}`,
+                source: 'Manifold Markets',
+              }))}
+          />
+        </div>
+      )}
+
       <div className="space-y-10">
         {visibleBuckets.map((bucket) => {
           const markets = data?.buckets[bucket] ?? [];

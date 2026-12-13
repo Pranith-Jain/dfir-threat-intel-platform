@@ -5,6 +5,7 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { Search, Loader2, ExternalLink, FileDown, X, FileCode } from 'lucide-react';
 import { downloadBlob } from '../../lib/download';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface YaraRuleEntry {
   rule_name: string;
@@ -264,13 +265,21 @@ export default function Yarahub(): JSX.Element {
                       <p className="mt-1 text-meta font-mono text-muted line-clamp-2">{rule.description}</p>
                     )}
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => void viewRule(rule.yarahub_uuid ?? rule.rule_name, rule.rule_name)}
-                    className="shrink-0 ml-3 text-mini font-mono px-2.5 py-1 rounded border border-line-1 hover:border-rose-500/40 text-muted hover:text-rose-600 dark:hover:text-rose-400"
-                  >
-                    View rule
-                  </button>
+                  <div className="shrink-0 ml-3 flex items-center gap-2">
+                    <PostAnalysisButton
+                      compact
+                      title={rule.rule_name}
+                      description={rule.description ?? rule.malware ?? ''}
+                      source="YARAhub (YARAify)"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => void viewRule(rule.yarahub_uuid ?? rule.rule_name, rule.rule_name)}
+                      className="text-mini font-mono px-2.5 py-1 rounded border border-line-1 hover:border-rose-500/40 text-muted hover:text-rose-600 dark:hover:text-rose-400"
+                    >
+                      View rule
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}

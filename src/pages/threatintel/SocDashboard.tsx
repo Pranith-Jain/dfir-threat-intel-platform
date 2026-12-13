@@ -3,6 +3,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import { TabLoader } from '../../components/ui/TabLoader';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { Shield, Bot } from 'lucide-react';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const SocRansomware = lazy(() => import('./SocRansomware'));
 const SocVulns = lazy(() => import('./SocVulns'));
@@ -64,7 +65,12 @@ export default function SocDashboard(): JSX.Element {
 
       <p className="text-xs font-mono text-muted mb-4">{TABS.find((t) => t.id === activeTab)?.desc}</p>
 
-      <div className="mb-4 flex justify-end">
+      <div className="mb-4 flex items-center justify-end gap-2">
+        <PostAnalysisButton
+          title={`SOC Dashboard: ${TABS.find((t) => t.id === activeTab)?.label ?? activeTab}`}
+          description={TABS.find((t) => t.id === activeTab)?.desc ?? ''}
+          source="SOC Dashboard"
+        />
         <button
           type="button"
           onClick={() => {

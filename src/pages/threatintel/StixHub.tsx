@@ -1,6 +1,7 @@
 import { TabLoader } from '../../components/ui/TabLoader';
 import { Suspense, lazy, useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { Share2 } from 'lucide-react';
 
 const StixBundleBrowser = lazy(() => import('./StixBundleBrowser'));
@@ -42,7 +43,14 @@ export default function StixHub(): JSX.Element {
         ))}
       </nav>
 
-      <p className="text-xs font-mono text-muted mb-4">{TABS.find((t) => t.id === activeTab)?.desc}</p>
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <p className="text-xs font-mono text-muted">{TABS.find((t) => t.id === activeTab)?.desc}</p>
+        <PostAnalysisButton
+          title="STIX Hub"
+          description="STIX 2.1 bundle browsing and IP indicator enrichment export."
+          source="STIX 2.1"
+        />
+      </div>
 
       <div role="tabpanel">
         <Suspense fallback={<TabLoader />}>

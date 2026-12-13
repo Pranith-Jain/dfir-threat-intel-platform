@@ -2,6 +2,8 @@ import { errMessage, logCatch } from '../../lib/log';
 import { useState } from 'react';
 import { Globe, Search, Scan, Bitcoin, Network, ExternalLink, Loader2 } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { fetchJson } from '../../lib/fetch-helpers';
 
 type ToolTab = 'onion-search' | 'onion-lookup' | 'btc-check' | 'exit-check';
@@ -211,6 +213,18 @@ function OnionSearchResults({ data }: { data: { query: string; count: number; re
       <p className="text-sm text-muted">
         {data.count} result{data.count !== 1 ? 's' : ''} for "{data.query}"
       </p>
+      {data.results.length > 0 && (
+        <AiSummaryCard
+          surface="Onion Search"
+          requireAdmin={false}
+          autoFetch={false}
+          items={data.results.slice(0, 20).map((r) => ({
+            title: r.title || r.url,
+            body: r.description ?? '',
+            source: 'Ahmia',
+          }))}
+        />
+      )}
       {data.results.length === 0 ? (
         <p className="text-sm text-muted">No results found.</p>
       ) : (
@@ -219,15 +233,20 @@ function OnionSearchResults({ data }: { data: { query: string; count: number; re
             key={i}
             className="[background:rgb(var(--surface-200)/0.4)] border border-line-1 rounded-xl p-3 hover:border-line-2 transition-colors"
           >
-            <a
-              href={r.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 font-medium text-sm flex items-center gap-1 transition-colors"
-            >
-              {r.title || 'Untitled'}
-              <ExternalLink className="w-3 h-3 flex-shrink-0" />
-            </a>
+            <div className="flex items-start justify-between gap-2">
+              <a
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-w-0 flex-1 text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 font-medium text-sm flex items-center gap-1 transition-colors"
+              >
+                {r.title || 'Untitled'}
+                <ExternalLink className="w-3 h-3 flex-shrink-0" />
+              </a>
+              <span className="shrink-0">
+                <PostAnalysisButton compact title={r.title || r.url} description={r.description ?? ''} source="Ahmia" />
+              </span>
+            </div>
             {r.description && <p className="text-muted text-xs mt-1 line-clamp-2">{r.description}</p>}
             <p className="text-muted text-xs mt-1 truncate">{r.url}</p>
           </div>
@@ -253,6 +272,14 @@ function OnionLookupResults({ data }: { data: OnionLookupResult }) {
           {data.status ?? 'unknown'}
         </span>
         <span className="text-sm text-heading font-mono">{data.address}</span>
+        <span className="ml-auto">
+          <PostAnalysisButton
+            compact
+            title={data.address}
+            description={data.title ?? `${data.status ?? 'unknown'} - tags: ${data.tags.join(', ')}`}
+            source="Onion Lookup"
+          />
+        </span>
       </div>
 
       {(data.first_seen || data.last_seen) && (
@@ -336,6 +363,14 @@ function BtcAbuseResults({ data }: { data: ChainAbuseResult }) {
         <div className="flex items-center gap-2">
           <span className="px-2 py-0.5 rounded text-xs font-medium bg-amber-500/20 text-amber-300">Unavailable</span>
           <span className="text-xs text-muted font-mono">{data.address}</span>
+          <span className="ml-auto">
+            <PostAnalysisButton
+              compact
+              title={data.address}
+              description={data.note ?? 'BTC abuse lookup unavailable'}
+              source="ChainAbuse"
+            />
+          </span>
         </div>
         <p className="text-sm text-muted">{data.note ?? 'BTC abuse lookup is temporarily unavailable.'}</p>
         <p className="text-xs text-muted">
@@ -357,6 +392,17 @@ function BtcAbuseResults({ data }: { data: ChainAbuseResult }) {
           {verdict === 'flagged' ? `${data.count} report${data.count !== 1 ? 's' : ''}` : 'No reports'}
         </span>
         <span className="text-xs text-muted font-mono">{data.address}</span>
+        <span className="ml-auto">
+          <PostAnalysisButton
+            compact
+            title={data.address}
+            description={
+              data.reports[0]?.description ??
+              (verdict === 'flagged' ? `${data.count} abuse reports` : 'No abuse reports')
+            }
+            source="ChainAbuse"
+          />
+        </span>
       </div>
 
       {data.reports.length > 0 && (
@@ -393,6 +439,14 @@ function TorExitResults({ data }: { data: TorExitCheckResult }) {
           {data.isTorExit ? 'TOR EXIT NODE' : 'NOT A TOR EXIT NODE'}
         </span>
         <span className="text-sm text-body font-mono">{data.ip}</span>
+        <span className="ml-auto">
+          <PostAnalysisButton
+            compact
+            title={data.ip}
+            description={data.isTorExit ? 'Confirmed Tor exit node' : 'Not a Tor exit node'}
+            source="Tor Exit Check"
+          />
+        </span>
       </div>
     </div>
   );

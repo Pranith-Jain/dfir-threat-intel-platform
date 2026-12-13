@@ -2,6 +2,8 @@
 import { useMemo, useState, type JSX } from 'react';
 import { ExternalLink, Rss, Search } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { PageMeta } from '../../components/PageMeta';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { sanitizeUrl } from '../../lib/sanitize-url';
@@ -143,6 +145,22 @@ export default function ThreatFeedCatalog(): JSX.Element {
       {loading && !data && <p className="text-mini font-mono text-muted">loading the feed catalog…</p>}
       {error && !data && <p className="text-mini text-rose-600 dark:text-rose-400">{error}</p>}
 
+      {feeds.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Threat Feed Catalog"
+            dayKey={data?.generatedAt?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={feeds.slice(0, 20).map((f) => ({
+              title: f.name,
+              body: [f.category, f.tags.join(', ')].filter(Boolean).join(' · '),
+              source: 'ThreatFeed catalog',
+            }))}
+          />
+        </div>
+      )}
+
       <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
         {feeds.map((f) => (
           <div key={f.id} className="surface-card p-3">
@@ -151,17 +169,25 @@ export default function ThreatFeedCatalog(): JSX.Element {
                 <div className="text-sm font-semibold text-heading">{f.name}</div>
                 <div className="mt-0.5 font-mono text-micro text-muted">{f.category}</div>
               </div>
-              {f.url && (
-                <a
-                  href={sanitizeUrl(f.url) ?? undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${f.name} feed`}
-                  className="shrink-0 text-muted hover:text-heading"
-                >
-                  <Rss size={14} />
-                </a>
-              )}
+              <div className="flex shrink-0 items-center gap-2">
+                {f.url && (
+                  <a
+                    href={sanitizeUrl(f.url) ?? undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${f.name} feed`}
+                    className="text-muted hover:text-heading"
+                  >
+                    <Rss size={14} />
+                  </a>
+                )}
+                <PostAnalysisButton
+                  compact
+                  title={f.name}
+                  description={[f.category, f.tags.join(', ')].filter(Boolean).join(' · ')}
+                  source="ThreatFeed catalog"
+                />
+              </div>
             </div>
             <div className="mt-2 flex flex-wrap gap-1">
               {f.tags.slice(0, 5).map((t) => (

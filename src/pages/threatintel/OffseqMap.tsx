@@ -3,6 +3,8 @@ import { ExternalLink, RefreshCw } from 'lucide-react';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { relativeAgo } from '../../lib/relativeTime';
 import OffseqMapChart from './OffseqMapChart';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { offseqCountryKey } from '../../lib/offseq-country';
 
 /**
@@ -181,8 +183,22 @@ export default function OffseqMap(): JSX.Element {
                 <div className="surface-card rounded-xl border border-line-1 p-3 text-[11px]">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="font-bold text-heading">{selectedCountry.name}</span>
-                    <span className="font-mono tabular-nums text-rose-600 dark:text-rose-400">
-                      {selectedCountry.count} threats
+                    <span className="flex items-center gap-2">
+                      <span className="font-mono tabular-nums text-rose-600 dark:text-rose-400">
+                        {selectedCountry.count} threats
+                      </span>
+                      <PostAnalysisButton
+                        compact
+                        title={selectedCountry.name}
+                        description={`${selectedCountry.count} threat mentions in the last ${data.windowDays} days. Severity: ${Object.entries(
+                          selectedCountry.severityBreakdown
+                        )
+                          .map(([k, v]) => `${k} ${v}`)
+                          .join(', ')}. Type: ${Object.entries(selectedCountry.typeBreakdown)
+                          .map(([k, v]) => `${k} ${v}`)
+                          .join(', ')}`}
+                        source="OffSeq Threat Radar"
+                      />
                     </span>
                   </div>
                   <div className="space-y-2">
@@ -201,6 +217,19 @@ export default function OffseqMap(): JSX.Element {
             <h3 id="offseq-map-recent" className="mb-2 text-sm font-bold text-heading">
               Recent threats with country attribution
             </h3>
+            <div className="mb-3">
+              <AiSummaryCard
+                surface="OffSeq Threat Map"
+                dayKey={data.syncedAt?.slice(0, 10)}
+                requireAdmin={false}
+                autoFetch={false}
+                items={data.recentThreats.slice(0, 20).map((t) => ({
+                  title: t.title ?? t.cveId ?? t.slug ?? '',
+                  body: `${t.severity ?? ''}${t.cveId ? ` · ${t.cveId}` : ''} · countries: ${t.countries.join(', ')}`,
+                  source: t.source ?? 'OffSeq Threat Radar',
+                }))}
+              />
+            </div>
             <ul className="divide-y divide-line-1 rounded-xl border border-line-1">
               {data.recentThreats.map((t) => (
                 <li key={t.slug ?? t.title} className="px-3 py-2 text-xs">
@@ -217,6 +246,12 @@ export default function OffseqMap(): JSX.Element {
                     <span className="ml-auto font-mono text-[10px] text-muted">
                       {t.publishedDate ? relativeAgo(t.publishedDate) : ''}
                     </span>
+                    <PostAnalysisButton
+                      compact
+                      title={t.title ?? t.cveId ?? ''}
+                      description={`${t.severity ?? ''}${t.cveId ? ` · ${t.cveId}` : ''}${t.cvssScore != null ? ` · CVSS ${t.cvssScore}` : ''} · countries: ${t.countries.join(', ')}`}
+                      source={t.source ?? 'OffSeq Threat Radar'}
+                    />
                   </div>
                   <div className="mt-0.5 flex flex-wrap items-center gap-2">
                     {t.url && (

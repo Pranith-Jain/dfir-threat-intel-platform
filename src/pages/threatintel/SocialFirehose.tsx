@@ -3,6 +3,7 @@ import { useHubTab } from '../../hooks/useHubTab';
 import { TabLoader } from '../../components/ui/TabLoader';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { Radio } from 'lucide-react';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const TelegramFirehose = lazy(() => import('./TelegramFirehose'));
 const RedditFirehose = lazy(() => import('./RedditFirehose'));
@@ -55,7 +56,14 @@ export default function SocialFirehose(): JSX.Element {
         ))}
       </nav>
 
-      <p className="text-xs font-mono text-muted mb-4">{TABS.find((t) => t.id === activeTab)?.desc}</p>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-mono text-muted">{TABS.find((t) => t.id === activeTab)?.desc}</p>
+        <PostAnalysisButton
+          title={`Social Firehose: ${TABS.find((t) => t.id === activeTab)?.label ?? activeTab}`}
+          description={TABS.find((t) => t.id === activeTab)?.desc ?? ''}
+          source="Social Firehose"
+        />
+      </div>
 
       <div role="tabpanel">
         <Suspense fallback={<TabLoader />}>

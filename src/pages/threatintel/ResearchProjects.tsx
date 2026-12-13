@@ -8,6 +8,8 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { PageMeta } from '../../components/PageMeta';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { sanitizeUrl } from '../../lib/sanitize-url';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface Project {
   id: string;
@@ -54,13 +56,32 @@ export default function ResearchProjects(): JSX.Element {
       {loading && !data && <p className="text-mini font-mono text-muted">loading project metadata…</p>}
       {error && !data && <p className="text-mini text-rose-600 dark:text-rose-400">{error}</p>}
 
+      {(data?.projects ?? []).length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Research Projects"
+            dayKey={data?.generatedAt ? data.generatedAt.slice(0, 10) : undefined}
+            requireAdmin={false}
+            autoFetch={false}
+            items={(data?.projects ?? []).slice(0, 20).map((p) => ({
+              title: p.name,
+              body: p.summary,
+              source: 'Research Projects',
+            }))}
+          />
+        </div>
+      )}
+
       <div className="grid gap-4 md:grid-cols-2">
         {(data?.projects ?? []).map((p) => (
           <article key={p.id} className="surface-card p-4">
             <div className="flex items-start justify-between gap-2">
               <h2 className="text-lg font-semibold text-heading">{p.name}</h2>
-              <span className="rounded border border-sky-500/40 bg-sky-500/10 px-2 py-0.5 font-mono text-micro text-sky-700 dark:text-sky-300">
-                {p.license}
+              <span className="flex items-center gap-2 shrink-0">
+                <PostAnalysisButton compact title={p.name} description={p.summary} source="Research Projects" />
+                <span className="rounded border border-sky-500/40 bg-sky-500/10 px-2 py-0.5 font-mono text-micro text-sky-700 dark:text-sky-300">
+                  {p.license}
+                </span>
               </span>
             </div>
             <p className="mt-1 font-mono text-micro text-muted">{p.repo}</p>

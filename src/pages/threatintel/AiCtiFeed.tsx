@@ -12,6 +12,8 @@ import { PageMeta } from '../../components/PageMeta';
 import { Tabs } from '../../components/ui/Tabs';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { sanitizeUrl } from '../../lib/sanitize-url';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface Slim {
   id: string;
@@ -106,7 +108,15 @@ function Detail({ kind, slug }: { kind: 'actors' | 'techniques' | 'malware'; slu
   );
 }
 
-function List({ rows, kind }: { rows: Slim[]; kind: 'actors' | 'techniques' | 'malware' }): JSX.Element {
+function List({
+  rows,
+  kind,
+  dayKey,
+}: {
+  rows: Slim[];
+  kind: 'actors' | 'techniques' | 'malware';
+  dayKey?: string;
+}): JSX.Element {
   const [q, setQ] = useState('');
   const [cat, setCat] = useState('all');
   const [open, setOpen] = useState<string | null>(null);
@@ -142,6 +152,21 @@ function List({ rows, kind }: { rows: Slim[]; kind: 'actors' | 'techniques' | 'm
           </button>
         ))}
       </div>
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface={`GenAI Threat Intelligence ${kind}`}
+            dayKey={dayKey}
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((r) => ({
+              title: r.name,
+              body: `${r.id}${r.category ? ` · Cat ${r.category}` : ''}`,
+              source: 'OWASP GenAI TI',
+            }))}
+          />
+        </div>
+      )}
       <div className="grid gap-2 md:grid-cols-2">
         {filtered.slice(0, 100).map((r) => (
           <div key={r.id} className="surface-card p-3">
@@ -157,6 +182,14 @@ function List({ rows, kind }: { rows: Slim[]; kind: 'actors' | 'techniques' | 'm
               </div>
               <p className="mt-1 font-mono text-micro text-muted">{r.id}</p>
             </button>
+            <div className="mt-2 flex justify-end">
+              <PostAnalysisButton
+                compact
+                title={r.name}
+                description={`${r.id}${r.category ? ` · Cat ${r.category}` : ''}`}
+                source="OWASP GenAI TI"
+              />
+            </div>
             {open === r.slug && <Detail kind={kind} slug={r.slug} />}
           </div>
         ))}
@@ -228,11 +261,11 @@ export default function AiCtiFeed(): JSX.Element {
         >
           {(active) =>
             active === 'actors' ? (
-              <List rows={data.actors} kind="actors" />
+              <List rows={data.actors} kind="actors" dayKey={data.generatedAt?.slice(0, 10)} />
             ) : active === 'techniques' ? (
-              <List rows={data.techniques} kind="techniques" />
+              <List rows={data.techniques} kind="techniques" dayKey={data.generatedAt?.slice(0, 10)} />
             ) : active === 'malware' ? (
-              <List rows={data.malware} kind="malware" />
+              <List rows={data.malware} kind="malware" dayKey={data.generatedAt?.slice(0, 10)} />
             ) : active === 'indicators' ? (
               <div className="py-4">
                 <ul className="space-y-1">
@@ -246,6 +279,12 @@ export default function AiCtiFeed(): JSX.Element {
                       <span className="ml-auto font-mono text-micro text-muted">
                         {i.id.split('--')[1]?.slice(0, 8)}
                       </span>
+                      <PostAnalysisButton
+                        compact
+                        title={i.name}
+                        description={`${i.id}${i.category ? ` · Cat ${i.category}` : ''}`}
+                        source="OWASP GenAI TI"
+                      />
                     </li>
                   ))}
                 </ul>

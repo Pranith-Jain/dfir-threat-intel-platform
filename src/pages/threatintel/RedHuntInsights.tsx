@@ -15,6 +15,8 @@ import {
 import { DataPageLayout } from '../../components/DataPageLayout';
 import type { LucideIcon } from 'lucide-react';
 import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 // ── Types mirroring api/src/routes/redhunt-insights.ts ───────────────
 interface TrendSeries {
@@ -677,6 +679,22 @@ export default function RedHuntInsights(): JSX.Element {
             </div>
           </div>
 
+          {latestSecrets.length > 0 && (
+            <div className="mb-4">
+              <AiSummaryCard
+                surface="RedHunt Labs Insights"
+                dayKey={payload?.fetched_at ? payload.fetched_at.slice(0, 10) : undefined}
+                requireAdmin={false}
+                autoFetch={false}
+                items={latestSecrets.slice(0, 20).map((s) => ({
+                  title: s.type,
+                  body: `${s.organization} on ${s.platform}`,
+                  source: 'RedHunt Labs',
+                }))}
+              />
+            </div>
+          )}
+
           {/* ── Recently Discovered Secrets + Top 10 Secret Types ────── */}
           <div className="mb-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="surface-card p-5">
@@ -698,6 +716,12 @@ export default function RedHuntInsights(): JSX.Element {
                         </p>
                       </div>
                       <span className="shrink-0 text-xs text-muted font-mono">{relTimeShort(s.discoveredAt)}</span>
+                      <PostAnalysisButton
+                        compact
+                        title={s.type}
+                        description={`Secret of type ${s.type} discovered at ${s.organization} on ${s.platform}.`}
+                        source="RedHunt Labs"
+                      />
                     </li>
                   ))}
                 </ul>

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Search, Wrench, ExternalLink, Github, Tag, RefreshCw } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { errMessage } from '../../lib/log';
 
 interface ToolEntry {
@@ -197,6 +199,21 @@ export default function ToolsDirectory(): JSX.Element {
             </div>
           </section>
 
+          {filtered.length > 0 && (
+            <div className="mb-4">
+              <AiSummaryCard
+                surface="Tools Directory"
+                requireAdmin={false}
+                autoFetch={false}
+                items={filtered.slice(0, 20).map((t) => ({
+                  title: t.name,
+                  body: t.description,
+                  source: t.category,
+                }))}
+              />
+            </div>
+          )}
+
           {/* Tool grid */}
           {filtered.length === 0 ? (
             <div className="rounded-xl border border-line-1 bg-surface-200 p-8 text-center text-sm text-muted">
@@ -228,40 +245,37 @@ function Stat({ label, value }: { label: string; value: React.ReactNode }) {
 
 function ToolCard({ tool }: { tool: ToolEntry }) {
   return (
-    <a
-      href={tool.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group block surface-card p-4 hover:border-rose-500/50 hover:shadow-e2 transition-all"
-    >
-      <div className="flex items-start justify-between gap-2 mb-2">
-        <h3 className="font-display font-semibold text-base text-heading group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors leading-snug">
-          {tool.name}
-        </h3>
-        <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted group-hover:text-rose-500 transition-colors" />
-      </div>
+    <div className="group surface-card p-4 hover:border-rose-500/50 hover:shadow-e2 transition-all">
+      <a href={tool.url} target="_blank" rel="noopener noreferrer" className="block">
+        <div className="flex items-start justify-between gap-2 mb-2">
+          <h3 className="font-display font-semibold text-base text-heading group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors leading-snug">
+            {tool.name}
+          </h3>
+          <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted group-hover:text-rose-500 transition-colors" />
+        </div>
 
-      <div className="flex flex-wrap items-center gap-1.5 mb-2">
-        <span className="text-micro font-mono rounded-full border border-line-2 px-2 py-0.5 text-muted">
-          {tool.category}
-        </span>
-        {tool.isOpenSource && (
-          <span className="text-micro font-mono rounded-full border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 text-emerald-700 dark:text-emerald-300">
-            open source
+        <div className="flex flex-wrap items-center gap-1.5 mb-2">
+          <span className="text-micro font-mono rounded-full border border-line-2 px-2 py-0.5 text-muted">
+            {tool.category}
           </span>
-        )}
-        {tool.isOffensive ? (
-          <span className="text-micro font-mono rounded-full border border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/40 px-2 py-0.5 text-rose-700 dark:text-rose-300">
-            offensive
-          </span>
-        ) : (
-          <span className="text-micro font-mono rounded-full border border-brand-300 dark:border-blue-700 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 text-brand-700 dark:text-brand-300">
-            defensive
-          </span>
-        )}
-      </div>
+          {tool.isOpenSource && (
+            <span className="text-micro font-mono rounded-full border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 text-emerald-700 dark:text-emerald-300">
+              open source
+            </span>
+          )}
+          {tool.isOffensive ? (
+            <span className="text-micro font-mono rounded-full border border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/40 px-2 py-0.5 text-rose-700 dark:text-rose-300">
+              offensive
+            </span>
+          ) : (
+            <span className="text-micro font-mono rounded-full border border-brand-300 dark:border-blue-700 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 text-brand-700 dark:text-brand-300">
+              defensive
+            </span>
+          )}
+        </div>
 
-      <p className="text-xs text-muted leading-relaxed mb-3 line-clamp-2">{tool.description}</p>
+        <p className="text-xs text-muted leading-relaxed mb-3 line-clamp-2">{tool.description}</p>
+      </a>
 
       <div className="flex items-center justify-between gap-2">
         <div className="flex flex-wrap gap-1">
@@ -273,19 +287,21 @@ function ToolCard({ tool }: { tool: ToolEntry }) {
           ))}
           {tool.tags.length > 3 && <span className="text-micro font-mono text-muted">+{tool.tags.length - 3}</span>}
         </div>
-        {tool.githubUrl && (
-          <a
-            href={tool.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="shrink-0 text-muted hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
-            title="GitHub repository"
-          >
-            <Github className="h-4 w-4" />
-          </a>
-        )}
+        <div className="flex shrink-0 items-center gap-2">
+          <PostAnalysisButton compact title={tool.name} description={tool.description} source={tool.category} />
+          {tool.githubUrl && (
+            <a
+              href={tool.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
+              title="GitHub repository"
+            >
+              <Github className="h-4 w-4" />
+            </a>
+          )}
+        </div>
       </div>
-    </a>
+    </div>
   );
 }

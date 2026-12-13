@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import {
   Activity,
   AlertTriangle,
@@ -394,6 +396,19 @@ export default function LiveFeed(): JSX.Element {
       <div className="grid grid-cols-1 xl:grid-cols-[1.15fr_0.85fr] gap-6">
         {/* Feed */}
         <div className="space-y-3">
+          {visible.length > 0 && (
+            <AiSummaryCard
+              surface="Live Threat Feed"
+              dayKey={data?.generated_at?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={visible.slice(0, 20).map((a) => ({
+                title: a.title,
+                body: a.description || '',
+                source: a.source,
+              }))}
+            />
+          )}
           {visible.length === 0 ? (
             <div className="surface-card p-10 text-center text-muted">
               No results in this window. Try All time or clear filters.
@@ -450,6 +465,14 @@ export default function LiveFeed(): JSX.Element {
                             {m.id}
                           </span>
                         ))}
+                        <span onClick={(e) => e.stopPropagation()}>
+                          <PostAnalysisButton
+                            compact
+                            title={a.title}
+                            description={a.description || ''}
+                            source={a.source}
+                          />
+                        </span>
                       </div>
                     </div>
                     <ExternalLink size={14} className="text-muted opacity-0 group-hover:opacity-100 shrink-0 mt-1" />

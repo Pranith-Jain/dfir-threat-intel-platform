@@ -5,6 +5,8 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { fetchJsonCached } from '../../lib/api-client';
 import { memoryCache } from '../../infrastructure/cache/memory-cache';
 import { Activity, ExternalLink, RefreshCw } from 'lucide-react';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { type Status, PILL, CREDIBILITY, RELIABILITY_TONE, ageString } from '../../components/status/statusTones';
 
 interface Row {
@@ -118,75 +120,91 @@ export default function FeedStatus(): JSX.Element {
         rows={8}
       >
         {data && (
-          <ul className="grid gap-2">
-            {data.rows.map((r) => {
-              const Icon = PILL[r.status].icon;
-              const cred = r.info_credibility !== undefined ? CREDIBILITY[r.info_credibility] : undefined;
-              const rel = r.reliability ? RELIABILITY_TONE[r.reliability] : undefined;
-              return (
-                <li key={r.id} className="surface-card p-3">
-                  <div className="flex items-baseline justify-between gap-2 mb-1 flex-wrap">
-                    <Link
-                      to={r.page_path}
-                      className="font-display font-semibold text-sm text-heading hover:text-rose-600 dark:hover:text-rose-400"
-                    >
-                      {r.label}
-                    </Link>
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      {rel && (
-                        <span
-                          className={`inline-flex items-center gap-1 text-micro font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border ${rel}`}
-                          title={`NATO Admiralty source reliability: ${r.reliability}`}
-                        >
-                          rel {r.reliability}
-                        </span>
-                      )}
-                      {cred && (
-                        <span
-                          className={`inline-flex items-center gap-1 text-micro font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border ${cred.tone}`}
-                          title={`NATO Admiralty information credibility for current data point`}
-                        >
-                          {cred.label}
-                        </span>
-                      )}
-                      <span
-                        className={`inline-flex items-center gap-1 text-micro font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border ${PILL[r.status].cls}`}
+          <>
+            <div className="mb-4">
+              <AiSummaryCard
+                surface="Feed Status"
+                dayKey={data.generated_at?.slice(0, 10)}
+                requireAdmin={false}
+                autoFetch={false}
+                items={data.rows.slice(0, 20).map((r) => ({
+                  title: r.label,
+                  body: r.reason,
+                  source: 'Feed Status',
+                }))}
+              />
+            </div>
+            <ul className="grid gap-2">
+              {data.rows.map((r) => {
+                const Icon = PILL[r.status].icon;
+                const cred = r.info_credibility !== undefined ? CREDIBILITY[r.info_credibility] : undefined;
+                const rel = r.reliability ? RELIABILITY_TONE[r.reliability] : undefined;
+                return (
+                  <li key={r.id} className="surface-card p-3">
+                    <div className="flex items-baseline justify-between gap-2 mb-1 flex-wrap">
+                      <Link
+                        to={r.page_path}
+                        className="font-display font-semibold text-sm text-heading hover:text-rose-600 dark:hover:text-rose-400"
                       >
-                        <Icon size={10} /> {PILL[r.status].label}
-                      </span>
+                        {r.label}
+                      </Link>
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <PostAnalysisButton compact title={r.label} description={r.reason} source="Feed Status" />
+                        {rel && (
+                          <span
+                            className={`inline-flex items-center gap-1 text-micro font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border ${rel}`}
+                            title={`NATO Admiralty source reliability: ${r.reliability}`}
+                          >
+                            rel {r.reliability}
+                          </span>
+                        )}
+                        {cred && (
+                          <span
+                            className={`inline-flex items-center gap-1 text-micro font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border ${cred.tone}`}
+                            title={`NATO Admiralty information credibility for current data point`}
+                          >
+                            {cred.label}
+                          </span>
+                        )}
+                        <span
+                          className={`inline-flex items-center gap-1 text-micro font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border ${PILL[r.status].cls}`}
+                        >
+                          <Icon size={10} /> {PILL[r.status].label}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                  <p className="text-meta font-mono text-muted leading-relaxed mb-1.5">{r.reason}</p>
-                  <div className="flex flex-wrap items-center gap-2 text-micro font-mono text-muted">
-                    <Link to={r.page_path} className="hover:text-rose-600 dark:hover:text-rose-400">
-                      {r.page_path}
-                    </Link>
-                    <span>·</span>
-                    <a
-                      href={r.api_path}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
-                    >
-                      {r.api_path} <ExternalLink size={9} />
-                    </a>
-                    {r.upstream_age_s !== undefined && (
-                      <>
-                        <span>·</span>
-                        <span>upstream snapshot {ageString(r.upstream_age_s)}</span>
-                      </>
-                    )}
-                    {r.admiralty_grade && (
-                      <>
-                        <span>·</span>
-                        <span className="text-muted">admiralty {r.admiralty_grade}</span>
-                      </>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+                    <p className="text-meta font-mono text-muted leading-relaxed mb-1.5">{r.reason}</p>
+                    <div className="flex flex-wrap items-center gap-2 text-micro font-mono text-muted">
+                      <Link to={r.page_path} className="hover:text-rose-600 dark:hover:text-rose-400">
+                        {r.page_path}
+                      </Link>
+                      <span>·</span>
+                      <a
+                        href={r.api_path}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
+                      >
+                        {r.api_path} <ExternalLink size={9} />
+                      </a>
+                      {r.upstream_age_s !== undefined && (
+                        <>
+                          <span>·</span>
+                          <span>upstream snapshot {ageString(r.upstream_age_s)}</span>
+                        </>
+                      )}
+                      {r.admiralty_grade && (
+                        <>
+                          <span>·</span>
+                          <span className="text-muted">admiralty {r.admiralty_grade}</span>
+                        </>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
         )}
       </DataState>
     </DataPageLayout>

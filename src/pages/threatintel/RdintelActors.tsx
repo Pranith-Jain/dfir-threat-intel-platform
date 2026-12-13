@@ -3,6 +3,8 @@ import { ExternalLink, Globe2, RefreshCw, Search, Users } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { relativeAgo } from '../../lib/relativeTime';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * RD Intelligence actor roster mirror.
@@ -184,6 +186,22 @@ export default function RdintelActors({ bare = false }: { bare?: boolean }): JSX
           {rows.length.toLocaleString()} actor{rows.length === 1 ? '' : 's'} · showing {shown.length.toLocaleString()}
         </p>
 
+        {shown.length > 0 && (
+          <div className="mb-3">
+            <AiSummaryCard
+              surface="RDIntel Actors"
+              dayKey={data.generatedAt?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={shown.slice(0, 20).map((actor) => ({
+                title: actor.name,
+                body: actor.description,
+                source: 'RDIntel',
+              }))}
+            />
+          </div>
+        )}
+
         <ul className="grid gap-2 lg:grid-cols-2">
           {shown.map((actor) => (
             <li key={actor.id} className="surface-card rounded-lg border border-line-1 p-3">
@@ -204,14 +222,17 @@ export default function RdintelActors({ bare = false }: { bare?: boolean }): JSX
                     </span>
                   )}
                 </div>
-                <a
-                  href={actor.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 font-mono text-[10px] text-muted underline hover:text-rose-600 dark:hover:text-rose-400"
-                >
-                  RDIntel record
-                </a>
+                <span className="flex shrink-0 items-center gap-2">
+                  <PostAnalysisButton compact title={actor.name} description={actor.description} source="RDIntel" />
+                  <a
+                    href={actor.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 font-mono text-[10px] text-muted underline hover:text-rose-600 dark:hover:text-rose-400"
+                  >
+                    RDIntel record
+                  </a>
+                </span>
               </div>
 
               {actor.description && <p className="mt-1 text-xs leading-relaxed text-body">{actor.description}</p>}

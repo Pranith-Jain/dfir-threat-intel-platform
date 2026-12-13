@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Input, Select } from '../../components/ui/Input';
@@ -1001,6 +1003,30 @@ export default function ThreatActorMonitor() {
             </button>
           </div>
         </div>
+        {filtered.length > 0 && (
+          <div className="px-4 pt-4">
+            <AiSummaryCard
+              surface="Threat Actor Monitor Detections"
+              dayKey={lastScan?.ts?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={filtered.slice(0, 20).map((d) => ({
+                title: d.title,
+                body: [
+                  d.source,
+                  d.apt_groups.join(', '),
+                  d.techniques
+                    .slice(0, 5)
+                    .map((t) => t.id)
+                    .join(', '),
+                ]
+                  .filter(Boolean)
+                  .join(' · '),
+                source: d.source,
+              }))}
+            />
+          </div>
+        )}
         {scanning ? (
           <div className="flex items-center justify-center py-16">
             <Loader2 size={28} className="animate-spin text-brand-500" />
@@ -1035,6 +1061,21 @@ export default function ThreatActorMonitor() {
                         <span className="text-xs text-muted">· {new Date(d.published).toLocaleDateString()}</span>
                       )}
                       <ConfidenceBadge c={d.confidence} />
+                      <PostAnalysisButton
+                        compact
+                        title={d.title}
+                        description={[
+                          d.source,
+                          d.apt_groups.join(', '),
+                          d.techniques
+                            .slice(0, 5)
+                            .map((t) => t.id)
+                            .join(', '),
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
+                        source={d.source}
+                      />
                     </div>
                     <div className="flex flex-wrap gap-1 mb-2">
                       {d.apt_groups.map((g) => (

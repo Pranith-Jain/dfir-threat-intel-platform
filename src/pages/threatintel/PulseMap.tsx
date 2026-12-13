@@ -12,6 +12,7 @@
 import { useMemo, useState, useEffect, useCallback } from 'react';
 // eslint-disable-next-line @typescript-eslint/no-restricted-imports -- PulseMap is lazy-loaded
 import { ComposableMap, Geographies, Geography, Marker } from 'react-simple-maps';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const TOPO_URL = '/world-110m.json';
 
@@ -316,6 +317,12 @@ export default function PulseMap({ markers, onMarkerClick, terminatorPolygon, fo
                 <span className="text-micro font-mono text-muted">
                   {selectedMarker.lat.toFixed(2)}, {selectedMarker.lng.toFixed(2)}
                 </span>
+                <PostAnalysisButton
+                  compact
+                  title={selectedMarker.title || KIND_LABELS[selectedMarker.kind] || selectedMarker.kind || 'Map point'}
+                  description={selectedMarker.description ?? ''}
+                  source={selectedMarker.source ?? KIND_LABELS[selectedMarker.kind] ?? 'PulseMap'}
+                />
               </div>
             </div>
             <button

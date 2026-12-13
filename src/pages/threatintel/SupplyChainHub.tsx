@@ -1,6 +1,7 @@
 import { TabLoader } from '../../components/ui/TabLoader';
 import { Suspense, lazy, useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { GitBranch } from 'lucide-react';
 
 const SupplyChainAttacks = lazy(() => import('./SupplyChainAttacks'));
@@ -44,7 +45,14 @@ export default function SupplyChainHub(): JSX.Element {
         ))}
       </nav>
 
-      <p className="text-xs font-mono text-muted mb-4">{TABS.find((t) => t.id === activeTab)?.desc}</p>
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <p className="text-xs font-mono text-muted">{TABS.find((t) => t.id === activeTab)?.desc}</p>
+        <PostAnalysisButton
+          title="Supply Chain Hub"
+          description="Supply-chain attack tracking, malicious package feeds, and intelligence."
+          source="Supply Chain Hub"
+        />
+      </div>
 
       <div role="tabpanel">
         <Suspense fallback={<TabLoader />}>

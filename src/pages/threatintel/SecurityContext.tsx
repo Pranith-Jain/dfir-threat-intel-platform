@@ -3,6 +3,8 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { api } from '../../lib/api-client';
 import { ExternalLink, Github, Package, Search, Shield, Waves } from 'lucide-react';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * SecurityContext workbench — live, keyless enrichment for open-source
@@ -169,6 +171,20 @@ export default function SecurityContext(): JSX.Element {
           )}
           <div className="surface-card p-4">
             <h2 className="font-semibold text-heading mb-3">30-day escalations</h2>
+            {(feed?.items ?? []).length > 0 && (
+              <div className="mb-3">
+                <AiSummaryCard
+                  surface="SecurityContext Escalations"
+                  requireAdmin={false}
+                  autoFetch={false}
+                  items={(feed?.items ?? []).slice(0, 20).map((item) => ({
+                    title: item.title ?? item.id ?? '',
+                    body: item.content_text ?? '',
+                    source: 'SecurityContext',
+                  }))}
+                />
+              </div>
+            )}
             <div className="grid gap-2">
               {(feed?.items ?? []).slice(0, 25).map((item, i) => (
                 <div key={item.id ?? i} className="border-b border-line-1 pb-2">
@@ -181,9 +197,17 @@ export default function SecurityContext(): JSX.Element {
                     {item.title ?? item.id}
                   </a>
                   <p className="text-xs text-muted mt-0.5 line-clamp-2">{item.content_text}</p>
-                  <p className="text-[11px] text-muted mt-1">
-                    {item.date_published} · {(item.tags ?? []).join(' · ')}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted mt-1">
+                    <span>
+                      {item.date_published} · {(item.tags ?? []).join(' · ')}
+                    </span>
+                    <PostAnalysisButton
+                      compact
+                      title={item.title ?? item.id ?? ''}
+                      description={item.content_text ?? ''}
+                      source="SecurityContext"
+                    />
+                  </div>
                 </div>
               ))}
               {(feed?.items ?? []).length === 0 && <p className="text-sm text-muted">Feed unavailable.</p>}

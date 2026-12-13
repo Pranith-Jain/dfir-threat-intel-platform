@@ -7,6 +7,8 @@ import { relativeAgo } from '../../lib/relativeTime';
 import { sanitizeUrl } from '../../lib/sanitize-url';
 import { downloadBlob } from '../../lib/download';
 import { errMessage } from '../../lib/log';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface PhishingUrl {
   url: string;
@@ -251,6 +253,19 @@ export default function PhishFeed(): JSX.Element {
       )}
 
       <DataState loading={loading} error={error} empty={filtered.length === 0} onRetry={refetch} rows={8}>
+        <div className="mb-3">
+          <AiSummaryCard
+            surface="Phish Feed"
+            dayKey={data?.generated_at?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((u) => ({
+              title: u.url,
+              body: `${extractDomain(u.url)}${u.target ? ` · target: ${u.target}` : ''} · ${u.source}`,
+              source: u.source,
+            }))}
+          />
+        </div>
         <div className="space-y-1">
           {filtered.slice(0, 200).map((u, i) => {
             const domain = extractDomain(u.url);
@@ -298,6 +313,12 @@ export default function PhishFeed(): JSX.Element {
                   {u.source}
                 </span>
                 {u.first_seen && <span className="text-muted shrink-0">{relativeAgo(u.first_seen)}</span>}
+                <PostAnalysisButton
+                  compact
+                  title={u.url}
+                  description={`${extractDomain(u.url)}${u.target ? ` - target brand: ${u.target}` : ''} - source: ${u.source}${risky ? ` - risky TLD: .${tld}` : ''}`}
+                  source="Phish Feed"
+                />
               </div>
             );
           })}

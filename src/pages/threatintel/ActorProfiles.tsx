@@ -12,6 +12,8 @@ import {
   Target,
   Radio,
 } from 'lucide-react';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import {
   THREAT_ACTORS,
   TYPE_LABELS,
@@ -142,6 +144,14 @@ function ActorCard({
       {isExpanded && (
         <div className="border-t border-line-1 p-4 space-y-4">
           <p className="text-sm text-body leading-relaxed">{actor.description}</p>
+          <div className="flex justify-end">
+            <PostAnalysisButton
+              compact
+              title={actor.name}
+              description={actor.description ?? ''}
+              source="Platform actor catalog"
+            />
+          </div>
 
           {/* Motivation */}
           <div>
@@ -503,6 +513,20 @@ export default function ActorProfiles() {
       )}
 
       {/* Actor cards */}
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Threat Actor Profiles"
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((a) => ({
+              title: a.name,
+              body: a.description ?? '',
+              source: 'Platform actor catalog',
+            }))}
+          />
+        </div>
+      )}
       <div className="flex items-center justify-between mb-3">
         <span className="text-xs font-mono text-muted">
           {filtered.length} actor{filtered.length !== 1 ? 's' : ''}

@@ -20,6 +20,8 @@ import {
   type LayoutMode,
   type PathFinderState,
 } from './relationship-graph-shared';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const RelationshipGraphCanvas = lazy(() => import('./RelationshipGraphCanvas'));
 
@@ -391,6 +393,21 @@ export default function RelationshipGraphPage(): JSX.Element {
         </div>
       )}
 
+      {graphData && graphData.nodes.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Relationship Graph"
+            requireAdmin={false}
+            autoFetch={false}
+            items={graphData.nodes.slice(0, 20).map((n) => ({
+              title: n.label,
+              body: n.subtitle ?? n.type,
+              source: n.type,
+            }))}
+          />
+        </div>
+      )}
+
       {/* Main layout */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
         {/* Graph canvas */}
@@ -468,16 +485,23 @@ export default function RelationshipGraphPage(): JSX.Element {
                   {JSON.stringify(selectedNode.data, null, 2)}
                 </pre>
               )}
-              {/* Expand button */}
-              <button
-                type="button"
-                onClick={() => expandNode(selectedNode)}
-                disabled={loading}
-                className="mt-3 w-full px-3 py-1.5 rounded-xl border border-line-1 hover:bg-surface-300 dark:hover:bg-surface-300 font-mono text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
-              >
-                <Expand size={12} />
-                Expand node
-              </button>
+              {/* Analyze + expand */}
+              <div className="mt-3 flex items-center gap-2">
+                <PostAnalysisButton
+                  title={selectedNode.label}
+                  description={selectedNode.subtitle ?? selectedNode.type}
+                  source="Relationship Graph"
+                />
+                <button
+                  type="button"
+                  onClick={() => expandNode(selectedNode)}
+                  disabled={loading}
+                  className="flex-1 px-3 py-1.5 rounded-xl border border-line-1 hover:bg-surface-300 dark:hover:bg-surface-300 font-mono text-xs inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
+                >
+                  <Expand size={12} />
+                  Expand node
+                </button>
+              </div>
             </div>
           ) : graphData ? (
             <div className="surface-card p-4 text-center text-xs font-mono text-muted space-y-2">

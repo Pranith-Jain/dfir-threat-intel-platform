@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Shield, Bot, Newspaper, Wrench, ScanLine, Bug, AlertTriangle, Rss } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { errMessage } from '../../lib/log';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface HubIndex {
   hub: string;
@@ -182,21 +184,40 @@ export default function AiSecurityHub(): JSX.Element {
               </div>
             ))}
           </div>
+          {CARDS.length > 0 && (
+            <div className="mb-4">
+              <AiSummaryCard
+                surface="AI Security Hub"
+                dayKey={hub?.builtAt?.slice(0, 10)}
+                requireAdmin={false}
+                autoFetch={false}
+                items={CARDS.slice(0, 20).map((c) => ({
+                  title: c.title,
+                  body: c.desc ?? '',
+                  source: 'AI Security Hub',
+                }))}
+              />
+            </div>
+          )}
           <div className="grid gap-2 sm:grid-cols-2">
             {CARDS.map(({ to, icon: Icon, title, desc, key }) => (
-              <Link
+              <div
                 key={key}
-                to={to}
                 className="rounded-xl border border-line-1 bg-surface-100/50 p-4 hover:border-rose-500/50 transition-colors group"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="flex items-center gap-2 text-sm font-bold text-heading group-hover:text-rose-600 dark:group-hover:text-rose-400">
-                    <Icon className="w-4 h-4 text-muted" /> {title}
-                  </h3>
-                  {countFor(key) && <span className="text-sm font-mono font-bold text-heading">{countFor(key)}</span>}
+                <Link to={to} className="block">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="flex items-center gap-2 text-sm font-bold text-heading group-hover:text-rose-600 dark:group-hover:text-rose-400">
+                      <Icon className="w-4 h-4 text-muted" /> {title}
+                    </h3>
+                    {countFor(key) && <span className="text-sm font-mono font-bold text-heading">{countFor(key)}</span>}
+                  </div>
+                  <p className="text-xs text-muted mt-1 leading-relaxed">{desc}</p>
+                </Link>
+                <div className="mt-2 flex justify-end">
+                  <PostAnalysisButton compact title={title} description={desc ?? ''} source="AI Security Hub" />
                 </div>
-                <p className="text-xs text-muted mt-1 leading-relaxed">{desc}</p>
-              </Link>
+              </div>
             ))}
           </div>
           <p className="mt-4 text-micro font-mono text-muted text-center">

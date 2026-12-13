@@ -6,6 +6,7 @@ import { api } from '../../lib/api-client';
 import { renderMarkdown } from '../../components/dfir/report-view-helpers';
 import { Bug, ExternalLink, FolderTree, GitCommitHorizontal, Loader2, Search, Skull } from 'lucide-react';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * MMD Toolkit — the shared codes & tools collection of the MalwareMustDie
@@ -280,6 +281,12 @@ export default function MmdToolkit(): JSX.Element {
                   {f.kind}
                 </span>
                 <span className="font-mono text-sm text-heading break-all">{f.path}</span>
+                <PostAnalysisButton
+                  compact
+                  title={f.path}
+                  description={`${f.category} · ${f.kind} · .${f.ext} · ${fmtSize(f.size)}`}
+                  source="MMD Toolkit"
+                />
                 <a
                   href={`https://github.com/unixfreaxjp/malwaremustdie/blob/master/${f.path}`}
                   target="_blank"
@@ -304,32 +311,38 @@ export default function MmdToolkit(): JSX.Element {
           {(data?.categories ?? [])
             .filter((c) => !q.trim() || `${c.category} ${c.description}`.toLowerCase().includes(q.trim().toLowerCase()))
             .map((c) => (
-              <button
-                key={c.category}
-                onClick={() => openCategory(c.category)}
-                className="surface-card text-left p-3 hover:border-brand-400 transition-colors"
-              >
-                <div className="flex items-center gap-2 flex-wrap">
-                  <FolderTree size={14} className="text-brand-500" />
-                  <span className="font-semibold text-heading">{c.category}</span>
-                  <span className="text-xs text-muted ml-auto">
-                    {c.count} files · {fmtSize(c.totalSize)}
-                  </span>
-                </div>
-                <p className="text-sm text-body mt-1">{c.description}</p>
-                <div className="flex flex-wrap gap-1.5 mt-1.5">
-                  {Object.entries(c.kinds)
-                    .sort((a, b) => b[1] - a[1])
-                    .map(([k, n]) => (
-                      <span
-                        key={k}
-                        className="text-[11px] px-2 py-0.5 rounded border text-muted bg-surface-100 border-line-1"
-                      >
-                        {k} ×{n}
+              <div key={c.category} className="surface-card p-3 hover:border-brand-400 transition-colors">
+                <div className="flex items-start gap-2">
+                  <button onClick={() => openCategory(c.category)} className="flex-1 min-w-0 text-left">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <FolderTree size={14} className="text-brand-500" />
+                      <span className="font-semibold text-heading">{c.category}</span>
+                      <span className="text-xs text-muted ml-auto">
+                        {c.count} files · {fmtSize(c.totalSize)}
                       </span>
-                    ))}
+                    </div>
+                    <p className="text-sm text-body mt-1">{c.description}</p>
+                    <div className="flex flex-wrap gap-1.5 mt-1.5">
+                      {Object.entries(c.kinds)
+                        .sort((a, b) => b[1] - a[1])
+                        .map(([k, n]) => (
+                          <span
+                            key={k}
+                            className="text-[11px] px-2 py-0.5 rounded border text-muted bg-surface-100 border-line-1"
+                          >
+                            {k} ×{n}
+                          </span>
+                        ))}
+                    </div>
+                  </button>
+                  <PostAnalysisButton
+                    compact
+                    title={c.category}
+                    description={`${c.description} · ${c.count} files · ${fmtSize(c.totalSize)}`}
+                    source="MMD Toolkit"
+                  />
                 </div>
-              </button>
+              </div>
             ))}
         </div>
       )}
@@ -366,21 +379,23 @@ export default function MmdToolkit(): JSX.Element {
             </a>
           </div>
           {(data?.recentCommits ?? []).map((c) => (
-            <a
-              key={c.sha}
-              href={`https://github.com/unixfreaxjp/malwaremustdie/commit/${c.sha}`}
-              target="_blank"
-              rel="noreferrer"
-              className="surface-card p-3 hover:border-brand-400 transition-colors"
-            >
+            <div key={c.sha} className="surface-card p-3 hover:border-brand-400 transition-colors">
               <div className="flex items-center gap-2 flex-wrap">
                 <GitCommitHorizontal size={14} className="text-brand-500" />
-                <span className="font-mono text-xs text-heading">{c.sha}</span>
+                <a
+                  href={`https://github.com/unixfreaxjp/malwaremustdie/commit/${c.sha}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono text-xs text-heading hover:text-brand-500"
+                >
+                  {c.sha}
+                </a>
                 <span className="text-xs text-muted">{fmtDate(c.date)}</span>
                 <span className="text-xs text-muted ml-auto">{c.author}</span>
+                <PostAnalysisButton compact title={c.sha} description={c.message} source="MMD Toolkit" />
               </div>
               <p className="text-sm text-body mt-1">{c.message}</p>
-            </a>
+            </div>
           ))}
         </div>
       )}
@@ -450,6 +465,12 @@ export default function MmdToolkit(): JSX.Element {
                   </span>
                   <span className="font-mono text-xs text-heading truncate">{f.path}</span>
                   <span className="text-[11px] text-muted ml-auto shrink-0">{fmtSize(f.size)}</span>
+                  <PostAnalysisButton
+                    compact
+                    title={f.path}
+                    description={`${f.category} · ${f.kind} · ${fmtSize(f.size)}`}
+                    source="MMD Toolkit"
+                  />
                   <a
                     href={`https://github.com/unixfreaxjp/malwaremustdie/blob/master/${f.path}`}
                     target="_blank"

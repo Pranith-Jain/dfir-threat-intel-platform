@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
 import { AlertTriangle, Filter, Rss, Search, Shield } from 'lucide-react';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { IOC_FEEDS, type IocFeed } from '../../data/threatintel/ioc-feeds-data';
 
 const SEVERITIES = ['critical', 'high', 'medium', 'low'] as const;
@@ -111,6 +113,21 @@ export default function IocFeedsPage(): JSX.Element {
         ))}
       </div>
 
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="IOC Feeds"
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((feed) => ({
+              title: feed.title,
+              body: `${feed.severity} severity, ${feed.iocCount} IOCs, tags: ${feed.tags.join(', ')}`,
+              source: 'IOC Feeds',
+            }))}
+          />
+        </div>
+      )}
+
       <div className="rounded-xl border border-line-1 overflow-hidden">
         <div className="overflow-x-auto">
           <DataTable
@@ -167,6 +184,12 @@ export default function IocFeedsPage(): JSX.Element {
                   align: 'right',
                   render: (feed) => (
                     <div className="flex items-center justify-end gap-1.5">
+                      <PostAnalysisButton
+                        compact
+                        title={feed.title}
+                        description={`${feed.severity} severity, ${feed.iocCount} IOCs, tags: ${feed.tags.join(', ')}`}
+                        source="IOC Feeds"
+                      />
                       <button
                         type="button"
                         onClick={() => copyUrl(feed)}

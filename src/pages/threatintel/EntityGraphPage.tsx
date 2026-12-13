@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { Activity, GitBranch, Loader2, Network, RefreshCw, Search } from 'lucide-react';
 
 // ── Lazy-load the heavy ReactFlow canvas ────────────────────────────────
@@ -152,6 +154,11 @@ export default function EntityGraphPage(): JSX.Element {
                 className="h-8 w-40 rounded-xl border border-line-1 bg-surface-100 pl-7 pr-2 text-xs dark:text-white"
               />
             </div>
+            <PostAnalysisButton
+              title="Entity Graph"
+              description={`${filteredNodes.length} nodes and ${filteredEdges.length} edges across CVEs, actors, IOCs, sectors and techniques`}
+              source="Entity Graph"
+            />
             <button
               type="button"
               onClick={fetchGraph}
@@ -175,6 +182,22 @@ export default function EntityGraphPage(): JSX.Element {
       {error && (
         <div className="rounded-xl border border-rose-300 bg-rose-50/50 p-4 text-sm text-rose-700 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-300">
           {error}
+        </div>
+      )}
+
+      {!loading && !error && filteredNodes.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Entity Graph"
+            dayKey={graph?.generated_at?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={filteredNodes.slice(0, 20).map((n) => ({
+              title: n.label,
+              body: n.subtitle ?? n.type,
+              source: 'Entity Graph',
+            }))}
+          />
         </div>
       )}
 

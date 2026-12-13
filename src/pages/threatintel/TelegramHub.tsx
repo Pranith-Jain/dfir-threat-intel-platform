@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { DataState } from '../../components/DataState';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { sanitizeUrl } from '../../lib/sanitize-url';
 import { errMessage } from '../../lib/log';
 
@@ -378,6 +380,27 @@ export default function TelegramHub(): JSX.Element {
               <h2 className="font-mono text-sm uppercase tracking-wider text-body mb-3">
                 Results for <span className="text-rose-600 dark:text-rose-400">“{submittedQ}”</span>
               </h2>
+              {channels.length + leaks.length > 0 && (
+                <div className="mb-4">
+                  <AiSummaryCard
+                    surface="Telegram Hub Search"
+                    requireAdmin={false}
+                    autoFetch={false}
+                    items={[
+                      ...channels.slice(0, 10).map((c) => ({
+                        title: c.name || `@${c.handle}`,
+                        body: c.description || c.category || '',
+                        source: 'tgstat',
+                      })),
+                      ...leaks.slice(0, 10).map((l) => ({
+                        title: `@${l.channel_handle} ${l.leak_type}`,
+                        body: l.message_text ?? '',
+                        source: 'Telegram leak monitor',
+                      })),
+                    ]}
+                  />
+                </div>
+              )}
               <DataState
                 loading={searchLoading}
                 error={searchError}
@@ -418,6 +441,14 @@ export default function TelegramHub(): JSX.Element {
                                 {c.category}
                               </span>
                             )}
+                            <div className="mt-2 flex">
+                              <PostAnalysisButton
+                                compact
+                                title={c.name || `@${c.handle}`}
+                                description={c.description || c.category || ''}
+                                source="tgstat"
+                              />
+                            </div>
                           </li>
                         ))}
                       </ul>
@@ -456,6 +487,14 @@ export default function TelegramHub(): JSX.Element {
                             <p className="text-micro font-mono text-muted mt-1">
                               {l.discovered_at} · {l.leak_type}
                             </p>
+                            <div className="mt-2 flex">
+                              <PostAnalysisButton
+                                compact
+                                title={`@${l.channel_handle} ${l.leak_type}`}
+                                description={l.message_text ?? ''}
+                                source="Telegram leak monitor"
+                              />
+                            </div>
                           </li>
                         ))}
                       </ul>

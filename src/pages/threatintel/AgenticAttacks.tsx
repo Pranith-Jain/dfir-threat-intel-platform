@@ -5,6 +5,7 @@ import { useDataFetch } from '../../hooks/useDataFetch';
 import { api } from '../../lib/api-client';
 import { Crosshair, ExternalLink, Fingerprint, Radar, Search, ShieldAlert, Target } from 'lucide-react';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * Agentic Attack Detections — ThreatDefence's open detection corpus for
@@ -226,24 +227,33 @@ export default function AgenticAttacks(): JSX.Element {
           </div>
           <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {frameworks.map((f) => (
-              <button
+              <div
                 key={f.slug}
-                onClick={() => open(f.slug)}
-                className="text-left rounded-xl border border-line-1 bg-surface-100 hover:border-brand-400 transition-colors p-4"
+                className="rounded-xl border border-line-1 bg-surface-100 hover:border-brand-400 transition-colors"
               >
-                <div className="font-semibold text-heading">{f.name}</div>
-                <div className="text-xs text-muted mt-1 line-clamp-2">
-                  {f.description || f.seenIn || 'Console-level coverage from upstream source review.'}
+                <button onClick={() => open(f.slug)} className="w-full text-left p-4">
+                  <div className="font-semibold text-heading">{f.name}</div>
+                  <div className="text-xs text-muted mt-1 line-clamp-2">
+                    {f.description || f.seenIn || 'Console-level coverage from upstream source review.'}
+                  </div>
+                  <div className="flex flex-wrap gap-2 mt-3 text-mini text-muted">
+                    <span>KQL {f.counts.kqlHunts}</span>
+                    <span>Sigma {f.counts.sigma}</span>
+                    <span>Suricata {f.counts.suricata}</span>
+                    <span>YARA {f.counts.yara}</span>
+                    <span>IOCs {f.counts.indicators}</span>
+                    <span className="text-accent-text">ATT&amp;CK {f.techniqueCount}</span>
+                  </div>
+                </button>
+                <div className="flex justify-end px-4 pb-4">
+                  <PostAnalysisButton
+                    compact
+                    title={f.name}
+                    description={f.description || f.seenIn || ''}
+                    source="agentic-attack-detections"
+                  />
                 </div>
-                <div className="flex flex-wrap gap-2 mt-3 text-mini text-muted">
-                  <span>KQL {f.counts.kqlHunts}</span>
-                  <span>Sigma {f.counts.sigma}</span>
-                  <span>Suricata {f.counts.suricata}</span>
-                  <span>YARA {f.counts.yara}</span>
-                  <span>IOCs {f.counts.indicators}</span>
-                  <span className="text-accent-text">ATT&amp;CK {f.techniqueCount}</span>
-                </div>
-              </button>
+              </div>
             ))}
           </div>
           {frameworks.length === 0 && <p className="text-sm text-muted py-8 text-center">No frameworks match “{q}”.</p>}
@@ -292,6 +302,7 @@ export default function AgenticAttacks(): JSX.Element {
                   <th className="px-3 py-2">Confidence</th>
                   <th className="px-3 py-2">Framework</th>
                   <th className="px-3 py-2">Source</th>
+                  <th className="px-3 py-2" aria-label="Analysis" />
                 </tr>
               </thead>
               <tbody>
@@ -315,6 +326,14 @@ export default function AgenticAttacks(): JSX.Element {
                         it.source || '—'
                       )}
                     </td>
+                    <td className="px-3 py-2">
+                      <PostAnalysisButton
+                        compact
+                        title={it.value}
+                        description={it.context ?? ''}
+                        source={it.source || 'agentic-attack-detections'}
+                      />
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -334,6 +353,7 @@ export default function AgenticAttacks(): JSX.Element {
                 <th className="px-3 py-2">Technique</th>
                 <th className="px-3 py-2">Rules</th>
                 <th className="px-3 py-2">Coverage</th>
+                <th className="px-3 py-2" aria-label="Analysis" />
               </tr>
             </thead>
             <tbody>
@@ -351,6 +371,14 @@ export default function AgenticAttacks(): JSX.Element {
                   </td>
                   <td className="px-3 py-2">{t.score}</td>
                   <td className="px-3 py-2 text-xs text-muted">{t.comment}</td>
+                  <td className="px-3 py-2">
+                    <PostAnalysisButton
+                      compact
+                      title={`${t.id}`}
+                      description={t.comment ?? ''}
+                      source="agentic-attack-detections"
+                    />
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -402,6 +430,13 @@ export default function AgenticAttacks(): JSX.Element {
         {bodyLoading && <p className="text-sm text-muted">Loading…</p>}
         {body && (
           <div className="space-y-5 text-sm">
+            <div className="flex justify-end">
+              <PostAnalysisButton
+                title={body.name}
+                description={body.description || body.seenIn || ''}
+                source="agentic-attack-detections"
+              />
+            </div>
             <div className="text-muted">{body.description || body.seenIn}</div>
             <div className="flex flex-wrap gap-2 text-xs">
               <span className="px-2 py-1 rounded border border-line-1">KQL hunts {body.counts.kqlHunts}</span>

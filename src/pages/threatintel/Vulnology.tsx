@@ -5,6 +5,8 @@
 import { useState, type JSX } from 'react';
 import { BadgeCheck, ExternalLink, FileCode2, GitBranch, Layers3, ShieldCheck } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { PageMeta } from '../../components/PageMeta';
 import { Input } from '../../components/ui/Input';
 import { TabBar } from '../../components/ui/TabBar';
@@ -176,6 +178,18 @@ function WeaknessesTab({ active }: { active: boolean }) {
           {error}
         </p>
       )}
+      {data && data.weaknesses.length > 0 && (
+        <AiSummaryCard
+          surface="Vulnology Weaknesses"
+          requireAdmin={false}
+          autoFetch={false}
+          items={data.weaknesses.slice(0, 20).map((w) => ({
+            title: `${w.id} ${w.name}`,
+            body: w.definition ?? [w.abstraction, w.status].filter(Boolean).join(' · '),
+            source: 'Vulnology',
+          }))}
+        />
+      )}
       {data && (
         <div className="overflow-x-auto rounded-card border border-line-1">
           <table className="w-full text-mini">
@@ -202,6 +216,9 @@ function WeaknessesTab({ active }: { active: boolean }) {
                 <th scope="col" className="px-3 py-2 text-right font-medium">
                   Boundaries
                 </th>
+                <th scope="col" className="px-3 py-2 text-right font-medium">
+                  AI
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -222,6 +239,14 @@ function WeaknessesTab({ active }: { active: boolean }) {
                   <td className="px-3 py-2 text-right font-mono text-muted">{w.clauseCount}</td>
                   <td className="px-3 py-2 text-right font-mono text-muted">{w.theoremCount}</td>
                   <td className="px-3 py-2 text-right font-mono text-muted">{w.boundaryCount}</td>
+                  <td className="px-3 py-2 text-right">
+                    <PostAnalysisButton
+                      compact
+                      title={`${w.id} ${w.name}`}
+                      description={w.definition ?? ''}
+                      source="Vulnology"
+                    />
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -251,6 +276,12 @@ function WeaknessesTab({ active }: { active: boolean }) {
                 <a href={sanitizeUrl(detail.data.sourceUrl)} target="_blank" rel="noreferrer" className={LINK}>
                   Upstream <ExternalLink size={11} />
                 </a>
+                <PostAnalysisButton
+                  compact
+                  title={`${detail.data.id} ${detail.data.name}`}
+                  description={detail.data.definition ?? ''}
+                  source="Vulnology"
+                />
               </div>
             </div>
             {detail.data.definition && <p className="mt-2 font-mono text-mini text-muted">{detail.data.definition}</p>}

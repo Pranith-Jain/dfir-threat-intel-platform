@@ -15,6 +15,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import { AlertTriangle, Bell, CalendarClock, Globe, Plus, Search, Trash2 } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { Card } from '../../components/ui/Card';
 import { StatCards } from '../../components/ui/StatCards';
 import { useApiData } from '../../hooks/useApiData';
@@ -222,6 +224,23 @@ export default function DomainRegistrationMonitor(): JSX.Element {
 
         {data && !loading && <StatCards cards={stats} />}
 
+        {data && !loading && data.total > 0 && (
+          <AiSummaryCard
+            surface="Domain Registration Monitor"
+            dayKey={data.generated_at?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={data.days
+              .flatMap((d) => d.domains.map((domain) => ({ date: d.date, domain })))
+              .slice(0, 20)
+              .map(({ date, domain }) => ({
+                title: domain,
+                body: `Newly registered containing ${data.keywords.join(', ')} on ${date}`,
+                source: 'Domain Registration Monitor',
+              }))}
+          />
+        )}
+
         {loading && (
           <div className="flex items-center justify-center py-12" role="status" aria-busy="true">
             <span className="font-mono text-meta text-muted">Scanning the daily registration lists…</span>
@@ -246,12 +265,17 @@ export default function DomainRegistrationMonitor(): JSX.Element {
                         {day.domains.length === 1 ? '' : 'es'} of {day.total_domains.toLocaleString()} registered
                       </p>
                       <ul className="flex flex-wrap gap-1.5">
-                        {day.domains.map((d) => (
-                          <li
-                            key={d}
-                            className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-mono text-micro text-amber-700 dark:text-amber-300"
-                          >
-                            {d}
+                        {day.domains.map((domain) => (
+                          <li key={domain} className="flex items-center gap-1">
+                            <span className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-mono text-micro text-amber-700 dark:text-amber-300">
+                              {domain}
+                            </span>
+                            <PostAnalysisButton
+                              compact
+                              title={domain}
+                              description={`Newly registered on ${day.date}`}
+                              source="Domain Registration Monitor"
+                            />
                           </li>
                         ))}
                       </ul>
@@ -335,14 +359,22 @@ export default function DomainRegistrationMonitor(): JSX.Element {
                       {w.match_count} match{w.match_count === 1 ? '' : 'es'} · last checked {fmtDate(w.last_checked_at)}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => void removeWatch(w.id)}
-                    aria-label={`Remove the watch for ${w.keyword}`}
-                    className="rounded border border-line-1 p-1.5 text-muted hover:border-rose-500/40 hover:text-rose-600"
-                  >
-                    <Trash2 size={13} />
-                  </button>
+                  <span className="flex items-center gap-2">
+                    <PostAnalysisButton
+                      compact
+                      title={w.keyword}
+                      description={w.note ?? `${w.match_count} matches recorded`}
+                      source="Domain Registration Monitor"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => void removeWatch(w.id)}
+                      aria-label={`Remove the watch for ${w.keyword}`}
+                      className="rounded border border-line-1 p-1.5 text-muted hover:border-rose-500/40 hover:text-rose-600"
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  </span>
                 </li>
               ))}
             </ul>

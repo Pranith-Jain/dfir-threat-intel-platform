@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DataState } from '../../components/DataState';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { fetchJsonCached } from '../../lib/api-client';
 import { memoryCache } from '../../infrastructure/cache/memory-cache';
 import { Radar, RefreshCw, ExternalLink, ShieldAlert, Search } from 'lucide-react';
@@ -294,60 +296,84 @@ function GapList({ data }: { data: CoverageResponse }): JSX.Element {
   }
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="border-b border-line-2 text-left font-mono text-xs uppercase tracking-wider text-muted">
-            <th className="py-2 pr-3">CVE</th>
-            <th className="py-2 pr-3">Vendor / Product</th>
-            <th className="py-2 pr-3 text-right">CVSS</th>
-            <th className="py-2 pr-3 text-right">EPSS</th>
-            <th className="py-2 pr-3">Detection</th>
-            <th className="py-2 pr-3 text-right">Added</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.cveId} className="border-b border-line-1 hover:bg-surface-2">
-              <td className="py-2 pr-3 whitespace-nowrap">
-                <Link to={`/threatintel/cve/${r.cveId}`} className="font-mono text-accent hover:underline">
-                  {r.cveId}
-                </Link>
-                {r.ransomware && (
-                  <span
-                    className="ml-2 text-[10px] font-mono uppercase text-rose-600 dark:text-rose-400"
-                    title="CISA: known ransomware campaign use"
-                  >
-                    ransomware
-                  </span>
-                )}
-              </td>
-              <td className="py-2 pr-3 max-w-md">
-                <div className="truncate font-mono text-xs text-muted">
-                  {r.vendor} {r.product}
-                </div>
-                <div className="truncate text-xs" title={r.name}>
-                  {r.name}
-                </div>
-              </td>
-              <td className="py-2 pr-3 text-right">
-                <SeverityTag score={r.cvss} severity={r.severity} />
-              </td>
-              <td className="py-2 pr-3 text-right">
-                <EpssTag epss={r.epss} trend={r.epssTrend} />
-              </td>
-              <td className="py-2 pr-3">
-                <CoverageBadge row={r} />
-              </td>
-              <td className="py-2 pr-3 text-right font-mono text-xs text-muted whitespace-nowrap">{r.dateAdded}</td>
+    <div>
+      <div className="mb-4">
+        <AiSummaryCard
+          surface="Detection Coverage Gaps"
+          dayKey={data.generatedAt?.slice(0, 10)}
+          requireAdmin={false}
+          autoFetch={false}
+          items={rows.slice(0, 20).map((r) => ({
+            title: r.cveId,
+            body: `${r.vendor} ${r.product}: ${r.name}`,
+            source: 'Detection Coverage',
+          }))}
+        />
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-line-2 text-left font-mono text-xs uppercase tracking-wider text-muted">
+              <th className="py-2 pr-3">CVE</th>
+              <th className="py-2 pr-3">Vendor / Product</th>
+              <th className="py-2 pr-3 text-right">CVSS</th>
+              <th className="py-2 pr-3 text-right">EPSS</th>
+              <th className="py-2 pr-3">Detection</th>
+              <th className="py-2 pr-3 text-right">Added</th>
+              <th className="py-2 pr-3" aria-label="AI analysis" />
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="mt-3 text-xs font-mono text-muted">
-        showing {rows.length} of {data.page.total} ·{' '}
-        {data.page.hasMore ? <span>raise ?limit or page with ?offset to see more</span> : 'end of results'}
-      </p>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.cveId} className="border-b border-line-1 hover:bg-surface-2">
+                <td className="py-2 pr-3 whitespace-nowrap">
+                  <Link to={`/threatintel/cve/${r.cveId}`} className="font-mono text-accent hover:underline">
+                    {r.cveId}
+                  </Link>
+                  {r.ransomware && (
+                    <span
+                      className="ml-2 text-[10px] font-mono uppercase text-rose-600 dark:text-rose-400"
+                      title="CISA: known ransomware campaign use"
+                    >
+                      ransomware
+                    </span>
+                  )}
+                </td>
+                <td className="py-2 pr-3 max-w-md">
+                  <div className="truncate font-mono text-xs text-muted">
+                    {r.vendor} {r.product}
+                  </div>
+                  <div className="truncate text-xs" title={r.name}>
+                    {r.name}
+                  </div>
+                </td>
+                <td className="py-2 pr-3 text-right">
+                  <SeverityTag score={r.cvss} severity={r.severity} />
+                </td>
+                <td className="py-2 pr-3 text-right">
+                  <EpssTag epss={r.epss} trend={r.epssTrend} />
+                </td>
+                <td className="py-2 pr-3">
+                  <CoverageBadge row={r} />
+                </td>
+                <td className="py-2 pr-3 text-right font-mono text-xs text-muted whitespace-nowrap">{r.dateAdded}</td>
+                <td className="py-2 pr-3 text-right">
+                  <PostAnalysisButton
+                    compact
+                    title={r.cveId}
+                    description={`${r.vendor} ${r.product}: ${r.name}`}
+                    source="Detection Coverage"
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 text-xs font-mono text-muted">
+          showing {rows.length} of {data.page.total} ·{' '}
+          {data.page.hasMore ? <span>raise ?limit or page with ?offset to see more</span> : 'end of results'}
+        </p>
+      </div>
     </div>
   );
 }

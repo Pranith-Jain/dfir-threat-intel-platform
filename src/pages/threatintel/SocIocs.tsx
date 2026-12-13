@@ -8,6 +8,8 @@ import { downloadCsv, dayKey, formatNumber } from '../../components/threatintel/
 import { CHART_RANK, CHART_DAILY, CHART_IOC_KIND, CHART_CRIT } from '../../components/threatintel/soc/tone';
 import { sourceWeight } from '../../lib/dfir/source-meta';
 import { errMessage } from '../../lib/log';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /* ─── Data shape (matches /api/v1/live-iocs) ───────────────────────── */
 
@@ -420,6 +422,22 @@ export default function SocIocs(): JSX.Element {
         </SocPanel>
       </div>
 
+      {topCritical.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="SOC IOC Stream"
+            dayKey={data?.generated_at ? data.generated_at.slice(0, 10) : undefined}
+            requireAdmin={false}
+            autoFetch={false}
+            items={topCritical.slice(0, 20).map((r) => ({
+              title: r.ioc.value,
+              body: `${r.ioc.kind} indicator, criticality ${r.score}. ${r.ioc.context ?? ''}`,
+              source: r.ioc.source,
+            }))}
+          />
+        </div>
+      )}
+
       {/* ─── Charts row 2: timeline + top critical ────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4">
         <SocPanel className="lg:col-span-2">
@@ -475,6 +493,12 @@ function TopCriticalList({ rows }: { rows: { ioc: LiveIoc; score: number }[] }):
               {r.ioc.value}
             </span>
             <span className="ml-auto text-muted text-mini uppercase tracking-wider shrink-0">{r.ioc.kind}</span>
+            <PostAnalysisButton
+              compact
+              title={r.ioc.value}
+              description={`${r.ioc.kind} indicator from ${r.ioc.source}, criticality score ${r.score}.${r.ioc.context ? ` ${r.ioc.context}` : ''}`}
+              source={r.ioc.source}
+            />
           </div>
           <div className="text-mini text-muted truncate" title={r.ioc.context ?? ''}>
             {r.ioc.source}

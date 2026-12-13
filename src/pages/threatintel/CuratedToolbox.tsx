@@ -2,6 +2,8 @@ import { errMessage, logCatch } from '../../lib/log';
 import { useEffect, useMemo, useState } from 'react';
 import { Search, RefreshCw, ExternalLink, Layers, Info, ChevronRight } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { relativeAgoSeeded } from '../../lib/relativeTime';
 
 interface CuratedTool {
@@ -288,6 +290,20 @@ export default function CuratedToolbox(): JSX.Element {
             </div>
           )}
 
+          {totalMatches > 0 && (
+            <div className="mb-4">
+              <AiSummaryCard
+                surface="Curated Threat Intel Toolbox"
+                dayKey={data.fetchedAt?.slice(0, 10)}
+                requireAdmin={false}
+                autoFetch={false}
+                items={filtered
+                  .flatMap((s) => s.tools.map((t) => ({ title: t.title, body: t.description ?? '', source: s.name })))
+                  .slice(0, 20)}
+              />
+            </div>
+          )}
+
           {/* Section list */}
           {filtered.length === 0 ? (
             <div className="rounded-xl border border-line-1 bg-surface-200 p-8 text-center text-sm text-muted">
@@ -370,6 +386,9 @@ function SectionCard({
                 </div>
                 {t.description && <p className="mt-0.5 text-xs text-muted leading-relaxed">{t.description}</p>}
               </div>
+              <span className="shrink-0">
+                <PostAnalysisButton compact title={t.title} description={t.description ?? ''} source={section.name} />
+              </span>
             </li>
           ))}
         </ul>

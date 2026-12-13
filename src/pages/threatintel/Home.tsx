@@ -13,6 +13,8 @@ import { FaqStructuredData } from '../../components/FaqStructuredData';
 import { BreadcrumbListSchema } from '../../components/BreadcrumbStructuredData';
 import { THREATINTEL_FAQ } from '../../data/threatintel-faq';
 import { FaqSection } from '../../components/FaqSection';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * Threat-Intel home page - redesigned following SaaS UX patterns from
@@ -216,11 +218,25 @@ export default function ThreatIntelHome(): JSX.Element {
             {(searchResults?.length ?? 0) === 0 && ' - try fewer or different keywords'}
           </div>
           {searchResults && searchResults.length > 0 && (
+            <div className="mb-4">
+              <AiSummaryCard
+                surface="Threat Intel search results"
+                requireAdmin={false}
+                autoFetch={false}
+                items={searchResults.slice(0, 20).map(({ category, ...t }) => ({
+                  title: t.label,
+                  body: t.desc ?? '',
+                  source: category.label,
+                }))}
+              />
+            </div>
+          )}
+          {searchResults && searchResults.length > 0 && (
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {searchResults.map(({ category, ...t }) => {
                 const Icon = t.icon ?? category.icon;
                 return (
-                  <li key={t.path}>
+                  <li key={t.path} className="relative">
                     <Link to={t.path} className="group block h-full surface-card card-hover p-4">
                       <div className="flex items-start justify-between gap-2 mb-2">
                         <Icon size={16} className="mt-0.5 shrink-0 text-rose-600 dark:text-rose-400" />
@@ -233,6 +249,9 @@ export default function ThreatIntelHome(): JSX.Element {
                       </h3>
                       <p className="mt-1 text-xs text-muted line-clamp-2">{t.desc}</p>
                     </Link>
+                    <span className="absolute bottom-2 right-2">
+                      <PostAnalysisButton compact title={t.label} description={t.desc ?? ''} source={category.label} />
+                    </span>
                   </li>
                 );
               })}

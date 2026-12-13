@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { AlertTriangle, BrainCircuit, Github, Plug } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { McpStatusBanner } from '../../components/ti-mindmap-mcp/McpStatusBanner';
 import { useMcp } from '../../components/ti-mindmap-mcp/McpContext';
 import { McpSearchWorkbench } from '../../components/ti-mindmap-mcp/McpSearchWorkbench';
@@ -53,6 +54,14 @@ export default function McpSearch(): JSX.Element {
           </div>
         </div>
       )}
+
+      <div className="mb-4">
+        <PostAnalysisButton
+          title="MCP Search - TI-Mindmap-Hub"
+          description="Live gateway to the 1,628+ reports and 25 MCP tools on ti-mindmap-hub.com. Search reports, CVEs, IOCs, briefings, and STIX bundles via MCP."
+          source="TI-Mindmap-Hub MCP"
+        />
+      </div>
 
       <McpSearchWorkbench />
 

@@ -8,6 +8,8 @@ import { type KbActor } from '../../data/dfir/actor-kb';
 import { DataState } from '../../components/DataState';
 import ActorOtxSweep from '../../components/threatintel/ActorOtxSweep';
 import { sanitizeUrl } from '../../lib/sanitize-url';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface SkeletonActor {
   slug: string;
@@ -284,6 +286,11 @@ export default function ActorKb(): JSX.Element {
                 >
                   {selected.attackId} <ExternalLink size={11} />
                 </a>
+                <PostAnalysisButton
+                  title={selected.name}
+                  description={selected.description ?? ''}
+                  source="MITRE ATT&CK"
+                />
               </div>
               {selected.aliases.length > 0 && (
                 <p className="text-meta font-mono text-muted mt-1">aka {selected.aliases.join(' · ')}</p>
@@ -432,32 +439,49 @@ export default function ActorKb(): JSX.Element {
             />
           </div>
 
+          {filtered.length > 0 && (
+            <div className="mb-4">
+              <AiSummaryCard
+                surface="Threat-Actor Knowledge Base"
+                requireAdmin={false}
+                autoFetch={false}
+                items={filtered.slice(0, 20).map((a) => ({
+                  title: a.name,
+                  body: a.description ?? '',
+                  source: 'MITRE ATT&CK',
+                }))}
+              />
+            </div>
+          )}
           <div className="text-meta font-mono text-muted mb-2">
             {filtered.length} of {actorKb.length} actors
           </div>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.slice(0, 240).map((a) => (
-              <button
+              <div
                 key={a.attackId}
-                type="button"
-                onClick={() => open(a.attackId)}
-                className={`text-left surface-card p-3 transition-colors ${
+                className={`surface-card transition-colors ${
                   a.attackId === selectedId
                     ? 'border-rose-500/50 bg-rose-500/5 dark:bg-rose-500/5'
                     : 'hover:border-rose-500/40'
                 }`}
               >
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-display font-semibold truncate">{a.name}</span>
-                  <span className="text-micro font-mono text-muted shrink-0">{a.attackId}</span>
+                <button type="button" onClick={() => open(a.attackId)} className="w-full text-left p-3">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-display font-semibold truncate">{a.name}</span>
+                    <span className="text-micro font-mono text-muted shrink-0">{a.attackId}</span>
+                  </div>
+                  {a.aliases.length > 0 && (
+                    <p className="text-mini font-mono text-muted mt-0.5 truncate">{a.aliases.join(' · ')}</p>
+                  )}
+                  <p className="text-mini text-muted mt-1">
+                    {a.techniques.length} TTPs · {a.software.length} tools
+                  </p>
+                </button>
+                <div className="flex justify-end px-3 pb-3">
+                  <PostAnalysisButton compact title={a.name} description={a.description ?? ''} source="MITRE ATT&CK" />
                 </div>
-                {a.aliases.length > 0 && (
-                  <p className="text-mini font-mono text-muted mt-0.5 truncate">{a.aliases.join(' · ')}</p>
-                )}
-                <p className="text-mini text-muted mt-1">
-                  {a.techniques.length} TTPs · {a.software.length} tools
-                </p>
-              </button>
+              </div>
             ))}
           </div>
           {filtered.length > 240 && (
@@ -544,6 +568,14 @@ export default function ActorKb(): JSX.Element {
                     <span className="text-muted"> · {Math.round(sk.ioc_size_bytes / 1024)}KB</span>
                   )}
                 </a>
+                <div className="mt-2 flex justify-end">
+                  <PostAnalysisButton
+                    compact
+                    title={sk.canonical_name}
+                    description={sk.description ?? sk.slug}
+                    source="Maltrail skeleton actors"
+                  />
+                </div>
               </div>
             ))}
           </div>

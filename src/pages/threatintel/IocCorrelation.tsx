@@ -8,6 +8,8 @@ import { useLastVisit, isNewSince } from '../../hooks';
 import { DataState } from '../../components/DataState';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { downloadBlob } from '../../lib/download';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { errMessage } from '../../lib/log';
 
 type IocKind = 'ip' | 'url' | 'domain' | 'hash';
@@ -133,6 +135,14 @@ function IocRow({ ioc }: { ioc: CorrelatedIoc }) {
       <div className="shrink-0 text-right">
         <div className="font-display font-bold text-base text-heading">{ioc.source_count}</div>
         <div className={`text-micro font-mono uppercase tracking-wider ${conf.cls}`}>{conf.label}</div>
+        <div className="mt-1">
+          <PostAnalysisButton
+            compact
+            title={ioc.value}
+            description={ioc.context ?? `${ioc.kind} seen in ${ioc.sources.join(', ')}`}
+            source="IOC Correlation"
+          />
+        </div>
       </div>
     </li>
   );
@@ -452,6 +462,21 @@ export default function IocCorrelation(): JSX.Element {
         onRetry={refetch}
         rows={8}
       >
+        {filtered.length > 0 && (
+          <div className="mb-4">
+            <AiSummaryCard
+              surface="IOC Correlation"
+              dayKey={data?.generated_at?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={filtered.slice(0, 20).map((it) => ({
+                title: it.value,
+                body: it.context ?? `${it.kind} from ${it.sources.join(', ')} (${it.source_count} sources)`,
+                source: 'IOC Correlation',
+              }))}
+            />
+          </div>
+        )}
         <ul className="space-y-2">
           {filtered.map((it) => (
             <IocRow key={`${it.kind}:${it.value}`} ioc={it} />

@@ -2,6 +2,8 @@ import { errMessage, logCatch } from '../../lib/log';
 import { useState, useEffect, useCallback } from 'react';
 import { Search, Filter, Download, Database, ChevronDown, ChevronUp } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
 import { DataState } from '../../components/DataState';
 import { PageMeta } from '../../components/PageMeta';
@@ -244,6 +246,25 @@ export default function ThreatLandscapeStix(): JSX.Element {
           onRetry={fetchData}
           emptyLabel="No bundles match these filters."
         >
+          {data && data.length > 0 && (
+            <div className="mb-4">
+              <AiSummaryCard
+                surface="STIX Bundle Query"
+                requireAdmin={false}
+                autoFetch={false}
+                items={data.slice(0, 20).map((b) => ({
+                  title: b.title || b.bundle_id,
+                  body: [
+                    b.source_type,
+                    `${b.ioc_count} IOCs`,
+                    `${b.actor_count} actors`,
+                    `${b.malware_count} malware`,
+                  ].join(' · '),
+                  source: 'STIX bundles',
+                }))}
+              />
+            </div>
+          )}
           {data && (
             <div className="overflow-x-auto rounded-xl border border-line-1">
               <DataTable
@@ -276,8 +297,21 @@ export default function ThreatLandscapeStix(): JSX.Element {
                       header: 'Title',
                       sortValue: (row: (typeof data)[number]) => row.title,
                       render: (row) => (
-                        <span className="max-w-[300px] truncate" title={row.title}>
-                          {row.title}
+                        <span className="flex items-center gap-2">
+                          <span className="max-w-[300px] truncate" title={row.title}>
+                            {row.title}
+                          </span>
+                          <PostAnalysisButton
+                            compact
+                            title={row.title || row.bundle_id}
+                            description={[
+                              row.source_type,
+                              `${row.ioc_count} IOCs`,
+                              `${row.actor_count} actors`,
+                              `${row.malware_count} malware`,
+                            ].join(' · ')}
+                            source="STIX bundles"
+                          />
                         </span>
                       ),
                     },

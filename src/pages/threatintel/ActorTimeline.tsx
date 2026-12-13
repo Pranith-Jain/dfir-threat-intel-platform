@@ -7,6 +7,8 @@ import { ExternalLink, RefreshCw, Skull } from 'lucide-react';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { ActorTtpsPanel } from '../../components/threatintel/ActorTtpsPanel';
 import { errMessage } from '../../lib/log';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface MitreGroupRef {
   id: string;
@@ -162,6 +164,23 @@ export default function ActorTimeline(): JSX.Element {
       </p>
       {data && (
         <>
+          {data.groups.length > 0 && (
+            <div className="mb-4">
+              <AiSummaryCard
+                surface="Ransomware Actor Timeline"
+                dayKey={data.generated_at?.slice(0, 10)}
+                requireAdmin={false}
+                autoFetch={false}
+                items={data.groups.slice(0, 20).map((g) => ({
+                  title: g.display_name,
+                  body:
+                    g.description ??
+                    `${g.posts_in_window} posts in ${data.window_days} days, ${g.all_time_count} all-time`,
+                  source: 'Ransomlook',
+                }))}
+              />
+            </div>
+          )}
           {/* overflow-x-auto wrapper: the heatmap has a fixed 200px label column + N day columns,
               which can't compress below ~640px without losing meaning. Let it scroll on mobile. */}
           <div className="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
@@ -220,6 +239,15 @@ export default function ActorTimeline(): JSX.Element {
 
                       {/* Per-group footer: MITRE link, raas tag, refs */}
                       <div className="mt-2 ml-[200px] pl-0 flex items-center gap-2 flex-wrap text-mini font-mono text-muted">
+                        <PostAnalysisButton
+                          compact
+                          title={g.display_name}
+                          description={
+                            g.description ??
+                            `${g.posts_in_window} posts in ${data.window_days} days, ${g.all_time_count} all-time`
+                          }
+                          source="Ransomlook"
+                        />
                         {g.mitre ? (
                           <a
                             href={sanitizeUrl(g.mitre.url)}

@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Search, ExternalLink, RefreshCw } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { errMessage } from '../../lib/log';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface OsintPortalEntry {
   slug: string;
@@ -211,6 +213,21 @@ export default function OsintDirectory(): JSX.Element {
             <Stat label="Paid" value={paidCount} />
           </div>
 
+          {filtered.length > 0 && (
+            <div className="mb-4">
+              <AiSummaryCard
+                surface="OSINT Portal Directory"
+                requireAdmin={false}
+                autoFetch={false}
+                items={filtered.slice(0, 20).map((portal) => ({
+                  title: portal.name,
+                  body: `${portal.description} · ${CATEGORY_LABELS[portal.category] ?? portal.category}`,
+                  source: hostnameOf(portal.url),
+                }))}
+              />
+            </div>
+          )}
+
           {filtered.length === 0 ? (
             <div className="rounded-xl border border-line-1 bg-surface-200 p-8 text-center text-sm text-muted">
               <Search className="mx-auto mb-2 h-8 w-8 text-muted" />
@@ -256,15 +273,23 @@ function PortalCard({ portal }: { portal: OsintPortalEntry }) {
             </span>
           </div>
         </div>
-        <a
-          href={portal.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-muted hover:text-rose-600 dark:hover:text-rose-400 shrink-0 mt-0.5 transition-colors"
-          title={`Open ${portal.name}`}
-        >
-          <ExternalLink className="h-4 w-4" />
-        </a>
+        <div className="flex shrink-0 items-center gap-2 mt-0.5">
+          <PostAnalysisButton
+            compact
+            title={portal.name}
+            description={portal.description}
+            source="OSINT Portal Directory"
+          />
+          <a
+            href={portal.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted hover:text-rose-600 dark:hover:text-rose-400 shrink-0 transition-colors"
+            title={`Open ${portal.name}`}
+          >
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        </div>
       </div>
       <p className="text-sm text-muted leading-relaxed mb-3 line-clamp-2">{portal.description}</p>
       <div className="flex flex-wrap items-center gap-1.5 mt-auto">

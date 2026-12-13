@@ -2,6 +2,8 @@ import { logCatch } from '../../lib/log';
 import { useState, useEffect, useRef } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { Dna, Search, Loader2, Users, ChevronRight, ChevronDown } from 'lucide-react';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface ActorDNA {
   actor_id: string;
@@ -232,8 +234,16 @@ export default function ActorDNA(): JSX.Element {
                 <div key={match.actor_id} className="bg-surface-200 rounded-xl p-4">
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-medium">{match.actor_name}</span>
-                    <span className="text-sm px-2 py-0.5 bg-rose-500/20 text-rose-600 dark:text-rose-400 rounded">
-                      {match.match_score}% match
+                    <span className="flex items-center gap-2">
+                      <span className="text-sm px-2 py-0.5 bg-rose-500/20 text-rose-600 dark:text-rose-400 rounded">
+                        {match.match_score}% match
+                      </span>
+                      <PostAnalysisButton
+                        compact
+                        title={match.actor_name}
+                        description={match.matching_signals.map((s) => s.description).join(', ')}
+                        source="Actor DNA"
+                      />
                     </span>
                   </div>
                   <div className="space-y-1">
@@ -247,6 +257,21 @@ export default function ActorDNA(): JSX.Element {
               ))}
             </div>
           )}
+        </div>
+      )}
+
+      {actors.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Threat Actor Behavioral DNA"
+            requireAdmin={false}
+            autoFetch={false}
+            items={actors.slice(0, 20).map((a) => ({
+              title: a.actor_name,
+              body: a.aliases.join(', '),
+              source: 'Actor DNA',
+            }))}
+          />
         </div>
       )}
 
@@ -294,6 +319,13 @@ export default function ActorDNA(): JSX.Element {
                       {selectedActor.confidence}%
                     </div>
                     <div className="text-xs text-muted">Confidence</div>
+                    <div className="mt-2 flex justify-end">
+                      <PostAnalysisButton
+                        title={selectedActor.actor_name}
+                        description={`Aliases: ${selectedActor.aliases.join(', ')} · Sectors: ${selectedActor.victimology.preferred_sectors.join(', ')}`}
+                        source="Actor DNA"
+                      />
+                    </div>
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2 text-xs text-muted">

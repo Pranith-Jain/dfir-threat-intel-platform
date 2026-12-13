@@ -1,6 +1,8 @@
 import { CheckCircle, Heart, RefreshCw, XCircle, AlertTriangle } from 'lucide-react';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface HealthCheck {
   name: string;
@@ -65,6 +67,20 @@ export default function CveHealthCheck({ bare }: CveHealthCheckProps): JSX.Eleme
         </div>
       </div>
 
+      {data.checks.length > 0 && (
+        <AiSummaryCard
+          surface="CVE Health Check"
+          dayKey={data.generated_at?.slice(0, 10)}
+          requireAdmin={false}
+          autoFetch={false}
+          items={data.checks.slice(0, 20).map((check) => ({
+            title: formatName(check.name),
+            body: `${check.status}: ${check.message}`,
+            source: 'CVE Health',
+          }))}
+        />
+      )}
+
       <div className="space-y-2">
         {data.checks.map((check) => {
           const Icon = STATUS_ICON[check.status] ?? CheckCircle;
@@ -73,6 +89,14 @@ export default function CveHealthCheck({ bare }: CveHealthCheckProps): JSX.Eleme
               <div className="flex items-center gap-2">
                 <Icon className={`h-4 w-4 ${STATUS_COLOR[check.status]}`} />
                 <span className="font-mono text-sm font-medium text-heading">{formatName(check.name)}</span>
+                <span className="ml-auto">
+                  <PostAnalysisButton
+                    compact
+                    title={formatName(check.name)}
+                    description={`${check.status}: ${check.message}`}
+                    source="CVE Health"
+                  />
+                </span>
               </div>
               <p className="text-xs text-muted mt-1 ml-6">{check.message}</p>
               {check.details && (

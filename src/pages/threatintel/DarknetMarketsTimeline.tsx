@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { Calendar, ExternalLink, Globe, Search, Shield, ShieldAlert, ShieldOff, Skull } from 'lucide-react';
 import { sanitizeUrl } from '../../lib/sanitize-url';
 
@@ -401,6 +403,21 @@ export default function DarknetMarketsTimeline(): JSX.Element {
         )}
       </div>
 
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Darknet Markets"
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((m) => ({
+              title: m.name,
+              body: m.description,
+              source: STATUS_META[m.status].label,
+            }))}
+          />
+        </div>
+      )}
+
       {/* Market list */}
       <div className="space-y-2">
         {filtered.map((m) => {
@@ -430,6 +447,14 @@ export default function DarknetMarketsTimeline(): JSX.Element {
                         {m.country}
                       </span>
                     )}
+                    <span className="ml-auto">
+                      <PostAnalysisButton
+                        compact
+                        title={m.name}
+                        description={[m.description, m.notes ?? ''].filter(Boolean).join(' ')}
+                        source={STATUS_META[m.status].label}
+                      />
+                    </span>
                   </div>
                   <p className="text-xs text-body leading-relaxed mb-1.5">{m.description}</p>
                   <div className="flex items-center gap-2 flex-wrap text-mini text-muted">

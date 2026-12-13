@@ -4,6 +4,8 @@ import { Search, Users, ExternalLink, Download, Bot, Loader2, Shield, Globe, X }
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { downloadBlob } from '../../lib/download';
 import { errMessage } from '../../lib/log';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface ForumRef {
   forum: string;
@@ -284,38 +286,63 @@ export default function ScrapedIntelUsernames(): JSX.Element {
               <Loader2 size={16} className="animate-spin" /> Searching forums…
             </div>
           ) : (
-            <ul className="space-y-2">
-              {data?.results.map((m) => (
-                <li key={m.username} className="surface-card p-4 group">
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="font-mono font-bold text-sm text-heading break-all">{m.username}</span>
-                    <span className="text-mini font-mono text-muted shrink-0">
-                      {m.forum_count} forum{m.forum_count === 1 ? '' : 's'}
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {m.forums.map((f) => (
-                      <span
-                        key={f.forum}
-                        className={`inline-flex items-center gap-1 text-mini font-mono px-2 py-0.5 rounded border ${getForumColor(f.forum)}`}
-                      >
-                        <ForumLogo logoUrl={f.logo_url} forum={f.forum} />
-                        {f.forum}
+            <>
+              {data && data.results.length > 0 && (
+                <div className="mb-3">
+                  <AiSummaryCard
+                    surface="Threat Actor Usernames"
+                    dayKey={data.generated_at ? data.generated_at.slice(0, 10) : undefined}
+                    requireAdmin={false}
+                    autoFetch={false}
+                    items={data.results.slice(0, 20).map((m) => ({
+                      title: m.username,
+                      body: `Seen on ${m.forum_count} forum${m.forum_count === 1 ? '' : 's'}: ${m.forums.map((f) => f.forum).join(', ')}`,
+                      source: data.source || 'ScrapedIntel',
+                    }))}
+                  />
+                </div>
+              )}
+              <ul className="space-y-2">
+                {data?.results.map((m) => (
+                  <li key={m.username} className="surface-card p-4 group">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="font-mono font-bold text-sm text-heading break-all">{m.username}</span>
+                      <span className="flex items-center gap-2 shrink-0">
+                        <PostAnalysisButton
+                          compact
+                          title={m.username}
+                          description={`Threat actor handle seen on ${m.forum_count} forum${m.forum_count === 1 ? '' : 's'}: ${m.forums.map((f) => f.forum).join(', ')}.`}
+                          source={data?.source || 'ScrapedIntel'}
+                        />
+                        <span className="text-mini font-mono text-muted">
+                          {m.forum_count} forum{m.forum_count === 1 ? '' : 's'}
+                        </span>
                       </span>
-                    ))}
-                  </div>
-                  {/* Quick investigate link */}
-                  <div className="mt-2 pt-2 border-t border-line-1/50 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <a
-                      href={`/dfir/agent-suite?query=Investigate+actor+${encodeURIComponent(m.username)}`}
-                      className="inline-flex items-center gap-1 text-xs font-mono text-rose-600 dark:text-rose-400 hover:underline transition-colors"
-                    >
-                      <Bot size={12} /> Investigate with Agent
-                    </a>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {m.forums.map((f) => (
+                        <span
+                          key={f.forum}
+                          className={`inline-flex items-center gap-1 text-mini font-mono px-2 py-0.5 rounded border ${getForumColor(f.forum)}`}
+                        >
+                          <ForumLogo logoUrl={f.logo_url} forum={f.forum} />
+                          {f.forum}
+                        </span>
+                      ))}
+                    </div>
+                    {/* Quick investigate link */}
+                    <div className="mt-2 pt-2 border-t border-line-1/50 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <a
+                        href={`/dfir/agent-suite?query=Investigate+actor+${encodeURIComponent(m.username)}`}
+                        className="inline-flex items-center gap-1 text-xs font-mono text-rose-600 dark:text-rose-400 hover:underline transition-colors"
+                      >
+                        <Bot size={12} /> Investigate with Agent
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
         </div>
 

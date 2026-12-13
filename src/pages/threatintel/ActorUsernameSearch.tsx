@@ -2,6 +2,7 @@ import { Suspense, lazy, useState } from 'react';
 import { TabLoader } from '../../components/ui/TabLoader';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { Search } from 'lucide-react';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const ActorUsernames = lazy(() => import('./ActorUsernames'));
 const ScrapedIntelUsernames = lazy(() => import('./ScrapedIntelUsernames'));
@@ -23,6 +24,13 @@ export default function ActorUsernameSearch(): JSX.Element {
       title="Forum Username Search"
       description="Search threat-actor handles across cybercrime forums. Local dataset (291K) or ScrapedIntel API (2M+)."
     >
+      <div className="mb-4 flex justify-end">
+        <PostAnalysisButton
+          title="Forum Username Search"
+          description="Search threat-actor handles across cybercrime forums. Local dataset (291K) or ScrapedIntel API (2M+)."
+          source="Forum Username Search"
+        />
+      </div>
       <nav className="flex flex-wrap gap-1 border-b border-line-1 mb-6" aria-label="Username sources">
         {TABS.map((t) => (
           <button

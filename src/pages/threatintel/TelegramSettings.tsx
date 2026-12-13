@@ -1,6 +1,8 @@
 import { logCatch } from '../../lib/log';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { Plus, Trash2, ExternalLink, RefreshCw, Loader2, Bot, Radio } from 'lucide-react';
 import { adminAuthHeaders } from '../../lib/admin-token';
 
@@ -259,38 +261,58 @@ export default function TelegramSettings(): JSX.Element {
       )}
 
       {!loading && channels.length > 0 && (
-        <ul className="space-y-2">
-          {channels.map((ch) => (
-            <li key={ch.handle} className="surface-card p-3 flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <span className="font-display font-semibold text-sm">{ch.name}</span>
-                <code className="ml-2 text-xs font-mono text-muted">@{ch.handle}</code>
-                <p className="text-micro font-mono text-muted mt-0.5">
-                  added {new Date(ch.added_at).toLocaleDateString()}
-                </p>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <a
-                  href={`https://telegram.me/s/${ch.handle}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded border border-line-1 p-1.5 text-muted hover:text-rose-600 transition-colors"
-                  aria-label="Preview channel"
-                >
-                  <ExternalLink size={12} />
-                </a>
-                <button
-                  type="button"
-                  onClick={() => deleteChannel(ch.handle)}
-                  className="rounded border border-line-1 p-1.5 text-muted hover:text-rose-600"
-                  aria-label="Remove channel"
-                >
-                  <Trash2 size={12} />
-                </button>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <>
+          <div className="mb-4">
+            <AiSummaryCard
+              surface="Telegram Custom Channels"
+              requireAdmin={false}
+              autoFetch={false}
+              items={channels.slice(0, 20).map((ch) => ({
+                title: ch.name || ch.handle,
+                body: `@${ch.handle}`,
+                source: 'Telegram custom channels',
+              }))}
+            />
+          </div>
+          <ul className="space-y-2">
+            {channels.map((ch) => (
+              <li key={ch.handle} className="surface-card p-3 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <span className="font-display font-semibold text-sm">{ch.name}</span>
+                  <code className="ml-2 text-xs font-mono text-muted">@{ch.handle}</code>
+                  <p className="text-micro font-mono text-muted mt-0.5">
+                    added {new Date(ch.added_at).toLocaleDateString()}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <PostAnalysisButton
+                    compact
+                    title={ch.name || `@${ch.handle}`}
+                    description={`@${ch.handle} added ${ch.added_at}`}
+                    source="Telegram custom channels"
+                  />
+                  <a
+                    href={`https://telegram.me/s/${ch.handle}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded border border-line-1 p-1.5 text-muted hover:text-rose-600 transition-colors"
+                    aria-label="Preview channel"
+                  >
+                    <ExternalLink size={12} />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => deleteChannel(ch.handle)}
+                    className="rounded border border-line-1 p-1.5 text-muted hover:text-rose-600"
+                    aria-label="Remove channel"
+                  >
+                    <Trash2 size={12} />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </DataPageLayout>
   );

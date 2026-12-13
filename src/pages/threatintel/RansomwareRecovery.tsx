@@ -1,4 +1,6 @@
 import { ExternalLink, ShieldCheck, Search, Scale } from 'lucide-react';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const CARDS = [
   {
@@ -28,6 +30,17 @@ export default function RansomwareRecovery({ embedded = false }: { embedded?: bo
   void embedded;
   return (
     <section className="grid gap-3 sm:grid-cols-2">
+      <AiSummaryCard
+        className="sm:col-span-2"
+        surface="Ransomware Recovery"
+        requireAdmin={false}
+        autoFetch={false}
+        items={CARDS.slice(0, 20).map((c) => ({
+          title: c.name,
+          body: c.blurb,
+          source: 'Recovery resources',
+        }))}
+      />
       <div className="surface-card p-4 sm:col-span-2">
         <h3 className="text-sm font-semibold text-heading">Suspected ransomware? Work this order</h3>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs text-muted">
@@ -60,6 +73,9 @@ export default function RansomwareRecovery({ embedded = false }: { embedded?: bo
             <c.icon className="h-4 w-4 shrink-0" /> {c.name} <ExternalLink className="h-3 w-3 shrink-0" />
           </a>
           <p className="mt-1 text-xs text-muted">{c.blurb}</p>
+          <div className="mt-2">
+            <PostAnalysisButton compact title={c.name} description={c.blurb} source="Recovery resources" />
+          </div>
         </article>
       ))}
     </section>

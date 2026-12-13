@@ -39,6 +39,8 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { Card, CardHeader } from '../../components/ui/Card';
 import { Tabs } from '../../components/ui/Tabs';
 import { StatCards } from '../../components/ui/StatCards';
@@ -429,6 +431,25 @@ function TriageView(): JSX.Element {
 
   const { risk, ssvc_v2: ssvc, exploit, kev, epss } = data;
 
+  const exploitItems = [
+    ...exploit.metasploit.map((m) => ({
+      title: m.fullname,
+      body: `${m.type} - rank ${m.rank}`,
+      source: 'Metasploit',
+    })),
+    ...exploit.exploitdb.map((e) => ({
+      title: e.description,
+      body: `${e.type} - ${e.platform}`,
+      source: 'Exploit-DB',
+    })),
+    ...exploit.github.map((g) => ({
+      title: g.full_name,
+      body: g.description || `${g.stars} stars`,
+      source: 'GitHub',
+    })),
+    ...exploit.nuclei.map((n) => ({ title: n.name, body: n.path, source: 'Nuclei' })),
+  ].slice(0, 20);
+
   return (
     <div className="space-y-5">
       {/* ── Headline verdict ─────────────────────────────────────────── */}
@@ -470,6 +491,11 @@ function TriageView(): JSX.Element {
             <span className={`rounded border px-3 py-1.5 font-mono text-meta ${ACTION_TONE[ssvc.action] ?? ''}`}>
               {ssvc.action}
             </span>
+            <PostAnalysisButton
+              title={data.cve_id}
+              description={data.description || data.title || ''}
+              source="CVE Triage"
+            />
           </div>
         </div>
 
@@ -632,6 +658,18 @@ function TriageView(): JSX.Element {
           <p className="mb-3 rounded border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-micro text-amber-700 dark:text-amber-300">
             {exploit.degraded.join(' · ')}
           </p>
+        )}
+
+        {exploitItems.length > 0 && (
+          <div className="mb-3">
+            <AiSummaryCard
+              surface="CVE Exploit Evidence"
+              dayKey={data.generated_at?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={exploitItems}
+            />
+          </div>
         )}
 
         <div className="grid gap-4 md:grid-cols-2">
@@ -933,6 +971,20 @@ function CompareView(): JSX.Element {
             ]}
           />
 
+          {data.comparison_matrix.length > 0 && (
+            <AiSummaryCard
+              surface="CVE Comparison"
+              dayKey={data.generated_at?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={data.comparison_matrix.slice(0, 20).map((row) => ({
+                title: row.cve_id,
+                body: row.why_above_next ?? `${row.risk_label} risk score ${row.risk_score}`,
+                source: 'CVE Triage',
+              }))}
+            />
+          )}
+
           <Card padding="none" radius="panel" tone="rose">
             <ol className="divide-y divide-line-1">
               {data.comparison_matrix.map((row) => (
@@ -977,6 +1029,14 @@ function CompareView(): JSX.Element {
                         {row.risk_score.toFixed(0)}
                       </div>
                       <div className="font-mono text-micro uppercase tracking-wider text-muted">{row.risk_label}</div>
+                      <div className="mt-1">
+                        <PostAnalysisButton
+                          compact
+                          title={row.cve_id}
+                          description={row.why_above_next ?? `${row.risk_label} risk score ${row.risk_score}`}
+                          source="CVE Triage"
+                        />
+                      </div>
                     </div>
                   </div>
                   {row.why_above_next && (
@@ -1058,6 +1118,20 @@ function LandscapeView(): JSX.Element {
           </Card>
 
           {data.multi_signal.length > 0 && (
+            <AiSummaryCard
+              surface="CVE Landscape"
+              dayKey={data.generated_at?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={data.multi_signal.slice(0, 20).map((row) => ({
+                title: row.cve_id,
+                body: row.signals.join(', '),
+                source: 'CVE Landscape',
+              }))}
+            />
+          )}
+
+          {data.multi_signal.length > 0 && (
             <Card padding="md" radius="panel" tone="rose">
               <CardHeader>
                 <div className="flex items-center gap-2">
@@ -1077,7 +1151,7 @@ function LandscapeView(): JSX.Element {
                     >
                       {row.cve_id}
                     </Link>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       {row.signals.map((s) => (
                         <span
                           key={s}
@@ -1086,6 +1160,12 @@ function LandscapeView(): JSX.Element {
                           {s}
                         </span>
                       ))}
+                      <PostAnalysisButton
+                        compact
+                        title={row.cve_id}
+                        description={row.signals.join(', ')}
+                        source="CVE Landscape"
+                      />
                     </div>
                   </li>
                 ))}

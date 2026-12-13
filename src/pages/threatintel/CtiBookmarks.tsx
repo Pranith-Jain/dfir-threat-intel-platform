@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BookMarked, ExternalLink, RefreshCw } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface CtiBookmark {
   slug: string;
@@ -214,6 +216,22 @@ export default function CtiBookmarks(): JSX.Element {
             )}
           </section>
 
+          {filtered.length > 0 && (
+            <div className="mb-4">
+              <AiSummaryCard
+                surface="CTI Bookmarks"
+                dayKey={stats?.replicatedAt?.slice(0, 10)}
+                requireAdmin={false}
+                autoFetch={false}
+                items={filtered.slice(0, 20).map((b) => ({
+                  title: b.name,
+                  body: b.description ?? '',
+                  source: b.category,
+                }))}
+              />
+            </div>
+          )}
+
           <section className="grid gap-3 sm:grid-cols-2">
             {filtered.map((b) => (
               <article key={b.slug} className="surface-card p-3.5">
@@ -226,10 +244,11 @@ export default function CtiBookmarks(): JSX.Element {
                   >
                     {b.name} <ExternalLink className="h-3 w-3 shrink-0" />
                   </a>
-                  <span
-                    className={`shrink-0 text-micro font-mono rounded-full border px-2 py-0.5 ${STATUS_BADGE[b.status]}`}
-                  >
-                    {b.status}
+                  <span className="flex shrink-0 items-center gap-1.5">
+                    <span className={`text-micro font-mono rounded-full border px-2 py-0.5 ${STATUS_BADGE[b.status]}`}>
+                      {b.status}
+                    </span>
+                    <PostAnalysisButton compact title={b.name} description={b.description ?? ''} source={b.category} />
                   </span>
                 </div>
                 {b.description && <p className="mt-1 text-xs text-muted">{b.description}</p>}

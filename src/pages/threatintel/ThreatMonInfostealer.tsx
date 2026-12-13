@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { PageMeta } from '../../components/PageMeta';
 import { Search, Globe, Lock, User, ExternalLink, Loader2, AlertTriangle, Shield, Hash } from 'lucide-react';
 
@@ -194,6 +196,19 @@ export default function ThreatMonInfostealer() {
                 )}
               </div>
 
+              {data.records.length > 0 && (
+                <AiSummaryCard
+                  surface="ThreatMon Infostealer Results"
+                  requireAdmin={false}
+                  autoFetch={false}
+                  items={data.records.slice(0, 20).map((r) => ({
+                    title: r.url || r.domain,
+                    body: `${r.isEmployee ? 'Employee' : 'User'} record · ${r.date}`,
+                    source: 'ThreatMon infostealer',
+                  }))}
+                />
+              )}
+
               {/* Empty */}
               {data.records.length === 0 && (
                 <div className="text-center py-14 text-muted text-sm border border-dashed border-line-1 rounded-xl bg-surface-200">
@@ -239,6 +254,12 @@ export default function ThreatMonInfostealer() {
                         <span className="min-w-[80px]">{mask(r.username, 6)}</span>
                         <span className="min-w-[70px] text-foreground/50">{fmtDate(r.date)}</span>
                         <span className="text-foreground/30 tracking-widest">*****</span>
+                        <PostAnalysisButton
+                          compact
+                          title={r.url || r.domain}
+                          description={`${r.isEmployee ? 'Employee' : 'User'} infostealer record for ${r.domain} on ${r.date}`}
+                          source="ThreatMon infostealer"
+                        />
                       </div>
                     </div>
                   ))}

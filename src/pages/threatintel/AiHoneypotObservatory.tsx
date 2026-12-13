@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { relativeAgo } from '../../lib/relativeTime';
 import { errMessage } from '../../lib/log';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * AI Honeypot Observatory - LLM/AI endpoint honeypot intelligence.
@@ -363,6 +365,22 @@ export default function AiHoneypotObservatory(): JSX.Element {
         </span>
       </div>
 
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="AI Honeypot Observatory"
+            dayKey={feed?.published?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((e) => ({
+              title: e.value,
+              body: `${e.actor_category} · ${e.details ?? ''} · ${e.ttps.join(', ')}`,
+              source: 'ai-honeypots.com',
+            }))}
+          />
+        </div>
+      )}
+
       {/* IP table */}
       <div className="surface-card overflow-hidden">
         <div className="overflow-x-auto">
@@ -422,11 +440,19 @@ export default function AiHoneypotObservatory(): JSX.Element {
                         {entry.ttps.length > 0 ? entry.ttps.length : '-'}
                       </td>
                       <td className="px-3 py-2 text-center">
-                        {isExpanded ? (
-                          <ChevronUp className="w-3 h-3 text-muted" />
-                        ) : (
-                          <ChevronDown className="w-3 h-3 text-muted" />
-                        )}
+                        <span className="inline-flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                          <PostAnalysisButton
+                            compact
+                            title={entry.value}
+                            description={`${entry.actor_category} · ${entry.details ?? ''} · ${entry.ttps.join(', ')}`}
+                            source="ai-honeypots.com"
+                          />
+                          {isExpanded ? (
+                            <ChevronUp className="w-3 h-3 text-muted" />
+                          ) : (
+                            <ChevronDown className="w-3 h-3 text-muted" />
+                          )}
+                        </span>
                       </td>
                     </tr>
                     {isExpanded && (

@@ -5,6 +5,7 @@ import { LiveFreshnessPill } from '../../components/LiveFreshnessPill';
 import { LiveIndicator } from '../../components/LiveIndicator';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { ClusterTabs, RANSOMWARE_TABS } from '../../components/threatintel/ClusterTabs';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * Live ransomware activity page. Thin wrapper around the
@@ -96,6 +97,11 @@ export default function RansomwareActivity({ embedded = false }: { embedded?: bo
           <div className="flex flex-wrap items-center gap-3">
             <LiveFreshnessPill tone="live" />
             <LiveIndicator label="Live · ransomware telemetry" note="hourly from 6 trackers" size="md" />
+            <PostAnalysisButton
+              title="Live ransomware activity"
+              description="Recent ransomware leak-site claims merged across multiple trackers (Ransomlook, mythreatintel, ransomfeed.it, ransomwatch, ransomware.live, Andrea Fortuna), deduped by group, victim and day, newest first."
+              source="Ransomware trackers"
+            />
           </div>
         </div>
       }

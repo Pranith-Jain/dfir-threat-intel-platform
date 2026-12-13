@@ -2,6 +2,8 @@ import { useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, Loader2, ShieldAlert, ExternalLink } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { errMessage, logCatch } from '../../lib/log';
 
 type Verdict = 'critical' | 'high' | 'medium' | 'low' | 'unknown';
@@ -127,10 +129,18 @@ export default function ExposureCheck(): JSX.Element {
           <section className="surface-card p-4">
             <div className="flex items-baseline justify-between gap-2 mb-1">
               <h2 className="font-display font-bold text-xl font-mono">{result.domain}</h2>
-              <span
-                className={`text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded border ${VERDICT_TONE[result.verdict]}`}
-              >
-                {result.verdict} · {result.score}/100
+              <span className="flex items-center gap-2">
+                <PostAnalysisButton
+                  compact
+                  title={result.domain}
+                  description={`${result.verdict} exposure verdict (${result.score}/100): ${result.notes.join(' ')}`}
+                  source="Exposure Check"
+                />
+                <span
+                  className={`text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded border ${VERDICT_TONE[result.verdict]}`}
+                >
+                  {result.verdict} · {result.score}/100
+                </span>
               </span>
             </div>
             {result.notes.map((n) => (
@@ -139,6 +149,20 @@ export default function ExposureCheck(): JSX.Element {
               </p>
             ))}
           </section>
+
+          {result.sections.ransomware.hits.length > 0 && (
+            <AiSummaryCard
+              surface="Exposure Check"
+              dayKey={result.generated_at?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={result.sections.ransomware.hits.slice(0, 20).map((h) => ({
+                title: h.victim,
+                body: `${h.group} claim discovered ${h.discovered.slice(0, 10)}`,
+                source: 'Ransomware victim claims',
+              }))}
+            />
+          )}
 
           <section className="surface-card p-4">
             <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-rose-600 dark:text-rose-400 font-mono mb-2">
@@ -151,11 +175,22 @@ export default function ExposureCheck(): JSX.Element {
             ) : (
               <ul className="space-y-1.5">
                 {result.sections.ransomware.hits.map((h) => (
-                  <li key={`${h.victim}-${h.group}`} className="text-sm font-mono text-body">
-                    {h.victim}{' '}
-                    <span className="text-muted">
-                      · {h.group} · {h.discovered.slice(0, 10)}
+                  <li
+                    key={`${h.victim}-${h.group}`}
+                    className="flex flex-wrap items-center gap-2 text-sm font-mono text-body"
+                  >
+                    <span>
+                      {h.victim}{' '}
+                      <span className="text-muted">
+                        · {h.group} · {h.discovered.slice(0, 10)}
+                      </span>
                     </span>
+                    <PostAnalysisButton
+                      compact
+                      title={h.victim}
+                      description={`${h.group} ransomware claim for ${result.domain}, discovered ${h.discovered.slice(0, 10)}`}
+                      source="Ransomware victim claims"
+                    />
                   </li>
                 ))}
               </ul>

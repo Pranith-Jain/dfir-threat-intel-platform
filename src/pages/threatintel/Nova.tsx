@@ -6,6 +6,7 @@ import { api } from '../../lib/api-client';
 import { Loader2, ScanSearch, Search, MessageSquareWarning } from 'lucide-react';
 import { errMessage } from '../../lib/log';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * NOVA — prompt pattern matching (Nova-Hunting, MIT).
@@ -220,32 +221,33 @@ export default function Nova(): JSX.Element {
           </div>
           <div className="grid gap-2">
             {rules.map((r) => (
-              <button
-                key={r.name}
-                onClick={() => openRule(r.name)}
-                className="surface-card text-left p-3 hover:border-brand-400 transition-colors"
-              >
-                <div className="flex items-center gap-2 flex-wrap">
-                  {(r.severity ?? '') !== '' && (
-                    <span
-                      className={`text-[11px] font-bold px-2 py-0.5 rounded border uppercase ${SEV_STYLES[(r.severity ?? '').toLowerCase()] ?? ''}`}
-                    >
-                      {r.severity}
-                    </span>
-                  )}
-                  <span className="font-mono text-sm text-heading">{r.name}</span>
-                  {r.keywordOnly && (
-                    <span className="text-[11px] px-2 py-0.5 rounded border text-green-700 dark:text-green-300 bg-green-50 dark:bg-green-950/40 border-green-300 dark:border-green-800">
-                      edge-ready
-                    </span>
-                  )}
-                  <span className="text-xs text-muted ml-auto">
-                    kw {r.keywordCount} · sem {r.semanticCount} · llm {r.llmCount}
-                  </span>
+              <div key={r.name} className="surface-card p-3 hover:border-brand-400 transition-colors">
+                <div className="flex items-start gap-2">
+                  <button onClick={() => openRule(r.name)} className="flex-1 min-w-0 text-left">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      {(r.severity ?? '') !== '' && (
+                        <span
+                          className={`text-[11px] font-bold px-2 py-0.5 rounded border uppercase ${SEV_STYLES[(r.severity ?? '').toLowerCase()] ?? ''}`}
+                        >
+                          {r.severity}
+                        </span>
+                      )}
+                      <span className="font-mono text-sm text-heading">{r.name}</span>
+                      {r.keywordOnly && (
+                        <span className="text-[11px] px-2 py-0.5 rounded border text-green-700 dark:text-green-300 bg-green-50 dark:bg-green-950/40 border-green-300 dark:border-green-800">
+                          edge-ready
+                        </span>
+                      )}
+                      <span className="text-xs text-muted ml-auto">
+                        kw {r.keywordCount} · sem {r.semanticCount} · llm {r.llmCount}
+                      </span>
+                    </div>
+                    <p className="text-sm text-body mt-1">{r.description}</p>
+                    {r.category && <p className="font-mono text-xs text-muted mt-1">{r.category}</p>}
+                  </button>
+                  <PostAnalysisButton compact title={r.name} description={r.description} source="NOVA" />
                 </div>
-                <p className="text-sm text-body mt-1">{r.description}</p>
-                {r.category && <p className="font-mono text-xs text-muted mt-1">{r.category}</p>}
-              </button>
+              </div>
             ))}
             {rules.length === 0 && !loading && <p className="text-sm text-muted">No rules match.</p>}
           </div>
@@ -260,12 +262,20 @@ export default function Nova(): JSX.Element {
               <p className="text-sm text-muted">{c.description}</p>
               <div className="mt-2 grid gap-1">
                 {c.threats.map((t) => (
-                  <div key={t.slug} className="text-sm">
-                    <span className="font-mono text-xs text-brand-600 dark:text-brand-400">
-                      {c.id}/{t.slug}
-                    </span>
-                    <span className="text-body"> — {t.name}</span>
-                    <p className="text-xs text-muted italic ml-1">e.g. {t.example}</p>
+                  <div key={t.slug} className="flex items-start gap-2 text-sm">
+                    <div className="flex-1 min-w-0">
+                      <span className="font-mono text-xs text-brand-600 dark:text-brand-400">
+                        {c.id}/{t.slug}
+                      </span>
+                      <span className="text-body"> — {t.name}</span>
+                      <p className="text-xs text-muted italic ml-1">e.g. {t.example}</p>
+                    </div>
+                    <PostAnalysisButton
+                      compact
+                      title={`${c.id}/${t.slug} - ${t.name}`}
+                      description={`${c.description} Example: ${t.example}`}
+                      source="NOVA taxonomy"
+                    />
                   </div>
                 ))}
               </div>
@@ -307,7 +317,15 @@ export default function Nova(): JSX.Element {
               </p>
               {scanResult.matches.map((m) => (
                 <div key={m.rule} className="surface-card p-3 border-l-4 border-l-rose-500">
-                  <p className="font-mono text-sm text-heading">{m.rule}</p>
+                  <div className="flex items-center gap-2">
+                    <p className="font-mono text-sm text-heading flex-1 min-w-0">{m.rule}</p>
+                    <PostAnalysisButton
+                      compact
+                      title={m.rule}
+                      description={`Matched keywords: ${m.matchingKeywords.join(', ')} in scanned prompt. Condition: ${m.condition}`}
+                      source="NOVA scanner"
+                    />
+                  </div>
                   <p className="text-xs text-muted mt-1">hit: {m.matchingKeywords.join(', ')}</p>
                 </div>
               ))}
@@ -341,7 +359,10 @@ export default function Nova(): JSX.Element {
       >
         {ruleBody && (
           <div className="space-y-4 max-h-[70vh] overflow-y-auto">
-            <p className="text-sm text-body">{ruleBody.description}</p>
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-sm text-body flex-1 min-w-0">{ruleBody.description}</p>
+              <PostAnalysisButton compact title={ruleBody.name} description={ruleBody.description} source="NOVA" />
+            </div>
             <div>
               <div className="text-xs font-semibold text-muted uppercase tracking-wider mb-1">Condition</div>
               <p className="font-mono text-xs text-heading bg-surface-200 border border-line-1 rounded px-3 py-2 break-all">

@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Search, RefreshCw, ExternalLink, ChevronRight, ChevronDown, FolderTree, Info, Shield } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { relativeAgoSeeded } from '../../lib/relativeTime';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface OwaspNode {
   title: string;
@@ -133,6 +135,9 @@ function NodeRow({ node, depth, defaultOpen }: { node: OwaspNode; depth: number;
           </div>
           {node.description && <p className="mt-1 text-sm text-muted leading-relaxed">{node.description}</p>}
         </div>
+        <span className="mt-0.5 shrink-0">
+          <PostAnalysisButton compact title={node.title} description={node.description} source="OWASP AI Landscape" />
+        </span>
       </div>
       {hasKids && open && (
         <div>
@@ -347,6 +352,22 @@ export default function OwaspAiLandscape(): JSX.Element {
             <div className="mb-3 flex items-start gap-2 rounded-xl border border-sky-200 dark:border-sky-900 bg-sky-50 dark:bg-sky-950/30 p-3 text-sm text-body">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" />
               <span>{data.description}</span>
+            </div>
+          )}
+
+          {flat.length > 0 && (
+            <div className="mb-3">
+              <AiSummaryCard
+                surface="OWASP AI Security Landscape"
+                dayKey={meta?.fetchedAt?.slice(0, 10) ?? data.fetchedAt?.slice(0, 10)}
+                requireAdmin={false}
+                autoFetch={false}
+                items={flat.slice(0, 20).map((f) => ({
+                  title: f.node.title,
+                  body: f.node.description,
+                  source: 'OWASP AI Landscape',
+                }))}
+              />
             </div>
           )}
 

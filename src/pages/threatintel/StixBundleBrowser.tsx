@@ -10,6 +10,8 @@ import {
 } from '../../data/threatintel/stix-bundles';
 import { Link } from 'react-router-dom';
 import { sanitizeUrl } from '../../lib/sanitize-url';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const SEVERITIES: Severity[] = ['critical', 'high', 'medium', 'low'];
 
@@ -121,6 +123,21 @@ export default function StixBundleBrowser(): JSX.Element {
         ))}
       </div>
 
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="STIX Bundle Browser"
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((bundle) => ({
+              title: bundle.title,
+              body: bundle.description,
+              source: bundle.source,
+            }))}
+          />
+        </div>
+      )}
+
       <div className="space-y-3">
         {filtered.map((bundle) => (
           <BundleCard key={bundle.id} bundle={bundle} />
@@ -168,6 +185,7 @@ function BundleCard({ bundle }: { bundle: StixBundleEntry }): JSX.Element {
         </div>
 
         <div className="flex flex-col gap-2 flex-shrink-0">
+          <PostAnalysisButton compact title={bundle.title} description={bundle.description} source={bundle.source} />
           <a
             href={sanitizeUrl(bundle.downloadUrl)}
             target="_blank"

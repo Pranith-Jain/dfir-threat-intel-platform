@@ -9,6 +9,7 @@ import { ShieldAlert, RefreshCw, Search, FlaskConical, ChevronRight, Flame, File
 import { DataState } from '../../components/DataState';
 import { SEVERITY_TONE } from '../../components/severity';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * Hand-authored interpretation per rule. The detections list shows what
@@ -161,39 +162,49 @@ function DetectionCard({ d }: { d: Detection }): JSX.Element {
   const [open, setOpen] = useState(false);
   return (
     <li className="surface-card">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="w-full text-left px-4 py-3 flex items-start gap-3"
-        aria-expanded={open}
-      >
-        <span
-          className={`text-micro font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 mt-0.5 ${SEVERITY_TONE[d.severity]}`}
+      <div className="flex items-start">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="min-w-0 flex-1 text-left px-4 py-3 flex items-start gap-3"
+          aria-expanded={open}
         >
-          {d.severity}
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-baseline gap-2 flex-wrap">
-            <span className="font-display font-semibold text-heading">{d.rule_name}</span>
-            <span className="text-mini font-mono text-muted">×{d.match_count}</span>
+          <span
+            className={`text-micro font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 mt-0.5 ${SEVERITY_TONE[d.severity]}`}
+          >
+            {d.severity}
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-baseline gap-2 flex-wrap">
+              <span className="font-display font-semibold text-heading">{d.rule_name}</span>
+              <span className="text-mini font-mono text-muted">×{d.match_count}</span>
+            </div>
+            {d.group_key && (
+              <code className="text-mini font-mono text-rose-600 dark:text-rose-400 break-all">{d.group_key}</code>
+            )}
+            {d.description && <p className="text-meta text-muted mt-1 leading-relaxed">{d.description}</p>}
+            <div className="text-mini font-mono text-muted mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+              <span className="text-muted">rule: {d.rule_id}</span>
+              {d.last_observed && <span>last seen {shortRel(d.last_observed)}</span>}
+              <span>
+                {d.indicators.length} indicator{d.indicators.length === 1 ? '' : 's'} shown
+              </span>
+            </div>
           </div>
-          {d.group_key && (
-            <code className="text-mini font-mono text-rose-600 dark:text-rose-400 break-all">{d.group_key}</code>
-          )}
-          {d.description && <p className="text-meta text-muted mt-1 leading-relaxed">{d.description}</p>}
-          <div className="text-mini font-mono text-muted mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
-            <span className="text-muted">rule: {d.rule_id}</span>
-            {d.last_observed && <span>last seen {shortRel(d.last_observed)}</span>}
-            <span>
-              {d.indicators.length} indicator{d.indicators.length === 1 ? '' : 's'} shown
-            </span>
-          </div>
+          <ChevronRight
+            size={16}
+            className={`shrink-0 mt-1 text-muted transition-transform ${open ? 'rotate-90' : ''}`}
+          />
+        </button>
+        <div className="shrink-0 pt-3 pr-3">
+          <PostAnalysisButton
+            compact
+            title={d.rule_name}
+            description={d.description ?? narrativeFor(d).what}
+            source={d.rule_id}
+          />
         </div>
-        <ChevronRight
-          size={16}
-          className={`shrink-0 mt-1 text-muted transition-transform ${open ? 'rotate-90' : ''}`}
-        />
-      </button>
+      </div>
       {open && (
         <ul className="border-t border-line-1 divide-y divide-line-1 dark:divide-slate-800/60">
           {d.indicators.map((it, i) => (

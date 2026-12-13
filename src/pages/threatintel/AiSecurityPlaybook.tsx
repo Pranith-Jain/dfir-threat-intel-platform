@@ -3,6 +3,7 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { ExternalLink, Layers, ListTree, ShieldQuestion, Tag } from 'lucide-react';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * AI Security Playbook — taxonomy layer from aisecurity.zone.
@@ -170,24 +171,36 @@ export default function AiSecurityPlaybook(): JSX.Element {
             </h2>
             <div className="grid gap-3 md:grid-cols-2">
               {index.data.layers.map((l) => (
-                <button
+                <div
                   key={l.id}
-                  type="button"
-                  onClick={() => setSelectedLayer(selectedLayer === l.id ? null : l.id)}
-                  aria-pressed={selectedLayer === l.id}
-                  className={`text-left surface-card px-4 py-3 hover:border-brand-500/50 focus-visible:outline-none focus-visible:border-brand-500 ${
+                  className={`surface-card px-4 py-3 hover:border-brand-500/50 ${
                     selectedLayer === l.id ? 'border-brand-500' : ''
                   }`}
                 >
-                  <p className="font-semibold flex items-baseline gap-2">
-                    <span className="font-mono text-brand-600 dark:text-brand-400">{l.id}</span>
-                    {l.name}
-                    <span className="text-mini font-mono text-muted ml-auto">
-                      {l.chapters} ch · {l.riskIds.length} IDs
-                    </span>
-                  </p>
-                  <p className="text-mini font-mono text-muted mt-1">{l.summary}</p>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedLayer(selectedLayer === l.id ? null : l.id)}
+                    aria-pressed={selectedLayer === l.id}
+                    className="w-full text-left focus-visible:outline-none focus-visible:border-brand-500"
+                  >
+                    <p className="font-semibold flex items-baseline gap-2">
+                      <span className="font-mono text-brand-600 dark:text-brand-400">{l.id}</span>
+                      {l.name}
+                      <span className="text-mini font-mono text-muted ml-auto">
+                        {l.chapters} ch · {l.riskIds.length} IDs
+                      </span>
+                    </p>
+                    <p className="text-mini font-mono text-muted mt-1">{l.summary}</p>
+                  </button>
+                  <div className="mt-2 flex justify-end">
+                    <PostAnalysisButton
+                      compact
+                      title={`${l.id} ${l.name}`}
+                      description={l.summary ?? ''}
+                      source="AI Security Playbook"
+                    />
+                  </div>
+                </div>
               ))}
             </div>
             {selectedLayer && (
@@ -216,23 +229,27 @@ export default function AiSecurityPlaybook(): JSX.Element {
                 </h3>
                 <div className="grid gap-2 md:grid-cols-2">
                   {ids.map((r) => (
-                    <a
-                      key={r.id}
-                      href={r.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="surface-card px-3 py-2 hover:border-brand-500/50 flex items-start gap-2"
-                    >
-                      <span className="font-mono text-brand-600 dark:text-brand-400 shrink-0">{r.id}</span>
-                      <span className="min-w-0">
-                        <span className="block text-sm">{r.name}</span>
-                        <span className="block text-mini font-mono text-muted">
-                          division {r.layer}
-                          {r.layerName ? ` · ${r.layerName}` : ''}
+                    <div key={r.id} className="surface-card px-3 py-2 hover:border-brand-500/50">
+                      <a href={r.url} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2">
+                        <span className="font-mono text-brand-600 dark:text-brand-400 shrink-0">{r.id}</span>
+                        <span className="min-w-0">
+                          <span className="block text-sm">{r.name}</span>
+                          <span className="block text-mini font-mono text-muted">
+                            division {r.layer}
+                            {r.layerName ? ` · ${r.layerName}` : ''}
+                          </span>
                         </span>
-                      </span>
-                      <ExternalLink size={12} className="ml-auto shrink-0 text-muted" />
-                    </a>
+                        <ExternalLink size={12} className="ml-auto shrink-0 text-muted" />
+                      </a>
+                      <div className="mt-1 flex justify-end">
+                        <PostAnalysisButton
+                          compact
+                          title={`${r.id} ${r.name}`}
+                          description={`${SCHEME_LABEL[r.scheme] ?? r.scheme} · division ${r.layer}`}
+                          source="AI Security Playbook"
+                        />
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -261,6 +278,12 @@ export default function AiSecurityPlaybook(): JSX.Element {
                     ) : (
                       <span className="text-mini font-mono px-1.5 py-0.5 surface-card text-muted">not in KEV</span>
                     )}
+                    <PostAnalysisButton
+                      compact
+                      title={c.cveId}
+                      description={`${c.vendor ?? ''} ${c.product ?? ''} · KEV: ${c.kev ? 'yes' : 'no'}`}
+                      source="AI Security Playbook"
+                    />
                   </p>
                   {c.vendor && (
                     <p className="text-mini font-mono text-muted mt-1">

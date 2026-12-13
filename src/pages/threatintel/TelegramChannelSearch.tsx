@@ -1,6 +1,8 @@
 import { errMessage, logCatch } from '../../lib/log';
 import { useEffect, useRef, useState, useCallback, FormEvent } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { Search, Loader2, Users, BarChart3, ExternalLink, Shield, AlertTriangle, Lock } from 'lucide-react';
 import { adminAuthHeaders, readAdminToken } from '../../lib/admin-token';
 import { sanitizeUrl } from '../../lib/sanitize-url';
@@ -190,6 +192,17 @@ export default function TelegramChannelSearch(): JSX.Element {
 
       {data && data.results.length > 0 && (
         <div className="space-y-3">
+          <AiSummaryCard
+            surface="Telegram Channel Search"
+            dayKey={data.generated_at?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={data.results.slice(0, 20).map((r) => ({
+              title: r.name || r.handle,
+              body: r.description,
+              source: 'tgstat',
+            }))}
+          />
           <p className="text-xs font-mono text-muted">
             {data.results.length} result{data.results.length === 1 ? '' : 's'} for <strong>{data.query}</strong>
             {' · '}fetched {new Date(data.fetched_at).toLocaleString()}
@@ -264,6 +277,18 @@ export default function TelegramChannelSearch(): JSX.Element {
                 >
                   tgstat
                 </a>
+                <PostAnalysisButton
+                  compact
+                  title={`${r.name} (@${r.handle})`}
+                  description={[
+                    r.description,
+                    r.category ? `category ${r.category}` : '',
+                    r.linked_actors.length > 0 ? `linked actors: ${r.linked_actors.map((a) => a.name).join(', ')}` : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                  source="Telegram channel search (tgstat)"
+                />
                 {adminToken && (
                   <button
                     type="button"

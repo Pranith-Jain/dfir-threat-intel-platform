@@ -5,6 +5,7 @@ import { useDataFetch } from '../../hooks/useDataFetch';
 import { api } from '../../lib/api-client';
 import { CalendarDays, ExternalLink, Filter, Loader2, Search, ShieldAlert, ShieldCheck, Target } from 'lucide-react';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * Hacking Incidents ledger — sourced cyberattacks where AI use is stated or
@@ -342,36 +343,45 @@ export default function HackingIncidents(): JSX.Element {
                 </div>
                 <div className="space-y-2">
                   {items.map((r) => (
-                    <button
-                      key={r.id}
-                      onClick={() => void open(r.id)}
-                      className="surface-card w-full text-left p-3 hover:border-brand-400 transition-colors"
-                    >
-                      <div className="flex flex-wrap items-center gap-2">
-                        {badge(r.confidence, CONFIDENCE_STYLES[r.confidence])}
-                        <span className="text-xs text-muted">{AUTONOMY_LABELS[r.autonomy ?? ''] ?? r.autonomy}</span>
-                        {r.harnessUsed &&
-                          badge(
-                            'harness',
-                            'text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/40 border-violet-300 dark:border-violet-800'
-                          )}
-                        <span className="text-xs text-muted ml-auto flex items-center gap-1">
-                          <ShieldCheck size={11} /> {r.sourceCount} sources
-                        </span>
-                      </div>
-                      <p className="text-sm font-medium text-heading mt-1.5">{r.title}</p>
-                      <div className="flex flex-wrap gap-1.5 mt-1.5 text-[11px] text-muted">
-                        {r.actor && (
-                          <span className="inline-flex items-center gap-1">
-                            <Target size={11} /> {r.actor}
+                    <div key={r.id} className="flex items-start gap-2">
+                      <button
+                        onClick={() => void open(r.id)}
+                        className="surface-card min-w-0 flex-1 text-left p-3 hover:border-brand-400 transition-colors"
+                      >
+                        <div className="flex flex-wrap items-center gap-2">
+                          {badge(r.confidence, CONFIDENCE_STYLES[r.confidence])}
+                          <span className="text-xs text-muted">{AUTONOMY_LABELS[r.autonomy ?? ''] ?? r.autonomy}</span>
+                          {r.harnessUsed &&
+                            badge(
+                              'harness',
+                              'text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/40 border-violet-300 dark:border-violet-800'
+                            )}
+                          <span className="text-xs text-muted ml-auto flex items-center gap-1">
+                            <ShieldCheck size={11} /> {r.sourceCount} sources
                           </span>
-                        )}
-                        {r.targets && <span>· {r.targets}</span>}
-                        {r.aiRole.slice(0, 3).map((roleName) => (
-                          <span key={roleName}>· {roleName}</span>
-                        ))}
-                      </div>
-                    </button>
+                        </div>
+                        <p className="text-sm font-medium text-heading mt-1.5">{r.title}</p>
+                        <div className="flex flex-wrap gap-1.5 mt-1.5 text-[11px] text-muted">
+                          {r.actor && (
+                            <span className="inline-flex items-center gap-1">
+                              <Target size={11} /> {r.actor}
+                            </span>
+                          )}
+                          {r.targets && <span>· {r.targets}</span>}
+                          {r.aiRole.slice(0, 3).map((roleName) => (
+                            <span key={roleName}>· {roleName}</span>
+                          ))}
+                        </div>
+                      </button>
+                      <span className="shrink-0 pt-3">
+                        <PostAnalysisButton
+                          compact
+                          title={r.title}
+                          description={`${r.date} (${r.confidence} evidence)${r.actor ? ` by ${r.actor}` : ''}${r.targets ? ` targeting ${r.targets}` : ''}`}
+                          source="AI Hacking Incidents"
+                        />
+                      </span>
+                    </div>
                   ))}
                 </div>
               </div>

@@ -3,6 +3,7 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { ExternalLink, Filter, Github, Rss, Search, Shield, Wrench } from 'lucide-react';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * Kitploit directory replication — newest tools, CVE evidence cards and the
@@ -243,20 +244,22 @@ export default function Kitploit(): JSX.Element {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {tools.map((t) => (
-              <a
-                key={t.id}
-                href={t.url}
-                target="_blank"
-                rel="noreferrer"
-                className="surface-card p-3 hover:border-brand-400 transition-colors block"
-              >
+              <div key={t.id} className="surface-card p-3 hover:border-brand-400 transition-colors block">
                 <div className="flex items-center gap-2">
-                  <span className="font-semibold text-heading truncate">{t.title}</span>
+                  <a
+                    href={t.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-heading truncate hover:text-brand-500"
+                  >
+                    {t.title}
+                  </a>
                   {t.provider && (
                     <span className="text-[10px] text-muted inline-flex items-center gap-1 ml-auto">
                       <Github size={10} /> {t.provider}
                     </span>
                   )}
+                  <PostAnalysisButton compact title={t.title} description={t.description ?? ''} source="Kitploit" />
                 </div>
                 {t.description && <p className="text-xs text-muted mt-1.5 line-clamp-2">{t.description}</p>}
                 <div className="flex flex-wrap gap-1 mt-2">
@@ -270,7 +273,7 @@ export default function Kitploit(): JSX.Element {
                   )}
                 </div>
                 {t.repo && <div className="text-[10px] font-mono text-muted mt-2 truncate">{t.repo}</div>}
-              </a>
+              </div>
             ))}
           </div>
         </>
@@ -307,15 +310,16 @@ export default function Kitploit(): JSX.Element {
           </div>
           <div className="space-y-2">
             {exploits.map((e) => (
-              <a
-                key={e.id}
-                href={e.url}
-                target="_blank"
-                rel="noreferrer"
-                className="surface-card p-3 hover:border-brand-400 transition-colors block"
-              >
+              <div key={e.id} className="surface-card p-3 hover:border-brand-400 transition-colors block">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-sm font-semibold text-brand-500">{e.cve ?? e.id}</span>
+                  <a
+                    href={e.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-mono text-sm font-semibold text-brand-500 hover:underline"
+                  >
+                    {e.cve ?? e.id}
+                  </a>
                   {e.cvssSeverity && (
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded border ${SEVERITY_STYLES[e.cvssSeverity.toLowerCase()] ?? SEVERITY_STYLES.medium}`}
@@ -325,10 +329,16 @@ export default function Kitploit(): JSX.Element {
                   )}
                   {e.epss && <span className="text-[10px] text-muted">EPSS {e.epss}</span>}
                   <span className="text-[10px] text-muted ml-auto">{e.exploitCount ?? '…'} exploits</span>
+                  <PostAnalysisButton
+                    compact
+                    title={e.cve ?? e.title}
+                    description={`${e.title}${e.evidence ? ` - ${e.evidence}` : ''}`}
+                    source="Kitploit"
+                  />
                 </div>
                 <p className="text-sm text-heading mt-1.5">{e.title}</p>
                 {e.evidence && <p className="text-xs text-muted mt-1">{e.evidence}</p>}
-              </a>
+              </div>
             ))}
           </div>
           <p className="text-xs text-muted mt-3">
@@ -387,6 +397,14 @@ export default function Kitploit(): JSX.Element {
                     </a>
                   )}
                   <span className="text-xs text-muted ml-auto">{fmtDate(item.published)}</span>
+                  {item.title && (
+                    <PostAnalysisButton
+                      compact
+                      title={item.title}
+                      description={item.description ?? ''}
+                      source="Kitploit feed"
+                    />
+                  )}
                 </div>
                 {item.description && <p className="text-xs text-muted mt-1 line-clamp-2">{item.description}</p>}
               </div>

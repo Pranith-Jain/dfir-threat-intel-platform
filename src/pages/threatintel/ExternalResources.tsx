@@ -2,6 +2,8 @@ import { logCatch } from '../../lib/log';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { Compass, ExternalLink, KeyRound, Loader2, LogOut, Plus, Search, Trash2 } from 'lucide-react';
 import { Modal } from '../../components/ui/Modal';
 import {
@@ -419,6 +421,21 @@ export default function ExternalResources(): JSX.Element {
         </div>
       )}
 
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="External Resources"
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((r) => ({
+              title: r.name,
+              body: r.why ? `${r.description} ${r.why}` : r.description,
+              source: 'External Resources',
+            }))}
+          />
+        </div>
+      )}
+
       <ul className="grid gap-3 md:grid-cols-2">
         {filtered.map((r) => (
           <li key={r.id} className="surface-card p-4">
@@ -432,6 +449,12 @@ export default function ExternalResources(): JSX.Element {
                 {r.name} <ExternalLink size={12} className="opacity-60 shrink-0" />
               </a>
               <div className="flex items-center gap-1 shrink-0">
+                <PostAnalysisButton
+                  compact
+                  title={r.name}
+                  description={r.why ? `${r.description} ${r.why}` : r.description}
+                  source="External Resources"
+                />
                 {'featured' in r && (
                   <span
                     className="text-micro font-mono uppercase tracking-wider px-1 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30"

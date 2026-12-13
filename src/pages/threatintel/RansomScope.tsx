@@ -19,6 +19,8 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { PageMeta } from '../../components/PageMeta';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { sanitizeUrl } from '../../lib/sanitize-url';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface Upstream {
   site: string;
@@ -228,12 +230,28 @@ function GroupsTab({ data }: { data: Index }) {
   return (
     <div className="space-y-3">
       <SearchBox value={q} onChange={setQ} placeholder="Filter groups…" />
+      {rows.length > 0 && (
+        <AiSummaryCard
+          surface="RansomScope Groups"
+          dayKey={data.generatedAt?.slice(0, 10)}
+          requireAdmin={false}
+          autoFetch={false}
+          items={rows.slice(0, 20).map((g) => ({
+            title: g.name,
+            body: g.description,
+            source: 'RansomScope',
+          }))}
+        />
+      )}
       <div className="grid gap-2 sm:grid-cols-2">
         {rows.map((g) => (
           <div key={g.id} className="rounded-lg border border-line-1 bg-surface-100 p-3 text-mini">
             <div className="flex items-center justify-between gap-2">
               <span className="font-medium text-heading">{g.name}</span>
-              {ext(g.url, 'Upstream')}
+              <span className="flex items-center gap-2">
+                <PostAnalysisButton compact title={g.name} description={g.description} source="RansomScope" />
+                {ext(g.url, 'Upstream')}
+              </span>
             </div>
             <div className="mt-1 font-mono text-muted">
               {g.type} · {g.slug}
@@ -264,12 +282,32 @@ function VictimsTab() {
       </div>
       {loading && !data && <p className="text-mini font-mono text-muted">loading sightings…</p>}
       {error && !data && <p className="text-mini text-rose-600 dark:text-rose-400">{error}</p>}
+      {rows.length > 0 && (
+        <AiSummaryCard
+          surface="RansomScope Victims"
+          requireAdmin={false}
+          autoFetch={false}
+          items={rows.slice(0, 20).map((v) => ({
+            title: v.name,
+            body: v.description,
+            source: 'RansomScope',
+          }))}
+        />
+      )}
       <div className="grid gap-2 sm:grid-cols-2">
         {rows.map((v) => (
           <div key={v.id} className="rounded-lg border border-line-1 bg-surface-100 p-3 text-mini">
             <div className="flex items-center justify-between gap-2">
               <span className="font-medium text-heading">{v.name}</span>
-              {ext(v.url, 'Upstream')}
+              <span className="flex items-center gap-2">
+                <PostAnalysisButton
+                  compact
+                  title={v.name}
+                  description={`${v.description} Attributed group: ${v.groupName ?? 'unattributed'}, ${v.sightingCount} sighting(s).`}
+                  source="RansomScope"
+                />
+                {ext(v.url, 'Upstream')}
+              </span>
             </div>
             <div className="mt-1 text-muted">
               {v.groupName ?? 'unattributed'} · sightings: {v.sightingCount}
@@ -311,6 +349,18 @@ function IocsTab({ active }: { active: boolean }) {
       </div>
       {loading && !data && <p className="text-mini font-mono text-muted">loading indicators…</p>}
       {error && !data && <p className="text-mini text-rose-600 dark:text-rose-400">{error}</p>}
+      {data && data.iocs.length > 0 && (
+        <AiSummaryCard
+          surface="RansomScope IOCs"
+          requireAdmin={false}
+          autoFetch={false}
+          items={data.iocs.slice(0, 20).map((i) => ({
+            title: i.value,
+            body: `${i.type} indicator${i.groupName ? ` attributed to ${i.groupName}` : ''}${i.pattern ? ` (${i.pattern})` : ''}`,
+            source: 'RansomScope',
+          }))}
+        />
+      )}
       {data && (
         <div className="overflow-x-auto rounded-lg border border-line-1">
           <table className="w-full text-mini">
@@ -332,7 +382,17 @@ function IocsTab({ active }: { active: boolean }) {
                   </td>
                   <td className="px-3 py-2 text-muted">{i.groupName ?? '—'}</td>
                   <td className="px-3 py-2 font-mono text-muted">{i.firstSeen?.slice(0, 10) ?? '—'}</td>
-                  <td className="px-3 py-2">{ext(i.url, 'Upstream')}</td>
+                  <td className="px-3 py-2">
+                    <span className="flex items-center gap-2">
+                      <PostAnalysisButton
+                        compact
+                        title={i.value}
+                        description={`${i.type} indicator${i.groupName ? ` attributed to ${i.groupName}` : ''}${i.pattern ? ` (${i.pattern})` : ''}`}
+                        source="RansomScope"
+                      />
+                      {ext(i.url, 'Upstream')}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -357,12 +417,27 @@ function CvesTab({ active }: { active: boolean }) {
       </div>
       {loading && !data && <p className="text-mini font-mono text-muted">loading CVEs…</p>}
       {error && !data && <p className="text-mini text-rose-600 dark:text-rose-400">{error}</p>}
+      {(data?.cves ?? []).length > 0 && (
+        <AiSummaryCard
+          surface="RansomScope CVEs"
+          requireAdmin={false}
+          autoFetch={false}
+          items={(data?.cves ?? []).slice(0, 20).map((c) => ({
+            title: c.cveId,
+            body: c.description,
+            source: 'RansomScope',
+          }))}
+        />
+      )}
       <div className="grid gap-2 sm:grid-cols-2">
         {(data?.cves ?? []).map((c) => (
           <div key={c.id} className="rounded-lg border border-line-1 bg-surface-100 p-3 text-mini">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono font-medium text-heading">{c.cveId}</span>
-              {ext(c.url, 'NVD')}
+              <span className="flex items-center gap-2">
+                <PostAnalysisButton compact title={c.cveId} description={c.description} source="RansomScope" />
+                {ext(c.url, 'NVD')}
+              </span>
             </div>
             <div className="mt-1 font-mono text-muted">{[c.vendor, c.product].filter(Boolean).join(' / ') || '—'}</div>
             {c.description && <p className="mt-1 leading-relaxed text-muted">{c.description}</p>}
@@ -388,6 +463,18 @@ function DetectionsTab({ active }: { active: boolean }) {
       </div>
       {loading && !data && <p className="text-mini font-mono text-muted">loading detection rules…</p>}
       {error && !data && <p className="text-mini text-rose-600 dark:text-rose-400">{error}</p>}
+      {(data?.detections ?? []).length > 0 && (
+        <AiSummaryCard
+          surface="RansomScope Detections"
+          requireAdmin={false}
+          autoFetch={false}
+          items={(data?.detections ?? []).slice(0, 20).map((d) => ({
+            title: d.name,
+            body: `${d.ruleType} detection rule${d.groupName ? ` for ${d.groupName}` : ''}.`,
+            source: 'RansomScope',
+          }))}
+        />
+      )}
       <div className="space-y-2">
         {(data?.detections ?? []).map((d) => (
           <div key={d.id} className="rounded-lg border border-line-1 bg-surface-100 p-3 text-mini">
@@ -402,6 +489,12 @@ function DetectionsTab({ active }: { active: boolean }) {
               <span className="flex items-center gap-2">
                 <span className="rounded bg-surface-200 px-1.5 py-0.5 font-mono text-muted">{d.ruleType}</span>
                 {d.groupName && <span className="text-muted">{d.groupName}</span>}
+                <PostAnalysisButton
+                  compact
+                  title={d.name}
+                  description={`${d.ruleType} detection rule${d.groupName ? ` for ${d.groupName}` : ''}.`}
+                  source="RansomScope"
+                />
                 {ext(d.url, 'Upstream')}
               </span>
             </div>
@@ -425,12 +518,33 @@ function TechniquesTab({ data }: { data: Index }) {
   return (
     <div className="space-y-3">
       <SearchBox value={q} onChange={setQ} placeholder="Technique id, name or tactic…" />
+      {rows.length > 0 && (
+        <AiSummaryCard
+          surface="RansomScope Techniques"
+          dayKey={data.generatedAt?.slice(0, 10)}
+          requireAdmin={false}
+          autoFetch={false}
+          items={rows.slice(0, 20).map((t) => ({
+            title: `${t.techniqueId} ${t.name}`,
+            body: t.tactic ?? '',
+            source: 'RansomScope',
+          }))}
+        />
+      )}
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map((t) => (
           <div key={t.id} className="rounded-lg border border-line-1 bg-surface-100 p-3 text-mini">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono font-medium text-heading">{t.techniqueId}</span>
-              {ext(t.url, 'ATT&CK')}
+              <span className="flex items-center gap-2">
+                <PostAnalysisButton
+                  compact
+                  title={`${t.techniqueId} ${t.name}`}
+                  description={t.tactic ?? ''}
+                  source="RansomScope"
+                />
+                {ext(t.url, 'ATT&CK')}
+              </span>
             </div>
             <div className="mt-1 font-medium text-fg">{t.name}</div>
             <div className="mt-0.5 text-muted">{t.tactic ?? '—'}</div>
@@ -457,6 +571,18 @@ function ChangelogTab({ active }: { active: boolean }) {
       </div>
       {loading && !data && <p className="text-mini font-mono text-muted">loading changelog…</p>}
       {error && !data && <p className="text-mini text-rose-600 dark:text-rose-400">{error}</p>}
+      {rows.length > 0 && (
+        <AiSummaryCard
+          surface="RansomScope Changelog"
+          requireAdmin={false}
+          autoFetch={false}
+          items={rows.slice(0, 20).map((c) => ({
+            title: c.title,
+            body: c.summary,
+            source: 'RansomScope',
+          }))}
+        />
+      )}
       <ul className="space-y-2">
         {rows.map((c) => (
           <li key={c.id} className="rounded-lg border border-line-1 bg-surface-100 p-3 text-mini">
@@ -465,6 +591,7 @@ function ChangelogTab({ active }: { active: boolean }) {
               <span className="rounded bg-surface-200 px-1.5 py-0.5 font-mono text-muted">[{c.category}]</span>
               <span className="font-medium text-heading">{c.title}</span>
               {ext(c.url, 'Upstream')}
+              <PostAnalysisButton compact title={c.title} description={c.summary} source="RansomScope" />
             </div>
             {c.summary && <p className="mt-1 leading-relaxed text-muted">{c.summary}</p>}
           </li>

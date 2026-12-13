@@ -5,6 +5,7 @@ import { useDataFetch } from '../../hooks/useDataFetch';
 import { api } from '../../lib/api-client';
 import { Activity, ExternalLink, FlaskConical, Search, Target } from 'lucide-react';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * Atomic Red Team — the public ATT&CK test catalog behind atomicredteam.io,
@@ -225,6 +226,7 @@ export default function AtomicRedTeam(): JSX.Element {
                   <th className="px-3 py-2">Tests</th>
                   <th className="px-3 py-2">Platforms</th>
                   <th className="px-3 py-2">Executors</th>
+                  <th className="px-3 py-2" aria-label="Analysis" />
                 </tr>
               </thead>
               <tbody>
@@ -239,6 +241,16 @@ export default function AtomicRedTeam(): JSX.Element {
                     <td className="px-3 py-2">{r.testCount}</td>
                     <td className="px-3 py-2 text-xs text-muted">{r.platforms.join(', ') || '—'}</td>
                     <td className="px-3 py-2 text-xs text-muted">{r.executors.join(', ') || '—'}</td>
+                    <td className="px-3 py-2">
+                      <span onClick={(e) => e.stopPropagation()}>
+                        <PostAnalysisButton
+                          compact
+                          title={`${r.id} ${r.displayName}`}
+                          description={`${r.testCount} atomic tests · platforms: ${r.platforms.join(', ') || 'n/a'} · executors: ${r.executors.join(', ') || 'n/a'}`}
+                          source="Atomic Red Team"
+                        />
+                      </span>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -287,6 +299,13 @@ export default function AtomicRedTeam(): JSX.Element {
         {bodyLoading && <p className="text-sm text-muted">Loading…</p>}
         {body && (
           <div className="space-y-4 text-sm">
+            <div className="flex justify-end">
+              <PostAnalysisButton
+                title={`${body.id} ${body.displayName}`}
+                description={`${body.tests.length} atomic tests · platforms: ${body.platforms.join(', ') || 'n/a'}`}
+                source="Atomic Red Team"
+              />
+            </div>
             <div className="flex flex-wrap gap-2 text-xs">
               <span className="px-2 py-1 rounded border border-line-1">
                 <Activity size={12} className="inline mr-1" />

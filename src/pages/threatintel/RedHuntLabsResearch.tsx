@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { errMessage } from '../../lib/log';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import {
   SECTIONS,
   TOOLS,
@@ -133,15 +135,23 @@ function ToolRow({
                 {tool.conferences.length} conf
               </span>
             )}
-            <a
-              href={tool.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-auto text-muted hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
-              aria-label="Open on GitHub"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
+            <span className="ml-auto flex items-center gap-2">
+              <PostAnalysisButton
+                compact
+                title={tool.name}
+                description={tool.description}
+                source="RedHunt Labs Research"
+              />
+              <a
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
+                aria-label="Open on GitHub"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </span>
           </div>
           {open && (
             <>
@@ -161,15 +171,10 @@ function ResearchCard({ item, query }: { item: RedHuntResearchItem; query: strin
   const haystack = `${item.title} ${item.summary} ${item.details ?? ''}`;
   if (query && !matchesText(haystack, query)) return null;
   return (
-    <a
-      href={item.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block rounded-xl border border-line-1 bg-surface-100 p-4 hover:border-rose-500/60 hover:shadow-e2 transition-all"
-    >
+    <div className="rounded-xl border border-line-1 bg-surface-100 p-4 hover:border-rose-500/60 hover:shadow-e2 transition-all">
       <div className="flex items-start gap-2">
         <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
-        <div className="min-w-0 flex-1">
+        <a href={item.url} target="_blank" rel="noopener noreferrer" className="block min-w-0 flex-1">
           <h3 className="text-base font-medium text-heading">{item.title}</h3>
           <p className="mt-1 text-sm text-muted leading-relaxed">{item.summary}</p>
           {item.details && <p className="mt-2 text-xs text-muted leading-relaxed line-clamp-3">{item.details}</p>}
@@ -177,9 +182,15 @@ function ResearchCard({ item, query }: { item: RedHuntResearchItem; query: strin
             {hostnameOf(item.url)}
             <ExternalLink className="h-3 w-3" />
           </p>
-        </div>
+        </a>
+        <PostAnalysisButton
+          compact
+          title={item.title}
+          description={`${item.summary} ${item.details ?? ''}`.trim()}
+          source="RedHunt Labs Research"
+        />
       </div>
-    </a>
+    </div>
   );
 }
 
@@ -193,15 +204,10 @@ function DatasetCard({ ds, query }: { ds: RedHuntDataset; query: string }): JSX.
         ? 'border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
         : 'border-slate-300 dark:border-line-1 bg-slate-50 dark:bg-surface-200 text-muted';
   return (
-    <a
-      href={ds.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block rounded-xl border border-line-1 bg-surface-100 p-4 hover:border-rose-500/60 hover:shadow-e2 transition-all"
-    >
+    <div className="rounded-xl border border-line-1 bg-surface-100 p-4 hover:border-rose-500/60 hover:shadow-e2 transition-all">
       <div className="flex items-start gap-2">
         <Database className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
-        <div className="min-w-0 flex-1">
+        <a href={ds.url} target="_blank" rel="noopener noreferrer" className="block min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-2">
             <h3 className="text-base font-medium text-heading">{ds.title}</h3>
             <span className="text-micro font-mono rounded border border-line-2 px-1.5 py-0.5 text-muted">
@@ -212,9 +218,10 @@ function DatasetCard({ ds, query }: { ds: RedHuntDataset; query: string }): JSX.
             </span>
           </div>
           <p className="mt-1 text-sm text-muted leading-relaxed">{ds.description}</p>
-        </div>
+        </a>
+        <PostAnalysisButton compact title={ds.title} description={ds.description} source="RedHunt Labs Research" />
       </div>
-    </a>
+    </div>
   );
 }
 
@@ -398,6 +405,38 @@ export default function RedHuntLabsResearch(): JSX.Element {
           }
         />
       </div>
+
+      {tab !== 'about' && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface={`RedHunt Labs ${section.id}`}
+            requireAdmin={false}
+            autoFetch={false}
+            items={
+              tab === 'tools'
+                ? TOOLS.filter(
+                    (t) =>
+                      !query ||
+                      matchesText(
+                        `${t.name} ${t.description} ${t.tags.join(' ')} ${t.conferences.join(' ')} ${t.authors.map((a) => a.name).join(' ')}`,
+                        query
+                      )
+                  )
+                    .slice(0, 20)
+                    .map((t) => ({ title: t.name, body: t.description, source: 'RedHunt Labs Research' }))
+                : tab === 'research'
+                  ? RESEARCH_ITEMS.filter(
+                      (r) => !query || matchesText(`${r.title} ${r.summary} ${r.details ?? ''}`, query)
+                    )
+                      .slice(0, 20)
+                      .map((r) => ({ title: r.title, body: r.summary, source: 'RedHunt Labs Research' }))
+                  : DATASETS.filter((d) => !query || matchesText(`${d.title} ${d.description} ${d.wave}`, query))
+                      .slice(0, 20)
+                      .map((d) => ({ title: d.title, body: d.description, source: 'RedHunt Labs Research' }))
+            }
+          />
+        </div>
+      )}
 
       {/* Tab content */}
       {tab === 'tools' && (

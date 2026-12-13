@@ -4,6 +4,7 @@ import { Edit3, CheckCircle2, Archive, FileText } from 'lucide-react';
 import { adminAuthHeaders } from '../../lib/admin-token';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { errMessage } from '../../lib/log';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface Assessment {
   id: string;
@@ -110,6 +111,9 @@ export default function AssessmentDetail(): JSX.Element {
                 {assessment.confidence_score}%
               </div>
               <div className="text-micro font-mono text-muted">{assessment.confidence_level}</div>
+              <div className="mt-2 flex justify-end">
+                <PostAnalysisButton title={assessment.title} description={assessment.body} source={assessment.type} />
+              </div>
             </div>
           </div>
         ) : undefined

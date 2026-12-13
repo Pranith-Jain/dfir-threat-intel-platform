@@ -2,6 +2,7 @@ import { Suspense, lazy, useState } from 'react';
 import { TabLoader } from '../../components/ui/TabLoader';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { Activity } from 'lucide-react';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const FeedStatus = lazy(() => import('./FeedStatus'));
 const CollectionSlo = lazy(() => import('./CollectionSlo'));
@@ -44,7 +45,14 @@ export default function SourceHealth(): JSX.Element {
         ))}
       </nav>
 
-      <p className="text-xs font-mono text-muted mb-4">{TABS.find((t) => t.id === activeTab)?.desc}</p>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-mono text-muted">{TABS.find((t) => t.id === activeTab)?.desc}</p>
+        <PostAnalysisButton
+          title={`Source Health: ${TABS.find((t) => t.id === activeTab)?.label ?? activeTab}`}
+          description={TABS.find((t) => t.id === activeTab)?.desc ?? ''}
+          source="Source Health"
+        />
+      </div>
 
       <div role="tabpanel">
         <Suspense fallback={<TabLoader />}>

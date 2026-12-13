@@ -3,6 +3,8 @@ import { Check, Copy, ExternalLink, Fingerprint, Lock, Radar, Search, Telescope 
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { sanitizeUrl } from '../../lib/sanitize-url';
 import { fetchJsonCached, api } from '../../lib/api-client';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 // ─── Manifest shapes (public/data/c2-playbooks/, build-time snapshot) ───
 
@@ -551,6 +553,21 @@ export default function C2Playbooks() {
                 </span>
               )}
             </div>
+            {filtered.length > 0 && (
+              <div className="mb-4">
+                <AiSummaryCard
+                  surface="C2 Hunting Playbooks"
+                  dayKey={index.builtAt?.slice(0, 10)}
+                  requireAdmin={false}
+                  autoFetch={false}
+                  items={filtered.slice(0, 20).map((e) => ({
+                    title: `${e.family} ${e.technique}`,
+                    body: `${e.query} ${e.notes ?? ''}`,
+                    source: e.engine,
+                  }))}
+                />
+              </div>
+            )}
             <div className="grid gap-2">
               {filtered.slice(0, visible).map((e) => (
                 <div key={e.id} className="rounded border border-line-1 bg-surface-200 p-3">
@@ -566,6 +583,12 @@ export default function C2Playbooks() {
                     >
                       {e.engine}
                     </span>
+                    <PostAnalysisButton
+                      compact
+                      title={`${e.family} ${e.technique}`}
+                      description={`${e.query} ${e.notes ?? ''}`}
+                      source={e.engine}
+                    />
                   </div>
                   <div className="flex items-center gap-2 mt-1.5">
                     <code className="font-mono text-xs text-muted flex-1 break-all">{e.query}</code>

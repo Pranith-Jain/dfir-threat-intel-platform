@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { FileText, Search, Users } from 'lucide-react';
 import { IocChip } from '../../components/dfir/IocChip';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
 
 interface TrailFile {
@@ -104,24 +106,45 @@ export default function MaltrailTrails(): JSX.Element {
               <FileText size={15} className="text-rose-600 dark:text-rose-400" />
               Trail files ({files?.length ?? '…'})
             </h2>
+            {files && files.length > 0 && (
+              <div className="mb-3">
+                <AiSummaryCard
+                  surface="Maltrail APT Trails"
+                  requireAdmin={false}
+                  autoFetch={false}
+                  items={files.slice(0, 20).map((f) => ({
+                    title: f.name.replace(/\.txt$/i, ''),
+                    body: `${f.actors?.join(', ') ?? ''} · ${(f.size / 1024).toFixed(1)} KB`,
+                    source: 'Maltrail trails',
+                  }))}
+                />
+              </div>
+            )}
             {files && (
               <div className="space-y-1 max-h-[70vh] overflow-y-auto">
                 {files.map((f) => (
-                  <button
-                    key={f.name}
-                    type="button"
-                    onClick={() => fetchTrail(f.name)}
-                    className={`w-full text-left px-2.5 py-2 rounded text-xs font-mono transition-colors truncate ${
-                      selected === f.name
-                        ? 'bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300'
-                        : 'hover:bg-slate-100 dark:hover:bg-input-200 border border-transparent text-muted'
-                    }`}
-                  >
-                    <div className="font-semibold truncate">{f.name.replace(/\.txt$/i, '')}</div>
-                    <div className="text-micro text-muted mt-0.5">
-                      {f.actors?.[0] ?? '-'} · {(f.size / 1024).toFixed(1)} KB
-                    </div>
-                  </button>
+                  <div key={f.name} className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => fetchTrail(f.name)}
+                      className={`flex-1 min-w-0 text-left px-2.5 py-2 rounded text-xs font-mono transition-colors truncate ${
+                        selected === f.name
+                          ? 'bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300'
+                          : 'hover:bg-slate-100 dark:hover:bg-input-200 border border-transparent text-muted'
+                      }`}
+                    >
+                      <div className="font-semibold truncate">{f.name.replace(/\.txt$/i, '')}</div>
+                      <div className="text-micro text-muted mt-0.5">
+                        {f.actors?.[0] ?? '-'} · {(f.size / 1024).toFixed(1)} KB
+                      </div>
+                    </button>
+                    <PostAnalysisButton
+                      compact
+                      title={f.name.replace(/\.txt$/i, '')}
+                      description={`${f.actors?.join(', ') ?? ''} · ${(f.size / 1024).toFixed(1)} KB`}
+                      source="Maltrail trails"
+                    />
+                  </div>
                 ))}
               </div>
             )}

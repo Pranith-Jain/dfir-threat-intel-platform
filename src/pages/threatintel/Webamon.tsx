@@ -2,6 +2,8 @@ import { errMessage, logCatch } from '../../lib/log';
 import { turnstileHeaders } from '../../lib/turnstile';
 import { useState, useCallback, useEffect, useRef, type FormEvent } from 'react';
 import { BackLink } from '../../components/BackLink';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
 import {
   Search,
@@ -247,6 +249,14 @@ function ResultRow({ result }: { result: WebamonResult }) {
             {result.matched_fields && result.matched_fields.length > 0 && (
               <span>Matched: {result.matched_fields.join(', ')}</span>
             )}
+            <PostAnalysisButton
+              compact
+              title={domain}
+              description={[result.page_title, result.tag, risk !== undefined ? `risk ${risk}` : '']
+                .filter(Boolean)
+                .join(' · ')}
+              source="Webamon"
+            />
           </div>
         </div>
       )}
@@ -591,6 +601,22 @@ function SearchTab() {
               </span>
             )}
           </div>
+          {data.results.length > 0 && (
+            <div className="mb-4">
+              <AiSummaryCard
+                surface="Webamon Search Results"
+                requireAdmin={false}
+                autoFetch={false}
+                items={data.results.slice(0, 20).map((r) => ({
+                  title: r['domain.name'] ?? r.domain_name ?? '',
+                  body: [r.page_title, r.tag, r.meta?.risk_score !== undefined ? `risk ${r.meta.risk_score}` : '']
+                    .filter(Boolean)
+                    .join(' · '),
+                  source: 'Webamon',
+                }))}
+              />
+            </div>
+          )}
           <div className="hidden sm:grid grid-cols-12 gap-3 px-7 py-2 text-mini font-semibold text-muted uppercase tracking-wider font-mono">
             <div className="col-span-3">Domain</div>
             <div className="col-span-2">Page Title</div>
@@ -821,9 +847,17 @@ function SandboxTab() {
               const r = reportData.results[0]!;
               return (
                 <section className="surface-card p-6 space-y-6">
-                  <h2 className="font-display font-bold text-lg mb-4 flex items-center gap-2">
-                    <FileImage size={18} className="text-rose-600 dark:text-rose-400" /> Scan Report
-                  </h2>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 className="font-display font-bold text-lg flex items-center gap-2">
+                      <FileImage size={18} className="text-rose-600 dark:text-rose-400" /> Scan Report
+                    </h2>
+                    <PostAnalysisButton
+                      compact
+                      title={r['domain.name'] ?? r.domain_name ?? r.resolved_url ?? 'Webamon scan report'}
+                      description={[r.page_title, r.scan_status].filter(Boolean).join(' · ')}
+                      source="Webamon sandbox"
+                    />
+                  </div>
 
                   {r.scan_status && (
                     <div className="text-xs font-mono text-muted flex items-center gap-3">
@@ -1311,7 +1345,17 @@ function InfraTab() {
       {data && (
         <div className="space-y-3 max-w-3xl">
           {data[mode] ? (
-            <JsonBlock data={data[mode] as Record<string, unknown>} label={`${activeMode.label}: ${query}`} />
+            <>
+              <div className="flex">
+                <PostAnalysisButton
+                  compact
+                  title={`${activeMode.label}: ${query}`}
+                  description={`${mode} lookup for ${query}`}
+                  source="Webamon infrastructure"
+                />
+              </div>
+              <JsonBlock data={data[mode] as Record<string, unknown>} label={`${activeMode.label}: ${query}`} />
+            </>
           ) : (
             <div className="rounded-xl border border-line-1 px-4 py-3 text-sm text-muted font-mono">
               No infrastructure data returned.

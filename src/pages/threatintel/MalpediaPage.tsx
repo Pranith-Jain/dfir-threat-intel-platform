@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { sanitizeUrl } from '../../lib/sanitize-url';
 import { useSearchParams } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { ExternalLink, Search, Users, Bug } from 'lucide-react';
 
 interface MalpediaResult {
@@ -127,6 +129,23 @@ export default function MalpediaPage(): JSX.Element {
       {/* Search results */}
       {result && mode === 'search' && (
         <div className="space-y-6">
+          <AiSummaryCard
+            surface="Malpedia Search"
+            requireAdmin={false}
+            autoFetch={false}
+            items={[
+              ...(result.actors ?? []).map((a) => ({
+                title: String(a.actor_name ?? a.name ?? '?'),
+                body: typeof a.description === 'string' ? a.description : '',
+                source: 'Malpedia',
+              })),
+              ...(result.families ?? []).map((f) => ({
+                title: String(f.family_name ?? f.common_name ?? '?'),
+                body: typeof f.description === 'string' ? f.description : '',
+                source: 'Malpedia',
+              })),
+            ].slice(0, 20)}
+          />
           {result.actors && result.actors.length > 0 && (
             <section>
               <h2 className="font-display font-semibold text-base mb-3 inline-flex items-center gap-2">
@@ -137,7 +156,17 @@ export default function MalpediaPage(): JSX.Element {
                   const desc = typeof a.description === 'string' ? a.description : '';
                   return (
                     <div key={String(a.actor_name ?? a.name ?? '')} className="surface-card p-3">
-                      <div className="font-display font-semibold text-sm">{String(a.actor_name ?? a.name ?? '?')}</div>
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="font-display font-semibold text-sm min-w-0">
+                          {String(a.actor_name ?? a.name ?? '?')}
+                        </div>
+                        <PostAnalysisButton
+                          compact
+                          title={String(a.actor_name ?? a.name ?? '?')}
+                          description={desc}
+                          source="Malpedia"
+                        />
+                      </div>
                       {desc && <p className="text-mini font-mono text-muted mt-1 line-clamp-2">{desc.slice(0, 200)}</p>}
                     </div>
                   );
@@ -155,12 +184,22 @@ export default function MalpediaPage(): JSX.Element {
                   const desc = typeof f.description === 'string' ? f.description : '';
                   return (
                     <div key={String(f.family_name ?? f.common_name ?? '')} className="surface-card p-3">
-                      <div className="font-display font-semibold text-sm">
-                        {String(f.family_name ?? f.common_name ?? '?')}
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="font-display font-semibold text-sm">
+                            {String(f.family_name ?? f.common_name ?? '?')}
+                          </div>
+                          {String(f.common_name) && String(f.common_name) !== String(f.family_name) && (
+                            <p className="text-mini font-mono text-muted">aka {String(f.common_name)}</p>
+                          )}
+                        </div>
+                        <PostAnalysisButton
+                          compact
+                          title={String(f.family_name ?? f.common_name ?? '?')}
+                          description={desc}
+                          source="Malpedia"
+                        />
                       </div>
-                      {String(f.common_name) && String(f.common_name) !== String(f.family_name) && (
-                        <p className="text-mini font-mono text-muted">aka {String(f.common_name)}</p>
-                      )}
                       {desc && <p className="text-mini font-mono text-muted mt-1 line-clamp-2">{desc.slice(0, 200)}</p>}
                     </div>
                   );
@@ -183,7 +222,7 @@ export default function MalpediaPage(): JSX.Element {
             ) : (
               <Bug size={20} className="text-rose-600" />
             )}
-            <div>
+            <div className="min-w-0 flex-1">
               <h2 className="font-display font-bold text-xl">
                 {String(
                   result.data.actor_name ?? result.data.family_name ?? result.data.common_name ?? 'Malpedia Entry'
@@ -194,6 +233,14 @@ export default function MalpediaPage(): JSX.Element {
                   <p className="text-xs font-mono text-muted">aka {result.data.common_name}</p>
                 )}
             </div>
+            <PostAnalysisButton
+              compact
+              title={String(
+                result.data.actor_name ?? result.data.family_name ?? result.data.common_name ?? 'Malpedia Entry'
+              )}
+              description={typeof result.data.description === 'string' ? result.data.description : ''}
+              source="Malpedia"
+            />
           </div>
 
           {typeof result.data.description === 'string' && (

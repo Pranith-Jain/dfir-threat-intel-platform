@@ -3,6 +3,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, Loader2, Globe, Shield, AlertTriangle, ExternalLink } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 // ─── API Response Types ──────────────────────────────────────────────────────
 
@@ -171,6 +173,20 @@ export default function DomainMonitor(): JSX.Element {
             </section>
           )}
 
+          {results.results.active.length > 0 && (
+            <AiSummaryCard
+              surface="Domain Monitor"
+              dayKey={results.generated_at?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={results.results.active.slice(0, 20).map((v) => ({
+                title: v.domain,
+                body: `${TYPE_LABELS[v.type]?.label ?? v.type} variant of ${results.domain}${v.ips?.length ? ` (${v.ips.join(', ')})` : ''}`,
+                source: 'Domain Monitor',
+              }))}
+            />
+          )}
+
           {/* Active Domains (Potential Threats) */}
           {results.results.active.length > 0 && (
             <section className="surface-card p-4">
@@ -193,6 +209,12 @@ export default function DomainMonitor(): JSX.Element {
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
+                      <PostAnalysisButton
+                        compact
+                        title={v.domain}
+                        description={`${TYPE_LABELS[v.type]?.label ?? v.type} variant of ${results.domain}`}
+                        source="Domain Monitor"
+                      />
                       {v.ips && v.ips.length > 0 && <span className="text-micro font-mono text-muted">{v.ips[0]}</span>}
                       <Link
                         to={`/dfir/domain-rep?domain=${encodeURIComponent(v.domain)}`}

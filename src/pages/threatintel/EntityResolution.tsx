@@ -1,6 +1,8 @@
 import { errMessage, logCatch } from '../../lib/log';
 import { useState, useRef, useEffect } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { Textarea } from '../../components/ui/Input';
 import {
   Search,
@@ -314,7 +316,15 @@ export default function EntityResolution(): JSX.Element {
                     <h2 className="font-display font-bold text-xl text-heading">{entity.label}</h2>
                     <p className="font-mono text-meta text-muted mt-0.5">{entity.id}</p>
                   </div>
-                  <ConfidenceBar score={entity.confidence} />
+                  <span className="flex shrink-0 items-center gap-2">
+                    <PostAnalysisButton
+                      compact
+                      title={entity.label}
+                      description={`${entity.type} resolved from ${entity.source.replace(/_/g, ' ')} at ${Math.round(entity.confidence * 100)}% confidence`}
+                      source="Entity Resolution"
+                    />
+                    <ConfidenceBar score={entity.confidence} />
+                  </span>
                 </div>
 
                 {entity.aliases.length > 0 && (
@@ -435,6 +445,18 @@ export default function EntityResolution(): JSX.Element {
 
                   {/* Links */}
                   {profile.links.length > 0 && (
+                    <AiSummaryCard
+                      surface="Entity Resolution relationships"
+                      requireAdmin={false}
+                      autoFetch={false}
+                      items={profile.links.slice(0, 20).map((link) => ({
+                        title: link.target_id,
+                        body: `${link.source_type} ${link.relationship.replace(/_/g, ' ')} ${link.target_type}`,
+                        source: 'Entity Resolution',
+                      }))}
+                    />
+                  )}
+                  {profile.links.length > 0 && (
                     <div className="surface-card p-5">
                       <h3 className="text-xs font-mono font-semibold text-muted uppercase tracking-wider mb-3">
                         Relationships ({profile.links.length})
@@ -499,6 +521,18 @@ export default function EntityResolution(): JSX.Element {
               <p className="text-xs font-mono text-muted mb-3">
                 Found {extracted.length} entit{extracted.length === 1 ? 'y' : 'ies'}
               </p>
+              <div className="mb-3">
+                <AiSummaryCard
+                  surface="Extracted entities"
+                  requireAdmin={false}
+                  autoFetch={false}
+                  items={extracted.slice(0, 20).map((e) => ({
+                    title: e.label,
+                    body: `${e.type} ${e.id}`,
+                    source: 'Entity Resolution',
+                  }))}
+                />
+              </div>
               <div className="grid gap-2">
                 {extracted.map((e) => {
                   const cfg = (ENTITY_TYPE_CONFIG[e.type] ?? ENTITY_TYPE_CONFIG.unknown)!;
@@ -515,7 +549,15 @@ export default function EntityResolution(): JSX.Element {
                           <span className="font-mono text-mini text-muted">{e.id}</span>
                         </div>
                       </div>
-                      <ConfidenceBar score={e.confidence} />
+                      <span className="flex shrink-0 items-center gap-2">
+                        <PostAnalysisButton
+                          compact
+                          title={e.label}
+                          description={`${e.type} ${e.id} extracted from pasted text`}
+                          source="Entity Resolution"
+                        />
+                        <ConfidenceBar score={e.confidence} />
+                      </span>
                     </div>
                   );
                 })}

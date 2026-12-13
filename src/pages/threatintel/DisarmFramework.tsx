@@ -4,6 +4,7 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { StixObjectTable, type StixBundle } from '../../components/StixBundleViewer';
 import { errMessage } from '../../lib/log';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface ExternalRef {
   source_name: string;
@@ -240,10 +241,18 @@ export default function DisarmFramework(): JSX.Element {
                     </>
                   )}
                 </h3>
-                <span
-                  className={`shrink-0 text-micro font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border ${tone}`}
-                >
-                  {typeLabel(entry.type)}
+                <span className="flex shrink-0 items-center gap-2">
+                  <PostAnalysisButton
+                    compact
+                    title={`${entry.external_id} ${entry.name}`.trim()}
+                    description={entry.description}
+                    source="DISARM Framework"
+                  />
+                  <span
+                    className={`text-micro font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border ${tone}`}
+                  >
+                    {typeLabel(entry.type)}
+                  </span>
                 </span>
               </div>
 

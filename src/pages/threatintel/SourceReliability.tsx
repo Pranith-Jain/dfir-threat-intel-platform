@@ -1,6 +1,8 @@
 import { useApiData } from '../../hooks/useApiData';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { Shield, ShieldCheck, ShieldAlert, HelpCircle } from 'lucide-react';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface SourceEntry {
   id: string;
@@ -70,6 +72,21 @@ export default function SourceReliability(): JSX.Element {
         ))}
       </div>
 
+      {sources.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Source Reliability"
+            requireAdmin={false}
+            autoFetch={false}
+            items={sources.slice(0, 20).map((s) => ({
+              title: s.name,
+              body: s.description,
+              source: 'Source Reliability',
+            }))}
+          />
+        </div>
+      )}
+
       <div className="space-y-2">
         {sources.map((s) => {
           const Icon = CATEGORY_ICONS[s.category] ?? Shield;
@@ -86,6 +103,12 @@ export default function SourceReliability(): JSX.Element {
                     <Icon size={14} className="text-muted shrink-0" />
                     <span className="text-sm font-medium">{s.name}</span>
                     <span className="text-micro font-mono text-muted">({s.id})</span>
+                    <PostAnalysisButton
+                      compact
+                      title={s.name}
+                      description={`${s.description}${s.known_bias ? ` Known bias: ${s.known_bias}.` : ''} Reliability grade ${s.reliability}.`}
+                      source="Source Reliability"
+                    />
                   </div>
                   <p className="text-xs text-muted mt-0.5">{s.description}</p>
                   {s.known_bias && (

@@ -3,6 +3,8 @@ import { sanitizeUrl } from '../../lib/sanitize-url';
 import { useSearchParams } from 'react-router-dom';
 import { ExternalLink, Github, Search, Globe, Star } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import {
   TOOLS,
   CATEGORY_LABELS,
@@ -154,6 +156,21 @@ export default function DarkWebOsintTools(): JSX.Element {
         Showing {filtered.length} of {TOOLS.length}
       </p>
 
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Dark Web OSINT Tools"
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((t) => ({
+              title: t.name,
+              body: t.description ?? '',
+              source: CATEGORY_LABELS[t.category],
+            }))}
+          />
+        </div>
+      )}
+
       <ul className="grid gap-3 md:grid-cols-2">
         {filtered.map((t) => (
           <li key={t.id} className="surface-card p-4">
@@ -189,12 +206,20 @@ export default function DarkWebOsintTools(): JSX.Element {
               >
                 {CATEGORY_LABELS[t.category]}
               </button>
+              <span className="sm:ml-auto">
+                <PostAnalysisButton
+                  compact
+                  title={t.name}
+                  description={t.description ?? ''}
+                  source={CATEGORY_LABELS[t.category]}
+                />
+              </span>
               {t.source_url && (
                 <a
                   href={sanitizeUrl(t.source_url) || undefined}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="sm:ml-auto inline-flex items-center gap-1 text-micro font-mono text-muted hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
+                  className="inline-flex items-center gap-1 text-micro font-mono text-muted hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
                   title="Source repository"
                 >
                   <Github size={10} /> source

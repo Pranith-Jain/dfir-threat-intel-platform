@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import Globe, { type GlobeInstance } from 'globe.gl';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import {
   buildFleet,
@@ -518,31 +520,56 @@ export default function Cheyenne(): JSX.Element {
       )}
 
       {tab === 'fleets' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-          {(index?.constellations ?? []).map((c) => (
-            <div key={c.id} className="surface-card p-3">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full" style={{ background: c.color }} />
-                <span className="font-semibold text-heading text-sm">{c.name}</span>
-                <span className="text-[10px] text-muted ml-auto">{c.trackedSats} sats</span>
-              </div>
-              <p className="text-xs text-muted mt-1.5">{c.instrument}</p>
-              <div className="text-[11px] text-muted mt-1">
-                GSD {c.gsd} · {c.revisit} · {c.sensor}
-              </div>
-              <div className="text-[10px] text-muted mt-1 line-clamp-2">{c.access}</div>
-              <button
-                onClick={() => {
-                  setFleetId(c.id);
-                  setTab('board');
-                }}
-                className="mt-2 text-[11px] text-brand-500 hover:underline"
-              >
-                Track this fleet →
-              </button>
+        <>
+          {(index?.constellations.length ?? 0) > 0 && (
+            <div className="mb-4">
+              <AiSummaryCard
+                surface="Cheyenne Fleets"
+                dayKey={index?.builtAt?.slice(0, 10)}
+                requireAdmin={false}
+                autoFetch={false}
+                items={(index?.constellations ?? []).slice(0, 20).map((c) => ({
+                  title: c.name,
+                  body: `${c.operator}. ${c.instrument} - ${c.trackedSats} satellites`,
+                  source: 'CelesTrak',
+                }))}
+              />
             </div>
-          ))}
-        </div>
+          )}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+            {(index?.constellations ?? []).map((c) => (
+              <div key={c.id} className="surface-card p-3">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: c.color }} />
+                  <span className="font-semibold text-heading text-sm">{c.name}</span>
+                  <span className="text-[10px] text-muted ml-auto">{c.trackedSats} sats</span>
+                </div>
+                <p className="text-xs text-muted mt-1.5">{c.instrument}</p>
+                <div className="text-[11px] text-muted mt-1">
+                  GSD {c.gsd} · {c.revisit} · {c.sensor}
+                </div>
+                <div className="text-[10px] text-muted mt-1 line-clamp-2">{c.access}</div>
+                <div className="mt-2 flex items-center gap-2">
+                  <button
+                    onClick={() => {
+                      setFleetId(c.id);
+                      setTab('board');
+                    }}
+                    className="text-[11px] text-brand-500 hover:underline"
+                  >
+                    Track this fleet →
+                  </button>
+                  <PostAnalysisButton
+                    compact
+                    title={c.name}
+                    description={`${c.operator}. ${c.instrument} - ${c.access ?? ''}`}
+                    source="Cheyenne fleet"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
       )}
 
       {tab === 'about' && (

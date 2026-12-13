@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Compass, Filter as FilterIcon, Search, Sparkles, X, type LucideIcon } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { PageMeta } from '../../components/PageMeta';
 import { CATALOG, catalogSearch, type HubMeta, type HubPage } from '../../data/threatintel-catalog';
 import type { HubPageBadge } from '../../data/threatintel-hubs';
@@ -57,6 +59,11 @@ export default function CatalogPage(): JSX.Element {
     if (activeCat === 'all') return CATALOG;
     return CATALOG.filter((c) => c.id === activeCat);
   }, [searchResults, activeCat]);
+
+  const visibleEntries = useMemo<HubPage[]>(
+    () => (searchResults ? searchResults.map((r) => r as HubPage) : visibleCategories.flatMap((c) => c.pages)),
+    [searchResults, visibleCategories]
+  );
 
   return (
     <>
@@ -156,6 +163,21 @@ export default function CatalogPage(): JSX.Element {
           )}
         </div>
 
+        {visibleEntries.length > 0 && (
+          <div className="mb-6">
+            <AiSummaryCard
+              surface="Threat Intel Catalog"
+              requireAdmin={false}
+              autoFetch={false}
+              items={visibleEntries.slice(0, 20).map((e) => ({
+                title: e.label,
+                body: e.desc ?? '',
+                source: 'Threat Intel Catalog',
+              }))}
+            />
+          </div>
+        )}
+
         <div className="space-y-8">
           {visibleCategories.length === 0 && (
             <div className="rounded-xl border border-dashed border-line-2 p-10 text-center">
@@ -250,35 +272,42 @@ function CatalogCard({ entry, hubIcon }: { entry: HubPage; hubIcon: LucideIcon }
     // width. Without it the card's own padding plus the unbreakable path
     // text set a floor that pushed the grid 23px past a 375px viewport.
     <li className="min-w-0">
-      <Link
-        to={entry.path}
-        className="group tile-reveal block h-full surface-card p-3 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-rose-500/40 hover:shadow-e2 focus-visible:-translate-y-0.5 focus-visible:border-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/30 hover-rose"
-      >
-        <div className="flex items-start justify-between gap-2">
-          <Icon
-            size={16}
-            className="mt-0.5 shrink-0 text-rose-600 dark:text-rose-400 transition-colors"
-            aria-hidden="true"
-          />
-          {entry.badge && (
-            <span
-              className={`rounded border px-1.5 py-0.5 font-mono text-micro uppercase tracking-wider ${BADGE_STYLES[entry.badge]}`}
-            >
-              {entry.badge}
-            </span>
-          )}
-        </div>
-        <h3 className="mt-2 font-display text-sm font-semibold text-heading transition-colors group-hover:text-rose-600 dark:group-hover:text-rose-400">
-          {entry.label}
-        </h3>
-        <p className="mt-0.5 line-clamp-2 text-tool text-muted">{entry.desc}</p>
+      <div className="group tile-reveal flex h-full flex-col surface-card p-3 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-rose-500/40 hover:shadow-e2 hover-rose">
+        <Link
+          to={entry.path}
+          className="block flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/30"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <Icon
+              size={16}
+              className="mt-0.5 shrink-0 text-rose-600 dark:text-rose-400 transition-colors"
+              aria-hidden="true"
+            />
+            {entry.badge && (
+              <span
+                className={`rounded border px-1.5 py-0.5 font-mono text-micro uppercase tracking-wider ${BADGE_STYLES[entry.badge]}`}
+              >
+                {entry.badge}
+              </span>
+            )}
+          </div>
+          <h3 className="mt-2 font-display text-sm font-semibold text-heading transition-colors group-hover:text-rose-600 dark:group-hover:text-rose-400">
+            {entry.label}
+          </h3>
+          <p className="mt-0.5 line-clamp-2 text-tool text-muted">{entry.desc}</p>
+        </Link>
         <div className="mt-2 flex items-center justify-between gap-2 font-mono text-micro text-muted">
-          <code className="min-w-0 truncate font-mono">{entry.path}</code>
-          <span className="inline-flex items-center gap-0.5 text-rose-600 dark:text-rose-400 opacity-0 transition-opacity group-hover:opacity-100">
-            open <ArrowRight size={10} />
+          <Link to={entry.path} className="min-w-0 truncate font-mono hover:text-heading">
+            <code className="truncate font-mono">{entry.path}</code>
+          </Link>
+          <span className="flex shrink-0 items-center gap-1.5">
+            <PostAnalysisButton compact title={entry.label} description={entry.desc ?? ''} source="Catalog" />
+            <span className="inline-flex items-center gap-0.5 text-rose-600 dark:text-rose-400 opacity-0 transition-opacity group-hover:opacity-100">
+              open <ArrowRight size={10} />
+            </span>
           </span>
         </div>
-      </Link>
+      </div>
     </li>
   );
 }

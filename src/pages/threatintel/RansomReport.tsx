@@ -8,6 +8,8 @@ import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
 import { ClusterTabs, RANSOMWARE_TABS } from '../../components/threatintel/ClusterTabs';
 import { sanitizeUrl } from '../../lib/sanitize-url';
 import { SEVERITY_TONE, type Severity } from '../../components/severity';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * Ransomware Intel Report - a per-threat-group CTI report assembled from the
@@ -457,6 +459,21 @@ export default function RansomReport({ embedded = false }: { embedded?: boolean 
         )}
       </div>
 
+      {profile && victims.length > 0 && (
+        <div className="no-print mb-4">
+          <AiSummaryCard
+            surface="Ransomware Report"
+            requireAdmin={false}
+            autoFetch={false}
+            items={victims.slice(0, 20).map((v) => ({
+              title: v.victim ?? '',
+              body: `${v.group ?? ''} victim in ${v.country ?? 'unknown country'} (${v.activity ?? 'unknown sector'}), disclosed ${(v.discovered ?? v.attackdate ?? '').slice(0, 10)}`,
+              source: 'ransomware.live',
+            }))}
+          />
+        </div>
+      )}
+
       {!notConfigured && profile && (
         <div id="ransom-report">
           {/* Report header */}
@@ -464,7 +481,14 @@ export default function RansomReport({ embedded = false }: { embedded?: boolean 
             <div className="text-micro font-mono uppercase tracking-wider text-muted mb-1">
               Ransomware Threat Intelligence Report
             </div>
-            <h2 className="text-2xl font-display font-bold capitalize">{profile.group ?? selected}</h2>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <h2 className="text-2xl font-display font-bold capitalize">{profile.group ?? selected}</h2>
+              <PostAnalysisButton
+                title={profile.group ?? selected}
+                description={profile.description ?? ''}
+                source="ransomware.live"
+              />
+            </div>
             <div className="flex flex-wrap gap-x-5 gap-y-1 mt-2 text-meta font-mono text-muted">
               {profile.firstseen && <span>first seen: {profile.firstseen.slice(0, 10)}</span>}
               {profile.lastseen && <span>last seen: {profile.lastseen.slice(0, 10)}</span>}

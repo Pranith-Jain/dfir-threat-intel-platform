@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { ExternalLink, Library, Search, Star } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { errMessage } from '../../lib/log';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * Mirror of the AX Intel Tools directory (tools.axi68.com): 200+ vetted
@@ -145,6 +147,20 @@ export default function AxiTools(): JSX.Element {
 
         <div className="text-xs font-mono text-muted">{filtered.length} tools</div>
 
+        {filtered.length > 0 && (
+          <AiSummaryCard
+            surface="AX Intel Tool Directory"
+            dayKey={data?.generated_at?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((t) => ({
+              title: t.name,
+              body: t.note ?? '',
+              source: 'AX Intel Tools',
+            }))}
+          />
+        )}
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {filtered.map((t) => (
             <div key={t.url} className="rounded-xl bg-surface-100 border border-line-1 p-4 flex flex-col">
@@ -169,6 +185,7 @@ export default function AxiTools(): JSX.Element {
                     {t.pricing}
                   </span>
                 )}
+                <PostAnalysisButton compact title={t.name} description={t.note ?? ''} source="AX Intel Tools" />
               </div>
               <span className="text-[10px] font-mono text-sky-600 dark:text-sky-400 mt-0.5">{t.category}</span>
               <p className="text-sm text-body mt-2 leading-relaxed flex-1">{t.note}</p>

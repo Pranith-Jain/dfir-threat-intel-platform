@@ -2,6 +2,8 @@ import { errMessage, logCatch } from '../../lib/log';
 import { useCallback, useState } from 'react';
 import { FileText, Search, Download, Copy, Check, AlertTriangle } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import HexBrainLink from '../../components/HexBrainLink';
 import { fetchJson } from '../../lib/fetch-helpers';
 import { downloadBlob } from '../../lib/download';
@@ -207,6 +209,16 @@ export default function StixIpExport() {
         {/* Results */}
         {enrichments.length > 0 && (
           <div className="space-y-4">
+            <AiSummaryCard
+              surface="STIX IP Enrichment"
+              requireAdmin={false}
+              autoFetch={false}
+              items={enrichments.slice(0, 20).map((r) => ({
+                title: r.ip,
+                body: [r.org, r.country, r.isp, r.asn, r.phantomcandle_malicious_family].filter(Boolean).join(' · '),
+                source: 'STIX IP enrichment',
+              }))}
+            />
             {/* Enrichment cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {enrichments.map((r) => {
@@ -215,7 +227,24 @@ export default function StixIpExport() {
                   <div key={r.ip} className="surface-card p-4">
                     <div className="flex items-center justify-between mb-2">
                       <span className="font-mono text-sm font-bold text-heading">{r.ip}</span>
-                      <span className={`text-xs font-bold ${confidenceColor(conf)}`}>{conf}% confidence</span>
+                      <span className="flex items-center gap-2">
+                        <span className={`text-xs font-bold ${confidenceColor(conf)}`}>{conf}% confidence</span>
+                        <PostAnalysisButton
+                          compact
+                          title={r.ip}
+                          description={[
+                            r.org,
+                            r.country,
+                            r.isp,
+                            r.asn,
+                            r.phantomcandle_malicious_family,
+                            r.shodan_vulns?.length ? `Vulns: ${r.shodan_vulns.join(', ')}` : '',
+                          ]
+                            .filter(Boolean)
+                            .join(' · ')}
+                          source="STIX IP enrichment"
+                        />
+                      </span>
                     </div>
                     <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-muted">
                       {r.org && (

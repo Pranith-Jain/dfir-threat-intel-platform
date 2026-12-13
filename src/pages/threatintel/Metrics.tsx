@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { AttackHeatmap } from '../../components/threatintel/AttackHeatmap';
 import { BackLink } from '../../components/BackLink';
 import { fetchJson } from '../../lib/fetch-helpers';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { dedupRansomwareVictims } from '../../lib/dedup-ransomware';
 import {
   Activity,
@@ -1065,6 +1066,14 @@ export default function Metrics(): JSX.Element {
             <h2 className="font-display font-bold text-lg text-heading">This week's read: ransomware posture</h2>
             <span className="text-mini font-mono uppercase tracking-[0.18em] text-muted">
               auto-computed · updates on refresh
+            </span>
+            <span className="ml-auto shrink-0">
+              <PostAnalysisButton
+                compact
+                title="Threat Intel Metrics - ransomware posture"
+                description={headlineRead.sentences.join(' ')}
+                source="Threat Intel Metrics"
+              />
             </span>
           </div>
           <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr]">

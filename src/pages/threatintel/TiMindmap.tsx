@@ -18,6 +18,8 @@
 import { useCallback, useState } from 'react';
 import { Brain, AlertTriangle, Check, Copy, Download, ExternalLink, Loader2, MessageSquare, X } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { downloadText, downloadJson } from '../../lib/download';
 import { errMessage } from '../../lib/log';
 
@@ -305,6 +307,20 @@ function TiMindmapInner(): JSX.Element {
 
       {res && (
         <>
+          {res.ttps.length > 0 && (
+            <div className="mb-3">
+              <AiSummaryCard
+                surface="TI Mindmap TTPs"
+                requireAdmin={false}
+                autoFetch={false}
+                items={res.ttps.slice(0, 20).map((t) => ({
+                  title: `${t.id} ${t.name}`,
+                  body: `${t.tactic} · ${t.evidence}`,
+                  source: 'TI Mindmap',
+                }))}
+              />
+            </div>
+          )}
           <div className="mb-3 flex flex-wrap rounded-lg border border-line overflow-hidden">
             {TABS.map((t) => (
               <button
@@ -427,7 +443,8 @@ function TiMindmapInner(): JSX.Element {
                           <th className="py-1 pr-2">Tactic</th>
                           <th className="py-1 pr-2">Technique</th>
                           <th className="py-1 pr-2">Conf</th>
-                          <th className="py-1">Evidence</th>
+                          <th className="py-1 pr-2">Evidence</th>
+                          <th className="py-1">AI</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -442,7 +459,15 @@ function TiMindmapInner(): JSX.Element {
                               {t.name}
                             </td>
                             <td className="py-1 pr-2 text-xs">{t.confidence}</td>
-                            <td className="py-1 text-xs text-muted">{t.evidence.slice(0, 90)}</td>
+                            <td className="py-1 pr-2 text-xs text-muted">{t.evidence.slice(0, 90)}</td>
+                            <td className="py-1">
+                              <PostAnalysisButton
+                                compact
+                                title={`${t.id} ${t.name}`}
+                                description={`${t.tactic} (${t.confidence}) ${t.evidence}`}
+                                source="TI Mindmap"
+                              />
+                            </td>
                           </tr>
                         ))}
                       </tbody>

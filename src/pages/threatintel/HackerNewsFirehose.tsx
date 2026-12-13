@@ -3,6 +3,8 @@ import { sanitizeUrl } from '../../lib/sanitize-url';
 import { relativeAgo as shortRel } from '../../lib/relativeTime';
 import { ExternalLink, MessageSquare, RefreshCw, Search } from 'lucide-react';
 import { DataState } from '../../components/DataState';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface HackerNewsFeedItem {
   id: string;
@@ -96,6 +98,21 @@ export default function HackerNewsFirehose(): JSX.Element {
         empty={!loading && !error && filtered.length === 0}
         emptyLabel="No Hacker News stories matched in the last 7 days."
       >
+        {filtered.length > 0 && (
+          <div className="mb-4">
+            <AiSummaryCard
+              surface="Hacker News Firehose"
+              dayKey={data?.generated_at?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={filtered.slice(0, 20).map((it) => ({
+                title: it.title,
+                body: it.text || `by ${it.author}`,
+                source: 'Hacker News',
+              }))}
+            />
+          </div>
+        )}
         <ul className="space-y-2">
           {filtered.slice(0, visible).map((it) => (
             <li key={it.id} className="rounded-xl border border-line-1 bg-surface-2 p-3">
@@ -125,6 +142,12 @@ export default function HackerNewsFirehose(): JSX.Element {
                 >
                   <MessageSquare size={11} /> {it.num_comments}
                 </a>
+                <PostAnalysisButton
+                  compact
+                  title={it.title}
+                  description={it.text || `by ${it.author}`}
+                  source="Hacker News"
+                />
                 <span className="ml-auto text-muted" title={it.pub_date}>
                   {shortRel(it.pub_date)}
                 </span>

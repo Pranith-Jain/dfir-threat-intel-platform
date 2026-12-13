@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState, useRef } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { errMessage } from '../../lib/log';
 import { AlertTriangle, Loader2, RefreshCw, Search, Shield } from 'lucide-react';
 
@@ -335,6 +337,19 @@ export default function Ctiwatch(): JSX.Element {
               <div className="text-xs text-muted font-mono mb-2">
                 Showing {filteredIocs.length} of {data.iocs.length} IOCs
               </div>
+              {filteredIocs.length > 0 && (
+                <AiSummaryCard
+                  surface="CTIWatch IOCs"
+                  dayKey={data.syncedAt?.slice(0, 10)}
+                  requireAdmin={false}
+                  autoFetch={false}
+                  items={filteredIocs.slice(0, 20).map((i) => ({
+                    title: i.value ?? '',
+                    body: i.context ?? `${i.type ?? ''} IOC`,
+                    source: i.source_name ?? 'CTIWatch',
+                  }))}
+                />
+              )}
               {filteredIocs.slice(0, 200).map((i) => (
                 <div key={i.id ?? i.value} className="rounded-xl border border-line-1 bg-surface-100/50 p-3">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -347,6 +362,14 @@ export default function Ctiwatch(): JSX.Element {
                     {i.is_active && (
                       <span className="text-micro font-mono text-emerald-600 dark:text-emerald-400">ACTIVE</span>
                     )}
+                    <span className="ml-auto">
+                      <PostAnalysisButton
+                        compact
+                        title={i.value ?? ''}
+                        description={i.context ?? `${i.type ?? ''} IOC`}
+                        source={i.source_name ?? 'CTIWatch'}
+                      />
+                    </span>
                   </div>
                   <div className="mt-1 font-mono text-sm text-heading break-all">{i.value}</div>
                   {i.context && <div className="mt-1 text-mini text-muted line-clamp-2">{i.context}</div>}
@@ -379,6 +402,19 @@ export default function Ctiwatch(): JSX.Element {
                 </button>
                 <span className="text-xs text-muted font-mono">Showing {filteredVulns.length}</span>
               </div>
+              {filteredVulns.length > 0 && (
+                <AiSummaryCard
+                  surface="CTIWatch CVEs"
+                  dayKey={data.syncedAt?.slice(0, 10)}
+                  requireAdmin={false}
+                  autoFetch={false}
+                  items={filteredVulns.slice(0, 20).map((v) => ({
+                    title: v.cve_id ?? '',
+                    body: v.title ?? '',
+                    source: 'CTIWatch',
+                  }))}
+                />
+              )}
               {filteredVulns.slice(0, 200).map((v) => (
                 <button
                   key={v.cve_id}
@@ -417,9 +453,17 @@ export default function Ctiwatch(): JSX.Element {
                 <div className="mt-4 rounded-xl border border-line-1 bg-surface-200/60 dark:bg-surface-100/40 p-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="font-mono text-sm text-heading">{selectedVuln.cve_id}</div>
-                    <button onClick={() => setSelectedVuln(null)} className="text-xs text-muted hover:text-heading">
-                      close
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <PostAnalysisButton
+                        compact
+                        title={selectedVuln.cve_id ?? ''}
+                        description={selectedVuln.description ?? selectedVuln.title ?? ''}
+                        source="CTIWatch"
+                      />
+                      <button onClick={() => setSelectedVuln(null)} className="text-xs text-muted hover:text-heading">
+                        close
+                      </button>
+                    </div>
                   </div>
                   {detailLoading && (
                     <div className="text-xs text-muted font-mono">
@@ -453,6 +497,19 @@ export default function Ctiwatch(): JSX.Element {
               <div className="text-xs text-muted font-mono mb-2">
                 Showing {filteredVictims.length} of {data.victims.length} victims
               </div>
+              {filteredVictims.length > 0 && (
+                <AiSummaryCard
+                  surface="CTIWatch Victims"
+                  dayKey={data.syncedAt?.slice(0, 10)}
+                  requireAdmin={false}
+                  autoFetch={false}
+                  items={filteredVictims.slice(0, 20).map((v) => ({
+                    title: v.name ?? '',
+                    body: [v.group ?? '', v.sector ?? '', v.country ?? ''].filter(Boolean).join(' - '),
+                    source: 'CTIWatch',
+                  }))}
+                />
+              )}
               {filteredVictims.slice(0, 200).map((v) => (
                 <button
                   key={v.id ?? v.name}
@@ -479,9 +536,17 @@ export default function Ctiwatch(): JSX.Element {
                 <div className="mt-4 rounded-xl border border-line-1 bg-surface-200/60 dark:bg-surface-100/40 p-4 space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="font-mono text-sm text-heading">{selectedVictim.name}</div>
-                    <button onClick={() => setSelectedVictim(null)} className="text-xs text-muted hover:text-heading">
-                      close
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <PostAnalysisButton
+                        compact
+                        title={selectedVictim.name ?? ''}
+                        description={selectedVictim.description ?? ''}
+                        source={selectedVictim.group ?? 'CTIWatch'}
+                      />
+                      <button onClick={() => setSelectedVictim(null)} className="text-xs text-muted hover:text-heading">
+                        close
+                      </button>
+                    </div>
                   </div>
                   {detailLoading && (
                     <div className="text-xs text-muted font-mono">
@@ -508,6 +573,19 @@ export default function Ctiwatch(): JSX.Element {
               <div className="text-xs text-muted font-mono mb-2">
                 Showing {filteredActors.length} of {data.actors.length} actors
               </div>
+              {filteredActors.length > 0 && (
+                <AiSummaryCard
+                  surface="CTIWatch Actors"
+                  dayKey={data.syncedAt?.slice(0, 10)}
+                  requireAdmin={false}
+                  autoFetch={false}
+                  items={filteredActors.slice(0, 20).map((a) => ({
+                    title: a.name ?? '',
+                    body: a.description ?? '',
+                    source: a.source ?? 'CTIWatch',
+                  }))}
+                />
+              )}
               {filteredActors.slice(0, 200).map((a) => (
                 <div key={a.id ?? a.name} className="rounded-xl border border-line-1 bg-surface-100/50 p-3">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -521,6 +599,14 @@ export default function Ctiwatch(): JSX.Element {
                     {a.active && (
                       <span className="text-micro font-mono text-emerald-600 dark:text-emerald-400">ACTIVE</span>
                     )}
+                    <span className="ml-auto">
+                      <PostAnalysisButton
+                        compact
+                        title={a.name ?? ''}
+                        description={a.description ?? ''}
+                        source={a.source ?? 'CTIWatch'}
+                      />
+                    </span>
                   </div>
                   {a.aliases?.length > 0 && (
                     <div className="mt-1 text-micro text-muted font-mono">aka {a.aliases.join(', ')}</div>

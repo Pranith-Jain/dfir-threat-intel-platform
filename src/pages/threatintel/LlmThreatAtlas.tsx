@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Search, Shield, AlertTriangle, Info, BookOpen, Download, ChevronDown, ChevronUp } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const SOURCE_URL = 'https://mr-akuma.github.io/llm-threat-coverage-atlas.json';
 
@@ -266,6 +268,21 @@ export default function LlmThreatAtlas(): JSX.Element {
         {query.trim() || activeArch !== 'all' || activeTier !== 'all' ? ' (filtered)' : ''}
       </p>
 
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="LLM Threat Coverage Atlas"
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((item) => ({
+              title: `${item.id} - ${item.attack_vector}`,
+              body: item.threat_model_question,
+              source: 'LLM Threat Coverage Atlas',
+            }))}
+          />
+        </div>
+      )}
+
       {/* Vector cards */}
       <div className="grid gap-2">
         {filtered.map((item) => {
@@ -289,6 +306,12 @@ export default function LlmThreatAtlas(): JSX.Element {
                   <p className="text-xs text-muted mt-0.5 leading-relaxed">{item.threat_model_question}</p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
+                  <PostAnalysisButton
+                    compact
+                    title={`${item.id} - ${item.attack_vector}`}
+                    description={item.threat_model_question}
+                    source="LLM Threat Coverage Atlas"
+                  />
                   {item.architectures.slice(0, 3).map((arch) => (
                     <span
                       key={arch}

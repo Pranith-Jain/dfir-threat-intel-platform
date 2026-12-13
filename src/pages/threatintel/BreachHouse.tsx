@@ -6,6 +6,8 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { PageMeta } from '../../components/PageMeta';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { sanitizeUrl } from '../../lib/sanitize-url';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface Upstream {
   site: string;
@@ -137,6 +139,19 @@ function Overview({ data }: { data: Index }) {
           {ext(data.upstream.disclaimer, 'Disclaimer')}
         </div>
       </div>
+      {top.length > 0 && (
+        <AiSummaryCard
+          surface="BreachHouse Overview"
+          dayKey={data.generatedAt?.slice(0, 10)}
+          requireAdmin={false}
+          autoFetch={false}
+          items={top.slice(0, 20).map((c) => ({
+            title: `${c.code} ${c.name}`,
+            body: `${c.total.toLocaleString()} total · ${c.ransomware.toLocaleString()} ransomware · ${c.breaches.toLocaleString()} breaches`,
+            source: 'BreachHouse',
+          }))}
+        />
+      )}
       <div className="rounded-xl border border-line-1 bg-surface-100 p-4">
         <h3 className="text-sm font-semibold text-heading">Most-targeted countries (mirrored counts)</h3>
         <div className="mt-2 overflow-x-auto">
@@ -160,7 +175,17 @@ function Overview({ data }: { data: Index }) {
                   <td className="px-2 py-1.5 font-mono text-muted">{c.breaches.toLocaleString()}</td>
                   <td className="px-2 py-1.5 font-mono text-muted">{c.leads.toLocaleString()}</td>
                   <td className="px-2 py-1.5 font-mono font-semibold text-heading">{c.total.toLocaleString()}</td>
-                  <td className="px-2 py-1.5">{ext(c.url, 'Upstream')}</td>
+                  <td className="px-2 py-1.5">
+                    <span className="flex items-center gap-2">
+                      {ext(c.url, 'Upstream')}
+                      <PostAnalysisButton
+                        compact
+                        title={`${c.code} ${c.name}`}
+                        description={`${c.total.toLocaleString()} total · ${c.ransomware.toLocaleString()} ransomware · ${c.breaches.toLocaleString()} breaches`}
+                        source="BreachHouse"
+                      />
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -212,6 +237,18 @@ function LedgerTab({ kind }: { kind: 'victims' | 'breaches' | 'leads' | 'stealer
       {error && !data && <p className="text-mini text-rose-600 dark:text-rose-400">{error}</p>}
       {data && rows.length === 0 && <p className="text-mini text-muted">No rows match.</p>}
       {rows.length > 0 && (
+        <AiSummaryCard
+          surface={`BreachHouse ${kind}`}
+          requireAdmin={false}
+          autoFetch={false}
+          items={rows.slice(0, 20).map((r) => ({
+            title: r.target,
+            body: `${r.group ?? ''} · ${r.country ?? ''} · ${r.sector ?? ''} · ${r.leakStatus ?? ''}`,
+            source: 'BreachHouse',
+          }))}
+        />
+      )}
+      {rows.length > 0 && (
         <div className="overflow-x-auto rounded-lg border border-line-1">
           <table className="w-full text-mini">
             <thead className="bg-surface-200 text-muted">
@@ -242,7 +279,17 @@ function LedgerTab({ kind }: { kind: 'victims' | 'breaches' | 'leads' | 'stealer
                       '—'
                     )}
                   </td>
-                  <td className="px-3 py-2">{ext(r.url, 'Upstream')}</td>
+                  <td className="px-3 py-2">
+                    <span className="flex items-center gap-2">
+                      {ext(r.url, 'Upstream')}
+                      <PostAnalysisButton
+                        compact
+                        title={r.target}
+                        description={`${r.group ?? ''} · ${r.country ?? ''} · ${r.sector ?? ''} · ${r.leakStatus ?? ''}`}
+                        source="BreachHouse"
+                      />
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -264,6 +311,19 @@ function GroupsTab({ data }: { data: Index }) {
         <SearchBox value={q} onChange={setQ} placeholder="Filter groups…" />
         <span className="text-mini text-muted">{rows.length} groups</span>
       </div>
+      {rows.length > 0 && (
+        <AiSummaryCard
+          surface="BreachHouse Groups"
+          dayKey={data.generatedAt?.slice(0, 10)}
+          requireAdmin={false}
+          autoFetch={false}
+          items={rows.slice(0, 20).map((g) => ({
+            title: g.name,
+            body: `${g.targets.toLocaleString()} targets${g.recent ? ` · latest ${g.recent}` : ''}`,
+            source: 'BreachHouse',
+          }))}
+        />
+      )}
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map((g) => (
           <div key={g.slug} className="rounded-lg border border-line-1 bg-surface-100 p-3 text-mini">
@@ -273,6 +333,14 @@ function GroupsTab({ data }: { data: Index }) {
             </div>
             <div className="mt-1 font-mono text-muted">
               {g.targets.toLocaleString()} targets{g.recent ? ` · latest ${g.recent}` : ''}
+            </div>
+            <div className="mt-2 flex justify-end">
+              <PostAnalysisButton
+                compact
+                title={g.name}
+                description={`${g.targets.toLocaleString()} targets${g.recent ? ` · latest ${g.recent}` : ''}`}
+                source="BreachHouse"
+              />
             </div>
           </div>
         ))}
@@ -293,6 +361,19 @@ function CountriesTab({ data }: { data: Index }) {
         <SearchBox value={q} onChange={setQ} placeholder="Country or ISO code…" />
         <span className="text-mini text-muted">{rows.length} countries</span>
       </div>
+      {rows.length > 0 && (
+        <AiSummaryCard
+          surface="BreachHouse Countries"
+          dayKey={data.generatedAt?.slice(0, 10)}
+          requireAdmin={false}
+          autoFetch={false}
+          items={rows.slice(0, 20).map((c) => ({
+            title: `${c.code} ${c.name}`,
+            body: `${c.total.toLocaleString()} total · ${c.ransomware.toLocaleString()} ransomware · ${c.breaches.toLocaleString()} breaches`,
+            source: 'BreachHouse',
+          }))}
+        />
+      )}
       <div className="overflow-x-auto rounded-lg border border-line-1">
         <table className="w-full text-mini">
           <thead className="bg-surface-200 text-muted">
@@ -314,7 +395,17 @@ function CountriesTab({ data }: { data: Index }) {
                 <td className="px-3 py-2 font-mono text-muted">{c.breaches.toLocaleString()}</td>
                 <td className="px-3 py-2 font-mono text-muted">{c.leads.toLocaleString()}</td>
                 <td className="px-3 py-2 font-mono font-semibold text-heading">{c.total.toLocaleString()}</td>
-                <td className="px-3 py-2">{ext(c.url, 'Upstream')}</td>
+                <td className="px-3 py-2">
+                  <span className="flex items-center gap-2">
+                    {ext(c.url, 'Upstream')}
+                    <PostAnalysisButton
+                      compact
+                      title={`${c.code} ${c.name}`}
+                      description={`${c.total.toLocaleString()} total · ${c.ransomware.toLocaleString()} ransomware · ${c.breaches.toLocaleString()} breaches`}
+                      source="BreachHouse"
+                    />
+                  </span>
+                </td>
               </tr>
             ))}
           </tbody>

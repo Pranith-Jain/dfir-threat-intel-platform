@@ -16,6 +16,8 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import type { Node, Edge } from '@xyflow/react';
 import { GitBranch, Loader2, Download, Save, FolderOpen, Trash2, X, AlertTriangle } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { downloadUrl } from '../../lib/download';
 import { errMessage } from '../../lib/log';
 import {
@@ -204,6 +206,12 @@ function FlowVizInner(): JSX.Element {
               <span className="text-xs text-muted">
                 {f.nodes.length}n/{f.edges.length}e
               </span>
+              <PostAnalysisButton
+                compact
+                title={f.title}
+                description={`${f.nodes.length} nodes and ${f.edges.length} edges`}
+                source="FlowViz saved flow"
+              />
               <button
                 className="ml-auto text-rose-500"
                 onClick={() => {
@@ -215,6 +223,21 @@ function FlowVizInner(): JSX.Element {
               </button>
             </div>
           ))}
+        </div>
+      )}
+
+      {nodes.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="FlowViz attack flow"
+            requireAdmin={false}
+            autoFetch={false}
+            items={nodes.slice(0, 20).map((n) => ({
+              title: String((n.data as Record<string, unknown>)?.name ?? n.id),
+              body: String((n.data as Record<string, unknown>)?.description ?? ''),
+              source: 'FlowViz',
+            }))}
+          />
         </div>
       )}
 
@@ -273,6 +296,12 @@ function FlowVizInner(): JSX.Element {
               <span className="text-xs font-mono text-muted">
                 {String((selected.data as Record<string, unknown>)?.type ?? selected.type)}
               </span>
+              <PostAnalysisButton
+                compact
+                title={String((selected.data as Record<string, unknown>)?.name ?? selected.id)}
+                description={String((selected.data as Record<string, unknown>)?.description ?? '')}
+                source="FlowViz node"
+              />
               <button className="ml-auto" onClick={() => setSelected(null)}>
                 <X className="h-4 w-4" />
               </button>

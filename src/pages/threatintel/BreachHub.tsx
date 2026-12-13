@@ -3,6 +3,7 @@ import { Suspense, lazy, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { ShieldAlert } from 'lucide-react';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const BreachDisclosures = lazy(() => import('./BreachDisclosures'));
 const BreachForums = lazy(() => import('./BreachForums'));
@@ -31,6 +32,13 @@ export default function BreachHub(): JSX.Element {
       title="Breach Hub"
       description="Breach disclosures, forum tracking, and breach-watch monitoring."
     >
+      <div className="mb-4 flex justify-end">
+        <PostAnalysisButton
+          title="Breach Hub"
+          description="Breach disclosures, forum tracking, and breach-watch monitoring."
+          source="Breach Hub"
+        />
+      </div>
       <nav className="flex flex-wrap gap-1 border-b border-line-1 mb-6" aria-label="Breach Hub">
         {TABS.map((t) => (
           <button

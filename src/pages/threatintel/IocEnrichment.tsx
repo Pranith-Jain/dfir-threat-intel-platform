@@ -1,6 +1,8 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { CopyButton } from '../../components/ui/CopyButton';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 import { Search, Loader2, ExternalLink, ChevronDown, ChevronRight } from 'lucide-react';
 import { errMessage } from '../../lib/log';
@@ -255,36 +257,60 @@ export default function IocEnrichment(): JSX.Element {
       emptyMessage={`No results from ${source.label} for this query.`}
     >
       {!!data && !isEmptyResult && (
-        <div className="surface-card overflow-hidden">
-          <button
-            type="button"
-            onClick={() => setExpanded(!expanded)}
-            className="w-full flex items-center justify-between p-4 text-left hover:bg-surface-200 dark:hover:bg-input-200 transition-colors"
-          >
-            <span className="font-display font-semibold text-sm flex items-center gap-2">
-              {expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-              Response from {source.label}
-            </span>
-            <span className="text-mini font-mono text-muted">{JSON.stringify(data).length.toLocaleString()} bytes</span>
-          </button>
-          {expanded && (
-            <div className="p-4 pt-0 space-y-3">
-              <div className="flex justify-end">
-                <CopyButton value={JSON.stringify(data, null, 2)} label="Copy full JSON" />
+        <>
+          <div className="mb-4">
+            <AiSummaryCard
+              surface={`IOC Enrichment (${source.label})`}
+              requireAdmin={false}
+              autoFetch={false}
+              items={Object.entries(data as Record<string, unknown>)
+                .slice(0, 20)
+                .map(([key, value]) => ({
+                  title: key,
+                  body: formatEnrichValue(value),
+                  source: source.label,
+                }))}
+            />
+          </div>
+          <div className="surface-card overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setExpanded(!expanded)}
+              className="w-full flex items-center justify-between p-4 text-left hover:bg-surface-200 dark:hover:bg-input-200 transition-colors"
+            >
+              <span className="font-display font-semibold text-sm flex items-center gap-2">
+                {expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                Response from {source.label}
+              </span>
+              <span className="text-mini font-mono text-muted">
+                {JSON.stringify(data).length.toLocaleString()} bytes
+              </span>
+            </button>
+            {expanded && (
+              <div className="p-4 pt-0 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <PostAnalysisButton
+                    compact
+                    title={query.trim() || `${source.label} result`}
+                    description={JSON.stringify(data).slice(0, 1500)}
+                    source={source.label}
+                  />
+                  <CopyButton value={JSON.stringify(data, null, 2)} label="Copy full JSON" />
+                </div>
+                <dl className="divide-y divide-line-1">
+                  {Object.entries(data as Record<string, unknown>).map(([key, value]) => (
+                    <div key={key} className="flex flex-col gap-0.5 py-2 sm:flex-row sm:gap-3">
+                      <dt className="font-mono text-mini uppercase tracking-wider text-muted sm:w-44 shrink-0 break-all">
+                        {key}
+                      </dt>
+                      <dd className="font-mono text-meta text-heading break-all min-w-0">{formatEnrichValue(value)}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-              <dl className="divide-y divide-line-1">
-                {Object.entries(data as Record<string, unknown>).map(([key, value]) => (
-                  <div key={key} className="flex flex-col gap-0.5 py-2 sm:flex-row sm:gap-3">
-                    <dt className="font-mono text-mini uppercase tracking-wider text-muted sm:w-44 shrink-0 break-all">
-                      {key}
-                    </dt>
-                    <dd className="font-mono text-meta text-heading break-all min-w-0">{formatEnrichValue(value)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        </>
       )}
     </DataPageLayout>
   );

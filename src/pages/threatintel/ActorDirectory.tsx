@@ -2,6 +2,7 @@ import { Suspense, lazy, useState } from 'react';
 import { TabLoader } from '../../components/ui/TabLoader';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { Users } from 'lucide-react';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const Actors = lazy(() => import('../dfir/Actors'));
 const ActorKb = lazy(() => import('./ActorKb'));
@@ -25,6 +26,13 @@ export default function ActorDirectory(): JSX.Element {
       title="Threat Actor Directory"
       description="Unified threat actor browser - platform database, MITRE ATT&CK intrusion sets, and MISP Galaxy clusters. Search across all sources."
     >
+      <div className="mb-4 flex justify-end">
+        <PostAnalysisButton
+          title="Threat Actor Directory"
+          description="Unified threat actor browser - platform database, MITRE ATT&CK intrusion sets, and MISP Galaxy clusters. Search across all sources."
+          source="Threat Actor Directory"
+        />
+      </div>
       <nav className="flex flex-wrap gap-1 border-b border-line-1 mb-6" aria-label="Actor sources">
         {TABS.map((t) => (
           <button

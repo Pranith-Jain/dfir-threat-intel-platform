@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { ChevronDown, ChevronRight, Search, ExternalLink, UserCheck } from 'lucide-react';
 
 interface Technique {
@@ -285,6 +287,22 @@ export default function InsiderThreatMatrix(): JSX.Element {
         </>
       }
     >
+      <div className="mb-6">
+        <AiSummaryCard
+          surface="Insider Threat Matrix"
+          requireAdmin={false}
+          autoFetch={false}
+          items={filtered
+            .flatMap((cat) => cat.techniques.map((t) => ({ cat, t })))
+            .slice(0, 20)
+            .map(({ cat, t }) => ({
+              title: `${t.id} ${t.name}`,
+              body: `${cat.name}: ${cat.description}`,
+              source: 'Insider Threat Matrix',
+            }))}
+        />
+      </div>
+
       <div className="grid gap-6">
         {filtered.map((cat) => {
           const open = expanded.has(cat.id);
@@ -311,18 +329,25 @@ export default function InsiderThreatMatrix(): JSX.Element {
                   <p className="text-xs text-muted mb-3 font-mono">{cat.description}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {cat.techniques.map((t) => (
-                      <a
-                        key={t.id}
-                        href={`https://insiderthreatmatrix.org${t.url}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1.5 rounded-full border border-line-1 bg-surface-200 text-body hover:border-rose-500/40 hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
-                        title={`View on Insider Threat Matrix - ${t.name}`}
-                      >
-                        <span className="text-micro text-muted">{t.id}</span>
-                        {t.name}
-                        <ExternalLink size={10} className="text-muted" />
-                      </a>
+                      <span key={t.id} className="inline-flex items-center gap-1">
+                        <a
+                          href={`https://insiderthreatmatrix.org${t.url}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1.5 rounded-full border border-line-1 bg-surface-200 text-body hover:border-rose-500/40 hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
+                          title={`View on Insider Threat Matrix - ${t.name}`}
+                        >
+                          <span className="text-micro text-muted">{t.id}</span>
+                          {t.name}
+                          <ExternalLink size={10} className="text-muted" />
+                        </a>
+                        <PostAnalysisButton
+                          compact
+                          title={`${t.id} ${t.name}`}
+                          description={`${cat.name}: ${cat.description}`}
+                          source="Insider Threat Matrix"
+                        />
+                      </span>
                     ))}
                   </div>
                 </div>

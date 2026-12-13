@@ -3,6 +3,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { Users } from 'lucide-react';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const ActorDirectory = lazy(() => import('./ActorDirectory'));
 const ActorTimeline = lazy(() => import('./ActorTimeline'));
@@ -50,6 +51,13 @@ export default function ActorHub(): JSX.Element {
       title="Actor Hub"
       description="Threat actor intelligence - RDIntel actor roster, directory, timelines, DNA, usernames, profiles, and relationship graphs."
     >
+      <div className="mb-4 flex justify-end">
+        <PostAnalysisButton
+          title="Actor Hub"
+          description="Threat actor intelligence - RDIntel actor roster, directory, timelines, DNA, usernames, profiles, and relationship graphs."
+          source="Actor Hub"
+        />
+      </div>
       <nav className="flex flex-wrap gap-1 border-b border-line-1 mb-6" aria-label="Actor Hub">
         {TABS.map((t) => (
           <button

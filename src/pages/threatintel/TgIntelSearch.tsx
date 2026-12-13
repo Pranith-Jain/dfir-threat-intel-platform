@@ -9,6 +9,8 @@ import { logCatch } from '../../lib/log';
 import { turnstileHeaders } from '../../lib/turnstile';
 import { useEffect, useState, useCallback, useRef, type FormEvent } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import {
   Search,
   Trash2,
@@ -598,6 +600,18 @@ function TgIntelSearch() {
       {/* Results */}
       {!loading && results.length > 0 && (
         <>
+          <div className="mb-4">
+            <AiSummaryCard
+              surface="Telegram Intelligence Search"
+              requireAdmin={false}
+              autoFetch={false}
+              items={results.slice(0, 20).map((entry) => ({
+                title: `@${entry.channel_handle} ${entry.leak_type}`,
+                body: entry.message_text || '',
+                source: 'Telegram intelligence search',
+              }))}
+            />
+          </div>
           <div className="flex items-center justify-between mb-2">
             <span className="text-micro font-mono text-muted">{total.toLocaleString()} results</span>
             <div className="flex items-center gap-1.5">
@@ -686,6 +700,14 @@ function TgIntelSearch() {
                       )}
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
+                      <span onClick={(e) => e.stopPropagation()}>
+                        <PostAnalysisButton
+                          compact
+                          title={`@${entry.channel_handle} ${entry.leak_type}`}
+                          description={entry.message_text || ''}
+                          source="Telegram intelligence search"
+                        />
+                      </span>
                       {iocs.length > 0 && (
                         <span className="text-micro font-mono px-1 py-0.5 rounded bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400">
                           {iocs.length} IOC

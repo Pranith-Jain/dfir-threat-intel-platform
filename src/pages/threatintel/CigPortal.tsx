@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, ChevronRight, FileClock, GitFork, History, Skull } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { errMessage } from '../../lib/log';
 
 /**
@@ -216,6 +218,26 @@ export default function CigPortal(): JSX.Element {
 
         <div className="text-xs font-mono text-muted">{filtered.length} groups</div>
 
+        {filtered.length > 0 && (
+          <AiSummaryCard
+            surface="CIG Ransomware Groups"
+            dayKey={data?.generated_at?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((g) => ({
+              title: g.name,
+              body: [
+                g.firstappearyear ?? '',
+                `${g.relationship_count} relationships`,
+                g.rebrands.length > 0 ? `rebrands: ${g.rebrands.join(', ')}` : '',
+              ]
+                .filter(Boolean)
+                .join(' - '),
+              source: 'MBSD CIG',
+            }))}
+          />
+        )}
+
         {/* Group browser */}
         <div className="space-y-1.5">
           {filtered.map((g) => {
@@ -277,6 +299,23 @@ export default function CigPortal(): JSX.Element {
 
                 {isOpen && (
                   <div className="px-4 pb-4 pt-1 border-t border-line-1 space-y-3">
+                    <div className="flex justify-end">
+                      <PostAnalysisButton
+                        compact
+                        title={g.name}
+                        description={
+                          profile?.profile?.en ||
+                          [
+                            g.firstappearyear ?? '',
+                            `${g.relationship_count} relationships`,
+                            g.rebrands.length > 0 ? `rebrands: ${g.rebrands.join(', ')}` : '',
+                          ]
+                            .filter(Boolean)
+                            .join(' - ')
+                        }
+                        source="MBSD CIG"
+                      />
+                    </div>
                     {!profiles && <p className="text-xs font-mono text-muted">Loading bilingual profile corpus...</p>}
                     {profile && (
                       <>

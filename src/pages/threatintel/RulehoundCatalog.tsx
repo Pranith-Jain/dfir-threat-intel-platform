@@ -3,6 +3,8 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { Modal } from '../../components/ui/Modal';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { ExternalLink, Radar, Search, ShieldCheck } from 'lucide-react';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * Rulehound — searchable catalog of ~12k MITRE ATT&CK detection rules mirrored
@@ -265,6 +267,22 @@ export default function RulehoundCatalog(): JSX.Element {
             </div>
           </div>
 
+          {pageItems.length > 0 && (
+            <div className="mb-3">
+              <AiSummaryCard
+                surface="Rulehound Detection Catalog"
+                dayKey={data?.syncedAt ? data.syncedAt.slice(0, 10) : undefined}
+                requireAdmin={false}
+                autoFetch={false}
+                items={pageItems.slice(0, 20).map((r) => ({
+                  title: r.title || r.id,
+                  body: `${r.source} rule, ${r.severity} severity, ${r.platform}. Techniques: ${r.techniqueIds.join(', ')}.`,
+                  source: r.source,
+                }))}
+              />
+            </div>
+          )}
+
           <div className="grid gap-2">
             {pageItems.map((r) => (
               <div key={r.id} className="surface-card p-3">
@@ -281,17 +299,25 @@ export default function RulehoundCatalog(): JSX.Element {
                     {r.severity}
                   </span>
                   <span className="text-[11px] text-muted px-2 py-0.5 rounded border border-line-1">{r.source}</span>
-                  {r.url && (
-                    <a
-                      href={r.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="ml-auto text-muted hover:text-brand-500"
-                      title="Open upstream rule"
-                    >
-                      <ExternalLink size={13} />
-                    </a>
-                  )}
+                  <span className="ml-auto flex items-center gap-2">
+                    <PostAnalysisButton
+                      compact
+                      title={r.title || r.id}
+                      description={`${r.source} detection rule (${r.id}), ${r.severity} severity on ${r.platform || 'unknown platform'}. MITRE techniques: ${r.techniqueIds.join(', ')}.`}
+                      source={r.source}
+                    />
+                    {r.url && (
+                      <a
+                        href={r.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-muted hover:text-brand-500"
+                        title="Open upstream rule"
+                      >
+                        <ExternalLink size={13} />
+                      </a>
+                    )}
+                  </span>
                 </div>
                 <div className="flex flex-wrap gap-1 mt-2">
                   {r.techniqueIds.slice(0, 8).map((id, i) => (

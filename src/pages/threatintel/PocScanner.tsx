@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Code2, ExternalLink, Search, Star, GitFork, Clock } from 'lucide-react';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface PocRepo {
   id: number;
@@ -76,6 +78,20 @@ export default function PocScanner({ bare }: PocScannerProps): JSX.Element {
             <span className="text-xs text-muted">({data.total_count} total on GitHub)</span>
           </div>
 
+          {data.repos.length > 0 && (
+            <AiSummaryCard
+              surface="CVE PoC Scanner"
+              dayKey={data.fetched_at?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={data.repos.slice(0, 20).map((repo) => ({
+                title: repo.full_name,
+                body: repo.description ?? '',
+                source: 'GitHub PoC',
+              }))}
+            />
+          )}
+
           {data.repos.length === 0 ? (
             <div className="rounded-xl border border-dashed border-line-2 p-8 text-center text-sm text-muted">
               No PoC repositories found for {data.cve_id}
@@ -108,6 +124,12 @@ export default function PocScanner({ bare }: PocScannerProps): JSX.Element {
                       {repo.description && <p className="text-xs text-muted mt-1 line-clamp-2">{repo.description}</p>}
                     </div>
                     <div className="flex items-center gap-3 text-xs text-muted flex-shrink-0">
+                      <PostAnalysisButton
+                        compact
+                        title={repo.full_name}
+                        description={`${data.cve_id} public PoC repository. ${repo.description ?? ''}`}
+                        source="GitHub PoC"
+                      />
                       <span className="flex items-center gap-1">
                         <Star className="h-3.5 w-3.5" />
                         {repo.stars}

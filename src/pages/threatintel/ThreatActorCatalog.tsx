@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { ChevronDown, ChevronUp, Search, Skull } from 'lucide-react';
 import {
   THREAT_ACTORS,
@@ -100,6 +102,21 @@ export default function ThreatActorCatalog(): JSX.Element {
         ))}
       </div>
 
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Threat Actor Catalog"
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((a) => ({
+              title: a.name,
+              body: a.description,
+              source: 'Threat actor catalog',
+            }))}
+          />
+        </div>
+      )}
+
       <div className="space-y-3">
         {filtered.map((actor) => (
           <ActorCard key={actor.id} actor={actor} expanded={expanded.has(actor.id)} onToggle={() => toggle(actor.id)} />
@@ -150,6 +167,15 @@ function ActorCard({
       {expanded && (
         <div className="px-4 pb-4 border-t border-line-1">
           <p className="text-sm text-muted leading-relaxed mt-3 mb-3">{actor.description}</p>
+
+          <div className="mb-3 flex">
+            <PostAnalysisButton
+              compact
+              title={actor.name}
+              description={actor.description}
+              source="Threat actor catalog"
+            />
+          </div>
 
           {actor.aliases.length > 0 && (
             <Section title="Aliases">

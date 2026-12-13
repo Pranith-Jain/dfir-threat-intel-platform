@@ -2,6 +2,8 @@ import { logCatch } from '../../lib/log';
 import { useEffect, useMemo, useRef, useState, useCallback, FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import {
   Shield,
   Users,
@@ -417,6 +419,28 @@ export default function TelegramLinkedActors(): JSX.Element {
           </p>
         )}
 
+        {visiblePivots.length > 0 && (
+          <div className="mb-3">
+            <AiSummaryCard
+              surface="Telegram Linked Actors"
+              dayKey={searchData?.generated_at?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={visiblePivots.slice(0, 20).map((p) => ({
+                title: `@${p.handle}`,
+                body: [
+                  ...p.catalogActors.map((a) => a.name),
+                  ...p.searchActors.map((a) => a.name),
+                  p.leakCount30d > 0 ? `${p.leakCount30d} leak entries (30d)` : '',
+                ]
+                  .filter(Boolean)
+                  .join(' · '),
+                source: 'Telegram linked actors',
+              }))}
+            />
+          </div>
+        )}
+
         <ul className="space-y-3">
           {visiblePivots.map((p) => (
             <PivotCard key={p.handle} pivot={p} onClearFilter={() => setActiveHandle(null)} />
@@ -510,6 +534,18 @@ function PivotCard({ pivot, onClearFilter }: { pivot: HandlePivot; onClearFilter
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
+          <PostAnalysisButton
+            compact
+            title={`@${pivot.handle}`}
+            description={[
+              ...pivot.catalogActors.map((a) => a.name),
+              ...pivot.searchActors.map((a) => a.name),
+              pivot.leakCount30d > 0 ? `${pivot.leakCount30d} leak entries (30d)` : '',
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+            source="Telegram linked actors"
+          />
           <a
             href={sanitizeUrl(`https://telegram.me/s/${pivot.handle}`)}
             target="_blank"

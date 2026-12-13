@@ -46,6 +46,8 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
 
 // ---------------------------------------------------------------------------
@@ -745,6 +747,19 @@ export default function UnifiedKillChain(): JSX.Element {
           </p>
         </header>
 
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Unified Kill Chain Phases"
+            requireAdmin={false}
+            autoFetch={false}
+            items={PHASES.slice(0, 20).map((p) => ({
+              title: `${p.number}. ${p.name}`,
+              body: p.description,
+              source: 'Unified Kill Chain',
+            }))}
+          />
+        </div>
+
         {cycles.map((cycle) => (
           <div key={cycle} className="mb-6">
             <div className="mb-2">
@@ -846,8 +861,8 @@ export default function UnifiedKillChain(): JSX.Element {
                         <dd className="text-heading">{p.attackMapping}</dd>
                       </div>
                     </dl>
-                    {p.platformTool && (
-                      <div className="mt-4">
+                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                      {p.platformTool && (
                         <Link
                           to={p.platformTool.to}
                           className="inline-flex items-center gap-1.5 rounded border border-rose-300 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-950/40 px-3 py-1.5 text-xs font-mono text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-950/60"
@@ -855,8 +870,14 @@ export default function UnifiedKillChain(): JSX.Element {
                           <Wrench className="h-3.5 w-3.5" /> Use platform tool: {p.platformTool.label}
                           <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
-                      </div>
-                    )}
+                      )}
+                      <PostAnalysisButton
+                        compact
+                        title={`${p.number}. ${p.name}`}
+                        description={p.description}
+                        source="Unified Kill Chain"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>

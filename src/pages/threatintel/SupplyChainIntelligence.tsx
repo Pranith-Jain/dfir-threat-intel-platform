@@ -1,6 +1,8 @@
 import { logCatch } from '../../lib/log';
 import { useEffect, useMemo, useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import {
   AlertOctagon,
   Bug,
@@ -276,6 +278,16 @@ export default function SupplyChainIntelligence(): JSX.Element {
                   {verdict.ref} · confidence: {verdict.confidence}
                 </div>
               </div>
+              <PostAnalysisButton
+                compact
+                title={verdict.ref}
+                description={[
+                  verdict.verdict,
+                  `confidence ${verdict.confidence}`,
+                  ...verdict.advisories.map((a) => a.summary),
+                ].join(' · ')}
+                source="OpenSSF malicious packages"
+              />
               {verdict.registry_url && (
                 <a
                   href={verdict.registry_url}
@@ -358,6 +370,22 @@ export default function SupplyChainIntelligence(): JSX.Element {
           />
         </div>
 
+        {filteredOssf.length > 0 && (
+          <div className="mb-4">
+            <AiSummaryCard
+              surface="OSSF Malicious Packages"
+              dayKey={ossfData?.generated_at?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={filteredOssf.slice(0, 20).map((p) => ({
+                title: p.name,
+                body: p.ecosystem,
+                source: 'OpenSSF malicious-packages',
+              }))}
+            />
+          </div>
+        )}
+
         {ossfLoading ? (
           <div className="flex items-center justify-center py-12 text-muted font-mono text-sm">
             <Loader2 className="w-4 h-4 animate-spin mr-2" /> Loading {ossfEco} packages…
@@ -372,16 +400,26 @@ export default function SupplyChainIntelligence(): JSX.Element {
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
             {filteredOssf.slice(0, 100).map((p) => (
-              <a
+              <div
                 key={p.name}
-                href={p.ossf_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-2 rounded-xl border border-line-1 bg-surface-200/30 text-xs font-mono text-body hover:border-rose-500/50 hover:bg-rose-50 dark:hover:bg-rose-900/10 transition truncate"
-                title={p.name}
+                className="flex items-center gap-1 px-3 py-2 rounded-xl border border-line-1 bg-surface-200/30 hover:border-rose-500/50 hover:bg-rose-50 dark:hover:bg-rose-900/10 transition"
               >
-                {p.name}
-              </a>
+                <a
+                  href={p.ossf_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 min-w-0 truncate text-xs font-mono text-body hover:underline"
+                  title={p.name}
+                >
+                  {p.name}
+                </a>
+                <PostAnalysisButton
+                  compact
+                  title={p.name}
+                  description={p.ecosystem}
+                  source="OpenSSF malicious packages"
+                />
+              </div>
             ))}
             {filteredOssf.length > 100 && (
               <div className="col-span-full text-center py-2 text-xs text-muted font-mono">

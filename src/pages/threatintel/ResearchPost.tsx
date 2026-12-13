@@ -5,6 +5,8 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { findResearchPost, publishedResearch } from '../../data/threatintel/research';
 import { IntelCard } from '../../components/intel/IntelCard';
 import { extractTableOfContents, addHeadingIds } from '../../lib/content-utils';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 type TocItem = { id: string; text: string; level: number };
 
@@ -130,6 +132,8 @@ export default function ResearchPost(): JSX.Element {
             </time>
             <span aria-hidden="true">·</span>
             <span>{post.readingTime} read</span>
+            <span aria-hidden="true">·</span>
+            <PostAnalysisButton title={post.title} description={post.excerpt || post.kicker || ''} source="Research" />
           </div>
           {post.tags.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mt-4">
@@ -247,6 +251,19 @@ export default function ResearchPost(): JSX.Element {
         {others.length > 0 && (
           <div>
             <div className="text-mini font-mono uppercase tracking-[0.18em] text-muted mb-3">Other research</div>
+            <div className="mb-3">
+              <AiSummaryCard
+                surface="Research Posts"
+                dayKey={post.publishedAt ? post.publishedAt.slice(0, 10) : undefined}
+                requireAdmin={false}
+                autoFetch={false}
+                items={others.slice(0, 20).map((r) => ({
+                  title: r.title,
+                  body: r.kicker ?? '',
+                  source: 'Research',
+                }))}
+              />
+            </div>
             <ul className="grid gap-2 sm:grid-cols-2">
               {others.slice(0, 4).map((r) => (
                 <li key={r.slug}>

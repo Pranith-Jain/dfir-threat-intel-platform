@@ -3,6 +3,8 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { ExternalLink, RefreshCw, Bot, Shield, BrainCircuit, FileText, Activity, AlertTriangle } from 'lucide-react';
 import { relativeAgo } from '../../lib/relativeTime';
 import { errMessage } from '../../lib/log';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * AI / LLM Threat Intelligence.
@@ -284,6 +286,21 @@ export default function AiLlmIntel() {
           {/* ── Campaigns / actors ────────────────────────────────────── */}
           <section>
             <h2 className="mb-3 text-sm font-semibold tracking-wide text-heading uppercase">Campaigns &amp; actors</h2>
+            {data.actors.length > 0 && (
+              <div className="mb-4">
+                <AiSummaryCard
+                  surface="AI / LLM Threat Intelligence"
+                  dayKey={data.generated_at?.slice(0, 10)}
+                  requireAdmin={false}
+                  autoFetch={false}
+                  items={data.actors.slice(0, 20).map((a) => ({
+                    title: a.names[0] || a.id,
+                    body: a.description ?? (a.ttps ?? []).join(', '),
+                    source: 'llm-threatintel.com',
+                  }))}
+                />
+              </div>
+            )}
             {data.actors.length === 0 ? (
               <p className="text-sm text-muted">No tracked campaigns in this refresh.</p>
             ) : (
@@ -300,6 +317,12 @@ export default function AiLlmIntel() {
                           </span>
                         )}
                         <span className="font-mono text-[10px] text-muted">{a.type}</span>
+                        <PostAnalysisButton
+                          compact
+                          title={a.names[0] || a.id}
+                          description={a.description ?? (a.ttps ?? []).join(', ')}
+                          source="llm-threatintel.com"
+                        />
                         {a.first_seen && (
                           <span className="ml-auto font-mono text-[10px] text-muted">first seen {a.first_seen}</span>
                         )}
@@ -361,6 +384,12 @@ export default function AiLlmIntel() {
                           <ExternalLink size={12} className="shrink-0 text-muted" />
                         </a>
                       </h3>
+                      <PostAnalysisButton
+                        compact
+                        title={p.title}
+                        description={p.excerpt ?? ''}
+                        source="llm-threatintel.com"
+                      />
                       <span className="ml-auto font-mono text-[10px] text-muted">{p.date}</span>
                     </div>
                     {p.excerpt && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{p.excerpt}</p>}

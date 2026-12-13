@@ -2,6 +2,8 @@ import { useApiData } from '../../hooks/useApiData';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { StatCards } from '../../components/ui/StatCards';
 import { TrendingUp, Shield, Target, TrendingDown, Minus } from 'lucide-react';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface ThreatForecast {
   threat_type: string;
@@ -99,6 +101,29 @@ export default function PredictiveIntel(): JSX.Element {
         ]}
       />
 
+      {(forecasts.length > 0 || sectorRisks.length > 0) && (
+        <div className="mt-6">
+          <AiSummaryCard
+            surface="Predictive Intelligence"
+            dayKey={data?.generated_at ? data.generated_at.slice(0, 10) : undefined}
+            requireAdmin={false}
+            autoFetch={false}
+            items={[
+              ...forecasts.map((f) => ({
+                title: f.threat_type.replace(/_/g, ' '),
+                body: `${f.probability}% probability over ${f.timeframe} (${f.confidence} confidence). ${f.basis.join('; ')}`,
+                source: 'Predictive Intelligence',
+              })),
+              ...sectorRisks.map((s) => ({
+                title: s.sector,
+                body: `Risk ${s.current_risk}, trend ${s.trend}. ${s.rationale}`,
+                source: 'Predictive Intelligence',
+              })),
+            ].slice(0, 20)}
+          />
+        </div>
+      )}
+
       {/* Sector Risks */}
       {sectorRisks.length > 0 && (
         <div className="mt-8">
@@ -114,7 +139,15 @@ export default function PredictiveIntel(): JSX.Element {
                       {s.trend}
                     </span>
                   </div>
-                  <span className="text-lg font-display font-bold text-heading">{s.current_risk}</span>
+                  <span className="flex items-center gap-2">
+                    <PostAnalysisButton
+                      compact
+                      title={s.sector}
+                      description={`${s.rationale} Top threats: ${s.top_threats.join(', ')}.`}
+                      source="Predictive Intelligence"
+                    />
+                    <span className="text-lg font-display font-bold text-heading">{s.current_risk}</span>
+                  </span>
                 </div>
                 <div className="w-full bg-track rounded-full h-2 mb-3">
                   <div
@@ -153,11 +186,17 @@ export default function PredictiveIntel(): JSX.Element {
                       </span>
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="flex flex-col items-end gap-1">
                     <div className="text-2xl font-display font-bold text-rose-600 dark:text-rose-400">
                       {f.probability}%
                     </div>
                     <div className="text-micro font-mono text-muted">probability</div>
+                    <PostAnalysisButton
+                      compact
+                      title={f.threat_type.replace(/_/g, ' ')}
+                      description={`${f.probability}% probability over ${f.timeframe} (${f.confidence} confidence). Basis: ${f.basis.join('; ')}. Indicators to watch: ${f.indicators_to_watch.join(', ')}.`}
+                      source="Predictive Intelligence"
+                    />
                   </div>
                 </div>
                 <div className="w-full bg-track rounded-full h-2 mb-3">

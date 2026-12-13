@@ -5,6 +5,7 @@ import { useDataFetch } from '../../hooks/useDataFetch';
 import { api } from '../../lib/api-client';
 import { ExternalLink, Filter, Github, Loader2, Search, ShieldCheck, Terminal, Users } from 'lucide-react';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * Offsec Harness Index — open-source offensive-AI agent harnesses tracked on
@@ -302,43 +303,49 @@ export default function OffsecHarnesses(): JSX.Element {
           <p className="text-xs text-muted mb-3">Showing {rows.length} harnesses</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {rows.map((h) => (
-              <button
-                key={h.slug}
-                onClick={() => void open(h.slug)}
-                className="surface-card w-full text-left p-3 hover:border-brand-400 transition-colors"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold text-heading">{h.name}</span>
-                  {h.tier && badge(h.tier, TIER_STYLES[h.tier])}
-                  {h.breach === 'Yes' &&
-                    badge(
-                      'breach',
-                      'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800'
-                    )}
-                  {h.stars != null && (
-                    <span className="text-xs text-muted ml-auto inline-flex items-center gap-1">
-                      <Github size={11} /> {h.stars.toLocaleString()}
-                    </span>
-                  )}
+              <div key={h.slug} className="surface-card p-3 hover:border-brand-400 transition-colors">
+                <div className="flex items-start gap-2">
+                  <button onClick={() => void open(h.slug)} className="flex-1 min-w-0 text-left">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold text-heading">{h.name}</span>
+                      {h.tier && badge(h.tier, TIER_STYLES[h.tier])}
+                      {h.breach === 'Yes' &&
+                        badge(
+                          'breach',
+                          'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800'
+                        )}
+                      {h.stars != null && (
+                        <span className="text-xs text-muted ml-auto inline-flex items-center gap-1">
+                          <Github size={11} /> {h.stars.toLocaleString()}
+                        </span>
+                      )}
+                    </div>
+                    {h.description && <p className="text-sm text-muted mt-1.5 line-clamp-2">{h.description}</p>}
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {h.useTags.map((t) => (
+                        <span key={t} className="text-[10px] px-1.5 py-0.5 rounded bg-surface-100 text-muted">
+                          {TAG_LABELS[t] ?? t}
+                        </span>
+                      ))}
+                      {h.actors.slice(0, 2).map((a) => (
+                        <span
+                          key={a.name}
+                          className="text-[10px] px-1.5 py-0.5 rounded bg-surface-100 text-muted inline-flex items-center gap-1"
+                        >
+                          <Users size={9} /> {a.name}
+                        </span>
+                      ))}
+                      {h.keyFigure && <span className="text-[10px] text-brand-500">{h.keyFigure}</span>}
+                    </div>
+                  </button>
+                  <PostAnalysisButton
+                    compact
+                    title={h.name}
+                    description={h.description ?? ''}
+                    source="Offsec Harness Index"
+                  />
                 </div>
-                {h.description && <p className="text-sm text-muted mt-1.5 line-clamp-2">{h.description}</p>}
-                <div className="flex flex-wrap gap-1.5 mt-2">
-                  {h.useTags.map((t) => (
-                    <span key={t} className="text-[10px] px-1.5 py-0.5 rounded bg-surface-100 text-muted">
-                      {TAG_LABELS[t] ?? t}
-                    </span>
-                  ))}
-                  {h.actors.slice(0, 2).map((a) => (
-                    <span
-                      key={a.name}
-                      className="text-[10px] px-1.5 py-0.5 rounded bg-surface-100 text-muted inline-flex items-center gap-1"
-                    >
-                      <Users size={9} /> {a.name}
-                    </span>
-                  ))}
-                  {h.keyFigure && <span className="text-[10px] text-brand-500">{h.keyFigure}</span>}
-                </div>
-              </button>
+              </div>
             ))}
           </div>
         </>
@@ -352,14 +359,22 @@ export default function OffsecHarnesses(): JSX.Element {
           </p>
           {(sourcesData?.sources ?? []).map((s) => (
             <div key={s.id} className="surface-card p-3">
-              <a
-                href={s.url}
-                target="_blank"
-                rel="noreferrer"
-                className="text-sm font-medium text-brand-500 hover:underline inline-flex items-center gap-1"
-              >
-                {s.title} <ExternalLink size={12} />
-              </a>
+              <div className="flex items-start gap-2">
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm font-medium text-brand-500 hover:underline inline-flex items-center gap-1 flex-1 min-w-0"
+                >
+                  {s.title} <ExternalLink size={12} />
+                </a>
+                <PostAnalysisButton
+                  compact
+                  title={s.title}
+                  description={`${s.publisher} · ${s.kind} · ${s.date}`}
+                  source="Offsec Harness Index"
+                />
+              </div>
               <div className="flex flex-wrap gap-2 mt-1 text-xs text-muted">
                 <span>{s.publisher}</span>
                 <span>· {s.kind}</span>
@@ -430,6 +445,14 @@ export default function OffsecHarnesses(): JSX.Element {
               {body.kind && badge(body.kind)}
               {body.stars != null && <span className="text-xs text-muted">{body.stars.toLocaleString()} stars</span>}
               {body.license && <span className="text-xs text-muted">{body.license}</span>}
+              <span className="ml-auto">
+                <PostAnalysisButton
+                  compact
+                  title={body.name}
+                  description={body.description ?? body.whatItDid ?? ''}
+                  source="Offsec Harness Index"
+                />
+              </span>
             </div>
             {body.description && <p className="text-sm text-muted">{body.description}</p>}
             {body.whatItDid && (

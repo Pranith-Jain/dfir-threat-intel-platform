@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, Bug, GitBranch } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { errMessage } from '../../lib/log';
 
 interface K8sCve {
@@ -143,6 +145,21 @@ export default function K8sCve({ bare = false }: { bare?: boolean } = {}): JSX.E
     <>
       <p className="text-base leading-relaxed text-muted max-w-3xl mb-6">{description}</p>
       {headerExtra}
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Kubernetes CVE Feed"
+            dayKey={data?.generated_at?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((cve) => ({
+              title: cve.title,
+              body: cve.summary || '',
+              source: 'Kubernetes CVE feed',
+            }))}
+          />
+        </div>
+      )}
       <div className="grid gap-3 lg:grid-cols-2">
         {filtered.slice(0, 600).map((cve) => {
           const recordHref = safeHref(cve.url);
@@ -164,15 +181,23 @@ export default function K8sCve({ bare = false }: { bare?: boolean } = {}): JSX.E
                     cve.title
                   )}
                 </h3>
-                {cve.status && (
-                  <span
-                    className={`shrink-0 text-micro font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border ${
-                      STATUS_TONE[cve.status.toLowerCase()] ?? 'border-slate-400/50 text-slate-500'
-                    }`}
-                  >
-                    {cve.status}
-                  </span>
-                )}
+                <div className="flex shrink-0 items-center gap-2">
+                  <PostAnalysisButton
+                    compact
+                    title={cve.title}
+                    description={cve.summary || ''}
+                    source="Kubernetes CVE feed"
+                  />
+                  {cve.status && (
+                    <span
+                      className={`shrink-0 text-micro font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border ${
+                        STATUS_TONE[cve.status.toLowerCase()] ?? 'border-slate-400/50 text-slate-500'
+                      }`}
+                    >
+                      {cve.status}
+                    </span>
+                  )}
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 mt-1.5">

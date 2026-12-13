@@ -13,6 +13,8 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const PulseMap = lazy(() => import('./PulseMap'));
 
@@ -791,6 +793,19 @@ export default function Facilities({ bare }: FacilitiesProps): JSX.Element {
         })}
       </div>
 
+      {filtered.length > 0 && (
+        <AiSummaryCard
+          surface="Facilities"
+          requireAdmin={false}
+          autoFetch={false}
+          items={filtered.slice(0, 20).map((f) => ({
+            title: f.name,
+            body: `${f.description} (${f.type}, ${f.country}, ${f.severity})`,
+            source: 'Facilities',
+          }))}
+        />
+      )}
+
       {/* Map View */}
       {view === 'map' && (
         <div className="rounded-xl overflow-hidden border border-line-1 bg-surface-200" style={{ minHeight: '500px' }}>
@@ -858,6 +873,14 @@ export default function Facilities({ bare }: FacilitiesProps): JSX.Element {
                               <ChevronDown size={12} className="text-muted" />
                             )}
                             <span className="font-medium text-heading">{f.name}</span>
+                            <span onClick={(e) => e.stopPropagation()}>
+                              <PostAnalysisButton
+                                compact
+                                title={f.name}
+                                description={f.description}
+                                source="Facilities"
+                              />
+                            </span>
                           </div>
                         </td>
                         <td className="px-4 py-3">

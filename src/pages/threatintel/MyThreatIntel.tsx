@@ -8,6 +8,8 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { StatBar } from '../../components/StatBar';
 import { sanitizeUrl } from '../../lib/sanitize-url';
 import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * MyThreatIntel dashboard - one surface over the official REST API
@@ -123,6 +125,21 @@ function cellText(v: unknown): string {
   if (Array.isArray(v)) return v.join(', ');
   const s = String(v).trim();
   return s && s !== 'N/D' ? s : '-';
+}
+
+function rowTitle(row: MtiRow, cols: { key: string }[]): string {
+  for (const c of cols) {
+    const t = cellText(row[c.key]);
+    if (t !== '-') return t.length > 120 ? `${t.slice(0, 117)}...` : t;
+  }
+  return 'Record';
+}
+
+function rowBody(row: MtiRow, cols: { key: string; label: string }[]): string {
+  return cols
+    .map((c) => `${c.label}: ${cellText(row[c.key])}`)
+    .join(' · ')
+    .slice(0, 400);
 }
 
 function DistBar({ rows, distKey }: { rows: MtiRow[]; distKey: string | null }): JSX.Element | null {
@@ -337,10 +354,37 @@ function DnsScanPanel(): JSX.Element {
                   registered only
                 </button>
               </div>
+              {rows.length > 0 && (
+                <div className="mb-3">
+                  <AiSummaryCard
+                    surface="MyThreatIntel DNS Typosquat"
+                    dayKey={data.generated_at?.slice(0, 10)}
+                    requireAdmin={false}
+                    autoFetch={false}
+                    items={rows.slice(0, 20).map((r) => ({
+                      title: r.domain || r.fuzzer || '',
+                      body: `${r.fuzzer ?? ''} · A: ${recArr(r.dns_a)} · MX: ${recArr(r.dns_mx)} · NS: ${recArr(r.dns_ns)}`,
+                      source: 'MyThreatIntel DNS',
+                    }))}
+                  />
+                </div>
+              )}
               <div className="overflow-x-auto rounded-xl border border-line-1">
                 <DataTable
                   columns={
                     [
+                      {
+                        key: 'ai',
+                        header: 'AI',
+                        render: (r) => (
+                          <PostAnalysisButton
+                            compact
+                            title={r.domain || r.fuzzer || ''}
+                            description={`${r.fuzzer ?? ''} for ${data.domain} · A: ${recArr(r.dns_a)} · MX: ${recArr(r.dns_mx)} · NS: ${recArr(r.dns_ns)}`}
+                            source="MyThreatIntel DNS"
+                          />
+                        ),
+                      },
                       {
                         key: 'fuzzer',
                         header: 'Permutation',
@@ -569,6 +613,22 @@ export default function MyThreatIntel(): JSX.Element {
 
           {data && <DistBar rows={data.items} distKey={DIST_KEY[source]} />}
 
+          {filtered.length > 0 && (
+            <div className="mb-4">
+              <AiSummaryCard
+                surface={`MyThreatIntel - ${SOURCE_LABEL[source]}`}
+                dayKey={data?.generated_at?.slice(0, 10)}
+                requireAdmin={false}
+                autoFetch={false}
+                items={filtered.slice(0, 20).map((row) => ({
+                  title: rowTitle(row, cols),
+                  body: rowBody(row, cols),
+                  source: 'MyThreatIntel',
+                }))}
+              />
+            </div>
+          )}
+
           <DataState
             loading={loading}
             error={error}
@@ -581,6 +641,12 @@ export default function MyThreatIntel(): JSX.Element {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-surface-200 text-left">
+                    <th
+                      scope="col"
+                      className="px-3 py-2 font-mono text-mini uppercase tracking-wider text-muted whitespace-nowrap"
+                    >
+                      AI
+                    </th>
                     {cols.map((col) => (
                       <th
                         key={col.key}
@@ -598,6 +664,14 @@ export default function MyThreatIntel(): JSX.Element {
                       key={i}
                       className="border-t border-line-1/70 align-top hover:bg-surface-200/60 dark:hover:bg-surface-200/40"
                     >
+                      <td className="px-3 py-2 whitespace-nowrap">
+                        <PostAnalysisButton
+                          compact
+                          title={rowTitle(row, cols)}
+                          description={rowBody(row, cols)}
+                          source="MyThreatIntel"
+                        />
+                      </td>
                       {cols.map((col) => {
                         const text = cellText(row[col.key]);
                         const isHash = col.key === 'sha256';

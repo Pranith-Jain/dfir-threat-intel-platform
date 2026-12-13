@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import {
   Skull,
   Sparkles,
@@ -211,6 +213,20 @@ export default function DarkWebPlaybook(): JSX.Element {
           title="Six stages from query to report"
           sub="Robin runs every search through the same AI-assisted pipeline, collapsing 6–8 hours of manual hunting into roughly half an hour."
         />
+        {PIPELINE.length > 0 && (
+          <div className="mb-4">
+            <AiSummaryCard
+              surface="Dark Web Research Pipeline"
+              requireAdmin={false}
+              autoFetch={false}
+              items={PIPELINE.slice(0, 20).map((s) => ({
+                title: `${s.n}. ${s.title}`,
+                body: s.detail ?? '',
+                source: 'Dark Web Playbook',
+              }))}
+            />
+          </div>
+        )}
         <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {PIPELINE.map((s) => (
             <li
@@ -222,6 +238,9 @@ export default function DarkWebPlaybook(): JSX.Element {
                   {s.n}
                 </span>
                 <s.icon size={17} className="text-muted" aria-hidden="true" />
+                <span className="ml-auto">
+                  <PostAnalysisButton compact title={s.title} description={s.detail} source="Dark Web Playbook" />
+                </span>
               </div>
               <h3 className="font-display font-semibold text-heading mb-1">{s.title}</h3>
               <p className="text-sm text-body mb-2">{s.desc}</p>

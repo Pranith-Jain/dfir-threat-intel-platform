@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { DataState } from '../../components/DataState';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { fetchJsonCached } from '../../lib/api-client';
 import { Bot, ExternalLink } from 'lucide-react';
 
@@ -166,6 +168,22 @@ export default function Glasswing(): JSX.Element {
         )}
       </div>
 
+      {data && data.findings.length > 0 && (
+        <div className="mb-5">
+          <AiSummaryCard
+            surface="Project Glasswing"
+            dayKey={meta?.generatedAt?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={data.findings.slice(0, 20).map((f) => ({
+              title: f.cveId,
+              body: f.title ?? `${f.ecosystem ?? ''} ${f.weakness ?? ''} (${f.severity ?? ''})`.trim(),
+              source: 'Project Glasswing',
+            }))}
+          />
+        </div>
+      )}
+
       <DataState
         loading={loading}
         error={error}
@@ -204,16 +222,24 @@ export default function Glasswing(): JSX.Element {
                     {f.discoveredAt}
                   </td>
                   <td className="py-2 pr-3 text-right">
-                    {f.findingUrl && (
-                      <a
-                        href={f.findingUrl}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className="inline-flex items-center gap-1 text-xs font-mono text-accent hover:underline"
-                      >
-                        write-up <ExternalLink size={11} aria-hidden />
-                      </a>
-                    )}
+                    <span className="inline-flex items-center gap-2">
+                      <PostAnalysisButton
+                        compact
+                        title={f.cveId}
+                        description={f.title ?? `${f.ecosystem ?? ''} ${f.weakness ?? ''} (${f.severity ?? ''})`.trim()}
+                        source="Project Glasswing"
+                      />
+                      {f.findingUrl && (
+                        <a
+                          href={f.findingUrl}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="inline-flex items-center gap-1 text-xs font-mono text-accent hover:underline"
+                        >
+                          write-up <ExternalLink size={11} aria-hidden />
+                        </a>
+                      )}
+                    </span>
                   </td>
                 </tr>
               ))}

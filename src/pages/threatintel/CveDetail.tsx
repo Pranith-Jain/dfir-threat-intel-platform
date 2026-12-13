@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import HexBrainLink from '../../components/HexBrainLink';
 import { Copy, Check, ExternalLink, AlertTriangle, Shield, Search, Download, Bug, Brain, Star } from 'lucide-react';
 import { errMessage } from '../../lib/log';
@@ -264,6 +266,7 @@ export default function CveDetail(): JSX.Element {
               </button>
             ))}
           </div>
+          <PostAnalysisButton title={data.cve_id} description={data.description || ''} source="CVE Detail" />
           <button
             onClick={() => copy(data.cve_id)}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-1 bg-surface-100 text-xs font-mono hover:bg-surface-200"
@@ -606,6 +609,21 @@ export default function CveDetail(): JSX.Element {
                 {data.iocs?.length ?? 0} indicators
               </span>
             </div>
+            {(data.iocs?.length ?? 0) > 0 && (
+              <div className="mb-3">
+                <AiSummaryCard
+                  surface={`${data.cve_id} IOCs`}
+                  dayKey={data.last_modified?.slice(0, 10)}
+                  requireAdmin={false}
+                  autoFetch={false}
+                  items={(data.iocs ?? []).slice(0, 20).map((ioc) => ({
+                    title: ioc.value,
+                    body: ioc.type ?? '',
+                    source: 'CVE IOCs',
+                  }))}
+                />
+              </div>
+            )}
             <div className="space-y-2">
               {(data.iocs || []).map((ioc) => (
                 <div key={ioc.value} className="rounded-lg bg-surface-100 border border-line-1 p-3">

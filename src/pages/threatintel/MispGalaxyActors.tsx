@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, Flag, Search, Users } from 'lucide-react';
 import { DataPageLayout, useInsideDataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { errMessage } from '../../lib/log';
 
 interface GalaxyActor {
@@ -167,6 +169,21 @@ export default function MispGalaxyActors(): JSX.Element {
       <p className="mb-3 text-micro font-mono text-muted">
         {filtered.length} of {data?.total ?? 0} actors{query.trim() || country !== 'all' ? ' (filtered)' : ''}
       </p>
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="MISP Galaxy Threat Actors"
+            dayKey={data?.generated_at?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((actor) => ({
+              title: actor.value,
+              body: actor.description || actor.synonyms.join(', '),
+              source: 'MISP Galaxy',
+            }))}
+          />
+        </div>
+      )}
       <div className="grid gap-3 lg:grid-cols-2">
         {filtered.slice(0, 600).map((actor) => (
           <div key={actor.uuid || actor.value} className="rounded-xl border border-line-1 bg-surface-200 p-3">
@@ -199,6 +216,14 @@ export default function MispGalaxyActors(): JSX.Element {
                   sponsor: {actor.state_sponsor}
                 </span>
               )}
+              <span className="ml-auto">
+                <PostAnalysisButton
+                  compact
+                  title={actor.value}
+                  description={actor.description || actor.synonyms.join(', ')}
+                  source="MISP Galaxy"
+                />
+              </span>
             </div>
 
             {actor.synonyms.length > 0 && (

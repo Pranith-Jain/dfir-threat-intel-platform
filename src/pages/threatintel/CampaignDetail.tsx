@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Sparkles, AlertTriangle, ExternalLink, Copy, Check, Trash2 } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { ShareBar } from '../../components/intel/ShareBar';
 import { turnstileHeaders } from '../../lib/turnstile';
 
@@ -203,6 +205,11 @@ export default function CampaignDetail(): JSX.Element {
       headerExtra={
         data && (
           <div className="flex items-center gap-2">
+            <PostAnalysisButton
+              title={data.campaign.campaign_name}
+              description={data.campaign.summary || data.campaign.actor_context || ''}
+              source="Campaign"
+            />
             <button
               type="button"
               onClick={() => void copyMarkdown()}
@@ -287,6 +294,19 @@ export default function CampaignDetail(): JSX.Element {
           {data.campaign.mitre_techniques.length > 0 && (
             <div className="mb-5">
               <h3 className="text-xs font-mono uppercase tracking-wider text-muted mb-2">MITRE ATT&amp;CK</h3>
+              <div className="mb-3">
+                <AiSummaryCard
+                  surface="Campaign Techniques"
+                  dayKey={data.generated_at?.slice(0, 10)}
+                  requireAdmin={false}
+                  autoFetch={false}
+                  items={data.campaign.mitre_techniques.slice(0, 20).map((m) => ({
+                    title: `${m.id} ${m.name}`,
+                    body: m.rationale ?? '',
+                    source: 'MITRE ATT&CK',
+                  }))}
+                />
+              </div>
               <ul className="space-y-1.5">
                 {data.campaign.mitre_techniques.map((m) => (
                   <li key={m.id} className="text-sm rounded-xl border border-line-1 bg-surface-200 p-2.5">

@@ -38,7 +38,9 @@ import {
   X,
 } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PageMeta } from '../../components/PageMeta';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { Drawer } from '../../components/ui/Drawer';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { api } from '../../lib/api-client';
@@ -791,16 +793,32 @@ function CatalogPanel(p: CatalogPanelProps): JSX.Element {
       )}
 
       {rows.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Digital Selection"
+            dayKey={data.generatedAt?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={rows.slice(0, 20).map((entry) => ({
+              title: entry.name,
+              body: [entry.category, entry.subcategory].filter(Boolean).join(' / '),
+              source: 'Digital Selection',
+            }))}
+          />
+        </div>
+      )}
+
+      {rows.length > 0 && (
         <ul className="space-y-1.5">
           {rows.map((entry) => {
             const Icon = SECTION_ICON[entry.section] ?? Globe2;
             return (
-              <li key={entry.id}>
+              <li key={entry.id} className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => p.onOpenEntry(entry.id)}
                   aria-label={`Open details for ${entry.name}`}
-                  className={`flex w-full items-center gap-3 rounded-r-lg border border-line-1 border-l-4 bg-surface-100 px-3 py-2 text-left transition-colors hover:border-brand-400 hover:bg-surface-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${categoryColor(entry.category || entry.section)}`}
+                  className={`flex min-w-0 flex-1 items-center gap-3 rounded-r-lg border border-line-1 border-l-4 bg-surface-100 px-3 py-2 text-left transition-colors hover:border-brand-400 hover:bg-surface-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${categoryColor(entry.category || entry.section)}`}
                 >
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line-1 bg-surface-200 text-brand-600 dark:text-brand-400">
                     <Icon size={14} />
@@ -823,6 +841,12 @@ function CatalogPanel(p: CatalogPanelProps): JSX.Element {
                   </span>
                   <ArrowRight size={13} className="shrink-0 text-muted" />
                 </button>
+                <PostAnalysisButton
+                  compact
+                  title={entry.name}
+                  description={[entry.category, entry.subcategory].filter(Boolean).join(' / ')}
+                  source="Digital Selection"
+                />
               </li>
             );
           })}

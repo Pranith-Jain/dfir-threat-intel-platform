@@ -4,6 +4,8 @@ import dagre from 'dagre';
 import '@xyflow/react/dist/style.css';
 import { Network, RefreshCw, Filter } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 type NodeType = 'ip' | 'domain' | 'hash' | 'url' | 'actor' | 'malware' | 'campaign' | 'cve' | 'technique';
 
@@ -258,6 +260,28 @@ export default function KnowledgeGraph(): JSX.Element {
           <span className="rounded border border-line-2 px-2 py-1">
             types: {data.stats.sourceTypes.join(', ') || '-'}
           </span>
+          <PostAnalysisButton
+            compact
+            title="Knowledge Graph Explorer"
+            description={`Cross-report graph with ${data.stats.nodeCount} nodes and ${data.stats.edgeCount} edges covering IOCs, actors, malware, CVEs, techniques and campaigns.`}
+            source="Knowledge Graph"
+          />
+        </div>
+      )}
+
+      {data && data.nodes.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Knowledge Graph"
+            dayKey={data.cutoff?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={data.nodes.slice(0, 20).map((n) => ({
+              title: n.value,
+              body: `${n.type}${n.confidence ? ` · confidence ${n.confidence}` : ''}${n.source_count ? ` · ${n.source_count} sources` : ''}`,
+              source: 'Knowledge Graph',
+            }))}
+          />
         </div>
       )}
 

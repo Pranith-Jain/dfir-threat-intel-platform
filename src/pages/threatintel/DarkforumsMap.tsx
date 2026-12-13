@@ -24,6 +24,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Globe2, MapPin, Search, Server, Users } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { Card } from '../../components/ui/Card';
 import { StatCards } from '../../components/ui/StatCards';
 import { useApiData } from '../../hooks/useApiData';
@@ -212,6 +214,20 @@ export default function DarkforumsMap(): JSX.Element {
           <>
             <StatCards cards={stats} />
 
+            {(index.countries?.length ?? 0) > 0 && (
+              <AiSummaryCard
+                surface="DarkForums IP Intelligence"
+                dayKey={index.synced_at?.slice(0, 10)}
+                requireAdmin={false}
+                autoFetch={false}
+                items={(index.countries ?? []).slice(0, 20).map((c) => ({
+                  title: `${c.iso} ${c.name}`,
+                  body: `${c.observations.toLocaleString()} observations, ${c.actors.toLocaleString()} actors`,
+                  source: 'DarkForums IP',
+                }))}
+              />
+            )}
+
             <div className="grid gap-5 lg:grid-cols-[1fr_20rem]">
               {/* ── Map ──────────────────────────────────────────────────── */}
               <Card padding="none" radius="panel" tone="rose">
@@ -244,13 +260,21 @@ export default function DarkforumsMap(): JSX.Element {
                       observations
                       {country.truncated ? ' (capped)' : ''}
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => setSelected(null)}
-                      className="rounded border border-line-1 px-2.5 py-1 font-mono text-micro text-muted hover:border-brand-500/40"
-                    >
-                      Clear selection
-                    </button>
+                    <span className="flex items-center gap-1.5">
+                      <PostAnalysisButton
+                        compact
+                        title={country.name}
+                        description={`Showing ${country.shown.toLocaleString()} of ${country.total.toLocaleString()} observations`}
+                        source="DarkForums IP"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setSelected(null)}
+                        className="rounded border border-line-1 px-2.5 py-1 font-mono text-micro text-muted hover:border-brand-500/40"
+                      >
+                        Clear selection
+                      </button>
+                    </span>
                   </div>
                 )}
               </Card>
@@ -337,8 +361,16 @@ export default function DarkforumsMap(): JSX.Element {
                     <div key={a.username} className="rounded border border-line-1 bg-surface-100 p-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono text-tool text-heading">{a.username}</span>
-                        <span className="font-mono text-micro text-muted">
-                          {a.ip_count} IPs · {a.country_count} countries
+                        <span className="flex items-center gap-1.5">
+                          <span className="font-mono text-micro text-muted">
+                            {a.ip_count} IPs · {a.country_count} countries
+                          </span>
+                          <PostAnalysisButton
+                            compact
+                            title={a.username}
+                            description={`${a.ip_count} IPs across ${a.country_count} countries`}
+                            source="DarkForums IP"
+                          />
                         </span>
                       </div>
                       <div className="mt-1.5 flex flex-wrap gap-1">

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { Search, ExternalLink, Database, Shield, FlaskConical, BarChart3, Globe, Layers, Server } from 'lucide-react';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 // ── Types ─────────────────────────────────────────────────────────────
 
@@ -565,27 +566,39 @@ export default function DetectionWiki(): JSX.Element {
             .sort((a, b) => b.ruleCount - a.ruleCount)
             .slice(0, 50)
             .map((t) => (
-              <a
+              <div
                 key={t.id}
-                href={`https://attack.mitre.org/techniques/${t.id}/`}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="surface-card p-3 flex items-center gap-3 hover:bg-surface-200 dark:hover:bg-surface-300 transition-colors group"
               >
-                <div
-                  className="w-16 h-8 rounded flex items-center justify-center font-mono text-xs font-bold border"
-                  style={{ background: ruleHeatBg(t.ruleCount, maxRules) }}
+                <a
+                  href={`https://attack.mitre.org/techniques/${t.id}/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-w-0 flex-1 items-center gap-3"
                 >
-                  {t.ruleCount}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="font-mono text-sm font-semibold text-heading group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-                    {t.id} {t.name}
+                  <div
+                    className="w-16 h-8 rounded flex items-center justify-center font-mono text-xs font-bold border"
+                    style={{ background: ruleHeatBg(t.ruleCount, maxRules) }}
+                  >
+                    {t.ruleCount}
                   </div>
-                  <div className="text-micro text-muted">{t.tactic}</div>
-                </div>
-                <ExternalLink size={12} className="text-muted group-hover:text-brand-500 shrink-0" />
-              </a>
+                  <div className="flex-1 min-w-0">
+                    <div className="font-mono text-sm font-semibold text-heading group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                      {t.id} {t.name}
+                    </div>
+                    <div className="text-micro text-muted">{t.tactic}</div>
+                  </div>
+                  <ExternalLink size={12} className="text-muted group-hover:text-brand-500 shrink-0" />
+                </a>
+                <span className="shrink-0">
+                  <PostAnalysisButton
+                    compact
+                    title={`${t.id} ${t.name}`}
+                    description={`${t.tactic} - ${t.ruleCount} detection rules`}
+                    source="Detection Wiki"
+                  />
+                </span>
+              </div>
             ))}
         </div>
       )}
@@ -785,7 +798,14 @@ export default function DetectionWiki(): JSX.Element {
                         {platformDetail.source.replace('https://', '')} <ExternalLink size={10} />
                       </a>
                     </div>
-                    <span className="text-xs font-mono px-2 py-1 rounded bg-surface-300">{platformDetail.slug}</span>
+                    <div className="flex shrink-0 flex-col items-end gap-2">
+                      <span className="text-xs font-mono px-2 py-1 rounded bg-surface-300">{platformDetail.slug}</span>
+                      <PostAnalysisButton
+                        title={platformDetail.platform}
+                        description={platformDetail.description}
+                        source="Detection Wiki"
+                      />
+                    </div>
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-xs font-mono">
                     <div className="surface-card p-2 text-center">

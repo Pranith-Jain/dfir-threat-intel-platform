@@ -4,6 +4,7 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { ClusterTabs, RANSOMWARE_TABS } from '../../components/threatintel/ClusterTabs';
 import { useHubTab } from '../../hooks/useHubTab';
 import { ShieldAlert } from 'lucide-react';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const RansomReport = lazy(() => import('./RansomReport'));
 const RansomwareActivity = lazy(() => import('./RansomwareActivity'));
@@ -23,6 +24,7 @@ const TABS: Array<{ id: TabId; label: string; desc: string }> = [
 
 export default function RansomwareHub(): JSX.Element {
   const [activeTab, setActiveTab] = useHubTab(TABS, 'report');
+  const activeTabInfo = TABS.find((t) => t.id === activeTab);
 
   return (
     <DataPageLayout
@@ -51,7 +53,14 @@ export default function RansomwareHub(): JSX.Element {
               </button>
             ))}
           </nav>
-          <p className="text-xs font-mono text-muted">{TABS.find((t) => t.id === activeTab)?.desc}</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-mono text-muted">{activeTabInfo?.desc}</p>
+            <PostAnalysisButton
+              title={activeTabInfo ? `Ransomware Hub: ${activeTabInfo.label}` : 'Ransomware Hub'}
+              description={activeTabInfo?.desc ?? ''}
+              source="Ransomware Hub"
+            />
+          </div>
         </div>
       }
     >

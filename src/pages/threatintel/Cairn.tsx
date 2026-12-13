@@ -7,6 +7,7 @@ import { renderMarkdown } from '../../components/dfir/report-view-helpers';
 import { BrainCircuit, ExternalLink, Loader2, ScanSearch, Search } from 'lucide-react';
 import { errMessage } from '../../lib/log';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * CAIRN — Cisco-Talos Cognitive Artifact Intelligence Research Network (MIT).
@@ -275,23 +276,29 @@ export default function Cairn(): JSX.Element {
       {tab === 'rules' && (
         <div className="grid gap-2">
           {rules.map((r) => (
-            <button
-              key={r.name}
-              onClick={() => openRule(r.name)}
-              className="surface-card text-left p-3 hover:border-brand-400 transition-colors"
-            >
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className={`text-[11px] font-bold px-2 py-0.5 rounded border ${TIER_STYLES[r.tier]}`}>
-                  {r.tier}
-                </span>
-                <span className="font-mono text-sm text-heading">{r.name}</span>
-                <span className="text-xs text-muted ml-auto">
-                  conf {r.confidence} · {r.stringCount} strings
-                </span>
+            <div key={r.name} className="surface-card hover:border-brand-400 transition-colors">
+              <button onClick={() => openRule(r.name)} className="w-full text-left p-3">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded border ${TIER_STYLES[r.tier]}`}>
+                    {r.tier}
+                  </span>
+                  <span className="font-mono text-sm text-heading">{r.name}</span>
+                  <span className="text-xs text-muted ml-auto">
+                    conf {r.confidence} · {r.stringCount} strings
+                  </span>
+                </div>
+                <p className="text-sm text-body mt-1">{r.description}</p>
+                {r.family && <p className="text-xs text-muted mt-1">Family: {r.family}</p>}
+              </button>
+              <div className="flex justify-end px-3 pb-3">
+                <PostAnalysisButton
+                  compact
+                  title={r.name}
+                  description={`${r.tier} · ${r.artifactClass} · ${r.description ?? ''}`}
+                  source="CAIRN"
+                />
               </div>
-              <p className="text-sm text-body mt-1">{r.description}</p>
-              {r.family && <p className="text-xs text-muted mt-1">Family: {r.family}</p>}
-            </button>
+            </div>
           ))}
           {rules.length === 0 && !loading && <p className="text-sm text-muted">No rules match.</p>}
         </div>
@@ -300,22 +307,23 @@ export default function Cairn(): JSX.Element {
       {tab === 'families' && (
         <div className="grid gap-2">
           {families.map((f) => (
-            <button
-              key={f.slug}
-              onClick={() => openFamily(f.slug)}
-              className="surface-card text-left p-3 hover:border-brand-400 transition-colors"
-            >
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-semibold text-heading">{f.name}</span>
-                {f.platform && <span className="text-xs text-muted">{f.platform}</span>}
-                {f.archetype && (
-                  <span className="text-[11px] px-2 py-0.5 rounded border text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/40 border-violet-300 dark:border-violet-800">
-                    {f.archetype}
-                  </span>
-                )}
+            <div key={f.slug} className="surface-card hover:border-brand-400 transition-colors">
+              <button onClick={() => openFamily(f.slug)} className="w-full text-left p-3">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-semibold text-heading">{f.name}</span>
+                  {f.platform && <span className="text-xs text-muted">{f.platform}</span>}
+                  {f.archetype && (
+                    <span className="text-[11px] px-2 py-0.5 rounded border text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/40 border-violet-300 dark:border-violet-800">
+                      {f.archetype}
+                    </span>
+                  )}
+                </div>
+                <p className="text-sm text-body mt-1 line-clamp-2">{f.summary}</p>
+              </button>
+              <div className="flex justify-end px-3 pb-3">
+                <PostAnalysisButton compact title={f.name} description={f.summary ?? ''} source="CAIRN" />
               </div>
-              <p className="text-sm text-body mt-1 line-clamp-2">{f.summary}</p>
-            </button>
+            </div>
           ))}
           {families.length === 0 && !loading && <p className="text-sm text-muted">No families match.</p>}
         </div>
@@ -328,6 +336,14 @@ export default function Cairn(): JSX.Element {
               <div className="flex items-center gap-2">
                 <span className="font-mono font-bold text-heading">{a.id}</span>
                 <span className="font-semibold text-heading">{a.name}</span>
+                <span className="ml-auto">
+                  <PostAnalysisButton
+                    compact
+                    title={`${a.id} ${a.name}`}
+                    description={a.description ?? ''}
+                    source="CAIRN"
+                  />
+                </span>
               </div>
               <p className="text-sm text-body mt-1">{a.description}</p>
               {a.families.length > 0 && (
@@ -385,6 +401,12 @@ export default function Cairn(): JSX.Element {
                     </span>
                     <span className="font-mono text-sm text-heading">{m.rule}</span>
                     <span className="text-xs text-muted ml-auto">conf {m.confidence}</span>
+                    <PostAnalysisButton
+                      compact
+                      title={m.rule}
+                      description={m.description ?? ''}
+                      source="CAIRN scanner"
+                    />
                   </div>
                   <p className="text-sm text-body mt-1">{m.description}</p>
                   <div className="mt-2 space-y-1">

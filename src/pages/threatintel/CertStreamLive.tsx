@@ -2,6 +2,8 @@ import { errMessage, logCatch } from '../../lib/log';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { Pause, Play, RefreshCw, Radio, ExternalLink, Search, ShieldAlert } from 'lucide-react';
 
 interface CertStreamItem {
@@ -299,6 +301,22 @@ export default function CertStreamLive(): JSX.Element {
             </label>
           </div>
 
+          {displayItems.length > 0 && (
+            <div className="mb-3">
+              <AiSummaryCard
+                surface="CertStream"
+                dayKey={lastPoll?.slice(0, 10)}
+                requireAdmin={false}
+                autoFetch={false}
+                items={displayItems.slice(0, 20).map((it) => ({
+                  title: it.common_name || it.dns_names[0] || '',
+                  body: `${it.dns_names.join(', ')} - issuer ${it.issuer}`,
+                  source: 'crt.sh',
+                }))}
+              />
+            </div>
+          )}
+
           {displayItems.length === 0 ? (
             <p className="text-center text-xs font-mono text-muted py-6">
               {items.length === 0
@@ -342,15 +360,23 @@ export default function CertStreamLive(): JSX.Element {
                           </div>
                         )}
                       </div>
-                      <a
-                        href={it.crtsh_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
-                        title="Open on crt.sh"
-                      >
-                        <ExternalLink size={12} />
-                      </a>
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        <PostAnalysisButton
+                          compact
+                          title={it.common_name || it.dns_names[0] || ''}
+                          description={`${it.dns_names.join(', ')} - issuer ${it.issuer}`}
+                          source="crt.sh"
+                        />
+                        <a
+                          href={it.crtsh_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-muted hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
+                          title="Open on crt.sh"
+                        >
+                          <ExternalLink size={12} />
+                        </a>
+                      </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-micro font-mono text-muted mt-1">
                       <span>issuer: {it.issuer}</span>

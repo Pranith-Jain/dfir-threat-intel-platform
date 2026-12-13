@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { relativeAgo } from '../../lib/relativeTime';
 import { CheckCircle2, ExternalLink, Loader2, Search, ShieldAlert, ShieldCheck } from 'lucide-react';
@@ -183,6 +185,18 @@ export default function Destroylist(): JSX.Element {
                 {checkResult.listed ? 'Listed — malicious' : 'Not listed'}
                 {checkResult.matched ? ` (matched: ${checkResult.matched})` : ''}
               </span>
+              <span className="ml-auto">
+                <PostAnalysisButton
+                  compact
+                  title={checkResult.domain}
+                  description={
+                    checkResult.listed
+                      ? `Listed in destroylist${checkResult.matched ? ` (matched ${checkResult.matched})` : ''}`
+                      : 'Not listed in destroylist'
+                  }
+                  source="Destroylist"
+                />
+              </span>
             </div>
           </div>
         )}
@@ -214,14 +228,35 @@ export default function Destroylist(): JSX.Element {
           </p>
         )}
         {searchResult && searchResult.roots.length > 0 && (
-          <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 max-h-80 overflow-y-auto">
-            {searchResult.roots.map((d) => (
-              <li key={d} className="inline-flex items-center gap-1.5 text-sm font-mono text-body">
-                <CheckCircle2 size={12} className="text-rose-500 shrink-0" aria-hidden="true" />
-                <span className="truncate">{d}</span>
-              </li>
-            ))}
-          </ul>
+          <>
+            <div className="mt-4">
+              <AiSummaryCard
+                surface="Destroylist Search"
+                dayKey={data?.syncedAt?.slice(0, 10)}
+                requireAdmin={false}
+                autoFetch={false}
+                items={searchResult.roots.slice(0, 20).map((d) => ({
+                  title: d,
+                  body: 'Listed in destroylist primary feed',
+                  source: 'Destroylist',
+                }))}
+              />
+            </div>
+            <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 max-h-80 overflow-y-auto">
+              {searchResult.roots.map((d) => (
+                <li key={d} className="inline-flex items-center gap-1.5 text-sm font-mono text-body">
+                  <CheckCircle2 size={12} className="text-rose-500 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{d}</span>
+                  <PostAnalysisButton
+                    compact
+                    title={d}
+                    description="Listed in destroylist primary feed"
+                    source="Destroylist"
+                  />
+                </li>
+              ))}
+            </ul>
+          </>
         )}
         {searchResult && searchResult.roots.length === 0 && (
           <p className="mt-4 text-sm text-muted">No root domains match “{searchResult.query}”.</p>

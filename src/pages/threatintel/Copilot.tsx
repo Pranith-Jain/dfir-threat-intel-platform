@@ -43,6 +43,8 @@ import { DataGapsPanel, type ToolFailure } from '../../components/threatintel/Da
 import { InvestigationTrace } from '../../components/threatintel/InvestigationTrace';
 import { PivotSuggestions } from '../../components/threatintel/PivotSuggestions';
 import { DetectionGenerate } from '../../components/threatintel/DetectionGenerate';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { BulkIocInput } from '../../components/threatintel/BulkIocInput';
 import { useToast } from '../../components/ui/Toast';
 import { downloadBlob } from '../../lib/download';
@@ -1012,6 +1014,16 @@ export default function Copilot(): JSX.Element {
                             </div>
                             {msg.content && (
                               <div className="flex items-center gap-1.5">
+                                <PostAnalysisButton
+                                  compact
+                                  title={
+                                    (i > 0 && chatMessages[i - 1]?.role === 'user'
+                                      ? chatMessages[i - 1]!.content
+                                      : undefined) || 'Copilot investigation'
+                                  }
+                                  description={msg.content}
+                                  source="Copilot"
+                                />
                                 <button
                                   type="button"
                                   onClick={() => {
@@ -1242,6 +1254,11 @@ export default function Copilot(): JSX.Element {
                               {badge.label}
                             </span>
                           )}
+                          <PostAnalysisButton
+                            title={result.query}
+                            description={result.narrative || ''}
+                            source="Copilot"
+                          />
                         </div>
                       </div>
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-muted">
@@ -1261,6 +1278,21 @@ export default function Copilot(): JSX.Element {
                         )}
                         <span>{new Date(result.processed_at).toLocaleString()}</span>
                       </div>
+                      {result.sources.length > 0 && (
+                        <div className="mt-3">
+                          <AiSummaryCard
+                            surface="Copilot Sources"
+                            dayKey={result.processed_at?.slice(0, 10)}
+                            requireAdmin={false}
+                            autoFetch={false}
+                            items={result.sources.slice(0, 20).map((s) => ({
+                              title: s.name,
+                              body: `${s.items} items`,
+                              source: 'Copilot',
+                            }))}
+                          />
+                        </div>
+                      )}
                       {result.sources.length > 0 ? (
                         <div className="mt-3 border-t border-line-1 pt-3">
                           <div className="flex flex-wrap gap-1.5">

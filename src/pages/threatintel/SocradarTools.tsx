@@ -7,6 +7,8 @@
 import { useEffect, useState, useCallback, type FormEvent } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import HexBrainLink from '../../components/HexBrainLink';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { errMessage } from '../../lib/log';
 import {
   Search,
@@ -256,6 +258,20 @@ function DDoSPanel() {
             </div>
           </div>
 
+          {searchResults.length > 0 && (
+            <AiSummaryCard
+              surface="DDoS Intelligence Botnets"
+              dayKey={data.stats.lastUpdated ? data.stats.lastUpdated.slice(0, 10) : undefined}
+              requireAdmin={false}
+              autoFetch={false}
+              items={searchResults.slice(0, 20).map((b) => ({
+                title: `${b.ip}:${b.port}`,
+                body: `${b.malware} C2 server, status ${b.status}, first seen ${b.firstSeen}, last seen ${b.lastSeen}.`,
+                source: 'Feodo Tracker',
+              }))}
+            />
+          )}
+
           {/* Botnet List */}
           <div className="surface-card overflow-hidden">
             <div className="p-3 border-b border-line-1">
@@ -290,11 +306,21 @@ function DDoSPanel() {
                         {b.status}
                       </span>
                     </div>
-                    {expanded === i ? (
-                      <ChevronUp size={12} className="text-muted" />
-                    ) : (
-                      <ChevronDown size={12} className="text-muted" />
-                    )}
+                    <span className="flex items-center gap-2 shrink-0">
+                      <span onClick={(e) => e.stopPropagation()}>
+                        <PostAnalysisButton
+                          compact
+                          title={`${b.ip}:${b.port} ${b.malware}`}
+                          description={`Botnet C2 server (${b.status}), first seen ${b.firstSeen}, last seen ${b.lastSeen}.`}
+                          source="Feodo Tracker"
+                        />
+                      </span>
+                      {expanded === i ? (
+                        <ChevronUp size={12} className="text-muted" />
+                      ) : (
+                        <ChevronDown size={12} className="text-muted" />
+                      )}
+                    </span>
                   </div>
                   {expanded === i && (
                     <div className="mt-2 pt-2 border-t border-line-1 text-micro font-mono text-muted space-y-1">
@@ -399,14 +425,26 @@ function FortiBleedPanel() {
               <h3 className="font-display font-semibold text-sm">{result.target}</h3>
               {result.version && <p className="text-meta font-mono text-muted">Version: {result.version}</p>}
             </div>
-            {result.severity && (
-              <span
-                className={`text-micro font-mono font-semibold px-2 py-0.5 rounded border ${sevColor(result.severity)}`}
-              >
-                {result.severity}
-                {result.cvss ? ` ${result.cvss}` : ''}
-              </span>
-            )}
+            <span className="flex items-center gap-2 shrink-0">
+              <PostAnalysisButton
+                title={`FortiGate check: ${result.target}`}
+                description={[
+                  result.vulnerability ? `${result.vulnerability} (CVSS ${result.cvss ?? 'unknown'})` : '',
+                  ...result.details,
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                source="FortiBleed"
+              />
+              {result.severity && (
+                <span
+                  className={`text-micro font-mono font-semibold px-2 py-0.5 rounded border ${sevColor(result.severity)}`}
+                >
+                  {result.severity}
+                  {result.cvss ? ` ${result.cvss}` : ''}
+                </span>
+              )}
+            </span>
           </div>
 
           <div
@@ -588,6 +626,19 @@ function HealthcarePanel() {
             </div>
           </div>
 
+          {filtered.length > 0 && (
+            <AiSummaryCard
+              surface="Healthcare Breaches"
+              requireAdmin={false}
+              autoFetch={false}
+              items={filtered.slice(0, 20).map((b) => ({
+                title: b.name,
+                body: `${b.description} ${fmtNum(b.individualsAffected)} individuals affected in ${b.state ?? 'unknown state'}.`,
+                source: 'Healthcare Breach Tracker',
+              }))}
+            />
+          )}
+
           <div className="surface-card overflow-hidden">
             <div className="divide-y divide-line-1">
               {filtered.slice(0, 30).map((b, i) => (
@@ -620,11 +671,21 @@ function HealthcarePanel() {
                         <span>• {b.dateReported?.split('T')[0]}</span>
                       </div>
                     </div>
-                    {expanded === i ? (
-                      <ChevronUp size={12} className="text-muted" />
-                    ) : (
-                      <ChevronDown size={12} className="text-muted" />
-                    )}
+                    <span className="flex items-center gap-2 shrink-0">
+                      <span onClick={(e) => e.stopPropagation()}>
+                        <PostAnalysisButton
+                          compact
+                          title={b.name}
+                          description={b.description}
+                          source="Healthcare Breach Tracker"
+                        />
+                      </span>
+                      {expanded === i ? (
+                        <ChevronUp size={12} className="text-muted" />
+                      ) : (
+                        <ChevronDown size={12} className="text-muted" />
+                      )}
+                    </span>
                   </div>
                   {expanded === i && b.description && (
                     <div className="mt-2 pt-2 border-t border-line-1">
@@ -803,10 +864,20 @@ function ThreatReportsPanel() {
             <h3 className="font-display font-semibold text-sm">
               {(data.country as ThreatReportCountry).name} Threat Landscape
             </h3>
-            <span
-              className={`text-micro font-mono font-semibold px-2 py-0.5 rounded border ${riskColor((data.country as ThreatReportCountry).riskLevel)}`}
-            >
-              {(data.country as ThreatReportCountry).riskLevel}
+            <span className="flex items-center gap-2 shrink-0">
+              <PostAnalysisButton
+                title={`${(data.country as ThreatReportCountry).name} threat landscape`}
+                description={[
+                  `Top actors: ${(data.country as ThreatReportCountry).topActors?.join(', ') ?? ''}.`,
+                  `Recent incidents: ${(data.country as ThreatReportCountry).recentIncidents?.join('; ') ?? ''}.`,
+                ].join(' ')}
+                source="Threat Reports"
+              />
+              <span
+                className={`text-micro font-mono font-semibold px-2 py-0.5 rounded border ${riskColor((data.country as ThreatReportCountry).riskLevel)}`}
+              >
+                {(data.country as ThreatReportCountry).riskLevel}
+              </span>
             </span>
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
@@ -883,10 +954,21 @@ function ThreatReportsPanel() {
             <h3 className="font-display font-semibold text-sm">
               {(data.industry as ThreatReportIndustry).name} Threat Landscape
             </h3>
-            <span
-              className={`text-micro font-mono font-semibold px-2 py-0.5 rounded border ${riskColor((data.industry as ThreatReportIndustry).riskLevel)}`}
-            >
-              {(data.industry as ThreatReportIndustry).riskLevel}
+            <span className="flex items-center gap-2 shrink-0">
+              <PostAnalysisButton
+                title={`${(data.industry as ThreatReportIndustry).name} threat landscape`}
+                description={[
+                  `Top actors: ${(data.industry as ThreatReportIndustry).topActors?.join(', ') ?? ''}.`,
+                  `Common vectors: ${(data.industry as ThreatReportIndustry).commonVectors?.join(', ') ?? ''}.`,
+                  `Recent incidents: ${(data.industry as ThreatReportIndustry).recentIncidents?.join('; ') ?? ''}.`,
+                ].join(' ')}
+                source="Threat Reports"
+              />
+              <span
+                className={`text-micro font-mono font-semibold px-2 py-0.5 rounded border ${riskColor((data.industry as ThreatReportIndustry).riskLevel)}`}
+              >
+                {(data.industry as ThreatReportIndustry).riskLevel}
+              </span>
             </span>
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
@@ -943,11 +1025,21 @@ function ThreatReportsPanel() {
             <h3 className="font-display font-semibold text-sm">
               {(data.assessment as ThreatReportAssessment).domain} External Threat Assessment
             </h3>
-            <span
-              className={`text-micro font-mono font-semibold px-2 py-0.5 rounded border ${riskColor((data.assessment as ThreatReportAssessment).riskLevel)}`}
-            >
-              {(data.assessment as ThreatReportAssessment).riskLevel} (
-              {(data.assessment as ThreatReportAssessment).riskScore}/100)
+            <span className="flex items-center gap-2 shrink-0">
+              <PostAnalysisButton
+                title={`${(data.assessment as ThreatReportAssessment).domain} external threat assessment`}
+                description={[
+                  `Risk ${(data.assessment as ThreatReportAssessment).riskLevel} (${(data.assessment as ThreatReportAssessment).riskScore}/100).`,
+                  `Recommendations: ${(data.assessment as ThreatReportAssessment).sections?.recommendations?.join('; ') ?? ''}.`,
+                ].join(' ')}
+                source="Threat Reports"
+              />
+              <span
+                className={`text-micro font-mono font-semibold px-2 py-0.5 rounded border ${riskColor((data.assessment as ThreatReportAssessment).riskLevel)}`}
+              >
+                {(data.assessment as ThreatReportAssessment).riskLevel} (
+                {(data.assessment as ThreatReportAssessment).riskScore}/100)
+              </span>
             </span>
           </div>
           <div className="grid sm:grid-cols-2 gap-4">

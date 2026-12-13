@@ -3,6 +3,8 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { api } from '../../lib/api-client';
 import { Scale, Loader2, AlertTriangle, ChevronDown, ChevronRight } from 'lucide-react';
 import { errMessage } from '../../lib/log';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface AttributionAssessment {
   actor: string;
@@ -111,12 +113,31 @@ export default function AttributionFramework(): JSX.Element {
                   {assessment.confidence}%
                 </div>
                 <div className="text-micro font-mono text-muted">confidence</div>
+                <div className="mt-2 flex justify-end">
+                  <PostAnalysisButton
+                    title={assessment.actor}
+                    description={assessment.methodology ?? ''}
+                    source="Attribution Framework"
+                  />
+                </div>
               </div>
             </div>
             <div className="w-full bg-track rounded-full h-2">
               <div className="bg-rose-500 h-2 rounded-full" style={{ width: `${assessment.confidence}%` }} />
             </div>
           </div>
+          {assessment.evidence.length > 0 && (
+            <AiSummaryCard
+              surface="Attribution Framework"
+              requireAdmin={false}
+              autoFetch={false}
+              items={assessment.evidence.slice(0, 20).map((e) => ({
+                title: e.description,
+                body: `${e.type} · weight ${e.weight}`,
+                source: e.source,
+              }))}
+            />
+          )}
           <div className="surface-card-faint shadow-e1 overflow-hidden">
             <button
               type="button"
@@ -143,6 +164,12 @@ export default function AttributionFramework(): JSX.Element {
                         Weight: {e.weight} · Source: {e.source}
                       </div>
                     </div>
+                    <PostAnalysisButton
+                      compact
+                      title={e.description}
+                      description={`${e.type} · weight ${e.weight}`}
+                      source={e.source}
+                    />
                   </div>
                 ))}
               </div>

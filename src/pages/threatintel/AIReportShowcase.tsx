@@ -28,6 +28,8 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { McpStatusBanner } from '../../components/ti-mindmap-mcp/McpStatusBanner';
 import { SAMPLE_REPORTS, type SampleReport } from '../../data/threatintel/sample-reports';
 import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import {
   getStoredApiKey,
   probeConnection,
@@ -166,6 +168,13 @@ function SummaryTab({ data, sample }: { data: AnalyzerOutput; sample: SampleRepo
         <div className="text-right text-xs text-muted font-mono">
           <p>elapsed: {fmtTime(data.elapsed_ms)}</p>
           <p>chars: {data.textLength.toLocaleString()}</p>
+          <div className="mt-2 flex justify-end">
+            <PostAnalysisButton
+              title={data.title || sample.title}
+              description={data.summary?.text ?? sample.text.slice(0, 1500)}
+              source={sample.source}
+            />
+          </div>
         </div>
       </div>
       {data.summary?.text ? (
@@ -991,29 +1000,46 @@ export default function AIReportShowcase(): JSX.Element {
             {SAMPLE_REPORTS.length} curated samples
           </span>
         </div>
+        {SAMPLE_REPORTS.length > 0 && (
+          <div className="mb-4">
+            <AiSummaryCard
+              surface="AI Report Showcase"
+              requireAdmin={false}
+              autoFetch={false}
+              items={SAMPLE_REPORTS.slice(0, 20).map((r) => ({
+                title: r.title,
+                body: r.tags.join(', '),
+                source: r.source,
+              }))}
+            />
+          </div>
+        )}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           {SAMPLE_REPORTS.map((r) => {
             const active = r.id === selectedId;
             return (
-              <button
+              <div
                 key={r.id}
-                type="button"
-                onClick={() => handleSelect(r.id)}
-                className={`text-left rounded-xl border p-3 transition-all ${
+                className={`rounded-xl border transition-all ${
                   active
                     ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/30 shadow-e2'
                     : 'border-line-1 bg-slate-50 dark:bg-input-200 hover:border-rose-400/60'
                 }`}
               >
-                <div className="flex items-baseline justify-between gap-2 mb-1">
-                  <p className="text-sm font-medium text-heading line-clamp-2">{r.title}</p>
-                  {active && <CircleDot className="h-3 w-3 text-rose-500 shrink-0" />}
+                <button type="button" onClick={() => handleSelect(r.id)} className="w-full text-left p-3">
+                  <div className="flex items-baseline justify-between gap-2 mb-1">
+                    <p className="text-sm font-medium text-heading line-clamp-2">{r.title}</p>
+                    {active && <CircleDot className="h-3 w-3 text-rose-500 shrink-0" />}
+                  </div>
+                  <p className="text-micro font-mono uppercase tracking-wider text-muted mb-1">
+                    {r.source} · {r.publishedAt}
+                  </p>
+                  <p className="text-xs text-muted line-clamp-2">{r.tags.slice(0, 4).join(' · ')}</p>
+                </button>
+                <div className="flex justify-end px-3 pb-3">
+                  <PostAnalysisButton compact title={r.title} description={r.tags.join(', ')} source={r.source} />
                 </div>
-                <p className="text-micro font-mono uppercase tracking-wider text-muted mb-1">
-                  {r.source} · {r.publishedAt}
-                </p>
-                <p className="text-xs text-muted line-clamp-2">{r.tags.slice(0, 4).join(' · ')}</p>
-              </button>
+              </div>
             );
           })}
         </div>

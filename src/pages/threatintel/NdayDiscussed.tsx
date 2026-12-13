@@ -16,6 +16,8 @@ import { Input } from '../../components/ui/Input';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { relativeAgo } from '../../lib/relativeTime';
 import { sanitizeUrl } from '../../lib/sanitize-url';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface NdayItem {
   id: string;
@@ -151,6 +153,21 @@ export function NdayDiscussed({ compact = false }: { compact?: boolean }) {
         )}
         {data && visible.length === 0 && <p className="mt-2 text-mini text-muted">No CVEs match this filter.</p>}
         {visible.length > 0 && (
+          <div className="mt-2">
+            <AiSummaryCard
+              surface="nday.land Discussed"
+              dayKey={data?.generatedAt?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={visible.slice(0, 20).map((it) => ({
+                title: it.id,
+                body: `${it.title} · ${it.researchers} researchers · ${it.statuses.join(', ')}`,
+                source: 'nday.land',
+              }))}
+            />
+          </div>
+        )}
+        {visible.length > 0 && (
           <ol className="mt-2 grid gap-1.5 sm:grid-cols-2">
             {visible.map((it) => (
               <li key={it.id} className="rounded-control border border-line-1 bg-surface-100 px-2 py-1.5">
@@ -197,6 +214,14 @@ export function NdayDiscussed({ compact = false }: { compact?: boolean }) {
                   >
                     upstream <ExternalLink className="h-3 w-3" />
                   </a>
+                  <span className="ml-auto">
+                    <PostAnalysisButton
+                      compact
+                      title={it.id}
+                      description={`${it.title} - ${it.researchers} researchers in the last 7 days - upstream tags: ${it.statuses.join(', ')}`}
+                      source="nday.land"
+                    />
+                  </span>
                 </div>
               </li>
             ))}

@@ -4,6 +4,8 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { ExternalLink, Search, Terminal } from 'lucide-react';
 import { CLI_TOOLS, CATEGORY_LABELS, type ToolCategory, type CliTool } from '../../data/threatintel/osint-cli-tools';
 import { sanitizeUrl } from '../../lib/sanitize-url';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const ALL_CATS = Object.keys(CATEGORY_LABELS) as ToolCategory[];
 
@@ -91,6 +93,21 @@ export default function OsintCliTools(): JSX.Element {
         ))}
       </div>
 
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="OSINT CLI Tools"
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((tool) => ({
+              title: tool.name,
+              body: tool.desc,
+              source: 'OSINT CLI Tools',
+            }))}
+          />
+        </div>
+      )}
+
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((tool) => (
           <ToolCard key={tool.name + tool.repo} tool={tool} />
@@ -106,15 +123,18 @@ export default function OsintCliTools(): JSX.Element {
 
 function ToolCard({ tool }: { tool: CliTool }): JSX.Element {
   return (
-    <a
-      href={sanitizeUrl(tool.repo)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block surface-card p-4 transition-all hover:border-rose-500/50 hover:shadow-e3 hover:shadow-rose-500/5 hover:-translate-y-0.5"
-    >
+    <div className="block surface-card p-4 transition-all hover:border-rose-500/50 hover:shadow-e3 hover:shadow-rose-500/5 hover:-translate-y-0.5">
       <div className="flex items-start justify-between gap-2 mb-2">
-        <span className="font-mono font-semibold text-sm text-heading">{tool.name}</span>
-        <ExternalLink size={12} className="text-muted flex-shrink-0 mt-0.5" />
+        <a
+          href={sanitizeUrl(tool.repo)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-mono font-semibold text-sm text-heading hover:text-rose-600 dark:hover:text-rose-400 inline-flex items-center gap-1 min-w-0"
+        >
+          <span className="truncate">{tool.name}</span>
+          <ExternalLink size={12} className="text-muted flex-shrink-0 mt-0.5" />
+        </a>
+        <PostAnalysisButton compact title={tool.name} description={tool.desc} source="OSINT CLI Tools" />
       </div>
       <p className="text-xs text-muted leading-relaxed mb-3 line-clamp-2">{tool.desc}</p>
       <div className="flex items-center gap-2 flex-wrap">
@@ -128,6 +148,6 @@ function ToolCard({ tool }: { tool: CliTool }): JSX.Element {
         )}
         {tool.stars && <span className="text-micro font-mono text-amber-600 dark:text-amber-400">{tool.stars}</span>}
       </div>
-    </a>
+    </div>
   );
 }

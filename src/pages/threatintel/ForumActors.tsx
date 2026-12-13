@@ -19,6 +19,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AlertTriangle, AtSign, CalendarClock, Globe, KeyRound, Search, ShieldOff, User } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { Card } from '../../components/ui/Card';
 import { StatCards } from '../../components/ui/StatCards';
 import { useApiData } from '../../hooks/useApiData';
@@ -181,6 +183,20 @@ export default function ForumActors(): JSX.Element {
         )}
 
         {data && !loading && data.matches.length > 0 && (
+          <AiSummaryCard
+            surface="Forum Actors"
+            dayKey={data.generated_at?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={data.matches.slice(0, 20).map((a) => ({
+              title: a.username,
+              body: `${a.posts ?? 0} posts, ${a.threads ?? 0} threads${a.registration_ip ? `, registration IP ${a.registration_ip}` : ''}${a.last_ip ? `, last IP ${a.last_ip}` : ''}`,
+              source: 'Forum Actors',
+            }))}
+          />
+        )}
+
+        {data && !loading && data.matches.length > 0 && (
           <div className="space-y-3">
             {data.matches.map((a) => (
               <Card key={`${a.uid}-${a.username}`} padding="md" radius="panel" tone="rose">
@@ -205,7 +221,13 @@ export default function ForumActors(): JSX.Element {
                     </p>
                   </div>
                   <div className="text-right font-mono text-micro text-muted">
-                    <p>
+                    <PostAnalysisButton
+                      compact
+                      title={a.username}
+                      description={`${a.posts ?? 0} posts, ${a.threads ?? 0} threads, registered ${fmtDate(a.registered_at)}${a.registration_ip ? `, registration IP ${a.registration_ip}` : ''}${a.last_ip ? `, last IP ${a.last_ip}` : ''}`}
+                      source="Forum Actors"
+                    />
+                    <p className="mt-1">
                       <CalendarClock size={11} className="mr-1 inline" aria-hidden="true" />
                       registered {fmtDate(a.registered_at)}
                     </p>

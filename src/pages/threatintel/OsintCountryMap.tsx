@@ -2,6 +2,8 @@ import { useMemo, useState, lazy, Suspense, type JSX } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { ExternalLink, Globe, Search, X } from 'lucide-react';
 import { sanitizeUrl } from '../../lib/sanitize-url';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import {
   OSINT_COUNTRIES,
   CATEGORY_LABELS,
@@ -370,13 +372,21 @@ export default function OsintCountryMap(): JSX.Element {
                       {selectedResources.length} of {selectedCountry.resources.length} resources
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleSelect(null)}
-                    className="text-muted hover:text-muted dark:hover:text-inverted p-1"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <PostAnalysisButton
+                      compact
+                      title={selectedCountry.name}
+                      description={`${selectedCountry.resources.length} OSINT resources catalogued for ${selectedCountry.name}.`}
+                      source="OSINT Country Resources"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleSelect(null)}
+                      className="text-muted hover:text-muted dark:hover:text-inverted p-1"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
 
                 {/* Category filters */}
@@ -406,6 +416,21 @@ export default function OsintCountryMap(): JSX.Element {
                         </button>
                       );
                     })}
+                  </div>
+                )}
+
+                {selectedResources.length > 0 && (
+                  <div className="px-3 pt-3 shrink-0">
+                    <AiSummaryCard
+                      surface={`OSINT Resources - ${selectedCountry.name}`}
+                      requireAdmin={false}
+                      autoFetch={false}
+                      items={selectedResources.slice(0, 20).map((r) => ({
+                        title: r.name,
+                        body: `${CATEGORY_LABELS[r.category] ?? r.category} - ${r.url}`,
+                        source: selectedCountry.name,
+                      }))}
+                    />
                   </div>
                 )}
 
@@ -499,6 +524,12 @@ function ResourceRow({ resource }: { resource: OsintCountryResource }): JSX.Elem
         <span className="text-micro px-1.5 py-0.5 rounded-full bg-surface-300/50 text-muted shrink-0">
           {CATEGORY_LABELS[resource.category] ?? resource.category}
         </span>
+        <PostAnalysisButton
+          compact
+          title={resource.name}
+          description={`${CATEGORY_LABELS[resource.category] ?? resource.category} - ${resource.url}`}
+          source="OSINT Country Resources"
+        />
       </div>
       <button
         type="button"

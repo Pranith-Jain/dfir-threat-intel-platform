@@ -3,6 +3,8 @@ import { AlertTriangle, Bug, ExternalLink, FileText, Link2, Search, Shield, Targ
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
 import { AGENTIC_REPORTS, AGENTIC_BY_ID, type AgenticReport } from '../../data/threatintel/agentic-reports';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 const SEVERITY_STYLES: Record<string, string> = {
   critical: 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800',
@@ -62,40 +64,55 @@ export default function AgenticReports(): JSX.Element {
         </div>
       </div>
 
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Agentic Reports"
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((r) => ({
+              title: r.title,
+              body: r.summary ?? '',
+              source: 'Agentic Reports',
+            }))}
+          />
+        </div>
+      )}
+
       {/* Report cards */}
       <div className="space-y-3">
         {filtered.map((r) => (
-          <button
-            key={r.id}
-            type="button"
-            onClick={() => setSelectedId(r.id)}
-            className="w-full text-left surface-card p-4 hover:border-rose-400/60 hover:shadow-e2 transition-all"
-          >
-            <div className="flex flex-wrap items-start gap-2 mb-2">
-              <span
-                className={`text-micro font-mono uppercase tracking-wider rounded border px-1.5 py-0.5 shrink-0 ${SEVERITY_STYLES[r.severity]}`}
-              >
-                {r.severity}
-              </span>
-              <span className="text-micro font-mono text-muted shrink-0">{r.tlp}</span>
-              <h3 className="text-sm font-semibold text-heading flex-1 min-w-0">{r.title}</h3>
-            </div>
-            <p className="text-xs text-muted font-mono mb-2">
-              {r.publishedAt} · {r.sources.length} source{r.sources.length === 1 ? '' : 's'} · {r.attribution.actor}
-            </p>
-            <p className="text-xs text-body line-clamp-2 mb-2">{r.summary}</p>
-            <div className="flex flex-wrap gap-1">
-              {r.tags.slice(0, 5).map((t) => (
+          <div key={r.id} className="surface-card hover:border-rose-400/60 hover:shadow-e2 transition-all">
+            <button type="button" onClick={() => setSelectedId(r.id)} className="w-full text-left p-4">
+              <div className="flex flex-wrap items-start gap-2 mb-2">
                 <span
-                  key={t}
-                  className="text-micro font-mono px-1.5 py-0.5 rounded border border-line-1 bg-surface-200 text-muted"
+                  className={`text-micro font-mono uppercase tracking-wider rounded border px-1.5 py-0.5 shrink-0 ${SEVERITY_STYLES[r.severity]}`}
                 >
-                  {t}
+                  {r.severity}
                 </span>
-              ))}
-              {r.tags.length > 5 && <span className="text-micro font-mono text-muted">+{r.tags.length - 5}</span>}
+                <span className="text-micro font-mono text-muted shrink-0">{r.tlp}</span>
+                <h3 className="text-sm font-semibold text-heading flex-1 min-w-0">{r.title}</h3>
+              </div>
+              <p className="text-xs text-muted font-mono mb-2">
+                {r.publishedAt} · {r.sources.length} source{r.sources.length === 1 ? '' : 's'} · {r.attribution.actor}
+              </p>
+              <p className="text-xs text-body line-clamp-2 mb-2">{r.summary}</p>
+              <div className="flex flex-wrap gap-1">
+                {r.tags.slice(0, 5).map((t) => (
+                  <span
+                    key={t}
+                    className="text-micro font-mono px-1.5 py-0.5 rounded border border-line-1 bg-surface-200 text-muted"
+                  >
+                    {t}
+                  </span>
+                ))}
+                {r.tags.length > 5 && <span className="text-micro font-mono text-muted">+{r.tags.length - 5}</span>}
+              </div>
+            </button>
+            <div className="flex justify-end px-4 pb-4">
+              <PostAnalysisButton compact title={r.title} description={r.summary ?? ''} source="Agentic Reports" />
             </div>
-          </button>
+          </div>
         ))}
         {filtered.length === 0 && (
           <div className="rounded-xl border border-line-1 bg-surface-200 p-8 text-center text-sm text-muted">
@@ -139,6 +156,9 @@ function ReportDetail({ report }: { report: AgenticReport }) {
       }
       maxWidthClass="max-w-5xl"
     >
+      <div className="mb-4 flex justify-end">
+        <PostAnalysisButton title={report.title} description={report.summary ?? ''} source="Agentic Reports" />
+      </div>
       {/* Sources Table */}
       {report.sources.length > 0 && (
         <Section title="Source Reports" icon={<FileText className="h-4 w-4" />} count={report.sources.length}>

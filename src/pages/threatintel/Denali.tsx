@@ -7,6 +7,7 @@ import { renderMarkdown } from '../../components/dfir/report-view-helpers';
 import { ExternalLink, Loader2, ScanSearch, Search, ShieldCheck } from 'lucide-react';
 import { errMessage } from '../../lib/log';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 /**
  * Denali — evidence-led, provider-neutral AI security (transilienceai, Apache-2.0).
@@ -245,20 +246,21 @@ export default function Denali(): JSX.Element {
       {tab === 'rules' && (
         <div className="grid gap-2">
           {rules.map((r) => (
-            <button
-              key={r.uid}
-              onClick={() => openRule(r.uid)}
-              className="surface-card text-left p-3 hover:border-brand-400 transition-colors"
-            >
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className={`text-[11px] font-bold px-2 py-0.5 rounded border ${KIND_STYLES[r.kind] ?? ''}`}>
-                  {r.kind === 'issue' ? 'ISSUE' : 'RUNTIME'}
-                </span>
-                <span className="font-semibold text-sm text-heading">{r.title}</span>
+            <div key={r.uid} className="surface-card p-3 hover:border-brand-400 transition-colors">
+              <button onClick={() => openRule(r.uid)} className="w-full text-left">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded border ${KIND_STYLES[r.kind] ?? ''}`}>
+                    {r.kind === 'issue' ? 'ISSUE' : 'RUNTIME'}
+                  </span>
+                  <span className="font-semibold text-sm text-heading">{r.title}</span>
+                </div>
+                <p className="text-sm text-body mt-1">{r.description}</p>
+                <p className="font-mono text-xs text-muted mt-1">{r.uid}</p>
+              </button>
+              <div className="mt-2 flex justify-end">
+                <PostAnalysisButton compact title={`${r.uid} ${r.title}`} description={r.description} source="Denali" />
               </div>
-              <p className="text-sm text-body mt-1">{r.description}</p>
-              <p className="font-mono text-xs text-muted mt-1">{r.uid}</p>
-            </button>
+            </div>
           ))}
           {rules.length === 0 && !loading && <p className="text-sm text-muted">No rules match.</p>}
         </div>
@@ -305,19 +307,20 @@ export default function Denali(): JSX.Element {
       {tab === 'docs' && (
         <div className="grid gap-2">
           {docs.map((d) => (
-            <button
-              key={d.slug}
-              onClick={() => openDoc(d.slug)}
-              className="surface-card text-left p-3 hover:border-brand-400 transition-colors"
-            >
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded border border-line-1 text-muted uppercase">
-                  {d.kind}
-                </span>
-                <span className="font-semibold text-sm text-heading">{d.title}</span>
+            <div key={d.slug} className="surface-card p-3 hover:border-brand-400 transition-colors">
+              <button onClick={() => openDoc(d.slug)} className="w-full text-left">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded border border-line-1 text-muted uppercase">
+                    {d.kind}
+                  </span>
+                  <span className="font-semibold text-sm text-heading">{d.title}</span>
+                </div>
+                <p className="text-sm text-body mt-1 line-clamp-2">{d.summary}</p>
+              </button>
+              <div className="mt-2 flex justify-end">
+                <PostAnalysisButton compact title={d.title} description={d.summary} source="Denali" />
               </div>
-              <p className="text-sm text-body mt-1 line-clamp-2">{d.summary}</p>
-            </button>
+            </div>
           ))}
           {docs.length === 0 && <p className="text-sm text-muted">No docs match.</p>}
         </div>
@@ -400,7 +403,14 @@ export default function Denali(): JSX.Element {
         {ruleBody && (
           <div className="space-y-4 max-h-[70vh] overflow-y-auto">
             <div>
-              <p className="font-semibold text-heading">{ruleBody.title}</p>
+              <div className="flex items-start justify-between gap-2">
+                <p className="font-semibold text-heading">{ruleBody.title}</p>
+                <PostAnalysisButton
+                  title={`${ruleBody.uid} ${ruleBody.title}`}
+                  description={ruleBody.description}
+                  source="Denali"
+                />
+              </div>
               <p className="text-sm text-body mt-1">{ruleBody.description}</p>
             </div>
             <div className="border-l-2 border-amber-500 pl-4 py-2 bg-amber-50 dark:bg-amber-950/20 rounded-r-lg">

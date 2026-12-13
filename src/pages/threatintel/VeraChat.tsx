@@ -42,6 +42,7 @@ import { DetectionGenerate } from '../../components/threatintel/DetectionGenerat
 import { BulkIocInput } from '../../components/threatintel/BulkIocInput';
 import { useToast } from '../../components/ui/Toast';
 import { downloadBlob } from '../../lib/download';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { errMessage } from '../../lib/log';
 
 // ── Types ───────────────────────────────────────────────────────────────
@@ -982,6 +983,15 @@ export default function VeraChat(): JSX.Element {
                             </div>
                             {msg.content && (
                               <div className="flex items-center gap-1.5">
+                                <PostAnalysisButton
+                                  compact
+                                  title={(i > 0 && chatMessages[i - 1]?.role === 'user'
+                                    ? chatMessages[i - 1]!.content
+                                    : 'Vera response'
+                                  ).slice(0, 120)}
+                                  description={msg.content}
+                                  source="Vera"
+                                />
                                 <button
                                   type="button"
                                   onClick={() => {

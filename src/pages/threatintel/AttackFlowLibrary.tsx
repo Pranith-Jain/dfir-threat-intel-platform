@@ -3,6 +3,8 @@ import { GitBranch, ExternalLink, Loader2, X } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { StixObjectTable, StixRelationshipGraph, type StixBundle } from '../../components/StixBundleViewer';
 import { errMessage } from '../../lib/log';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 
 interface FlowEntry {
   name: string;
@@ -252,6 +254,22 @@ export default function AttackFlowLibrary(): JSX.Element {
         </div>
       )}
 
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Attack Flow Library"
+            dayKey={data?.generated_at?.slice(0, 10)}
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((flow) => ({
+              title: flow.name,
+              body: flow.filename ?? '',
+              source: 'Attack Flow Library',
+            }))}
+          />
+        </div>
+      )}
+
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((flow) => {
           const ghHref = safeHref(flow.html_url);
@@ -289,6 +307,12 @@ export default function AttackFlowLibrary(): JSX.Element {
                     GitHub <ExternalLink size={10} className="opacity-60" />
                   </a>
                 )}
+                <PostAnalysisButton
+                  compact
+                  title={flow.name}
+                  description={flow.filename ?? ''}
+                  source="Attack Flow Library"
+                />
               </div>
             </div>
           );

@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { AlertTriangle, ChevronDown, ChevronUp, ExternalLink, FileText, Search, Shield } from 'lucide-react';
 import {
   REPORTS,
@@ -100,6 +102,21 @@ export default function ThreatIntelReports(): JSX.Element {
           </button>
         ))}
       </div>
+
+      {filtered.length > 0 && (
+        <div className="mb-4">
+          <AiSummaryCard
+            surface="Threat Intel Reports"
+            requireAdmin={false}
+            autoFetch={false}
+            items={filtered.slice(0, 20).map((r) => ({
+              title: r.title,
+              body: r.summary,
+              source: r.source,
+            }))}
+          />
+        </div>
+      )}
 
       <div className="space-y-3">
         {filtered.map((report) => (
@@ -217,14 +234,17 @@ function ReportCard({
             </div>
           )}
 
-          <a
-            href={sanitizeUrl(report.sourceUrl)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-rose-600 dark:text-rose-400 hover:underline transition-colors"
-          >
-            Read full report <ExternalLink size={11} />
-          </a>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={sanitizeUrl(report.sourceUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-mono text-rose-600 dark:text-rose-400 hover:underline transition-colors"
+            >
+              Read full report <ExternalLink size={11} />
+            </a>
+            <PostAnalysisButton compact title={report.title} description={report.summary} source={report.source} />
+          </div>
         </div>
       )}
     </div>

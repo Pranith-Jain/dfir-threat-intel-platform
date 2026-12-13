@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { errMessage } from '../../lib/log';
 import {
   Search,
@@ -231,6 +233,20 @@ export default function InfraSearch(): JSX.Element {
             )}
           </div>
 
+          {filtered.length > 0 && (
+            <AiSummaryCard
+              surface="Infrastructure Search"
+              dayKey={result.generated_at?.slice(0, 10)}
+              requireAdmin={false}
+              autoFetch={false}
+              items={filtered.slice(0, 20).map((r) => ({
+                title: r.name,
+                body: `${r.category} at ${r.lat.toFixed(4)}, ${r.lon.toFixed(4)}`,
+                source: 'OpenStreetMap',
+              }))}
+            />
+          )}
+
           {/* Map + Results side by side */}
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-4">
             {/* Map */}
@@ -345,6 +361,12 @@ export default function InfraSearch(): JSX.Element {
                       <span className="text-micro font-mono px-1.5 py-0.5 rounded bg-surface-300 text-muted shrink-0">
                         {r.category}
                       </span>
+                      <PostAnalysisButton
+                        compact
+                        title={r.name}
+                        description={`${r.category} infrastructure at ${r.lat.toFixed(4)}, ${r.lon.toFixed(4)}`}
+                        source="OpenStreetMap"
+                      />
                     </div>
                   ))}
                 </div>

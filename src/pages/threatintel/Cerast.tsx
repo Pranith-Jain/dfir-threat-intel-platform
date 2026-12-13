@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
 import { PageMeta } from '../../components/PageMeta';
 import { Search, Globe, Loader2, ExternalLink, Shield, AlertTriangle } from 'lucide-react';
@@ -160,6 +162,19 @@ export default function Cerast() {
                 </div>
               )}
 
+              {data.results.length > 0 && (
+                <AiSummaryCard
+                  surface="Cerast Intelligence"
+                  requireAdmin={false}
+                  autoFetch={false}
+                  items={data.results.slice(0, 20).map((r) => ({
+                    title: `${r.domain}${r.path ?? ''}`,
+                    body: `${r.category} - ${r.impact} impact`,
+                    source: 'Cerast',
+                  }))}
+                />
+              )}
+
               {/* Table */}
               {data.results.length > 0 && (
                 <div className="overflow-x-auto rounded-xl border border-line-1 bg-surface-200">
@@ -250,6 +265,19 @@ export default function Cerast() {
                           sortValue: (r: (typeof data.results)[number]) => r.created ?? '',
                           render: (r) => (
                             <span className="text-xs text-muted font-mono whitespace-nowrap">{fmtDate(r.created)}</span>
+                          ),
+                        },
+                        {
+                          key: 'analyze',
+                          header: '',
+                          sortValue: (r: (typeof data.results)[number]) => r.domain,
+                          render: (r) => (
+                            <PostAnalysisButton
+                              compact
+                              title={`${r.domain}${r.path ?? ''}`}
+                              description={`${r.category} - ${r.impact} impact`}
+                              source="Cerast"
+                            />
                           ),
                         },
                       ] as DataTableColumn<(typeof data.results)[number]>[]

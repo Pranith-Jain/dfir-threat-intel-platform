@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
+import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
 import { Activity, AlertTriangle, CheckCircle2, HelpCircle, Clock } from 'lucide-react';
 
@@ -173,6 +175,21 @@ export default function CollectionSlo(): JSX.Element {
             })}
           </div>
 
+          {filtered.length > 0 && (
+            <div className="mb-4">
+              <AiSummaryCard
+                surface="Collection SLO"
+                requireAdmin={false}
+                autoFetch={false}
+                items={filtered.slice(0, 20).map((s) => ({
+                  title: s.label,
+                  body: `${s.status} - ${s.reason}`,
+                  source: s.category ?? 'Collection SLO',
+                }))}
+              />
+            </div>
+          )}
+
           {/* Source table */}
           <div className="surface-card overflow-hidden">
             <div className="overflow-x-auto">
@@ -241,6 +258,19 @@ export default function CollectionSlo(): JSX.Element {
                         >
                           {s.metrics?.sources_ok ?? '-'}
                         </span>
+                      ),
+                    },
+                    {
+                      key: 'analyze',
+                      header: '',
+                      sortValue: (s: CollectorSlo) => s.label,
+                      render: (s) => (
+                        <PostAnalysisButton
+                          compact
+                          title={s.label}
+                          description={`${s.status} - ${s.reason}`}
+                          source={s.category ?? 'Collection SLO'}
+                        />
                       ),
                     },
                   ] as DataTableColumn<CollectorSlo>[]
