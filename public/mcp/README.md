@@ -1,6 +1,6 @@
 # DFIR-ThreatIntel MCP - tool catalog
 
-**484 tools** | live at `https://pranithjain.qzz.io/api/mcp` (streamable HTTP).
+**501 tools** | live at `https://pranithjain.qzz.io/api/mcp` (streamable HTTP).
 
 ## Quick start
 
@@ -14,7 +14,7 @@
 
 ## Tools by category
 
-### other (367)
+### other (384)
 
 - `aad_attack_coverage` - Return the consolidated ATT&CK Navigator layer: 124 techniques scored by how many rules name each one, with the rule descriptions in the comments. Identifies which attacker techniques are best covered by agentic attack detections.
 - `aad_get_framework` - Return one agentic attack framework: coverage counts, ATT&CK techniques with rule-count scores, sourced indicators (value, confidence, context, publication) and an upstream deep link. Use aad_list_frameworks first to discover slugs.
@@ -44,6 +44,11 @@
 - `art_get_technique` - Return one Atomic Red Team technique with its test metadata: test names, GUIDs, plain descriptions, supported platforms, executor type and elevation flag, input argument names and dependency counts. Raw commands are not vendored; every test deep-links upstream. Use art_list_techniques first to discover ids.
 - `art_list_techniques` - List Atomic Red Team ATT&CK techniques (353 techniques, ~1,950 tests) as presented by atomicredteam.io. Filter by platform (windows/linux/macos/...), executor type (powershell/sh/bash/command_prompt/manual), subtechnique flag, minimum test count or keyword.
 - `art_stats` - Return Atomic Red Team catalog stats: techniques, tests, platform and executor breakdowns, plus cache state.
+- `bh_list_breaches` - List data breaches mirrored from breach.house public breach tracker (target, source, country, discovery date, leak status).
+- `bh_list_countries` - List countries with per-type attack counts mirrored from breach.house public country index. Use code= for one country report.
+- `bh_list_groups` - List ransomware threat-actor groups from the breach.house public group index with target counts and last-seen dates.
+- `bh_list_victims` - List ransomware victims mirrored from breach.house public victim tracker (target, actor, country, sector, discovery date, leak status). Filter by keyword, group, country or leak status.
+- `bh_stats` - Counts, licence and cache state for the BreachHouse metadata mirror. The upstream JSON API is disallowed by robots.txt and is never called.
 - `briefings_related` - Find prior briefings related to a given briefing — links by shared IOCs (domains/IPs/hashes/URL hosts) or shared tactic keywords, ranked by match count then severity then recency. Case-triage linkage (port of the CTI case-queue related-case matcher).
 - `btc_abuse_check` - Check a Bitcoin address for abuse/scam reports on ChainAbuse. Returns the `verdict` field, which is authoritative: "flagged" means abuse reports exist, "clean" means the lookup completed and found none, and "unknown" means the lookup did NOT complete (missing CHAINABUSE_API_KEY or upstream error) — an "unknown" verdict is NOT evidence of a clean address and must not be reported as such. On "flagged", reports include categories (phishing, ransomware, scam, etc.), descriptions, and associated scam types. Useful for tracing illicit crypto transactions.
 - `btt_list_tools` - List 75 blue-team tools across 13 categories from A-poc/BlueTeam-Tools (network discovery, threat hunting, security monitoring, forensics, incident response). Metadata only: names, one-line summaries and public links; every record deep-links upstream. Filter by category or keyword.
@@ -74,6 +79,9 @@
 - `cti_bookmarks_list` - List curated CTI bookmarks (threat intel links, tools, feeds, frameworks). Filter by level (Operational, Tactical, Strategic, Tools), category, integration status (live, reference, missing), or keyword.
 - `cti_bookmarks_stats` - Return cache + manifest stats for the CTI Bookmarks directory: totals by level and integration status (live/reference/missing gap counts).
 - `cyber_news` - Aggregate cybersecurity news from 11 RSS feeds across 5 tiers (Advisory, Exploit, Research, Vendor, Community). Supports tier filtering and keyword search. Sources: CISA, Rapid7, Packet Storm, BleepingComputer, Hacker News, GitHub Security, ZDI, Reddit netsec/exploitdev/bugbounty.
+- `darkus_blacklist` - Check a URL’s MD5 against Ahmia’s public banned list. A hit is a reputation signal, not a verdict about site safety; an unavailable upstream is reported as unknown, never clean.
+- `darkus_engines` - Catalog of the four Darkus search engines (Ahmia clear web + three onion engines), their selectors and access mode, the Ahmia MD5 banned-list endpoint and the supported commands. Onion engines require a local Tor circuit.
+- `darkus_search` - Search Ahmia’s public clear-web index for onion links (title, address, description, timestamp, MD5). Onion engines return a liveOnly deep link rather than fetching. Read-only GET; addresses are plain text, not endorsements.
 - `db_get_brief` - Return the full daily intelligence brief for a given type and date. Includes executive summary, key findings, events/incidents, and structured data. Use db_list_briefs to discover available dates.
 - `db_list_briefs` - List available daily intelligence briefs by type (cyber, deepfake, disaster). Returns dates and metadata. Use db_get_brief to retrieve the full brief body.
 - `db_stats` - Return cache + manifest stats for the Daily Briefs data: index loaded, body-cache sizes and hit ratios. Useful for diagnosing cold-start latency.
@@ -262,6 +270,12 @@
 - `rs_list_sources` - List the 12 integrated external recon sources (Awesome Asset Discovery CC0, ArtexPot, AI Honeypot feed, offensive.agency API, Offensive AI Intel, ARTEX.sh, ScanMalware, MaxIntel, OSINT.link, vulnlookup.ndaal.eu, aitmpl, HackLLM). Filter by kind (repo/site/api/feed/directory), access (mirror/live/feed/deep-link) or keyword, with each source licence.
 - `rs_recent_detections` - Recent AI-honeypot detections (reworr): which AI hacking agents the public honeypots caught, with date and a one-line summary. From the upstream Atom feed.
 - `rs_stats` - Counts for the recon-sources vertical: sources by access mode, mirrored entries per source, and live-API endpoint catalogs.
+- `rsc_get_group` - Return one RansomScope ransomware group by slug, STIX id or name.
+- `rsc_list_cves` - List CVEs from the RansomScope TLP:CLEAR bundle (NVD/CISA KEV metadata). Filter by keyword (id, vendor, product) with limit/offset.
+- `rsc_list_detections` - List detection rules from the RansomScope TLP:CLEAR bundle (KQL/Sigma/YARA/SPL). Filter by rule type, group or keyword.
+- `rsc_list_groups` - List ransomware threat-actor groups from the RansomScope TLP:CLEAR STIX bundle (14 actor/intrusion-set objects). Filter by keyword. Every group deep-links its upstream profile.
+- `rsc_list_iocs` - List IOCs from the RansomScope TLP:CLEAR bundle (SHA-256/SHA-1/MD5 hashes, IPs, domains, URLs from abuse.ch ThreatFox). Filter by type, group or keyword.
+- `rsc_stats` - Counts, licence and upstream source policy for the RansomScope mirror, plus cache state. Use it to confirm restricted-source records are withheld.
 - `sc_feed` - SecurityContext 30-day escalation feed: newly known exploited CVEs, first public exploits/nuclei templates, severity raises and NVD rejections. Filter by changed, severity, exploit, ecosystem, vendor or product.
 - `sc_get` - Get one SecurityContext object: a repository (owner/name, its whole security report), CVE, package (ecosystem/name), organization, library or NVD product. Use sc_search first to discover exact keys.
 - `sc_index` - SecurityContext dataset index: provenance, scope, counts (repositories, packages, CVEs, advisories), finding totals, source freshness and what changed in the last 7 days. Call this first to orient before other sc_* tools.
@@ -361,6 +375,9 @@
 - `veris_list_fields` - List VERIS incident-taxonomy fields: the standard vocabulary for describing who did what to which asset with what result (actor.external.motive, action.hacking.variety, asset.assets.variety…). Filter by section (action, actor, asset, attribute, victim, impact, timeline, discovery_method, …) or keyword.
 - `veris_stats` - Return cache + manifest stats for the VERIS taxonomy: field counts by section.
 - `virushee_check` - Check a file hash (MD5/SHA1/SHA256) against the Virushee multi-engine AV database. Returns detection ratio and per-engine results. No API key required.
+- `vulnology_get_weakness` - Metadata for one formalized CWE weakness: clause kinds, model/theorem identifiers, counterexample boundary count, module path and upstream links. No Lean source or upstream prose is included.
+- `vulnology_list_weaknesses` - List CWE weaknesses from the Vulnology Lean 4 formalisation mirror (id, name, abstraction, status, formalized flag, clause/theorem/boundary counts). Filter by keyword, abstraction, status or formalized. Each row deep-links the upstream Lean module and the Cyber platform.
+- `vulnology_stats` - Corpus + cache stats for the Vulnology mirror: formalized weaknesses, parent proofs, catalogue entries/views, Lean module counts, catalogue version and licence.
 - `wdtb_get_brief` - Return the full Webamon Daily Threat Brief for a given date. Includes estate stats, KPIs (new domains, takedowns, infra changes), notable movements (growth/takedown/rotation/lure-refresh), campaigns worth a look, and emerging clusters. Use wdtb_list_briefs to discover dates.
 - `wdtb_latest` - Return the most recent Webamon Daily Threat Brief. Includes estate stats, KPIs, notable movements, campaigns, and emerging clusters.
 - `wdtb_list_briefs` - List available Webamon Daily Threat Briefs. Returns dates and metadata (KPI count, campaign count, movement count). Use wdtb_get_brief to retrieve the full brief.
