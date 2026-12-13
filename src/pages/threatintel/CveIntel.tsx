@@ -8,6 +8,7 @@ const CveList = lazy(() => import('./CveList'));
 const RdintelCve = lazy(() => import('./RdintelCve'));
 const Tldrcve = lazy(() => import('./Tldrcve'));
 const CveTrends = lazy(() => import('./CveTrends'));
+const NdayDiscussed = lazy(() => import('./NdayDiscussed'));
 const OffseqThreats = lazy(() => import('./Offseq'));
 const OffseqMap = lazy(() => import('./OffseqMap'));
 const CveExploits = lazy(() => import('./CveExploits'));
@@ -27,6 +28,7 @@ type TabId =
   | 'tldrcve'
   | 'all'
   | 'trending'
+  | 'discussed'
   | 'offseq'
   | 'offseq-map'
   | 'exploits'
@@ -57,6 +59,11 @@ const TABS: Array<{ id: TabId; label: string; desc: string }> = [
     id: 'trending',
     label: 'Trending',
     desc: 'CVEs trending on social media (cvemon) with CVSS, KEV, EPSS and exploit status — discussion ahead of confirmation',
+  },
+  {
+    id: 'discussed',
+    label: 'Discussed (nday)',
+    desc: 'CVEs researchers posted about on X in the last 7 days (nday.land), ranked by how many researchers mentioned them — attention, not exploitation',
   },
   {
     id: 'offseq',
@@ -172,6 +179,7 @@ export default function CveIntel(): JSX.Element {
           {activeTab === 'tldrcve' && <Tldrcve bare />}
           {activeTab === 'all' && <CveList bare />}
           {activeTab === 'trending' && <CveTrends />}
+          {activeTab === 'discussed' && <NdayDiscussed />}
           {activeTab === 'offseq' && <OffseqThreats bare />}
           {activeTab === 'offseq-map' && <OffseqMap />}
           {activeTab === 'exploits' && <CveExploits />}

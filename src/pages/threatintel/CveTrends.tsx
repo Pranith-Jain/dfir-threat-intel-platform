@@ -9,6 +9,7 @@ import HexBrainLink from '../../components/HexBrainLink';
 import { SEVERITY_TONE } from '../../components/severity';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
+import NdayDiscussed from './NdayDiscussed';
 
 /**
  * Trending CVEs.
@@ -63,9 +64,17 @@ interface VulnTrackerTrending {
   upstream: { site: string; url: string; attribution: string };
   count: number;
   items: Array<{
-    id: string; rank: number; title: string; severity: string; cvss: number | null;
-    exploited: boolean; people: number; posts: number; lastPostedAt: string | null;
-    published: string | null; url: string;
+    id: string;
+    rank: number;
+    title: string;
+    severity: string;
+    cvss: number | null;
+    exploited: boolean;
+    people: number;
+    posts: number;
+    lastPostedAt: string | null;
+    published: string | null;
+    url: string;
   }>;
 }
 
@@ -314,35 +323,65 @@ export default function CveTrends(): JSX.Element {
               <h2 className="flex items-center gap-1.5 text-sm font-semibold text-heading">
                 <Users className="h-4 w-4 text-sky-500" />
                 VulnTracker — Bluesky attention
-                <span className="rounded border border-line-1 bg-surface-100 px-1.5 py-0.5 text-[10px] font-mono font-normal text-muted">24h</span>
+                <span className="rounded border border-line-1 bg-surface-100 px-1.5 py-0.5 text-[10px] font-mono font-normal text-muted">
+                  24h
+                </span>
               </h2>
-              <a href={sanitizeUrl(vulnTracker.upstream.url)} target="_blank" rel="noopener noreferrer" className="text-[11px] text-muted underline hover:text-accent">
+              <a
+                href={sanitizeUrl(vulnTracker.upstream.url)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] text-muted underline hover:text-accent"
+              >
                 source: vulntracker.io
               </a>
             </div>
             <p className="mt-1 text-[11px] text-muted">
-              {vulnTracker.upstream.attribution} Ranking is by distinct people, not CVSS — attention is not confirmation.
+              {vulnTracker.upstream.attribution} Ranking is by distinct people, not CVSS — attention is not
+              confirmation.
             </p>
             <ol className="mt-2 grid gap-1.5 sm:grid-cols-2">
               {vulnTracker.items.slice(0, 10).map((c) => (
                 <li key={c.id} className="rounded border border-line-1 bg-surface-100 px-2 py-1.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="w-4 shrink-0 font-mono text-[10px] text-muted">{c.rank}</span>
-                    <Link to={`/threatintel/cve-list?q=${encodeURIComponent(c.id)}`} className="shrink-0 font-mono text-xs font-semibold text-sky-600 hover:underline dark:text-sky-400">{c.id}</Link>
+                    <Link
+                      to={`/threatintel/cve-list?q=${encodeURIComponent(c.id)}`}
+                      className="shrink-0 font-mono text-xs font-semibold text-sky-600 hover:underline dark:text-sky-400"
+                    >
+                      {c.id}
+                    </Link>
                     {c.severity !== 'UNKNOWN' && (
-                      <span className={`shrink-0 rounded border px-1 py-0.5 text-[9px] font-mono ${toneFor(c.severity)}`}>
-                        {c.severity.slice(0, 4)}{c.cvss != null ? ` ${c.cvss}` : ''}
+                      <span
+                        className={`shrink-0 rounded border px-1 py-0.5 text-[9px] font-mono ${toneFor(c.severity)}`}
+                      >
+                        {c.severity.slice(0, 4)}
+                        {c.cvss != null ? ` ${c.cvss}` : ''}
                       </span>
                     )}
-                    {c.exploited && <span className="shrink-0 font-mono text-[9px] font-semibold text-rose-600 dark:text-rose-400">EXPLOITED</span>}
-                    <span className="ml-auto shrink-0 font-mono text-[10px] text-muted" title={`${c.posts} posts · last post ${c.lastPostedAt ? relativeAgo(c.lastPostedAt) : 'unknown'}`}>
+                    {c.exploited && (
+                      <span className="shrink-0 font-mono text-[9px] font-semibold text-rose-600 dark:text-rose-400">
+                        EXPLOITED
+                      </span>
+                    )}
+                    <span
+                      className="ml-auto shrink-0 font-mono text-[10px] text-muted"
+                      title={`${c.posts} posts · last post ${c.lastPostedAt ? relativeAgo(c.lastPostedAt) : 'unknown'}`}
+                    >
                       {c.people} talking · {c.posts} posts
                     </span>
                   </div>
-                  <p className="mt-1 line-clamp-2 text-[11px] text-body" title={c.title}>{c.title}</p>
+                  <p className="mt-1 line-clamp-2 text-[11px] text-body" title={c.title}>
+                    {c.title}
+                  </p>
                   <div className="mt-1 flex items-center gap-3 text-[10px] text-muted">
                     <PostAnalysisButton compact title={c.id} description={c.title} source="vulntracker.io" />
-                    <a href={sanitizeUrl(c.url)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-accent">
+                    <a
+                      href={sanitizeUrl(c.url)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 hover:text-accent"
+                    >
                       upstream <ExternalLink className="h-3 w-3" />
                     </a>
                     {c.lastPostedAt && <span className="ml-auto">last post {relativeAgo(c.lastPostedAt)}</span>}
@@ -350,9 +389,14 @@ export default function CveTrends(): JSX.Element {
                 </li>
               ))}
             </ol>
-            <p className="mt-2 text-[10px] text-muted">Snapshot {relativeAgo(vulnTracker.generatedAt)} · {vulnTracker.count} CVEs in the 24-hour window</p>
+            <p className="mt-2 text-[10px] text-muted">
+              Snapshot {relativeAgo(vulnTracker.generatedAt)} · {vulnTracker.count} CVEs in the 24-hour window
+            </p>
           </section>
         )}
+
+        {/* Fourth attention feed: researcher discussion on X, 7-day window. */}
+        <NdayDiscussed compact />
 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <div className="relative flex-1">
