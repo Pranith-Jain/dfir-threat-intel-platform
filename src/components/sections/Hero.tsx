@@ -74,10 +74,10 @@ export function Hero({ personalInfo }: HeroProps) {
               the single most important action on the home page. The
               secondary is a bordered outline with a wash on hover. */}
           <div className="mt-6 flex flex-wrap gap-2.5">
-            <Button href="/dfir/ioc-investigate" variant="primary-brand" size="md">
+            <Button href="https://crucible.pranithjain.qzz.io/dfir/ioc-investigate" variant="primary-brand" size="md">
               Try IOC Check
             </Button>
-            <Button href="/threatintel" variant="secondary" size="md">
+            <Button href="https://panopticon.pranithjain.qzz.io/" variant="secondary" size="md">
               Threat Intel Platform
             </Button>
           </div>
