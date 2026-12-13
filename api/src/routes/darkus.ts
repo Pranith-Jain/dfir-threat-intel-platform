@@ -128,7 +128,9 @@ darkusRouter.post('/darkus/blacklist', async (c) => {
     return c.json({ error: 'invalid_json' }, 400);
   }
   const url = String(body.url ?? '').trim();
-  if (!url || url.length > 500 || !/^(https?:\/\/|http:\/\/[a-z0-9]+\.onion(\/|$))/i.test(url)) {
+  // Ahmia hashes any URL string, but only absolute http(s) URLs (clear web or
+  // .onion) are meaningful inputs here.
+  if (!url || url.length > 500 || !/^https?:\/\/[^\s]+$/i.test(url)) {
     return c.json({ error: 'invalid_url' }, 400);
   }
   const hash = md5Hex(url);

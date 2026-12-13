@@ -78,7 +78,7 @@ export function TabBar({
                         ? 'border-transparent text-slate-300 dark:text-muted cursor-not-allowed'
                         : 'border-transparent text-muted hover:text-heading'
                   }`
-                : `shrink-0 whitespace-nowrap px-3 py-1.5 rounded text-meta font-mono border transition-colors ${
+                : `shrink-0 whitespace-nowrap px-3 py-1.5 rounded-control text-meta font-mono border transition-colors ${
                     isActive
                       ? 'border-brand-500/60 bg-brand-500/10 text-brand-600 dark:text-brand-400'
                       : tab.disabled

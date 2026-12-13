@@ -35,9 +35,8 @@ const weakness = (id: string, name: string, formalized = true): VulnologyWeaknes
   clauseCount: formalized ? 2 : 0,
   theoremCount: formalized ? 3 : 0,
   boundaryCount: formalized ? 1 : 0,
-  module: formalized ? `Vulnology.CWE.${name.replace(/\s/g, '')}` : null,
   url: `https://cyber.chainreactors.cn/#/vuln/${id}`,
-  sourceUrl: `https://github.com/chainreactors/vulnology/blob/main/Vulnology/CWE/${id}.lean`,
+  sourceUrl: 'https://github.com/chainreactors/vulnology/tree/main/Vulnology/CWE',
 });
 
 const INDEX: VulnologyIndex = {

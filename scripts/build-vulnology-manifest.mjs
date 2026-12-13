@@ -94,9 +94,10 @@ export function buildWeaknesses(catalog, inventory) {
       clauseCount: 0,
       theoremCount: 0,
       boundaryCount: 0,
-      module: null,
       url: `${PLATFORM}#/vuln/${idOf(e.id)}`,
-      sourceUrl: `${RAW}/Vulnology/CWE/${idOf(e.id)}.lean`,
+      // Module filenames are not derivable from the CWE id (e.g.
+      // CWE284ImproperAccessControl.lean), so link the browse tree only.
+      sourceUrl: `${REPO}/tree/main/Vulnology/CWE`,
     });
   }
   for (const cov of inventory?.coverage ?? []) {
@@ -113,9 +114,8 @@ export function buildWeaknesses(catalog, inventory) {
       clauseCount: 0,
       theoremCount: 0,
       boundaryCount: 0,
-      module: null,
       url: `${PLATFORM}#/vuln/${idOf(cov.id)}`,
-      sourceUrl: `${RAW}/Vulnology/CWE/${idOf(cov.id)}.lean`,
+      sourceUrl: `${REPO}/tree/main/Vulnology/CWE`,
     };
     const clauses = Array.isArray(cov.clauses) ? cov.clauses : [];
     const theorems = new Set();
@@ -133,7 +133,6 @@ export function buildWeaknesses(catalog, inventory) {
       clauseCount: clauses.length,
       theoremCount: theorems.size,
       boundaryCount: boundaries,
-      module: `Vulnology.CWE.${String(cov.definition ?? '').split('.').pop() ?? ''}`,
     });
   }
   return [...byId.values()].sort((a, b) => Number(a.id.slice(4)) - Number(b.id.slice(4)));

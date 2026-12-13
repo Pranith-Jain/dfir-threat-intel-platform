@@ -4,18 +4,13 @@
  *  list are proxied read-only; .onion engines are deep-linked because Workers
  *  cannot open a Tor SOCKS circuit. */
 import { useState, type JSX } from 'react';
-import {
-  AlertTriangle,
-  Copy,
-  Download,
-  ExternalLink,
-  Fingerprint,
-  Search,
-  ShieldOff,
-  TerminalSquare,
-} from 'lucide-react';
+import { AlertTriangle, Download, ExternalLink, Fingerprint, ShieldOff } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { PageMeta } from '../../components/PageMeta';
+import { Button } from '../../components/ui/Button';
+import { CopyButton } from '../../components/ui/CopyButton';
+import { Field, Input, Select } from '../../components/ui/Input';
+import { TabBar } from '../../components/ui/TabBar';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { api } from '../../lib/api-client';
 import { sanitizeUrl } from '../../lib/sanitize-url';
@@ -67,25 +62,15 @@ interface EnginesData {
 }
 
 type Tab = 'search' | 'blacklist' | 'engines' | 'report' | 'about';
-const TABS: Array<{ id: Tab; label: string; icon: typeof Search }> = [
-  { id: 'search', label: 'Search', icon: Search },
-  { id: 'blacklist', label: 'Banned-list check', icon: ShieldOff },
-  { id: 'engines', label: 'Engines & commands', icon: TerminalSquare },
-  { id: 'report', label: 'Report', icon: Download },
-  { id: 'about', label: 'About', icon: Fingerprint },
+const TABS: Array<{ id: Tab; label: string }> = [
+  { id: 'search', label: 'Search' },
+  { id: 'blacklist', label: 'Banned-list check' },
+  { id: 'engines', label: 'Engines & commands' },
+  { id: 'report', label: 'Report' },
+  { id: 'about', label: 'About' },
 ];
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <label className="block">
-      <span className="mb-1 block text-mini font-medium text-muted">{label}</span>
-      {children}
-    </label>
-  );
-}
-
-const inputClass =
-  'w-full rounded-lg border border-line-1 bg-surface-100 px-3 py-2 text-mini text-fg placeholder:text-muted focus:border-sky-500 focus:outline-none';
+const LINK = 'inline-flex items-center gap-1 text-accent-text hover:underline';
 
 export default function Darkus(): JSX.Element {
   const [tab, setTab] = useState<Tab>('search');
@@ -102,6 +87,8 @@ export default function Darkus(): JSX.Element {
   const [report, setReport] = useState<string | null>(null);
   const [reportError, setReportError] = useState<string | null>(null);
   const { data } = useDataFetch<EnginesData>({ url: '/api/v1/darkus/engines', ttl: 30 * 60_000 });
+
+  const selected = data?.engines.find((e) => e.id === engine);
 
   async function runSearch() {
     if (!query.trim()) return;
@@ -120,6 +107,7 @@ export default function Darkus(): JSX.Element {
   async function runCheck(url: string) {
     if (!url.trim()) return;
     setChecking(true);
+    setCheckData(null);
     try {
       setCheckData(await api.post<BlacklistResponse>('/api/v1/darkus/blacklist', { url: url.trim() }));
     } catch (e) {
@@ -163,8 +151,6 @@ export default function Darkus(): JSX.Element {
     URL.revokeObjectURL(href);
   }
 
-  const selected = data?.engines.find((e) => e.id === engine);
-
   return (
     <DataPageLayout
       backTo="/dfir"
@@ -180,26 +166,22 @@ export default function Darkus(): JSX.Element {
         canonicalPath="/dfir/darkus"
       />
 
-      <div className="mb-5 flex flex-wrap gap-1.5" role="tablist" aria-label="Darkus sections">
-        {TABS.map(({ id, label, icon: Icon }) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={tab === id}
-            onClick={() => setTab(id)}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-mini font-medium ${tab === id ? 'border-sky-500/50 bg-sky-500/10 text-sky-700 dark:text-sky-300' : 'border-line-1 text-muted hover:text-heading'}`}
-          >
-            <Icon size={13} /> {label}
-          </button>
-        ))}
-      </div>
+      <TabBar tabs={TABS} active={tab} onChange={(id) => setTab(id as Tab)} label="Darkus sections" className="mb-5" />
 
       {tab === 'search' && (
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-            <Field label="Engine">
-              <select value={engine} onChange={(e) => setEngine(e.target.value)} className={inputClass}>
+            <Field label="Engine" htmlFor="darkus-engine">
+              <Select
+                id="darkus-engine"
+                value={engine}
+                onChange={(e) => {
+                  setEngine(e.target.value);
+                  // A result set belongs to the engine that produced it.
+                  setSearchData(null);
+                  setSearchError(null);
+                }}
+              >
                 {(data?.engines ?? []).map((e) => (
                   <option key={e.id} value={e.id}>
                     {e.name}
@@ -207,25 +189,21 @@ export default function Darkus(): JSX.Element {
                   </option>
                 ))}
                 {!data && <option value="ahmia">Ahmia (clear web)</option>}
-              </select>
+              </Select>
             </Field>
-            <Field label="Search term">
-              <input
+            <Field label="Search term" htmlFor="darkus-query">
+              <Input
+                id="darkus-query"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && runSearch()}
                 placeholder="e.g. ransomware"
-                className={inputClass}
+                className="py-1.5"
               />
             </Field>
-            <button
-              type="button"
-              onClick={runSearch}
-              disabled={searching || !query.trim()}
-              className="rounded-lg bg-sky-600 px-4 py-2 text-mini font-medium text-on-fill disabled:opacity-50"
-            >
-              {searching ? 'searching…' : 'Search'}
-            </button>
+            <Button variant="primary-brand" size="sm" loading={searching} disabled={!query.trim()} onClick={runSearch}>
+              Search
+            </Button>
           </div>
           {selected?.days && selected.days.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
@@ -236,7 +214,11 @@ export default function Darkus(): JSX.Element {
                   type="button"
                   aria-pressed={days === d}
                   onClick={() => setDays(d)}
-                  className={`rounded-full border px-2.5 py-1 font-mono text-mini ${days === d ? 'border-sky-500/50 bg-sky-500/10 text-sky-700 dark:text-sky-300' : 'border-line-1 text-muted'}`}
+                  className={`rounded-control border px-2.5 py-1 font-mono text-mini ${
+                    days === d
+                      ? 'border-brand-500/60 bg-brand-500/10 text-brand-600 dark:text-brand-400'
+                      : 'border-line-1 text-muted'
+                  }`}
                 >
                   {d === 'all' ? 'all' : `${d}d`}
                 </button>
@@ -244,7 +226,7 @@ export default function Darkus(): JSX.Element {
             </div>
           )}
           {selected?.requiresTor && (
-            <div className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/5 p-3 text-mini text-muted">
+            <div className="flex items-start gap-2 rounded-card border border-amber-500/40 bg-amber-500/5 p-3 text-mini text-muted">
               <AlertTriangle className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" size={14} />
               <span>
                 {selected.note ?? 'Requires Tor.'} The result below is an upstream deep link, not a fetch from this
@@ -252,84 +234,95 @@ export default function Darkus(): JSX.Element {
               </span>
             </div>
           )}
-          {searchError && <p className="text-mini text-rose-600 dark:text-rose-400">{searchError}</p>}
-          {searchData?.liveOnly && (
-            <div className="rounded-lg border border-line-1 bg-surface-100 p-4">
-              <p className="text-mini text-muted">{searchData.reason}</p>
-              <a
-                href={sanitizeUrl(searchData.deepLink ?? '#')}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-2 inline-flex items-center gap-1 text-mini font-medium text-sky-600 hover:underline dark:text-sky-400"
-              >
-                Open on upstream <ExternalLink size={12} />
-              </a>
-            </div>
+          {searchError && (
+            <p className="text-mini text-rose-600 dark:text-rose-400" role="alert">
+              {searchError}
+            </p>
           )}
-          {searchData?.results && (
-            <>
-              <p className="text-mini text-muted">
-                {searchData.count} result{searchData.count === 1 ? '' : 's'} · addresses are plain text, not
-                endorsements
-              </p>
-              <div className="overflow-x-auto rounded-lg border border-line-1">
-                <table className="w-full text-mini">
-                  <thead className="bg-surface-200 text-muted">
-                    <tr>
-                      <th className="px-3 py-2 text-left">Title</th>
-                      <th className="px-3 py-2 text-left">Address</th>
-                      <th className="px-3 py-2 text-left">MD5</th>
-                      <th className="px-3 py-2 text-left">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {searchData.results.map((r) => (
-                      <tr key={`${r.url}-${r.md5}`} className="border-t border-line-1">
-                        <td className="max-w-xs px-3 py-2 text-fg">
-                          <div className="truncate" title={r.title}>
-                            {r.title}
-                          </div>
-                          <div className="truncate text-muted" title={r.description}>
-                            {r.description}
-                          </div>
-                        </td>
-                        <td className="max-w-xs px-3 py-2 font-mono text-muted">
-                          <span className="block truncate" title={r.url}>
-                            {r.url}
-                          </span>
-                        </td>
-                        <td className="px-3 py-2 font-mono text-muted">{r.md5.slice(0, 10)}…</td>
-                        <td className="px-3 py-2">
-                          <div className="flex gap-2">
-                            <button
-                              type="button"
-                              title="Copy address"
-                              onClick={() => navigator.clipboard?.writeText(r.url)}
-                              className="text-sky-600 hover:underline dark:text-sky-400"
-                            >
-                              <Copy size={13} />
-                            </button>
-                            <button
-                              type="button"
-                              title="Check banned list"
-                              onClick={() => {
-                                setCheckUrl(r.url);
-                                runCheck(r.url);
-                                setTab('blacklist');
-                              }}
-                              className="text-sky-600 hover:underline dark:text-sky-400"
-                            >
-                              <ShieldOff size={13} />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+          <div aria-live="polite">
+            {searchData?.liveOnly && (
+              <div className="rounded-card border border-line-1 bg-surface-100 p-4">
+                <p className="text-mini text-muted">{searchData.reason}</p>
+                <a
+                  href={sanitizeUrl(searchData.deepLink ?? '#')}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`${LINK} mt-2 text-mini font-medium`}
+                >
+                  Open on upstream <ExternalLink size={12} />
+                </a>
               </div>
-            </>
-          )}
+            )}
+            {searchData?.results && (
+              <>
+                <p className="text-mini text-muted">
+                  {searchData.count} result{searchData.count === 1 ? '' : 's'} · addresses are plain text, not
+                  endorsements
+                </p>
+                <div className="mt-2 overflow-x-auto rounded-card border border-line-1">
+                  <table className="w-full text-mini">
+                    <caption className="sr-only">Ahmia clear-web search results for the current query</caption>
+                    <thead className="bg-surface-200 text-muted">
+                      <tr>
+                        <th scope="col" className="px-3 py-2 text-left">
+                          Title
+                        </th>
+                        <th scope="col" className="px-3 py-2 text-left">
+                          Address
+                        </th>
+                        <th scope="col" className="px-3 py-2 text-left">
+                          MD5
+                        </th>
+                        <th scope="col" className="px-3 py-2 text-left">
+                          Actions
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {searchData.results.map((r, i) => (
+                        <tr key={`${r.url}-${i}`} className="border-t border-line-1">
+                          <td className="max-w-xs px-3 py-2 text-fg">
+                            <div className="truncate" title={r.title}>
+                              {r.title}
+                            </div>
+                            <div className="truncate text-muted" title={r.description}>
+                              {r.description}
+                            </div>
+                          </td>
+                          <td className="max-w-xs px-3 py-2 font-mono text-muted">
+                            <span className="block truncate" title={r.url}>
+                              {r.url}
+                            </span>
+                          </td>
+                          <td className="px-3 py-2 font-mono text-muted" title={r.md5}>
+                            {r.md5.slice(0, 10)}…
+                          </td>
+                          <td className="px-3 py-2">
+                            <div className="flex items-center gap-1">
+                              <CopyButton text={r.url} label={`Copy address ${r.url}`} variant="ghost" size="sm" />
+                              <button
+                                type="button"
+                                aria-label={`Check ${r.url} against the banned list`}
+                                title="Check banned list"
+                                onClick={() => {
+                                  setCheckUrl(r.url);
+                                  void runCheck(r.url);
+                                  setTab('blacklist');
+                                }}
+                                className="rounded-control p-1 text-muted hover:bg-wash hover:text-accent-text"
+                              >
+                                <ShieldOff size={13} />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+          </div>
         </div>
       )}
 
@@ -337,39 +330,43 @@ export default function Darkus(): JSX.Element {
         <div className="space-y-3">
           <div className="flex flex-wrap items-end gap-3">
             <div className="min-w-[18rem] flex-1">
-              <Field label="URL to check">
-                <input
+              <Field label="URL to check" htmlFor="darkus-check">
+                <Input
+                  id="darkus-check"
                   value={checkUrl}
                   onChange={(e) => setCheckUrl(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && runCheck(checkUrl)}
                   placeholder="http://example.onion/"
-                  className={inputClass}
+                  className="py-1.5"
                 />
               </Field>
             </div>
-            <button
-              type="button"
+            <Button
+              variant="primary-brand"
+              size="sm"
+              loading={checking}
+              disabled={!checkUrl.trim()}
               onClick={() => runCheck(checkUrl)}
-              disabled={checking || !checkUrl.trim()}
-              className="rounded-lg bg-sky-600 px-4 py-2 text-mini font-medium text-on-fill disabled:opacity-50"
             >
-              {checking ? 'checking…' : 'Check'}
-            </button>
+              Check
+            </Button>
           </div>
-          {checkData && (
-            <div className="rounded-lg border border-line-1 bg-surface-100 p-4 text-mini">
-              <div className="font-mono text-muted">{checkData.url}</div>
-              <div className="mt-1 font-mono text-muted">MD5: {checkData.hash || '—'}</div>
-              <div className="mt-2 font-semibold text-heading">
-                {checkData.listed === true
-                  ? 'Listed as banned'
-                  : checkData.listed === false
-                    ? 'Not on the list'
-                    : `Unavailable${checkData.reason ? ` — ${checkData.reason}` : ''}`}
+          <div aria-live="polite">
+            {checkData && (
+              <div className="rounded-card border border-line-1 bg-surface-100 p-4 text-mini">
+                <div className="break-all font-mono text-muted">{checkData.url}</div>
+                <div className="mt-1 break-all font-mono text-muted">MD5: {checkData.hash || '—'}</div>
+                <div className="mt-2 font-semibold text-heading">
+                  {checkData.listed === true
+                    ? 'Listed as banned'
+                    : checkData.listed === false
+                      ? 'Not on the list'
+                      : `Unavailable${checkData.reason ? ` — ${checkData.reason}` : ''}`}
+                </div>
+                {checkData.note && <p className="mt-2 text-muted">{checkData.note}</p>}
               </div>
-              {checkData.note && <p className="mt-2 text-muted">{checkData.note}</p>}
-            </div>
-          )}
+            )}
+          </div>
         </div>
       )}
 
@@ -382,20 +379,29 @@ export default function Darkus(): JSX.Element {
               ['Tor-only', data.stats.torOnly],
               ['Commands', data.stats.commands],
             ].map(([label, value]) => (
-              <div key={String(label)} className="rounded-lg border border-line-1 bg-surface-100 p-3">
-                <div className="font-mono text-base font-semibold">{value}</div>
+              <div key={String(label)} className="rounded-card border border-line-1 bg-surface-100 p-3">
+                <div className="font-mono text-base font-semibold text-heading">{value}</div>
                 <div className="text-mini text-muted">{label}</div>
               </div>
             ))}
           </div>
-          <div className="overflow-x-auto rounded-lg border border-line-1">
+          <div className="overflow-x-auto rounded-card border border-line-1">
             <table className="w-full text-mini">
+              <caption className="sr-only">Darkus search engines and their access mode</caption>
               <thead className="bg-surface-200 text-muted">
                 <tr>
-                  <th className="px-3 py-2 text-left">Engine</th>
-                  <th className="px-3 py-2 text-left">Access</th>
-                  <th className="px-3 py-2 text-left">Description</th>
-                  <th className="px-3 py-2 text-left">Link</th>
+                  <th scope="col" className="px-3 py-2 text-left">
+                    Engine
+                  </th>
+                  <th scope="col" className="px-3 py-2 text-left">
+                    Access
+                  </th>
+                  <th scope="col" className="px-3 py-2 text-left">
+                    Description
+                  </th>
+                  <th scope="col" className="px-3 py-2 text-left">
+                    Link
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -409,7 +415,8 @@ export default function Darkus(): JSX.Element {
                         href={sanitizeUrl(e.url)}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-sky-600 hover:underline dark:text-sky-400"
+                        className={LINK}
+                        aria-label={`Open ${e.name}`}
                       >
                         <ExternalLink size={12} />
                       </a>
@@ -421,7 +428,7 @@ export default function Darkus(): JSX.Element {
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
             {data.commands.map((cmd) => (
-              <div key={cmd.name} className="rounded border border-line-1 p-2 text-mini">
+              <div key={cmd.name} className="rounded-control border border-line-1 p-2 text-mini">
                 <span className="font-mono text-heading">{cmd.name}</span>
                 <span className="ml-2 text-muted">{cmd.detail}</span>
               </div>
@@ -433,58 +440,52 @@ export default function Darkus(): JSX.Element {
       {tab === 'report' && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-end gap-3">
-            <Field label="Format">
-              <select
+            <Field label="Format" htmlFor="darkus-format">
+              <Select
+                id="darkus-format"
                 value={format}
                 onChange={(e) => setFormat(e.target.value as typeof format)}
-                className={inputClass}
+                className="py-1.5"
               >
                 <option value="txt">txt</option>
                 <option value="md">Markdown</option>
                 <option value="html">HTML</option>
                 <option value="dk">.Dk (base64)</option>
-              </select>
+              </Select>
             </Field>
-            <button
-              type="button"
-              onClick={buildReport}
-              className="rounded-lg bg-sky-600 px-4 py-2 text-mini font-medium text-on-fill"
-            >
+            <Button variant="primary-brand" size="sm" onClick={buildReport}>
               Build from current results
-            </button>
+            </Button>
             {report != null && (
-              <button
-                type="button"
-                onClick={downloadReport}
-                className="inline-flex items-center gap-1 rounded-lg border border-line-1 px-3 py-2 text-mini text-fg"
-              >
-                <Download size={13} /> Download
-              </button>
+              <Button variant="secondary" size="sm" icon={<Download size={13} />} onClick={downloadReport}>
+                Download
+              </Button>
             )}
           </div>
           <p className="text-mini text-muted">
             Reports are generated locally from the search results above; no upstream call is made.
           </p>
-          {reportError && <p className="text-mini text-rose-600 dark:text-rose-400">{reportError}</p>}
-          {report != null && (
-            <pre className="max-h-96 overflow-auto whitespace-pre-wrap rounded-lg border border-line-1 bg-surface-100 p-3 font-mono text-mini text-fg">
-              {report}
-            </pre>
+          {reportError && (
+            <p className="text-mini text-rose-600 dark:text-rose-400" role="alert">
+              {reportError}
+            </p>
           )}
+          <div aria-live="polite">
+            {report != null && (
+              <pre className="max-h-96 overflow-auto whitespace-pre-wrap rounded-card border border-line-1 bg-surface-100 p-3 font-mono text-mini text-fg">
+                {report}
+              </pre>
+            )}
+          </div>
         </div>
       )}
 
       {tab === 'about' && (
-        <div className="space-y-3 rounded-xl border border-line-1 bg-surface-100 p-4 text-mini leading-relaxed text-muted">
+        <div className="space-y-3 rounded-card border border-line-1 bg-surface-100 p-4 text-mini leading-relaxed text-muted">
           <p>
             Original TypeScript reimplementation of the search flow documented by{' '}
-            <a
-              href="https://github.com/Lucksi/Darkus"
-              target="_blank"
-              rel="noreferrer"
-              className="text-sky-600 hover:underline dark:text-sky-400"
-            >
-              Lucksi/Darkus <ExternalLink size={11} className="inline" />
+            <a href="https://github.com/Lucksi/Darkus" target="_blank" rel="noreferrer" className={LINK}>
+              Lucksi/Darkus <ExternalLink size={11} />
             </a>{' '}
             (GPL-3.0, © Luca Garofalo). No upstream code, CSS, images or prose are vendored.
           </p>
@@ -494,7 +495,7 @@ export default function Darkus(): JSX.Element {
           </p>
           <p>
             Cloudflare Workers cannot open a Tor SOCKS circuit, so onion engines and the onion blacklist mirror are
-            deep-linked rather than fetched. Only Ahmia's public clear-web search and banned list are proxied,
+            deep-linked rather than fetched. Only Ahmia&apos;s public clear-web search and banned list are proxied,
             read-only.
           </p>
         </div>

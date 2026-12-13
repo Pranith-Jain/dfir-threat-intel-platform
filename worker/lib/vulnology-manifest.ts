@@ -31,7 +31,6 @@ export interface VulnologyWeakness {
   clauseCount: number;
   theoremCount: number;
   boundaryCount: number;
-  module: string | null;
   url: string;
   sourceUrl: string;
 }
