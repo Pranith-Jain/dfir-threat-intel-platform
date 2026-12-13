@@ -109,6 +109,7 @@ const SECTION_STYLES: Record<string, string> = {
 const DISABLED_STORAGE_KEY = 'feed:sources:disabled';
 
 function loadDisabled(): Set<string> {
+  if (typeof window === 'undefined') return new Set();
   try {
     const raw = localStorage.getItem(DISABLED_STORAGE_KEY);
     return new Set(raw ? (JSON.parse(raw) as string[]) : []);

@@ -74,6 +74,7 @@ function formatTimeAgo(iso: string): string {
 
 export default function CertStreamLive(): JSX.Element {
   const [keyword, setKeyword] = useState(() => {
+    if (typeof window === 'undefined') return '';
     try {
       return localStorage.getItem(STORAGE_KEY) ?? '';
     } catch (_catchErr) {
