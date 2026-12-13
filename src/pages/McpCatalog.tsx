@@ -176,8 +176,8 @@ export default function McpCatalogPage(): JSX.Element {
   return (
     <>
       <PageMeta
-        title="DFIR-ThreatIntel MCP - 501 tools for AI agents"
-        description="Connect Claude Desktop, Cursor, or VS Code to the live DFIR + threat-intel platform. 501 MCP tools covering IOC check, CVE/KEV, actor enrichment, ransomware monitoring, MITRE ATT&CK extraction, YARA authoring, Hudson Rock infostealer search, passive DNS, investigation notebooks, and the full security-investigator playbook library."
+        title="DFIR-ThreatIntel MCP - 504 tools for AI agents"
+        description="Connect Claude Desktop, Cursor, or VS Code to the live DFIR + threat-intel platform. 504 MCP tools covering IOC check, CVE/KEV, actor enrichment, ransomware monitoring, MITRE ATT&CK extraction, YARA authoring, Hudson Rock infostealer search, passive DNS, investigation notebooks, and the full security-investigator playbook library."
         section="API"
         canonicalPath="/mcp"
       />
@@ -202,7 +202,7 @@ export default function McpCatalogPage(): JSX.Element {
           category="AI Agent Interop"
           features={[
             'Streamable HTTP transport',
-            '501 tools across IOC/CVE/actor/YARA',
+            '504 tools across IOC/CVE/actor/YARA',
             'Claude Desktop / Cursor / VS Code config snippets',
           ]}
         />
