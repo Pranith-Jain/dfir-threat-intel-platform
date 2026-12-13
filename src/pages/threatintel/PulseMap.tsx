@@ -182,11 +182,8 @@ export default function PulseMap({ markers, onMarkerClick, terminatorPolygon, fo
                 fill={landFill}
                 stroke={landStroke}
                 strokeWidth={0.3}
-                style={{
-                  default: { outline: 'none' },
-                  hover: { outline: 'none', fill: landHover },
-                  pressed: { outline: 'none' },
-                }}
+                className="rsm-geo"
+                style={{ '--rsm-hover-fill': landHover } as React.CSSProperties}
               />
             ))
           }

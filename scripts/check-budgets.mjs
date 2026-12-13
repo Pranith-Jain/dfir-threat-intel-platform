@@ -96,7 +96,11 @@ const BUDGETS = {
   // gzip 58→60KB: the OSINT Mapper's IdentifierGraph (@xyflow/react) added ~0.1KB
   // gzip to this shared vendor chunk, just past 58KB. 2KB headroom for the new
   // graph feature; transfer impact is negligible.
-  'vendor-xyflow-*.js': { uncompressed: 180_000, gzip: 60_000 },
+  // raw 180→200KB / gzip 60→70KB (2026-12-13): @xyflow/react 13 measured
+  // 191.2KB raw / 66.1KB gzip (+19.4/+11.4 over v12's 171.8/54.7) — entirely
+  // version-driven chunk growth, no new consumers. Lazy chunk (graph routes
+  // only, not first paint). Operator-approved recalibration.
+  'vendor-xyflow-*.js': { uncompressed: 200_000, gzip: 70_000 },
   // raw 200→224KB / gzip 30→34KB: the premium dark-mode pass added a new
   // .surface-elevated utility + top-edge inset highlights on .surface-card /
   // .surface-raised / .surface-glass (one extra box-shadow layer each),

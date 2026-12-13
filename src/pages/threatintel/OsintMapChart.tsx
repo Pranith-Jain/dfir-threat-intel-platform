@@ -52,11 +52,7 @@ export default function OsintMapChart({
                   if (alpha2 === selectedAlpha2) onSelect(null);
                   else onSelect(alpha2);
                 }}
-                style={{
-                  default: { outline: 'none', transition: 'fill 0.15s' },
-                  hover: { outline: 'none', fill: '#fbbf24', cursor: 'pointer' },
-                  pressed: { outline: 'none' },
-                }}
+                className="rsm-geo"
               />
             );
           })

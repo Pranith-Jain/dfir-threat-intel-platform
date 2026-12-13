@@ -142,9 +142,10 @@ const clientResolveAlias = {
   'react-dom': 'preact/compat',
   'react-dom/test-utils': 'preact/test-utils',
   'react/jsx-runtime': 'preact/jsx-runtime',
-  // react-simple-maps ships a UMD "browser" build that references prop-types
-  // as a bare external — rolldown can't resolve it. Force the ESM build.
-  'react-simple-maps': 'react-simple-maps/dist/index.es.js',
+  // react-simple-maps v5: the exports map resolves the ESM build directly
+  // (the previous alias to dist/index.es.js is no longer exported under the
+  // package exports field, and the UMD "browser" build it worked around is
+  // gone). No alias needed.
 };
 
 export default defineConfig(({ mode }) => ({

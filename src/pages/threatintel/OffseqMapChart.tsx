@@ -45,11 +45,7 @@ export default function OffseqMapChart({ counts, max, selected, onSelect }: Offs
                 stroke={isSelected ? '#fbbf24' : 'rgb(var(--surface-100, #0f172a))'}
                 strokeWidth={isSelected ? 1.5 : 0.4}
                 onClick={() => onSelect(isSelected ? null : topoName)}
-                style={{
-                  default: { outline: 'none', transition: 'fill 0.15s' },
-                  hover: { outline: 'none', fill: '#fbbf24', cursor: 'pointer' },
-                  pressed: { outline: 'none' },
-                }}
+                className="rsm-geo"
               />
             );
           })

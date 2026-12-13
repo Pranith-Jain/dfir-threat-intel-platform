@@ -128,11 +128,7 @@ export default function ThreatMapChart({
                   if (alpha2 === selectedAlpha2) onSelect(null);
                   else onSelect({ alpha2, name });
                 }}
-                style={{
-                  default: { outline: 'none' },
-                  hover: { outline: 'none', fill: '#fbbf24', cursor: 'pointer' },
-                  pressed: { outline: 'none' },
-                }}
+                className="rsm-geo"
               />
             );
           })
