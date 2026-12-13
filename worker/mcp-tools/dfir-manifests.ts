@@ -100,13 +100,10 @@ import {
   filterRscRows,
   getRscGroup,
   loadRansomScopeIndex,
-  loadRscChangelog,
   loadRscCves,
   loadRscDetections,
   loadRscGroups,
   loadRscIocs,
-  loadRscTechniques,
-  loadRscVictims,
   ransomScopeCacheStats,
 } from '../lib/ransomscope-manifest';
 // BreachHouse — public-HTML metadata mirror (no API calls, no gated content).
