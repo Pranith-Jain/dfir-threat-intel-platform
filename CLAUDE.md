@@ -247,7 +247,7 @@ checkout never needs the folder until someone rebuilds locally.
 
 **Weekly sync**: `.github/workflows/si-upstream-sync.yml` re-runs sync + build every Monday 06:00 UTC; opens a PR if `public/data/si/` changed.
 
-**MCP tool inventory**: 484 tools total across the `DFIR_MCP` Durable Object — DFIR/threat-intel tools (`check_ioc`, `lookup_cve`, `enrich_actor`, `lookup_domain`, etc.) + SI tools (`si_*`) + threat-intel vertical (`ti_*`) + NHI scanner (`nhi_*`) + depx (`depx_*`) + winreg (`winreg_*`) + HudsonRock (`hr_*`) + Telegram (`tg_*`) + workspace/notebook (`ws_*`, `notebook_*`) + passive DNS + IOC watchlist + report analysis + more. Regenerate `public/mcp-manifest.json` + `public/mcp/README.md` + `public/llms-full.txt` with `node scripts/build-mcp-manifest.mjs && node scripts/build-llms-full.mjs`.
+**MCP tool inventory**: 504 tools total across the `DFIR_MCP` Durable Object — DFIR/threat-intel tools (`check_ioc`, `lookup_cve`, `enrich_actor`, `lookup_domain`, etc.) + SI tools (`si_*`) + threat-intel vertical (`ti_*`) + NHI scanner (`nhi_*`) + depx (`depx_*`) + winreg (`winreg_*`) + HudsonRock (`hr_*`) + Telegram (`tg_*`) + workspace/notebook (`ws_*`, `notebook_*`) + passive DNS + IOC watchlist + report analysis + more. Regenerate `public/mcp-manifest.json` + `public/mcp/README.md` + `public/llms-full.txt` with `node scripts/build-mcp-manifest.mjs && node scripts/build-llms-full.mjs`.
 
 ## Threat Intel vertical — CVE/KEV/IOC/sector brief (v1)
 
@@ -561,7 +561,7 @@ Two replicated verticals added 2026-10-17, plus live integrations:
 for the digest) reused; `offseq-radar` RSS entry already in `src/data/rssFeeds.ts`.
 
 **CTIWatch rides** `.github/workflows/threat-intel-sync.yml`; OffSeq has its own active
-30-minute `.github/workflows/offseq-sync.yml`. Both regenerate `public/mcp-manifest.json` (now 484 tools).
+30-minute `.github/workflows/offseq-sync.yml`. Both regenerate `public/mcp-manifest.json` (now 504 tools).
 
 ## Content-generation system (/admin)
 
@@ -1612,7 +1612,176 @@ Licence decides depth, per the usual rule:
   `rs_recent_detections`, `rs_stats`
 - Rides `cti-verticals-sync.yml`. To rebuild: `node scripts/build-recon-sources.mjs`
 
-## Social firehose live sources — Reddit / Telegram bridge / Bluesky+Mastodon (2026-12-13)
+## RansomScope — TLP:CLEAR STIX mirror (rsc_*)
+
+REA browser capture (2026-12-13) of [ransomscope.com](https://ransomscope.com/)
+showed a Supabase-backed SPA whose public STIX 2.1 / TAXII 2.1 feed is
+explicitly **TLP:CLEAR and freely redistributable**. Licence depth is decisive:
+ransomware.live-derived records are **Restricted** (no raw publishing, no
+API/feed redistribution) while CISA KEV, NVD, abuse.ch ThreatFox (CC0) and
+MITRE ATT&CK are **Open**. The producer withholds restricted records from the
+STIX bundle, so the mirror reads **only** the public bundle + RSS changelog —
+never the underlying Supabase REST tables (the public anon key in the JS
+bundle is deliberately not used).
+
+**Data**: `public/data/ransomscope/` — `index.json` (counts, licence/source
+policy, samples), `groups.json` (14 STIX actors), `victims.json` (50 sighting
+identities), `iocs.json` (~1,000 ThreatFox indicators), `cves.json` (~1,000),
+`detections.json` (~251 KQL/Sigma/YARA/SPL rules), `techniques.json` (181),
+`changelog.json` (100 RSS entries).
+
+**Files**: `scripts/build-ransomscope-manifest.mjs` (`--stix`/`--rss` offline
+mode) + `scripts/build-ransomscope.test.mjs` (`npm run test:ransomscope`),
+`worker/lib/ransomscope-manifest.ts` (+ `.test.ts`, + `api/` symlink),
+`api/src/routes/ransomscope-edge-tools.ts` (8 GET routes under
+`/api/v1/ransomscope/*`), `src/pages/threatintel/RansomScope.tsx` (SPA at
+`/threatintel/ransomscope`), MCP + bridge: `rsc_list_groups`, `rsc_get_group`,
+`rsc_list_iocs`, `rsc_list_cves`, `rsc_list_detections`, `rsc_stats`.
+Rides `cti-verticals-sync.yml`. Rebuild:
+`node scripts/build-ransomscope-manifest.mjs`.
+
+## BreachHouse — public-HTML metadata mirror (bh_*)
+
+[breach.house](https://breach.house/) is a server-rendered ransomware /
+breach / leads / stealer-log tracker (~37k victims, ~470 groups). Its
+`robots.txt` allows HTML pages but **disallows `/api/`**, and the JSON API is
+paid/token-gated besides; the site publishes **no reuse licence** ("All rights
+reserved"). The mirror therefore fetches **only public HTML listing pages**
+and stores factual metadata (target, actor, country, sector, discovery date,
+leak status, counts) plus upstream deep links — no API calls, no upstream
+prose/code/images, no gated Telegram links, and hidden `details-row` blocks
+(which can carry gated content) are never parsed.
+
+**Data**: `public/data/breachhouse/` — `index.json`, `victims.json` (100),
+`groups.json` (473), `breaches.json` (500), `leads.json` (201),
+`stealers.json` (500), `sectors.json` (23), `countries.json` (239).
+
+**Files**: `scripts/build-breachhouse-manifest.mjs` (`--source <dir>` offline
+mode) + `scripts/build-breachhouse.test.mjs` (`npm run test:breachhouse`),
+`worker/lib/breachhouse-manifest.ts` (+ `.test.ts`, + `api/` symlink),
+`api/src/routes/breachhouse-edge-tools.ts` (9 GET routes under
+`/api/v1/breachhouse/*`), `src/pages/threatintel/BreachHouse.tsx` (SPA at
+`/threatintel/breachhouse`), MCP + bridge: `bh_list_victims`,
+`bh_list_groups`, `bh_list_breaches`, `bh_list_countries`, `bh_stats`.
+Rides `cti-verticals-sync.yml`. Rebuild:
+`node scripts/build-breachhouse-manifest.mjs`.
+
+## Vulnology + ChainReactors Cyber (vulnology_*)
+
+A metadata-only mirror of [chainreactors/vulnology](https://github.com/chainreactors/vulnology)
+(PolyForm Noncommercial 1.0.0): a Lean 4 formal system that turns CWE
+vulnerability analysis into machine-checked proof. REA browser capture of
+[cyber.chainreactors.cn](https://cyber.chainreactors.cn/) (2026-12-13) showed the
+platform redirects anonymous visitors to `/login` and every data route sits under
+the auth-gated `/api/` prefix (its `index.js` only lists `/api/auth/*`,
+`/api/models`, `/api/providers`, `/api/runners`, `/api/v1/{projects,bots,asset-exports}`);
+no anonymous JSON endpoint exists). So the platform panel is a factual
+description + deep link, and the repo is the data source.
+
+**Licence depth**: ids, names, abstraction/status, clause/theorem identifiers,
+counts, module paths and upstream links only. No Lean source, no upstream prose,
+no images. The `/data/vulnology/weaknesses/<id>.json` bodies carry identifier
+lists, never clause meaning text.
+
+**Data**: `public/data/vulnology/` — `index.json` (upstream + licence + counts +
+62 views + 984 slim weakness rows + documented claims), `proofs.json` (1,042
+parent-classification theorems with counterexample-boundary counts) and
+`weaknesses/<CWE>.json` (984 bodies).
+
+**Files**: `scripts/build-vulnology-manifest.mjs` (`--source <checkout>` for
+offline rebuilds) + `scripts/build-vulnology.test.mjs` (`npm run test:vulnology`),
+`worker/lib/vulnology-manifest.ts` (+ `.test.ts`, + `api/` symlink),
+`api/src/routes/vulnology-edge-tools.ts` (6 GET routes under
+`/api/v1/vulnology/*`), `src/pages/threatintel/Vulnology.tsx` (SPA at
+`/threatintel/vulnology`, hub `ai-security`), MCP + bridge:
+`vulnology_list_weaknesses`, `vulnology_get_weakness`, `vulnology_stats`.
+Rides `ai-security-verticals-sync.yml`. Rebuild:
+`node scripts/build-vulnology-manifest.mjs`.
+
+## Darkus (darkus_*)
+
+A working in-site reimplementation of [Lucksi/Darkus](https://github.com/Lucksi/Darkus)
+(GPL-3.0, © Luca Garofalo), an onion-site searcher. Upstream code, CSS, images
+and prose are **not** vendored: `worker/lib/darkus.ts` is original TypeScript
+implementing the same documented flow (three engines, MD5 banned-list check,
+txt/MD/HTML/.Dk reports, the command set). Upstream is credited on the page and
+here.
+
+**Runtime boundary**: Workers cannot open a Tor SOCKS circuit. Only Ahmia's
+public clear-web search and banned list (`ahmia.fi`, read-only GETs with a 10 s
+timeout) are proxied; the three `.onion` engines and the onion blacklist mirror
+are `liveOnly` deep links with that reason returned in-band. No scan/tasking or
+mutating endpoint is exposed, and an unavailable blacklist is reported as
+`listed: null` (unknown), never "clean".
+
+**Files**: `worker/lib/darkus.ts` (+ `.test.ts`, + `api/` symlink),
+`api/src/routes/darkus.ts` (`GET /darkus/engines`, `POST /darkus/search`,
+`/darkus/blacklist`, `/darkus/report`, `GET /darkus/stats`),
+`src/pages/dfir/Darkus.tsx` (SPA at `/dfir/darkus`), MCP + bridge:
+`darkus_engines`, `darkus_search`, `darkus_blacklist`. No sync workflow: the
+engine catalog and parsers are shipped code, and live reads happen per request.
+
+## nday.land "discussed" CVE enrichment
+
+REA browser capture (2026-12-13) of `https://www.nday.land/discussed`: a
+server-rendered page (no private JSON API) listing CVEs that researchers posted
+about on X in the last 7 days, most-researchers first. `robots.txt` allows the
+page for normal agents but disallows `/api/` and all AI-bot user agents, so the
+sync fetches only the public page with a normal browser UA and mirrors factual
+metadata: CVE id, rank, short title, researcher count, upstream status tags
+(kev/poc/analysis/disputed), 7-day trend and a deep link to
+`https://www.nday.land/vuln/<CVE>`.
+
+**Semantics**: discussion volume is a _social attention_ signal, never
+exploitation or lifecycle evidence (the page itself says posts never change a
+lifecycle stage). `api/src/lib/cve-verdict.ts` renders it as one attributed
+`analysis` bullet (`kind: 'discussion'`, `source: 'ndayland'`), one
+`VerdictSource` and `signals.discussedResearchers`; upstream tags are reported
+as tags, and urgency/recommendation logic is untouched.
+
+**Files**: `scripts/sync-nday-land.mjs` (+ `.test.mjs`,
+`npm run test:nday-land`) → `public/data/nday-land/index.json`;
+`buildCveLookup()` in `scripts/sync-cve-intel.mjs` folds it into
+`public/data/cve-intel/lookup.json` (no extra runtime subrequest);
+`src/pages/dfir/CveLookup.tsx` shows an "N researching" chip. Rides
+`cve-intel-sync.yml` (30 min). Rebuild: `node scripts/sync-nday-land.mjs`.
+
+## Digital Selection — OSINT & Threat Intelligence Catalog (ds_*)
+
+A CC BY 4.0 replication of [digitalselection.io](https://digitalselection.io)
+("Digital Selection, curated by Dina Sadek"): 3,672 catalog entries (1,675 tools,
+425 GitHub repos, 49 frameworks & toolkits, 1,902 public records, 46 platform
+links), 17 investigation workflows and 20 credit catalogs. REA browser capture
+confirmed the upstream is static GitHub Pages: the only data requests are the
+page and `data/tools.js` (`const TOOLS = [...]`); workflows, facets and prose
+sections live in the inline script/HTML. No key, no private API. Full metadata
+and original notes are mirrored with credit; no upstream code, CSS, fonts or
+images are vendored.
+
+**Data**: `public/data/digital-selection/` — `index.json` (meta, facets,
+workflows, ethics/about prose, catalogs), `entries/index.json` (3,672 slim
+rows), `entries/buckets/bNN.json` (24 full-body shards, djb2(id) % 24), and
+`workflows/<id>.json` (with matched entry ids).
+
+**Files**:
+
+- `scripts/sync-digital-selection.mjs` (`--source <dir>` for offline rebuilds)
+  - `scripts/sync-digital-selection.test.mjs` (`npm run test:digital-selection`)
+- `worker/lib/digital-selection-manifest.ts` (+ `.test.ts`, + `api/` symlink)
+- `api/src/routes/digital-selection-edge-tools.ts` — 9 GET routes under
+  `/api/v1/digital-selection/*` (index, entries, entry detail, workflows,
+  workflow detail, facets, catalogs, ethics, about, stats)
+- `src/pages/threatintel/DigitalSelection.tsx` — SPA at
+  `/threatintel/digital-selection` (Tools / Frameworks / Records / Workflows /
+  Ethics / About tabs, hash-driven, with category tiles, sticky filters and a
+  detail drawer)
+- MCP + bridge: `ds_search`, `ds_get_entry`, `ds_list_workflows`,
+  `ds_get_workflow`, `ds_stats`
+
+Rides `cti-verticals-sync.yml`. To rebuild:
+`node scripts/sync-digital-selection.mjs`.
+
+## Social firehose live sources — Reddit / Telegram bridge / Bluesky+Mastodon+HN (2026-12-13)
 
 Reddit was frozen for weeks (the GitHub Action got per-IP 429s from shared
 runner IPs with no OAuth secrets; last-good data dated 2026-11-17). The
@@ -1627,7 +1796,10 @@ primary path is now **keyless**:
   items over the last-good `reddit-feed-data` branch / ASSETS snapshot. The CI
   script (`scripts/fetch-reddit-feed.mjs`) is archive-first too, with the old
   OAuth/RSS paths as per-sub fallback; pacing dropped 20s → 800ms on the
-  archive path. Cache key bumped to `v12-live`.
+  archive path. Cache key `v12-live`. Items carry `score`/`num_comments`
+  (CyberPulse maps them to likes/replies; SPA shows ▲/💬); stickied + NSFW
+  posts are filtered in the parsers. `GP_FEED_CACHE_KEYS` imports the route
+  cache-key constants (hardcoded copies for `reddit`/`x` had drifted stale).
 - **Telegram bridge fix** — `api/src/routes/telegram-feed.ts` RSS bridge now
   uses the documented `tg.i-c-a.su/rss/<handle>` (the old `/rss/channel/…`
   template silently returned a generic "Master Channel" sample feed), and
@@ -1638,28 +1810,23 @@ primary path is now **keyless**:
 - **Bluesky/Mastodon** (`api/src/routes/x-feed.ts`) — Bluesky is API-first via
   the keyless AT Protocol public API (`getAuthorFeed`, RSS deprecated) with
   `at://` URIs rewritten to `bsky.app/profile/…/post/…` links; Mastodon keeps
-  RSS-first with a keyless REST fallback (accounts/lookup → statuses,
-  reblogs excluded). Both surfaces (Social Firehose tabs + CyberPulse
-  ingestion via `fetchXFeed`/`fetchRedditFeed`/`fetchTelegramFeed`) pick this
-  up with no route or schema changes. Tests: `api/test/lib/reddit-live.test.ts`,
-  `api/test/routes/telegram-rss-bridge.test.ts`, `scripts/fetch-reddit-feed.test.mjs`.
-
-**Round 2 (same day)**: Reddit items now carry `score`/`num_comments` through
-the shared feed shape (live + OAuth parsers; CyberPulse maps them to
-likes/replies, the SPA shows ▲/💬), stickied + NSFW posts are filtered in the
-parsers, and `GP_FEED_CACHE_KEYS` imports the route cache-key constants
-(the hardcoded copies for `reddit`/`x` had drifted stale). New keyless
-sources, both surfaces: **Hacker News** (`api/src/routes/hackernews-feed.ts`,
-Algolia `search_by_date`, 7-day window; CyberPulse platform `hackernews` +
-migration `0060`; Social Firehose tab) and **Mastodon hashtag discovery**
-(#cybersecurity/#infosec via mastodon.social's public tag timeline in
-`x-feed.ts` — infosec.exchange tag timelines now require auth; Bluesky
-`searchPosts` is auth-gated 403, deliberately unused). MCP: `reddit_search`,
-`reddit_subreddit_posts` (Arctic Shift) and `tg_channel_posts`
-(`worker/lib/tg-ica.ts` + `api/` symlink, tg.i-c-a.su JSON, 30-min Cache-API)
-registered in `worker/mcp-tools/scripts-render-ai.ts` + agent bridge mirrors;
-manifest regenerated (487 tools). The `reddit-feed.yml` Action is now hourly
-(fallback snapshot only) with a freshness-verify step that fails the run if
-the published snapshot is >2h old or empty. Still manual: set
-`REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET` repo secrets (register a "script"
-app) so the Action's OAuth fallback stops eating per-IP 429s.
+  RSS-first with a keyless REST fallback (lookup → statuses, reblogs
+  excluded), plus hashtag discovery (#cybersecurity/#infosec via
+  mastodon.social's public tag timeline — infosec.exchange tag timelines now
+  require auth; Bluesky `searchPosts` is auth-gated 403, deliberately unused).
+- **Hacker News** (`api/src/routes/hackernews-feed.ts`) — keyless Algolia
+  `search_by_date` (7-day window, 3 bounded queries); CyberPulse platform
+  `hackernews` (migration `0060`) + Social Firehose tab.
+- **MCP**: `reddit_search`, `reddit_subreddit_posts` (Arctic Shift) and
+  `tg_channel_posts` (`worker/lib/tg-ica.ts` + `api/` symlink, tg.i-c-a.su
+  JSON, 30-min Cache-API) in `worker/mcp-tools/scripts-render-ai.ts` + agent
+  bridge mirrors; manifest regenerated (504 tools).
+- The `reddit-feed.yml` Action is hourly (fallback snapshot only; Worker live
+  path is primary) with a freshness-verify step failing runs whose published
+  snapshot is >2h old or empty. Still manual: set
+  `REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET` repo secrets (register a "script"
+  app) so the Action's OAuth fallback stops eating per-IP 429s.
+- Tests: `api/test/lib/reddit-live.test.ts`,
+  `api/test/routes/telegram-rss-bridge.test.ts`,
+  `api/test/routes/hackernews-feed.test.ts`, `worker/lib/tg-ica.test.ts`,
+  `scripts/fetch-reddit-feed.test.mjs`.

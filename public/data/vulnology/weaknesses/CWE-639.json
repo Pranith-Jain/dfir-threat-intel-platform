@@ -1,0 +1,69 @@
+{
+  "id": "CWE-639",
+  "name": "Authorization Bypass Through User-Controlled Key",
+  "abstraction": "Base",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 4,
+  "theoremCount": 20,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.UserControlledKeyBypass",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-639",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-639.lean",
+  "definition": "CWE.UserControlledKeyBypass",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["KeyAccess.canModify", "KeyAccess.original", "KeyAccess.replacement", "KeyAccess.selects"],
+      "theorems": [
+        "VulnologyTests.Proofs.AccessControl.key_bypass",
+        "VulnologyTests.Proofs.AccessControl.immutable_key",
+        "VulnologyTests.Proofs.AccessControl.unchanged_key",
+        "VulnologyTests.Proofs.AccessControl.unselected_resource"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["KeyAccess.belongsTo", "KeyAccess.entitled"],
+      "theorems": [
+        "VulnologyTests.Proofs.AccessControl.key_bypass",
+        "VulnologyTests.Proofs.AccessControl.delegated_key"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "KeyAccess.accessible",
+        "KeyLookup.run_respects_policy",
+        "KeyLookup.enforced_lookup_excludes_key_bypass"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.AccessControl.key_bypass",
+        "VulnologyTests.Proofs.AccessControl.denied_key",
+        "VulnologyTests.Proofs.AccessControl.bound_key_check",
+        "VulnologyTests.Proofs.AccessControl.bound_key_control",
+        "VulnologyTests.Proofs.AccessControl.key_enforcement_attribution",
+        "VulnologyTests.Proofs.AccessControl.lookup_policy_safety",
+        "VulnologyTests.Proofs.AccessControl.lookup_excludes_bypass",
+        "VulnologyTests.Proofs.AccessControl.cache_grants_preserved",
+        "VulnologyTests.Proofs.AccessControl.wrong_resource_bypass",
+        "VulnologyTests.Proofs.AccessControl.wrong_actor_bypass",
+        "VulnologyTests.Proofs.AccessControl.stale_cache_bypass",
+        "VulnologyTests.Proofs.AccessControl.revoked_access_denied"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": ["KeyAccess.canModify", "KeyAccess.original", "KeyAccess.replacement", "KeyAccess.selects"],
+      "theorems": [
+        "VulnologyTests.Proofs.AccessControl.case_639_authenticated_gate_still_needs_resource_entitlement",
+        "VulnologyTests.Proofs.AccessControl.immutable_key",
+        "VulnologyTests.Proofs.AccessControl.delegated_key",
+        "VulnologyTests.Proofs.AccessControl.lookup_policy_safety"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

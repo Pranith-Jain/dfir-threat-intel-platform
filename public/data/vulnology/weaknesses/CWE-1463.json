@@ -1,0 +1,56 @@
+{
+  "id": "CWE-1463",
+  "name": "Insufficient Session Timeout Value",
+  "abstraction": "Base",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 2,
+  "theoremCount": 14,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.InsufficientSessionTimeout",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-1463",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-1463.lean",
+  "definition": "CWE.InsufficientSessionTimeout",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "SessionLifecycle",
+        "SessionLifecycle.AuthenticatedSession",
+        "SessionTimeoutConfiguration",
+        "SessionInvalidation",
+        "SessionManagement",
+        "SessionProtocol.NoReadmission",
+        "InsufficientSessionTimeout"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.SessionExamples.session_authenticated",
+        "VulnologyTests.Proofs.SessionExamples.session_known_missing_inactivity",
+        "VulnologyTests.Proofs.SessionExamples.session_known_missing_absolute",
+        "VulnologyTests.Proofs.SessionExamples.session_excessive_inactivity",
+        "VulnologyTests.Proofs.SessionExamples.session_excessive_absolute",
+        "VulnologyTests.Proofs.SessionExamples.session_bounded_creation_no_1463",
+        "VulnologyTests.Proofs.SessionExamples.session_correct_timeout_configuration_no_1463",
+        "VulnologyTests.Proofs.SessionExamples.session_checked_creation_rejects_missing_timeout",
+        "VulnologyTests.Proofs.SessionExamples.session_failed_authentication_does_not_create_timeout_defect",
+        "VulnologyTests.Proofs.SessionExamples.session_zero_timeout_is_immediate_not_missing",
+        "VulnologyTests.Proofs.SessionExamples.session_unknown_configuration_is_error"
+      ]
+    },
+    {
+      "source": "technical_nuance",
+      "models": ["SessionTimeoutKind", "SessionProtocol.TimeoutReached", "SessionProtocol.Session.Expired"],
+      "theorems": [
+        "VulnologyTests.Proofs.SessionExamples.session_known_missing_inactivity",
+        "VulnologyTests.Proofs.SessionExamples.session_known_missing_absolute",
+        "VulnologyTests.Proofs.SessionExamples.session_idle_activity_refreshes_only_inactivity",
+        "VulnologyTests.Proofs.SessionExamples.session_activity_does_not_extend_absolute",
+        "VulnologyTests.Proofs.SessionExamples.session_ignored_idle_expiration",
+        "VulnologyTests.Proofs.SessionExamples.session_correct_timeout_configuration_no_1463"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

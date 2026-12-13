@@ -165,6 +165,7 @@ const CHEAP_CRUD_EXEMPT = [
   '/api/v1/nova/scan',
   '/api/v1/denali/evaluate/activity',
   '/api/v1/nhi/scan',
+  '/api/v1/darkus/report', // in-process txt/md/html/.Dk serialisation — no fetch, no AI, no paid binding
   '/api/v1/dns/batch',
   '/api/v1/file/triage-static',
   '/api/v1/net-analytics/beacon',

@@ -1,0 +1,70 @@
+{
+  "id": "CWE-1265",
+  "name": "Unintended Reentrant Invocation of Non-reentrant Code Via Nested Calls",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 24,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.UnintendedNestedNonReentrantInvocation",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-1265",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-1265.lean",
+  "definition": "CWE.UnintendedNestedNonReentrantInvocation",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "NestedInvocation.believedReentrant",
+        "NestedInvocation.expectsUnchanged",
+        "NestedInvocation.within",
+        "NestedInvocation.effectBy"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_guarded_excludes_both",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_belief_is_independent",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_preservation_contract_is_independent",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_different_method_entry_effect_is_nested",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_deep_actual_call_path",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_same_function_nested_effect",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_restoration_does_not_erase_prior_violation",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_restored_final_cells",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_unrelated_root_write_has_no_nested_ancestry",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_archived_returned_frame_is_not_active",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_guarded_allows_real_success",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_guarded_rejection_retains_shared_snapshot"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": [
+        "TransitionSystem.History.Valid",
+        "ReentrantCallRuntime.instruction",
+        "ReentrantCallInterpretation.writeBy",
+        "ReentrantCallInterpretation.within"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_restoration_does_not_erase_prior_violation",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_restored_final_cells",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_reentrant_local_body_is_real",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_unrelated_root_write_has_no_nested_ancestry",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_archived_returned_frame_is_not_active",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_unknown_frame_is_explicit",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_missing_frame_is_explicit",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_wrong_frame_preserves_prefix",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_unknown_function_does_not_execute_reference",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_unknown_resource_does_not_execute_reference",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_late_error_retains_actual_write_and_history",
+        "VulnologyTests.Proofs.ReentrantCallExamples.reentrant_call_inactive_frame_is_explicit"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["CWE.UnintendedNestedNonReentrantInvocation"],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

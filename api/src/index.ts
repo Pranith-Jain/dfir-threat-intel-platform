@@ -1179,6 +1179,8 @@ import { hiRouter } from './routes/hi-edge-tools';
 import { ohRouter } from './routes/oh-edge-tools';
 import { kpRouter } from './routes/kp-edge-tools';
 import { mmdRouter } from './routes/mmd-edge-tools';
+import { ransomScopeRouter } from './routes/ransomscope-edge-tools';
+import { breachHouseRouter } from './routes/breachhouse-edge-tools';
 import { rulehoundRouter } from './routes/rulehound-edge-tools';
 import { securityContextRouter } from './routes/securitycontext';
 import { blueTeamToolsRouter } from './routes/blue-team-tools-edge-tools';
@@ -1186,6 +1188,8 @@ import { prtfRouter } from './routes/prtf-edge-tools';
 import { aiCtiRouter } from './routes/ai-cti-feed-edge-tools';
 import { threatFeedRouter } from './routes/threatfeed-edge-tools';
 import { reconSourcesRouter } from './routes/recon-sources-edge-tools';
+import { vulnologyRouter } from './routes/vulnology-edge-tools';
+import { darkusRouter } from './routes/darkus';
 import { aadRouter } from './routes/aad-edge-tools';
 import { artRouter } from './routes/art-edge-tools';
 import { denaliRouter } from './routes/denali-edge-tools';
@@ -2378,6 +2382,11 @@ app.route('/api/v1', kpRouter);
 // categories + recent commit activity feed. Data ships in public/data/mmd/
 // built by scripts/build-mmd-manifest.mjs.
 app.route('/api/v1', mmdRouter);
+// RansomScope — TLP:CLEAR STIX/TAXII mirror (restricted ransomware.live records
+// withheld by the producer) and BreachHouse — public-HTML metadata mirror.
+// Both are read-only, key-gated like every other /api/v1/* route.
+app.route('/api/v1', ransomScopeRouter);
+app.route('/api/v1', breachHouseRouter);
 // Rulehound — MITRE ATT&CK detection-rule catalog mirrored from a public Google Sheet.
 app.route('/api/v1', rulehoundRouter);
 // SecurityContext — keyless open-source supply-chain / CVE enrichment (cached).
@@ -2394,6 +2403,15 @@ app.route('/api/v1', threatFeedRouter);
 // mirror, AI-honeypot feed, OSINT.link/MaxIntel catalogs, plus live keyless proxies
 // for offensive.agency and scanmalware.com. Built by scripts/build-recon-sources.mjs.
 app.route('/api/v1', reconSourcesRouter);
+
+// Vulnology — metadata-only mirror of chainreactors/vulnology (Lean 4 CWE
+// formalisation) + the login-gated ChainReactors Cyber platform. Built by
+// scripts/build-vulnology-manifest.mjs; no Lean source or upstream prose ships.
+app.route('/api/v1', vulnologyRouter);
+
+// Darkus — in-site reimplementation of the Darkus onion searcher. Only the
+// Ahmia clear-web search and banned list are proxied; onion engines deep-link.
+app.route('/api/v1', darkusRouter);
 
 // AAD — Agentic Attack Detections (ThreatDefence, MIT): detection coverage for
 // 82 AI-agent attack frameworks, 1,838 sourced indicators and an ATT&CK

@@ -317,6 +317,11 @@ const AI_STRICT_EXACT = new Set<string>([
   // still drain the account's allowance — keep both POST forms strict.
   '/api/v1/promptintel/scan',
   '/api/v1/promptintel/check',
+  // Darkus outbound-fetch relays: the caller picks the search term and we fetch
+  // Ahmia on their behalf (10 s timeout, no Tor). The local report endpoint is
+  // pure in-process serialisation and sits in CHEAP_CRUD_EXEMPT instead.
+  '/api/v1/darkus/search',
+  '/api/v1/darkus/blacklist',
 ]);
 function isAiStrict(pathname: string, method: string): boolean {
   if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return false;

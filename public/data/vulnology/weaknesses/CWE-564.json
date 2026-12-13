@@ -1,0 +1,70 @@
+{
+  "id": "CWE-564",
+  "name": "Use of Hibernate with HQL/SQL Query String Containing External Input",
+  "abstraction": "Variant",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 4,
+  "theoremCount": 13,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.HibernateQueryWithExternalInput",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-564",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-564.lean",
+  "definition": "CWE.HibernateQueryWithExternalInput",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "CWE.HibernateQueryWithExternalInput",
+        "CWE.Hibernate.Construction",
+        "CWE.Hibernate.Sample.finding_iff",
+        "CWE.Hibernate.separate_parameters",
+        "CWE.Hibernate.Read.rule"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.HibernateQuery.case_564_dynamic_hql",
+        "VulnologyTests.Proofs.HibernateQuery.case_564_dynamic_native_sql",
+        "VulnologyTests.Proofs.HibernateQuery.case_564_internal_text",
+        "VulnologyTests.Proofs.HibernateQuery.case_564_not_executed",
+        "VulnologyTests.Proofs.HibernateQuery.case_564_fixed_statement",
+        "VulnologyTests.Proofs.HibernateQuery.case_564_bound_value",
+        "VulnologyTests.Rejections.HibernateQuery#case_564_bound_value_overclaim",
+        "VulnologyTests.Proofs.HibernateQuery.case_564_separate_parameters"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": [
+        "CWE.Hibernate.hql_is_distinct",
+        "CWE.Hibernate.SQLStage",
+        "CWE.Hibernate.construction_without_changed_sql"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.HibernateQuery.case_564_hql_distinct",
+        "VulnologyTests.Proofs.HibernateQuery.case_564_other_grammar",
+        "VulnologyTests.Proofs.HibernateQuery.case_564_without_changed_sql"
+      ]
+    },
+    {
+      "source": "applicable_platforms",
+      "models": [
+        "CWE.Hibernate.Read.inspect",
+        "CWE.Hibernate.Read.Method.literal",
+        "CWE.Hibernate.Read.Trial.boundOnly"
+      ],
+      "theorems": []
+    },
+    {
+      "source": "relationships",
+      "models": ["CWE.Hibernate.native_to_89", "CWE.Hibernate.hql_to_89"],
+      "theorems": [
+        "VulnologyTests.Proofs.HibernateQuery.case_564_native_to_89",
+        "VulnologyTests.Proofs.HibernateQuery.case_564_hql_to_89",
+        "VulnologyTests.Proofs.HibernateQuery.case_564_without_changed_sql"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

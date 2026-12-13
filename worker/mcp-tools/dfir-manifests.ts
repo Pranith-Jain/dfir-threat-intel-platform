@@ -95,6 +95,28 @@ import {
 } from '../lib/oh-manifest';
 import { filterKpExploits, filterKpTools, getKpFeed, kpCacheStats, loadKpIndex } from '../lib/kp-manifest';
 import { getMmdCategory, listMmdTools, loadMmdCommits, loadMmdIndex, mmdCacheStats } from '../lib/mmd-manifest';
+// RansomScope — TLP:CLEAR STIX/TAXII mirror; restricted-source records withheld upstream.
+import {
+  filterRscRows,
+  getRscGroup,
+  loadRansomScopeIndex,
+  loadRscCves,
+  loadRscDetections,
+  loadRscGroups,
+  loadRscIocs,
+  ransomScopeCacheStats,
+} from '../lib/ransomscope-manifest';
+// BreachHouse — public-HTML metadata mirror (no API calls, no gated content).
+import {
+  filterBhRows,
+  getBhCountry,
+  loadBhBreaches,
+  loadBhCountries,
+  loadBhGroups,
+  loadBhVictims,
+  loadBreachHouseIndex,
+  breachHouseCacheStats,
+} from '../lib/breachhouse-manifest';
 import { bttCacheStats, filterBttTools, loadBttIndex } from '../lib/blue-team-tools-manifest';
 import { filterPrtfTechniques, getPrtfTechnique, loadPrtfIndex } from '../lib/prtf-manifest';
 import { filterAiCtiRows, loadAiCtiIndex } from '../lib/ai-cti-feed-manifest';
@@ -106,6 +128,24 @@ import {
   loadReconSourcesIndex,
   reconSourcesCacheStats,
 } from '../lib/recon-sources-manifest';
+// Vulnology — Lean 4 CWE formalisation metadata (PolyForm Noncommercial).
+import {
+  filterVulnologyWeaknesses,
+  getVulnologyWeaknessFromIndex,
+  loadVulnologyIndex,
+  vulnologyCacheStats,
+} from '../lib/vulnology-manifest';
+// Darkus — original TypeScript port of the onion search flow (GPL-3.0 upstream).
+import {
+  DARKUS_BLACKLIST,
+  DARKUS_COMMANDS,
+  DARKUS_ENGINES,
+  darkusStats,
+  isBanned,
+  md5Hex,
+  parseEngineResults,
+  searchUrlFor,
+} from '../lib/darkus';
 // AAD — ThreatDefence agentic attack detections (MIT) + ART — Atomic Red Team.
 import {
   aadCacheStats,
@@ -1039,6 +1079,132 @@ export function registerDfirManifestsTools(h: McpToolHost): void {
     }
   );
 
+  // ── Vulnology (vulnology_*) — PolyForm Noncommercial: metadata + deep links
+  // only. No Lean source or upstream prose is returned.
+  h.tools(
+    'vulnology_list_weaknesses',
+    'List CWE weaknesses from the Vulnology Lean 4 formalisation mirror (id, name, abstraction, status, formalized flag, clause/theorem/boundary counts). Filter by keyword, abstraction, status or formalized. Each row deep-links the upstream Lean module and the Cyber platform.',
+    {
+      q: z.string().optional().describe('CWE id or weakness name keyword'),
+      abstraction: z.string().optional().describe('Base | Variant | Composite'),
+      status: z.string().optional().describe('Stable | Draft | Deprecated'),
+      formalized: z.boolean().optional().describe('Only formally defined weaknesses'),
+      limit: z.number().int().min(1).max(500).optional().describe('Max rows (default 100)'),
+    },
+    async ({ q, abstraction, status, formalized, limit }) => {
+      const idx = await loadVulnologyIndex(ASSETS);
+      const rows = filterVulnologyWeaknesses(idx, { q, abstraction, status, formalized, limit: limit ?? 100 });
+      return untrustedToolResult({ total: idx.weaknessIndex.length, returned: rows.length, weaknesses: rows });
+    }
+  );
+
+  h.tools(
+    'vulnology_get_weakness',
+    'Metadata for one formalized CWE weakness: clause kinds, model/theorem identifiers, counterexample boundary count, module path and upstream links. No Lean source or upstream prose is included.',
+    { id: z.string().describe('CWE id (e.g. CWE-284 or 284)') },
+    async ({ id }) => {
+      const idx = await loadVulnologyIndex(ASSETS);
+      const row = getVulnologyWeaknessFromIndex(idx, id);
+      if (!row) return untrustedToolResult({ error: 'weakness_not_found', id });
+      return untrustedToolResult({ weakness: row, documented: idx.documented, licence: idx.upstream.licence });
+    }
+  );
+
+  h.tools(
+    'vulnology_stats',
+    'Corpus + cache stats for the Vulnology mirror: formalized weaknesses, parent proofs, catalogue entries/views, Lean module counts, catalogue version and licence.',
+    {},
+    async () => {
+      const idx = await loadVulnologyIndex(ASSETS);
+      return untrustedToolResult({
+        counts: idx.counts,
+        upstream: idx.upstream,
+        cache: vulnologyCacheStats(),
+      });
+    }
+  );
+
+  // ── Darkus (darkus_*) — clear-web Ahmia reads are live; onion engines are
+  // live-only deep links because Workers cannot open a Tor SOCKS circuit.
+  h.tools(
+    'darkus_engines',
+    'Catalog of the four Darkus search engines (Ahmia clear web + three onion engines), their selectors and access mode, the Ahmia MD5 banned-list endpoint and the supported commands. Onion engines require a local Tor circuit.',
+    {},
+    async () =>
+      untrustedToolResult({
+        engines: DARKUS_ENGINES,
+        blacklist: DARKUS_BLACKLIST,
+        commands: DARKUS_COMMANDS,
+        stats: darkusStats(),
+      })
+  );
+
+  h.tools(
+    'darkus_search',
+    'Search Ahmia’s public clear-web index for onion links (title, address, description, timestamp, MD5). Onion engines return a liveOnly deep link rather than fetching. Read-only GET; addresses are plain text, not endorsements.',
+    {
+      engine: z.string().describe('ahmia (live) | ahmia-onion | torch | notevil'),
+      query: z.string().min(1).max(200).describe('Search term'),
+      days: z.string().optional().describe('Ahmia window: 1 | 7 | 30 | all (default 7)'),
+    },
+    async ({ engine, query, days }) => {
+      const definition = DARKUS_ENGINES.find((e) => e.id === engine);
+      if (!definition) return untrustedToolResult({ error: 'unknown_engine', engine });
+      const url = searchUrlFor(engine, query, days ?? '7');
+      if (!url) {
+        return untrustedToolResult({
+          engine,
+          liveOnly: true,
+          reason: definition.note ?? 'Requires a local Tor SOCKS circuit; Workers cannot egress via Tor.',
+          deepLink: definition.searchTemplate.replace('{q}', encodeURIComponent(query)).replace('{d}', days ?? '7'),
+        });
+      }
+      try {
+        const res = await fetch(url, {
+          headers: { 'User-Agent': 'pranithjain-darkus-mcp/1.0', Accept: 'text/html' },
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (!res.ok) return untrustedToolResult({ error: 'upstream_error', status: res.status });
+        const results = parseEngineResults(engine, await res.text()).slice(0, 100);
+        return untrustedToolResult({ engine, query, count: results.length, results });
+      } catch (e) {
+        return untrustedToolResult({
+          error: e instanceof Error && e.name === 'AbortError' ? 'upstream_timeout' : 'upstream_unreachable',
+        });
+      }
+    }
+  );
+
+  h.tools(
+    'darkus_blacklist',
+    'Check a URL’s MD5 against Ahmia’s public banned list. A hit is a reputation signal, not a verdict about site safety; an unavailable upstream is reported as unknown, never clean.',
+    { url: z.string().min(1).max(500).describe('URL to check (http/https or .onion)') },
+    async ({ url }) => {
+      const hash = md5Hex(url);
+      try {
+        const res = await fetch(DARKUS_BLACKLIST.clearnet, {
+          headers: { 'User-Agent': 'pranithjain-darkus-mcp/1.0', Accept: 'text/plain' },
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (!res.ok) return untrustedToolResult({ url, hash, listed: null, unavailable: true, status: res.status });
+        return untrustedToolResult({
+          url,
+          hash,
+          listed: isBanned(await res.text(), hash),
+          note: DARKUS_BLACKLIST.note,
+        });
+      } catch (e) {
+        return untrustedToolResult({
+          url,
+          hash,
+          listed: null,
+          unavailable: true,
+          reason: e instanceof Error ? e.message : 'fetch failed',
+        });
+      }
+    }
+  );
+
   // OWASP GenAI Threat Intelligence Initiative — public STIX 2.1 feed.
   h.tools(
     'ai_cti_list_actors',
@@ -1199,6 +1365,213 @@ export function registerDfirManifestsTools(h: McpToolHost): void {
         license: idx.license,
         commits: commits?.commits ?? idx.recentCommits,
         cache: mmdCacheStats(),
+      });
+    }
+  );
+
+  // ── RansomScope — TLP:CLEAR STIX/TAXII mirror ────────────────────
+  // ransomware.live-restricted records are withheld by the producer; only
+  // attribution-preserving, freely redistributable objects are served here.
+  h.tools(
+    'rsc_list_groups',
+    'List ransomware threat-actor groups from the RansomScope TLP:CLEAR STIX bundle (14 actor/intrusion-set objects). Filter by keyword. Every group deep-links its upstream profile.',
+    {
+      keyword: z.string().optional().describe('Substring match on name, slug, aliases, description'),
+      limit: z.number().int().min(1).max(100).optional(),
+    },
+    async ({ keyword, limit }) => {
+      const rows = filterRscRows(await loadRscGroups(ASSETS), { q: keyword, limit: limit ?? 50 }, [
+        'name',
+        'slug',
+        'aliases',
+        'description',
+      ]);
+      return untrustedToolResult({ source: 'https://ransomscope.com', returned: rows.length, groups: rows });
+    }
+  );
+  h.tools(
+    'rsc_get_group',
+    'Return one RansomScope ransomware group by slug, STIX id or name.',
+    { slug: z.string().describe('e.g. "play", "lockbit", a STIX id or the exact name') },
+    async ({ slug }) => {
+      const group = getRscGroup(await loadRscGroups(ASSETS), slug);
+      return untrustedToolResult(group ?? { error: 'group_not_found', slug });
+    }
+  );
+  h.tools(
+    'rsc_list_iocs',
+    'List IOCs from the RansomScope TLP:CLEAR bundle (SHA-256/SHA-1/MD5 hashes, IPs, domains, URLs from abuse.ch ThreatFox). Filter by type, group or keyword.',
+    {
+      ioc_type: z.string().optional().describe('sha256, sha1, md5, ip, domain, url'),
+      group: z.string().optional().describe('Attributed group name (substring)'),
+      keyword: z.string().optional(),
+      limit: z.number().int().min(1).max(200).optional(),
+    },
+    async ({ ioc_type, group, keyword, limit }) => {
+      const rows = filterRscRows(
+        await loadRscIocs(ASSETS),
+        {
+          q: keyword,
+          type: ioc_type,
+          group,
+          limit: limit ?? 50,
+        },
+        ['type', 'value', 'groupName']
+      );
+      return untrustedToolResult({ source: 'https://ransomscope.com/iocs', returned: rows.length, iocs: rows });
+    }
+  );
+  h.tools(
+    'rsc_list_cves',
+    'List CVEs from the RansomScope TLP:CLEAR bundle (NVD/CISA KEV metadata). Filter by keyword (id, vendor, product) with limit/offset.',
+    {
+      keyword: z.string().optional(),
+      limit: z.number().int().min(1).max(200).optional(),
+      offset: z.number().int().min(0).optional(),
+    },
+    async ({ keyword, limit, offset }) => {
+      const rows = filterRscRows(
+        await loadRscCves(ASSETS),
+        {
+          q: keyword,
+          limit: limit ?? 50,
+          offset: offset ?? 0,
+        },
+        ['cveId', 'vendor', 'product', 'description']
+      );
+      return untrustedToolResult({ source: 'https://ransomscope.com/cves', returned: rows.length, cves: rows });
+    }
+  );
+  h.tools(
+    'rsc_list_detections',
+    'List detection rules from the RansomScope TLP:CLEAR bundle (KQL/Sigma/YARA/SPL). Filter by rule type, group or keyword.',
+    {
+      rule_type: z.string().optional().describe('kql, sigma, yara, spl'),
+      group: z.string().optional(),
+      keyword: z.string().optional(),
+      limit: z.number().int().min(1).max(200).optional(),
+    },
+    async ({ rule_type, group, keyword, limit }) => {
+      const rows = filterRscRows(
+        await loadRscDetections(ASSETS),
+        {
+          q: keyword,
+          ruleType: rule_type,
+          group,
+          limit: limit ?? 50,
+        },
+        ['name', 'ruleType', 'groupName']
+      );
+      return untrustedToolResult({
+        source: 'https://ransomscope.com/detections',
+        returned: rows.length,
+        detections: rows,
+      });
+    }
+  );
+  h.tools(
+    'rsc_stats',
+    'Counts, licence and upstream source policy for the RansomScope mirror, plus cache state. Use it to confirm restricted-source records are withheld.',
+    {},
+    async () => {
+      const idx = await loadRansomScopeIndex(ASSETS);
+      return untrustedToolResult({
+        counts: idx.counts,
+        licence: idx.upstream.licence,
+        sourcePolicy: idx.upstream.sourcePolicy,
+        notes: idx.notes,
+        cache: ransomScopeCacheStats(),
+      });
+    }
+  );
+
+  // ── BreachHouse — public-HTML metadata mirror ────────────────────
+  // All rights reserved upstream: factual metadata + deep links only.
+  h.tools(
+    'bh_list_victims',
+    'List ransomware victims mirrored from breach.house public victim tracker (target, actor, country, sector, discovery date, leak status). Filter by keyword, group, country or leak status.',
+    {
+      keyword: z.string().optional(),
+      group: z.string().optional(),
+      country: z.string().optional(),
+      leak_status: z.string().optional().describe('leaked, pending, deleted'),
+      limit: z.number().int().min(1).max(200).optional(),
+    },
+    async ({ keyword, group, country, leak_status, limit }) => {
+      const rows = filterBhRows(await loadBhVictims(ASSETS), {
+        q: keyword,
+        group,
+        country,
+        leakStatus: leak_status,
+        limit: limit ?? 50,
+      });
+      return untrustedToolResult({ source: 'https://breach.house', returned: rows.length, victims: rows });
+    }
+  );
+  h.tools(
+    'bh_list_groups',
+    'List ransomware threat-actor groups from the breach.house public group index with target counts and last-seen dates.',
+    { keyword: z.string().optional(), limit: z.number().int().min(1).max(200).optional() },
+    async ({ keyword, limit }) => {
+      const rows = filterBhRows(await loadBhGroups(ASSETS), { q: keyword, limit: limit ?? 100 }, ['name', 'slug']);
+      return untrustedToolResult({ source: 'https://breach.house/groups', returned: rows.length, groups: rows });
+    }
+  );
+  h.tools(
+    'bh_list_breaches',
+    'List data breaches mirrored from breach.house public breach tracker (target, source, country, discovery date, leak status).',
+    {
+      keyword: z.string().optional(),
+      group: z.string().optional(),
+      country: z.string().optional(),
+      leak_status: z.string().optional(),
+      limit: z.number().int().min(1).max(200).optional(),
+    },
+    async ({ keyword, group, country, leak_status, limit }) => {
+      const breachRows = filterBhRows(await loadBhBreaches(ASSETS), {
+        q: keyword,
+        group,
+        country,
+        leakStatus: leak_status,
+        limit: limit ?? 50,
+      });
+      return untrustedToolResult({
+        source: 'https://breach.house/all_breaches',
+        returned: breachRows.length,
+        breaches: breachRows,
+      });
+    }
+  );
+  h.tools(
+    'bh_list_countries',
+    'List countries with per-type attack counts mirrored from breach.house public country index. Use code= for one country report.',
+    {
+      code: z.string().optional().describe('ISO-2 code, e.g. US'),
+      keyword: z.string().optional(),
+      limit: z.number().int().min(1).max(300).optional(),
+    },
+    async ({ code, keyword, limit }) => {
+      const countries = await loadBhCountries(ASSETS);
+      if (code) {
+        const one = getBhCountry(countries, code);
+        return untrustedToolResult(one ?? { error: 'country_not_found', code });
+      }
+      const rows = filterBhRows(countries, { q: keyword, limit: limit ?? 100 }, ['code', 'name']);
+      return untrustedToolResult({ source: 'https://breach.house/countries', returned: rows.length, countries: rows });
+    }
+  );
+  h.tools(
+    'bh_stats',
+    'Counts, licence and cache state for the BreachHouse metadata mirror. The upstream JSON API is disallowed by robots.txt and is never called.',
+    {},
+    async () => {
+      const idx = await loadBreachHouseIndex(ASSETS);
+      return untrustedToolResult({
+        counts: idx.counts,
+        licence: idx.upstream.licence,
+        apiAccess: idx.upstream.apiAccess,
+        notes: idx.notes,
+        cache: breachHouseCacheStats(),
       });
     }
   );

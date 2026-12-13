@@ -1,0 +1,64 @@
+{
+  "id": "CWE-863",
+  "name": "Incorrect Authorization",
+  "abstraction": "Class",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 4,
+  "theoremCount": 13,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.IncorrectAuthorization",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-863",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-863.lean",
+  "definition": "CWE.IncorrectAuthorization",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["Authorization.check"],
+      "theorems": [
+        "VulnologyTests.Proofs.AccessControl.incorrect_allow",
+        "VulnologyTests.Rejections.AccessControl#missing_requires_check"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["Authorization.DecisionCorrect", "KeyLookup.Implementation.context"],
+      "theorems": [
+        "VulnologyTests.Proofs.AccessControl.incorrect_allow",
+        "VulnologyTests.Proofs.AccessControl.incorrect_deny",
+        "VulnologyTests.Proofs.AccessControl.correct_check",
+        "VulnologyTests.Rejections.AccessControl#check_is_correct_overclaim",
+        "VulnologyTests.Proofs.AccessControl.wrong_resource_bypass",
+        "VulnologyTests.Proofs.AccessControl.wrong_actor_bypass",
+        "VulnologyTests.Proofs.AccessControl.stale_cache_bypass",
+        "VulnologyTests.Rejections.AccessControl#wrong_resource_context_overclaim",
+        "VulnologyTests.Rejections.AccessControl#wrong_actor_context_overclaim",
+        "VulnologyTests.Rejections.AccessControl#stale_cache_safety_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "CWE.Authorization.Observation.model",
+        "CWE.ServerAuthorization.read",
+        "CWE.ServerAuthorization.checked_classification"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.AuthorizationObservation.authorization_absent_observation",
+        "VulnologyTests.Proofs.AuthorizationObservation.authorization_performed_observation"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "CWE.PreviewAuthorization.inspect",
+        "CWE.Authorization.CheckRecord.evaluated_iff",
+        "CWE.Authorization.Rule.holds"
+      ],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

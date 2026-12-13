@@ -1,0 +1,97 @@
+{
+  "id": "CWE-432",
+  "name": "Dangerous Signal Handler not Disabled During Sensitive Operations",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 4,
+  "theoremCount": 39,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.DangerousSignalHandlerNotDisabled",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-432",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-432.lean",
+  "definition": "CWE.DangerousSignalHandlerNotDisabled",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "SignalHandlerExclusion.running",
+        "SignalHandlerExclusion.sharedState",
+        "SignalHandlerExclusion.requiresPrevention",
+        "SignalHandlerExclusion.entryWhileSensitive"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_unprevented_handler_entry_window",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_incoming_body_need_not_have_executed",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_same_function_two_signals_window",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_same_signal_reentry_window",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_original_can_be_suspended_below_another_handler",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_quiet_observation_still_has_alternative_window",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_completed_original_cannot_borrow_old_entry",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_resource_scope_and_activation_stay_bound",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_coarse_transition_cannot_exit_window_then_borrow_it",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_regular_code_cannot_lend_original_handler_identity",
+        "VulnologyTests.Rejections.SensitiveSignalExamples#sensitive_signal_coarse_after_exit_borrows_before_window"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "SensitiveSignalRuntime.ProtectedShape",
+        "SensitiveSignalRuntime.protected_program_excludes_432",
+        "SensitiveSignalRuntime.HandlerCanExecute",
+        "SensitiveSignalRuntime.IncomingNeedsPrevention"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_necessary_middle_protected_for_all_schedules",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_safe_prefix_allows_actual_nested_entry",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_sensitive_middle_blocks_before_entry",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_safe_suffix_allows_entry_before_original_returns",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_entry_guard_is_a_distinct_prevention_mechanism",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_static_nonreentrant_code_does_not_establish_432",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_static_async_unsafe_code_does_not_establish_432",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_local_multiple_signal_handler_is_safe_for_all_schedules",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_actual_mutable_sharing_does_not_create_exclusion_obligation",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_idempotent_flag_first_capability",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_idempotent_flag_second_capability",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_shared_idempotent_flag_is_a_distinct_safe_location"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "SensitiveSignalRuntime.HandlerUses",
+        "SensitiveSignalRuntime.entryWhileSensitive",
+        "SignalRaceRuntime.perform",
+        "SignalRaceRuntime.step"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_first_body_really_uses_shared_data",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_second_body_really_uses_shared_data",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_shared_resource_is_same_actual_data",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_alias_body_capability",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_late_failure_retains_real_entries_effects_and_suffix",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_unknown_and_unregistered_signals_are_distinct_and_audited",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_source_capability_includes_later_body_position",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_unsupported_prefix_does_not_execute_shared_suffix",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_all_original_audit_is_preserved",
+        "VulnologyTests.Proofs.SensitiveSignalExamples.sensitive_signal_all_halted_states_are_retained",
+        "VulnologyTests.Rejections.SensitiveSignalExamples#sensitive_signal_dead_suffix_borrows_body_capability",
+        "VulnologyTests.Rejections.SensitiveSignalExamples#sensitive_signal_late_error_erases_partial_effect"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "SignalCallbackProgram.inspect",
+        "SensitiveSignalRuntime.interpretation",
+        "SensitiveSignalRuntime.protected_program_excludes_432",
+        "SensitiveSignalExamples.entry_before_suffix"
+      ],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

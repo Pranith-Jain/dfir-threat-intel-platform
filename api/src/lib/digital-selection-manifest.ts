@@ -1,0 +1,1 @@
+../../../worker/lib/digital-selection-manifest.ts

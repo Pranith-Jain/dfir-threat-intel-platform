@@ -1,0 +1,68 @@
+{
+  "id": "CWE-7",
+  "name": "J2EE Misconfiguration: Missing Custom Error Page",
+  "abstraction": "Variant",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 4,
+  "theoremCount": 12,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.J2EEMissingCustomErrorPage",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-7",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-7.lean",
+  "definition": "CWE.J2EEMissingCustomErrorPage",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "J2EEErrorPages",
+        "J2EEMissingCustomErrorPage",
+        "J2EEUncoveredErrorCase",
+        "ErrorHandlingPolicyRuntime.j2eeModel",
+        "ErrorHandlingPolicyRuntime.j2eeCoverageModel"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_j2ee_without_any_mapping_is_configuration_evidence_without_request",
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_partial_404_configuration_has_an_uncovered_actual_possible_case",
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_partial_configuration_is_not_literal_absence_of_all_pages",
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_status_exception_and_last_chance_mappings_have_actual_selection_semantics",
+        "VulnologyTests.Rejections.ErrorHandlingPolicyExamples#error_handling_policy_partial_configuration_as_literal_7"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "ErrorHandlingPolicyRuntime.inspectConfiguration",
+        "ErrorHandlingPolicyRuntime.inspectCoverage",
+        "ErrorHandlingPolicyRuntime.possibleCases",
+        "ErrorHandlingPolicyRuntime.domain"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_j2ee_literal_no_mapping_requires_no_file_domain_or_page_definition",
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_unknown_coverage_domain_fails_instead_of_becoming_empty",
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_coverage_checks_only_actual_selected_page_definitions_and_explicit_domain",
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_equal_duplicate_configuration_mapping_is_not_silently_accepted",
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_actual_call_domain_covers_every_supported_call_and_unknown_is_rejected",
+        "VulnologyTests.Rejections.ErrorHandlingPolicyExamples#error_handling_policy_unknown_domain_as_empty_coverage"
+      ]
+    },
+    {
+      "source": "relationships",
+      "models": ["J2EEErrorPages", "ErrorPageBehavior"],
+      "theorems": [
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_actual_uncovered_500_returns_noncustom_without_actual_user_read",
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_partial_404_configuration_has_an_uncovered_actual_possible_case"
+      ]
+    },
+    {
+      "source": "mapping_notes",
+      "models": ["ErrorHandlingPolicyRuntime.J2EEConfig", "ErrorHandlingPolicyRuntime.CoverageReport"],
+      "theorems": [
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_actual_call_domain_covers_every_supported_call_and_unknown_is_rejected"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

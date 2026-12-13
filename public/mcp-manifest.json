@@ -2,7 +2,7 @@
   "$schema": "https://modelcontextprotocol.io/schemas/manifest/v1.json",
   "name": "DFIR-ThreatIntel-MCP",
   "version": "1.0.0",
-  "description": "DFIR + Threat Intel MCP server. 487 tools across IOC check, CVE/KEV, actor enrichment, domain/ASN/WHOIS pivots, ransomware + breach monitoring, phishing analysis, supply-chain attacks, YARA/Sigma authoring, MITRE ATT&CK extraction, Hudson Rock infostealer search, passive DNS, IOC watchlists, investigation notebooks, shift handover, prompt vault, and the full SCStelz/security-investigator playbook library (KQL queries, skills, automations, knowledge-base docs).",
+  "description": "DFIR + Threat Intel MCP server. 504 tools across IOC check, CVE/KEV, actor enrichment, domain/ASN/WHOIS pivots, ransomware + breach monitoring, phishing analysis, supply-chain attacks, YARA/Sigma authoring, MITRE ATT&CK extraction, Hudson Rock infostealer search, passive DNS, IOC watchlists, investigation notebooks, shift handover, prompt vault, and the full SCStelz/security-investigator playbook library (KQL queries, skills, automations, knowledge-base docs).",
   "transport": "streamable-http",
   "endpoint": "https://pranithjain.qzz.io/api/mcp",
   "auth": {
@@ -16,7 +16,7 @@
       "listChanged": false
     }
   },
-  "toolCount": 487,
+  "toolCount": 504,
   "generatedAt": "2026-11-30T14:09:40+05:30",
   "tools": [
     {
@@ -177,6 +177,31 @@
     {
       "name": "art_stats",
       "description": "Return Atomic Red Team catalog stats: techniques, tests, platform and executor breakdowns, plus cache state.",
+      "category": "other"
+    },
+    {
+      "name": "bh_list_breaches",
+      "description": "List data breaches mirrored from breach.house public breach tracker (target, source, country, discovery date, leak status).",
+      "category": "other"
+    },
+    {
+      "name": "bh_list_countries",
+      "description": "List countries with per-type attack counts mirrored from breach.house public country index. Use code= for one country report.",
+      "category": "other"
+    },
+    {
+      "name": "bh_list_groups",
+      "description": "List ransomware threat-actor groups from the breach.house public group index with target counts and last-seen dates.",
+      "category": "other"
+    },
+    {
+      "name": "bh_list_victims",
+      "description": "List ransomware victims mirrored from breach.house public victim tracker (target, actor, country, sector, discovery date, leak status). Filter by keyword, group, country or leak status.",
+      "category": "other"
+    },
+    {
+      "name": "bh_stats",
+      "description": "Counts, licence and cache state for the BreachHouse metadata mirror. The upstream JSON API is disallowed by robots.txt and is never called.",
       "category": "other"
     },
     {
@@ -372,6 +397,21 @@
     {
       "name": "cyber_news",
       "description": "Aggregate cybersecurity news from 11 RSS feeds across 5 tiers (Advisory, Exploit, Research, Vendor, Community). Supports tier filtering and keyword search. Sources: CISA, Rapid7, Packet Storm, BleepingComputer, Hacker News, GitHub Security, ZDI, Reddit netsec/exploitdev/bugbounty.",
+      "category": "other"
+    },
+    {
+      "name": "darkus_blacklist",
+      "description": "Check a URL’s MD5 against Ahmia’s public banned list. A hit is a reputation signal, not a verdict about site safety; an unavailable upstream is reported as unknown, never clean.",
+      "category": "other"
+    },
+    {
+      "name": "darkus_engines",
+      "description": "Catalog of the four Darkus search engines (Ahmia clear web + three onion engines), their selectors and access mode, the Ahmia MD5 banned-list endpoint and the supported commands. Onion engines require a local Tor circuit.",
+      "category": "other"
+    },
+    {
+      "name": "darkus_search",
+      "description": "Search Ahmia’s public clear-web index for onion links (title, address, description, timestamp, MD5). Onion engines return a liveOnly deep link rather than fetching. Read-only GET; addresses are plain text, not endorsements.",
       "category": "other"
     },
     {
@@ -1565,6 +1605,36 @@
       "category": "other"
     },
     {
+      "name": "rsc_get_group",
+      "description": "Return one RansomScope ransomware group by slug, STIX id or name.",
+      "category": "other"
+    },
+    {
+      "name": "rsc_list_cves",
+      "description": "List CVEs from the RansomScope TLP:CLEAR bundle (NVD/CISA KEV metadata). Filter by keyword (id, vendor, product) with limit/offset.",
+      "category": "other"
+    },
+    {
+      "name": "rsc_list_detections",
+      "description": "List detection rules from the RansomScope TLP:CLEAR bundle (KQL/Sigma/YARA/SPL). Filter by rule type, group or keyword.",
+      "category": "other"
+    },
+    {
+      "name": "rsc_list_groups",
+      "description": "List ransomware threat-actor groups from the RansomScope TLP:CLEAR STIX bundle (14 actor/intrusion-set objects). Filter by keyword. Every group deep-links its upstream profile.",
+      "category": "other"
+    },
+    {
+      "name": "rsc_list_iocs",
+      "description": "List IOCs from the RansomScope TLP:CLEAR bundle (SHA-256/SHA-1/MD5 hashes, IPs, domains, URLs from abuse.ch ThreatFox). Filter by type, group or keyword.",
+      "category": "other"
+    },
+    {
+      "name": "rsc_stats",
+      "description": "Counts, licence and upstream source policy for the RansomScope mirror, plus cache state. Use it to confirm restricted-source records are withheld.",
+      "category": "other"
+    },
+    {
       "name": "sc_feed",
       "description": "SecurityContext 30-day escalation feed: newly known exploited CVEs, first public exploits/nuclei templates, severity raises and NVD rejections. Filter by changed, severity, exploit, ecosystem, vendor or product.",
       "category": "other"
@@ -2312,6 +2382,21 @@
     {
       "name": "virushee_check",
       "description": "Check a file hash (MD5/SHA1/SHA256) against the Virushee multi-engine AV database. Returns detection ratio and per-engine results. No API key required.",
+      "category": "other"
+    },
+    {
+      "name": "vulnology_get_weakness",
+      "description": "Metadata for one formalized CWE weakness: clause kinds, model/theorem identifiers, counterexample boundary count, module path and upstream links. No Lean source or upstream prose is included.",
+      "category": "other"
+    },
+    {
+      "name": "vulnology_list_weaknesses",
+      "description": "List CWE weaknesses from the Vulnology Lean 4 formalisation mirror (id, name, abstraction, status, formalized flag, clause/theorem/boundary counts). Filter by keyword, abstraction, status or formalized. Each row deep-links the upstream Lean module and the Cyber platform.",
+      "category": "other"
+    },
+    {
+      "name": "vulnology_stats",
+      "description": "Corpus + cache stats for the Vulnology mirror: formalized weaknesses, parent proofs, catalogue entries/views, Lean module counts, catalogue version and licence.",
       "category": "other"
     },
     {

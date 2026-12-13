@@ -1,0 +1,49 @@
+{
+  "id": "CWE-131",
+  "name": "Incorrect Calculation of Buffer Size",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 8,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.IncorrectBufferSize",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-131",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-131.lean",
+  "definition": "CWE.IncorrectBufferSize",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "BufferSizeCalculation.target",
+        "BufferSizeCalculation.needed",
+        "BufferSizeCalculation.forAllocation",
+        "Calculation.correct"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.BufferAllocation.allocation_undersized",
+        "VulnologyTests.Proofs.BufferAllocation.allocation_padding",
+        "VulnologyTests.Rejections.BufferAllocation#allocation_padding_error_overclaim",
+        "VulnologyTests.Proofs.BufferAllocation.allocation_chain_sizing",
+        "VulnologyTests.Proofs.BufferAllocation.allocation_wrong_sizing_target",
+        "VulnologyTests.Rejections.BufferAllocation#allocation_wrong_target_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["CWE.BufferSizeCalculation.insufficient_iff"],
+      "theorems": []
+    },
+    {
+      "source": "description",
+      "models": ["CWE.BufferSizeCalculation.wrong_size_used_for_allocation"],
+      "theorems": [
+        "VulnologyTests.Proofs.AllocationCalculation.case_131_used_size_parent",
+        "VulnologyTests.Proofs.AllocationCalculation.case_131_unconsumed_size"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "CWE-117",
+  "name": "Improper Output Neutralization for Logs",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 16,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.ImproperLogNeutralization",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-117",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-117.lean",
+  "definition": "CWE.ImproperLogNeutralization",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "SpecialElementFlow.externallyInfluenced",
+        "SpecialElementFlow.constructed",
+        "LogNeutralization.fromExternal",
+        "LogNeutralization.written"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_external_log_written",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_log_construct_display_not_write",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_log_internal_origin",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_log_fail_before_commit",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_log_fail_after_commit",
+        "VulnologyTests.Rejections.LineHeaderLogExamples#line_output_construct_is_write_overclaim",
+        "VulnologyTests.Rejections.LineHeaderLogExamples#line_output_internal_borrows_external_overclaim",
+        "VulnologyTests.Rejections.LineHeaderLogExamples#line_output_fail_before_has_write_overclaim",
+        "VulnologyTests.Rejections.LineHeaderLogExamples#line_output_fail_after_erases_write_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "LogNeutralization.formatUses",
+        "SpecialElementUse.ResidualAt",
+        "LineHeaderLogProtocol.evaluate",
+        "LineHeaderLogProtocol.perform",
+        "AuditedEvaluation.record"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_log_non_crlf_special",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_literal_lf_not_control",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_first_only_neutralization",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_correct_neutralization",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_prior_audit_and_error",
+        "VulnologyTests.Proofs.LineHeaderLogProtocol.line_output_full_audit_all_inputs",
+        "VulnologyTests.Rejections.LineHeaderLogExamples#line_output_semicolon_is_crlf_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["CWE.ImproperLogNeutralization"],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

@@ -12,6 +12,8 @@ name: AI-security verticals sync (weekly)
 #   public/data/oh/      (offsecharnesses.ai: 154 offensive-AI harnesses — no licence, links only)
 #   public/data/kp/      (kitploit.com/en: public HTML + RSS only — /api/ disallowed by robots.txt)
 #   public/data/cheyenne-tool/ (MJCruickshank/cheyenne: catalog + CelesTrak TLE snapshot for the working board)
+#   public/data/vulnology/   (chainreactors/vulnology: Lean 4 CWE formalisation metadata —
+#                           PolyForm Noncommercial, so metadata + deep links only)
 # If the data changed, opens a PR and auto-merges it (data-only; main is
 # unprotected). There is no self-deploy here: the merge push runs deploy.yml,
 # which publishes the fresh manifests. Per-request serving stays static
@@ -138,10 +140,17 @@ jobs:
         continue-on-error: true
         run: node scripts/build-kp-manifest.mjs
 
+      - name: Build Vulnology formalisation manifest
+        # Raw CWE 5.0 catalog + formalisation inventory from chainreactors/vulnology
+        # (PolyForm Noncommercial): ids/names/counts and links only — no Lean source,
+        # no upstream prose. Offline rebuild: --source <checkout>.
+        continue-on-error: true
+        run: node scripts/build-vulnology-manifest.mjs
+
       - name: Show diff stat
         run: |
           echo "=== public/data changed files ==="
-          git status --short public/data/cairn/ public/data/nova/ public/data/denali/ public/data/ai-playbook/ public/data/orca/ public/data/aad/ public/data/art/ public/data/hi/ public/data/oh/ public/data/kp/ public/data/cheyenne-tool/ public/data/prtf/ public/data/ai-cti-feed/ | head -60
+          git status --short public/data/cairn/ public/data/nova/ public/data/denali/ public/data/ai-playbook/ public/data/orca/ public/data/aad/ public/data/art/ public/data/hi/ public/data/oh/ public/data/kp/ public/data/cheyenne-tool/ public/data/prtf/ public/data/ai-cti-feed/ public/data/vulnology/ | head -60
 
       - name: Open PR if data changed
         id: pr
@@ -169,6 +178,7 @@ jobs:
             - offsecharnesses.ai (NO reuse licence — structured metadata and links only)
             - kitploit.com/en (robots.txt disallows /api/ — public HTML and RSS only)
             - MJCruickshank/cheyenne (no licence — re-implemented in-site; catalog + CelesTrak TLEs only)
+            - chainreactors/vulnology (PolyForm Noncommercial — metadata + deep links; no Lean code or prose)
 
             Trigger: `${{ github.event_name }}`
             Run:     `${{ github.run_id }}`
@@ -188,6 +198,7 @@ jobs:
             public/data/cheyenne-tool/
             public/data/prtf/
             public/data/ai-cti-feed/
+            public/data/vulnology/
 
       - name: Auto-merge sync PR
         # Data-only output, main unprotected — merges itself (same pattern

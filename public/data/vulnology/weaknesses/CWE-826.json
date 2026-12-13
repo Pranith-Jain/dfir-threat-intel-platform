@@ -1,0 +1,55 @@
+{
+  "id": "CWE-826",
+  "name": "Premature Release of Resource During Expected Lifetime",
+  "abstraction": "Base",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 10,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.PrematureResourceRelease",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-826",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-826.lean",
+  "definition": "CWE.PrematureResourceRelease",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["CWE.ResourceHistory.released", "CWE.PrematureResourceRelease"],
+      "theorems": [
+        "VulnologyTests.Proofs.ResourcePhaseExamples.resource_phase_release_owner",
+        "VulnologyTests.Proofs.ResourcePhaseExamples.resource_phase_release_reader",
+        "VulnologyTests.Proofs.ResourcePhaseExamples.resource_phase_failed_close",
+        "VulnologyTests.Proofs.ResourcePhaseExamples.resource_phase_other_lease",
+        "VulnologyTests.Proofs.ResourcePhaseExamples.resource_phase_ended_intent",
+        "VulnologyTests.Rejections.ResourcePhaseExamples#resource_phase_reject_failed_close",
+        "VulnologyTests.Rejections.ResourcePhaseExamples#resource_phase_reject_ended_intent",
+        "VulnologyTests.Rejections.ResourcePhaseExamples#resource_phase_reject_other_lease"
+      ]
+    },
+    {
+      "source": "relationships",
+      "models": [
+        "CWE.ResourceHistory.releasePhase",
+        "CWE.prematureRelease_iff_wrongReleasePhase",
+        "CWE.OperationAfterRelease"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.ResourcePhaseExamples.resource_phase_no_later_use",
+        "VulnologyTests.Proofs.ResourcePhaseExamples.resource_phase_revoked_use"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "CWE.ReleaseObservation.violated_iff",
+        "CWE.PoolReleaseSource.positive_assessment_iff",
+        "CWE.PoolReleaseSource.negative_assessment_iff",
+        "CWE.PoolReleaseSource.assessment_preserves_error"
+      ],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

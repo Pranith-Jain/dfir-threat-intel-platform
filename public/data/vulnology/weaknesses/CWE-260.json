@@ -1,0 +1,48 @@
+{
+  "id": "CWE-260",
+  "name": "Password in Configuration File",
+  "abstraction": "Base",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 7,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.PasswordInConfigurationFile",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-260",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-260.lean",
+  "definition": "CWE.PasswordInConfigurationFile",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["PasswordConfiguration.ConfiguredAt", "StoredPasswords", "DataHandling.Present"],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordConfigurationExamples.password_config_potential_reader_without_read_execution",
+        "VulnologyTests.Proofs.PasswordConfigurationExamples.password_config_stored_nonconfiguration_excludes_all_four",
+        "VulnologyTests.Rejections.PasswordConfigurationExamples#password_config_known_reader_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "PasswordConfigurationExposure.mightRead",
+        "PasswordConfigurationExposure.knowsBefore",
+        "PasswordInConfigurationFile"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordConfigurationExamples.password_config_potential_reader_without_read_execution",
+        "VulnologyTests.Proofs.PasswordConfigurationExamples.password_config_every_potential_reader_already_knows",
+        "VulnologyTests.Proofs.PasswordConfigurationExamples.password_config_sealed_still_has_an_ignorant_potential_reader",
+        "VulnologyTests.Proofs.PasswordConfigurationExamples.password_config_configuration_potential_access_does_not_imply_credential_recovery",
+        "VulnologyTests.Proofs.PasswordConfigurationExamples.password_config_raw_configuration_with_explicit_recovery_is_522"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["CWE.PasswordInConfigurationFile"],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

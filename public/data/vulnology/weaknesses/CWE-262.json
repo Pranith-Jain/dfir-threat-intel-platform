@@ -1,0 +1,64 @@
+{
+  "id": "CWE-262",
+  "name": "Not Using Password Aging",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 18,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.NotUsingPasswordAging",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-262",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-262.lean",
+  "definition": "CWE.NotUsingPasswordAging",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "PasswordAging",
+        "PasswordAging.PasswordContext",
+        "PasswordAging.mechanismInPlace",
+        "NotUsingPasswordAging"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_missing_mechanism_without_login",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_known_mechanism_excludes_missing",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_unknown_period_does_not_block_missing",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_known_nonpassword_skips_irrelevant_fields",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_unknown_mechanism_is_error_not_known_absence",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_unknown_kind_is_error",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_other_subject_does_not_supply_mechanism_or_period"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": [
+        "PasswordAgingPolicyView.agingRelevant",
+        "PasswordAgingPolicyView.RelevantMissing",
+        "PasswordAgingProtocol.run"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_modern_policy_distinguishes_literal_from_relevant",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_unknown_relevance_table_is_error",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_missing_relevance_row_is_error",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_duplicate_relevance_is_error",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_known_irrelevance_skips_literal_unknowns"
+      ]
+    },
+    {
+      "source": "mapping_notes",
+      "models": ["NotUsingPasswordAging", "missing_and_long_passwordAging_disjoint_at_same_context"],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_one_product_can_have_missing_and_long_contexts",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_unknown_observation_table_is_error",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_missing_observation_row_is_error",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_duplicate_observation_even_same_value_is_error",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_successful_binding_retains_exact_original_row",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_audit_retains_exact_result_and_arbitrary_history"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

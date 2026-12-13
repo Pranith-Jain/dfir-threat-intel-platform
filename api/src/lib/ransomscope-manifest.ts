@@ -1,0 +1,1 @@
+../../../worker/lib/ransomscope-manifest.ts

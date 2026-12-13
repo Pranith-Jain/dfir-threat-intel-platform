@@ -1,0 +1,57 @@
+{
+  "id": "CWE-434",
+  "name": "Unrestricted Upload of File with Dangerous Type",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 9,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.UnrestrictedUploadOfFileWithDangerousType",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-434",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-434.lean",
+  "definition": "CWE.UnrestrictedUploadOfFileWithDangerousType",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "FileUpload.Intake",
+        "FileUpload.Assessment.possible",
+        "FileUpload.Source.intakeRule",
+        "FileUpload.Source.storedPendingRule"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.FileUpload.case_434_approved_type_and_processing",
+        "VulnologyTests.Proofs.FileUploadExamples.case_434_admission_automatic_risk",
+        "VulnologyTests.Proofs.FileUploadExamples.case_434_same_file_and_environment"
+      ]
+    },
+    {
+      "source": "relationships",
+      "models": [
+        "FileUpload.intake_to_669",
+        "FileUpload.permitted_handler",
+        "FileUpload.standalone_processor",
+        "FileUpload.wrongAction"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.FileUploadParents.case_434_to_669",
+        "VulnologyTests.Proofs.FileUploadExamples.case_434_no_new_control",
+        "VulnologyTests.Proofs.FileUploadContext.case_434_permitted_handler",
+        "VulnologyTests.Proofs.FileUploadContext.case_434_single_component",
+        "VulnologyTests.Proofs.FileUploadExamples.case_434_correctly_identified_type"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": ["FileUpload.list_chain", "FileUpload.standalone_processor"],
+      "theorems": [
+        "VulnologyTests.Proofs.FileUploadContext.case_434_list_chain",
+        "VulnologyTests.Proofs.FileUploadContext.case_434_single_component"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

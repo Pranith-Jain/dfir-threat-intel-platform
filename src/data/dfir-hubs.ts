@@ -907,6 +907,15 @@ export const HUB_META: readonly HubMeta[] = [
         keywords: ['prtf', 'physical security', 'red team', 'lockpicking', 'social engineering', 'taxonomy'],
         badge: 'new',
       },
+      {
+        path: '/dfir/darkus',
+        tabId: 'darkus',
+        label: 'Darkus',
+        desc: 'In-site port of the Darkus onion searcher: Ahmia clear-web search, MD5 banned-list check and report export. Tor engines deep-linked.',
+        compVar: 'Darkus',
+        keywords: ['darkus', 'onion search', 'ahmia', 'tor', 'banned list', 'dark web'],
+        badge: 'new',
+      },
 
       {
         path: '/dfir/ai-threats',

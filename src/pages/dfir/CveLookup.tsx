@@ -80,6 +80,7 @@ interface CveVerdict {
     threatScore: number | null;
     signals24h: number | null;
     trend: number | null;
+    discussedResearchers?: number | null;
   };
   derived: boolean;
 }
@@ -384,7 +385,9 @@ export default function CveLookup(): JSX.Element {
                 <ul className="mb-4 space-y-1.5 rounded-lg border border-line-1 bg-surface-100/60 p-3">
                   {result.verdict.analysis!.map((a, i) => (
                     <li key={i} className="flex gap-2 text-xs leading-relaxed text-body">
-                      <span className="shrink-0 font-mono text-[10px] uppercase tracking-wide text-muted">{a.source}</span>
+                      <span className="shrink-0 font-mono text-[10px] uppercase tracking-wide text-muted">
+                        {a.source}
+                      </span>
                       <span>{a.text}</span>
                     </li>
                   ))}
@@ -415,6 +418,14 @@ export default function CveLookup(): JSX.Element {
                 {result.verdict.signals.signals24h != null && (
                   <span className="rounded border border-line-1 px-2 py-0.5 font-mono text-[11px] text-muted">
                     {result.verdict.signals.signals24h} signals/24h · trend {result.verdict.signals.trend ?? 0}
+                  </span>
+                )}
+                {result.verdict.signals.discussedResearchers != null && (
+                  <span
+                    className="rounded border border-line-1 px-2 py-0.5 font-mono text-[11px] text-muted"
+                    title="nday.land: researchers discussing this CVE in the last 7 days — social attention, not evidence of exploitation"
+                  >
+                    {result.verdict.signals.discussedResearchers} researching
                   </span>
                 )}
                 {result.verdict.signals.threatScore != null && (
