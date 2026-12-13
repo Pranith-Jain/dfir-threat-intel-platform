@@ -15,17 +15,8 @@ import {
   type TleSat,
   type TrackedSat,
 } from '../../lib/cheyenne/orbit';
-import {
-  CalendarClock,
-  Crosshair,
-  ExternalLink,
-  Github,
-  Loader2,
-  Pause,
-  Play,
-  RotateCcw,
-  Satellite,
-} from 'lucide-react';
+import { CalendarClock, Crosshair, ExternalLink, Loader2, Pause, Play, RotateCcw, Satellite } from 'lucide-react';
+import { Github } from '../../components/brand-icons';
 
 /**
  * Cheyenne — working-tool replication of github.com/MJCruickshank/cheyenne.

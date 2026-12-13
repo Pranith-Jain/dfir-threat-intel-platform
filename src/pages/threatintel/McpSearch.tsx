@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { AlertTriangle, BrainCircuit, Github, Plug } from 'lucide-react';
+import { AlertTriangle, BrainCircuit, Plug } from 'lucide-react';
+import { Github } from '../../components/brand-icons';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { McpStatusBanner } from '../../components/ti-mindmap-mcp/McpStatusBanner';

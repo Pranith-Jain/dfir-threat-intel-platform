@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Loader2, Twitter, Heart, Repeat, MessageSquare } from 'lucide-react';
+import { ExternalLink, Loader2, Heart, Repeat, MessageSquare } from 'lucide-react';
+import { Twitter } from '../brand-icons';
 import { sanitizeUrl } from '../../lib/sanitize-url';
 
 interface TweetItem {

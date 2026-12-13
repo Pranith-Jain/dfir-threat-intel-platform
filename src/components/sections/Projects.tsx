@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Github, ExternalLink, ChevronDown, ChevronUp, ArrowRight, Clock, Calendar } from 'lucide-react';
+import { ExternalLink, ChevronDown, ChevronUp, ArrowRight, Clock, Calendar } from 'lucide-react';
+import { Github } from '../brand-icons';
 import { Link } from 'react-router-dom';
 import type { Project } from '../../core/entities';
 import { publishedCaseStudies } from '../../data/case-studies';

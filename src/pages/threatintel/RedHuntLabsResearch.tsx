@@ -10,11 +10,9 @@ import {
   FlaskConical,
   Database,
   Building2,
-  Github,
-  Twitter,
-  Linkedin,
   Mail,
 } from 'lucide-react';
+import { Github, Twitter, Linkedin } from '../../components/brand-icons';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { errMessage } from '../../lib/log';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';

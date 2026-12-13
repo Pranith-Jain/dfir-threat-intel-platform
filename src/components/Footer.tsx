@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { Link } from 'react-router-dom';
-import { Eye, Linkedin, Github, Mail } from 'lucide-react';
+import { Eye, Mail } from 'lucide-react';
+import { Linkedin, Github } from './brand-icons';
 import { usePageViewCounter, formatViewCount } from '../hooks';
 import { PjMark } from './PjMark';
 import type { PersonalInfo } from '../core/entities';

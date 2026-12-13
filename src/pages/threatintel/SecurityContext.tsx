@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { api } from '../../lib/api-client';
-import { ExternalLink, Github, Package, Search, Shield, Waves } from 'lucide-react';
+import { ExternalLink, Package, Search, Shield, Waves } from 'lucide-react';
+import { Github } from '../../components/brand-icons';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 

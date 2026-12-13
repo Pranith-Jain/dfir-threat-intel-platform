@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Search, Wrench, ExternalLink, Github, Tag, RefreshCw } from 'lucide-react';
+import { Search, Wrench, ExternalLink, Tag, RefreshCw } from 'lucide-react';
+import { Github } from '../../components/brand-icons';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';

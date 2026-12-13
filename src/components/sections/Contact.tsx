@@ -1,4 +1,5 @@
-import { Mail, Calendar, Linkedin, Github, FileText } from 'lucide-react';
+import { Mail, Calendar, FileText } from 'lucide-react';
+import { Linkedin, Github } from '../brand-icons';
 import type { PersonalInfo } from '../../core/entities';
 import { CopyToClipboard } from '../../components/CopyToClipboard';
 import { Button } from '../ui/Button';

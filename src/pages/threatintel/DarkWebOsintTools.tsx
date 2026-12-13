@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { sanitizeUrl } from '../../lib/sanitize-url';
 import { useSearchParams } from 'react-router-dom';
-import { ExternalLink, Github, Search, Globe, Star } from 'lucide-react';
+import { ExternalLink, Search, Globe, Star } from 'lucide-react';
+import { Github } from '../../components/brand-icons';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';

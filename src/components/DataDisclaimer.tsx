@@ -1,4 +1,5 @@
-import { Radio, AlertTriangle, Github } from 'lucide-react';
+import { Radio, AlertTriangle } from 'lucide-react';
+import { Github } from './brand-icons';
 import { SEVERITY_TONE, type Severity } from './severity';
 
 // Source `risk` strings use a "moderate" tier; map to the canonical Severity union.

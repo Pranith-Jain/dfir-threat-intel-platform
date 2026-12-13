@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { sanitizeUrl } from '../../lib/sanitize-url';
 import { Link, useSearchParams } from 'react-router-dom';
 import { DataPageLayout } from '../../components/DataPageLayout';
-import { ExternalLink, Github, Search, BookText, Lock, Star, Plug } from 'lucide-react';
+import { ExternalLink, Search, BookText, Lock, Star, Plug } from 'lucide-react';
+import { Github } from '../../components/brand-icons';
 import {
   RESOURCES,
   CATEGORY_LABELS,

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, Github, Library, RefreshCw, Search, Star } from 'lucide-react';
+import { ExternalLink, Library, RefreshCw, Search, Star } from 'lucide-react';
+import { Github } from '../../components/brand-icons';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { useDataFetch } from '../../hooks/useDataFetch';

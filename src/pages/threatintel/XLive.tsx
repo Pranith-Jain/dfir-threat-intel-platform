@@ -11,10 +11,10 @@ import {
   Heart,
   BarChart3,
   Search,
-  Twitter,
   ShieldAlert,
   Radio,
 } from 'lucide-react';
+import { Twitter } from '../../components/brand-icons';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { usePostSummaries } from '../../components/intel/usePostSummaries';

@@ -27,7 +27,6 @@ import {
   Database,
   ExternalLink,
   Filter,
-  Github,
   Globe2,
   Info,
   Layers,
@@ -37,6 +36,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { Github } from '../../components/brand-icons';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PageMeta } from '../../components/PageMeta';

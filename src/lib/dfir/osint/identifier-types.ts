@@ -1,12 +1,6 @@
 // src/lib/dfir/osint/identifier-types.ts
 import type { LucideIcon } from 'lucide-react';
 import {
-  Instagram,
-  Twitter,
-  Facebook,
-  Linkedin,
-  Youtube,
-  Github,
   Send,
   MessageCircle,
   Phone,
@@ -24,6 +18,7 @@ import {
   Camera,
   Building2,
 } from 'lucide-react';
+import { Instagram, Twitter, Facebook, Linkedin, Youtube, Github } from '../../../components/brand-icons';
 import type { IdentifierCategory } from './osint-schema';
 
 export interface FieldDef {

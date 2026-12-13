@@ -3,7 +3,8 @@ import { DataPageLayout } from '../../components/DataPageLayout';
 import { Modal } from '../../components/ui/Modal';
 import { useDataFetch } from '../../hooks/useDataFetch';
 import { api } from '../../lib/api-client';
-import { ExternalLink, Filter, Github, Loader2, Search, ShieldCheck, Terminal, Users } from 'lucide-react';
+import { ExternalLink, Filter, Loader2, Search, ShieldCheck, Terminal, Users } from 'lucide-react';
+import { Github } from '../../components/brand-icons';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 

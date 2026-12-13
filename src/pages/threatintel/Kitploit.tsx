@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { useDataFetch } from '../../hooks/useDataFetch';
-import { ExternalLink, Filter, Github, Rss, Search, Shield, Wrench } from 'lucide-react';
+import { ExternalLink, Filter, Rss, Search, Shield, Wrench } from 'lucide-react';
+import { Github } from '../../components/brand-icons';
 import { DetectionAiBriefing } from '../../components/threatintel/DetectionAiBriefing';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 

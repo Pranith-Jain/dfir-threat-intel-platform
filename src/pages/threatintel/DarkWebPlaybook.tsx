@@ -22,9 +22,8 @@ import {
   MonitorSmartphone,
   Trash2,
   Fingerprint,
-  Youtube,
-  Github,
 } from 'lucide-react';
+import { Youtube, Github } from '../../components/brand-icons';
 
 interface Stage {
   n: number;

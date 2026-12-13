@@ -11,7 +11,6 @@ import {
   Bot,
   ExternalLink,
   FileCode2,
-  Github,
   Globe2,
   ListTree,
   Radar,
@@ -21,6 +20,7 @@ import {
   Server,
   ShieldAlert,
 } from 'lucide-react';
+import { Github } from '../../components/brand-icons';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { PageMeta } from '../../components/PageMeta';
 import { useDataFetch } from '../../hooks/useDataFetch';

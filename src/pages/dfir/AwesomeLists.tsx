@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { sanitizeUrl } from '../../lib/sanitize-url';
 import { useSearchParams } from 'react-router-dom';
 import { BackLink } from '../../components/BackLink';
-import { ExternalLink, Github, Search, Star, Sparkles } from 'lucide-react';
+import { ExternalLink, Search, Star, Sparkles } from 'lucide-react';
+import { Github } from '../../components/brand-icons';
 import {
   LISTS,
   FOCUS_LABELS,

@@ -21,10 +21,10 @@ import {
   Search,
   Plus,
   X as XIcon,
-  Twitter,
   Settings,
   CheckCircle2,
 } from 'lucide-react';
+import { Twitter } from '../../components/brand-icons';
 
 interface TweetItem {
   id: string;
