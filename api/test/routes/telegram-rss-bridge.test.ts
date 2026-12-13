@@ -54,7 +54,11 @@ describe('parseRssToMessages', () => {
   });
 
   it('drops items older than the 30-day window and tolerates garbage input', () => {
-    const old = SAMPLE_FEED.replace(new Date().toUTCString(), new Date(Date.now() - 90 * 86_400_000).toUTCString());
+    // Regex-replace the pubDate element: string-replacing a fresh
+    // toUTCString() misses whenever a second boundary passes between
+    // SAMPLE_FEED construction (module load) and this test body.
+    const oldDate = new Date(Date.now() - 90 * 86_400_000).toUTCString();
+    const old = SAMPLE_FEED.replace(/<pubDate>.*?<\/pubDate>/, `<pubDate>${oldDate}</pubDate>`);
     expect(parseRssToMessages(old)).toHaveLength(0);
     expect(parseRssToMessages('')).toEqual([]);
     expect(parseRssToMessages('<rss><channel></channel></rss>')).toEqual([]);
