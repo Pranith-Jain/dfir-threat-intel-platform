@@ -13,15 +13,15 @@ if (typeof EventSource === 'undefined') {
 }
 
 const subRoutes: Array<{ path: string; heading: string; skipComingSoon?: boolean }> = [
-  { path: '/dfir/ioc-check', heading: 'IOC Checker', skipComingSoon: true },
+  { path: '/dfir/ioc-check', heading: 'IOC Investigator', skipComingSoon: true },
   { path: '/dfir/phishing', heading: 'Phishing Email Analyzer', skipComingSoon: true },
-  { path: '/dfir/domain', heading: 'Domain Lookup', skipComingSoon: true },
+  { path: '/dfir/domain', heading: 'Domain Security Investigator', skipComingSoon: true },
   { path: '/dfir/exposure', heading: 'Exposure Scanner', skipComingSoon: true },
   { path: '/threatintel/wiki/wiki', heading: 'Knowledge Base', skipComingSoon: true },
 
   { path: '/threatintel/briefings', heading: 'Threat Intel Briefings', skipComingSoon: true },
   { path: '/dfir/cve', heading: 'CVE Lookup', skipComingSoon: true },
-  { path: '/dfir/decode', heading: 'Decoder', skipComingSoon: true },
+  { path: '/dfir/decode', heading: 'Codec Hub', skipComingSoon: true },
   // /dfir/asn and /dfir/host-graph are tabs of /dfir/domain-investigator now.
   { path: '/dfir/domain-investigator', heading: 'Domain Security Investigator', skipComingSoon: true },
   { path: '/dfir/breach', heading: 'Breach Checker', skipComingSoon: true },
