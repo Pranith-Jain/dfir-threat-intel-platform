@@ -1,6 +1,6 @@
 # DFIR-ThreatIntel MCP - tool catalog
 
-**484 tools** | live at `https://pranithjain.qzz.io/api/mcp` (streamable HTTP).
+**487 tools** | live at `https://pranithjain.qzz.io/api/mcp` (streamable HTTP).
 
 ## Quick start
 
@@ -14,7 +14,7 @@
 
 ## Tools by category
 
-### other (367)
+### other (370)
 
 - `aad_attack_coverage` - Return the consolidated ATT&CK Navigator layer: 124 techniques scored by how many rules name each one, with the rule descriptions in the comments. Identifies which attacker techniques are best covered by agentic attack detections.
 - `aad_get_framework` - Return one agentic attack framework: coverage counts, ATT&CK techniques with rule-count scores, sourced indicators (value, confidence, context, publication) and an upstream deep link. Use aad_list_frameworks first to discover slugs.
@@ -250,6 +250,8 @@
 - `prtf_list_techniques` - List the 108 techniques of PRTF (Physical Red Team Framework, CC BY 4.0) across 9 tactics — reconnaissance, evasion, lockpicking, bypass, wireless/RF, social engineering, implants, exfiltration, persistence. Filter by tactic or keyword. Every record links upstream.
 - `ransom_group_get` - Return one ransomware group: victim counts, last seen, leak-site mirrors (.onion needs Tor), victim sample, abridged profile meta. Use ransom_groups_list first to discover slugs.
 - `ransom_groups_list` - List ransomware leak-site groups from the directory (620 groups, Ransomlook + ransomware.live). Filter by keyword, leak-site status (online/offline/unknown), active-this-week, or profile presence. Sort by recent activity, victim count, or name.
+- `reddit_search` - Keyword-search public Reddit posts (title match, last 7 days) via the keyless Arctic Shift archive. Optionally scope to one subreddit. Reddit blocks direct API egress, so this reads the public archive mirror instead.
+- `reddit_subreddit_posts` - Latest posts from one subreddit via the keyless Arctic Shift archive (last 7 days, stickied/NSFW filtered).
 - `reports_get` - Return the full details of a single report entry by slug. Use reports_list first to discover slugs.
 - `reports_list` - List reports and reading resources from the curated library. Filter by category (annual-threat-report, reference, framework, standard, learning, whitepaper, research), keyword, year, or publisher.
 - `reports_stats` - Return cache + manifest stats for the Reports & Reading Library: total entries, categories, and index cache status.
@@ -290,6 +292,7 @@
 - `tf_list_feeds` - List security RSS feeds from jozeta/ThreatFeed (181 feeds, 15 categories, MIT). Filter by category, keyword or enabled state. Every record links to the upstream feed.
 - `tf_stats` - Counts for the ThreatFeed catalog: feeds, categories, enabled and retired.
 - `tg_boolean_search` - Search Telegram leak messages with boolean AND/OR/NOT operators and field qualifiers. Fields: text, channel.title, channel.username, severity, leak_type. Supports wildcards (prefix*) and exact phrases ("quoted").
+- `tg_channel_posts` - Recent posts from ONE public Telegram channel via the keyless tg.i-c-a.su JSON reader (cached 30 min). Works for preview-dark channels that t.me/s does not expose. Media-only posts are dropped.
 - `tg_live_search` - Keyword-search public Telegram channels LIVE (t.me/s previews matched in memory, nothing stored). AND-semantics across tokens. Returns snippets + permalinks + per-channel diagnostics. Sequential fetches; keep to ≤8 channels.
 - `tg_saved_search_create` - Save a Telegram boolean search query for one-click reuse.
 - `tg_saved_search_delete` - Delete a saved Telegram search query.

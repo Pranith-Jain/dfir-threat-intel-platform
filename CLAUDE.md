@@ -1643,3 +1643,23 @@ primary path is now **keyless**:
   ingestion via `fetchXFeed`/`fetchRedditFeed`/`fetchTelegramFeed`) pick this
   up with no route or schema changes. Tests: `api/test/lib/reddit-live.test.ts`,
   `api/test/routes/telegram-rss-bridge.test.ts`, `scripts/fetch-reddit-feed.test.mjs`.
+
+**Round 2 (same day)**: Reddit items now carry `score`/`num_comments` through
+the shared feed shape (live + OAuth parsers; CyberPulse maps them to
+likes/replies, the SPA shows ▲/💬), stickied + NSFW posts are filtered in the
+parsers, and `GP_FEED_CACHE_KEYS` imports the route cache-key constants
+(the hardcoded copies for `reddit`/`x` had drifted stale). New keyless
+sources, both surfaces: **Hacker News** (`api/src/routes/hackernews-feed.ts`,
+Algolia `search_by_date`, 7-day window; CyberPulse platform `hackernews` +
+migration `0060`; Social Firehose tab) and **Mastodon hashtag discovery**
+(#cybersecurity/#infosec via mastodon.social's public tag timeline in
+`x-feed.ts` — infosec.exchange tag timelines now require auth; Bluesky
+`searchPosts` is auth-gated 403, deliberately unused). MCP: `reddit_search`,
+`reddit_subreddit_posts` (Arctic Shift) and `tg_channel_posts`
+(`worker/lib/tg-ica.ts` + `api/` symlink, tg.i-c-a.su JSON, 30-min Cache-API)
+registered in `worker/mcp-tools/scripts-render-ai.ts` + agent bridge mirrors;
+manifest regenerated (487 tools). The `reddit-feed.yml` Action is now hourly
+(fallback snapshot only) with a freshness-verify step that fails the run if
+the published snapshot is >2h old or empty. Still manual: set
+`REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET` repo secrets (register a "script"
+app) so the Action's OAuth fallback stops eating per-IP 429s.

@@ -7,7 +7,14 @@ on:
     # dormant). Touching this file on the default branch forces GitHub to
     # re-register the schedule. If the feed freezes again, check Settings →
     # Actions is enabled, then disable+enable this workflow (or re-touch here).
-    - cron: '*/30 * * * *'
+    #
+    # Hourly since 2026-12-13: the Worker's primary Reddit path is now the
+    # keyless Arctic Shift live archive (api/src/lib/reddit-live.ts); this
+    # Action only maintains the last-good fallback snapshot on the
+    # reddit-feed-data branch, so 30-min cadence (and its runner minutes)
+    # was waste. The freshness step below fails loudly if the published
+    # snapshot ever goes stale again — silent 200s hid a month-long freeze.
+    - cron: '0 * * * *'
   workflow_dispatch:
 
 # Runner IPs get throttled by Reddit; never run two fetches at once (a
@@ -60,3 +67,32 @@ jobs:
           git commit -q -m "chore(reddit): feed data $(date -u +%FT%TZ) [skip ci]"
           git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:reddit-feed-data
           echo "Published reddit-feed.json to reddit-feed-data"
+      - name: Verify published feed freshness
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.request, datetime
+          url = f"https://raw.githubusercontent.com/{os.environ['REPO']}/reddit-feed-data/reddit-feed.json"
+          data = None
+          # raw.githubusercontent.com caches briefly after a force-push; retry once.
+          for attempt in (1, 2):
+              try:
+                  with urllib.request.urlopen(url, timeout=30) as r:
+                      data = json.load(r)
+                  break
+              except Exception as e:
+                  print(f'freshness attempt {attempt}: fetch failed ({e})')
+                  if attempt == 1:
+                      time.sleep(30)
+          if not data:
+              print('::error::Could not fetch published reddit feed for freshness check.')
+              sys.exit(1)
+          ts = datetime.datetime.fromisoformat(data['generated_at'].replace('Z', '+00:00'))
+          age_min = (datetime.datetime.now(datetime.timezone.utc) - ts).total_seconds() / 60
+          items = len(data.get('items', []))
+          print(f'freshness: published feed age={age_min:.1f}min items={items} generated_at={data["generated_at"]}')
+          if age_min > 120 or items == 0:
+              print('::error::Reddit fallback feed is stale/empty (>2h or 0 items). The live Arctic Shift path may still serve, but the fallback snapshot has rotted — investigate (this failure mode hid a month-long freeze in 2026).')
+              sys.exit(1)
+          PY

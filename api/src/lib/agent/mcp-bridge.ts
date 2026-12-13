@@ -187,6 +187,11 @@ import {
   catalogSummary as nhiCatalog,
 } from '../nhi-scan';
 
+// Social firehose live readers (keyless): Reddit via Arctic Shift archive,
+// Telegram channels via tg.i-c-a.su JSON (worker/lib, api symlink).
+import { fetchSubredditLive, searchRedditLive } from '../reddit-live';
+import { fetchTelegramChannelIca } from '../tg-ica';
+
 // ETDA threat actors (504 APT actors)
 import { loadActorIndex, getActor } from '../etda-actors-manifest';
 // SigBase (Sigma rules + IOC database)
@@ -1452,6 +1457,72 @@ export function bridgeMcpTools(
       'Return the OWASP Non-Human Identities (NHI) Top 10 — 2025 catalog (NHI1-NHI10), the tiering-rule inventory the NHI scanner enforces (rule id, floor tier, rationale), policy thresholds, and the allowed inventory field values. Use before nhi_scan to understand the checks.',
     params: [],
     execute: async () => nhiCatalog(),
+  });
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  SOCIAL LIVE READERS — Reddit (Arctic Shift) + Telegram (tg.i-c-a.su)
+  // ══════════════════════════════════════════════════════════════════════
+
+  add({
+    name: 'reddit_search',
+    description:
+      'Keyword-search public Reddit posts (title match, last 7 days) via the keyless Arctic Shift archive. Reddit blocks direct API egress, so this reads the public archive mirror; results carry score + comment counts.',
+    params: [
+      { name: 'q', type: 'string', description: 'Keywords, e.g. "ransomware payment" or "CVE-2026"', required: true },
+      {
+        name: 'subreddit',
+        type: 'string',
+        description: 'Limit to one subreddit, e.g. "cybersecurity"',
+        required: false,
+      },
+      { name: 'limit', type: 'number', description: 'Max posts (default 20, max 50)', required: false },
+    ],
+    execute: async (args) => {
+      const items = await searchRedditLive(String(args.q ?? ''), {
+        subreddit: args.subreddit ? String(args.subreddit) : undefined,
+        limit: typeof args.limit === 'number' ? args.limit : undefined,
+      });
+      return { q: String(args.q ?? ''), count: items.length, items };
+    },
+  });
+
+  add({
+    name: 'reddit_subreddit_posts',
+    description:
+      'Latest posts from one subreddit (last 7 days, stickied/NSFW filtered) via the keyless Arctic Shift archive.',
+    params: [
+      {
+        name: 'subreddit',
+        type: 'string',
+        description: 'Subreddit name, e.g. "blueteamsec" (r/ prefix optional)',
+        required: true,
+      },
+      { name: 'limit', type: 'number', description: 'Max posts (default 25, max 50)', required: false },
+    ],
+    execute: async (args) => {
+      const items = await fetchSubredditLive(
+        String(args.subreddit ?? ''),
+        typeof args.limit === 'number' ? args.limit : 25
+      );
+      return { subreddit: String(args.subreddit ?? ''), count: items.length, items };
+    },
+  });
+
+  add({
+    name: 'tg_channel_posts',
+    description:
+      'Recent posts from ONE public Telegram channel via the keyless tg.i-c-a.su JSON reader (cached 30 min). Works for preview-dark channels that t.me/s does not expose. Media-only posts are dropped.',
+    params: [
+      {
+        name: 'channel',
+        type: 'string',
+        description: 'Public channel handle, e.g. "breachdetect" or "cvenotify"',
+        required: true,
+      },
+      { name: 'limit', type: 'number', description: 'Max posts (default 20, max 50)', required: false },
+    ],
+    execute: async (args) =>
+      fetchTelegramChannelIca(String(args.channel ?? ''), typeof args.limit === 'number' ? args.limit : 20),
   });
 
   // ══════════════════════════════════════════════════════════════════════
