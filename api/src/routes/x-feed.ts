@@ -562,6 +562,56 @@ async function fetchHandle(spec: HandleSpec): Promise<{ ok: boolean; items: XFee
   }
 }
 
+/**
+ * Fediverse hashtag discovery beyond the curated handle list. mastodon.social
+ * serves its tag timeline without auth (infosec.exchange requires a logged-in
+ * user now — verified 2026-12-13), and posts federate in from all instances,
+ * so this surfaces cybersec chatter from accounts we don't track yet.
+ * Bluesky searchPosts is auth-gated (403 verified) and deliberately not used.
+ */
+const TAG_SOURCES: Array<{ tag: string; instance: string; name: string; topic: HandleSpec['topic'] }> = [
+  { tag: 'cybersecurity', instance: 'mastodon.social', name: '#cybersecurity (fediverse)', topic: 'news' },
+  { tag: 'infosec', instance: 'mastodon.social', name: '#infosec (fediverse)', topic: 'research' },
+];
+
+async function fetchTagTimeline(src: (typeof TAG_SOURCES)[number]): Promise<{ ok: boolean; items: XFeedItem[] }> {
+  try {
+    const r = await fetch(`https://${src.instance}/api/v1/timelines/tag/${encodeURIComponent(src.tag)}?limit=25`, {
+      headers: { accept: 'application/json' },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
+    if (!r.ok) return { ok: false, items: [] };
+    const statuses = (await r.json()) as Array<{
+      url?: string;
+      created_at?: string;
+      content?: string;
+      reblog?: unknown;
+      account?: { acct?: string; display_name?: string };
+    }>;
+    if (!Array.isArray(statuses)) return { ok: false, items: [] };
+    const items: XFeedItem[] = statuses
+      .filter((s) => !s.reblog && s.url && s.created_at)
+      .map((s) => ({
+        handle: `#${src.tag}`,
+        handle_name: src.name,
+        handle_topic: src.topic,
+        handle_blurb: `Fediverse posts tagged #${src.tag} via ${src.instance}`,
+        platform: 'mastodon' as Platform,
+        text: decodeEntities((s.content || '').replace(/<[^>]+>/g, ' '))
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, MAX_TEXT_LEN),
+        link: s.url as string,
+        pub_date: s.created_at as string,
+      }))
+      .filter((i) => i.text.length > 0);
+    return { ok: items.length > 0, items };
+  } catch (_catchErr) {
+    logError(`tag timeline #${src.tag} failed`, _catchErr);
+    return { ok: false, items: [] };
+  }
+}
+
 export async function fetchXFeed(): Promise<XFeedResponse> {
   const warnings: string[] = [];
   const handleStatus: XFeedResponse['handles'] = [];
@@ -586,6 +636,21 @@ export async function fetchXFeed(): Promise<XFeedResponse> {
     }
   }
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+
+  // Discovery: hashtag timelines (bounded — one extra subrequest per tag).
+  for (const src of TAG_SOURCES) {
+    const r = await fetchTagTimeline(src);
+    if (!r.ok) warnings.push(`no posts for hashtag #${src.tag}`);
+    handleStatus.push({
+      handle: `#${src.tag}`,
+      name: src.name,
+      platform: 'mastodon',
+      topic: src.topic,
+      ok: r.ok,
+      count: r.items.length,
+    });
+    allItems.push(...r.items);
+  }
 
   // Newest-first across all handles. Bluesky pubDate is RFC-822-ish ("11 May
   // 2026 00:56 +0000"); Mastodon is RFC-3339. Date.parse handles both.

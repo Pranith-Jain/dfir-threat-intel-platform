@@ -100,9 +100,13 @@ export function arcticShiftToItems(json, spec) {
     if (!Number.isFinite(created) || created <= 0) continue;
     const t = created * 1000;
     if (t < cutoff || t > Date.now() + 86_400_000) continue;
+    // Hygiene: stickied megathreads + NSFW posts pollute a CTI firehose.
+    if (d?.stickied === true || d?.over_18 === true) continue;
     const text = String(d?.selftext ?? '')
       .replace(/<[^>]+>/g, '')
       .trim();
+    const score = Number(d?.score);
+    const numComments = Number(d?.num_comments);
     items.push({
       sub: spec.name,
       sub_label: spec.label,
@@ -113,6 +117,8 @@ export function arcticShiftToItems(json, spec) {
       pub_date: new Date(t).toISOString(),
       text: text.slice(0, MAX_TEXT_LEN),
       author: String(d?.author ?? '').replace(/^\/u\//, ''),
+      ...(Number.isFinite(score) ? { score } : {}),
+      ...(Number.isFinite(numComments) ? { num_comments: numComments } : {}),
     });
   }
   return items;
@@ -122,7 +128,7 @@ export function arcticShiftToItems(json, spec) {
  *  large subs time out server-side (422 "Timeout. Maybe slow down a bit");
  *  the windowed query answers in ~1-3s. Exported for tests. */
 export function arcticShiftSearchUrl(spec, limit, afterSec) {
-  return `${ARCTIC_SHIFT_BASE}?subreddit=${encodeURIComponent(spec.name)}&limit=${limit}&sort=desc&after=${afterSec}`;
+  return `${ARCTIC_SHIFT_BASE}?subreddit=${encodeURIComponent(spec.name)}&limit=${limit}&sort=desc&after=${afterSec}&over_18=false`;
 }
 
 async function fetchSubArchive(spec) {
@@ -379,7 +385,10 @@ export function redditListingToItems(json, spec) {
     if (!Number.isFinite(created)) continue;
     const t = created * 1000;
     if (t < cutoff) continue;
+    if (d.stickied === true || d.over_18 === true) continue;
     const content = stripHtml(String(d.selftext_html ?? '')) || String(d.selftext ?? '');
+    const score = Number(d.score);
+    const numComments = Number(d.num_comments);
     items.push({
       sub: spec.name,
       sub_label: spec.label,
@@ -390,6 +399,8 @@ export function redditListingToItems(json, spec) {
       pub_date: new Date(t).toISOString(),
       text: content.slice(0, MAX_TEXT_LEN),
       author: String(d.author ?? '').replace(/^\/u\//, ''),
+      ...(Number.isFinite(score) ? { score } : {}),
+      ...(Number.isFinite(numComments) ? { num_comments: numComments } : {}),
     });
   }
   return items;

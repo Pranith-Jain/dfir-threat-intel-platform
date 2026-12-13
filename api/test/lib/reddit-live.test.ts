@@ -25,6 +25,17 @@ describe('arcticShiftToItems', () => {
     expect(Number.isNaN(Date.parse(out[0]!.pub_date))).toBe(false);
   });
 
+  it('captures engagement signals', () => {
+    const out = arcticShiftToItems({ data: [row({ score: 42, num_comments: 17 })] }, SPEC);
+    expect(out[0]!.score).toBe(42);
+    expect(out[0]!.num_comments).toBe(17);
+  });
+
+  it('skips stickied and NSFW posts', () => {
+    const out = arcticShiftToItems({ data: [row({ stickied: true }), row({ over_18: true }), row()] }, SPEC);
+    expect(out).toHaveLength(1);
+  });
+
   it('strips html from selftext and /u/ from author', () => {
     const out = arcticShiftToItems({ data: [row({ selftext: '<p>Hi <b>there</b></p>', author: '/u/bot' })] }, SPEC);
     expect(out[0]!.text).toBe('Hi there');

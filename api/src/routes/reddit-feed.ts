@@ -37,6 +37,9 @@ export interface RedditFeedItem {
   text: string;
   /** Author handle (no /u/ prefix). */
   author: string;
+  /** Engagement signals when the source provides them (live archive path). */
+  score?: number;
+  num_comments?: number;
 }
 
 export interface RedditFeedResponse {

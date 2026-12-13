@@ -22,6 +22,7 @@ import { fetchUserTimeline } from '../lib/twitter-graphql';
 import { fetchTelegramFeed, type TelegramFeedItem } from './telegram-feed';
 import { fetchXFeed, type XFeedItem } from './x-feed';
 import { fetchRedditFeed, type RedditFeedItem } from './reddit-feed';
+import { fetchHackerNewsFeed, type HackerNewsFeedItem } from './hackernews-feed';
 import { readXClaimsCache } from './x-claims';
 import { classifySector as libClassifySector } from '../lib/sector-classifier';
 import type { Env } from '../env';
@@ -72,7 +73,7 @@ export type IncidentType =
 
 export type Severity = 'critical' | 'high' | 'medium' | 'low' | 'info';
 
-export type Platform = 'x' | 'telegram' | 'bluesky' | 'mastodon' | 'reddit' | 'manual' | 'rss' | 'other';
+export type Platform = 'x' | 'telegram' | 'bluesky' | 'mastodon' | 'reddit' | 'hackernews' | 'manual' | 'rss' | 'other';
 
 export type Sector =
   | 'healthcare'
@@ -1266,9 +1267,10 @@ function redditItemToRawPost(item: RedditFeedItem): RawPost {
     author: item.author,
     avatar: null,
     published_at: item.pub_date,
-    likes: 0,
+    // Live-archive items carry engagement; branch snapshots may not.
+    likes: item.score ?? 0,
     retweets: 0,
-    replies: 0,
+    replies: item.num_comments ?? 0,
     views: 0,
   };
 }
@@ -1282,6 +1284,35 @@ async function fetchRedditBreachFeed(items?: RedditFeedItem[], fetched?: boolean
     return feedItems.map(redditItemToRawPost);
   } catch (_catchErr) {
     logError('fetchRedditBreachFeed failed', _catchErr);
+    return [];
+  }
+}
+
+/** Convert a Hacker News feed item to a RawPost for classification. */
+function hackerNewsItemToRawPost(item: HackerNewsFeedItem): RawPost {
+  return {
+    text: item.text ? `${item.title} — ${item.text}` : item.title,
+    url: item.url ?? item.hn_link,
+    platform: 'hackernews' as Platform,
+    handle: 'hackernews',
+    author: item.author,
+    avatar: null,
+    published_at: item.pub_date,
+    likes: item.points,
+    retweets: 0,
+    replies: item.num_comments,
+    views: 0,
+  };
+}
+
+/** Fetch the Hacker News cybersec feed. Cache-API backed inside
+ *  fetchHackerNewsFeed, so the hourly pass reuses the handler's warm copy. */
+async function fetchHackerNewsBreachFeed(): Promise<RawPost[]> {
+  try {
+    const feed = await fetchHackerNewsFeed();
+    return feed.items.map(hackerNewsItemToRawPost);
+  } catch (_catchErr) {
+    logError('fetchHackerNewsBreachFeed failed', _catchErr);
     return [];
   }
 }
@@ -1512,6 +1543,52 @@ export async function runCyberPulseIngestion(
       incidents_deduped: 0,
       errors: [err],
       duration_ms: Date.now() - redditStart,
+    });
+  }
+
+  // ── 6. Hacker News social feed ────────────────────────────────────────
+  const hnStart = Date.now();
+  try {
+    const hnPosts = await fetchHackerNewsBreachFeed();
+    let created = 0;
+    let deduped = 0;
+    const incidents: CyberPulseIncident[] = [];
+
+    for (const post of hnPosts) {
+      const classification = classifyIncident(post.text, 'hackernews', post.url);
+      if (classification.confidence < 0.3 && classification.incident_type === 'other') continue;
+
+      const hash = dedupHash(post.text.slice(0, 200), classification.victim_name ?? '', 'hackernews');
+      if (await dedup.claim(db, hash)) {
+        deduped++;
+        continue;
+      }
+
+      incidents.push(buildIncident(classification, post, now, hash, 'hackernews'));
+    }
+
+    const inserted = await insertIncidents(db, incidents);
+    created += inserted;
+    await logScan(db, 'hackernews', null, null, hnPosts.length, created, deduped, Date.now() - hnStart, null);
+    results.push({
+      source: 'hackernews',
+      items_scanned: hnPosts.length,
+      incidents_created: created,
+      incidents_deduped: deduped,
+      errors: [],
+      duration_ms: Date.now() - hnStart,
+    });
+  } catch (e) {
+    logError('handler failed', e);
+    const err = e instanceof Error ? e.message : String(e);
+    await logScan(db, 'hackernews', null, null, 0, 0, 0, Date.now() - hnStart, err);
+    results.push({
+      source: 'hackernews',
+      items_scanned: 0,
+      incidents_created: 0,
+      incidents_deduped: 0,
+      errors: [err],
+      duration_ms: Date.now() - hnStart,
     });
   }
 

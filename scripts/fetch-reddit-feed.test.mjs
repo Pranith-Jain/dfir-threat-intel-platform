@@ -143,6 +143,25 @@ test('arcticShiftSearchUrl carries the load-bearing 7-day after window', () => {
   assert.ok(url.includes('after=1800000000'));
 });
 
+test('arcticShiftToItems captures engagement and skips stickied/NSFW rows', () => {
+  const now = Math.floor(Date.now() / 1000);
+  const base = { permalink: '/r/netsec/comments/x/p/', created_utc: now - 300, author: 'a', selftext: '' };
+  const out = arcticShiftToItems(
+    {
+      data: [
+        { ...base, title: 'Engaged', score: 99, num_comments: 12 },
+        { ...base, title: 'Pinned megathread', stickied: true },
+        { ...base, title: 'NSFW', over_18: true },
+      ],
+    },
+    SPEC
+  );
+  assert.equal(out.length, 1);
+  assert.equal(out[0].title, 'Engaged');
+  assert.equal(out[0].score, 99);
+  assert.equal(out[0].num_comments, 12);
+});
+
 test('arcticShiftToItems skips empty/malformed/old rows and tolerates garbage', () => {
   const tooOld = Math.floor(Date.now() / 1000) - 30 * 86400;
   const out = arcticShiftToItems(

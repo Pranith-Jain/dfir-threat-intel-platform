@@ -37,7 +37,7 @@ const RETRY_DELAY_MS = 1_200;
  *  searches on large subs time out server-side (422 "Timeout. Maybe slow
  *  down a bit"), while a 7-day window answers in ~1-3s. */
 export function arcticShiftSearchUrl(spec: { name: string }, limit: number, afterSec: number): string {
-  return `${ARCTIC_SHIFT}?subreddit=${encodeURIComponent(spec.name)}&limit=${limit}&sort=desc&after=${afterSec}`;
+  return `${ARCTIC_SHIFT}?subreddit=${encodeURIComponent(spec.name)}&limit=${limit}&sort=desc&after=${afterSec}&over_18=false`;
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -52,6 +52,9 @@ export interface RedditLiveItem {
   pub_date: string;
   text: string;
   author: string;
+  /** Engagement signals (absent on older branch-published snapshots). */
+  score?: number;
+  num_comments?: number;
 }
 
 interface SubSpec {
@@ -103,9 +106,13 @@ export function arcticShiftToItems(json: unknown, spec: SubSpec): RedditLiveItem
     if (!Number.isFinite(created) || created <= 0) continue;
     const ts = created * 1000;
     if (ts < cutoff || ts > Date.now() + 86_400_000) continue;
+    // Hygiene: stickied megathreads + NSFW posts pollute a CTI firehose.
+    if (d.stickied === true || d.over_18 === true) continue;
     const text = String(d.selftext ?? '')
       .replace(/<[^>]+>/g, '')
       .trim();
+    const score = Number(d.score);
+    const numComments = Number(d.num_comments);
     items.push({
       sub: spec.name,
       sub_label: spec.label,
@@ -116,6 +123,8 @@ export function arcticShiftToItems(json: unknown, spec: SubSpec): RedditLiveItem
       pub_date: new Date(ts).toISOString(),
       text: text.slice(0, MAX_TEXT_LEN),
       author: String(d.author ?? '').replace(/^\/u\//, ''),
+      ...(Number.isFinite(score) ? { score } : {}),
+      ...(Number.isFinite(numComments) ? { num_comments: numComments } : {}),
     });
   }
   return items;
@@ -194,4 +203,65 @@ export async function fetchRedditLive(): Promise<{
   };
   await routeCachePut(CACHE_KEY, feed, CACHE_TTL);
   return feed;
+}
+
+// ─── On-demand search (MCP tools) ──────────────────────────────────────────
+// Same archive, query-shaped: `title=` keyword search (optionally scoped to a
+// subreddit) or a single-subreddit listing. The 7-day `after` window keeps
+// the archive responsive, exactly as in the feed path.
+
+async function searchArchive(params: URLSearchParams, spec: SubSpec): Promise<RedditLiveItem[]> {
+  const url = `${ARCTIC_SHIFT}?${params.toString()}`;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const r = await fetch(url, {
+        headers: { accept: 'application/json', 'user-agent': 'pranithjain-dfir/1.0' },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (r.ok) {
+        const items = arcticShiftToItems(await r.json(), spec);
+        if (items.length > 0) return items;
+      }
+    } catch (e) {
+      logError('arctic shift search failed', e);
+    }
+    if (attempt === 0) await sleep(RETRY_DELAY_MS);
+  }
+  return [];
+}
+
+/** Keyword-search public Reddit posts (title match), newest first. */
+export async function searchRedditLive(
+  query: string,
+  opts: { subreddit?: string; limit?: number } = {}
+): Promise<RedditLiveItem[]> {
+  const afterSec = Math.floor(Date.now() / 1000) - MAX_POST_AGE_DAYS * 86_400;
+  const params = new URLSearchParams({
+    title: query,
+    limit: String(Math.min(Math.max(opts.limit ?? 20, 1), 50)),
+    sort: 'desc',
+    after: String(afterSec),
+    over_18: 'false',
+  });
+  const spec: SubSpec = opts.subreddit
+    ? { name: opts.subreddit, label: `r/${opts.subreddit}`, topic: 'news', blurb: '' }
+    : { name: '', label: 'Reddit (all)', topic: 'news', blurb: '' };
+  if (opts.subreddit) params.set('subreddit', opts.subreddit);
+  return searchArchive(params, spec);
+}
+
+/** Latest posts from one subreddit via the live archive. */
+export async function fetchSubredditLive(name: string, limit = 25): Promise<RedditLiveItem[]> {
+  const clean = name.replace(/^r\//i, '').trim();
+  if (!clean) return [];
+  const spec: SubSpec = { name: clean, label: `r/${clean}`, topic: 'news', blurb: '' };
+  const afterSec = Math.floor(Date.now() / 1000) - MAX_POST_AGE_DAYS * 86_400;
+  const params = new URLSearchParams({
+    subreddit: clean,
+    limit: String(Math.min(Math.max(limit, 1), 50)),
+    sort: 'desc',
+    after: String(afterSec),
+    over_18: 'false',
+  });
+  return searchArchive(params, spec);
 }

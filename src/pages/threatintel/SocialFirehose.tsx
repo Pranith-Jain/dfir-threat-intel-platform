@@ -6,15 +6,17 @@ import { Radio } from 'lucide-react';
 
 const TelegramFirehose = lazy(() => import('./TelegramFirehose'));
 const RedditFirehose = lazy(() => import('./RedditFirehose'));
+const HackerNewsFirehose = lazy(() => import('./HackerNewsFirehose'));
 const XFirehose = lazy(() => import('./XFirehose'));
 const XLive = lazy(() => import('./XLive'));
 const XWatch = lazy(() => import('./XWatch'));
 
-type TabId = 'telegram' | 'reddit' | 'x-live' | 'x-watch' | 'bluesky';
+type TabId = 'telegram' | 'reddit' | 'hackernews' | 'x-live' | 'x-watch' | 'bluesky';
 
 const TABS: Array<{ id: TabId; label: string; desc: string }> = [
   { id: 'telegram', label: 'Telegram', desc: 'Cybersecurity channel firehose' },
   { id: 'reddit', label: 'Reddit', desc: '16 subreddit firehose' },
+  { id: 'hackernews', label: 'Hacker News', desc: 'Cybersec stories discussed on Hacker News (last 7 days)' },
   {
     id: 'x-live',
     label: 'X (Live)',
@@ -59,6 +61,7 @@ export default function SocialFirehose(): JSX.Element {
         <Suspense fallback={<TabLoader />}>
           {activeTab === 'telegram' && <TelegramFirehose bare />}
           {activeTab === 'reddit' && <RedditFirehose />}
+          {activeTab === 'hackernews' && <HackerNewsFirehose />}
           {activeTab === 'x-live' && <XLive />}
           {activeTab === 'x-watch' && <XWatch />}
           {activeTab === 'bluesky' && <XFirehose />}
