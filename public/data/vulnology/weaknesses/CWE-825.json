@@ -1,0 +1,49 @@
+{
+  "id": "CWE-825",
+  "name": "Expired Pointer Dereference",
+  "abstraction": "Base",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 6,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.ExpiredPointerDereference",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-825",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-825.lean",
+  "definition": "CWE.ExpiredPointerDereference",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["PointerValidity.dereferences", "PointerValidity.valid", "PointerValidity.target"],
+      "theorems": [
+        "VulnologyTests.Proofs.ResourceLifetime.resource_expired_pointer",
+        "VulnologyTests.Proofs.ResourceLifetime.resource_free_not_dereference",
+        "VulnologyTests.Rejections.ResourceLifetime#resource_free_dereference_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "CWE.ResourceTrace.GenerationRead.observed",
+        "CWE.ResourceTrace.GenerationRead.old_iff",
+        "CWE.ResourceTrace.GenerationRead.fresh_valid"
+      ],
+      "theorems": []
+    },
+    {
+      "source": "notes",
+      "models": [
+        "CWE.expiredPointer_with_invalidation_binding_implies_operationAfterRelease",
+        "CWE.PointerValidity.expired_empty_extent"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.PointerHistory.case_825_lifetime_parent",
+        "VulnologyTests.Proofs.GenerationReadBounds.case_825_buffer_parent",
+        "VulnologyTests.Proofs.GenerationReadBounds.case_825_in_range_stale"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

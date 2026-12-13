@@ -1,0 +1,58 @@
+{
+  "id": "CWE-118",
+  "name": "Incorrect Access of Indexable Resource",
+  "abstraction": "Class",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 12,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.IncorrectAccessOfIndexableResource",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-118",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-118.lean",
+  "definition": "CWE.IncorrectAccessOfIndexableResource",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["CWE.IndexableResource", "CWE.indexableAccess_safe_iff"],
+      "theorems": [
+        "VulnologyTests.Proofs.IndexableResourceExamples.indexable_resource_file_read_at_end",
+        "VulnologyTests.Proofs.IndexableResourceExamples.indexable_resource_file_append_at_end",
+        "VulnologyTests.Proofs.IndexableResourceExamples.indexable_resource_file_last_record",
+        "VulnologyTests.Proofs.IndexableResourceExamples.indexable_resource_denied_read",
+        "VulnologyTests.Proofs.IndexableResourceExamples.indexable_resource_other_file_version",
+        "VulnologyTests.Rejections.IndexableResourceExamples#indexable_resource_reject_append_as_read",
+        "VulnologyTests.Rejections.IndexableResourceExamples#indexable_resource_reject_denied_as_effective",
+        "VulnologyTests.Rejections.IndexableResourceExamples#indexable_resource_reject_other_version"
+      ]
+    },
+    {
+      "source": "relationships",
+      "models": [
+        "CWE.IndexableResource.protocol",
+        "CWE.IndexableResource.resourceControl_iff_reachable_indexableAccess",
+        "CWE.BufferAccess.indexed",
+        "CWE.incorrectIndexableAccess_iff_improperBufferBounds"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.IndexableResourceExamples.indexable_resource_reachable_truncation",
+        "VulnologyTests.Proofs.IndexableResourceExamples.indexable_resource_unreachable_truncation",
+        "VulnologyTests.Rejections.IndexableResourceExamples#indexable_resource_reject_unreachable_truncation",
+        "VulnologyTests.Proofs.IndexableBufferAccess.indexable_resource_buffer_specialization"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "CWE.BufferAccessSource.Evidence.outside_iff",
+        "CWE.BufferAccessSource.indexed_positive_iff",
+        "CWE.BufferAccessSource.indexed_negative_iff",
+        "CWE.BufferAccessSource.indexed_preserves_error"
+      ],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "CWE-9",
+  "name": "J2EE Misconfiguration: Weak Access Permissions for EJB Methods",
+  "abstraction": "Variant",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 4,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.WeakEJBMethodPermissions",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-9",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-9.lean",
+  "definition": "CWE.WeakEJBMethodPermissions",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["WeakEJBMethodPermissions", "EJBDeployment.Rights", "EJBDeployment.Descriptor.permissions"],
+      "theorems": [
+        "VulnologyTests.Proofs.EjbDeployment.case_9_excess_rights",
+        "VulnologyTests.Proofs.EjbDeployment.case_9_allowed_callers"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": [
+        "EJBDeployment.Permissions.grantsTo",
+        "EJBDeployment.Pattern.matches",
+        "EJBDeployment.Descriptor.unrestricted"
+      ],
+      "theorems": ["VulnologyTests.Proofs.EjbDeployment.case_9_allowed_callers"]
+    },
+    {
+      "source": "relationships",
+      "models": ["EJBDeployment.Rights.assignment", "EJBDeployment.to_266", "IncorrectPrivilegeAssignment"],
+      "theorems": [
+        "VulnologyTests.Proofs.EjbDeploymentParents.case_9_to_266",
+        "VulnologyTests.Proofs.EjbDeploymentParents.case_9_uninstalled"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

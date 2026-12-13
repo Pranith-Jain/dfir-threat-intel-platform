@@ -1,0 +1,69 @@
+{
+  "id": "CWE-261",
+  "name": "Weak Encoding for Password",
+  "abstraction": "Base",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 5,
+  "theoremCount": 14,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.WeakPasswordEncoding",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-261",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-261.lean",
+  "definition": "CWE.WeakPasswordEncoding",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["PasswordEncoding", "CodingTransformation", "DataTransformation.Applied", "WeakPasswordEncoding"],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_actual_public_encoding_is_weak",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_actual_weak_cipher_encoding_is_weak",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_unperformed_weak_encoding_is_not_an_actual_weak_password_encoding",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_a_decoder_is_not_an_actual_password_encoder",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_encoding_a_nonpassword_is_not_weak_password_encoding",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_plaintext_without_encoding_is_not_weak_encoding"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "PasswordEncoding.weakOrTrivial",
+        "PasswordRepresentationProtocol.encode",
+        "PasswordRepresentationProtocol.WeakMechanism",
+        "weakEncoding_with_stored_output_and_feasible_recovery_implies_recoverableStorage"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_an_unrelated_scheme_cannot_supply_actual_encoding_weakness",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_weak_cipher_stays_encrypted_and_not_cleartext",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_reversible_strong_encoding_is_not_weak",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_weak_actual_encoding_needs_no_storage",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_stored_recoverability_does_not_imply_weak_encoding",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_weak_encoding_with_the_same_stored_output_uses_the_conditional_bridge"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": ["PasswordEncoding.weakOrTrivial", "PasswordRepresentationProtocol.WeakMechanism"],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_actual_weak_cipher_encoding_is_weak",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_weak_cipher_stays_encrypted_and_not_cleartext"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["CWE.PasswordEncoding.public_calls_iff", "CWE.PublicByteFormat.roundTrip"],
+      "theorems": []
+    },
+    {
+      "source": "description",
+      "models": ["CWE.PasswordEncoding.exposed_credential"],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordEncodingDisclosure.case_261_encoding_unauthorized_parent",
+        "VulnologyTests.Proofs.PasswordDisclosureExamples.case_261_no_reader_boundary"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

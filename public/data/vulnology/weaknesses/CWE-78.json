@@ -1,0 +1,47 @@
+{
+  "id": "CWE-78",
+  "name": "Improper Neutralization of Special Elements used in an OS Command",
+  "abstraction": "Base",
+  "status": "Stable",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 6,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.OSCommandInjection",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-78",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-78.lean",
+  "definition": "CWE.OSCommandInjection",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["CommandFlow", "CommandLanguage.operatingSystem", "CommandFlow.interpretCommand"],
+      "theorems": [
+        "VulnologyTests.Proofs.NeutralizationExamples.os_command_context",
+        "VulnologyTests.Proofs.NeutralizationExamples.custom_command_context",
+        "VulnologyTests.Rejections.NeutralizationExamples#custom_is_os_overclaim",
+        "VulnologyTests.Proofs.NeutralizationExamples.command_label_without_sink",
+        "VulnologyTests.Rejections.NeutralizationExamples#command_label_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["LiteralDelivery.Observation.command", "LiteralDelivery.Source.inspect"],
+      "theorems": []
+    },
+    {
+      "source": "technical_nuance",
+      "models": [
+        "LiteralDelivery.Frame.control",
+        "LiteralDelivery.Observation.command",
+        "LiteralDelivery.command_changed_iff"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.LiteralDelivery.case_78_selected_program_or_fixed_program_frame_change",
+        "VulnologyTests.Proofs.NeutralizationExamples.os_command_context"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

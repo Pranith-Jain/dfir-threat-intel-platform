@@ -1,0 +1,67 @@
+{
+  "id": "CWE-403",
+  "name": "Exposure of File Descriptor to Unintended Control Sphere",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 10,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.ExposedSensitiveChildDescriptor",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-403",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-403.lean",
+  "definition": "CWE.ExposedSensitiveChildDescriptor",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "ChildDescriptorAvailability",
+        "DescriptorRuntime.descriptorModel",
+        "DescriptorRuntime.inherited_projection_binds_original_handle_and_resource",
+        "DescriptorRuntime.canIO_has_unique_known_intendedIO",
+        "DescriptorRuntime.ActualRun",
+        "DescriptorRuntime.AdmittedRun"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.PrivateResourceExamples.private_resource_inherited_sensitive_capability_is_403",
+        "VulnologyTests.Proofs.PrivateResourceExamples.private_resource_write_capability_needs_no_completed_IO",
+        "VulnologyTests.Proofs.PrivateResourceExamples.private_resource_standing_child_relation_does_not_create_an_invocation",
+        "VulnologyTests.Proofs.PrivateResourceExamples.private_resource_another_resource_capability_is_not_the_inherited_resource",
+        "VulnologyTests.Proofs.PrivateResourceExamples.private_resource_invocation_alone_does_not_expose_a_closed_descriptor",
+        "VulnologyTests.Proofs.PrivateResourceExamples.private_resource_inherited_sensitive_descriptor_can_be_authorized",
+        "VulnologyTests.Proofs.PrivateResourceExamples.private_resource_unknown_authority_does_not_supply_explicit_denial"
+      ]
+    },
+    {
+      "source": "relationships",
+      "models": [
+        "PrivateResourceAvailability",
+        "ChildDescriptorAvailability",
+        "exposedChildDescriptor_with_privateUntrustedAvailability_implies_402"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.PrivateResourceExamples.private_resource_unauthorized_descriptor_need_not_be_product_private",
+        "VulnologyTests.Proofs.PrivateResourceExamples.private_resource_unauthorized_descriptor_need_not_reach_an_untrusted_party",
+        "VulnologyTests.Proofs.PrivateResourceExamples.private_resource_same_private_resource_alignment_establishes_402"
+      ]
+    },
+    {
+      "source": "mapping_notes",
+      "models": [
+        "PrivateResourceAvailability",
+        "ChildDescriptorAvailability",
+        "DescriptorRuntime.ActualRun",
+        "DescriptorRuntime.AdmittedRun"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.PrivateResourceExamples.private_resource_standing_child_relation_does_not_create_an_invocation",
+        "VulnologyTests.Proofs.PrivateResourceExamples.private_resource_another_resource_capability_is_not_the_inherited_resource",
+        "VulnologyTests.Proofs.PrivateResourceExamples.private_resource_invocation_alone_does_not_expose_a_closed_descriptor",
+        "VulnologyTests.Proofs.PrivateResourceExamples.private_resource_unknown_authority_does_not_supply_explicit_denial"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

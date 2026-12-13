@@ -1,0 +1,50 @@
+{
+  "id": "CWE-269",
+  "name": "Improper Privilege Management",
+  "abstraction": "Class",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 10,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.ImproperPrivilegeManagement",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-269",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-269.lean",
+  "definition": "CWE.ImproperPrivilegeManagement",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["PrivilegeOperation", "PrivilegeManagement.expected", "PrivilegeManagement.actual"],
+      "theorems": [
+        "VulnologyTests.Proofs.AccessControl.privilege_assign",
+        "VulnologyTests.Proofs.AccessControl.privilege_modify",
+        "VulnologyTests.Proofs.AccessControl.privilege_track",
+        "VulnologyTests.Proofs.AccessControl.privilege_check"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "PrivilegeManagement.sphere",
+        "improperPrivilegeManagement_requires_incorrect_result",
+        "KeyLookup.Examples.staleTracking"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.AccessControl.tracking_contained",
+        "VulnologyTests.Rejections.AccessControl#contained_tracking_overclaim",
+        "VulnologyTests.Proofs.AccessControl.privilege_key_overlap",
+        "VulnologyTests.Proofs.AccessControl.privilege_contraction",
+        "VulnologyTests.Proofs.AccessControl.stale_tracking_failure",
+        "VulnologyTests.Proofs.AccessControl.stale_tracking_access"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["CWE.ImproperPrivilegeManagement", "CWE.PrivilegeContextExamples.switching"],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

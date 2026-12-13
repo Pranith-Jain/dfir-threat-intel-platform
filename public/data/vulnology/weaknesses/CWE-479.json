@@ -1,0 +1,54 @@
+{
+  "id": "CWE-479",
+  "name": "Signal Handler Use of a Non-reentrant Function",
+  "abstraction": "Variant",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 2,
+  "theoremCount": 9,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.SignalHandlerNonReentrantCall",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-479",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-479.lean",
+  "definition": "CWE.SignalHandlerNonReentrantCall",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "SignalHandlerCode.defined",
+        "SignalHandlerCode.contains",
+        "SignalHandlerCode.calls",
+        "SignalHandlerCode.nonReentrantFunction"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_call_without_delivery",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_later_body_call",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_ordinary_code",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_wrong_handler_body",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_safe_callee",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_exact_callee",
+        "VulnologyTests.Rejections.SignalHandlerCodeExamples#signal_code_ordinary_is_handler_overclaim"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": [
+        "SignalHandlerCode.defined",
+        "SignalHandlerCode.contains",
+        "SignalHandlerCode.calls",
+        "SignalHandlerCode.nonReentrantFunction",
+        "SignalRaceRuntime.codeView",
+        "SignalRaceRuntime.timing",
+        "SignalRaceExamples.metadataHandler"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_call_without_delivery",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_nonreentrant_static_call_does_not_prove_dynamic_race",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_handler_metadata_reentry_at_suspended_operation"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

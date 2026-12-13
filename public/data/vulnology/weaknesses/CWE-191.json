@@ -1,0 +1,49 @@
+{
+  "id": "CWE-191",
+  "name": "Integer Underflow (Wrap or Wraparound)",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 2,
+  "theoremCount": 10,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.IntegerUnderflow",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-191",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-191.lean",
+  "definition": "CWE.IntegerUnderflow",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "IntegerSubtraction.left",
+        "IntegerSubtraction.right",
+        "IntegerSubtraction.exactSubtraction",
+        "IntegerCalculation.producedRepresentable"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.CalculationExamples.numeric_unsigned_underflow",
+        "VulnologyTests.Proofs.CalculationExamples.numeric_signed_underflow",
+        "VulnologyTests.Proofs.CalculationExamples.numeric_underflow_not_overflow",
+        "VulnologyTests.Rejections.CalculationExamples#numeric_underflow_overflow_overclaim",
+        "VulnologyTests.Proofs.IntegerSubtractionEvaluation.subtraction_lower_bound",
+        "VulnologyTests.Proofs.IntegerSubtractionEvaluation.subtraction_arbitrary_policy",
+        "VulnologyTests.Proofs.IntegerSubtractionEvaluation.subtraction_exact_underflow",
+        "VulnologyTests.Proofs.IntegerSubtractionEvaluation.subtraction_modular_underflow_excluded",
+        "VulnologyTests.Proofs.IntegerSubtractionEvaluation.subtraction_consumed_result",
+        "VulnologyTests.Proofs.IntegerSubtractionEvaluation.subtraction_unused_result"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": ["IntegerRange.lower", "IntegerSubtraction.exactSubtraction", "Calculation.correct"],
+      "theorems": [
+        "VulnologyTests.Proofs.CalculationExamples.numeric_signed_underflow",
+        "VulnologyTests.Proofs.CalculationExamples.numeric_unsigned_underflow",
+        "VulnologyTests.Proofs.IntegerSubtractionEvaluation.subtraction_modular_underflow_excluded"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

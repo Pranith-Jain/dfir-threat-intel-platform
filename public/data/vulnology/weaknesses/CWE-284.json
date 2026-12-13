@@ -1,0 +1,56 @@
+{
+  "id": "CWE-284",
+  "name": "Improper Access Control",
+  "abstraction": "Pillar",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 5,
+  "theoremCount": 9,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.ImproperAccessControl",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-284",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-284.lean",
+  "definition": "CWE.ImproperAccessControl",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["AccessControl.inScope", "AccessControl.intended"],
+      "theorems": [
+        "VulnologyTests.Proofs.AccessControl.outside_scope",
+        "VulnologyTests.Proofs.AccessControl.enforcement_failure"
+      ]
+    },
+    {
+      "source": "technical_nuance",
+      "models": ["SpecificationFailure"],
+      "theorems": ["VulnologyTests.Proofs.AccessControl.specification_failure"]
+    },
+    {
+      "source": "technical_nuance",
+      "models": ["EnforcementFailure", "KeyLookup.Implementation.run"],
+      "theorems": [
+        "VulnologyTests.Proofs.AccessControl.enforcement_failure",
+        "VulnologyTests.Proofs.AccessControl.pillar_broader_than_authz",
+        "VulnologyTests.Proofs.AccessControl.ignored_denial_enforcement",
+        "VulnologyTests.Rejections.AccessControl#ignored_denial_safe_overclaim",
+        "VulnologyTests.Proofs.AccessControl.stale_tracking_access"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["UnauthorizedAccess", "ExploitedAccessControl"],
+      "theorems": [
+        "VulnologyTests.Proofs.AccessControl.unobserved_weakness",
+        "VulnologyTests.Rejections.AccessControl#no_observation_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["CWE.ImproperAccessControl", "CWE.conformingControl_has_no_improperAccess"],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

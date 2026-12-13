@@ -1,0 +1,69 @@
+{
+  "id": "CWE-362",
+  "name": "Concurrent Execution using Shared Resource with Improper Synchronization",
+  "abstraction": "Class",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 4,
+  "theoremCount": 11,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.ConcurrentExecutionRace",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-362",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-362.lean",
+  "definition": "CWE.ConcurrentExecutionRace",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "RaceWindow.synchronization",
+        "RaceWindow.exclusiveWindow",
+        "RaceWindow.concurrent",
+        "RaceWindow.eventActor",
+        "RaceWindow.modifies"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.RaceSynchronizationExamples.race_missing_has_modifying_window",
+        "VulnologyTests.Proofs.RaceSynchronizationExamples.race_private_locks_have_modifying_window",
+        "VulnologyTests.Proofs.RaceSynchronizationExamples.race_early_release_has_modifying_window",
+        "VulnologyTests.Proofs.RaceSynchronizationExamples.race_lucky_observation_still_admits_race",
+        "VulnologyTests.Proofs.RaceSynchronizationExamples.race_reference_safe",
+        "VulnologyTests.Proofs.RaceSynchronizationExamples.race_atomic_safe",
+        "VulnologyTests.Proofs.RaceSynchronizationExamples.race_independent_resources_no_362",
+        "VulnologyTests.Proofs.RaceSynchronizationExamples.race_no_exclusive_requirement_no_362",
+        "VulnologyTests.Rejections.RaceSynchronizationExamples#race_protected_borrows_missing_window"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": ["concurrentRace_implies_improperSynchronization", "no_modification_window_excludes_race"],
+      "theorems": [
+        "VulnologyTests.Proofs.RaceSynchronizationExamples.race_blocked_is_not_an_access",
+        "VulnologyTests.Proofs.RaceSynchronizationExamples.race_unsupported_actor_retains_effects_and_audit"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["CWE.ConcurrentExecutionRace"],
+      "theorems": []
+    },
+    {
+      "source": "technical_nuance",
+      "models": [
+        "RaceWindow.synchronization",
+        "RaceWindow.exclusiveWindow",
+        "RaceWindow.concurrent",
+        "RaceWindow.eventActor",
+        "RaceWindow.modifies"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.RaceSynchronizationExamples.race_missing_has_modifying_window",
+        "VulnologyTests.Proofs.RaceSynchronizationExamples.race_atomic_safe",
+        "VulnologyTests.Proofs.RaceSynchronizationExamples.race_independent_resources_no_362",
+        "VulnologyTests.Proofs.RaceSynchronizationExamples.race_blocked_is_not_an_access"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

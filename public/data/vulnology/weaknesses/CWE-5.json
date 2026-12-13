@@ -1,0 +1,50 @@
+{
+  "id": "CWE-5",
+  "name": "J2EE Misconfiguration: Data Transmission Without Encryption",
+  "abstraction": "Variant",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 6,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.J2EETransmissionWithoutEncryption",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-5",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-5.lean",
+  "definition": "CWE.J2EETransmissionWithoutEncryption",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "J2EETransmissionWithoutEncryption",
+        "WebTransport.Outcome.unencrypted",
+        "WebTransport.Servlet.transmission"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.WebTransport.case_5_configured_exchange",
+        "VulnologyTests.Proofs.WebTransport.case_5_no_delivery",
+        "VulnologyTests.Proofs.WebTransport.case_5_payload_protection",
+        "VulnologyTests.Proofs.WebTransport.case_5_integrity_only"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": [
+        "WebTransport.Servlet.protectedWithoutConfidentiality",
+        "WebTransport.Servlet.choose",
+        "WebTransport.Servlet.Selected.consistent"
+      ],
+      "theorems": []
+    },
+    {
+      "source": "relationships",
+      "models": ["WebTransport.Exchange.disclosure", "WebTransport.to_319", "CleartextTransmissionOfSensitiveData"],
+      "theorems": [
+        "VulnologyTests.Proofs.WebTransportDisclosure.case_5_to_319",
+        "VulnologyTests.Proofs.WebTransportDisclosure.case_5_public_data"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

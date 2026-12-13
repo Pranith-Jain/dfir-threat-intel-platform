@@ -59,6 +59,8 @@ const ROUTES = [
   '/threatintel',
   '/threatintel/catalog',
   '/threatintel/recon-sources',
+  '/threatintel/ransomscope',
+  '/threatintel/breachhouse',
   '/threatintel/actors/hub',
   '/threatintel/actors/attribution',
   '/threatintel/cves/advisories',

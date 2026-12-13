@@ -1,0 +1,72 @@
+{
+  "id": "CWE-263",
+  "name": "Password Aging with Long Expiration",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 4,
+  "theoremCount": 20,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.LongPasswordAgingExpiration",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-263",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-263.lean",
+  "definition": "CWE.LongPasswordAgingExpiration",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "PasswordAging.mechanismInPlace",
+        "PasswordAging.actualPeriod",
+        "PasswordAging.tooLong",
+        "LongPasswordAgingExpiration",
+        "PasswordAgingProtocol.model"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_actual_long_period_without_expiry",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_equal_bound_excludes_long",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_shorter_period_excludes_long",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_missing_mechanism_skips_period_and_criterion",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_known_absent_period_excludes_long",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_unknown_period_is_error",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_unsupported_period_is_error",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_unknown_criterion_table_is_error",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_missing_exact_criterion_is_error",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_duplicate_criterion_even_same_value_is_error",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_stale_snapshot_does_not_supply_criterion",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_new_incarnation_does_not_reuse_old_criterion"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": ["PasswordAgingPolicyView.RelevantLong", "PasswordAgingProtocol.run"],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_relevant_long_includes_literal",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_modern_policy_distinguishes_literal_from_relevant",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_known_irrelevance_skips_literal_unknowns",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_zero_period_only_excludes_two_leaves"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": ["LongPasswordAgingExpiration", "PasswordAgingPolicyView.agingRelevant"],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_actual_long_period_without_expiry",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_relevant_long_includes_literal",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_one_product_can_have_missing_and_long_contexts"
+      ]
+    },
+    {
+      "source": "mapping_notes",
+      "models": ["PasswordAgingProtocol.Failure", "PasswordAgingProtocol.execute", "AuditedEvaluation.record"],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_error_audit_retains_reason",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_audit_retains_exact_result_and_arbitrary_history",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_unknown_period_is_error",
+        "VulnologyTests.Proofs.PasswordAgingExamples.password_aging_known_absent_period_excludes_long"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

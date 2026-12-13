@@ -1,0 +1,44 @@
+{
+  "id": "CWE-258",
+  "name": "Empty Password in Configuration File",
+  "abstraction": "Variant",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 8,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.EmptyPasswordInConfigurationFile",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-258",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-258.lean",
+  "definition": "CWE.EmptyPasswordInConfigurationFile",
+  "clauses": [
+    {
+      "source": "name",
+      "models": ["PasswordConfiguration.ConfiguredAt", "EmptyPasswordInConfigurationFile"],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordConfigurationExamples.password_config_known_absent_password_is_not_a_stored_empty_password",
+        "VulnologyTests.Proofs.PasswordConfigurationExamples.password_config_stored_nonconfiguration_excludes_all_four",
+        "VulnologyTests.Rejections.PasswordConfigurationExamples#password_config_absent_as_empty_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["PasswordByteValues.bytes", "EmptyPasswordInConfigurationFile"],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordConfigurationExamples.password_config_empty_bytes_at_a_nonzero_identity",
+        "VulnologyTests.Proofs.PasswordConfigurationExamples.password_config_zero_identity_is_not_an_empty_password",
+        "VulnologyTests.Proofs.PasswordConfigurationExamples.password_config_nonempty_whitespace_is_not_an_empty_password",
+        "VulnologyTests.Proofs.PasswordConfigurationExamples.password_config_empty_configuration_alone_does_not_imply_weak_requirements",
+        "VulnologyTests.Proofs.PasswordConfigurationExamples.password_config_empty_configuration_with_accepted_requirements_is_521"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["CWE.EmptyPasswordInConfigurationFile"],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

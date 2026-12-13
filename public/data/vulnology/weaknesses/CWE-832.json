@@ -1,0 +1,56 @@
+{
+  "id": "CWE-832",
+  "name": "Unlock of a Resource that is not Locked",
+  "abstraction": "Base",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 2,
+  "theoremCount": 28,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.UnlockOfUnlockedResource",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-832",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-832.lean",
+  "definition": "CWE.UnlockOfUnlockedResource",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "UnlockProtocol.step",
+        "UnlockProtocol.attemptedUnlock",
+        "UnlockProtocol.knownUnlocked",
+        "UnlockUnlocked.attemptedUnlock"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_double_release_is_832",
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_rejected_unlock_is_still_a_real_attempt",
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_one_attempt_is_sufficient",
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_no_critical_label_or_excess_budget_is_required"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "UnlockUnlocked.knownUnlocked",
+        "UnlockUnlocked.interpretOwnership",
+        "UnlockUnlocked.observeOwnership"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_identical_error_does_not_prove_unlocked",
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_empty_schedule_has_no_unlock_call",
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_disabled_syntactic_release_is_not_invoked",
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_pending_mismatch_does_not_invoke_release",
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_halted_continuation_cannot_reattribute_old_attempt",
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_legitimate_two_rounds_do_not_unlock_unlocked_at_either_call",
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_unknown_resource_is_logged",
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_missing_first_owner_is_logged",
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_missing_second_owner_is_logged",
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_absent_observation_is_logged",
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_forged_unlocked_owner_is_rejected",
+        "VulnologyTests.Proofs.UnlockUnlockedExamples.unlock_unlocked_known_other_owner_is_a_locked_observation"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}
