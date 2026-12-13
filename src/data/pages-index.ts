@@ -4462,6 +4462,24 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
     ],
   },
   {
+    path: '/threatintel/ransomscope',
+    label: 'RansomScope',
+    description:
+      'TLP:CLEAR mirror of ransomscope.com public STIX 2.1 bundle and RSS changelog — ransomware groups, victim sightings, ThreatFox IOCs, CVEs, KQL/Sigma/YARA detections and MITRE techniques. Restricted-source records withheld upstream.',
+    sectionLabel: 'Threat Intel · Ransomware',
+    group: 'threatintel',
+    keywords: ['ransomscope', 'ransomware', 'stix', 'taxii', 'tlp clear', 'threatfox', 'ioc', 'detection rules', 'kql', 'ransomware.live restricted'],
+  },
+  {
+    path: '/threatintel/breachhouse',
+    label: 'BreachHouse',
+    description:
+      'Metadata-only mirror of breach.house public listings — ransomware victims, groups, sectors, countries, data breaches, leads and stealer logs with leak status. Public HTML only; upstream API never called.',
+    sectionLabel: 'Threat Intel · Ransomware',
+    group: 'threatintel',
+    keywords: ['breachhouse', 'breach.house', 'ransomware victims', 'data breaches', 'leads', 'stealer logs', 'leak status', 'haveibeenransom'],
+  },
+  {
     path: '/threatintel/cyberview',
     label: 'CyberView — Event Map (shortcut)',
     description:

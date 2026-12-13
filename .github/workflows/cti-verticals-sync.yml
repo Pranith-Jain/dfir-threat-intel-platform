@@ -131,10 +131,23 @@ jobs:
         continue-on-error: true
         run: node scripts/build-recon-sources.mjs
 
+      - name: Build RansomScope STIX mirror
+        # TLP:CLEAR public STIX bundle + RSS changelog from ransomscope.com.
+        # Restricted ransomware.live records are withheld by the producer;
+        # the restricted Supabase tables are never called.
+        continue-on-error: true
+        run: node scripts/build-ransomscope-manifest.mjs
+
+      - name: Build BreachHouse metadata mirror
+        # Public server-rendered listing pages only (robots disallows /api/,
+        # which is additionally token-gated). Factual metadata + deep links.
+        continue-on-error: true
+        run: node scripts/build-breachhouse-manifest.mjs
+
       - name: Show diff stat
         run: |
           echo "=== public/data changed files ==="
-          git status --short public/data/cti-bookmarks/ public/data/lots/ public/data/malapi/ public/data/car/ public/data/capec/ public/data/hijacklibs/ public/data/veris/ public/data/engage/ public/data/mmd/ public/data/rulehound/ public/data/blue-team-tools/ public/data/research-projects/ public/data/threatfeed/ public/data/threatfeed-reader/ public/data/recon-sources/ | head -40
+          git status --short public/data/cti-bookmarks/ public/data/lots/ public/data/malapi/ public/data/car/ public/data/capec/ public/data/hijacklibs/ public/data/veris/ public/data/engage/ public/data/mmd/ public/data/rulehound/ public/data/blue-team-tools/ public/data/research-projects/ public/data/threatfeed/ public/data/threatfeed-reader/ public/data/recon-sources/ public/data/ransomscope/ public/data/breachhouse/ | head -40
 
       - name: Open PR if data changed
         id: pr
@@ -160,6 +173,8 @@ jobs:
             - engage.mitre.org (adversary engagement matrix)
             - unixfreaxjp/malwaremustdie (MMD shared codes & tools)
             - Rulehound MITRE ATT&CK Detection Rules Catalog (public Google Sheet)
+            - ransomscope.com (TLP:CLEAR public STIX bundle + RSS changelog)
+            - breach.house (public HTML listing metadata only; /api/ never called)
 
             Trigger: `${{ github.event_name }}`
             Run:     `${{ github.run_id }}`
@@ -181,6 +196,8 @@ jobs:
             public/data/threatfeed/
             public/data/threatfeed-reader/
             public/data/recon-sources/
+            public/data/ransomscope/
+            public/data/breachhouse/
 
       - name: Auto-merge sync PR
         # Data-only output, main unprotected — merges itself (same pattern
@@ -254,3 +271,12 @@ jobs:
             elif [ "$code" != "200" ]; then
               echo "::error::mmd index returned HTTP $code"; exit 1
             fi
+          for manifest in ransomscope breachhouse; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -A "Mozilla/5.0 (compatible; smoke/1.0)" "https://pranithjain.qzz.io/data/$manifest/index.json")
+            echo "$manifest index -> HTTP $code"
+            if [ "$code" = "403" ]; then
+                echo "::warning::$manifest index 403 from runner IP — bot mitigation; not a deploy regression."
+              elif [ "$code" != "200" ]; then
+                echo "::error::$manifest index returned HTTP $code"; exit 1
+              fi
+          done

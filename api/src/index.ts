@@ -1178,6 +1178,8 @@ import { hiRouter } from './routes/hi-edge-tools';
 import { ohRouter } from './routes/oh-edge-tools';
 import { kpRouter } from './routes/kp-edge-tools';
 import { mmdRouter } from './routes/mmd-edge-tools';
+import { ransomScopeRouter } from './routes/ransomscope-edge-tools';
+import { breachHouseRouter } from './routes/breachhouse-edge-tools';
 import { rulehoundRouter } from './routes/rulehound-edge-tools';
 import { securityContextRouter } from './routes/securitycontext';
 import { blueTeamToolsRouter } from './routes/blue-team-tools-edge-tools';
@@ -2376,6 +2378,11 @@ app.route('/api/v1', kpRouter);
 // categories + recent commit activity feed. Data ships in public/data/mmd/
 // built by scripts/build-mmd-manifest.mjs.
 app.route('/api/v1', mmdRouter);
+// RansomScope — TLP:CLEAR STIX/TAXII mirror (restricted ransomware.live records
+// withheld by the producer) and BreachHouse — public-HTML metadata mirror.
+// Both are read-only, key-gated like every other /api/v1/* route.
+app.route('/api/v1', ransomScopeRouter);
+app.route('/api/v1', breachHouseRouter);
 // Rulehound — MITRE ATT&CK detection-rule catalog mirrored from a public Google Sheet.
 app.route('/api/v1', rulehoundRouter);
 // SecurityContext — keyless open-source supply-chain / CVE enrichment (cached).

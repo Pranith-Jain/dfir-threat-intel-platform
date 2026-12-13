@@ -136,6 +136,27 @@ import { filterKpExploits, filterKpTools, getKpFeed, kpCacheStats, loadKpIndex }
 
 // MMD — MalwareMustDie shared codes & tools catalog (public share).
 import { loadMmdIndex, listMmdTools, getMmdCategory, loadMmdCommits, mmdCacheStats } from '../mmd-manifest';
+import {
+  filterRscRows,
+  getRscGroup,
+  loadRansomScopeIndex,
+  loadRscCves,
+  loadRscDetections,
+  loadRscGroups,
+  loadRscIocs,
+  ransomScopeCacheStats,
+} from '../ransomscope-manifest';
+import {
+  filterBhRows,
+  getBhCountry,
+  loadBhBreaches,
+  loadBhCountries,
+  loadBhGroups,
+  loadBhVictims,
+  loadBreachHouseIndex,
+  breachHouseCacheStats,
+} from '../breachhouse-manifest';
+
 import { loadRulehoundIndex, filterRulehoundRules, getRulehoundRule, rulehoundCacheStats } from '../rulehound-manifest';
 import { securityContextQuery, securityContextCacheStats } from '../securitycontext';
 import { loadBttIndex, filterBttTools, bttCacheStats } from '../blue-team-tools-manifest';
@@ -4434,6 +4455,198 @@ export function bridgeMcpTools(
         lastCommit: idx.lastCommit,
         commits: commits?.commits ?? idx.recentCommits,
         cache: mmdCacheStats(),
+      };
+    },
+  });
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  RansomScope (rsc_*) — TLP:CLEAR STIX/TAXII mirror. Restricted
+  //  ransomware.live records are withheld by the producer.
+  // ══════════════════════════════════════════════════════════════════════
+  add({
+    name: 'rsc_list_groups',
+    description: 'List ransomware groups from the RansomScope TLP:CLEAR STIX bundle (14 actors). Filter by keyword.',
+    params: [
+      { name: 'keyword', type: 'string', description: 'Name, slug, alias or description substring', required: false },
+      { name: 'limit', type: 'number', description: 'Max groups (default 50)', required: false },
+    ],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      return {
+        source: 'https://ransomscope.com',
+        groups: filterRscRows(await loadRscGroups(assets), { q: args.keyword as string | undefined, limit: (args.limit as number) ?? 50 }, ['name', 'slug', 'aliases', 'description']),
+      };
+    },
+  });
+  add({
+    name: 'rsc_get_group',
+    description: 'Return one RansomScope group by slug, STIX id or exact name.',
+    params: [{ name: 'slug', type: 'string', description: 'Slug, STIX id or name', required: true }],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      return getRscGroup(await loadRscGroups(assets), String(args.slug ?? '')) ?? { error: 'group_not_found' };
+    },
+  });
+  add({
+    name: 'rsc_list_iocs',
+    description: 'List IOCs from the RansomScope TLP:CLEAR bundle (ThreatFox hashes/IPs/domains/URLs). Filter by type, group or keyword.',
+    params: [
+      { name: 'ioc_type', type: 'string', description: 'sha256, sha1, md5, ip, domain, url', required: false },
+      { name: 'group', type: 'string', description: 'Attributed group name substring', required: false },
+      { name: 'keyword', type: 'string', description: 'Value substring', required: false },
+      { name: 'limit', type: 'number', description: 'Max IOCs (default 50)', required: false },
+    ],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      return {
+        source: 'https://ransomscope.com/iocs',
+        iocs: filterRscRows(await loadRscIocs(assets), {
+          q: args.keyword as string | undefined, type: args.ioc_type as string | undefined,
+          group: args.group as string | undefined, limit: (args.limit as number) ?? 50,
+        }, ['type', 'value', 'groupName']),
+      };
+    },
+  });
+  add({
+    name: 'rsc_list_cves',
+    description: 'List CVEs from the RansomScope TLP:CLEAR bundle (NVD/CISA KEV metadata). Filter by keyword.',
+    params: [
+      { name: 'keyword', type: 'string', description: 'CVE id, vendor, product or description', required: false },
+      { name: 'limit', type: 'number', description: 'Max CVEs (default 50)', required: false },
+    ],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      return {
+        source: 'https://ransomscope.com/cves',
+        cves: filterRscRows(await loadRscCves(assets), { q: args.keyword as string | undefined, limit: (args.limit as number) ?? 50 }, ['cveId', 'vendor', 'product', 'description']),
+      };
+    },
+  });
+  add({
+    name: 'rsc_list_detections',
+    description: 'List KQL/Sigma/YARA/SPL detection rules from the RansomScope TLP:CLEAR bundle. Filter by rule type, group or keyword.',
+    params: [
+      { name: 'rule_type', type: 'string', description: 'kql, sigma, yara, spl', required: false },
+      { name: 'group', type: 'string', description: 'Attributed group name substring', required: false },
+      { name: 'keyword', type: 'string', description: 'Rule name substring', required: false },
+      { name: 'limit', type: 'number', description: 'Max rules (default 50)', required: false },
+    ],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      return {
+        source: 'https://ransomscope.com/detections',
+        detections: filterRscRows(await loadRscDetections(assets), {
+          q: args.keyword as string | undefined, ruleType: args.rule_type as string | undefined,
+          group: args.group as string | undefined, limit: (args.limit as number) ?? 50,
+        }, ['name', 'ruleType', 'groupName']),
+      };
+    },
+  });
+  add({
+    name: 'rsc_stats',
+    description: 'Counts, licence, upstream source policy and cache state for the RansomScope mirror. Confirms restricted-source records are withheld.',
+    params: [],
+    execute: async () => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const idx = await loadRansomScopeIndex(assets);
+      return {
+        counts: idx.counts, licence: idx.upstream.licence, sourcePolicy: idx.upstream.sourcePolicy,
+        notes: idx.notes, cache: ransomScopeCacheStats(),
+      };
+    },
+  });
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  BreachHouse (bh_*) — public-HTML metadata mirror. The upstream JSON
+  //  API is disallowed by robots.txt and is never called.
+  // ══════════════════════════════════════════════════════════════════════
+  add({
+    name: 'bh_list_victims',
+    description: 'List ransomware victims mirrored from breach.house public tracker (target, actor, country, sector, discovery date, leak status).',
+    params: [
+      { name: 'keyword', type: 'string', description: 'Target substring', required: false },
+      { name: 'group', type: 'string', description: 'Threat actor substring', required: false },
+      { name: 'country', type: 'string', description: 'ISO-2 country code', required: false },
+      { name: 'leak_status', type: 'string', description: 'leaked, pending, deleted', required: false },
+      { name: 'limit', type: 'number', description: 'Max victims (default 50)', required: false },
+    ],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      return {
+        source: 'https://breach.house',
+        victims: filterBhRows(await loadBhVictims(assets), {
+          q: args.keyword as string | undefined, group: args.group as string | undefined,
+          country: args.country as string | undefined, leakStatus: args.leak_status as string | undefined,
+          limit: (args.limit as number) ?? 50,
+        }),
+      };
+    },
+  });
+  add({
+    name: 'bh_list_groups',
+    description: 'List ransomware groups from the breach.house public group index with target counts and last-seen dates.',
+    params: [
+      { name: 'keyword', type: 'string', description: 'Group name substring', required: false },
+      { name: 'limit', type: 'number', description: 'Max groups (default 100)', required: false },
+    ],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      return {
+        source: 'https://breach.house/groups',
+        groups: filterBhRows(await loadBhGroups(assets), { q: args.keyword as string | undefined, limit: (args.limit as number) ?? 100 }, ['name', 'slug']),
+      };
+    },
+  });
+  add({
+    name: 'bh_list_breaches',
+    description: 'List data breaches mirrored from breach.house public breach tracker. Filter by keyword, group, country or leak status.',
+    params: [
+      { name: 'keyword', type: 'string', description: 'Target substring', required: false },
+      { name: 'group', type: 'string', description: 'Source/actor substring', required: false },
+      { name: 'country', type: 'string', description: 'ISO-2 country code', required: false },
+      { name: 'leak_status', type: 'string', description: 'Leak status', required: false },
+      { name: 'limit', type: 'number', description: 'Max breaches (default 50)', required: false },
+    ],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      return {
+        source: 'https://breach.house/all_breaches',
+        breaches: filterBhRows(await loadBhBreaches(assets), {
+          q: args.keyword as string | undefined, group: args.group as string | undefined,
+          country: args.country as string | undefined, leakStatus: args.leak_status as string | undefined,
+          limit: (args.limit as number) ?? 50,
+        }),
+      };
+    },
+  });
+  add({
+    name: 'bh_list_countries',
+    description: 'List countries with per-type attack counts from the breach.house public country index. Use code for one country.',
+    params: [
+      { name: 'code', type: 'string', description: 'ISO-2 code, e.g. US', required: false },
+      { name: 'keyword', type: 'string', description: 'Country name substring', required: false },
+      { name: 'limit', type: 'number', description: 'Max countries (default 100)', required: false },
+    ],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const countries = await loadBhCountries(assets);
+      if (args.code) return getBhCountry(countries, String(args.code)) ?? { error: 'country_not_found' };
+      return {
+        source: 'https://breach.house/countries',
+        countries: filterBhRows(countries, { q: args.keyword as string | undefined, limit: (args.limit as number) ?? 100 }, ['code', 'name']),
+      };
+    },
+  });
+  add({
+    name: 'bh_stats',
+    description: 'Counts, licence and cache state for the BreachHouse metadata mirror. Never calls the upstream JSON API.',
+    params: [],
+    execute: async () => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const idx = await loadBreachHouseIndex(assets);
+      return {
+        counts: idx.counts, licence: idx.upstream.licence, apiAccess: idx.upstream.apiAccess,
+        notes: idx.notes, cache: breachHouseCacheStats(),
       };
     },
   });

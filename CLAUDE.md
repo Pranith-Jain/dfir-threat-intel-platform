@@ -247,7 +247,7 @@ checkout never needs the folder until someone rebuilds locally.
 
 **Weekly sync**: `.github/workflows/si-upstream-sync.yml` re-runs sync + build every Monday 06:00 UTC; opens a PR if `public/data/si/` changed.
 
-**MCP tool inventory**: 484 tools total across the `DFIR_MCP` Durable Object — DFIR/threat-intel tools (`check_ioc`, `lookup_cve`, `enrich_actor`, `lookup_domain`, etc.) + SI tools (`si_*`) + threat-intel vertical (`ti_*`) + NHI scanner (`nhi_*`) + depx (`depx_*`) + winreg (`winreg_*`) + HudsonRock (`hr_*`) + Telegram (`tg_*`) + workspace/notebook (`ws_*`, `notebook_*`) + passive DNS + IOC watchlist + report analysis + more. Regenerate `public/mcp-manifest.json` + `public/mcp/README.md` + `public/llms-full.txt` with `node scripts/build-mcp-manifest.mjs && node scripts/build-llms-full.mjs`.
+**MCP tool inventory**: 495 tools total across the `DFIR_MCP` Durable Object — DFIR/threat-intel tools (`check_ioc`, `lookup_cve`, `enrich_actor`, `lookup_domain`, etc.) + SI tools (`si_*`) + threat-intel vertical (`ti_*`) + NHI scanner (`nhi_*`) + depx (`depx_*`) + winreg (`winreg_*`) + HudsonRock (`hr_*`) + Telegram (`tg_*`) + workspace/notebook (`ws_*`, `notebook_*`) + passive DNS + IOC watchlist + report analysis + more. Regenerate `public/mcp-manifest.json` + `public/mcp/README.md` + `public/llms-full.txt` with `node scripts/build-mcp-manifest.mjs && node scripts/build-llms-full.mjs`.
 
 ## Threat Intel vertical — CVE/KEV/IOC/sector brief (v1)
 
@@ -561,7 +561,7 @@ Two replicated verticals added 2026-10-17, plus live integrations:
 for the digest) reused; `offseq-radar` RSS entry already in `src/data/rssFeeds.ts`.
 
 **CTIWatch rides** `.github/workflows/threat-intel-sync.yml`; OffSeq has its own active
-30-minute `.github/workflows/offseq-sync.yml`. Both regenerate `public/mcp-manifest.json` (now 484 tools).
+30-minute `.github/workflows/offseq-sync.yml`. Both regenerate `public/mcp-manifest.json` (now 495 tools).
 
 ## Content-generation system (/admin)
 
@@ -1611,3 +1611,57 @@ Licence decides depth, per the usual rule:
 - MCP + bridge: `rs_list_sources`, `rs_get_source`, `rs_list_asset_discovery`,
   `rs_recent_detections`, `rs_stats`
 - Rides `cti-verticals-sync.yml`. To rebuild: `node scripts/build-recon-sources.mjs`
+
+## RansomScope — TLP:CLEAR STIX mirror (rsc_*)
+
+REA browser capture (2026-12-13) of [ransomscope.com](https://ransomscope.com/)
+showed a Supabase-backed SPA whose public STIX 2.1 / TAXII 2.1 feed is
+explicitly **TLP:CLEAR and freely redistributable**. Licence depth is decisive:
+ransomware.live-derived records are **Restricted** (no raw publishing, no
+API/feed redistribution) while CISA KEV, NVD, abuse.ch ThreatFox (CC0) and
+MITRE ATT&CK are **Open**. The producer withholds restricted records from the
+STIX bundle, so the mirror reads **only** the public bundle + RSS changelog —
+never the underlying Supabase REST tables (the public anon key in the JS
+bundle is deliberately not used).
+
+**Data**: `public/data/ransomscope/` — `index.json` (counts, licence/source
+policy, samples), `groups.json` (14 STIX actors), `victims.json` (50 sighting
+identities), `iocs.json` (~1,000 ThreatFox indicators), `cves.json` (~1,000),
+`detections.json` (~251 KQL/Sigma/YARA/SPL rules), `techniques.json` (181),
+`changelog.json` (100 RSS entries).
+
+**Files**: `scripts/build-ransomscope-manifest.mjs` (`--stix`/`--rss` offline
+mode) + `scripts/build-ransomscope.test.mjs` (`npm run test:ransomscope`),
+`worker/lib/ransomscope-manifest.ts` (+ `.test.ts`, + `api/` symlink),
+`api/src/routes/ransomscope-edge-tools.ts` (8 GET routes under
+`/api/v1/ransomscope/*`), `src/pages/threatintel/RansomScope.tsx` (SPA at
+`/threatintel/ransomscope`), MCP + bridge: `rsc_list_groups`, `rsc_get_group`,
+`rsc_list_iocs`, `rsc_list_cves`, `rsc_list_detections`, `rsc_stats`.
+Rides `cti-verticals-sync.yml`. Rebuild:
+`node scripts/build-ransomscope-manifest.mjs`.
+
+## BreachHouse — public-HTML metadata mirror (bh_*)
+
+[breach.house](https://breach.house/) is a server-rendered ransomware /
+breach / leads / stealer-log tracker (~37k victims, ~470 groups). Its
+`robots.txt` allows HTML pages but **disallows `/api/`**, and the JSON API is
+paid/token-gated besides; the site publishes **no reuse licence** ("All rights
+reserved"). The mirror therefore fetches **only public HTML listing pages**
+and stores factual metadata (target, actor, country, sector, discovery date,
+leak status, counts) plus upstream deep links — no API calls, no upstream
+prose/code/images, no gated Telegram links, and hidden `details-row` blocks
+(which can carry gated content) are never parsed.
+
+**Data**: `public/data/breachhouse/` — `index.json`, `victims.json` (100),
+`groups.json` (473), `breaches.json` (500), `leads.json` (201),
+`stealers.json` (500), `sectors.json` (23), `countries.json` (239).
+
+**Files**: `scripts/build-breachhouse-manifest.mjs` (`--source <dir>` offline
+mode) + `scripts/build-breachhouse.test.mjs` (`npm run test:breachhouse`),
+`worker/lib/breachhouse-manifest.ts` (+ `.test.ts`, + `api/` symlink),
+`api/src/routes/breachhouse-edge-tools.ts` (9 GET routes under
+`/api/v1/breachhouse/*`), `src/pages/threatintel/BreachHouse.tsx` (SPA at
+`/threatintel/breachhouse`), MCP + bridge: `bh_list_victims`,
+`bh_list_groups`, `bh_list_breaches`, `bh_list_countries`, `bh_stats`.
+Rides `cti-verticals-sync.yml`. Rebuild:
+`node scripts/build-breachhouse-manifest.mjs`.
