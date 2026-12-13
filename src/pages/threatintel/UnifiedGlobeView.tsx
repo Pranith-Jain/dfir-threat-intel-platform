@@ -7,6 +7,7 @@ import { UnifiedPointPopup } from '../../components/threatintel/UnifiedPointPopu
 import { ThreatAnalysisPanel } from '../../components/threatintel/ThreatAnalysisPanel';
 import { Modal } from '../../components/ui/Modal';
 import { useDataFetch } from '../../hooks/useDataFetch';
+import { sanitizeUrl } from '../../lib/sanitize-url';
 import { synthesizeArcs, type CtiPoint } from '../../components/threatintel/cti/geo';
 import type { GlobalPulseResponse, PulseEvent } from './global-pulse-types';
 import type { GhmIncident, GhmPatch } from './global-hack-map/types';
@@ -146,6 +147,14 @@ function timeAgo(ts: number): string {
   if (s < 3600) return `${Math.floor(s / 60)}m`;
   if (s < 86400) return `${Math.floor(s / 3600)}h`;
   return `${Math.floor(s / 86400)}d`;
+}
+
+/** `timeAgo` already says "today" for future-dated rows, so appending "ago"
+ *  blindly produced "today ago". This keeps the suffix honest. */
+function agoLabel(ts: number): string {
+  if (!ts) return 'unknown';
+  if (ts > Date.now()) return 'today';
+  return `${timeAgo(ts)} ago`;
 }
 
 export default function UnifiedGlobeView(): JSX.Element {
@@ -332,7 +341,9 @@ export default function UnifiedGlobeView(): JSX.Element {
   );
 
   const arcs = useMemo(() => synthesizeArcs(globePoints.slice(0, isPhone ? 16 : 40)), [globePoints, isPhone]);
-  const focus = selected ? { lat: selected.lat, lng: selected.lng } : null;
+  // Stable identity: CtiGlobe re-runs its 1.5s camera animation whenever
+  // `focus` changes, and a fresh object per render restarted it constantly.
+  const focus = useMemo(() => (selected ? { lat: selected.lat, lng: selected.lng } : null), [selected]);
 
   const detailContext = useMemo<DetailContext>(
     () => ({
@@ -363,13 +374,15 @@ export default function UnifiedGlobeView(): JSX.Element {
     [selected, detailContext]
   );
   const sparkValues = useMemo(() => stats.byDay.slice(-14).map((d) => d.count), [stats.byDay]);
+  // Summaries and "am I affected?" both describe what is actually on screen,
+  // which is the lane-filtered set, not the broader pre-lane filter result.
   const briefItems = useMemo(
-    () => filtered.slice(0, 50).map((e) => ({ title: e.title, body: e.detail, source: e.url })),
-    [filtered]
+    () => laneEvents.slice(0, 50).map((e) => ({ title: e.title, body: e.detail, source: e.url })),
+    [laneEvents]
   );
   const affectedEvents = useMemo(
-    () => filtered.filter((e) => stack.some((s) => `${e.title} ${e.detail}`.toLowerCase().includes(s.toLowerCase()))),
-    [filtered, stack]
+    () => laneEvents.filter((e) => stack.some((s) => `${e.title} ${e.detail}`.toLowerCase().includes(s.toLowerCase()))),
+    [laneEvents, stack]
   );
 
   const toggleSeverity = (s: UnifiedSeverity) =>
@@ -401,39 +414,53 @@ export default function UnifiedGlobeView(): JSX.Element {
       return next;
     });
 
+  // localStorage throws in private mode / when storage is blocked; a failed
+  // persistence must never break the in-memory interaction.
+  const persistStack = (next: string[]) => {
+    setStack(next);
+    try {
+      localStorage.setItem('panopticon:globe:stack', JSON.stringify(next));
+    } catch {
+      /* storage unavailable */
+    }
+  };
+
   const addStack = () => {
     const v = stackInput.trim();
-    if (!v || stack.includes(v)) return;
-    const next = [...stack, v];
-    setStack(next);
-    localStorage.setItem('panopticon:globe:stack', JSON.stringify(next));
+    // Matching is case-insensitive, so dedupe that way too (Microsoft/microsoft).
+    if (!v || stack.some((s) => s.toLowerCase() === v.toLowerCase())) return;
+    persistStack([...stack, v]);
     setStackInput('');
   };
 
+  /** One CSV cell: always quoted, embedded quotes doubled, and a leading
+   *  formula character neutralised so a hostile title cannot execute in a
+   *  spreadsheet. */
+  const csvCell = (value: unknown): string => {
+    let s = String(value ?? '');
+    if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    return `"${s.replace(/"/g, '""')}"`;
+  };
+
   const exportCsv = useCallback(() => {
-    const head = 'id,surface,category,severity,date,country,title,source,url\n';
-    const rows = filtered
-      .map((e) =>
-        [
-          e.id,
-          e.surface,
-          e.category,
-          e.severity,
-          e.timestamp,
-          e.country ?? '',
-          `"${e.title.replace(/"/g, '""')}"`,
-          e.source,
-          e.url ?? '',
-        ].join(',')
-      )
-      .join('\n');
-    const url = URL.createObjectURL(new Blob([head + rows], { type: 'text/csv' }));
+    const head = ['id', 'surface', 'category', 'severity', 'date', 'country', 'title', 'source', 'url']
+      .map(csvCell)
+      .join(',');
+    const rows = laneEvents.map((e) =>
+      [e.id, e.surface, e.category, e.severity, e.timestamp, e.country ?? '', e.title, e.source, e.url ?? '']
+        .map(csvCell)
+        .join(',')
+    );
+    const url = URL.createObjectURL(new Blob([[head, ...rows].join('\n')], { type: 'text/csv' }));
     const a = document.createElement('a');
     a.href = url;
     a.download = `panopticon-globe-${new Date().toISOString().slice(0, 10)}.csv`;
+    // Safari only follows a click on an anchor that is in the document.
+    document.body.appendChild(a);
     a.click();
+    a.remove();
     URL.revokeObjectURL(url);
-  }, [filtered]);
+  }, [laneEvents]);
 
   const toggleFullscreen = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen();
@@ -457,15 +484,17 @@ export default function UnifiedGlobeView(): JSX.Element {
         setHelpOpen(false);
         setAffectedOpen(false);
         setAnalysisFor(null);
-      } else if (ev.key === '1') setMapMode('3d');
+      } else if (ev.key === '?') setHelpOpen(true);
+      // Single-letter actions must not fire while a dialog covers the page.
+      else if (briefOpen || agentsOpen || affectedOpen || helpOpen || analysisFor !== null) return;
+      else if (ev.key === '1') setMapMode('3d');
       else if (ev.key === '2') setMapMode('2d');
       else if (ev.key.toLowerCase() === 'f') toggleFullscreen();
       else if (ev.key.toLowerCase() === 'r') refetch();
-      else if (ev.key === '?') setHelpOpen(true);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [refetch, toggleFullscreen]);
+  }, [refetch, toggleFullscreen, briefOpen, agentsOpen, affectedOpen, helpOpen, analysisFor]);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');
@@ -487,6 +516,10 @@ export default function UnifiedGlobeView(): JSX.Element {
   }, []);
 
   const generatedAt = pulseData?.generated_at ?? ghmIncidents?.generatedAt ?? null;
+  const pulseAgeMs = pulseData?.generated_at ? Date.now() - Date.parse(pulseData.generated_at) : null;
+  // The rail said "Live" whenever the request succeeded, even for a feed last
+  // built hours ago. 15 min is beyond the 120s WS build cadence with slack.
+  const pulseStale = pulseAgeMs !== null && pulseAgeMs > 15 * 60_000;
   const patches = ghmPatches?.patches ?? [];
   const newestEventTs = allEvents.reduce((m, e) => Math.max(m, e.ts), 0);
   const mirrorAgeH = newestEventTs ? (Date.now() - newestEventTs) / 3600_000 : 0;
@@ -518,14 +551,18 @@ export default function UnifiedGlobeView(): JSX.Element {
                 <span className="hidden md:inline">PANOPTICON Globe</span>
               </h1>
               <p className="flex items-center gap-2 text-[11px] text-muted">
-                <span className="inline-block h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-emerald-500" />
+                <span
+                  className={`inline-block h-1.5 w-1.5 shrink-0 animate-pulse rounded-full ${pulseStale ? 'bg-severity-medium' : 'bg-emerald-500'}`}
+                />
                 <span className="truncate">
                   Unified situation room ·{' '}
-                  {generatedAt ? `stream ${timeAgo(Date.parse(generatedAt))} ago` : 'connecting…'}
+                  {generatedAt
+                    ? `${pulseData ? 'stream' : 'mirror'} ${agoLabel(Date.parse(generatedAt))}`
+                    : 'connecting…'}
                 </span>
                 {mirrorAgeH > 48 && (
                   <span className="hidden shrink-0 text-severity-medium lg:inline">
-                    · newest source event {timeAgo(newestEventTs)} ago. Static mirrors may be stale
+                    · newest source event {agoLabel(newestEventTs)}. Static mirrors may be stale
                   </span>
                 )}
               </p>
@@ -566,7 +603,7 @@ export default function UnifiedGlobeView(): JSX.Element {
             </RailCell>
             <RailCell
               label="Stream"
-              value={loading ? '…' : 'Live'}
+              value={loading ? '…' : pulseStale ? 'Stale' : 'Live'}
               sub={`${Object.keys(pulseData?.layers ?? {}).length} layers`}
             >
               <span className="text-[10px] text-muted">
@@ -960,6 +997,9 @@ export default function UnifiedGlobeView(): JSX.Element {
                         </p>
                       </a>
                     ))}
+                  {feedTab === 'exploited' && (cyberDocs?.kev ?? []).length === 0 && (
+                    <p className="text-xs text-muted">No exploited-CVE brief entries are mirrored yet.</p>
+                  )}
                 </div>
               )}
               {feedTab === 'feed' && (
@@ -982,7 +1022,7 @@ export default function UnifiedGlobeView(): JSX.Element {
                             <span className="text-[10px] px-1.5 py-0.5 rounded border border-line-1 text-muted">
                               {e.surface}
                             </span>
-                            <span className="text-[10px] text-muted">{timeAgo(e.ts)} ago</span>
+                            <span className="text-[10px] text-muted">{agoLabel(e.ts)}</span>
                             {e.corroborated > 1 && (
                               <span className="text-[10px] text-accent-text">corroborated ×{e.corroborated}</span>
                             )}
@@ -1013,6 +1053,11 @@ export default function UnifiedGlobeView(): JSX.Element {
                       </button>
                     </div>
                   )}
+                  {laneEvents.length > 120 && (
+                    <p className="px-4 py-2 text-[10px] text-muted">
+                      Showing the newest 120 of {laneEvents.length.toLocaleString()} in scope.
+                    </p>
+                  )}
                 </div>
               )}
               {/* The desktop dock is a bottom bar; on phones the same patch data
@@ -1026,7 +1071,7 @@ export default function UnifiedGlobeView(): JSX.Element {
                     {patches.slice(0, 4).map((p) => (
                       <a
                         key={p.key}
-                        href={p.url}
+                        href={sanitizeUrl(p.url)}
                         target="_blank"
                         rel="noreferrer"
                         className="min-w-[200px] shrink-0 rounded-card border border-line-1 bg-surface-200 px-3 py-2"
@@ -1076,7 +1121,7 @@ export default function UnifiedGlobeView(): JSX.Element {
           {patches.slice(0, 4).map((p) => (
             <a
               key={p.key}
-              href={p.url}
+              href={sanitizeUrl(p.url)}
               target="_blank"
               rel="noreferrer"
               className="max-w-[260px] shrink-0 rounded-card border border-line-1 bg-surface-200 px-3 py-1.5 hover:border-severity-medium"
@@ -1184,13 +1229,7 @@ export default function UnifiedGlobeView(): JSX.Element {
           {stack.map((s) => (
             <button
               key={s}
-              onClick={() =>
-                setStack((prev) => {
-                  const next = prev.filter((v) => v !== s);
-                  localStorage.setItem('panopticon:globe:stack', JSON.stringify(next));
-                  return next;
-                })
-              }
+              onClick={() => persistStack(stack.filter((v) => v !== s))}
               className="text-xs px-2 py-1 rounded-full border border-line-1 text-muted"
             >
               {s} ×
