@@ -2,17 +2,19 @@ import type { Context } from 'hono';
 import type { Fetcher } from '@cloudflare/workers-types';
 import type { Env } from '../env';
 import { logError } from '../lib/logger';
+import { fetchRedditLive } from '../lib/reddit-live';
 
 /**
  * Cybersec Reddit firehose. Curated set of public subreddits.
  *
  * Reddit blocks Cloudflare Workers IP ranges at the network level, so the
- * Worker NEVER fetches Reddit directly. A GitHub Action cron
- * (scripts/fetch-reddit-feed.mjs, every 30 min) fetches each subreddit's RSS
- * from a non-blocked runner and publishes the feed to the orphan
- * `reddit-feed-data` branch. The committed `public/data/reddit-feed.json` is a
- * deploy-bundled fallback snapshot; this handler reads both and serves the
- * fresher generated_at, so runtime has no Reddit egress.
+ * Worker NEVER fetches Reddit directly. Since 2026-12 the primary path is a
+ * keyless live archive API (Arctic Shift, api/src/lib/reddit-live.ts), which
+ * is reachable from Workers and returns posts within minutes. The GitHub
+ * Action cron (scripts/fetch-reddit-feed.mjs, every 30 min) remains as a
+ * fallback: it publishes to the orphan `reddit-feed-data` branch, alongside
+ * the deploy-bundled `public/data/reddit-feed.json` snapshot. The freshest
+ * available source wins.
  *
  * Consumed by /threatintel/reddit and /threatintel/social/reddit.
  */
@@ -103,24 +105,54 @@ async function fromRawBranch(): Promise<RedditFeedResponse | null> {
 }
 
 export async function fetchRedditFeed(env?: { ASSETS: Fetcher }): Promise<RedditFeedResponse> {
-  // Serve whichever source is freshest. The deploy-bundled ASSETS snapshot only
-  // updates on deploy; the reddit-feed-data branch is refreshed every 30 min by
-  // the GitHub Action. Fetch both and pick the newer generated_at so the feed
-  // self-heals: between deploys the live branch wins, and if the branch/Action
-  // is down the bundled snapshot still serves. (Previously ASSETS was returned
-  // unconditionally, so a fresh branch never reached prod without a redeploy —
-  // the cause of the feed showing stale data when the Action stalled.)
+  // 1. Keyless live archive (Arctic Shift) — minutes-old posts, no GitHub
+  //    Action dependency. Bounded to LIVE_SUBS and cached 30 min in Cache API.
+  //    Never throws; returns null when every sub fails.
+  let live: Awaited<ReturnType<typeof fetchRedditLive>> = null;
+  try {
+    live = await fetchRedditLive();
+  } catch (e) {
+    logError('fetchRedditLive failed — falling back to published feed', e);
+  }
+  const liveOkSubs = live?.subs.filter((s) => s.ok).length ?? 0;
+  if (live && live.items.length > 0 && liveOkSubs >= 3) return live as RedditFeedResponse;
+
+  // 2. Published fallback. The deploy-bundled ASSETS snapshot only updates on
+  //    deploy; the reddit-feed-data branch is refreshed every 30 min by the
+  //    GitHub Action. Serve whichever is fresher so a stalled Action/branch
+  //    never leaves the feed stale after a deploy.
   const [assets, raw] = await Promise.all([fromAssets(env), fromRawBranch()]);
   const candidates = [assets, raw].filter((d): d is RedditFeedResponse => d !== null);
   if (candidates.length === 0) {
-    return emptyFeed('reddit feed unavailable — ASSETS and raw.githubusercontent.com both failed');
+    if (live && live.items.length > 0) return live as RedditFeedResponse;
+    return emptyFeed('reddit feed unavailable — live archive, ASSETS and raw.githubusercontent.com all failed');
   }
   candidates.sort((a, b) => Date.parse(b.generated_at || '') - Date.parse(a.generated_at || ''));
   const [freshest] = candidates;
-  return freshest ?? emptyFeed('reddit feed unavailable');
+  if (!freshest)
+    return live && live.items.length > 0 ? (live as RedditFeedResponse) : emptyFeed('reddit feed unavailable');
+
+  // 3. Weak live coverage (archive flaky day): merge the fresh live items over
+  //    the last-good published snapshot instead of choosing one stale source.
+  if (live && live.items.length > 0) {
+    const seen = new Set<string>();
+    const items = [...(live.items as RedditFeedResponse['items']), ...freshest.items]
+      .sort((a, b) => b.pub_date.localeCompare(a.pub_date))
+      .filter((i) => (seen.has(i.link) ? false : (seen.add(i.link), true)))
+      .slice(0, 400);
+    const liveSubNames = new Set(live.subs.map((s) => s.name));
+    return {
+      generated_at: live.generated_at,
+      subs: [...(live.subs as RedditFeedResponse['subs']), ...freshest.subs.filter((s) => !liveSubNames.has(s.name))],
+      items,
+      warnings: [...(live.warnings ?? []), 'live coverage partial — merged with last published feed'],
+    };
+  }
+  return freshest;
 }
 
-export const REDDIT_FEED_CACHE_KEY = 'https://reddit-feed-cache.internal/v11-raw';
+// v12: live Arctic Shift path (the v11 key held only GitHub-branch snapshots).
+export const REDDIT_FEED_CACHE_KEY = 'https://reddit-feed-cache.internal/v12-live';
 
 export async function redditFeedHandler(c: Context<{ Bindings: Env }>): Promise<Response> {
   const cache = (caches as unknown as { default: Cache }).default;

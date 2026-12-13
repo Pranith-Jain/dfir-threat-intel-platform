@@ -1611,3 +1611,35 @@ Licence decides depth, per the usual rule:
 - MCP + bridge: `rs_list_sources`, `rs_get_source`, `rs_list_asset_discovery`,
   `rs_recent_detections`, `rs_stats`
 - Rides `cti-verticals-sync.yml`. To rebuild: `node scripts/build-recon-sources.mjs`
+
+## Social firehose live sources — Reddit / Telegram bridge / Bluesky+Mastodon (2026-12-13)
+
+Reddit was frozen for weeks (the GitHub Action got per-IP 429s from shared
+runner IPs with no OAuth secrets; last-good data dated 2026-11-17). The
+primary path is now **keyless**:
+
+- **Reddit live (Arctic Shift)** — `api/src/lib/reddit-live.ts` queries the
+  public `arctic-shift.photon-reddit.com/api/posts/search` archive (Workers-
+  reachable, minutes-fresh) for 8 bounded subs inside the cron subrequest
+  budget, Cache-API-only 30 min. The `after=<now-7d>` window is load-bearing
+  (unbounded searches on large subs 422 server-side) and each sub retries
+  once. `fetchRedditFeed` serves live when ≥3 subs succeed, else merges live
+  items over the last-good `reddit-feed-data` branch / ASSETS snapshot. The CI
+  script (`scripts/fetch-reddit-feed.mjs`) is archive-first too, with the old
+  OAuth/RSS paths as per-sub fallback; pacing dropped 20s → 800ms on the
+  archive path. Cache key bumped to `v12-live`.
+- **Telegram bridge fix** — `api/src/routes/telegram-feed.ts` RSS bridge now
+  uses the documented `tg.i-c-a.su/rss/<handle>` (the old `/rss/channel/…`
+  template silently returned a generic "Master Channel" sample feed), and
+  `parseRssToMessages` unescapes XML entities before stripping tags (the
+  bridge escapes its HTML). Bridge remains step 3 behind the GitHub
+  pre-baked cache + bounded live t.me scrape; response-level caching keeps
+  upstream load minimal (service asks for backend caching, 15 req/min).
+- **Bluesky/Mastodon** (`api/src/routes/x-feed.ts`) — Bluesky is API-first via
+  the keyless AT Protocol public API (`getAuthorFeed`, RSS deprecated) with
+  `at://` URIs rewritten to `bsky.app/profile/…/post/…` links; Mastodon keeps
+  RSS-first with a keyless REST fallback (accounts/lookup → statuses,
+  reblogs excluded). Both surfaces (Social Firehose tabs + CyberPulse
+  ingestion via `fetchXFeed`/`fetchRedditFeed`/`fetchTelegramFeed`) pick this
+  up with no route or schema changes. Tests: `api/test/lib/reddit-live.test.ts`,
+  `api/test/routes/telegram-rss-bridge.test.ts`, `scripts/fetch-reddit-feed.test.mjs`.

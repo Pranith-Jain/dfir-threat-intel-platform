@@ -12,9 +12,10 @@ import { logError } from '../lib/logger';
  *
  * Many of the same cybersec researchers + vendor accounts have moved
  * to Bluesky and Mastodon (infosec.exchange) since X killed the free
- * read API in 2023. Both expose proper, keyless RSS — Bluesky at
- * bsky.app/profile/<handle>/rss and Mastodon at
- * <instance>/@<handle>.rss.
+ * read API in 2023. Transport (2026-12): Bluesky is API-first via the
+ * keyless AT Protocol public API (bsky.app RSS is deprecated), with RSS
+ * as fallback. Mastodon is RSS-first (<instance>/@<handle>.rss) with the
+ * public REST API (lookup + statuses) as fallback.
  *
  * The handle set is HAND-PROBED — each was verified 200 OK with actual
  * content (not the 404-shell that Bluesky returns for unknown profiles).
@@ -407,8 +408,54 @@ function rssUrl(spec: HandleSpec): string {
   return `https://${instance}/@${encodeURIComponent(spec.handle)}.rss`;
 }
 
-/** Fetch Bluesky posts via the AT Protocol (public, keyless) API.
- *  Fallback when the deprecated RSS endpoint returns stale/empty data. */
+/** Fetch Mastodon posts via the public REST API (keyless): resolve acct → id,
+ *  then list statuses. Fallback when the instance RSS feed misses. */
+async function fetchMastodonApi(spec: HandleSpec): Promise<{ ok: boolean; items: XFeedItem[] }> {
+  const instance = spec.instance ?? 'infosec.exchange';
+  try {
+    const lookup = await fetch(`https://${instance}/api/v1/accounts/lookup?acct=${encodeURIComponent(spec.handle)}`, {
+      headers: { accept: 'application/json' },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
+    if (!lookup.ok) return { ok: false, items: [] };
+    const account = (await lookup.json()) as { id?: string };
+    if (!account.id) return { ok: false, items: [] };
+    const r = await fetch(
+      `https://${instance}/api/v1/accounts/${encodeURIComponent(account.id)}/statuses?limit=${MAX_POSTS_PER_HANDLE}`,
+      { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) }
+    );
+    if (!r.ok) return { ok: false, items: [] };
+    const statuses = (await r.json()) as Array<{
+      url?: string;
+      created_at?: string;
+      content?: string;
+      reblog?: unknown;
+    }>;
+    if (!Array.isArray(statuses)) return { ok: false, items: [] };
+    const items: XFeedItem[] = statuses
+      .filter((s) => !s.reblog && s.url && s.created_at)
+      .map((s) => ({
+        handle: spec.handle,
+        handle_name: spec.name,
+        handle_topic: spec.topic,
+        handle_blurb: spec.blurb,
+        platform: 'mastodon' as Platform,
+        text: decodeEntities((s.content || '').replace(/<[^>]+>/g, ' '))
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, MAX_TEXT_LEN),
+        link: s.url as string,
+        pub_date: s.created_at as string,
+      }))
+      .filter((i) => i.text.length > 0);
+    return { ok: items.length > 0, items };
+  } catch (_catchErr) {
+    logError('mastodon-api failed', _catchErr);
+    return { ok: false, items: [] };
+  }
+}
+
+/** Fetch Bluesky posts via the AT Protocol (public, keyless) API. */
 async function fetchBlueskyApi(spec: HandleSpec): Promise<{ ok: boolean; items: XFeedItem[] }> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
@@ -442,7 +489,8 @@ async function fetchBlueskyApi(spec: HandleSpec): Promise<{ ok: boolean; items: 
         handle_blurb: spec.blurb,
         platform: 'bluesky' as Platform,
         text: (f.post.record.text || '').slice(0, MAX_TEXT_LEN),
-        link: f.post.uri,
+        // at:// URIs don't resolve in browsers — rewrite to the public post URL.
+        link: `https://bsky.app/profile/${f.post.author.handle}/post/${f.post.uri.split('/').pop()}`,
         pub_date: f.post.record.createdAt,
       }));
     return { ok: items.length > 0, items };
@@ -454,6 +502,12 @@ async function fetchBlueskyApi(spec: HandleSpec): Promise<{ ok: boolean; items: 
 }
 
 async function fetchHandle(spec: HandleSpec): Promise<{ ok: boolean; items: XFeedItem[] }> {
+  // Bluesky: AT Protocol API FIRST (the bsky.app RSS endpoint is deprecated
+  // and increasingly returns empty shells); RSS remains the fallback below.
+  if (spec.platform === 'bluesky') {
+    const api = await fetchBlueskyApi(spec);
+    if (api.ok) return api;
+  }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
   try {
@@ -490,16 +544,20 @@ async function fetchHandle(spec: HandleSpec): Promise<{ ok: boolean; items: XFee
         return { ok: items.length > 0, items };
       }
     }
-    // RSS failed or returned empty — try AT Protocol API for Bluesky
-    if (spec.platform === 'bluesky') {
-      return fetchBlueskyApi(spec);
+    // RSS failed or returned empty — platform API fallback.
+    if (spec.platform === 'mastodon') {
+      const api = await fetchMastodonApi(spec);
+      if (api.ok) return api;
     }
     return { ok: false, items: [] };
   } catch (_catchErr) {
     logError('handler failed', _catchErr);
     clearTimeout(timer);
-    // Last-resort fallback for Bluesky
-    if (spec.platform === 'bluesky') return fetchBlueskyApi(spec);
+    // Last-resort platform API fallbacks (bounded: only on RSS exception).
+    if (spec.platform === 'mastodon') {
+      const api = await fetchMastodonApi(spec);
+      if (api.ok) return api;
+    }
     return { ok: false, items: [] };
   }
 }

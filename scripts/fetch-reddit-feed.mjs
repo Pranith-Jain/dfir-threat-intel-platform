@@ -76,6 +76,77 @@ const MAX_POSTS_PER_SUB = 100;
 const MAX_POST_AGE_DAYS = 7;
 const MAX_TEXT_LEN = 400;
 const FETCH_TIMEOUT_MS = 15_000;
+// ── Keyless live archive (primary) ─────────────────────────────────────────
+// Reddit 429s shared GitHub runner IPs at the network level (the reason this
+// feed froze for weeks in late 2026). Arctic Shift is a public, keyless archive
+// API that mirrors subreddit posts within minutes from its own infrastructure.
+// It is tried FIRST for every sub; the OAuth/RSS paths below now only run if
+// the archive fails for that sub.
+const ARCTIC_SHIFT_BASE = 'https://arctic-shift.photon-reddit.com/api/posts/search';
+const ARCHIVE_TIMEOUT_MS = 20_000;
+const ARCHIVE_RETRIES = 2; // archive 422s under load; shrink the page + back off per retry
+const ARCHIVE_DELAY_MS = 800; // polite pacing to the public API (not Reddit)
+
+/** Map an Arctic Shift `/api/posts/search` payload to the shared feed shape. */
+export function arcticShiftToItems(json, spec) {
+  const rows = Array.isArray(json?.data) ? json.data : [];
+  const cutoff = Date.now() - MAX_POST_AGE_DAYS * 86_400_000;
+  const items = [];
+  for (const d of rows) {
+    const title = String(d?.title ?? '').trim();
+    const permalink = String(d?.permalink ?? '');
+    if (!title || !permalink) continue;
+    const created = Number(d?.created_utc);
+    if (!Number.isFinite(created) || created <= 0) continue;
+    const t = created * 1000;
+    if (t < cutoff || t > Date.now() + 86_400_000) continue;
+    const text = String(d?.selftext ?? '')
+      .replace(/<[^>]+>/g, '')
+      .trim();
+    items.push({
+      sub: spec.name,
+      sub_label: spec.label,
+      sub_topic: normalizeTopic(spec.topic),
+      sub_blurb: spec.blurb,
+      title: title.slice(0, 240),
+      link: `https://www.reddit.com${permalink}`,
+      pub_date: new Date(t).toISOString(),
+      text: text.slice(0, MAX_TEXT_LEN),
+      author: String(d?.author ?? '').replace(/^\/u\//, ''),
+    });
+  }
+  return items;
+}
+
+/** Arctic Shift search URL with a 7-day `after` window. Unbounded searches on
+ *  large subs time out server-side (422 "Timeout. Maybe slow down a bit");
+ *  the windowed query answers in ~1-3s. Exported for tests. */
+export function arcticShiftSearchUrl(spec, limit, afterSec) {
+  return `${ARCTIC_SHIFT_BASE}?subreddit=${encodeURIComponent(spec.name)}&limit=${limit}&sort=desc&after=${afterSec}`;
+}
+
+async function fetchSubArchive(spec) {
+  const afterSec = Math.floor(Date.now() / 1000) - MAX_POST_AGE_DAYS * 86_400;
+  const limits = [MAX_POSTS_PER_SUB, 50, 25];
+  for (let attempt = 0; attempt <= ARCHIVE_RETRIES; attempt++) {
+    try {
+      const r = await fetch(arcticShiftSearchUrl(spec, limits[attempt] ?? 25, afterSec), {
+        headers: { accept: 'application/json', 'user-agent': USER_AGENT },
+        signal: AbortSignal.timeout(ARCHIVE_TIMEOUT_MS),
+      });
+      if (r.ok) {
+        const items = arcticShiftToItems(await r.json(), spec);
+        // 200 with an empty/partial shell is not success.
+        if (items.length > 0) return { ok: true, items };
+      }
+    } catch {
+      /* fall through to retry, then to the Reddit paths */
+    }
+    if (attempt < ARCHIVE_RETRIES) await sleep(1_500 * (attempt + 1) + Math.random() * 500);
+  }
+  return { ok: false, items: [] };
+}
+
 // Pacing between subreddits.
 //
 // Was 45s, which made a full pass arithmetically impossible: 15 gaps x 45s
@@ -359,6 +430,10 @@ async function fetchSubOAuth(spec, token) {
 }
 
 async function fetchSub(spec) {
+  // Keyless live archive first — no Reddit egress, no 429, fresh posts.
+  const archive = await fetchSubArchive(spec);
+  if (archive.ok) return archive;
+  // Archive miss (rare) — fall back to authenticated/anonymous Reddit.
   const oauth = await ensureOAuth();
   if (oauth) return fetchSubOAuth(spec, oauth);
   const url = `https://www.reddit.com/r/${encodeURIComponent(spec.name)}/.rss?limit=${MAX_POSTS_PER_SUB}`;
@@ -436,7 +511,11 @@ async function buildFeed() {
           warnings.push('time budget reached — publishing partial feed');
           queue.length = 0;
         } else {
-          await sleep(DELAY_BETWEEN_MS);
+          // Short polite pacing for the keyless archive (primary). The old
+          // 20s DELAY_BETWEEN_MS existed solely to dodge Reddit's per-IP 429;
+          // the archive path has no such throttle and a full pass now takes
+          // seconds instead of five minutes.
+          await sleep(ARCHIVE_DELAY_MS);
         }
       }
     }
