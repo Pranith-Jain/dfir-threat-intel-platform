@@ -1,0 +1,74 @@
+{
+  "id": "CWE-201",
+  "name": "Insertion of Sensitive Information Into Sent Data",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 4,
+  "theoremCount": 15,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.SensitiveInformationInSentData",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-201",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-201.lean",
+  "definition": "CWE.SensitiveInformationInSentData",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "SentInformation",
+        "SensitiveInformationInSentData",
+        "InformationTransferRuntime.sentModel",
+        "InformationTransferRuntime.write",
+        "InformationTransferRuntime.share"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_actual_delivered_sensitive_prefix_is_201_without_read",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_public_delivered_prefix_before_secret_is_not_201",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_partial_sensitive_delivery_already_establishes_201",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_actual_storage_and_page_sharing_are_not_transmission",
+        "VulnologyTests.Rejections.InformationTransferExamples#information_transfer_storage_is_transmission_overclaim",
+        "VulnologyTests.Rejections.InformationTransferExamples#information_transfer_full_prepared_payload_as_sent_prefix_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "InformationTransferRuntime.accessAuthorization",
+        "InformationTransferRuntime.authorization",
+        "InformationTransferRuntime.authorized_sent_prefixes_exclude_201"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_reachable_recipient_is_independent_of_information_authorization",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_authorized_recipient_can_receive_sensitive_data_without_201",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_refused_network_route_keeps_prepared_state_without_delivery",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_unknown_or_ambiguous_route_never_delivers",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_unknown_writer_keeps_complete_prepared_resource_and_pending_content"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": ["InformationContent", "InformationTransferRuntime.contentModel"],
+      "theorems": [
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_sensitivity_is_by_actual_value_even_in_literal_content",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_source_rewritten_policy_cannot_change_original_host_sensitivity"
+      ]
+    },
+    {
+      "source": "relationships",
+      "models": [
+        "SentInformation",
+        "InformationRemoval",
+        "PolicyInformationExposure",
+        "InformationTransferRuntime.exposureModel"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_actual_read_of_same_retained_information_is_200",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_available_without_read_still_establishes_212_and_213",
+        "VulnologyTests.Proofs.InformationTransferExamples.information_transfer_actual_storage_and_page_sharing_are_not_transmission"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

@@ -1,0 +1,1 @@
+../../../worker/lib/breachhouse-manifest.ts

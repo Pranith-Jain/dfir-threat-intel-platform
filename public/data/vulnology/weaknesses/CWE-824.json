@@ -1,0 +1,62 @@
+{
+  "id": "CWE-824",
+  "name": "Access of Uninitialized Pointer",
+  "abstraction": "Base",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 15,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.AccessOfUninitializedPointer",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-824",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-824.lean",
+  "definition": "CWE.AccessOfUninitializedPointer",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "CWE.InitializationUse.usedUninitialized",
+        "CWE.uninitializedPointerUse_is_same_uninitializedResourceUse",
+        "CWE.uninitializedResourceUse_with_pointer_identity",
+        "CWE.initializedActualUses_exclude_uninitializedPointerUse",
+        "CWE.InitializationProtocol.UseContext.uninitializedPointer_of_knownState",
+        "CWE.InitializationProtocol.checked_context_excludes_uninitializedPointerUse",
+        "CWE.InitializationUse.Observation.pointer_iff",
+        "CWE.LocalInitializationSource.inspect",
+        "CWE.LocalInitializationSource.Evidence.violated_iff",
+        "CWE.LocalInitializationSource.positive_assessment_iff",
+        "CWE.LocalInitializationSource.negative_assessment_iff",
+        "CWE.LocalInitializationSource.assessment_preserves_exact_error"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.UninitializedPointerExamples.uninitialized_pointer_actual_pointer_use",
+        "VulnologyTests.Proofs.UninitializedPointerExamples.uninitialized_pointer_resource_relation_keeps_the_same_use",
+        "VulnologyTests.Proofs.UninitializedPointerExamples.uninitialized_pointer_actual_use_needs_no_unreliable_result",
+        "VulnologyTests.Proofs.UninitializedPointerExamples.uninitialized_pointer_initialized_pointer_is_not_824",
+        "VulnologyTests.Proofs.UninitializedPointerExamples.uninitialized_pointer_unknown_state_is_not_known_uninitialized",
+        "VulnologyTests.Proofs.UninitializedPointerExamples.uninitialized_pointer_integer_storage_does_not_become_pointer",
+        "VulnologyTests.Proofs.UninitializedPointerExamples.uninitialized_pointer_another_lifetime_does_not_supply_pointer_identity",
+        "VulnologyTests.Proofs.UninitializedPointerExamples.uninitialized_pointer_missing_initializer_without_use_is_not_824",
+        "VulnologyTests.Proofs.UninitializedPointerExamples.uninitialized_pointer_state_at_another_moment_does_not_supply_use",
+        "VulnologyTests.Proofs.UninitializedPointerExecution.uninitialized_pointer_all_canonical_checked_uses",
+        "VulnologyTests.Proofs.UninitializedPointerExecution__Initialization.uninitialized_pointer_canonical_actual_use",
+        "VulnologyTests.Rejections.UninitializedPointerExamples#uninitialized_pointer_reject_initialized_as_missing"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": ["CWE.AccessOfUninitializedPointer", "CWE.uninitializedPointerUse_with_variable_and_unreliable_result"],
+      "theorems": [
+        "VulnologyTests.Proofs.UninitializedPointerExamples.uninitialized_pointer_actual_use_needs_no_unreliable_result"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": ["CWE.AccessOfUninitializedPointer", "CWE.LocalInitializationSource.Evidence.observed"],
+      "theorems": ["VulnologyTests.Proofs.UninitializedPointerExamples.uninitialized_pointer_actual_pointer_use"]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

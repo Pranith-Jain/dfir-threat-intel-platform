@@ -1,0 +1,51 @@
+{
+  "id": "CWE-12",
+  "name": "ASP.NET Misconfiguration: Missing Custom Error Page",
+  "abstraction": "Variant",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 8,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.ASPNETMissingCustomErrorPage",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-12",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-12.lean",
+  "definition": "CWE.ASPNETMissingCustomErrorPage",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "ASPNETCustomErrors",
+        "ASPNETMissingCustomErrorPage",
+        "ErrorHandlingPolicyRuntime.aspNetModel",
+        "ErrorHandlingPolicyRuntime.enabled"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_aspnet_off_is_configuration_12_without_any_error_request",
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_aspnet_on_and_remote_only_exclude_12_for_relevant_remote_audience",
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_aspnet_configuration_modes_require_no_file_domain_or_page_definition",
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_remote_only_without_redirect_selects_restricted_custom_error_behavior",
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_remote_only_local_detail_does_not_disable_remote_policy",
+        "VulnologyTests.Rejections.ErrorHandlingPolicyExamples#error_handling_policy_remote_only_as_off_12"
+      ]
+    },
+    {
+      "source": "relationships",
+      "models": ["ASPNETCustomErrors", "ErrorPageBehavior"],
+      "theorems": [
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_restricted_remote_framework_response_excludes_756",
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_custom_sensitive_response_is_custom_even_with_actual_sensitive_content"
+      ]
+    },
+    {
+      "source": "mapping_notes",
+      "models": ["ErrorHandlingPolicyRuntime.Mode", "ErrorHandlingPolicyRuntime.Audience"],
+      "theorems": [
+        "VulnologyTests.Proofs.ErrorHandlingPolicyExamples.error_handling_policy_aspnet_on_and_remote_only_exclude_12_for_relevant_remote_audience"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "CWE-831",
+  "name": "Signal Handler Function Associated with Multiple Signals",
+  "abstraction": "Variant",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 2,
+  "theoremCount": 14,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.MultipleSignalsSameHandler",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-831",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-831.lean",
+  "definition": "CWE.MultipleSignalsSameHandler",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["SignalHandlerCode.defined", "SignalHandlerCode.associated", "one_signal_excludes_multiple_signals"],
+      "theorems": [
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_safe_multiple_signals",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_duplicate_same_signal",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_same_body_different_handler",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_undefined_handler",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_same_program_associations",
+        "VulnologyTests.Rejections.SignalHandlerCodeExamples#signal_code_duplicate_signal_is_two_overclaim",
+        "VulnologyTests.Rejections.SignalHandlerCodeExamples#signal_code_same_body_merges_identity_overclaim",
+        "VulnologyTests.Rejections.SignalHandlerCodeExamples#signal_code_missing_definition_overclaim"
+      ]
+    },
+    {
+      "source": "extended_description",
+      "models": [
+        "SignalHandlerCode.AsyncUnsafe",
+        "MultipleSignalsSameHandler",
+        "JointSignalEntries",
+        "multiple_signals_with_joint_limited_entries_implies_race"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_safe_multiple_signals",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_safely_interruptible",
+        "VulnologyTests.Proofs.SignalHandlerCodeExamples.signal_code_safe_callee",
+        "VulnologyTests.Proofs.SignalAssociationRace.case_831_joint_limited_entries",
+        "VulnologyTests.Proofs.SignalAssociationExamples.case_831_two_deliveries_with_entry_limit",
+        "VulnologyTests.Proofs.SignalAssociationExamples.case_831_two_signals_with_incompatible_observation",
+        "VulnologyTests.Proofs.SignalRaceExamples.signal_race_safe_multiple_signal_association"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

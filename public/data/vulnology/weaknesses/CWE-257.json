@@ -1,0 +1,80 @@
+{
+  "id": "CWE-257",
+  "name": "Storing Passwords in a Recoverable Format",
+  "abstraction": "Base",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 5,
+  "theoremCount": 20,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.RecoverablePasswordStorage",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-257",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-257.lean",
+  "definition": "CWE.RecoverablePasswordStorage",
+  "clauses": [
+    {
+      "source": "description",
+      "models": ["StoredPasswords", "DataHandling.Present", "StoredPasswordRecovery.RecoveryAt"],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_authorized_sealed_administrator_can_recover",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_nonpassword_stored_output_is_not_recoverable_password_storage",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_transmitted_output_is_not_stored_password_recovery",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_another_resource_cannot_supply_the_stored_input"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "StoredPasswordRecovery.availableInput",
+        "StoredPasswordRecovery.feasible",
+        "StoredPasswordRecovery.produces",
+        "PasswordRepresentationProtocol.directModel",
+        "PasswordRepresentationProtocol.dictionaryModel"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_authorized_sealed_administrator_can_recover",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_administrator_recovery_is_not_unauthorized_credential_exposure",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_plaintext_storage_can_be_recovered_without_a_key",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_feasible_dictionary_recovers_the_same_stored_password",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_wrong_dictionary_candidate_is_not_the_same_password",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_no_feasible_dictionary_plan_under_zero_budget",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_recovered_password_with_explicit_unauthorized_observation_uses_the_522_bridge"
+      ]
+    },
+    {
+      "source": "notes",
+      "models": [
+        "StoredPasswordRecovery",
+        "PasswordRepresentationProtocol.RecoveryFailure",
+        "PasswordRepresentationProtocol.recordRecovery",
+        "AuditedEvaluation.record"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_known_missing_key_excludes_this_direct_recovery_model",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_unknown_keys_retains_error_distinct_from_known_absence",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_recovery_record_retains_original_result_and_arbitrary_history",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_unknown_key_error_is_retained_in_redacted_audit",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_known_absent_recovery_has_a_distinct_redacted_audit",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_insufficient_dictionary_budget_retains_original_error",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_unavailable_dictionary_input_retains_original_error",
+        "VulnologyTests.Proofs.PasswordRepresentationExamples.password_representation_adapted_dictionary_error_retains_exact_reason_and_prior_audit"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["CWE.PasswordColumn.Write.ofPrepend", "CWE.PasswordColumn.recovery_iff"],
+      "theorems": []
+    },
+    {
+      "source": "description",
+      "models": ["CWE.recoveredStoredPassword_with_same_unauthorized_observation_implies_insufficientCredentials"],
+      "theorems": [
+        "VulnologyTests.Proofs.PasswordDisclosureExamples.case_257_recovery_unauthorized_parent",
+        "VulnologyTests.Proofs.PasswordDisclosureExamples.case_257_administrator_only_boundary"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

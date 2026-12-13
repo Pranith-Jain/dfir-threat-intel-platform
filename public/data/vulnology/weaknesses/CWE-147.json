@@ -1,0 +1,55 @@
+{
+  "id": "CWE-147",
+  "name": "Improper Neutralization of Input Terminators",
+  "abstraction": "Variant",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 2,
+  "theoremCount": 24,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.InputTerminatorNeutralization",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-147",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-147.lean",
+  "definition": "CWE.InputTerminatorNeutralization",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "SyntaxBoundaries.source",
+        "SyntaxBoundaries.tokens",
+        "SyntaxBoundaries.parse",
+        "SyntaxBoundaries.originates",
+        "BoundaryUse.Valid",
+        "SyntaxBoundaries.Failure",
+        "SyntaxBoundaries.requiresNeutralization"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.SyntaxBoundaries.boundary_terminator",
+        "VulnologyTests.Rejections.SyntaxBoundaries#boundary_terminator_quoted_overclaim",
+        "VulnologyTests.Proofs.SyntaxBoundaries.boundary_terminator_lifts",
+        "VulnologyTests.Proofs.SyntaxBoundaries.boundary_quoted_all",
+        "VulnologyTests.Proofs.SyntaxBoundaries.boundary_missing_origin",
+        "VulnologyTests.Rejections.SyntaxBoundaries#boundary_missing_origin_overclaim",
+        "VulnologyTests.Proofs.SyntaxBoundaries.boundary_wrong_result",
+        "VulnologyTests.Rejections.SyntaxBoundaries#boundary_wrong_result_overclaim",
+        "VulnologyTests.Proofs.SyntaxBoundaries.boundary_permitted_safe",
+        "VulnologyTests.Rejections.SyntaxBoundaries#boundary_permitted_failure_overclaim",
+        "VulnologyTests.Proofs.SyntaxBoundaries.boundary_zero_length",
+        "VulnologyTests.Rejections.SyntaxBoundaries#boundary_zero_length_overclaim"
+      ]
+    },
+    {
+      "source": "technical_nuance",
+      "models": ["BoundaryRole.terminator", "SyntaxBoundaries.parse", "SyntaxBoundaries.Failure"],
+      "theorems": [
+        "VulnologyTests.Proofs.SyntaxBoundaries.boundary_terminator",
+        "VulnologyTests.Proofs.SyntaxBoundaries.boundary_termination_discards_suffix",
+        "VulnologyTests.Proofs.SyntaxBoundaries.boundary_post_terminator_not_parameter",
+        "VulnologyTests.Rejections.SyntaxBoundaries#boundary_post_terminator_parameter_overclaim"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

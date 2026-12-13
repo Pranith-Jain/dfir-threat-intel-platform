@@ -1,0 +1,64 @@
+{
+  "id": "CWE-210",
+  "name": "Self-generated Error Message Containing Sensitive Information",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 15,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.SelfGeneratedSensitiveError",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-210",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-210.lean",
+  "definition": "CWE.SelfGeneratedSensitiveError",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "ErrorMessageProvenance",
+        "SelfGeneratedSensitiveError",
+        "ErrorMessageProvenanceRuntime.provenanceModel",
+        "ErrorMessageProvenanceRuntime.productFactory",
+        "ErrorMessageProvenanceRuntime.generatedBy"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.ErrorMessageProvenanceExamples.error_message_provenance_actual_missing_file_check_creates_210",
+        "VulnologyTests.Proofs.ErrorMessageProvenanceExamples.error_message_provenance_external_raw_and_local_wrapper_have_separate_provenance",
+        "VulnologyTests.Proofs.ErrorMessageProvenanceExamples.error_message_provenance_claimed_origin_does_not_change_actual_factory_provenance",
+        "VulnologyTests.Proofs.ErrorMessageProvenanceExamples.error_message_provenance_host_policy_is_independent_of_source_cached_sensitivity",
+        "VulnologyTests.Proofs.ErrorMessageProvenanceExamples.error_message_provenance_formatter_uses_actual_value_sensitivity",
+        "VulnologyTests.Proofs.ErrorMessageProvenanceExamples.error_message_provenance_both_actual_provenance_branches_refine_sensitive_error_parent"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "SelfGeneratedSensitiveError",
+        "ErrorMessageProvenanceRuntime.contentModel",
+        "ErrorMessageProvenanceRuntime.exposureModel",
+        "ErrorMessageProvenanceRuntime.write",
+        "ErrorMessageProvenanceRuntime.observe"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.ErrorMessageProvenanceExamples.error_message_provenance_self_generation_is_sensitive_without_any_read",
+        "VulnologyTests.Proofs.ErrorMessageProvenanceExamples.error_message_provenance_actual_output_read_exposes_same_sensitive_information",
+        "VulnologyTests.Proofs.ErrorMessageProvenanceExamples.error_message_provenance_hiding_after_generation_does_not_erase_210",
+        "VulnologyTests.Proofs.ErrorMessageProvenanceExamples.error_message_provenance_partial_delivery_keeps_generated_secret_and_actual_public_prefix",
+        "VulnologyTests.Proofs.ErrorMessageProvenanceExamples.error_message_provenance_unknown_writer_keeps_generated_artifact_and_unwritten_cells",
+        "VulnologyTests.Rejections.ErrorMessageProvenanceExamples#error_message_provenance_read_required_overclaim",
+        "VulnologyTests.Rejections.ErrorMessageProvenanceExamples#error_message_provenance_hidden_generation_erasure_overclaim"
+      ]
+    },
+    {
+      "source": "mapping_notes",
+      "models": ["SelfGeneratedSensitiveError"],
+      "theorems": [
+        "VulnologyTests.Proofs.ErrorMessageProvenanceExamples.error_message_provenance_successful_real_operations_do_not_generate_diagnostics",
+        "VulnologyTests.Proofs.ErrorMessageProvenanceExamples.error_message_provenance_catch_before_external_renderer_does_not_create_external_error"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

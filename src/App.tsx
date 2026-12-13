@@ -96,6 +96,8 @@ const ResearchProjects = lazy(() => import('./pages/threatintel/ResearchProjects
 const ThreatFeedCatalog = lazy(() => import('./pages/threatintel/ThreatFeedCatalog'));
 const ThreatFeedReader = lazy(() => import('./pages/threatintel/ThreatFeedReader'));
 const ReconSources = lazy(() => import('./pages/threatintel/ReconSources'));
+const RansomScope = lazy(() => import('./pages/threatintel/RansomScope'));
+const BreachHouse = lazy(() => import('./pages/threatintel/BreachHouse'));
 const StixHub = lazy(() => import('./pages/threatintel/StixHub'));
 const RansomwareHub = lazy(() => import('./pages/threatintel/RansomwareHub'));
 const ExposureCheck = lazy(() => import('./pages/threatintel/Exposure'));
@@ -549,6 +551,8 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/threat-feed-catalog', Component: ThreatFeedCatalog },
   { path: '/threatintel/threatfeed-reader', Component: ThreatFeedReader },
   { path: '/threatintel/recon-sources', Component: ReconSources },
+  { path: '/threatintel/ransomscope', Component: RansomScope },
+  { path: '/threatintel/breachhouse', Component: BreachHouse },
   { path: '/dfir/detection-chokepoints', Component: DetectionChokepointsHub },
   { path: '/dfir/subdomain-takeover', Component: SubdomainTakeover },
   { path: '/dfir/grc', Component: Grc },

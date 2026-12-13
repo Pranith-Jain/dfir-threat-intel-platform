@@ -1,0 +1,60 @@
+{
+  "id": "CWE-93",
+  "name": "Improper Neutralization of CRLF Sequences",
+  "abstraction": "Base",
+  "status": "Draft",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 3,
+  "theoremCount": 13,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.ImproperCRLFNeutralization",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-93",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-93.lean",
+  "definition": "CWE.ImproperCRLFNeutralization",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "CRLFNeutralization",
+        "CRLFNeutralization.HasCRLF",
+        "CRLFNeutralization.crlfUses",
+        "SpecialElementUse.ResidualAt",
+        "SyntaxBoundaries.requiresNeutralization",
+        "SyntaxBoundaries.originates"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_crlf_unneutralized",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_lf_only_crlf_policy",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_crlf_not_special_here",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_literal_lf_not_control",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_first_only_neutralization",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_correct_neutralization",
+        "VulnologyTests.Rejections.LineHeaderLogExamples#line_output_lf_is_not_crlf_overclaim",
+        "VulnologyTests.Rejections.LineHeaderLogExamples#line_output_literal_lf_borrows_control_overclaim"
+      ]
+    },
+    {
+      "source": "description",
+      "models": [
+        "SpecialElementUse.Failure",
+        "residual_with_parser_change_implies_syntax_failure",
+        "residual_with_structure_change_implies_output_encoding"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_parser_not_required",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_stronger_parser_evidence",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_legal_ordinary_input",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_template_has_no_input_origin",
+        "VulnologyTests.Proofs.LineHeaderLogExamples.line_output_cannot_borrow_source_or_event"
+      ]
+    },
+    {
+      "source": "description",
+      "models": ["CWE.ImproperCRLFNeutralization"],
+      "theorems": []
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}

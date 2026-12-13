@@ -1,0 +1,65 @@
+{
+  "id": "CWE-1476",
+  "name": "Improper Request Propagation before Data Reception in Write Transactions in a Bus Architecture",
+  "abstraction": "Base",
+  "status": "Incomplete",
+  "structure": "Simple",
+  "isCwe": true,
+  "formalized": true,
+  "clauseCount": 2,
+  "theoremCount": 54,
+  "boundaryCount": 0,
+  "module": "Vulnology.CWE.UnboundedSpeculativeWriteRequest",
+  "url": "https://cyber.chainreactors.cn/#/vuln/CWE-1476",
+  "sourceUrl": "https://github.com/chainreactors/vulnology/raw/refs/heads/main/Vulnology/CWE/CWE-1476.lean",
+  "definition": "CWE.UnboundedSpeculativeWriteRequest",
+  "clauses": [
+    {
+      "source": "description",
+      "models": [
+        "SpeculativeWriteRequest",
+        "BusTransactionsInterpretation.requestModel",
+        "BusManagerRuntime.forecast",
+        "BusTransactionsInterpretation.propagation_executes_forecast",
+        "BusTransactionsInterpretation.request_defect_iff"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_checked_really_transfers_commits_and_releases",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_checked_transfer_and_request_are_safe",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_data_before_check_is_1264_but_not_1476",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_stalled_request_is_1476_but_not_1264",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_both_defects_can_coexist",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_bounded_gate_stops_unassured_request",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_denied_check_does_not_erase_transfer_or_cache",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_checked_rejection_still_drains_bus",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_report_does_not_fix_either_defect",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_failure_after_transfer_keeps_effects_and_audit",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_denied_all_is_not_legal_availability",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_stalled_owner_blocks_another_manager"
+      ]
+    },
+    {
+      "source": "technical_nuance",
+      "models": [
+        "BusTransactionsInput.Known.speculativeScope",
+        "BusTransactionsRuntime.receipt",
+        "BusTransactionsRuntime.propagate"
+      ],
+      "theorems": [
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_checked_really_transfers_commits_and_releases",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_checked_transfer_and_request_are_safe",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_data_before_check_is_1264_but_not_1476",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_stalled_request_is_1476_but_not_1264",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_both_defects_can_coexist",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_bounded_gate_stops_unassured_request",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_denied_check_does_not_erase_transfer_or_cache",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_checked_rejection_still_drains_bus",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_report_does_not_fix_either_defect",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_failure_after_transfer_keeps_effects_and_audit",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_denied_all_is_not_legal_availability",
+        "VulnologyTests.Proofs.BusTransactionsExamples.bus_transactions_stalled_owner_blocks_another_manager"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-13T08:21:01.453Z"
+}
