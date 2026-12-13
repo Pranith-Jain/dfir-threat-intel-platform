@@ -48,7 +48,7 @@ export async function createSessionHandler(c: Context<{ Bindings: Env }>): Promi
   const required = c.env.ADMIN_TOKEN;
   if (!required) return forbidden(c, 'admin endpoint disabled');
 
-  const body = await safeNullLog('parse-body-admin-session', c.req.json());
+  const body = await safeNullLog('parse-body-admin-session', c.req.json<Record<string, unknown>>());
   const token = body?.token;
   if (typeof token !== 'string' || !token) {
     return badRequest(c, 'token field required');

@@ -130,7 +130,7 @@ export const estateRoutes = app
   .put('/config', async (c) => {
     const db = c.env.BRIEFINGS_DB;
     if (!db) return serviceUnavailable(c, 'DB unavailable');
-    const body = await c.req.json();
+    const body = await c.req.json<Record<string, unknown>>();
     const sector = String(body.sector ?? '');
     const subSector = String(body.sub_sector ?? '');
     const region = String(body.region ?? '');
@@ -191,7 +191,7 @@ export const estateRoutes = app
   .post('/assets', async (c) => {
     const db = c.env.BRIEFINGS_DB;
     if (!db) return serviceUnavailable(c, 'DB unavailable');
-    const body = await c.req.json();
+    const body = await c.req.json<Record<string, unknown>>();
     const id = crypto.randomUUID();
     const assetType = String(body.asset_type ?? 'other');
     const value = String(body.value ?? '');
@@ -266,7 +266,7 @@ export const estateRoutes = app
   .post('/alerts', async (c) => {
     const db = c.env.BRIEFINGS_DB;
     if (!db) return serviceUnavailable(c, 'DB unavailable');
-    const body = await c.req.json();
+    const body = await c.req.json<Record<string, unknown>>();
     const id = crypto.randomUUID();
     await db
       .prepare(

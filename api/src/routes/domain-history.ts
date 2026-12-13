@@ -255,8 +255,8 @@ export async function domainRegistrantSearchHandler(c: Context<{ Bindings: Env }
  * Useful for pre-populating history or forcing a refresh.
  */
 export async function domainSnapshotHandler(c: Context<{ Bindings: Env }>): Promise<Response> {
-  const body = await safeNullLog('parse-body-domain-history', c.req.json());
-  const domain = body?.domain;
+  const body = await safeNullLog('parse-body-domain-history', c.req.json<Record<string, unknown>>());
+  const domain = typeof body?.domain === 'string' ? body.domain : undefined;
   if (!domain) return badRequest(c, 'domain field is required');
 
   const db = c.env.BRIEFINGS_DB;
