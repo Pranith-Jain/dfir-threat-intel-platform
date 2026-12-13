@@ -56,11 +56,15 @@ export function cspHeader(nonce?: string, origin?: string): string {
     // (onload/onerror) are not needed — the font <link> uses media="all" and
     // no other inline handlers exist. This is critical: 'unsafe-inline' alongside
     // a nonce causes the nonce to be IGNORED per the CSP spec.
-    `script-src ${s} 'nonce-${nonce}' 'wasm-unsafe-eval' https://static.cloudflareinsights.com`,
+    // challenges.cloudflare.com: Turnstile widget (api.js + challenge iframe).
+    // Without script-src/frame-src allowances the widget script is CSP-blocked
+    // and every gated write fails with "turnstile script failed to load".
+    `script-src ${s} 'nonce-${nonce}' 'wasm-unsafe-eval' https://static.cloudflareinsights.com https://challenges.cloudflare.com`,
     `style-src ${s} 'unsafe-inline'`,
     `img-src ${s} data: https:`,
-    `connect-src ${s} https://api.cloudflare.com https://cloudflare-dns.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://unpkg.com https://mr-akuma.github.io https://nominatim.openstreetmap.org https://goxdr.fyi https://mr-r3b00t.github.io ${ws}`,
+    `connect-src ${s} https://api.cloudflare.com https://cloudflare-dns.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://challenges.cloudflare.com https://unpkg.com https://mr-akuma.github.io https://nominatim.openstreetmap.org https://goxdr.fyi https://mr-r3b00t.github.io ${ws}`,
     `font-src ${s} data:`,
+    `frame-src https://challenges.cloudflare.com`,
     "frame-ancestors 'none'",
     `base-uri ${s}`,
     `form-action ${s}`,

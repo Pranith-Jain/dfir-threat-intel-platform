@@ -25,3 +25,27 @@ describe('agent host WebSocket CSP', () => {
     expect(csp).not.toContain('wss://undefined');
   });
 });
+
+/**
+ * The Turnstile bot gate loads its widget from challenges.cloudflare.com on
+ * gated writes (see src/lib/turnstile.ts). The HTML CSP must allow the script,
+ * its iframe, and its connections — without these the widget is CSP-blocked
+ * and every gated write fails with "turnstile script failed to load".
+ */
+describe('Turnstile CSP allowances', () => {
+  it('allows the Turnstile script, frame, and connections on HTML responses', () => {
+    const csp = cspHeader('test-nonce');
+    const scriptSrc = csp.match(/script-src ([^;]+)/)?.[1] ?? '';
+    const connectSrc = csp.match(/connect-src ([^;]+)/)?.[1] ?? '';
+    expect(scriptSrc).toContain('https://challenges.cloudflare.com');
+    expect(connectSrc).toContain('https://challenges.cloudflare.com');
+    expect(csp).toContain('frame-src https://challenges.cloudflare.com');
+  });
+
+  it('keeps API responses free of widget allowances (frame-src none)', () => {
+    const csp = cspHeader();
+    expect(csp).toContain("frame-src 'none'");
+    const scriptSrc = csp.match(/script-src ([^;]+)/)?.[1] ?? '';
+    expect(scriptSrc).not.toContain('challenges.cloudflare.com');
+  });
+});
