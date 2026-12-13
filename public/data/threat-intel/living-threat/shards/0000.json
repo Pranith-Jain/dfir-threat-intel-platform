@@ -1,6 +1,255 @@
 [
   {
     "Adversary": {
+      "Aliases": ["StormBamboo", "StormCloud", "Bronze Highland", "Daggerfly", "Evasive Panda"],
+      "Associated_Groups": ["Earth Longzhi", "APT41"],
+      "Description": "StormBamboo is a China-nexus threat actor conducting cyber espionage campaigns.",
+      "Known_Campaigns": ["Nepal-Tibet Floods Phishing Campaign"],
+      "Motivation": "Cyber espionage",
+      "Sophistication": "High",
+      "Strategic_Objectives": "Targeting Tibetan organizations and international entities for espionage.",
+      "TTPs_Employed": ["Spear-phishing", "Malware delivery", "Compromised infrastructure"]
+    },
+    "Analyses": [
+      {
+        "Description": "StormBamboo likely conducted reconnaissance to identify targets within Tibetan organizations.",
+        "Detection": "Monitor for unusual scanning activity targeting organizational assets.",
+        "Remediation": "Implement network segmentation to limit exposure.",
+        "Stage": "Reconnaissance",
+        "Tactics": [
+          {
+            "tactic_description": "Gathering information to identify targets.",
+            "tactic_id": "TA0043",
+            "tactic_name": "Reconnaissance"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Actively scanning for information about targets.",
+            "technique_id": "T1595",
+            "technique_name": "Active Scanning"
+          }
+        ],
+        "Techniques": ["T1595"]
+      },
+      {
+        "Description": "Creation of phishing emails with malicious attachments and links.",
+        "Detection": "Analyze email attachments for known malware signatures.",
+        "Remediation": "Educate users on recognizing phishing emails.",
+        "Stage": "Weaponization",
+        "Tactics": [
+          {
+            "tactic_description": "Developing resources to support operations.",
+            "tactic_id": "TA0042",
+            "tactic_name": "Resource Development"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Developing malware for use in operations.",
+            "technique_id": "T1587.001",
+            "technique_name": "Develop Capabilities: Malware"
+          }
+        ],
+        "Techniques": ["T1587.001"]
+      },
+      {
+        "Description": "Phishing emails sent to targets with links to malicious files.",
+        "Detection": "Monitor email traffic for suspicious attachments and links.",
+        "Remediation": "Implement email filtering solutions.",
+        "Stage": "Delivery",
+        "Tactics": [
+          {
+            "tactic_description": "Gaining access to a network.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Sending emails with malicious attachments.",
+            "technique_id": "T1566.001",
+            "technique_name": "Phishing: Spearphishing Attachment"
+          }
+        ],
+        "Techniques": ["T1566.001"]
+      },
+      {
+        "Description": "Exploitation of email accounts and websites to deliver malware.",
+        "Detection": "Monitor for execution of unauthorized code on systems.",
+        "Remediation": "Patch known vulnerabilities in software.",
+        "Stage": "Exploitation",
+        "Tactics": [
+          { "tactic_description": "Executing malicious code.", "tactic_id": "TA0002", "tactic_name": "Execution" }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Exploiting vulnerabilities to execute code.",
+            "technique_id": "T1203",
+            "technique_name": "Exploitation for Client Execution"
+          }
+        ],
+        "Techniques": ["T1203"]
+      },
+      {
+        "Description": "Installation of the Sliver implant on compromised hosts.",
+        "Detection": "Monitor registry changes for unauthorized entries.",
+        "Remediation": "Restrict permissions to modify registry keys.",
+        "Stage": "Installation",
+        "Tactics": [
+          {
+            "tactic_description": "Maintaining access to systems.",
+            "tactic_id": "TA0003",
+            "tactic_name": "Persistence"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using registry keys for persistence.",
+            "technique_id": "T1547.001",
+            "technique_name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder"
+          }
+        ],
+        "Techniques": ["T1547.001"]
+      },
+      {
+        "Description": "Use of compromised domains for C2 communication.",
+        "Detection": "Monitor network traffic for unusual outbound connections.",
+        "Remediation": "Block known malicious domains at the network perimeter.",
+        "Stage": "Command and Control",
+        "Tactics": [
+          {
+            "tactic_description": "Communicating with compromised systems.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using web protocols for C2.",
+            "technique_id": "T1071.001",
+            "technique_name": "Application Layer Protocol: Web Protocols"
+          }
+        ],
+        "Techniques": ["T1071.001"]
+      },
+      {
+        "Description": "Collection and exfiltration of sensitive information.",
+        "Detection": "Monitor for unauthorized data access and transfers.",
+        "Remediation": "Implement data loss prevention solutions.",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "Gathering information from systems.",
+            "tactic_id": "TA0009",
+            "tactic_name": "Collection"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Capturing screenshots of user activity.",
+            "technique_id": "T1113",
+            "technique_name": "Screen Capture"
+          }
+        ],
+        "Techniques": ["T1113"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [
+      "Use of compromised infrastructure",
+      "Phishing emails with malicious attachments"
+    ],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": ["Use of TAR.GZ archives to bypass security warnings"],
+      "Description": "StormBamboo employs sophisticated phishing tactics and malware delivery mechanisms.",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": ["Sliver implant"],
+      "Persistence_Mechanisms": [],
+      "Tools": ["HEADACHE", "Sliver"],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": ["Unusual outbound connections", "Unauthorized data access"],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [
+      "Monitor for unusual email attachments",
+      "Analyze network traffic for C2 patterns"
+    ],
+    "Extracted_Entities": {
+      "Assets": ["Email accounts", "Websites"],
+      "Breach_Types": ["Phishing"],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Volexity"],
+      "Countries": ["China", "Nepal", "India", "Taiwan"],
+      "Domains": ["hr.aiimsraipur.edu.in", "blog.tibetanmonasteries.com"],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["StormBamboo", "Sliver", "HEADACHE", "Roxwrapper"],
+      "Malware_Families": ["Sliver", "HEADACHE"],
+      "Malware_Filenames": ["Information%20on%20the%20deceased.tar.gz"],
+      "Patches": [],
+      "Phishing_Infrastructure": ["Compromised email accounts", "Compromised websites"],
+      "Sectors": ["Non-Governmental Organizations"],
+      "Software": ["Microsoft Word", "Lantern VPN", "GravityZone"],
+      "Technologies": [],
+      "Threat_Infrastructure": ["Compromised email accounts", "Compromised websites"],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": ["blog.tibetanmonasteries.com"],
+      "Communication_Protocols": [],
+      "Description": "Compromised email accounts and legitimate websites used for phishing.",
+      "Domains": ["hr.aiimsraipur.edu.in", "blog.tibetanmonasteries.com"],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": ["Conduct security awareness training", "Implement network segmentation"],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": ["hr.aiimsraipur.edu.in", "blog.tibetanmonasteries.com"],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["Spear-phishing", "Malware delivery"],
+      "Tools": ["HEADACHE", "Sliver"]
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": ["Network traffic analysis tools", "Email filtering solutions"],
+    "Severity": "High",
+    "Threat_Actors": ["StormBamboo", "StormCloud", "Bronze Highland", "Daggerfly", "Evasive Panda"],
+    "Timestamp": "2026-12-12T18:30:00Z",
+    "Title": "StormBamboo Phishing Campaign Targeting Tibetan Organizations",
+    "Tools": ["HEADACHE", "Sliver", "Microsoft Word", "Lantern VPN", "GravityZone"],
+    "Victim": {
+      "Access_Vectors": ["Phishing emails"],
+      "Data_Types_At_Risk": ["Personal data", "Organizational data"],
+      "Description": "Tibetan organizations and international entities targeted in phishing campaigns.",
+      "Geography": "Asia",
+      "Impact_Severity": "High",
+      "Industry": "Non-Governmental Organizations",
+      "Security_Posture": "Targeted",
+      "Targeted_Assets": ["Email accounts", "Sensitive information"]
+    },
+    "diamond_model_summary": "StormBamboo, a China-nexus threat actor, conducted a sophisticated phishing campaign targeting Tibetan organizations. The campaign leveraged compromised email accounts and websites to deliver the Sliver implant via phishing emails. The use of HEADACHE and Sliver indicates a high level of capability and coordination, with infrastructure involving compromised domains for C2 communication. Victims were primarily non-governmental organizations in Asia, highlighting the adversary's strategic objective of cyber espionage.",
+    "doc_summary": "A China-nexus threat actor, StormBamboo, has been observed conducting spear-phishing campaigns targeting Tibetan organizations using lures related to the August 2026 Nepal-Tibet floods. The campaigns aim to deliver the Sliver implant via emails sent from compromised accounts, including those of the Bagmati Provincial Government in Nepal. The emails contain links to malicious files hosted on compromised Indian websites. The attack involves a TAR.GZ archive containing a ZIP file that launches a DLL-based dropper called HEADACHE, which downloads the Sliver implant from a compromised domain. The use of HEADACHE has been linked to Earth Longzhi, a sub-cluster of APT41. The campaigns have targeted over 200 entities, primarily in Asia, and have used various tactics, including compromised infrastructure and phishing emails with malicious attachments.",
+    "enrichment": null,
+    "id": "69e168621df9b11b8fb1f7cf595951690b1f2ecf862332d9ac12cbfb02b60f4f",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The attack began with reconnaissance to identify targets, followed by weaponization involving the creation of phishing emails with malicious attachments. Delivery was achieved through spear-phishing emails sent from compromised accounts. Exploitation involved the execution of malicious code via email attachments. Installation of the Sliver implant was facilitated by the HEADACHE dropper. Command and control were maintained through compromised domains, allowing for actions on objectives such as data collection and exfiltration. The campaign demonstrated a high level of sophistication and coordination.",
+    "operational_tags": ["High Priority", "C2"],
+    "priority_score": 100,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes domain names such as hr.aiimsraipur.edu.in and blog.tibetanmonasteries.com, which are critical for the adversary's operations. The use of tools like HEADACHE and Sliver, along with TTPs such as spear-phishing and malware delivery, indicates a high level of sophistication. The adversary's reliance on compromised infrastructure and phishing tactics presents opportunities for detection and disruption. Monitoring for these indicators can significantly impact the adversary's ability to conduct successful operations.",
+    "relevance_score": 94,
+    "sequence": 23140,
+    "source": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
+    "slug": "StormBamboo_Phishing_Campaign_Targeting_Tibetan_Organizations-023140",
+    "shard": 0
+  },
+  {
+    "Adversary": {
       "Aliases": [],
       "Associated_Groups": [],
       "Description": "No significant information detected",
@@ -102593,241 +102842,6 @@
     "sequence": 22641,
     "source": "https://thehackernews.com/2026/11/hackers-steal-about-27-million-from.html",
     "slug": "Polymarket_Prediction_Market_Cyber_Attack-022641",
-    "shard": 0
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "Unknown threat actor targeting government organizations in Asia using a sophisticated infection chain.",
-      "Known_Campaigns": [],
-      "Motivation": "Potential espionage or data theft targeting government entities.",
-      "Sophistication": "High",
-      "Strategic_Objectives": "Compromise government systems to gain unauthorized access to sensitive information.",
-      "TTPs_Employed": ["Supply chain attack", "AppDomainManager injection"]
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Development of a .NET assembly-loading framework for malicious payload delivery.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is developing resources they can use to support operations.",
-            "tactic_id": "TA0042",
-            "tactic_name": "Resource Development"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may develop capabilities that can be used during targeting.",
-            "technique_id": "T1587.001",
-            "technique_name": "Develop Capabilities"
-          }
-        ],
-        "Techniques": ["T1587.001"]
-      },
-      {
-        "Description": "Delivery of malicious CAB archive via supply chain compromise.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to get into your network.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may manipulate products or product delivery mechanisms prior to receipt by a final consumer for the purpose of data or system compromise.",
-            "technique_id": "T1195.002",
-            "technique_name": "Supply Chain Compromise"
-          }
-        ],
-        "Techniques": ["T1195.002"]
-      },
-      {
-        "Description": "Exploitation of .NET Framework's AppDomainManager for code execution.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to run malicious code.",
-            "tactic_id": "TA0002",
-            "tactic_name": "Execution"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may execute their own malicious payloads by hijacking the AppDomainManager.",
-            "technique_id": "T1546.015",
-            "technique_name": "Event Triggered Execution: AppDomainManager"
-          }
-        ],
-        "Techniques": ["T1546.015"]
-      },
-      {
-        "Description": "Installation of malicious payloads using AppDomainManager injection.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to maintain their foothold.",
-            "tactic_id": "TA0003",
-            "tactic_name": "Persistence"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may execute their own malicious payloads by hijacking the AppDomainManager.",
-            "technique_id": "T1546.015",
-            "technique_name": "Event Triggered Execution: AppDomainManager"
-          }
-        ],
-        "Techniques": ["T1546.015"]
-      },
-      {
-        "Description": "Establishment of C2 communication with periodic checks for instructions.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to communicate with compromised systems to control them.",
-            "tactic_id": "TA0011",
-            "tactic_name": "Command and Control"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may communicate using application layer protocols to avoid detection/network filtering by blending in with existing traffic.",
-            "technique_id": "T1071.001",
-            "technique_name": "Application Layer Protocol: Web Protocols"
-          }
-        ],
-        "Techniques": ["T1071.001"]
-      },
-      {
-        "Description": "Potential data exfiltration or espionage activities targeting government data.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to gather data of interest to their goal.",
-            "tactic_id": "TA0009",
-            "tactic_name": "Collection"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may exfiltrate data, such as sensitive documents, through automated processes.",
-            "technique_id": "T1020",
-            "technique_name": "Automated Exfiltration"
-          }
-        ],
-        "Techniques": ["T1020"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": ["AppDomainManager injection"],
-      "Description": "Deployment of a sophisticated infection chain using a .NET assembly-loading framework.",
-      "Exploits": [],
-      "Lateral_Movement_Tools": [],
-      "Malware": ["NetamLoader"],
-      "Persistence_Mechanisms": [],
-      "Tools": ["NetamLoader"],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["Custom Windows 10 build"],
-      "Breach_Types": ["Supply chain compromise"],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Kaspersky", "Microsoft"],
-      "Countries": ["China"],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["NetamLoader", "AppDomainManager injection", "supply chain attack"],
-      "Malware_Families": ["NetamLoader"],
-      "Malware_Filenames": ["Resources.resx"],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["Government"],
-      "Software": ["Windows 10", ".NET Framework"],
-      "Technologies": [".NET Framework"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "Use of compromised third-party vendor infrastructure to deliver malicious payloads.",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["AppDomainManager injection"],
-      "Tools": ["NetamLoader"]
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "High",
-    "Threat_Actors": [],
-    "Timestamp": "2026-10-31T18:30:00Z",
-    "Title": "Sophisticated Infection Chain Targets Asian Government Organizations",
-    "Tools": ["NetamLoader", "Windows 10", ".NET Framework"],
-    "Victim": {
-      "Access_Vectors": ["Supply chain compromise"],
-      "Data_Types_At_Risk": ["Sensitive government information"],
-      "Description": "Government organizations in Asia, likely China, using a custom Windows 10 build.",
-      "Geography": "China",
-      "Impact_Severity": "High",
-      "Industry": "Government",
-      "Security_Posture": "Targeted",
-      "Targeted_Assets": ["Custom Windows 10 build"]
-    },
-    "diamond_model_summary": "The incident involves a sophisticated infection chain targeting government organizations in Asia, likely China, using a custom Windows 10 build. The adversary employed a previously undocumented .NET assembly-loading framework called NetamLoader, suspected to be delivered via a supply chain attack. The attack leverages AppDomainManager injection for code execution, indicating a high level of sophistication. The infrastructure used includes compromised third-party vendor systems, and the victim is a government entity with sensitive data at risk.",
-    "doc_summary": "Cybersecurity researchers have disclosed a sophisticated infection chain targeting government organizations in Asia, involving a custom Windows 10 build and a previously undocumented .NET assembly-loading framework called NetamLoader. The attack, detailed by Kaspersky, is suspected to involve a supply chain attack, compromising a trusted third-party vendor. The CAB archive containing the malicious .config file was placed in a Windows update directory, with legitimate components of Patch My PC. The infection chain uses AppDomainManager injection to load arbitrary .NET assemblies, targeting application-domain initialization for code execution. Telemetry data identified a single victim in Asia, likely China, as Microsoft offers a bespoke Windows 10 version for the Chinese government. The attack's delivery vehicle remains unknown, and no known threat actor has been attributed.",
-    "enrichment": null,
-    "id": "4432f1dbea0caa5b7f06abe6b418d0f65477d6b9f093ef9d580abf58fec337eb",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The attack follows a structured kill chain, starting with the weaponization of a .NET assembly-loading framework, followed by delivery through a supply chain compromise. Exploitation occurs via AppDomainManager injection, leading to installation and persistence of malicious payloads. Command and control is established through periodic checks for instructions, and the final stage involves potential data exfiltration or espionage activities targeting sensitive government data.",
-    "operational_tags": ["High Priority", "Supply Chain", "C2"],
-    "priority_score": 93,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes the use of a specific malware family, NetamLoader, and a unique technique, AppDomainManager injection, which are challenging for defenders to detect and mitigate. The lack of specific IP addresses or domain names makes traditional detection methods less effective, emphasizing the need for behavioral analysis and advanced threat hunting techniques to identify and respond to such sophisticated threats.",
-    "relevance_score": 57,
-    "sequence": 22640,
-    "source": "https://thehackernews.com/2026/11/netamloader-malware-targets-government.html",
-    "slug": "Sophisticated_Infection_Chain_Targets_Asian_Government_Organizations-022640",
     "shard": 0
   }
 ]

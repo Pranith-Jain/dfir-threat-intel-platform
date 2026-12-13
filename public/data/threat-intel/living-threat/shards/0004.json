@@ -39,6 +39,204 @@
         "Techniques": []
       },
       {
+        "Description": "Exploitation of the Januscape vulnerability to escape from guest to host.",
+        "Detection": "Monitor for unusual activity in KVM/x86 environments. • Check for signs of use-after-free exploitation.",
+        "Remediation": "Apply patch commit 81ccda30b4e8 to the host kernel. • Restrict access to /dev/kvm on vulnerable systems.",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "Gaining access to the host system through a vulnerability in the guest VM.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Exploiting a vulnerability to execute code on the host.",
+            "technique_id": "T1203",
+            "technique_name": "Exploitation for Client Execution"
+          }
+        ],
+        "Techniques": ["T1203"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Execution of arbitrary code on the host system, potentially taking over all guest VMs.",
+        "Detection": "Monitor for root-level access attempts from guest VMs. • Detect unusual kernel panic events.",
+        "Remediation": "Implement strict access controls for guest VMs. • Regularly update and patch systems to prevent exploitation.",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "Affecting the availability and integrity of the host and guest systems.",
+            "tactic_id": "TA0005",
+            "tactic_name": "Impact"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Causing a host kernel panic to disrupt services.",
+            "technique_id": "T1499",
+            "technique_name": "Endpoint Denial of Service"
+          },
+          {
+            "technique_description": "Using root access to execute commands on the host.",
+            "technique_id": "T1078",
+            "technique_name": "Valid Accounts"
+          }
+        ],
+        "Techniques": ["T1499", "T1078"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": ["CVE-2026-53359"],
+    "Capability": {
+      "Defensive_Evasion_Tactics": [],
+      "Description": "Exploitation of a 16-year-old Linux kernel vulnerability for guest-to-host escape.",
+      "Exploits": ["CVE-2026-53359"],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": [],
+      "Tools": [],
+      "Zero_Days": ["Januscape"]
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [
+      "Monitor for unusual activity in KVM/x86 environments.",
+      "Check for signs of use-after-free exploitation."
+    ],
+    "Extracted_Entities": {
+      "Assets": ["Virtual Machines", "Host Systems"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Google Cloud", "Amazon Web Services"],
+      "Countries": [],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["Januscape", "guest-to-host escape", "use-after-free"],
+      "Malware_Families": [],
+      "Malware_Filenames": [],
+      "Patches": ["81ccda30b4e8"],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Cloud Computing"],
+      "Software": ["Linux Kernel", "KVM/x86"],
+      "Technologies": ["Intel", "AMD"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": ["CVE-2026-53359"]
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": [],
+      "Description": "Public cloud environments such as Google Cloud and Amazon Web Services are at risk.",
+      "Domains": [],
+      "Hosting_Providers": ["Google Cloud", "Amazon Web Services"],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [
+      "Apply patch commit 81ccda30b4e8 to the host kernel.",
+      "Restrict access to /dev/kvm on vulnerable systems."
+    ],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["Exploitation of CVE-2026-53359"],
+      "Tools": []
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "Critical",
+    "Threat_Actors": [],
+    "Timestamp": "2026-07-07T08:06:00Z",
+    "Title": "Januscape: 16-Year-Old Linux Kernel Vulnerability Exploited for Guest-to-Host Escape",
+    "Tools": ["Linux Kernel", "KVM/x86"],
+    "Victim": {
+      "Access_Vectors": ["Virtual Machine"],
+      "Data_Types_At_Risk": [],
+      "Description": "Multi-tenant public cloud environments are the primary targets.",
+      "Geography": "",
+      "Impact_Severity": "Critical",
+      "Industry": "Cloud Computing",
+      "Security_Posture": "Vulnerable",
+      "Targeted_Assets": ["Virtual Machines", "Host Systems"]
+    },
+    "diamond_model_summary": "The Januscape vulnerability represents a critical threat to cloud computing environments, particularly those using KVM/x86 for virtualization. The adversary's capability to exploit a 16-year-old vulnerability for guest-to-host escape highlights the need for robust patch management and security controls. The infrastructure at risk includes major public cloud providers, emphasizing the importance of securing multi-tenant environments. Victims are primarily cloud service providers and their customers, who may experience significant impact due to potential host takeovers and service disruptions.",
+    "doc_summary": "A critical Linux kernel vulnerability, known as Januscape, has been identified, allowing attackers to escape virtual machines and execute arbitrary code on the host. Discovered by security researcher Hyunwoo Kim, this use-after-free flaw in the shadow MMU emulation of KVM/x86 affects both Intel and AMD architectures. The vulnerability, tracked as CVE-2026-53359, poses a significant risk to multi-tenant public cloud environments like Google Cloud and Amazon Web Services. Exploitation enables attackers with root access inside a guest VM to execute code as root on the host, potentially taking over all guests or crashing the host kernel. The vulnerability has been present in the Linux kernel for 16 years and was used as a zero-day exploit in Google's kvmCTF VRP. Administrators are advised to apply patch commit 81ccda30b4e8 to secure their systems. Additionally, Kim disclosed a Linux local privilege escalation flaw involving xfrm-ESP and RxRPC vulnerabilities, which can be chained with Januscape for full system compromise.",
+    "enrichment": null,
+    "id": "c721580b950a24eb36be3a020eb54160",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The Januscape vulnerability follows a clear kill chain, beginning with exploitation of a use-after-free flaw in the Linux kernel's shadow MMU emulation. This allows attackers to gain initial access and execute arbitrary code on the host system. The lack of significant activity in other stages suggests a direct exploitation approach, bypassing traditional delivery and installation phases. The primary actions on objectives include executing code with root privileges and causing denial of service through host kernel panics. Effective detection and remediation strategies are crucial to mitigate this threat.",
+    "operational_tags": ["High Priority", "CVE-linked"],
+    "priority_score": 100,
+    "pyramid_of_pain_summary": "The Januscape vulnerability presents a significant challenge in the Pyramid of Pain, primarily due to its exploitation of a zero-day vulnerability (CVE-2026-53359) and the potential for widespread impact in cloud environments. The lack of specific indicators such as hashes or IP addresses makes detection difficult, emphasizing the need for behavioral analysis and proactive patching. The high impact of this vulnerability on cloud infrastructure underscores the importance of addressing TTPs and implementing robust security measures to prevent exploitation.",
+    "relevance_score": 49,
+    "sequence": 21143,
+    "source": "https://www.bleepingcomputer.com/news/linux/new-januscape-linux-kernel-flaw-allows-vm-escape-on-intel-amd-devices/",
+    "slug": "Januscape__16-Year-Old_Linux_Kernel_Vulnerability_Exploited_for_Guest-to-021143",
+    "shard": 4
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "No significant information detected",
+      "Known_Campaigns": [],
+      "Motivation": "",
+      "Sophistication": "",
+      "Strategic_Objectives": "",
+      "TTPs_Employed": []
+    },
+    "Analyses": [
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
         "Description": "No significant activity detected",
         "Detection": "",
         "Remediation": "",
@@ -104629,191 +104827,6 @@
     "sequence": 20647,
     "source": "https://thehackernews.com/2026/05/kimwolf-ddos-botnet-operator-arrested.html",
     "slug": "Arrest_of_Canadian_Man_for_Operating_Kimwolf_DDoS_Botnet-020647",
-    "shard": 4
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "No significant information detected",
-      "Known_Campaigns": [],
-      "Motivation": "",
-      "Sophistication": "",
-      "Strategic_Objectives": "",
-      "TTPs_Employed": []
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Exploitation of vulnerabilities in Splunk software to access sensitive data and disrupt services.",
-        "Detection": "Monitor access logs for unusual access patterns. • Check for unauthorized access to sensitive indexes.",
-        "Remediation": "Upgrade Splunk AI Toolkit to version 5.7.3 or later. • Upgrade Splunk Enterprise to 10.2.2, 10.0.5, or later. • Restrict access to the _internal index to admin-level roles only.",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to steal account names and passwords.",
-            "tactic_id": "TA0006",
-            "tactic_name": "Credential Access"
-          },
-          {
-            "tactic_description": "The adversary is trying to manipulate, interrupt, or destroy systems and data.",
-            "tactic_id": "TA0040",
-            "tactic_name": "Impact"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may use valid accounts to interact with systems.",
-            "technique_id": "T1078",
-            "technique_name": "Valid Accounts"
-          },
-          {
-            "technique_description": "Adversaries may perform DoS attacks to degrade or block the availability of services.",
-            "technique_id": "T1499",
-            "technique_name": "Endpoint Denial of Service"
-          }
-        ],
-        "Techniques": ["T1078", "T1499"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": ["CVE-2026-20238", "CVE-2026-20239", "CVE-2026-20240"],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "Exploitation of vulnerabilities in Splunk software to access sensitive data and disrupt services.",
-      "Exploits": ["CVE-2026-20238", "CVE-2026-20239", "CVE-2026-20240"],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": [],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": [],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": ["coldToFrozen.sh"],
-      "Companies": ["Splunk"],
-      "Countries": [],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["vulnerability", "denial-of-service", "sensitive data exposure", "access control"],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": ["Splunk AI Toolkit 5.7.3", "Splunk Enterprise 10.2.2", "Splunk Enterprise 10.0.5"],
-      "Phishing_Infrastructure": [],
-      "Sectors": [],
-      "Software": ["Splunk Enterprise", "Splunk Cloud Platform", "Splunk AI Toolkit"],
-      "Technologies": [],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": ["CVE-2026-20238", "CVE-2026-20239", "CVE-2026-20240"]
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "Splunk Enterprise and Splunk Cloud Platform environments vulnerable to exploitation.",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["CVE-2026-20238", "CVE-2026-20239", "CVE-2026-20240"],
-      "Tools": []
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "High",
-    "Threat_Actors": [],
-    "Timestamp": "2026-05-22T08:12:29Z",
-    "Title": "Splunk Vulnerabilities Allow Data Exposure and Denial-of-Service",
-    "Tools": ["Splunk Enterprise", "Splunk Cloud Platform", "Splunk AI Toolkit"],
-    "Victim": {
-      "Access_Vectors": ["Improper access control", "Log file exposure", "File path manipulation"],
-      "Data_Types_At_Risk": ["Sensitive data in logs", "AI-related content"],
-      "Description": "Organizations using Splunk Enterprise and Splunk Cloud Platform.",
-      "Geography": "",
-      "Impact_Severity": "High",
-      "Industry": "",
-      "Security_Posture": "",
-      "Targeted_Assets": ["Splunk Enterprise", "Splunk Cloud Platform", "Splunk AI Toolkit"]
-    },
-    "diamond_model_summary": "The incident involves vulnerabilities in Splunk software that allow low-privileged users to access sensitive data and disrupt services. The adversary's capability includes exploiting these vulnerabilities, but no specific adversary or infrastructure details are available. The victims are organizations using Splunk Enterprise and Splunk Cloud Platform.",
-    "doc_summary": "Splunk has released security updates to address three vulnerabilities: CVE-2026-20238, CVE-2026-20239, and CVE-2026-20240. These vulnerabilities affect Splunk Enterprise, Splunk Cloud Platform, and the Splunk AI Toolkit app. The issues include improper access control, sensitive data exposure in logs, and unsafe handling of file paths. The vulnerabilities allow low-privileged users to access sensitive data or disrupt deployments through denial-of-service conditions. Organizations are advised to upgrade to fixed versions and tighten access controls. The vulnerabilities are rated medium to high severity, with potential impacts on confidentiality, integrity, and availability.",
-    "enrichment": null,
-    "id": "9c5b515b0630baeabdac2dbb1eece383cbada04c",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The kill chain involves exploiting vulnerabilities in Splunk software to access sensitive data and disrupt services. The exploitation stage is characterized by improper access control and denial-of-service conditions. Remediation includes upgrading to fixed versions and tightening access controls.",
-    "operational_tags": ["High Priority", "CVE-linked"],
-    "priority_score": 74,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes vulnerabilities (CVE-2026-20238, CVE-2026-20239, CVE-2026-20240) as TTPs. No specific hashes, IP addresses, or domains are identified. The focus is on addressing the vulnerabilities through software upgrades and access control measures.",
-    "relevance_score": 51,
-    "sequence": 20646,
-    "source": "https://gbhackers.com/splunk-patches-multiple-vulnerabilities-enabling-dos-attacks/",
-    "slug": "Splunk_Vulnerabilities_Allow_Data_Exposure_and_Denial-of-Service-020646",
     "shard": 4
   }
 ]
