@@ -132,7 +132,14 @@ const WORKERS_ASSET_CAP = 20000;
 // 450.7/139.1 without, measured on the same tree). This gate is the metric
 // user-facing perf follows; budgets set ~14KB/~6KB above the measured
 // without-rule total.
-const EAGER_TOTAL = { uncompressed: 465_000, gzip: 145_000 };
+// raw 465→485KB / gzip 145→152KB (2026-12-13 dependency upgrade): measured
+// eager total moved 459.6→476.4KB raw / 142.3→148.3KB gzip, attributed as
+// lucide-react 1.91 icons chunk +11.9KB raw (vendor-icons 95.4→107.3KB) and
+// the local brand-icon replacements (src/components/brand-icons.tsx, needed
+// because lucide 1.x removed brand glyphs) +5.0KB in the entry chunk.
+// Preact 11 was budget-neutral (vendor-react unchanged). Recalibrated to
+// current size + modest headroom; operator-approved.
+const EAGER_TOTAL = { uncompressed: 485_000, gzip: 152_000 };
 
 function checkEagerTotal() {
   let html;
