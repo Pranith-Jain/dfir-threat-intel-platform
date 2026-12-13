@@ -189,13 +189,23 @@ export const experiences = [
     company: 'Capgemini',
     location: 'India',
     period: 'Sep 2026 - Present',
-    badge: 'AI Automation • AI Threat Intel • Autonomous Workflows',
+    badge: 'Vulnerability Management • AI Automation • AI Threat Intel',
     sections: [
+      {
+        title: 'Vulnerability Management — Project Athena',
+        icon: 'ShieldAlert',
+        items: [
+          'Reported 20+ critical vulnerabilities and 5 zero-days as P0 incidents on Project Athena, then hunted affected assets in CrowdStrike Falcon, Qualys, Censys, and Splunk.',
+          'Worked with asset owners and the SOC, IT, and Threat Hunting teams to get each issue patched or mitigated, and wrote the CISO updates on exposure and remediation status.',
+          'Monitor the dark web and external attack surface with CyberAngel, Google Threat Intelligence (VirusTotal), and Censys, and track findings to closure in ServiceNow.',
+        ],
+      },
       {
         title: 'AI Automation & Autonomous Workflows',
         icon: 'Zap',
         items: [
           'Building AI automation and autonomous agentic workflows for the Computer Emergency Response Team: tooling and technology implementations that take repeatable triage, enrichment, and reporting work off the analyst critical path.',
+          'Automated daily digests from OpenCVE and Google Threat Intelligence so critical CVEs and threat alerts reach the team each morning without manual feed checks.',
         ],
       },
       {
@@ -203,6 +213,7 @@ export const experiences = [
         icon: 'Search',
         items: [
           'Hunting and researching AI-driven threats: AI-enabled attack tooling, LLM abuse, and agent containment failures. Mapping the emerging AI attack surface and feeding findings back into detection and threat intelligence.',
+          'Planning the automation of vulnerability management and tracking AI-related threats such as LLM abuse and AI-assisted attack tools.',
         ],
       },
       {

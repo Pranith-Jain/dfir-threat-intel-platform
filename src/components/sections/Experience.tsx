@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search, Zap, Shield, FileText, Monitor, Mail, ChevronDown } from 'lucide-react';
+import { Search, Zap, Shield, ShieldAlert, FileText, Monitor, Mail, ChevronDown } from 'lucide-react';
 import type { Experience } from '../../core/entities';
 import { Badge } from '../Badge';
 
@@ -7,6 +7,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Search,
   Zap,
   Shield,
+  ShieldAlert,
   FileText,
   Monitor,
   Mail,

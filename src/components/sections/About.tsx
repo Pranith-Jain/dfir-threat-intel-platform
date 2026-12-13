@@ -29,19 +29,19 @@ export function About({ stats }: AboutProps) {
           </p>
           <p>
             I ship the tools I wish I'd had on shift. The interactive ones live at{' '}
-            <Link
-              to="/dfir"
+            <a
+              href="https://crucible.pranithjain.qzz.io/"
               className="font-semibold text-brand-700 dark:text-brand-400 underline-offset-4 hover:underline inline-flex items-center gap-1"
             >
-              /dfir <ArrowRight size={14} aria-hidden="true" />
-            </Link>
+              crucible.pranithjain.qzz.io <ArrowRight size={14} aria-hidden="true" />
+            </a>
             , the live threat-intel surface at{' '}
-            <Link
-              to="/threatintel"
+            <a
+              href="https://panopticon.pranithjain.qzz.io/"
               className="font-semibold text-brand-700 dark:text-brand-400 underline-offset-4 hover:underline inline-flex items-center gap-1"
             >
-              /threatintel <ArrowRight size={14} aria-hidden="true" />
-            </Link>
+              panopticon.pranithjain.qzz.io <ArrowRight size={14} aria-hidden="true" />
+            </a>
             . Both run on Cloudflare Workers, both are free.
           </p>
           <p>

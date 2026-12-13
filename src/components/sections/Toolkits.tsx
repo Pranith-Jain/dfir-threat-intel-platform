@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { Shield, Eye, Radar, Globe, ArrowUpRight } from 'lucide-react';
 
 const apps = [
@@ -15,7 +14,7 @@ const apps = [
       ['How it works', 'Runs entirely in your browser - no data leaves your machine'],
     ],
     builtWith: ['Free', 'No signup', 'Client-side'],
-    href: '/dfir',
+    href: 'https://crucible.pranithjain.qzz.io/',
     stat: '125+',
     statLabel: 'tools',
     cta: 'Open CRUCIBLE',
@@ -33,7 +32,7 @@ const apps = [
       ['How it works', 'Aggregates 30+ feeds so you see the full picture, not noise'],
     ],
     builtWith: ['Free', 'No login', 'Edge-hosted'],
-    href: '/threatintel',
+    href: 'https://panopticon.pranithjain.qzz.io/',
     stat: '30+',
     statLabel: 'feeds',
     cta: 'Open PANOPTICON',
@@ -51,7 +50,7 @@ const apps = [
       ['How it works', 'Crawls up to 50 pages and analyzes every JS file for endpoints'],
     ],
     builtWith: ['Free', 'No signup', 'Edge-hosted'],
-    href: '/radar',
+    href: 'https://scout.pranithjain.qzz.io/',
     stat: '30+',
     statLabel: 'checks',
     cta: 'Open SCOUT',
@@ -69,7 +68,7 @@ const apps = [
       ['How it works', 'Interactive D3 + three.js visualizations backed by curated APT data'],
     ],
     builtWith: ['Free', 'Standalone', 'Visual'],
-    href: '/argus',
+    href: 'https://argus.pranithjain.qzz.io/',
     stat: '6',
     statLabel: 'views',
     cta: 'Open ARGUS',
@@ -93,7 +92,7 @@ export function Toolkits() {
         {apps.map((app) => {
           const Icon = app.icon;
           return (
-            <Link key={app.id} to={app.href} className="group card-hover surface-card flex flex-col p-6 h-full">
+            <a key={app.id} href={app.href} className="group card-hover surface-card flex flex-col p-6 h-full">
               <div className="flex items-start justify-between mb-4">
                 <div className="grid h-10 w-10 place-items-center rounded bg-brand-50 text-brand-600 dark:bg-brand-900/30 dark:text-brand-300">
                   <Icon className="h-5 w-5" aria-hidden="true" />
@@ -135,7 +134,7 @@ export function Toolkits() {
                   aria-hidden="true"
                 />
               </div>
-            </Link>
+            </a>
           );
         })}
       </div>
