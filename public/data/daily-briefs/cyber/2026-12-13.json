@@ -1,0 +1,108 @@
+{
+  "type": "cyber",
+  "date": "2026-12-13",
+  "threatLevel": "",
+  "executiveSummary": "Verify exposure today. The most urgent checks are for Siemens S7 controllers reachable from untrusted networks, Fortinet management systems that administer IT/OT boundaries, and public-facing IIS servers with trusted access to operations. The Siemens advisory excerpt reports active reconnaissance and capability development across sectors including U.S. water and wastewater, but names no victim or confirmed water-service disruption. Security Advisory FortiManager and FortiAnalyzer are a priority because of reported active exploitation and the potential effect on firewall administration. IIS reporting separately describes post-compromise searches for ASP.NET secrets using ARTEX; the cited Microsoft cases do not confirm successful key theft. Fortinet Report · IIS Report Check alarm history and buffered telemetry independently of gateway logs where affected Cirrus Link modules run on Ignition. The advisory describes a potential monitoring failure, not an observed outage or an Ignition core vulnerability. Security Advisory",
+  "keyFindings": [
+    {
+      "title": "Firewall management and remote access deserve separate checks. Reported Fortinet",
+      "summary": "Firewall management and remote access deserve separate checks. Reported Fortinet exploitation affects centralized management; reported F5 BIG-IP APM exposure depends on a Virtual Desktop Infrastructure profile. Fortinet Report · F5 Report"
+    },
+    {
+      "title": "Do not combine the IIS exploitation figures. Reporting separates NemesIIS compro",
+      "summary": "Do not combine the IIS exploitation figures. Reporting separates NemesIIS compromises from IIS2Bleed probes and a separate emergency IIS update for CVE-2026-105519. Probe counts are not victim counts. Telemetry Report · Emergency Update Report"
+    },
+    {
+      "title": "A firmware upgrade is not proof of recovery. Investigators reportedly found firm",
+      "summary": "A firmware upgrade is not proof of recovery. Investigators reportedly found firmware-resistant persistence on NetScaler appliances in the Plume Castle campaign. That finding does not establish exploitation of the six separately disclosed NetScaler flaws. Campaign Report · Separate Patch Report"
+    },
+    {
+      "title": "Aviation advisories warrant qualified safety review. Sunhillo Sureline has a rep",
+      "summary": "Aviation advisories warrant qualified safety review. Sunhillo Sureline has a reported fix; the supplied Dynon SkyView HDX advisory lists no remediation. Neither excerpt reports known public exploitation. Sunhillo Advisory · Dynon Advisory"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [
+      "Industrial and sector-specific: Siemens S7 and engineering tooling; Cirrus Link MQTT and cloud injector modules hosted on Inductive Automation Ignition; Sungrow Logger1000A; Sunhillo Sureline; Dynon SkyView HDX; Systerel S2OPC; CyberPower PowerPanel Business; Advantech WISE-6610; AVEVA Pipeline Integrity Monitor; Danfoss iC7. Belden product scope is unspecified. Perimeter and administration: Fortinet FortiManager, FortiAnalyzer and separately FortiGate; Palo Alto Networks PAN-OS and Panorama where applicable; F5 BIG-IP APM; Citrix NetScaler; WatchGuard Firebox and System Manager; Cisco routers and Secure Email Gateway; MikroTik RouterOS; SDMC NME5410_MESH. Operational dependencies: Microsoft IIS, .NET Framework, Exchange, SharePoint and Azure API Management; JetBrains TeamCity; Ivanti ITSM; HashiCorp HCP Terraform; Acronis Backup; Ping Identity PingIDM; Zimbra webmail; GitLab; Vite. A cited technology, research provider, or defensive tool is not necessarily an affected product."
+    ],
+    "sectors": [
+      "Industrial and sector-specific: Siemens S7 and engineering tooling; Cirrus Link MQTT and cloud injector modules hosted on Inductive Automation Ignition; Sungrow Logger1000A; Sunhillo Sureline; Dynon SkyView HDX; Systerel S2OPC; CyberPower PowerPanel Business; Advantech WISE-6610; AVEVA Pipeline Integrity Monitor; Danfoss iC7. Belden product scope is unspecified. Perimeter and administration: Fortinet FortiManager, FortiAnalyzer and separately FortiGate; Palo Alto Networks PAN-OS and Panorama where applicable; F5 BIG-IP APM; Citrix NetScaler; WatchGuard Firebox and System Manager; Cisco routers and Secure Email Gateway; MikroTik RouterOS; SDMC NME5410_MESH. Operational dependencies: Microsoft IIS, .NET Framework, Exchange, SharePoint and Azure API Management; JetBrains TeamCity; Ivanti ITSM; HashiCorp HCP Terraform; Acronis Backup; Ping Identity PingIDM; Zimbra webmail; GitLab; Vite. A cited technology, research provider, or defensive tool is not necessarily an affected product."
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "Espionage: GTIG and Mandiant reportedly associate SharePoint and NetScaler intrusions with suspected China-linked Plume Castle. Separately, a joint advisory describes China-linked targeting supported by Integrity Technology Group across critical manufacturing, healthcare, government, and IT. Do not combine these into one campaign. Plume Castle Report · Joint Advisory",
+        "Russia-associated reporting: A multinational advisory attributes router targeting to FSB Center 16; Microsoft reportedly links Storm-2453 to Secret Blizzard with moderate confidence. LAUNDRY BEAR webmail exploitation and Caspian Raven's suspected Russia alignment are separate assessments. None implies an OT foothold. Router Advisory · ShadowWraith Report · Zimbra Advisory · Caspian Raven Report",
+        "Ransomware: SafePay, Gunra, Qilin, and AuditTeam reporting points to enterprise entry, extortion, and recovery risk. Treat leak-site totals as claims, not verified victim counts. SafePay Advisory · Gunra Advisory"
+      ]
+    }
+  ],
+  "relevance": "Direct: PLC engineering access, alarm and telemetry modules, industrial gateways and drives, and transport and energy equipment merit site-level checks. Prioritize by reachability, function, and consequence of loss, not severity score alone. Indirect: Firewalls, VPNs, public web tiers, build systems, hosted infrastructure automation, identity, and backups matter when they broker access to OT, deliver software into operations, or support recovery. Verify those dependencies before treating an enterprise incident as an OT incident. Affected sectors: The Siemens excerpt names water and wastewater, energy, and critical manufacturing as targets of reported activity, without a named water victim. Energy monitoring and aviation surveillance or avionics are implicated by product disclosures, not observed outages. Telecommunications and aerospace appear in Plume Castle reporting; Nestlé's reported incident concerns enterprise data, with no documented production impact. Siemens Advisory · Plume Castle Report · Nestlé Report",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Cirrus Link CVE-2026-134908: Reported module targets are 4.0.37 on Ignition 8.1.x and 5.0.5 on Ignition 8.3.x. Check migration guidance for end-of-life MQTT Transmission. Security Advisory",
+        "Sunhillo Sureline CVE-2026-91031: Transportation surveillance exposure before 9.1.5. Dynon SkyView HDX: SV-HDX1100 and SV-HDX800 through 16.7.2.12073 are listed; obtain vendor guidance before flight-safety changes. Sunhillo Advisory · Dynon Advisory",
+        "Sungrow Logger1000A, Systerel S2OPC, CyberPower PPBE: Verify Sungrow firmware against the cited fixed release; S2OPC CVE-2026-142466 applies to the non-default Discovery Server role before 1.7.4; PPBE 4.12.4 is listed as affected, with 4.13 cited as the fix and privileged access required. Sungrow Advisory · S2OPC Advisory · PPBE Advisory",
+        "Industrial inventory leads: Advantech WISE-6610 CVE-2026-79697/79698, AVEVA Pipeline Integrity Monitor CVE-2026-81821/81822, and Danfoss iC7 CVE-2026-15203 warrant deployment checks. Public exploit availability reported for WISE-6610 is not evidence of active exploitation. September Rollup · August Rollup"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Initial access: Exploitation of public-facing applications (T1190) and abuse of remote access or valid accounts (T1133/T1078) are useful enterprise hunting categories. Review edge, VPN, identity, and web logs together.",
+      "Persistence and credential access: Investigate unexpected IIS worker child processes, suspicious web files, new scheduled tasks or privileged accounts, and reads of application secrets. Correlate before declaring compromise. JPCERT/CC Advisory",
+      "Recovery inhibition (T1490): Correlate backup changes with identity events and endpoint alerts. Gunra reporting describes deletion at both primary and disaster-recovery sites. Gunra Advisory",
+      "ICS monitoring: Baseline engineering sessions and compare controller writes or logic changes with approved work orders. An unexpected library or protocol event is a lead, not proof of process manipulation or AI use. Siemens Advisory"
+    ],
+    "mitreIds": [
+      "T1190",
+      "T1133",
+      "T1078",
+      "T1490"
+    ]
+  },
+  "outlook72h": "0-24 hours: Validate advisories and match product, build, configuration, exposure, and business owner. Prioritize reachable S7 deployments, firewall managers, remote access gateways, and previously exposed IIS servers with critical-service dependencies. 24-48 hours: Review compromise telemetry, complete feasible fixes under OT change control, and verify restart, failover, alarm delivery, and logging. Record compensating controls and a deadline where changes must wait. 48-72 hours: Recheck reachability, unresolved vendor guidance, and credential rotation status. Escalate locally on unauthorized controller writes, corroborated gateway compromise, exposure of OT credentials or engineering repositories, or loss of monitoring or control. Coordinate containment with plant operations and the relevant safety authority. This is a defensive planning window, not a prediction of a new campaign. Apply federal remediation dates only after verifying the applicable listing and obligation.",
+  "relatedCves": [
+    "CVE-2026-105519",
+    "CVE-2026-147577",
+    "CVE-2026-142748",
+    "CVE-2026-134908",
+    "CVE-2026-0342",
+    "CVE-2026-145717",
+    "CVE-2026-144435",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-136858",
+    "CVE-2026-145693",
+    "CVE-2026-139934",
+    "CVE-2026-91031",
+    "CVE-2026-142466",
+    "CVE-2026-79697",
+    "CVE-2026-81821",
+    "CVE-2026-15203",
+    "CVE-2026-56164",
+    "CVE-2025-66376",
+    "CVE-2026-124194",
+    "CVE-2026-80325",
+    "CVE-2026-67280",
+    "CVE-2026-141248",
+    "CVE-2026-113585",
+    "CVE-2026-127118",
+    "CVE-2026-71412",
+    "CVE-2026-131530",
+    "CVE-2026-140097",
+    "CVE-2026-87887",
+    "CVE-2026-125615",
+    "CVE-2026-40554",
+    "CVE-2026-132225",
+    "CVE-2026-107189"
+  ]
+}
