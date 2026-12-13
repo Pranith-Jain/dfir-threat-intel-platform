@@ -38,7 +38,7 @@ export default function StixWorkbench(): JSX.Element {
           <>
             <p className="text-xs font-mono text-muted mb-4">{TABS.find((t) => t.id === active)?.desc}</p>
             <Suspense fallback={<TabLoader />}>
-              {active === 'build' && <StixBuilder />}
+              {active === 'build' && <StixBuilder headingLevel={2} />}
               {active === 'view' && <StixViewer />}
               {active === 'taxii' && <TaxiiServer />}
             </Suspense>

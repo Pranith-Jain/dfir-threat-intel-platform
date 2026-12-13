@@ -310,7 +310,7 @@ export default function Ooda(): JSX.Element {
       backTo="/threatintel"
       backLabel="back to threat intel"
       icon={<Crosshair size={28} />}
-      title="OODA Loop: Observe, Orient, Decide, Act"
+      title="OODA Loop"
       description={
         <>
           John Boyd's decision cycle from fighter combat, adapted to cyber defense. The OODA loop is how a team

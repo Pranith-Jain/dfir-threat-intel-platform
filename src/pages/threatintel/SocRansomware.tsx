@@ -48,7 +48,7 @@ function colorForSector(s: string): string {
   return CHART_SECTOR[s] ?? '#94a3b8';
 }
 
-export default function SocRansomware(): JSX.Element {
+export default function SocRansomware({ titleAs }: { titleAs?: 'h1' | 'h2' }): JSX.Element {
   const [windowDays, setWindowDays] = useState<number>(30);
   const [data, setData] = useState<RansomwareResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -218,6 +218,7 @@ export default function SocRansomware(): JSX.Element {
 
   return (
     <SocShell
+      titleAs={titleAs}
       title="Ransomware intelligence"
       icon={<ShieldAlert size={28} />}
       status={status}

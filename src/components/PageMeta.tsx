@@ -1,4 +1,7 @@
-const SITE_NAME = 'Pranith Jain · Security Portfolio';
+// Short suffix keeps <title> within search-result display limits (~65
+// chars) on sectioned pages; the previous '· Security Portfolio' pushed
+// most tool titles past 70 chars.
+const SITE_NAME = 'Pranith Jain';
 
 export interface PageMetaProps {
   title: string;

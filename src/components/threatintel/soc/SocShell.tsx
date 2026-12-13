@@ -44,6 +44,9 @@ interface SocShellProps {
   meta?: ReactNode;
   /** Short description for under the h1 (matches the IntelDashboard pattern). */
   description?: ReactNode;
+  /** Heading level for the shell title. Hubs embedding a SocShell panel pass
+   *  'h2' so the page keeps a single h1 (the hub's). Defaults to 'h1'. */
+  titleAs?: 'h1' | 'h2';
 }
 
 export function SocShell({
@@ -62,7 +65,9 @@ export function SocShell({
   children,
   meta,
   description,
+  titleAs = 'h1',
 }: SocShellProps): JSX.Element {
+  const TitleTag = titleAs === 'h2' ? 'h2' : 'h1';
   const [nextRefreshIn, setNextRefreshIn] = useState<number>(autoRefreshMs);
   const onRefreshRef = useRef(onRefresh);
   onRefreshRef.current = onRefresh;
@@ -113,11 +118,11 @@ export function SocShell({
     <div className="min-h-screen bg-surface-200 dark:bg-transparent text-heading">
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-12 text-heading">
         <div className="animate-fade-in-up mb-8">
-          <h1 className="text-3xl sm:text-4xl font-display font-bold flex items-center gap-3">
+          <TitleTag className="text-3xl sm:text-4xl font-display font-bold flex items-center gap-3">
             <span className="text-brand-600 dark:text-brand-400 [&_svg]:shrink-0">{icon}</span>
             {title}
             <SocStatusBadge status={status} />
-          </h1>
+          </TitleTag>
           {description && <p className="text-muted mt-2 max-w-3xl leading-relaxed">{description}</p>}
           {meta && <p className="text-xs text-muted font-mono mt-2">{meta}</p>}
         </div>

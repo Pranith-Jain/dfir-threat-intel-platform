@@ -37,6 +37,10 @@ const TOOL_HOSTS = {
   '/dfir': 'crucible.pranithjain.qzz.io',
   '/threatintel': 'panopticon.pranithjain.qzz.io',
   '/radar': 'scout.pranithjain.qzz.io',
+  '/argus': 'argus.pranithjain.qzz.io',
+  '/dfir/agent-suite': 'agent.pranithjain.qzz.io',
+  '/threatintel/tools/copilot': 'copilot.pranithjain.qzz.io',
+  '/daily-briefs': 'brief.pranithjain.qzz.io',
 };
 
 /** Origin that owns `path` — longest segment-aware prefix match, else apex.
@@ -106,22 +110,48 @@ function readPublishedResearchSlugs() {
  * /blog/<slug> entries this run). The worker-injected BlogPosting JSON-LD and
  * per-post OG card still cover the SEO basics when this is skipped.
  */
+function readBlogSnapshot() {
+  const path = resolve(ROOT, 'scripts/data/blog-slugs.json');
+  if (!existsSync(path)) return [];
+  try {
+    const raw = JSON.parse(readFileSync(path, 'utf-8'));
+    return Array.isArray(raw)
+      ? raw.filter((p) => p && typeof p.slug === 'string' && /^[a-z0-9-]+$/.test(p.slug) && p.slug !== 'index')
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 async function fetchBlogPosts() {
   const url = `${BASE_URL}/api/v1/blog/posts`;
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 8000);
-    const res = await fetch(url, { signal: ctrl.signal, headers: { 'user-agent': 'build-sitemap' } });
+    const res = await fetch(url, {
+      signal: ctrl.signal,
+      // Same-origin Origin keeps the request on the browser path of the API
+      // auth gate; without it keyless runner fetches can 401/403.
+      headers: { 'user-agent': 'build-sitemap', origin: BASE_URL },
+    });
     clearTimeout(timer);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const posts = Array.isArray(data?.posts) ? data.posts : [];
-    return posts
+    const mapped = posts
       .filter((p) => p && typeof p.slug === 'string' && /^[a-z0-9-]+$/.test(p.slug) && p.slug !== 'index')
       .map((p) => ({ slug: p.slug, lastmod: (p.publishedAt || '').slice(0, 10) || undefined }));
+    if (mapped.length > 0) return mapped;
+    throw new Error('empty posts list');
   } catch (err) {
-    console.warn(`build-sitemap: skipping /blog/<slug> entries (live API unreachable: ${err.message})`);
-    return [];
+    // CI runners get 403'd by edge bot mitigation on datacenter IPs, which
+    // silently dropped all ~215 /blog/<slug> URLs from the deployed sitemap.
+    // Fall back to the committed snapshot so coverage never regresses.
+    const snapshot = readBlogSnapshot();
+    console.warn(
+      `build-sitemap: live blog fetch failed (${err.message}); using committed snapshot (${snapshot.length} posts)`
+    );
+    return snapshot;
   }
 }
 
@@ -134,14 +164,11 @@ function classifyRoute(path) {
     return { changefreq: 'monthly', priority: '0.8', group: 'Portfolio' };
   if (path === '/projects') return { changefreq: 'weekly', priority: '0.9', group: 'Portfolio' };
   if (path === '/blog') return { changefreq: 'weekly', priority: '0.6', group: 'Portfolio' };
-  if (path === '/dfir' || path === '/threatintel')
-    return { changefreq: 'daily', priority: '0.9', group: 'Landings' };
-  if (path.startsWith('/dfir/'))
-    return { changefreq: 'monthly', priority: '0.7', group: 'DFIR tools' };
+  if (path === '/dfir' || path === '/threatintel') return { changefreq: 'daily', priority: '0.9', group: 'Landings' };
+  if (path.startsWith('/dfir/')) return { changefreq: 'monthly', priority: '0.7', group: 'DFIR tools' };
   if (path.startsWith('/threatintel/research'))
     return { changefreq: 'monthly', priority: '0.6', group: 'Threat Intel — research' };
-  if (path.startsWith('/threatintel/'))
-    return { changefreq: 'weekly', priority: '0.7', group: 'Threat Intel — pages' };
+  if (path.startsWith('/threatintel/')) return { changefreq: 'weekly', priority: '0.7', group: 'Threat Intel — pages' };
   return { changefreq: 'monthly', priority: '0.5', group: 'Misc' };
 }
 

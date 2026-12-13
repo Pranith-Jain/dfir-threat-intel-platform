@@ -91,7 +91,7 @@ export default function SocDashboard(): JSX.Element {
 
       <div role="tabpanel">
         <Suspense fallback={<TabLoader />}>
-          {activeTab === 'ransomware' && <SocRansomware />}
+          {activeTab === 'ransomware' && <SocRansomware titleAs="h2" />}
           {activeTab === 'vulns' && <SocVulns />}
           {activeTab === 'iocs' && <SocIocs />}
         </Suspense>

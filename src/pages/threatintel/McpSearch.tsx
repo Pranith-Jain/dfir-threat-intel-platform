@@ -17,6 +17,7 @@ export default function McpSearch(): JSX.Element {
       backLabel="back to threat intel"
       icon={<Plug className="h-6 w-6" />}
       title="MCP Search · TI-Mindmap-Hub"
+      metaDescription="Search 1,628+ threat intelligence reports, CVEs, IOCs, briefings and STIX bundles via 25 MCP tools on ti-mindmap-hub.com, with the full MCP Tools Reference."
       description={
         <span>
           Live gateway to the 1,628+ reports and 25 MCP tools on{' '}

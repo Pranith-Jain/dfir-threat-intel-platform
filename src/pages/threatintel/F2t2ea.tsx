@@ -377,7 +377,7 @@ export default function F2t2ea(): JSX.Element {
       backTo="/threatintel"
       backLabel="back to threat intel"
       icon={<Crosshair size={28} />}
-      title="F2T2EA: Find, Fix, Track, Target, Engage, Assess"
+      title="F2T2EA Framework"
       description={
         <>
           The US joint targeting cycle (JP 3-60) that F3EAD descends from. F2T2EA is the ops-pure original: Find &rarr;

@@ -118,9 +118,9 @@ export default function YaraManager(): JSX.Element {
     <div className="max-w-5xl mx-auto px-4 sm:px-8 py-12 text-heading">
       <div className="animate-fade-in-up flex items-center justify-between mb-8 flex-wrap gap-3">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-display font-semibold mb-2 flex items-center gap-3">
+          <h2 className="text-3xl sm:text-4xl font-display font-semibold mb-2 flex items-center gap-3">
             <ScrollText size={28} className="text-brand-600 dark:text-brand-400" /> YARA Rule Manager
-          </h1>
+          </h2>
           <p className="text-muted">{rules.length} rules stored locally</p>
         </div>
         <div className="flex items-center gap-2">

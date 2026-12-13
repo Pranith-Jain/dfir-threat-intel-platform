@@ -726,7 +726,7 @@ export default function UnifiedKillChain(): JSX.Element {
       backTo="/threatintel"
       backLabel="back to threat intel"
       icon={<Crosshair size={28} />}
-      title="Unified Kill Chain: In → Through → Out (18 phases)"
+      title="Unified Kill Chain (18 phases)"
       description={
         <>
           Paul Pols' 2017 meta-framework that synthesizes the Lockheed Cyber Kill Chain and MITRE ATT&CK into{' '}

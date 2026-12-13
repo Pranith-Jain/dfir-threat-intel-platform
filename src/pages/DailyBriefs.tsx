@@ -285,7 +285,7 @@ export default function DailyBriefs() {
       {/* Header */}
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-heading">Daily Intelligence Briefs</h1>
+          <h2 className="text-2xl font-bold text-heading">Daily Intelligence Briefs</h2>
           <p className="mt-1 text-sm text-muted">
             Source: {indexData?.source ?? 'agentic-ai-daily-reports.netlify.app'} &middot; Generated{' '}
             {indexData?.generatedAt ?? '-'}

@@ -146,9 +146,9 @@ export default function IdentityLookup(): JSX.Element {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-8 py-12 text-heading">
       <div className="animate-fade-in-up">
-        <h1 className="text-3xl sm:text-4xl font-display font-semibold mb-2 flex items-center gap-3">
+        <h2 className="text-3xl sm:text-4xl font-display font-semibold mb-2 flex items-center gap-3">
           <Search size={28} className="text-brand-600 dark:text-brand-400" /> Identity Lookup
-        </h1>
+        </h2>
         <p className="text-muted mb-2 leading-relaxed">
           Look up a username across {PLATFORMS.length} platforms and see profile details - avatar, bio, followers,
           repos. All checks run from your browser against public APIs.

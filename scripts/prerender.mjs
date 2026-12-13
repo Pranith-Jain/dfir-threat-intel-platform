@@ -18,7 +18,7 @@
  */
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { cpus } from 'node:os';
@@ -137,7 +137,6 @@ const ROUTES = [
   '/threatintel/research-hub/attack-flow',
   '/threatintel/flowviz',
   '/threatintel/research-hub/knowledge',
-  '/threatintel/research-hub/post',
   '/threatintel/research-hub/redhunt',
   '/threatintel/research-hub/redhunt-labs',
   '/threatintel/research-hub/reports',
@@ -148,7 +147,7 @@ const ROUTES = [
   '/threatintel/social/firehose',
   '/threatintel/social/news',
   '/threatintel/tools/copilot',
-  '/threatintel/tools/mcp',
+  '/threatintel/mcp-search',
   '/threatintel/tools/directory',
   '/threatintel/tools/darknet-intel',
   '/threatintel/tools/stix-hub',
@@ -380,6 +379,146 @@ const APP_ROUTE_PREFIXES = ['/dfir', '/argus', '/threatintel', '/radar'];
 const SHELL_PATH = resolve(ROOT, 'dist/index.html');
 const SERVER_BUNDLE = resolve(ROOT, '.ssr-build/entry-server.js');
 
+// ── Head meta hoisting ────────────────────────────────────────────────
+// React 19 hoists <title>/<meta>/<link rel=canonical> rendered by PageMeta
+// into the SSR stream inline (inside the body markup). The shell's <head>
+// keeps its DEFAULT title/canonical, and first-in-document wins for no-JS
+// crawlers — so without this step every prerendered route served the
+// homepage title and an apex-root canonical in static HTML. Extract the
+// hoisted tags from the stream, drop them from the body, and inject them
+// into <head> (replacing shell defaults). Routes whose page renders no
+// description get a fallback from src/data/pages-index.ts (the search
+// registry, which carries label + description per path).
+const TOOL_HOSTS = {
+  '/dfir': 'crucible.pranithjain.qzz.io',
+  '/threatintel': 'panopticon.pranithjain.qzz.io',
+  '/radar': 'scout.pranithjain.qzz.io',
+  '/argus': 'argus.pranithjain.qzz.io',
+  '/dfir/agent-suite': 'agent.pranithjain.qzz.io',
+  '/threatintel/tools/copilot': 'copilot.pranithjain.qzz.io',
+  '/daily-briefs': 'brief.pranithjain.qzz.io',
+};
+
+function originForPath(path) {
+  let best = null;
+  for (const [prefix, host] of Object.entries(TOOL_HOSTS)) {
+    if (path === prefix || path.startsWith(`${prefix}/`)) {
+      if (!best || prefix.length > best.length) best = prefix;
+    }
+  }
+  return best ? `https://${TOOL_HOSTS[best]}` : 'https://pranithjain.qzz.io';
+}
+
+let pageMetaFallbacks = null;
+function loadPageMetaFallbacks() {
+  if (pageMetaFallbacks) return pageMetaFallbacks;
+  pageMetaFallbacks = new Map();
+  try {
+    const src = readFileSync(resolve(ROOT, 'src/data/pages-index.ts'), 'utf-8');
+    const re =
+      /path:\s*(?:'([^']+)'|"([^"]+)"),\s*label:\s*(?:'([^']*)'|"([^"]*)"),\s*description:\s*(?:'([^']*)'|"([^"]*)")/g;
+    for (const m of src.matchAll(re)) {
+      const p = m[1] ?? m[2];
+      if (p && !pageMetaFallbacks.has(p)) {
+        pageMetaFallbacks.set(p, { label: m[3] ?? m[4] ?? '', description: m[5] ?? m[6] ?? '' });
+      }
+    }
+  } catch {
+    // Fallbacks are best-effort; a missing registry must not break the build.
+  }
+  return pageMetaFallbacks;
+}
+
+const HOIST_RE =
+  /<title>[\s\S]*?<\/title>|<meta[^>]*(?:name|property)="(?:description|og:[^"]+|twitter:[^"]+)"[^>]*>|<link[^>]*rel="canonical"[^>]*>/g;
+
+function hoistKey(tag) {
+  if (tag.startsWith('<title')) return 'title';
+  const name = tag.match(/name="([^"]+)"/)?.[1];
+  if (name) return `name:${name}`;
+  const prop = tag.match(/property="([^"]+)"/)?.[1];
+  if (prop) return `property:${prop}`;
+  return 'canonical';
+}
+
+const DESC_KEYS = new Set(['name:description', 'property:og:description', 'name:twitter:description']);
+
+function capDescription(text, max = 160) {
+  const clean = text
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const sp = cut.lastIndexOf(' ');
+  return `${(sp > 80 ? cut.slice(0, sp) : cut).trimEnd()}…`;
+}
+
+function escapeAttr(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function capTagDescription(tag) {
+  return tag.replace(/content="[^"]*"/, (m) => {
+    const inner = m.slice('content="'.length, -1);
+    return `content="${escapeAttr(capDescription(inner))}"`;
+  });
+}
+
+/**
+ * Move React-hoisted head tags out of the SSR body stream and into the shell
+ * <head>, replacing shell defaults. Returns the de-hoisted body HTML and the
+ * final head HTML string with `</head>` re-attached by the caller segment.
+ */
+function buildPrerenderHtml(shell, appHtml, route) {
+  const hoistedRaw = appHtml.match(HOIST_RE) ?? [];
+  const bodyHtml = appHtml.replace(HOIST_RE, '');
+  // First tag per key wins (layout + page can both render PageMeta).
+  const byKey = new Map();
+  for (const tag of hoistedRaw) {
+    const k = hoistKey(tag);
+    if (!byKey.has(k)) byKey.set(k, tag);
+  }
+  const fallbacks = loadPageMetaFallbacks();
+  const fb = fallbacks.get(route);
+
+  const inject = [];
+  for (const [k, tag] of byKey) {
+    if (DESC_KEYS.has(k)) continue; // handled as a trio below
+    inject.push(tag);
+  }
+  // Description trio: hoisted if present, else pages-index fallback.
+  const descPresent = DESC_KEYS.has('name:description') ? byKey.get('name:description') : null;
+  if (descPresent) {
+    for (const k of DESC_KEYS) if (byKey.has(k)) inject.push(capTagDescription(byKey.get(k)));
+  } else if (fb?.description) {
+    const d = escapeAttr(capDescription(fb.description));
+    inject.push(
+      `<meta name="description" content="${d}" />`,
+      `<meta property="og:description" content="${d}" />`,
+      `<meta name="twitter:description" content="${d}" />`
+    );
+  }
+  if (!byKey.has('title')) {
+    const label = fb?.label ?? route.split('/').filter(Boolean).pop()?.replace(/-/g, ' ') ?? 'Pranith Jain';
+    inject.push(`<title>${escapeAttr(`${label} · Pranith Jain`)}</title>`);
+  }
+  if (!byKey.has('canonical')) {
+    inject.push(`<link rel="canonical" href="${originForPath(route)}${route}" />`);
+  }
+
+  const headEnd = shell.indexOf('</head>');
+  const headPart = headEnd >= 0 ? shell.slice(0, headEnd) : shell;
+  const tail = headEnd >= 0 ? shell.slice(headEnd) : '';
+  const alwaysRemove = new Set([...DESC_KEYS, 'title', 'canonical']);
+  const cleanHead = headPart.replace(HOIST_RE, (m) => {
+    const k = hoistKey(m);
+    return byKey.has(k) || alwaysRemove.has(k) ? '' : m;
+  });
+  return { headHtml: `${cleanHead}\n${inject.join('\n')}\n`, tail, bodyHtml };
+}
+
 async function main() {
   if (!existsSync(SHELL_PATH)) {
     console.error(`prerender: missing ${SHELL_PATH} — run \`vite build\` first.`);
@@ -416,20 +555,20 @@ async function main() {
   // route degrades to portfolio chrome rather than to a bare shell.
   const toolsPrerenderDir = resolve(ROOT, 'dist/__prerendered-tools');
   // `/` is EXCLUDED from the tools tree on purpose. It is the one route whose
-// content depends on which tools host is asking: crucible serves the CRUCIBLE
-// toolkit, panopticon the threat-intel platform, scout recon, argus Argus, and
-// agent/copilot/brief their single tool. SSR only receives a `surface`
-// ('portfolio' | 'tools'), not a hostname, so it cannot pick between them —
-// prerendering `/` once for the tools surface would bake one tool's landing
-// into every host's first paint.
-//
-// Leaving it out makes the worker fall through to the portfolio file, whose
-// `/` is the SPA shell; the client then resolves the landing from
-// `location.hostname` before paint. `/daily-briefs` is excluded for the same
-// reason: it now has its own host (brief.) and its own landing.
-const toolsRoutes = ROUTES.filter(
-  (route) => !APP_ROUTE_PREFIXES.some((p) => route.startsWith(p)) && route !== '/' && route !== '/daily-briefs',
-);
+  // content depends on which tools host is asking: crucible serves the CRUCIBLE
+  // toolkit, panopticon the threat-intel platform, scout recon, argus Argus, and
+  // agent/copilot/brief their single tool. SSR only receives a `surface`
+  // ('portfolio' | 'tools'), not a hostname, so it cannot pick between them —
+  // prerendering `/` once for the tools surface would bake one tool's landing
+  // into every host's first paint.
+  //
+  // Leaving it out makes the worker fall through to the portfolio file, whose
+  // `/` is the SPA shell; the client then resolves the landing from
+  // `location.hostname` before paint. `/daily-briefs` is excluded for the same
+  // reason: it now has its own host (brief.) and its own landing.
+  const toolsRoutes = ROUTES.filter(
+    (route) => !APP_ROUTE_PREFIXES.some((p) => route.startsWith(p)) && route !== '/' && route !== '/daily-briefs'
+  );
   await mkdir(toolsPrerenderDir, { recursive: true });
 
   const manifest = [];
@@ -446,9 +585,10 @@ const toolsRoutes = ROUTES.filter(
     // offset is missing on first paint — exactly when someone clicking an
     // in-page anchor would land under the sticky header — and the tools tree
     // would be wrong even if the attribute arrived after hydration.
-    const stamped = shell
+    const { headHtml, tail, bodyHtml } = buildPrerenderHtml(shell, appHtml, route);
+    const stamped = `${headHtml}${tail}`
       .replace(/<html([^>]*)>/, `<html$1 data-surface="${surface}">`)
-      .replace(/<div id="root"><\/div>/, `<div id="root">${appHtml}</div>`);
+      .replace(/<div id="root"><\/div>/, `<div id="root">${bodyHtml}</div>`);
     const finalHtml = stamped;
     // Check the ROOT placeholder specifically, not `finalHtml === shell`.
     // The <html> stamp above always changes the string, so an equality check

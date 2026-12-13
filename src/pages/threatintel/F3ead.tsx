@@ -398,7 +398,7 @@ export default function F3ead(): JSX.Element {
       backTo="/threatintel"
       backLabel="back to threat intel"
       icon={<Crosshair size={28} />}
-      title="F3EAD: Find, Fix, Finish, Exploit, Analyze, Disseminate"
+      title="F3EAD Framework"
       description={
         <>
           Originally a US Special Operations Forces (USSOF) targeting doctrine, F3EAD fuses the operations side (Find

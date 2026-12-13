@@ -122,11 +122,11 @@ export default function ThreatIntelHome(): JSX.Element {
         {/* H1 - same treatment as the DFIR home: bigger, tighter, real
             display weight. The visual rule is the same on both landings
             so visitors who switch between them read it as one product. */}
-        <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[0.95] tracking-[-0.04em] text-heading">
+        <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[0.95] tracking-[-0.04em] text-heading">
           See the threats.
           <br className="hidden sm:inline" />
           <span className="sm:inline"> Stop them before they strike.</span>
-        </h1>
+        </h2>
         <p className="mt-5 sm:mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-body">
           Monitor ransomware activity, track threat actors, enrich IOCs, stay ahead of campaigns - live intelligence
           from 30+ public feeds, all in one place.

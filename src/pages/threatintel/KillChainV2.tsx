@@ -443,7 +443,7 @@ export default function KillChainV2(): JSX.Element {
       backTo="/threatintel"
       backLabel="back to threat intel"
       icon={<Crosshair size={28} />}
-      title="Cyber Kill Chain v2: Recon → Weaponize → Deliver → Exploit → Install → Move → C2 → Act"
+      title="Cyber Kill Chain v2"
       description={
         <>
           Lockheed Martin's 2015 extension of the 2011 Cyber Kill Chain. The original seven phases describe a{' '}

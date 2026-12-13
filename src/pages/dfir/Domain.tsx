@@ -107,7 +107,7 @@ export default function Domain(): JSX.Element {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-8 py-12 text-heading">
       <div className="animate-fade-in-up">
-        <h1 className="text-3xl sm:text-4xl font-display font-semibold mb-2">Domain Lookup</h1>
+        <h2 className="text-3xl sm:text-4xl font-display font-semibold mb-2">Domain Lookup</h2>
         <p className="text-muted mb-8 max-w-2xl">
           WHOIS, DNS, SPF, DMARC, DKIM, BIMI, MTA-STS, and Certificate Transparency, all from one query.
         </p>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react';
-import Globe, { type GlobeInstance } from 'globe.gl';
+import type { GlobeInstance } from 'globe.gl';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
@@ -141,45 +141,62 @@ export default function Cheyenne(): JSX.Element {
     return () => window.clearInterval(timer);
   }, [playing, speed]);
 
-  // Globe initialisation (mirrors the repo's CtiGlobe pattern)
+  // Globe initialisation (mirrors the repo's CtiGlobe pattern). globe.gl is
+  // dynamic-imported because it touches `window` at module init (via
+  // three-conic-polygon-geometry), which crashed SSR prerendering of this
+  // route into an empty shell. The type-only import above keeps
+  // GlobeInstance typed without evaluating the library on the server.
   useEffect(() => {
     if (!containerRef.current || globeRef.current || tab !== 'board') return;
-    try {
-      const el = containerRef.current;
-      const globe = new Globe(el, { animateIn: true })
-        .width(el.clientWidth)
-        .height(el.clientHeight)
-        .globeImageUrl('/textures/earth-night.jpg')
-        .bumpImageUrl('/textures/earth-topology.png')
-        .backgroundImageUrl('')
-        .backgroundColor('rgba(0,0,0,0)')
-        .showAtmosphere(true)
-        .atmosphereColor('#4f8fff')
-        .atmosphereAltitude(0.18)
-        .onGlobeClick((coords) => {
-          setTarget({ lat: coords.lat, lng: coords.lng });
-          setTargetInput(`${coords.lat.toFixed(2)}, ${coords.lng.toFixed(2)}`);
-        })
-        .pointLabel((p: object) => {
-          const d = p as SatPoint;
-          return `<div style="font:12px monospace;background:#06090e;padding:6px 8px;border:1px solid #334">${esc(d.sat.name)}<br/>${d.point.lat.toFixed(2)}°, ${d.point.lon.toFixed(2)}° · ${Math.round(d.point.alt)} km</div>`;
-        })
-        .onPointClick((p: object) => setSelectedSat((p as SatPoint).sat));
-      globeRef.current = globe;
-      globe.pointOfView({ lat: target.lat, lng: target.lng, altitude: 2.1 }, 0);
-      const onResize = () => {
-        if (!containerRef.current || !globeRef.current) return;
-        globeRef.current.width(containerRef.current.clientWidth).height(containerRef.current.clientHeight);
-      };
-      window.addEventListener('resize', onResize);
-      return () => {
-        window.removeEventListener('resize', onResize);
-        globe._destructor?.();
-        globeRef.current = null;
-      };
-    } catch (err) {
-      setGlobeError(err instanceof Error ? err.message : String(err));
-    }
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
+    import('globe.gl')
+      .then(({ default: Globe }) => {
+        if (cancelled || !containerRef.current) return;
+        try {
+          const el = containerRef.current;
+          const globe = new Globe(el, { animateIn: true })
+            .width(el.clientWidth)
+            .height(el.clientHeight)
+            .globeImageUrl('/textures/earth-night.jpg')
+            .bumpImageUrl('/textures/earth-topology.png')
+            .backgroundImageUrl('')
+            .backgroundColor('rgba(0,0,0,0)')
+            .showAtmosphere(true)
+            .atmosphereColor('#4f8fff')
+            .atmosphereAltitude(0.18)
+            .onGlobeClick((coords) => {
+              setTarget({ lat: coords.lat, lng: coords.lng });
+              setTargetInput(`${coords.lat.toFixed(2)}, ${coords.lng.toFixed(2)}`);
+            })
+            .pointLabel((p: object) => {
+              const d = p as SatPoint;
+              return `<div style="font:12px monospace;background:#06090e;padding:6px 8px;border:1px solid #334">${esc(d.sat.name)}<br/>${d.point.lat.toFixed(2)}°, ${d.point.lon.toFixed(2)}° · ${Math.round(d.point.alt)} km</div>`;
+            })
+            .onPointClick((p: object) => setSelectedSat((p as SatPoint).sat));
+          globeRef.current = globe;
+          globe.pointOfView({ lat: target.lat, lng: target.lng, altitude: 2.1 }, 0);
+          const onResize = () => {
+            if (!containerRef.current || !globeRef.current) return;
+            globeRef.current.width(containerRef.current.clientWidth).height(containerRef.current.clientHeight);
+          };
+          window.addEventListener('resize', onResize);
+          cleanup = () => {
+            window.removeEventListener('resize', onResize);
+            globe._destructor?.();
+            globeRef.current = null;
+          };
+        } catch (err) {
+          if (!cancelled) setGlobeError(err instanceof Error ? err.message : String(err));
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) setGlobeError(err instanceof Error ? err.message : String(err));
+      });
+    return () => {
+      cancelled = true;
+      cleanup?.();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab]);
 

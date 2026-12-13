@@ -65,7 +65,8 @@ interface BuildState {
   error?: string;
 }
 
-export default function StixBuilder(): JSX.Element {
+export default function StixBuilder({ headingLevel = 1 }: { headingLevel?: 1 | 2 }): JSX.Element {
+  const HeadingTag = headingLevel === 2 ? 'h2' : 'h1';
   // /dfir/stix-builder/b/:bundleId enters deep-link mode and skips the input UI.
   const params = useParams<{ bundleId?: string }>();
   const deepLinkBundleId = params.bundleId;
@@ -250,7 +251,9 @@ export default function StixBuilder(): JSX.Element {
         <span className="inline-block text-eyebrow font-mono uppercase tracking-[0.2em] text-muted mb-3">
           DFIR · CTI / Intel
         </span>
-        <h1 className="text-3xl sm:text-4xl font-display font-bold leading-tight mb-2">STIX 2.1 Builder</h1>
+        <HeadingTag className="text-3xl sm:text-4xl font-display font-bold leading-tight mb-2">
+          STIX 2.1 Builder
+        </HeadingTag>
         <p className="text-sm text-muted max-w-3xl leading-relaxed">
           Turn a threat-report blurb, a flat IoC list, or a public URL into a strict STIX 2.1 bundle - heuristic actor /
           malware / CVE / IoC extraction, bulk-provider enrichment with composite risk scores, deterministic UUIDv5 IDs

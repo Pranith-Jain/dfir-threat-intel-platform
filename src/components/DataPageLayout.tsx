@@ -137,9 +137,19 @@ export function DataPageLayout({
 
       {!hideHeader && (
         <div className="animate-fade-in-up mb-10">
-          <h1 className="text-3xl sm:text-4xl font-display font-semibold tracking-[-1.28px] mb-2 flex items-center gap-3">
-            <span className={resolvedAccent}>{icon}</span> {title}
-          </h1>
+          {/* Nested layouts (hub tab components that render their own
+              DataPageLayout inside a hub's) demote to h2 — the outermost
+              layout owns the page's single h1, mirroring the meta/back-link
+              ownership above. Classes stay identical so visuals don't shift. */}
+          {insideLayout ? (
+            <h2 className="text-3xl sm:text-4xl font-display font-semibold tracking-[-1.28px] mb-2 flex items-center gap-3">
+              <span className={resolvedAccent}>{icon}</span> {title}
+            </h2>
+          ) : (
+            <h1 className="text-3xl sm:text-4xl font-display font-semibold tracking-[-1.28px] mb-2 flex items-center gap-3">
+              <span className={resolvedAccent}>{icon}</span> {title}
+            </h1>
+          )}
           {description && <p className="text-muted max-w-2xl leading-relaxed">{description}</p>}
           {headerExtra && <div className="mt-4">{headerExtra}</div>}
         </div>
