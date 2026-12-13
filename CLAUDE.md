@@ -1607,7 +1607,8 @@ Licence decides depth, per the usual rule:
 - `api/src/routes/recon-sources-edge-tools.ts` — 8 manifest routes + 6 live-proxy
   routes under `/api/v1/recon-sources/*` (all GET; mounted beside threatFeedRouter)
 - `src/pages/threatintel/ReconSources.tsx` — SPA at `/threatintel/recon-sources`
-  (Sources / Asset Discovery / AI Agents & Honeypots / OSINT Directory / Live APIs)
+  (one tab per source — 12 tabs, deep-linkable via `?tab=<source-id>`; each tab
+  lazy-loads `GET /api/v1/recon-sources/sources/:id`)
 - MCP + bridge: `rs_list_sources`, `rs_get_source`, `rs_list_asset_discovery`,
   `rs_recent_detections`, `rs_stats`
 - Rides `cti-verticals-sync.yml`. To rebuild: `node scripts/build-recon-sources.mjs`
