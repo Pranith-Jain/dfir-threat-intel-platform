@@ -91,6 +91,7 @@ const PLATFORM_LABELS: Record<string, string> = {
   bluesky: 'Bluesky',
   mastodon: 'Mastodon',
   reddit: 'Reddit',
+  hackernews: 'Hacker News',
   manual: 'Manual',
   rss: 'RSS',
   other: 'Other',

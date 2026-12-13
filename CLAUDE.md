@@ -247,7 +247,7 @@ checkout never needs the folder until someone rebuilds locally.
 
 **Weekly sync**: `.github/workflows/si-upstream-sync.yml` re-runs sync + build every Monday 06:00 UTC; opens a PR if `public/data/si/` changed.
 
-**MCP tool inventory**: 501 tools total across the `DFIR_MCP` Durable Object — DFIR/threat-intel tools (`check_ioc`, `lookup_cve`, `enrich_actor`, `lookup_domain`, etc.) + SI tools (`si_*`) + threat-intel vertical (`ti_*`) + NHI scanner (`nhi_*`) + depx (`depx_*`) + winreg (`winreg_*`) + HudsonRock (`hr_*`) + Telegram (`tg_*`) + workspace/notebook (`ws_*`, `notebook_*`) + passive DNS + IOC watchlist + report analysis + more. Regenerate `public/mcp-manifest.json` + `public/mcp/README.md` + `public/llms-full.txt` with `node scripts/build-mcp-manifest.mjs && node scripts/build-llms-full.mjs`.
+**MCP tool inventory**: 504 tools total across the `DFIR_MCP` Durable Object — DFIR/threat-intel tools (`check_ioc`, `lookup_cve`, `enrich_actor`, `lookup_domain`, etc.) + SI tools (`si_*`) + threat-intel vertical (`ti_*`) + NHI scanner (`nhi_*`) + depx (`depx_*`) + winreg (`winreg_*`) + HudsonRock (`hr_*`) + Telegram (`tg_*`) + workspace/notebook (`ws_*`, `notebook_*`) + passive DNS + IOC watchlist + report analysis + more. Regenerate `public/mcp-manifest.json` + `public/mcp/README.md` + `public/llms-full.txt` with `node scripts/build-mcp-manifest.mjs && node scripts/build-llms-full.mjs`.
 
 ## Threat Intel vertical — CVE/KEV/IOC/sector brief (v1)
 
@@ -561,7 +561,7 @@ Two replicated verticals added 2026-10-17, plus live integrations:
 for the digest) reused; `offseq-radar` RSS entry already in `src/data/rssFeeds.ts`.
 
 **CTIWatch rides** `.github/workflows/threat-intel-sync.yml`; OffSeq has its own active
-30-minute `.github/workflows/offseq-sync.yml`. Both regenerate `public/mcp-manifest.json` (now 501 tools).
+30-minute `.github/workflows/offseq-sync.yml`. Both regenerate `public/mcp-manifest.json` (now 504 tools).
 
 ## Content-generation system (/admin)
 
@@ -1780,3 +1780,53 @@ rows), `entries/buckets/bNN.json` (24 full-body shards, djb2(id) % 24), and
 
 Rides `cti-verticals-sync.yml`. To rebuild:
 `node scripts/sync-digital-selection.mjs`.
+
+## Social firehose live sources — Reddit / Telegram bridge / Bluesky+Mastodon+HN (2026-12-13)
+
+Reddit was frozen for weeks (the GitHub Action got per-IP 429s from shared
+runner IPs with no OAuth secrets; last-good data dated 2026-11-17). The
+primary path is now **keyless**:
+
+- **Reddit live (Arctic Shift)** — `api/src/lib/reddit-live.ts` queries the
+  public `arctic-shift.photon-reddit.com/api/posts/search` archive (Workers-
+  reachable, minutes-fresh) for 8 bounded subs inside the cron subrequest
+  budget, Cache-API-only 30 min. The `after=<now-7d>` window is load-bearing
+  (unbounded searches on large subs 422 server-side) and each sub retries
+  once. `fetchRedditFeed` serves live when ≥3 subs succeed, else merges live
+  items over the last-good `reddit-feed-data` branch / ASSETS snapshot. The CI
+  script (`scripts/fetch-reddit-feed.mjs`) is archive-first too, with the old
+  OAuth/RSS paths as per-sub fallback; pacing dropped 20s → 800ms on the
+  archive path. Cache key `v12-live`. Items carry `score`/`num_comments`
+  (CyberPulse maps them to likes/replies; SPA shows ▲/💬); stickied + NSFW
+  posts are filtered in the parsers. `GP_FEED_CACHE_KEYS` imports the route
+  cache-key constants (hardcoded copies for `reddit`/`x` had drifted stale).
+- **Telegram bridge fix** — `api/src/routes/telegram-feed.ts` RSS bridge now
+  uses the documented `tg.i-c-a.su/rss/<handle>` (the old `/rss/channel/…`
+  template silently returned a generic "Master Channel" sample feed), and
+  `parseRssToMessages` unescapes XML entities before stripping tags (the
+  bridge escapes its HTML). Bridge remains step 3 behind the GitHub
+  pre-baked cache + bounded live t.me scrape; response-level caching keeps
+  upstream load minimal (service asks for backend caching, 15 req/min).
+- **Bluesky/Mastodon** (`api/src/routes/x-feed.ts`) — Bluesky is API-first via
+  the keyless AT Protocol public API (`getAuthorFeed`, RSS deprecated) with
+  `at://` URIs rewritten to `bsky.app/profile/…/post/…` links; Mastodon keeps
+  RSS-first with a keyless REST fallback (lookup → statuses, reblogs
+  excluded), plus hashtag discovery (#cybersecurity/#infosec via
+  mastodon.social's public tag timeline — infosec.exchange tag timelines now
+  require auth; Bluesky `searchPosts` is auth-gated 403, deliberately unused).
+- **Hacker News** (`api/src/routes/hackernews-feed.ts`) — keyless Algolia
+  `search_by_date` (7-day window, 3 bounded queries); CyberPulse platform
+  `hackernews` (migration `0060`) + Social Firehose tab.
+- **MCP**: `reddit_search`, `reddit_subreddit_posts` (Arctic Shift) and
+  `tg_channel_posts` (`worker/lib/tg-ica.ts` + `api/` symlink, tg.i-c-a.su
+  JSON, 30-min Cache-API) in `worker/mcp-tools/scripts-render-ai.ts` + agent
+  bridge mirrors; manifest regenerated (504 tools).
+- The `reddit-feed.yml` Action is hourly (fallback snapshot only; Worker live
+  path is primary) with a freshness-verify step failing runs whose published
+  snapshot is >2h old or empty. Still manual: set
+  `REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET` repo secrets (register a "script"
+  app) so the Action's OAuth fallback stops eating per-IP 429s.
+- Tests: `api/test/lib/reddit-live.test.ts`,
+  `api/test/routes/telegram-rss-bridge.test.ts`,
+  `api/test/routes/hackernews-feed.test.ts`, `worker/lib/tg-ica.test.ts`,
+  `scripts/fetch-reddit-feed.test.mjs`.

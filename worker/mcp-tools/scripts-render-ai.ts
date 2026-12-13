@@ -14,6 +14,8 @@
 import { getScript, loadScriptsIndex } from '../lib/si-manifest';
 import { heatwaveLookup, heatwaveVerdict, normalizeHeatwaveDomain } from '../lib/heatwave';
 import { isValidChannelHandle, tgLiveSearch } from '../lib/tg-live-search';
+import { fetchTelegramChannelIca } from '../lib/tg-ica';
+import { fetchSubredditLive, searchRedditLive } from '../../api/src/lib/reddit-live';
 import { renderDashboard } from '../lib/si-svg-renderer';
 import type { RenderManifest } from '../lib/si-svg-renderer';
 import { untrustedToolResult } from './core';
@@ -469,6 +471,44 @@ export function registerScriptsRenderAiTools(h: McpToolHost): void {
         }
       }
       return untrustedToolResult(await tgLiveSearch(q, list, { maxResults: maxResults ?? 50 }));
+    }
+  );
+
+  h.tools(
+    'tg_channel_posts',
+    'Recent posts from ONE public Telegram channel via the keyless tg.i-c-a.su JSON reader (cached 30 min). Works for preview-dark channels that t.me/s does not expose. Media-only posts are dropped.',
+    {
+      channel: z.string().describe('Public channel handle, e.g. "breachdetect" or "cvenotify"'),
+      limit: z.number().int().min(1).max(50).optional().describe('Max posts (default 20, upstream-capped at 50 here)'),
+    },
+    async ({ channel, limit }) => untrustedToolResult(await fetchTelegramChannelIca(channel, limit ?? 20))
+  );
+
+  h.tools(
+    'reddit_search',
+    'Keyword-search public Reddit posts (title match, last 7 days) via the keyless Arctic Shift archive. Optionally scope to one subreddit. Reddit blocks direct API egress, so this reads the public archive mirror instead.',
+    {
+      q: z.string().describe('Keywords, e.g. "ransomware payment" or "CVE-2026"'),
+      subreddit: z.string().optional().describe('Limit to one subreddit, e.g. "cybersecurity"'),
+      limit: z.number().int().min(1).max(50).optional().describe('Max posts (default 20)'),
+    },
+    async ({ q, subreddit, limit }) => {
+      if (!q || !q.trim()) return untrustedToolResult({ error: 'invalid_query', hint: 'Provide q.' });
+      const items = await searchRedditLive(q.trim(), { subreddit, limit: limit ?? 20 });
+      return untrustedToolResult({ q, subreddit: subreddit ?? null, count: items.length, items });
+    }
+  );
+
+  h.tools(
+    'reddit_subreddit_posts',
+    'Latest posts from one subreddit via the keyless Arctic Shift archive (last 7 days, stickied/NSFW filtered).',
+    {
+      subreddit: z.string().describe('Subreddit name, e.g. "blueteamsec" (r/ prefix optional)'),
+      limit: z.number().int().min(1).max(50).optional().describe('Max posts (default 25)'),
+    },
+    async ({ subreddit, limit }) => {
+      const items = await fetchSubredditLive(subreddit, limit ?? 25);
+      return untrustedToolResult({ subreddit, count: items.length, items });
     }
   );
 

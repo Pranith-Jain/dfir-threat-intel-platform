@@ -23,6 +23,8 @@ interface RedditFeedItem {
   pub_date: string;
   text: string;
   author: string;
+  score?: number;
+  num_comments?: number;
 }
 
 interface RedditFeedResponse {
@@ -300,6 +302,12 @@ export default function RedditFirehose(): JSX.Element {
                 <div className="text-mini font-mono text-muted flex items-center gap-2 flex-wrap">
                   <span className={`px-1.5 py-0.5 rounded border ${TOPIC_PILL[it.sub_topic]}`}>{it.sub_label}</span>
                   <span>by {it.author || '-'}</span>
+                  {typeof it.score === 'number' && <span title="Upvotes">▲ {it.score}</span>}
+                  {typeof it.num_comments === 'number' && (
+                    <span className="inline-flex items-center gap-1" title="Comments">
+                      <MessageSquare size={11} /> {it.num_comments}
+                    </span>
+                  )}
                   <span className="ml-auto text-muted" title={it.pub_date}>
                     {shortRel(it.pub_date)}
                   </span>

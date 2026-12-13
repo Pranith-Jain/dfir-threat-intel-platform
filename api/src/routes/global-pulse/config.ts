@@ -2,6 +2,8 @@ import type { FeedQueueMessage } from '../../lib/live-iocs-slices';
 import { CVE_DIGEST_CACHE_KEY } from '../cve-digest';
 import { AI_LLM_SLICE_KEY } from '../ai-llm-intel';
 import { LIVE_IOCS_CACHE_KEY } from '../live-iocs';
+import { REDDIT_FEED_CACHE_KEY } from '../reddit-feed';
+import { X_FEED_CACHE_KEY } from '../x-feed';
 import { upstashConfigured, upstashGet, upstashSet, type UpstashEnv } from '../../lib/upstash-cache';
 
 /* ─── Global-pulse feed registry + queue warmer ─────────────────────────── */
@@ -80,8 +82,11 @@ export const gpWarmKey = (key: string): string => `gp:warm:${key}`;
 // version changes (the route's own `vN` suffix) or the live read silently
 // misses and falls back to the warm slice (correct, just older data).
 export const GP_FEED_CACHE_KEYS: Readonly<Record<string, string>> = {
-  reddit: 'https://reddit-feed-cache.internal/v11-raw',
-  x: 'https://x-feed-cache.internal/v7-25pc',
+  // Imported, not hardcoded: the reddit route bumped v11-raw → v12-live with
+  // the Arctic Shift path and the hardcoded copy here silently missed.
+  reddit: REDDIT_FEED_CACHE_KEY,
+  // Imported: route is at v9-25pc; the hardcoded v7 copy silently missed.
+  x: X_FEED_CACHE_KEY,
   telegram: 'https://telegram-feed-cache.internal/v13-telegram-me',
   actor: 'https://actor-timeline-cache.internal/v3-mti',
   iocc: 'https://ioc-correlation-cache.internal/v6-mti-hashes',

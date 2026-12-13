@@ -476,8 +476,12 @@ export async function fetchHtml(url: string): Promise<string | null> {
   return result;
 }
 
-const RSS_BRIDGES = [
-  (handle: string) => `https://tg.i-c-a.su/rss/channel/${encodeURIComponent(handle)}`,
+export const RSS_BRIDGES = [
+  // tg.i-c-a.su serves feeds at /rss/<handle> (documented on its homepage).
+  // The previous /rss/channel/<handle> template silently returned a generic
+  // "Master Channel" sample feed for every handle (verified live 2026-12-13),
+  // so this bridge never actually delivered the requested channel.
+  (handle: string) => `https://tg.i-c-a.su/rss/${encodeURIComponent(handle)}?limit=25`,
   (handle: string) => `https://rsshub.app/telegram/channel/${encodeURIComponent(handle)}`,
 ];
 
@@ -504,7 +508,7 @@ async function fetchRssFeed(handle: string): Promise<ParsedMessage[] | null> {
   return null;
 }
 
-function parseRssToMessages(xml: string): ParsedMessage[] {
+export function parseRssToMessages(xml: string): ParsedMessage[] {
   const items: ParsedMessage[] = [];
   const blocks = xml.split('<item>').slice(1);
   for (const block of blocks) {
@@ -519,13 +523,15 @@ function parseRssToMessages(xml: string): ParsedMessage[] {
     const title =
       /<title><!\[CDATA\[(.*?)\]\]><\/title>/.exec(content)?.[1] || /<title>(.*?)<\/title>/.exec(content)?.[1];
 
-    let text = (description || title || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '');
+    // tg.i-c-a.su XML-escapes the HTML body (&lt;br/&gt;&lt;a href=…&gt;), so
+    // unescape FIRST, then strip tags — the old order stripped nothing and
+    // left raw "&lt;br/&gt;" markup in the rendered text (verified on the
+    // live cvenotify feed, 2026-12-13).
+    let text = decodeEntities(description || title || '');
     text = text
-      .replace(/&amp;/g, '&')
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-      .replace(/&quot;/g, '"')
-      .replace(/&#39;/g, "'")
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<[^>]+>/g, '')
+      .replace(/[ \t]+/g, ' ')
       .trim();
     if (text.length > MAX_TEXT_LEN) text = text.slice(0, MAX_TEXT_LEN - 1) + '…';
 
