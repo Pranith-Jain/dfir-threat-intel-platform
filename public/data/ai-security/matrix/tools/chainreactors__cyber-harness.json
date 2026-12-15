@@ -1,0 +1,87 @@
+{
+  "slug": "chainreactors__cyber-harness",
+  "repo": "chainreactors/cyber-harness",
+  "category": "agent",
+  "scope": ["webapp", "network", "recon", "code", "binary"],
+  "stars": 503,
+  "description": "Cross-platform, single-binary agent harness for cybersecurity — composing auditable, distributed production systems that continuously converge toward determinism",
+  "homepage": null,
+  "added": "2026-12-11",
+  "checkedAt": "2026-12-14T03:21:38Z",
+  "pushedAt": "2026-12-13",
+  "daysIdle": 1,
+  "archived": false,
+  "license": "AGPL-3.0",
+  "upstream": {
+    "entry": {
+      "category": "agent",
+      "repo": "chainreactors/cyber-harness",
+      "scope": ["webapp", "network", "recon", "code", "binary"],
+      "added": "2026-12-11"
+    },
+    "written": {
+      "description": "A Go harness shipped as separate binaries: one runs agent tasks, scans and browser automation against a target, another has a model audit a source tree or binary. A web hub collects the sessions from scan and audit nodes running on other hosts."
+    },
+    "derived": {
+      "checked_at": "2026-12-14T03:21:38Z",
+      "cloned": true,
+      "alive": {
+        "archived": false,
+        "pushed_at": "2026-12-13",
+        "days_since_push": 1,
+        "total_commits": 1166,
+        "last100_span_days": 69,
+        "last100_authors": 5,
+        "last_commit_sha": "9253330",
+        "last_commit_message": "feat(terminal): native OS shell execution with tmux and command bridge (#225)\n\n* feat(terminal): run real native shells via persistent tmux scheduler and command bridge\n\nReplace the in-process mvdan/sh interpreter, built-in shortcut, and\ncustom shell parser with a unified native OS shell execution path backed\nby procbus.Manager (tmux) and a persistent loopback CommandBridge:\n\n- Expose registered in-process commands to real OS shells, subshells,\n  tmux PTYs, and Web PTY openers via reusable same-volume hardlink/symlink\n  shims and init() interception with validated loopback TCP dialing\n  (tools/terminal/bridge.go, bridge_unix.go, bridge_windows.go).\n- Park and schedule real persistent bash/sh (zero-temp-file NUL/line\n  delimited eval) and Windows pwsh (zero-temp-file in-memory scriptblock\n  over Win32 Named Pipe) sessions inside procbus.Manager with WarmShell()\n  join, proactive standby replenishment (>150ms busy / background / kill),\n  burst idle TTL retirement, per-call cwd/env isolation, and real OS PID /\n  Signal / tmux send-keys C-c forwarding (tools/terminal/persistent_shell.go).\n- Eliminate legacy special cases and temp-file workarounds: delete\n  interpreter.go, interpreter_panic_test.go, bash_syntax.go, and all\n  mvdan.cc/sh/v3 dependencies in tools/terminal; tag tmux control/full-capture\n  sessions directly from tmuxCommand instead of reparsing shell strings;\n  read -l - / /dev/stdin targets in-memory in spray and neutron without\n  temp files; and drain abandoned bridge commands on shell exit.\n- Use shell-aware quoting in cmd/cyber-scan direct mode and add cross-shell\n  (bash/pwsh/cmd) pipeline and scheduler regression tests.\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>\n\n* refactor(terminal): keep persistent shell pool internal and fix CI race/timeout issues\n\n- Simplify persistent_shell.go and shell_windows.go/shell_unix.go by removing\n  the Windows pwsh Named Pipe server and keeping persistent shell pooling as a\n  pure internal POSIX mechanism managed directly via managedProcess.\n- Stop registering idle pooled shell workers inside procbus.Manager so\n  Manager().List() and tmux ls only expose real user/task sessions (fixes\n  exts/inbox TestActiveCancellationStopsOwnedBackgroundJobs and removes\n  persistentShellKind filtering from tmux.go).\n- Set GORACE=atexit_sleep_ms=0 on CommandBridge child environments when not\n  explicitly configured, eliminating Go's 1s default TSAN exit sleep on every\n  short-lived shim invocation (fixes exts/jev -race timeout).\n- Guard gogo RunOptions.Output with a mutex-backed buffer in tools/gogo/gogo.go\n  so concurrent upstream scanner workers are race-free under -race.\n- Remove ad-hoc tools/terminal/perf_test.go benchmark scaffolding.\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>\n\n* refactor(terminal): remove persistent shell pool and cover complex multi-shell scenarios\n\nSimplify tools/terminal down to its three essential primitives: standard\nstdin/stdout/stderr pipes, procbus.Manager (tmux), and CommandBridge.\n\n- Delete tools/terminal/persistent_shell.go (-715 lines) and remove\n  WarmShell() from exts/terminal/extension.go and all pool/sentinel/warmup\n  state from BashTool. Every command runs directly as a clean native OS\n  shell process managed by procbus.Manager.\n- Route tmux send-keys C-c on non-TTY sessions through procbus.Manager.Stop\n  (SigInterrupt) instead of a custom stdin wrapper, and fall back to\n  process-tree termination on Windows if CTRL_BREAK_EVENT fails.\n- Pull shim stdin lazily on first read (frameStdinPull) so commands inside\n  shell while-read loops do not steal unread lines from the parent shell,\n  and avoid falling back to PATH lookup in bridge.handle after dynamic\n  command retraction.\n- Add real end-to-end verification tests covering:\n  - tmux new-session -d direct built-in pipelines, C-c cancellation, and\n    nested tmux invocations via bridge\n  - Web PTY Openers()[\"shell\"] inheriting bridge commands\n  - Both POSIX sh and bash with spaces/CJK workdirs, here-docs,\n    while-read + functions + trap EXIT, stdout/stderr split, raw 0x1e\n    bytes, >160 KiB SHA-256 lossless streams, and oversized scripts\n  - 8-way concurrent burst execution and dynamic command add/retract\n  - Windows PowerShell 5.1 (powershell.exe) alongside pwsh 7 and cmd,\n    including spaces/CJK workdirs and oversized scripts\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Code <noreply@anthropic.com>",
+        "last_commit_at": "2026-12-13",
+        "releases": 15,
+        "latest_release_at": "2026-11-14",
+        "days_since_release": 30,
+        "days_idle": 1,
+        "relocated": false,
+        "gone": false
+      },
+      "identity": {
+        "canonical_repo": "chainreactors/cyber-harness",
+        "stars": 503,
+        "forks": 100,
+        "created_at": "2026-05-07",
+        "is_fork": false,
+        "contributors": 11,
+        "top_contributor_share": 0.86,
+        "homepage": null,
+        "description": "Cross-platform, single-binary agent harness for cybersecurity — composing auditable, distributed production systems that continuously converge toward determinism",
+        "topics": ["agent-harness", "ai-agent", "autonomous-agents", "cross-platform", "cybersecurity"]
+      },
+      "licence": { "file": "AGPL-3.0", "api_spdx": "AGPL-3.0", "readme_claim": null, "conflict": null },
+      "shape": {
+        "loc": 252715,
+        "code_files": 1378,
+        "files": 1630,
+        "has_ci": true,
+        "has_tests": true,
+        "has_dockerfile": false,
+        "has_lockfile": true,
+        "ai_layer": true,
+        "providers": [],
+        "mcp_server": false,
+        "tool_defs": null,
+        "readme_tool_claim": null,
+        "evidence": null
+      },
+      "substrate": { "bundled": [], "manifests": [] },
+      "rebadge": null,
+      "risk": {
+        "licence": false,
+        "install": false,
+        "phones_home": false,
+        "opaque": true,
+        "host_access": false,
+        "advisory": false
+      },
+      "advisories": { "total": 0, "open": 0, "worst": null, "latest_at": null },
+      "risk_where": { "opaque": "web/frontend/src/gen/decision/claim_pb.ts:13" }
+    }
+  }
+}
