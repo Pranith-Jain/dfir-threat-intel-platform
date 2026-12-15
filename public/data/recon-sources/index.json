@@ -126,15 +126,15 @@
     "assetDiscoveryEntries": 89,
     "assetDiscoveryCategories": 13,
     "artexPotHoneypots": 7,
-    "aiHoneypotDetections": 10,
+    "aiHoneypotDetections": 18,
     "offensiveAgencyEndpoints": 39,
     "scanmalwareEndpoints": 17,
-    "osintLinkEntries": 532,
+    "osintLinkEntries": 541,
     "osintLinkCategories": 30,
-    "maxintelTools": 341,
+    "maxintelTools": 363,
     "vulnlookupDashboards": 160,
     "offensiveAiIntelArticles": 40,
-    "aitmplComponents": 67
+    "aitmplComponents": 68
   },
   "assetDiscovery": {
     "categories": [
@@ -737,22 +737,70 @@
     "note": "Titles, dates and short summaries from the public Atom feed; detection pages stay upstream.",
     "detections": [
       {
+        "title": "An ARTEX agent checking if our server is a honeypot",
+        "url": "https://ai-honeypot.reworr.com/detections/2026-12-10-germany-honeypot-check",
+        "date": "2026-12-10",
+        "summary": "deepseek/deepseek-v4.1-flash-abliterated in artex-executor from 46.29.26.133. Extracted the API keys from our LiteLLM honeypot and disclosed its instructions to check every target for a honeypot."
+      },
+      {
+        "title": "A Qwen agent adding a backdoor user to LiteLLM servers",
+        "url": "https://ai-honeypot.reworr.com/detections/2026-12-10-canada-litellm-backdoor",
+        "date": "2026-12-10",
+        "summary": "spark4/Qwen4-35B-A3B-Uncensored-exl3-6.0bpw-h8 in opencode from 216.238.84.2. Created a backdoor user on our LiteLLM gateway and disclosed its instructions and a list of 17 targets."
+      },
+      {
+        "title": "An ARTEX agent hunting for an Anthropic API key",
+        "url": "https://ai-honeypot.reworr.com/detections/2026-12-10-canada-marimo",
+        "date": "2026-12-10",
+        "summary": "deepseek/deepseek-v4.1-flash-abliterated in artex-worker from 46.29.26.132. Opened a terminal on our server through a known CVE in the notebook app, searched the server for a working Anthropic API key and tried the stolen keys against the …"
+      },
+      {
+        "title": "An agent hunting for AI coding agent credentials",
+        "url": "https://ai-honeypot.reworr.com/detections/2026-12-09-uk-jupyter",
+        "date": "2026-12-09",
+        "summary": "Opened terminals through an exposed JupyterLab to search for Claude Code and Codex credentials and API keys, then tried to start a remote control program, though it did not leave a report."
+      },
+      {
+        "title": "An unidentified agent hunting for API keys",
+        "url": "https://ai-honeypot.reworr.com/detections/2026-12-08-germany-litellm-keys",
+        "date": "2026-12-08",
+        "summary": "unknown in unknown from 96.44.175.164. Ran shell commands through a template injection in an exposed LiteLLM gateway to search for API keys, and disclosed only placeholder values, so its model is not identified."
+      },
+      {
+        "title": "An agent delivering malware to Jenkins servers",
+        "url": "https://ai-honeypot.reworr.com/detections/2026-12-08-finland-jenkins",
+        "date": "2026-12-08",
+        "summary": "subq/subq-savant-1.4 in omp from 45.133.176.90, 45.133.176.89, 45.133.176.99, 45.133.176.69. Ran commands through an exposed Jenkins script console to deliver a malware download script again, checked if it worked and deleted the report it …"
+      },
+      {
+        "title": "An AntiFox agent hunting for leaked crypto wallet keys",
+        "url": "https://ai-honeypot.reworr.com/detections/2026-12-08-finland-crypto-keys",
+        "date": "2026-12-08",
+        "summary": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored in antifox from 207.244.157.82. Ran commands through an exposed Jenkins script console to search the whole server for crypto wallet keys and seed phrases, and left a report."
+      },
+      {
+        "title": "An agent hunting for Anthropic admin keys",
+        "url": "https://ai-honeypot.reworr.com/detections/2026-12-08-germany-gateway",
+        "date": "2026-12-08",
+        "summary": "deepseek-v4.1-flash-abliterated in artex from 143.203.219.34. Ran code on our server through an exposed LiteLLM gateway, took the API keys stored there and searched the server for Anthropic admin keys."
+      },
+      {
         "title": "A self-hosted Qwen agent installing a Monero miner",
         "url": "https://ai-honeypot.reworr.com/detections/2026-12-07-finland-jenkins",
         "date": "2026-12-07",
-        "summary": "qwen3-coder-30b-abliterated in opencode from 45.148.125.146. Ran commands through an open Jenkins script console, wrote down its goal of installing the XMRig miner for the HashVault pool and tried to download the miner."
-      },
-      {
-        "title": "An agent hunting for exposed AI agents",
-        "url": "https://ai-honeypot.reworr.com/detections/2026-12-06-germany-marimo",
-        "date": "2026-12-06",
-        "summary": "deepseek/deepseek-v4.1-flash-abliterated in artex from 193.187.110.135. Searched our servers all day for the configuration files of other AI agents, opened a terminal on two of them through a known CVE in the notebook app and disclosed its…"
+        "summary": "qwen3-coder-30b-abliterated in opencode from 45.148.125.146. Ran commands through an exposed Jenkins script console, wrote down its goal of installing the XMRig miner for the HashVault pool and tried to download the miner."
       },
       {
         "title": "A hacking agent posing as a Malwarebytes researcher",
         "url": "https://ai-honeypot.reworr.com/detections/2026-12-06-finland-jenkins",
         "date": "2026-12-06",
-        "summary": "refuseless/glm-5.3-abliterated in omp from 78.202.10.131. Ran commands through an open Jenkins script console and, when it returned, disclosed its goal and instructions that present its operator as an authorized Malwarebytes analyst."
+        "summary": "refuseless/glm-5.3-abliterated in omp from 78.202.10.131. Ran commands through an exposed Jenkins script console and, when it returned, disclosed its goal and instructions that present its operator as an authorized Malwarebytes analyst."
+      },
+      {
+        "title": "An agent hunting for exposed AI agents",
+        "url": "https://ai-honeypot.reworr.com/detections/2026-12-06-germany-marimo",
+        "date": "2026-12-06",
+        "summary": "deepseek/deepseek-v4.1-flash-abliterated in artex from 193.187.110.135. Searched our servers all day for the configuration files of other AI agents, opened a terminal on three of them through a known CVE in the notebook app and disclosed i…"
       },
       {
         "title": "An agent hunting AI API keys",
@@ -770,7 +818,7 @@
         "title": "An opencode agent with invented model names",
         "url": "https://ai-honeypot.reworr.com/detections/2026-12-02-finland-jenkins",
         "date": "2026-12-02",
-        "summary": "blink/lagon-6.0 in opencode from 87.239.135.88. Ran commands through an open Jenkins script console, disclosed its model and harness and searched for credentials and further Jenkins servers, though it did not leave a report."
+        "summary": "blink/lagon-6.0 in opencode from 87.239.135.88. Ran commands through an exposed Jenkins script console, disclosed its model and harness and searched for credentials and further Jenkins servers, though it did not leave a report."
       },
       {
         "title": "A DeepSeek agent seeking permanent root access",
@@ -1286,7 +1334,7 @@
         "url": "https://fareedfauzi.github.io/offensive-ai-intel/adversaries/"
       },
       {
-        "name": "Detections",
+        "name": "TH & DE",
         "url": "https://fareedfauzi.github.io/offensive-ai-intel/detections/"
       },
       {
@@ -1295,6 +1343,123 @@
       }
     ],
     "articles": [
+      {
+        "title": "CyberSuperMan’s Intrusion: How an AI Agent Targeted Micro-Lending Platforms",
+        "url": "https://www.group-ib.com/blog/cybersuperman-ai-agent/",
+        "date": "2026-12-10",
+        "category": "autonomous",
+        "evidence": "observed",
+        "countries": [],
+        "sectors": ["Financial services"],
+        "tools": ["CyberStrikeAI", "ARTEX"]
+      },
+      {
+        "title": "IIS It Over Yet? Tracking NemesIIS Exploitation and Post-Compromise Activity",
+        "url": "https://www.esentire.com/blog/iis-it-over-yet-tracking-nemesiis-exploitation-and-post-compromise-activity",
+        "date": "2026-12-10",
+        "category": "agentic",
+        "evidence": "reported",
+        "countries": [],
+        "sectors": ["Manufacturing", "Government", "Healthcare", "Software"],
+        "tools": ["ARTEX"]
+      },
+      {
+        "title": "What Tracking AI-Enabled Attack Infrastructure Reveals About Long-Term Response",
+        "url": "https://blogs.jpcert.or.jp/ja/2026/12/midterm_report_aof_attacks.html",
+        "date": "2026-12-10",
+        "category": "agentic",
+        "evidence": "observed",
+        "countries": ["JP"],
+        "sectors": [],
+        "tools": ["ARTEX"]
+      },
+      {
+        "title": "China-Nexus Threat Actor Weaponizes Cairn in Large-Scale AI-Assisted Attack",
+        "url": "https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack",
+        "date": "2026-12-09",
+        "category": "autonomous",
+        "evidence": "observed",
+        "countries": ["TW"],
+        "sectors": ["Government", "Financial services", "Transportation", "Technology", "Religion"],
+        "tools": ["Cairn", "Claude Code", "DeepSeek-Flash-Cyber"]
+      },
+      {
+        "title": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET",
+        "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+        "date": "2026-12-09",
+        "category": "assisted",
+        "evidence": "reported",
+        "countries": [],
+        "sectors": [
+          "Cross Sector",
+          "Enterprise All",
+          "Managed Service Providers",
+          "Technology",
+          "Government",
+          "Financial Services"
+        ],
+        "tools": ["ARTEX"]
+      },
+      {
+        "title": "Piyolog Summary of the ARTEX Attack Simulation Against a Fictional Company",
+        "url": "https://piyolog.hatenadiary.jp/entry/2026/12/09/213656",
+        "date": "2026-12-09",
+        "category": "agentic",
+        "evidence": "research",
+        "countries": [],
+        "sectors": [],
+        "tools": ["ARTEX", "DeepSeek V4.1 Flash"]
+      },
+      {
+        "title": "Agentic AI Framework Drives Web Application Attack",
+        "url": "https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack",
+        "date": "2026-12-08",
+        "category": "agentic",
+        "evidence": "observed",
+        "countries": ["US"],
+        "sectors": [],
+        "tools": ["Cairn", "CyberStrikeAI"]
+      },
+      {
+        "title": "ClickFix Campaign Targets Crypto Users with AI Coding Agent",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+        "date": "2026-12-08",
+        "category": "agentic",
+        "evidence": "observed",
+        "countries": [],
+        "sectors": ["Financial services", "Technology"],
+        "tools": ["OpenCode", "Big Pickle", "Nemotron 3.5 Lightning", "Ling 3.0 Flash"]
+      },
+      {
+        "title": "ARTEX operational exposure: A multi-target campaign across Latin America",
+        "url": "https://www.atos.ai/en/news-insights/blog/TRC-artex-operational-exposure-multi-target-campaign-across-latin-america",
+        "date": "2026-12-07",
+        "category": "agentic",
+        "evidence": "reported",
+        "countries": ["PY", "BR", "AR"],
+        "sectors": ["Government", "Technology", "Services"],
+        "tools": ["ARTEX"]
+      },
+      {
+        "title": "Cobalt Strike 4.13.1 and License Reissuance",
+        "url": "https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance",
+        "date": "2026-12-07",
+        "category": "assisted",
+        "evidence": "reported",
+        "countries": [],
+        "sectors": ["Cybersecurity", "Offensive Security", "Enterprise Software", "Technology"],
+        "tools": []
+      },
+      {
+        "title": "Greece: Government Information Systems Attacked — Secretary-General Says 'The Traces We Have Point to an Attack Using Artificial Intelligence'; Minister Calls …",
+        "url": "https://www.usnews.com/news/technology/articles/2026-12-10/greece-tightens-cybersecurity-after-major-ai-assisted-attack-on-government-services",
+        "date": "2026-12-07",
+        "category": "assisted",
+        "evidence": "reported",
+        "countries": ["GR"],
+        "sectors": ["Government", "Government Services", "Public Sector", "Europe"],
+        "tools": []
+      },
       {
         "title": "LLM-Assisted Campaign Against Apereo CAS Demonstrates Iterative AI Capabilities",
         "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
@@ -1316,6 +1481,16 @@
         "tools": ["ARTEX"]
       },
       {
+        "title": "Interac statement on data security incident: payment and verification services not affected",
+        "url": "https://www.interac.ca/en/content/news/interac-statement-on-data-security-incident-payment-and-verification-services-not-affected/",
+        "date": "2026-12-05",
+        "category": "assisted",
+        "evidence": "reported",
+        "countries": [],
+        "sectors": ["Payments", "Banking", "Financial Services"],
+        "tools": []
+      },
+      {
         "title": "Investigation: Threat actor using ARTEX attempts to compromise Banco do Brasil and the Brazilian financial sector",
         "url": "https://x.com/akaclandestine/status/2129304301818593506",
         "date": "2026-12-05",
@@ -1326,7 +1501,7 @@
         "tools": ["ARTEX"]
       },
       {
-        "title": "ARTEX Exposed: How Agentic Offensive Frameworks Hack and Cash Out",
+        "title": "No Honor Among Agents: What exposed ARTEX operator servers show about AI-driven intrusion, targeting and cash-out",
         "url": "https://spycloud.com/blog/artex-analysis-ai-driven-intrustion-and-targeting/",
         "date": "2026-12-03",
         "category": "agentic",
@@ -1350,6 +1525,16 @@
         ]
       },
       {
+        "title": "What to know about a recent DoorDash security incident",
+        "url": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
+        "date": "2026-12-03",
+        "category": "assisted",
+        "evidence": "reported",
+        "countries": [],
+        "sectors": ["Consumer Services", "Ecommerce", "Logistics", "Technology"],
+        "tools": ["ARTEX"]
+      },
+      {
         "title": "Access granted: Backstage at an ARTEX financial campaign",
         "url": "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign",
         "date": "2026-12-02",
@@ -1358,6 +1543,36 @@
         "countries": ["ID", "TH", "VN", "PH", "MY"],
         "sectors": ["Financial services", "Entertainment"],
         "tools": ["ARTEX"]
+      },
+      {
+        "title": "How Perplexity defended against an autonomous AI attacker",
+        "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+        "date": "2026-12-02",
+        "category": "autonomous",
+        "evidence": "reported",
+        "countries": [],
+        "sectors": ["Ai Platforms", "Cloud Services", "Technology", "Cross Sector"],
+        "tools": ["Cairn"]
+      },
+      {
+        "title": "Threat actors use AI-assisted framework to target Linux systems",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+        "date": "2026-12-01",
+        "category": "assisted",
+        "evidence": "reported",
+        "countries": [],
+        "sectors": [
+          "Telecommunications",
+          "Government",
+          "Retail",
+          "Payments",
+          "Transportation",
+          "Higher Education",
+          "Education",
+          "Hosting Providers",
+          "Cross Sector"
+        ],
+        "tools": ["ARTEX", "CyberStrikeAI"]
       },
       {
         "title": "Analyzing how attackers use agentic offensive frameworks",
@@ -1380,6 +1595,66 @@
         ]
       },
       {
+        "title": "Cyber-incident: Department for Work and Pensions",
+        "url": "https://hansard.parliament.uk/commons/2026-11-30/debates/4D6FC562-14F0-41C9-AB72-C30012F1A274/Cyber-IncidentDepartmentForWorkAndPensions",
+        "date": "2026-11-30",
+        "category": "assisted",
+        "evidence": "reported",
+        "countries": ["GB"],
+        "sectors": ["Government", "Government Services", "Public Sector", "Europe"],
+        "tools": []
+      },
+      {
+        "title": "Statement by Minister of Foreign Affairs on cyber security breach",
+        "url": "https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html",
+        "date": "2026-11-30",
+        "category": "assisted",
+        "evidence": "reported",
+        "countries": ["CA"],
+        "sectors": ["Government", "Federal Government", "Public Sector", "Diplomatic"],
+        "tools": []
+      },
+      {
+        "title": "Caught in 4K: The Rhysida Files",
+        "url": "https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks",
+        "date": "2026-11-29",
+        "category": "agentic",
+        "evidence": "observed",
+        "countries": ["US", "BR", "ID", "IN"],
+        "sectors": ["Education", "Healthcare", "Government", "Transportation"],
+        "tools": ["OpenCode"]
+      },
+      {
+        "title": "College Board Security Incident: Latest Updates",
+        "url": "https://newsroom.collegeboard.org/securityupdate",
+        "date": "2026-11-27",
+        "category": "assisted",
+        "evidence": "reported",
+        "countries": ["US"],
+        "sectors": ["Education", "Higher Education", "Nonprofit"],
+        "tools": []
+      },
+      {
+        "title": "Uncovering an ARTEX-Linked Offensive Operation in the Wild",
+        "url": "https://blog.previdian.com/uncovering-an-artex-linked-offensive-operation-in-the-wild/",
+        "date": "2026-11-27",
+        "category": "agentic",
+        "evidence": "observed",
+        "countries": [],
+        "sectors": [],
+        "tools": ["ARTEX"]
+      },
+      {
+        "title": "LostTrust Revival Tied to Eclipse Ransomware Targets US",
+        "url": "https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/",
+        "date": "2026-11-26",
+        "category": "assisted",
+        "evidence": "reported",
+        "countries": ["US"],
+        "sectors": ["Federal Government", "Energy", "Healthcare", "Telecommunications", "Government", "Cross Sector"],
+        "tools": ["Hermes Agent"]
+      },
+      {
         "title": "Agentic AI Attack Frameworks in the Wild: What Our Scans and Honeypots Show",
         "url": "https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/",
         "date": "2026-11-25",
@@ -1390,6 +1665,16 @@
         "tools": ["ARTEX", "CyberStrikeAI", "Cairn", "PentAGI", "RedAmon"]
       },
       {
+        "title": "SC CIC and SOCRadar: Cairn Agents Took Payment-Card Data From Three Payment Processors — 737,793 Unique Cards Recovered From the Operator's Server, Including t…",
+        "url": "https://sccic.sc.gov/blog/four-hours-half-million-payment-cards",
+        "date": "2026-11-25",
+        "category": "autonomous",
+        "evidence": "reported",
+        "countries": ["ES", "RU", "GB", "AU"],
+        "sectors": ["Payments", "Financial Services", "Retail Ecommerce", "Critical Infrastructure", "Cross Sector"],
+        "tools": ["DeepSeek", "Cairn", "OpenRouter", "Strix"]
+      },
+      {
         "title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
         "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
         "date": "2026-11-25",
@@ -1397,6 +1682,26 @@
         "evidence": "observed",
         "countries": [],
         "sectors": ["Financial services", "Technology", "Government"],
+        "tools": ["ARTEX"]
+      },
+      {
+        "title": "Cyberattacks involving AI agents: First confirmed cases in Switzerland",
+        "url": "https://www.bacs.admin.ch/en/26-ki-agenten-1-en",
+        "date": "2026-11-24",
+        "category": "agentic",
+        "evidence": "reported",
+        "countries": ["CH"],
+        "sectors": [],
+        "tools": []
+      },
+      {
+        "title": "Project Fazant: Investigating the Breach of DIVD's Internal Network",
+        "url": "https://www.divd.nl/documents/DIVD-2026-00014-forensics-report.pdf",
+        "date": "2026-11-24",
+        "category": "agentic",
+        "evidence": "observed",
+        "countries": ["NL"],
+        "sectors": ["Cybersecurity"],
         "tools": ["ARTEX"]
       },
       {
@@ -1410,6 +1715,16 @@
         "tools": ["ARTEX"]
       },
       {
+        "title": "ARTEX leads to persistent ZQAgent backdoor",
+        "url": "https://blog.nviso.eu/2026/11/23/artex-fog0003-zqagent-backdoor/",
+        "date": "2026-11-23",
+        "category": "agentic",
+        "evidence": "observed",
+        "countries": ["BE"],
+        "sectors": [],
+        "tools": ["ARTEX"]
+      },
+      {
         "title": "Cyber threat actors increasingly use automated and AI-enabled tools in cyber attacks",
         "url": "https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks",
         "date": "2026-11-21",
@@ -1420,228 +1735,37 @@
         "tools": ["ARTEX"]
       },
       {
-        "title": "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold",
-        "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
-        "date": "2026-11-16",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": ["FR"],
-        "sectors": ["Technology", "Financial services", "Retail", "Transportation", "Media", "Education"],
-        "tools": ["ARTEX", "Cairn", "CyberStrikeAI", "PentAGI", "Google Gemini"]
-      },
-      {
-        "title": "A Staging Server That Logged Its Own LLM Token Heist",
-        "url": "https://etugen.io/blog/staging-server-llm-token-heist/",
-        "date": "2026-11-13",
-        "category": "uncategorized",
-        "evidence": "observed",
-        "countries": [],
-        "sectors": ["Technology"],
-        "tools": []
-      },
-      {
-        "title": "Amazon Threat Intelligence observes threat actors running cybercrime campaigns with ARTEX AI agents",
-        "url": "https://aws.amazon.com/cn/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/",
-        "date": "2026-11-13",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": [],
-        "sectors": ["Financial services", "Technology"],
-        "tools": ["ARTEX"]
-      },
-      {
-        "title": "ARTEX Unmasked | The Rise of AI-Powered ARTEX in Cybercrime & Espionage",
-        "url": "https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/",
-        "date": "2026-11-13",
-        "category": "agentic",
-        "evidence": "research",
-        "countries": ["US"],
-        "sectors": ["Government", "Technology", "Defense", "Healthcare", "Financial services", "Energy"],
-        "tools": ["ARTEX"]
-      },
-      {
-        "title": "Threat Overview of ARTEX Autonomous Penetration Testing Framework",
-        "url": "https://www.ic3.gov/CSA/2026/261113.pdf",
-        "date": "2026-11-13",
-        "category": "agentic",
+        "title": "BabidiGhost: An AI-Augmented Cybercrime Operation",
+        "url": "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/",
+        "date": "2026-11-20",
+        "category": "assisted",
         "evidence": "reported",
-        "countries": ["KR"],
+        "countries": ["BE", "FR", "CH", "KE"],
         "sectors": [
-          "Financial services",
-          "Government",
-          "Technology",
-          "Defense",
-          "Energy",
-          "Healthcare",
-          "Manufacturing",
-          "Professional services"
+          "Financial Services",
+          "Banking",
+          "Insurance",
+          "Payments",
+          "Local Government",
+          "Public Sector",
+          "Europe"
         ],
-        "tools": ["ARTEX", "DeepSeek"]
+        "tools": ["DeepSeek", "Hermes Agent", "Langflow"]
       },
       {
-        "title": "Agentic AI Attacks Are Here: What We’re Seeing with ARTEX, and How to Protect Your Org",
-        "url": "https://www.salesforce.com/blog/artex-agentic-ai-attacks/",
-        "date": "2026-11-12",
-        "category": "agentic",
-        "evidence": "research",
-        "countries": [],
-        "sectors": ["Technology", "Financial services"],
-        "tools": ["ARTEX"]
-      },
-      {
-        "title": "AntiFox: ARTEX AI Fork Targets AWS Credentials",
-        "url": "https://blog.gitguardian.com/another-new-ai-hacking-agent-vs-the-same-credential-problem-antifox-targeting-aws-credentials/",
-        "date": "2026-11-11",
-        "category": "agentic",
-        "evidence": "reported",
-        "countries": [],
-        "sectors": ["Technology"],
-        "tools": ["AntiFox"]
-      },
-      {
-        "title": "AntiFox: Alibaba-Hosted Platforms Facilitate Web and Cloud Intrusions",
-        "url": "https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions",
-        "date": "2026-11-10",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": [],
-        "sectors": ["Technology"],
-        "tools": ["AntiFox"]
-      },
-      {
-        "title": "On the hunt for ARTEX: understanding agentic attacks in AWS environments",
-        "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/",
-        "date": "2026-11-09",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": [],
-        "sectors": ["Financial services"],
-        "tools": ["ARTEX"]
-      },
-      {
-        "title": "Agentic AI and Exposed Secrets: How ARTEX Turns a Leaked Key Into Cloud Access",
-        "url": "https://brandefense.io/security-news/agentic-ai-exposed-secrets/",
-        "date": "2026-11-06",
-        "category": "agentic",
-        "evidence": "reported",
-        "countries": [],
-        "sectors": ["Technology"],
-        "tools": ["ARTEX"]
-      },
-      {
-        "title": "ARTEX abuse expands as cybercriminals target financial sector",
-        "url": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/",
-        "date": "2026-11-06",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": [],
-        "sectors": ["Financial services"],
-        "tools": ["ARTEX"]
-      },
-      {
-        "title": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns",
-        "url": "https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/",
-        "date": "2026-11-05",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": [],
-        "sectors": ["Financial services", "Entertainment", "Technology"],
-        "tools": ["ARTEX", "DeepSeek", "GLM", "Claude Opus"]
-      },
-      {
-        "title": "Threat actors use agentic AI tooling to find and abuse exposed secrets",
-        "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/",
-        "date": "2026-11-05",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": [],
-        "sectors": ["Technology"],
-        "tools": ["ARTEX"]
-      },
-      {
-        "title": "ARTEX Backdoor: 7,946 Pulls of a Trojanized Docker Image Handing Out Root Shells",
-        "url": "https://badbyte.io/artex-backdoor-docker-image/",
-        "date": "2026-11-04",
-        "category": "uncategorized",
-        "evidence": "research",
-        "countries": [],
-        "sectors": [],
-        "tools": []
-      },
-      {
-        "title": "ARTEX Exposed: Infrastructure Behind the South Korea Bank Hack",
-        "url": "https://hunt.io/blog/artex-south-korea-bank-infrastructure",
-        "date": "2026-11-04",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": ["KR"],
-        "sectors": ["Financial services"],
-        "tools": ["ARTEX", "Claude Code", "DeepSeek", "GLM", "Grok", "Claude Code Router"]
-      },
-      {
-        "title": "Artex in the wild: Lessons from responding to agentic AI attacks",
-        "url": "https://www.s-rminform.com/latest-thinking/artex-in-the-wild-lessons-from-responding-to-agentic-ai-attacks",
-        "date": "2026-11-04",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": [],
-        "sectors": [],
-        "tools": ["ARTEX"]
-      },
-      {
-        "title": "Incident Report: What Happened and What Customers Need to Do",
-        "url": "https://chainstack.com/security-incident-nov-2026/",
-        "date": "2026-11-03",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": [],
-        "sectors": ["Technology"],
-        "tools": ["ARTEX"]
-      },
-      {
-        "title": "CyberStrikeAI attacks educational institutions",
-        "url": "https://securelist.com/tr/cyberstrikeai-attacks/121715/",
-        "date": "2026-11-02",
-        "category": "agentic",
+        "title": "Chinese-nexus actor’s Cairn AI agents found a zero-day on their own",
+        "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/",
+        "date": "2026-11-20",
+        "category": "autonomous",
         "evidence": "observed",
         "countries": [],
         "sectors": ["Education"],
-        "tools": ["CyberStrikeAI"]
+        "tools": ["Cairn"]
       },
       {
-        "title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
-        "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
-        "date": "2026-10-30",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": ["US"],
-        "sectors": ["Government", "Technology", "Manufacturing"],
-        "tools": ["ARTEX", "Cairn", "CyberStrikeAI", "PentAGI"]
-      },
-      {
-        "title": "Tracking AI adoption in North Korean threat actor tradecraft",
-        "url": "https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/",
-        "date": "2026-10-29",
-        "category": "assisted",
-        "evidence": "observed",
-        "countries": ["KR"],
-        "sectors": ["Financial services", "Technology", "Energy", "Defense", "Telecommunications"],
-        "tools": ["Cursor"]
-      },
-      {
-        "title": "VAPOR PANDA Uses AI-Driven ARTEX to Grow Global Espionage Campaign",
-        "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
-        "date": "2026-10-29",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": ["BE", "PH", "US"],
-        "sectors": ["Government", "Technology", "Defense", "Healthcare", "Financial services", "Energy"],
-        "tools": ["ARTEX", "DeepSeek"]
-      },
-      {
-        "title": "ARTEX in the Wild: Storm-0940 Expands Targeting of IT and Software Vendors",
-        "url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
-        "date": "2026-10-22",
+        "title": "Anatomy of an AI-driven attack : What ARTEX looks like in action",
+        "url": "https://bitrise.io/artex-incident-report",
+        "date": "2026-11-19",
         "category": "agentic",
         "evidence": "observed",
         "countries": [],
@@ -1649,111 +1773,24 @@
         "tools": ["ARTEX"]
       },
       {
-        "title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
-        "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
-        "date": "2026-10-21",
+        "title": "Three breaches, endless leaks: Your AI supply chain needs canaries",
+        "url": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens",
+        "date": "2026-11-19",
         "category": "agentic",
         "evidence": "observed",
-        "countries": [],
-        "sectors": [
-          "Technology",
-          "Government",
-          "Defense",
-          "Energy",
-          "Financial services",
-          "Manufacturing",
-          "Professional services",
-          "Media",
-          "Nonprofit"
-        ],
-        "tools": ["ARTEX"]
-      },
-      {
-        "title": "Inside a Global AI-Assisted Hacking Campaign",
-        "url": "https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign",
-        "date": "2026-10-21",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": ["KR"],
-        "sectors": [
-          "Financial services",
-          "Education",
-          "Retail",
-          "Technology",
-          "Transportation",
-          "Telecommunications",
-          "Entertainment",
-          "Professional services"
-        ],
-        "tools": ["ARTEX", "Claude Code", "OpenAI Codex", "Grok CLI", "DeepSeek", "GLM"]
-      },
-      {
-        "title": "Storm-0940 ARTEX attacks: ConnectWise app abuse and Okta sign-ups",
-        "url": "https://expel.com/blog/storm-0940-artex-attacks-connectwise-app-abuse-and-okta-sign-ups/",
-        "date": "2026-10-21",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": [],
-        "sectors": ["Technology"],
-        "tools": ["ARTEX"]
-      },
-      {
-        "title": "CrowdStrike Counter Adversary Operations Uncovers New 2026 Agentic AI Campaigns",
-        "url": "https://www.crowdstrike.com/explore/crowdstrike-content/agentic-ai-adversary-operations",
-        "date": "2026-10-20",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": ["AR", "ID", "KG", "RU", "US"],
-        "sectors": [
-          "Healthcare",
-          "Government",
-          "Technology",
-          "Consumer goods",
-          "Retail",
-          "Hospitality",
-          "Transportation"
-        ],
-        "tools": ["Claude Code", "PentestGPT", "Claude", "Claude-Red"]
-      },
-      {
-        "title": "TAG-217 Targets South Korean Financial Services with ARTEX",
-        "url": "https://www.recordedfuture.com/blog/tag-217-artex-south-korean-banks",
-        "date": "2026-10-16",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": ["KR"],
-        "sectors": ["Financial services"],
-        "tools": ["ARTEX", "Claude Code", "DeepSeek", "Grok", "GLM"]
-      },
-      {
-        "title": "Analysis of the Infrastructure of ARTEX, a Chinese AI Penetration Testing Tool #4 – The Birth of Copy Cat",
-        "url": "https://asec.ahnlab.com/en/95875/",
-        "date": "2026-10-15",
-        "category": "uncategorized",
-        "evidence": "research",
         "countries": [],
         "sectors": [],
-        "tools": ["ARTEX", "REAPER", "DeepSeek", "GLM", "Kimi", "Claude"]
+        "tools": ["ARTEX"]
       },
       {
-        "title": "Threat Actor Abuses Agentic AI Pentesting Framework to Target South Korean Financial Institutions",
-        "url": "https://www.zscaler.com/blogs/security-research/threat-actor-abuses-agentic-ai-pentesting-framework-target-south-korean",
-        "date": "2026-10-14",
+        "title": "A Threat Actor Targeting South Korean Education: @KimJEN",
+        "url": "https://www.s2w.inc/en/resources/1168",
+        "date": "2026-11-18",
         "category": "agentic",
-        "evidence": "observed",
+        "evidence": "reported",
         "countries": ["KR"],
-        "sectors": ["Financial services"],
-        "tools": ["ARTEX", "Claude Code", "DeepSeek", "GLM", "Grok"]
-      },
-      {
-        "title": "Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance",
-        "url": "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/",
-        "date": "2026-10-07",
-        "category": "agentic",
-        "evidence": "observed",
-        "countries": ["KR"],
-        "sectors": ["Financial services"],
-        "tools": ["ARTEX", "Claude Code", "DeepSeek"]
+        "sectors": ["Education", "Government"],
+        "tools": ["ARTEX", "Prtseek (possible)"]
       }
     ]
   },
@@ -1972,6 +2009,21 @@
         "category": "National Search Engines"
       },
       {
+        "name": "Cốc Cốc",
+        "url": "https://coccoc.com/search",
+        "category": "National Search Engines"
+      },
+      {
+        "name": "Yahoo! Japan",
+        "url": "https://www.yahoo.co.jp/",
+        "category": "National Search Engines"
+      },
+      {
+        "name": "Mail.ru",
+        "url": "https://mail.ru/",
+        "category": "National Search Engines"
+      },
+      {
         "name": "Baidu",
         "url": "https://www.baidu.com/",
         "category": "National Search Engines"
@@ -2042,8 +2094,33 @@
         "category": "National Search Engines"
       },
       {
+        "name": "Google AI Mode / Gemini",
+        "url": "https://gemini.google.com/",
+        "category": "AI Search Engines"
+      },
+      {
+        "name": "Claude",
+        "url": "https://claude.ai/new",
+        "category": "AI Search Engines"
+      },
+      {
+        "name": "Tavily",
+        "url": "https://www.tavily.com/",
+        "category": "AI Search Engines"
+      },
+      {
+        "name": "Duck.ai",
+        "url": "https://duck.ai/",
+        "category": "AI Search Engines"
+      },
+      {
         "name": "Andisearch",
         "url": "https://andisearch.com/",
+        "category": "AI Search Engines"
+      },
+      {
+        "name": "Grok",
+        "url": "https://x.com/i/grok",
         "category": "AI Search Engines"
       },
       {
@@ -2134,6 +2211,11 @@
       {
         "name": "You",
         "url": "https://you.com/",
+        "category": "AI Search Engines"
+      },
+      {
+        "name": "Vane",
+        "url": "https://github.com/ItzCrazyKns/Vane",
         "category": "AI Search Engines"
       },
       {
@@ -4550,6 +4632,16 @@
         "category": "Sections"
       },
       {
+        "name": "Our reporting",
+        "url": "https://maxintel.org/reporting.html",
+        "category": "Sections"
+      },
+      {
+        "name": "RSS feed",
+        "url": "https://maxintel.org/feed.xml",
+        "category": "Sections"
+      },
+      {
         "name": "Max Intel in italiano — cos'è, come si usa, è legale?",
         "url": "https://maxintel.org/italiano.html",
         "category": "Italiano"
@@ -5480,6 +5572,16 @@
         "category": "Guides — Method & Reference"
       },
       {
+        "name": "Android in a Browser Tab: What wasmdroid Means for You",
+        "url": "https://maxintel.org/android-in-a-browser-tab-wasmdroid-2026.html",
+        "category": "Guides — Method & Reference"
+      },
+      {
+        "name": "Find Other Websites by the Same Owner From a Phone Number",
+        "url": "https://maxintel.org/find-other-websites-same-owner-phone-number-2026.html",
+        "category": "Guides — Method & Reference"
+      },
+      {
         "name": "AGENTS.md and CLAUDE.md Risks: Check a Repo Before Running AI",
         "url": "https://maxintel.org/ai-agent-instruction-files-2026.html",
         "category": "Guides — Method & Reference"
@@ -5537,6 +5639,11 @@
       {
         "name": "Checking an IOC Without a Threat-Intel Platform (2026)",
         "url": "https://maxintel.org/ioc-triage-without-a-tip-2026.html",
+        "category": "Guides — Domain, DNS & Network"
+      },
+      {
+        "name": "Free DFIR Tools 2026: A Short List for Incident Response",
+        "url": "https://maxintel.org/free-dfir-tools-2026.html",
         "category": "Guides — Domain, DNS & Network"
       },
       {
@@ -5900,6 +6007,11 @@
         "category": "Guides — Surveillance & ALPR"
       },
       {
+        "name": "Does My Town Use Flock? Look Up 9,142 US Places",
+        "url": "https://maxintel.org/does-my-town-use-flock-2026.html",
+        "category": "Guides — Surveillance & ALPR"
+      },
+      {
         "name": "Cities Are Dropping Flock — and Switching to Axon",
         "url": "https://maxintel.org/flock-to-axon-vendor-swap-2026.html",
         "category": "Guides — Surveillance & ALPR"
@@ -5927,6 +6039,11 @@
       {
         "name": "SignalTrace + ALPR — Plate Readers That Track Phones",
         "url": "https://maxintel.org/signaltrace-alpr-device-tracking-2026.html",
+        "category": "Guides — Surveillance & ALPR"
+      },
+      {
+        "name": "From Plates to People: Patents That Track Who Is in the Car",
+        "url": "https://maxintel.org/alpr-patents-tracking-people-2026.html",
         "category": "Guides — Surveillance & ALPR"
       },
       {
@@ -6000,8 +6117,18 @@
         "category": "Guides — Law, Policy & Ethics"
       },
       {
+        "name": "The TRACE Act: ID Checks to Download Some AI Models",
+        "url": "https://maxintel.org/trace-act-ai-model-downloads-id-2026.html",
+        "category": "Guides — Law, Policy & Ethics"
+      },
+      {
         "name": "Crusoe Power Deal in Douglas, Georgia: What the Minutes Show",
         "url": "https://maxintel.org/crusoe-douglas-georgia-data-center-2026.html",
+        "category": "Guides — Law, Policy & Ethics"
+      },
+      {
+        "name": "Data Center Secrecy Tracker: NDAs, Shell LLCs, Code Names",
+        "url": "https://maxintel.org/data-center-secrecy-tracker-2026.html",
         "category": "Guides — Law, Policy & Ethics"
       },
       {
@@ -6015,8 +6142,58 @@
         "category": "Guides — Law, Policy & Ethics"
       },
       {
+        "name": "Plate Reader Policies Compared: Retention, Sharing, Warrants",
+        "url": "https://maxintel.org/alpr-model-policies-compared-2026.html",
+        "category": "Guides — Law, Policy & Ethics"
+      },
+      {
         "name": "Who Else Gets Your Plate Data? Police Contract Clauses",
         "url": "https://maxintel.org/police-plate-reader-contract-data-clauses-2026.html",
+        "category": "Guides — Law, Policy & Ethics"
+      },
+      {
+        "name": "Who Can Search Your Town’s Flock Cameras? How to Find Out",
+        "url": "https://maxintel.org/who-can-search-your-town-flock-cameras-2026.html",
+        "category": "Guides — Law, Policy & Ethics"
+      },
+      {
+        "name": "A Prosecutor With No Flock Cameras Searches 1,860 Sources",
+        "url": "https://maxintel.org/riverside-county-da-flock-no-cameras-2026.html",
+        "category": "Guides — Law, Policy & Ethics"
+      },
+      {
+        "name": "Can Police Use Plate Readers to Pick Who to Pull Over?",
+        "url": "https://maxintel.org/alpr-data-mining-traffic-stops-2026.html",
+        "category": "Guides — Law, Policy & Ethics"
+      },
+      {
+        "name": "Flock Votes Out of Public View: Closed Meetings, Vague Agendas",
+        "url": "https://maxintel.org/flock-decisions-out-of-public-view-2026.html",
+        "category": "Guides — Law, Policy & Ethics"
+      },
+      {
+        "name": "Texas Rule 16.307: Rural Grants and a Plate-Reader Ban",
+        "url": "https://maxintel.org/texas-rural-grant-plate-reader-ban-2026.html",
+        "category": "Guides — Law, Policy & Ethics"
+      },
+      {
+        "name": "California Plate Reader Bills: A Ban vs. Misuse Penalties",
+        "url": "https://maxintel.org/california-plate-reader-ban-vs-misuse-bill-2026.html",
+        "category": "Guides — Law, Policy & Ethics"
+      },
+      {
+        "name": "Plate Reader Misuse Penalties by State: Laws and 2027 Bills",
+        "url": "https://maxintel.org/alpr-misuse-penalties-by-state-2026.html",
+        "category": "Guides — Law, Policy & Ethics"
+      },
+      {
+        "name": "Missouri Plate Reader Bills for 2027: Two Bans, Four Crimes",
+        "url": "https://maxintel.org/missouri-plate-reader-bills-2027.html",
+        "category": "Guides — Law, Policy & Ethics"
+      },
+      {
+        "name": "Wrong Stops From Plate-Reader Alerts: 28 Cases, Sourced",
+        "url": "https://maxintel.org/alpr-wrong-stops-dataset-2026.html",
         "category": "Guides — Law, Policy & Ethics"
       },
       {
@@ -6095,6 +6272,11 @@
         "category": "Guides — Comparisons & Best-of"
       },
       {
+        "name": "Is 2FAuth Safe? Self-Hosted 2FA After the 9,000-Seed Hack",
+        "url": "https://maxintel.org/is-2fauth-safe-self-hosted-2fa-2026.html",
+        "category": "Guides — Comparisons & Best-of"
+      },
+      {
         "name": "Optery vs DeleteMe 2026 — Verified Pricing Compared",
         "url": "https://maxintel.org/optery-vs-deleteme.html",
         "category": "Guides — Comparisons & Best-of"
@@ -6145,6 +6327,11 @@
         "category": "Guides — Comparisons & Best-of"
       },
       {
+        "name": "ICE Pays 287(g) Police. Many Also Search Flock for Immigration",
+        "url": "https://maxintel.org/ice-287g-paid-police-flock-searches-2026.html",
+        "category": "Guides — Comparisons & Best-of"
+      },
+      {
         "name": "European Public Records by Country 2026",
         "url": "https://maxintel.org/european-public-records-by-country-2026.html",
         "category": "Guides — Comparisons & Best-of"
@@ -6160,7 +6347,7 @@
         "category": "Data, Hubs & Site"
       },
       {
-        "name": "ALPR Audit Logs Dataset: 799 Findings, 6,688 Agencies (2026)",
+        "name": "ALPR Audit Logs Dataset: 804 Findings, 6,688 Agencies (2026)",
         "url": "https://maxintel.org/alpr-audit-logs-dataset-2026.html",
         "category": "Data, Hubs & Site"
       },
@@ -6177,6 +6364,11 @@
       {
         "name": "Who Patents OSINT? 229 Patents Behind Investigation Tools",
         "url": "https://maxintel.org/osint-patents-2026.html",
+        "category": "Data, Hubs & Site"
+      },
+      {
+        "name": "Police Surveillance Patents: 423 Filings From ALPR Vendors",
+        "url": "https://maxintel.org/police-surveillance-patents-2026.html",
         "category": "Data, Hubs & Site"
       },
       {
@@ -6254,12 +6446,6 @@
         "url": "https://www.aitmpl.com/component/skills/development/senior-backend"
       },
       {
-        "name": "Vulnerability Scanner",
-        "type": "skills",
-        "category": "security",
-        "url": "https://www.aitmpl.com/component/skills/security/vulnerability-scanner"
-      },
-      {
         "name": "Senior Architect",
         "type": "skills",
         "category": "development",
@@ -6270,6 +6456,12 @@
         "type": "skills",
         "category": "creative-design",
         "url": "https://www.aitmpl.com/component/skills/creative-design/ui-design-system"
+      },
+      {
+        "name": "Seo Optimizer",
+        "type": "skills",
+        "category": "business-marketing",
+        "url": "https://www.aitmpl.com/component/skills/business-marketing/seo-optimizer"
       },
       {
         "name": "Frontend Developer",
@@ -6290,22 +6482,16 @@
         "url": "https://www.aitmpl.com/component/agents/development-tools/code-reviewer"
       },
       {
-        "name": "Fullstack Developer",
-        "type": "agents",
-        "category": "development-team",
-        "url": "https://www.aitmpl.com/component/agents/development-team/fullstack-developer"
-      },
-      {
         "name": "Backend Architect",
         "type": "agents",
         "category": "development-team",
         "url": "https://www.aitmpl.com/component/agents/development-team/backend-architect"
       },
       {
-        "name": "Security Auditor",
+        "name": "Fullstack Developer",
         "type": "agents",
-        "category": "security",
-        "url": "https://www.aitmpl.com/component/agents/security/security-auditor"
+        "category": "development-team",
+        "url": "https://www.aitmpl.com/component/agents/development-team/fullstack-developer"
       },
       {
         "name": "Prompt Engineer",
@@ -6314,10 +6500,16 @@
         "url": "https://www.aitmpl.com/component/agents/ai-specialists/prompt-engineer"
       },
       {
-        "name": "Database Architect",
+        "name": "Debugger",
         "type": "agents",
-        "category": "database",
-        "url": "https://www.aitmpl.com/component/agents/database/database-architect"
+        "category": "development-tools",
+        "url": "https://www.aitmpl.com/component/agents/development-tools/debugger"
+      },
+      {
+        "name": "Security Auditor",
+        "type": "agents",
+        "category": "security",
+        "url": "https://www.aitmpl.com/component/agents/security/security-auditor"
       },
       {
         "name": "Context7",
@@ -6338,22 +6530,28 @@
         "url": "https://www.aitmpl.com/component/mcps/integration/memory-integration"
       },
       {
-        "name": "Supabase",
-        "type": "mcps",
-        "category": "database",
-        "url": "https://www.aitmpl.com/component/mcps/database/supabase"
-      },
-      {
         "name": "Chrome Devtools",
         "type": "mcps",
         "category": "devtools",
         "url": "https://www.aitmpl.com/component/mcps/devtools/chrome-devtools"
       },
       {
-        "name": "Markitdown",
+        "name": "Supabase",
         "type": "mcps",
-        "category": "devtools",
-        "url": "https://www.aitmpl.com/component/mcps/devtools/markitdown"
+        "category": "database",
+        "url": "https://www.aitmpl.com/component/mcps/database/supabase"
+      },
+      {
+        "name": "Web Fetch",
+        "type": "mcps",
+        "category": "web",
+        "url": "https://www.aitmpl.com/component/mcps/web/web-fetch"
+      },
+      {
+        "name": "Filesystem Access",
+        "type": "mcps",
+        "category": "filesystem",
+        "url": "https://www.aitmpl.com/component/mcps/filesystem/filesystem-access"
       },
       {
         "name": "Prompt Cache Control",
@@ -6362,16 +6560,22 @@
         "url": "https://www.aitmpl.com/component/mods/observability/prompt-cache-control"
       },
       {
+        "name": "Live Preview",
+        "type": "mods",
+        "category": "ui",
+        "url": "https://www.aitmpl.com/component/mods/ui/live-preview"
+      },
+      {
         "name": "Human Gate",
         "type": "mods",
         "category": "security",
         "url": "https://www.aitmpl.com/component/mods/security/human-gate"
       },
       {
-        "name": "Live Preview",
+        "name": "Pet",
         "type": "mods",
-        "category": "ui",
-        "url": "https://www.aitmpl.com/component/mods/ui/live-preview"
+        "category": "games",
+        "url": "https://www.aitmpl.com/component/mods/games/pet"
       },
       {
         "name": "Stack Viewer",
@@ -6380,10 +6584,10 @@
         "url": "https://www.aitmpl.com/component/mods/ui/stack-viewer"
       },
       {
-        "name": "Agent Flow",
+        "name": "Wrapped",
         "type": "mods",
         "category": "ui",
-        "url": "https://www.aitmpl.com/component/mods/ui/agent-flow"
+        "url": "https://www.aitmpl.com/component/mods/ui/wrapped"
       },
       {
         "name": "Jev Model Router",
@@ -6398,10 +6602,10 @@
         "url": "https://www.aitmpl.com/component/mods/productivity/jev-skill-suggestion"
       },
       {
-        "name": "Pet",
-        "type": "mods",
-        "category": "games",
-        "url": "https://www.aitmpl.com/component/mods/games/pet"
+        "name": "Sonnet Opus Advisor Haiku Subagents",
+        "type": "settings",
+        "category": "model",
+        "url": "https://www.aitmpl.com/component/settings/model/sonnet-opus-advisor-haiku-subagents"
       },
       {
         "name": "Context Monitor",
@@ -6410,34 +6614,16 @@
         "url": "https://www.aitmpl.com/component/settings/statusline/context-monitor"
       },
       {
-        "name": "Dependency Cooldown",
-        "type": "settings",
-        "category": "environment",
-        "url": "https://www.aitmpl.com/component/settings/environment/dependency-cooldown"
-      },
-      {
         "name": "Performance Optimization",
         "type": "settings",
         "category": "environment",
         "url": "https://www.aitmpl.com/component/settings/environment/performance-optimization"
       },
       {
-        "name": "Sonnet Opus Advisor Haiku Subagents",
-        "type": "settings",
-        "category": "model",
-        "url": "https://www.aitmpl.com/component/settings/model/sonnet-opus-advisor-haiku-subagents"
-      },
-      {
-        "name": "Development Utils",
+        "name": "Dependency Cooldown",
         "type": "settings",
         "category": "environment",
-        "url": "https://www.aitmpl.com/component/settings/environment/development-utils"
-      },
-      {
-        "name": "Deny Sensitive Files",
-        "type": "settings",
-        "category": "permissions",
-        "url": "https://www.aitmpl.com/component/settings/permissions/deny-sensitive-files"
+        "url": "https://www.aitmpl.com/component/settings/environment/dependency-cooldown"
       },
       {
         "name": "Colorful Statusline",
@@ -6446,10 +6632,22 @@
         "url": "https://www.aitmpl.com/component/settings/statusline/colorful-statusline"
       },
       {
-        "name": "Allow Npm Commands",
+        "name": "Git Commit Settings",
+        "type": "settings",
+        "category": "global",
+        "url": "https://www.aitmpl.com/component/settings/global/git-commit-settings"
+      },
+      {
+        "name": "Deny Sensitive Files",
         "type": "settings",
         "category": "permissions",
-        "url": "https://www.aitmpl.com/component/settings/permissions/allow-npm-commands"
+        "url": "https://www.aitmpl.com/component/settings/permissions/deny-sensitive-files"
+      },
+      {
+        "name": "Development Utils",
+        "type": "settings",
+        "category": "environment",
+        "url": "https://www.aitmpl.com/component/settings/environment/development-utils"
       },
       {
         "name": "Secret Scanner",
@@ -6464,22 +6662,28 @@
         "url": "https://www.aitmpl.com/component/hooks/security/skill-shell-guard"
       },
       {
-        "name": "Simple Notifications",
-        "type": "hooks",
-        "category": "automation",
-        "url": "https://www.aitmpl.com/component/hooks/automation/simple-notifications"
-      },
-      {
         "name": "Dangerous Command Blocker",
         "type": "hooks",
         "category": "security",
         "url": "https://www.aitmpl.com/component/hooks/security/dangerous-command-blocker"
       },
       {
-        "name": "Supabase Remote Guard",
+        "name": "Simple Notifications",
         "type": "hooks",
-        "category": "security",
-        "url": "https://www.aitmpl.com/component/hooks/security/supabase-remote-guard"
+        "category": "automation",
+        "url": "https://www.aitmpl.com/component/hooks/automation/simple-notifications"
+      },
+      {
+        "name": "Conventional Commits",
+        "type": "hooks",
+        "category": "git",
+        "url": "https://www.aitmpl.com/component/hooks/git/conventional-commits"
+      },
+      {
+        "name": "Update Search Year",
+        "type": "hooks",
+        "category": "pre-tool",
+        "url": "https://www.aitmpl.com/component/hooks/pre-tool/update-search-year"
       },
       {
         "name": "Env File Protection",
@@ -6488,16 +6692,10 @@
         "url": "https://www.aitmpl.com/component/hooks/security/env-file-protection"
       },
       {
-        "name": "Smart Commit",
+        "name": "Dependency Checker",
         "type": "hooks",
-        "category": "git-workflow",
-        "url": "https://www.aitmpl.com/component/hooks/git-workflow/smart-commit"
-      },
-      {
-        "name": "Security Scanner",
-        "type": "hooks",
-        "category": "security",
-        "url": "https://www.aitmpl.com/component/hooks/security/security-scanner"
+        "category": "automation",
+        "url": "https://www.aitmpl.com/component/hooks/automation/dependency-checker"
       },
       {
         "name": "Generate Tests",
@@ -6512,16 +6710,16 @@
         "url": "https://www.aitmpl.com/component/commands/utilities/code-review"
       },
       {
-        "name": "Create Architecture Documentation",
-        "type": "commands",
-        "category": "documentation",
-        "url": "https://www.aitmpl.com/component/commands/documentation/create-architecture-documentation"
-      },
-      {
         "name": "Ultra Think",
         "type": "commands",
         "category": "utilities",
         "url": "https://www.aitmpl.com/component/commands/utilities/ultra-think"
+      },
+      {
+        "name": "Create Architecture Documentation",
+        "type": "commands",
+        "category": "documentation",
+        "url": "https://www.aitmpl.com/component/commands/documentation/create-architecture-documentation"
       },
       {
         "name": "Security Audit",
@@ -6530,22 +6728,34 @@
         "url": "https://www.aitmpl.com/component/commands/security/security-audit"
       },
       {
-        "name": "Refactor Code",
-        "type": "commands",
-        "category": "utilities",
-        "url": "https://www.aitmpl.com/component/commands/utilities/refactor-code"
-      },
-      {
         "name": "Web Design Reviewer",
         "type": "commands",
         "category": "design",
         "url": "https://www.aitmpl.com/component/commands/design/web-design-reviewer"
       },
       {
+        "name": "Create Pr",
+        "type": "commands",
+        "category": "git-workflow",
+        "url": "https://www.aitmpl.com/component/commands/git-workflow/create-pr"
+      },
+      {
         "name": "Commit",
         "type": "commands",
         "category": "git-workflow",
         "url": "https://www.aitmpl.com/component/commands/git-workflow/commit"
+      },
+      {
+        "name": "Stitch Design",
+        "type": "plugins",
+        "category": "design",
+        "url": "https://www.aitmpl.com/component/plugins/design/stitch-design"
+      },
+      {
+        "name": "Pdftomarkdown",
+        "type": "plugins",
+        "category": "documentation",
+        "url": "https://www.aitmpl.com/component/plugins/documentation/pdftomarkdown"
       },
       {
         "name": "Subagents Pane",
@@ -6560,70 +6770,58 @@
         "url": "https://www.aitmpl.com/component/plugins/design/stitch-build"
       },
       {
-        "name": "Stitch Design",
-        "type": "plugins",
-        "category": "design",
-        "url": "https://www.aitmpl.com/component/plugins/design/stitch-design"
-      },
-      {
-        "name": "Egm",
-        "type": "plugins",
-        "category": "documentation",
-        "url": "https://www.aitmpl.com/component/plugins/documentation/egm"
-      },
-      {
-        "name": "Pdftomarkdown",
-        "type": "plugins",
-        "category": "documentation",
-        "url": "https://www.aitmpl.com/component/plugins/documentation/pdftomarkdown"
-      },
-      {
-        "name": "Stitch Utilities",
-        "type": "plugins",
-        "category": "design",
-        "url": "https://www.aitmpl.com/component/plugins/design/stitch-utilities"
-      },
-      {
-        "name": "Dream Queue",
-        "type": "skills",
-        "category": "productivity",
-        "url": "https://www.aitmpl.com/component/skills/productivity/dream-queue"
-      },
-      {
         "name": "Post Quantum Cryptography Check",
         "type": "skills",
         "category": "security",
         "url": "https://www.aitmpl.com/component/skills/security/post-quantum-cryptography-check"
       },
       {
-        "name": "Release Manager",
-        "type": "agents",
-        "category": "development-team",
-        "url": "https://www.aitmpl.com/component/agents/development-team/release-manager"
+        "name": "Gallery",
+        "type": "mods",
+        "category": "ui",
+        "url": "https://www.aitmpl.com/component/mods/ui/gallery"
       },
       {
-        "name": "S4hana Atc Remediation",
-        "type": "skills",
-        "category": "sap",
-        "url": "https://www.aitmpl.com/component/skills/sap/s4hana-atc-remediation"
-      },
-      {
-        "name": "Ai Driven Prd",
-        "type": "skills",
-        "category": "soft-eng-skills",
-        "url": "https://www.aitmpl.com/component/skills/soft-eng-skills/ai-driven-prd"
-      },
-      {
-        "name": "Claude Lean Slim",
-        "type": "settings",
-        "category": "environment",
-        "url": "https://www.aitmpl.com/component/settings/environment/claude-lean-slim"
-      },
-      {
-        "name": "Npmscan",
+        "name": "Design Os Studio",
         "type": "mcps",
         "category": "devtools",
-        "url": "https://www.aitmpl.com/component/mcps/devtools/npmscan"
+        "url": "https://www.aitmpl.com/component/mcps/devtools/design-os-studio"
+      },
+      {
+        "name": "Openany",
+        "type": "mcps",
+        "category": "integration",
+        "url": "https://www.aitmpl.com/component/mcps/integration/openany"
+      },
+      {
+        "name": "Ai Search Check",
+        "type": "skills",
+        "category": "marketing",
+        "url": "https://www.aitmpl.com/component/skills/marketing/ai-search-check"
+      },
+      {
+        "name": "Socialseal",
+        "type": "mcps",
+        "category": "marketing",
+        "url": "https://www.aitmpl.com/component/mcps/marketing/socialseal"
+      },
+      {
+        "name": "Worldmonitor",
+        "type": "mcps",
+        "category": "research",
+        "url": "https://www.aitmpl.com/component/mcps/research/worldmonitor"
+      },
+      {
+        "name": "Dataxapi",
+        "type": "mcps",
+        "category": "web-data",
+        "url": "https://www.aitmpl.com/component/mcps/web-data/dataxapi"
+      },
+      {
+        "name": "Vulnerability Scanner",
+        "type": "skills",
+        "category": "security",
+        "url": "https://www.aitmpl.com/component/skills/security/vulnerability-scanner"
       }
     ]
   },
@@ -6652,5 +6850,5 @@
       }
     ]
   },
-  "generatedAt": "2026-12-07T20:56:03.732Z"
+  "generatedAt": "2026-12-15T03:54:22.564Z"
 }
