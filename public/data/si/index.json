@@ -1,14 +1,14 @@
 {
   "source": "github.com/SCStelz/security-investigator",
   "license": "MIT",
-  "replicatedAt": "2026-12-07",
+  "replicatedAt": "2026-12-15",
   "counts": {
-    "skills": 33,
-    "queries": 67,
+    "skills": 36,
+    "queries": 83,
     "automations": 3,
-    "docs": 11,
+    "docs": 12,
     "referenceData": 14,
-    "routingPromptBytes": 95462,
+    "routingPromptBytes": 97912,
     "scripts": 2
   },
   "skills": [
@@ -190,7 +190,7 @@
       ],
       "hasAssets": false,
       "hasSvgWidgets": false,
-      "sizeBytes": 14267
+      "sizeBytes": 14449
     },
     {
       "slug": "data-security-analysis",
@@ -224,7 +224,7 @@
       "triggerKeywords": [],
       "hasAssets": true,
       "hasSvgWidgets": false,
-      "sizeBytes": 76726
+      "sizeBytes": 99299
     },
     {
       "slug": "email-threat-posture",
@@ -272,7 +272,7 @@
       ],
       "hasAssets": false,
       "hasSvgWidgets": false,
-      "sizeBytes": 60130
+      "sizeBytes": 70678
     },
     {
       "slug": "geomap-visualization",
@@ -399,7 +399,7 @@
       ],
       "hasAssets": false,
       "hasSvgWidgets": false,
-      "sizeBytes": 22476
+      "sizeBytes": 23588
     },
     {
       "slug": "mcp-usage-monitoring",
@@ -436,6 +436,16 @@
       "sizeBytes": 39858
     },
     {
+      "slug": "perception-assess-identity-risk",
+      "name": "perception-assess-identity-risk",
+      "category": "Other",
+      "description": "Assess one user-assigned managed identity with Microsoft Perception (\"Assess identity risks\", Recon Agent, assess-identity-risk playbook) via the Perception MCP. Picks the identity from a free Exposure Graph shortlist when none is given, checks the Recon Agent can read the subscription before any paid run, reuses an existing session or (only after explicit cost confirmation) starts one, validates the report (a \"Low\" verdict from a run whose access was denied is a coverage failure, not an all-clear), and cross-checks the identity''s roles, scope and the resources that can use it against the Exposure Graph. Tags Perception output [perception: session ...] until re-checked. Requires the Perception MCP; stops politely if it is not configured. Trigger keywords: \"perception identity risk\", \"assess identity risks\", \"perception managed identity\", \"assess this managed identity with perception\", \"perception assess identity\".",
+      "triggerKeywords": [],
+      "hasAssets": false,
+      "hasSvgWidgets": false,
+      "sizeBytes": 9023
+    },
+    {
       "slug": "perception-extract-threat-intel",
       "name": "perception-extract-threat-intel",
       "category": "Other",
@@ -446,6 +456,16 @@
       "sizeBytes": 16179
     },
     {
+      "slug": "perception-identify-attack-paths",
+      "name": "perception-identify-attack-paths",
+      "category": "Other",
+      "description": "Find, read, verify and (only after an explicit cost confirmation) start a Microsoft Perception \"Identify attack paths\" run (Recon Agent, run-reconnaissance playbook) for an Azure subscription via the Perception MCP. Reuses an existing finished session, runs a free Recon-agent access pre-flight and a starting-point shortlist from the Exposure Graph, handles the portal-only selection pause, validates the report (a \"succeeded\" run with denied access is a coverage failure, not an all-clear), checks High and Medium claims against live data, and compares with the exposure view. Tags Perception output [perception: session ...] until re-checked. Requires the Perception MCP; stops politely if it is not configured. Trigger keywords: \"perception attack paths\", \"identify attack paths\", \"perception recon\", \"recon agent\", \"run reconnaissance\", \"perception reconnaissance report\", \"attack paths in subscription\".",
+      "triggerKeywords": [],
+      "hasAssets": false,
+      "hasSvgWidgets": false,
+      "sizeBytes": 10359
+    },
+    {
       "slug": "perception-investigate-attack",
       "name": "perception-investigate-attack",
       "category": "Other",
@@ -453,7 +473,17 @@
       "triggerKeywords": [],
       "hasAssets": false,
       "hasSvgWidgets": false,
-      "sizeBytes": 9327
+      "sizeBytes": 9452
+    },
+    {
+      "slug": "perception-plan-posture-remediation",
+      "name": "perception-plan-posture-remediation",
+      "category": "Other",
+      "description": "Read, validate, track over time and (only after an explicit cost confirmation) start a Microsoft Perception \"Plan for posture remediation\" run (Posture Prioritization Agent, prioritize-posture playbook, no input) via the Perception MCP. Reuses a recent run (many people run it), applies a freshness gate tuned for a weekly cadence, parses the ranked risks (normally 10), keeps a local history ledger so a trend view (new, still present, candidate resolved) survives the short MCP session list, re-tests each theme against this repo''s own data, and warns about duplicate runs. Perception rankings are not stable run to run, so no single run is treated as the priority list. Requires the Perception MCP; stops politely if it is not configured. Trigger keywords: \"perception posture\", \"plan for posture remediation\", \"posture remediation plan\", \"perception top actions\", \"posture prioritization\", \"what should we fix first perception\", \"perception posture trend\".",
+      "triggerKeywords": [],
+      "hasAssets": false,
+      "hasSvgWidgets": false,
+      "sizeBytes": 10452
     },
     {
       "slug": "perception-protect-against-threat",
@@ -463,7 +493,7 @@
       "triggerKeywords": [],
       "hasAssets": false,
       "hasSvgWidgets": false,
-      "sizeBytes": 10636
+      "sizeBytes": 11097
     },
     {
       "slug": "perception-triage-alert",
@@ -473,7 +503,7 @@
       "triggerKeywords": [],
       "hasAssets": true,
       "hasSvgWidgets": false,
-      "sizeBytes": 15958
+      "sizeBytes": 16435
     },
     {
       "slug": "perception-tune-detection",
@@ -517,11 +547,11 @@
       "slug": "threat-intel-campaign",
       "name": "threat-intel-campaign",
       "category": "Tooling",
-      "description": "Turn a published threat-intelligence article into a tested threat-hunting campaign. Reads a platform-agnostic RSS/Atom feed (feed_url is a parameter — nothing vendor-specific is hardcoded), triages articles from a recent window, applies a huntability relevance gate to decide whether an article warrants a campaign, then writes/tests/tunes KQL hunts and publishes them as a campaign file under queries/threat-intelligence/YYYY-MM/. Also supports a single-article mode (pass an article URL directly). Side-effect-free: it writes campaign files and regenerates the manifest/TOCs but performs NO git commits or PRs — branch/PR orchestration belongs to the calling automation. Trigger keywords: \"threat intel campaign\", \"ingest threat intelligence\", \"TI feed\", \"write hunts from this article\", \"threat intelligence blog\", \"build a hunting campaign\".",
+      "description": "Turn a published threat-intelligence article into a tested threat-hunting campaign. Reads a platform-agnostic RSS/Atom feed (feed_url is a parameter — nothing vendor-specific is hardcoded), triages articles from a recent window, applies a huntability relevance gate to decide whether an article warrants a campaign, then writes/tests/tunes KQL hunts and publishes them as a campaign file under queries/threat-intelligence/YYYY-MM/. Also supports a single-article mode (pass an article URL directly) and a Perception mode (pass a finished Microsoft Perception \"Protect against a threat\" session, or let the skill pick recent candidates; the Threat Intelligence and Detection Authoring reports replace the article and the hunts are re-tested in Advanced Hunting). Side-effect-free: it writes campaign files and regenerates the manifest/TOCs but performs NO git commits or PRs — branch/PR orchestration belongs to the calling automation. Trigger keywords: \"threat intel campaign\", \"ingest threat intelligence\", \"TI feed\", \"write hunts from this article\", \"threat intelligence blog\", \"build a hunting campaign\".",
       "triggerKeywords": [],
       "hasAssets": false,
       "hasSvgWidgets": false,
-      "sizeBytes": 26523
+      "sizeBytes": 41949
     },
     {
       "slug": "threat-pulse",
@@ -562,7 +592,7 @@
       "subdomain": null,
       "title": "Agent 365 Observability — AI Agent Telemetry Hunting",
       "filename": "agent365_observability.md",
-      "sizeBytes": 124821
+      "sizeBytes": 126218
     },
     {
       "slug": "cloud/anomaly_threat_detection",
@@ -578,7 +608,7 @@
       "subdomain": null,
       "title": "Azure Blob Storage — Defensive Program & Threat Hunting Campaign",
       "filename": "azure_blob_storage_defense_program.md",
-      "sizeBytes": 64628
+      "sizeBytes": 74310
     },
     {
       "slug": "cloud/cloudappevents_exploration",
@@ -586,7 +616,7 @@
       "subdomain": null,
       "title": "CloudAppEvents Exploration - Microsoft Sentinel Queries",
       "filename": "cloudappevents_exploration.md",
-      "sizeBytes": 27758
+      "sizeBytes": 31733
     },
     {
       "slug": "cloud/copilot_activity_investigation",
@@ -594,7 +624,7 @@
       "subdomain": null,
       "title": "Copilot & AI Activity Investigation — Reconstructing AI Usage in IR",
       "filename": "copilot_activity_investigation.md",
-      "sizeBytes": 37400
+      "sizeBytes": 41408
     },
     {
       "slug": "cloud/easm_asset_inventory",
@@ -602,7 +632,7 @@
       "subdomain": null,
       "title": "Defender EASM — Asset Inventory & Risk Exploration",
       "filename": "easm_asset_inventory.md",
-      "sizeBytes": 20234
+      "sizeBytes": 20214
     },
     {
       "slug": "cloud/entra_agent_identity",
@@ -618,7 +648,7 @@
       "subdomain": null,
       "title": "ExposureGraph Critical Assets & Attack Paths - Complete Query Library",
       "filename": "exposure_graph_attack_paths.md",
-      "sizeBytes": 82517
+      "sizeBytes": 87785
     },
     {
       "slug": "cloud/graph_api_security_monitoring",
@@ -626,7 +656,7 @@
       "subdomain": null,
       "title": "Graph API Security Monitoring — Threat Detection & Abuse Hunting",
       "filename": "graph_api_security_monitoring.md",
-      "sizeBytes": 36647
+      "sizeBytes": 45945
     },
     {
       "slug": "cloud/keyvault_storage_access_monitoring",
@@ -634,7 +664,23 @@
       "subdomain": null,
       "title": "Key Vault & Storage Account Access Monitoring",
       "filename": "keyvault_storage_access_monitoring.md",
-      "sizeBytes": 47777
+      "sizeBytes": 55133
+    },
+    {
+      "slug": "cloud/perception_posture_verification",
+      "domain": "cloud",
+      "subdomain": null,
+      "title": "Perception Posture Plan — Theme Re-Test Queries",
+      "filename": "perception_posture_verification.md",
+      "sizeBytes": 7956
+    },
+    {
+      "slug": "cloud/perception_recon_verification",
+      "domain": "cloud",
+      "subdomain": null,
+      "title": "Perception Recon Agent — Pre-flight, Candidate and Verification Queries",
+      "filename": "perception_recon_verification.md",
+      "sizeBytes": 14301
     },
     {
       "slug": "cloud/sap_threat_detection",
@@ -674,7 +720,7 @@
       "subdomain": null,
       "title": "Email Threat Detection & Investigation Queries",
       "filename": "email_threat_detection.md",
-      "sizeBytes": 50075
+      "sizeBytes": 61209
     },
     {
       "slug": "endpoint/asset_vulnerability_report",
@@ -690,7 +736,7 @@
       "subdomain": null,
       "title": "Attack Disruption & Endpoint Logon Forensics",
       "filename": "device_logon_attack_disruption.md",
-      "sizeBytes": 19614
+      "sizeBytes": 22050
     },
     {
       "slug": "endpoint/endpoint_failed_connections",
@@ -698,7 +744,7 @@
       "subdomain": null,
       "title": "Defender for Endpoint - Failed Connections & Logon Attempts",
       "filename": "endpoint_failed_connections.md",
-      "sizeBytes": 49193
+      "sizeBytes": 51963
     },
     {
       "slug": "endpoint/local_ai_agent_discovery",
@@ -714,7 +760,7 @@
       "subdomain": null,
       "title": "OpenClaw Shadow AI Agent — Threat Hunting Queries",
       "filename": "openclaw_shadow_ai_hunting.md",
-      "sizeBytes": 24906
+      "sizeBytes": 32971
     },
     {
       "slug": "endpoint/rare_process_chains",
@@ -730,7 +776,7 @@
       "subdomain": null,
       "title": "RDP Threat Detection — Brute-Force, Lateral Movement & External Access",
       "filename": "rdp_threat_detection.md",
-      "sizeBytes": 43454
+      "sizeBytes": 54427
     },
     {
       "slug": "endpoint/smb_threat_detection",
@@ -738,7 +784,7 @@
       "subdomain": null,
       "title": "SMB/NTLM Threat Detection — Brute-Force, Lateral Movement & External Access",
       "filename": "smb_threat_detection.md",
-      "sizeBytes": 41265
+      "sizeBytes": 53063
     },
     {
       "slug": "endpoint/startup_folder_persistence",
@@ -746,7 +792,7 @@
       "subdomain": null,
       "title": "Windows Startup Folder Persistence Hunting",
       "filename": "startup_folder_persistence.md",
-      "sizeBytes": 32408
+      "sizeBytes": 42606
     },
     {
       "slug": "identity/aitm_threat_detection",
@@ -754,7 +800,7 @@
       "subdomain": null,
       "title": "AiTM / Adversary-in-the-Middle — Defensive Program & Hunting Playbook",
       "filename": "aitm_threat_detection.md",
-      "sizeBytes": 51855
+      "sizeBytes": 61213
     },
     {
       "slug": "identity/app_credential_management",
@@ -762,7 +808,7 @@
       "subdomain": null,
       "title": "Application & Service Principal Credential Management Queries",
       "filename": "app_credential_management.md",
-      "sizeBytes": 25537
+      "sizeBytes": 33748
     },
     {
       "slug": "identity/app_registration_abuse_chains",
@@ -778,7 +824,7 @@
       "subdomain": null,
       "title": "AI-Enabled Device Code Phishing — Hunting & Detection Queries",
       "filename": "device_code_phishing.md",
-      "sizeBytes": 29867
+      "sizeBytes": 42738
     },
     {
       "slug": "identity/mcp_anomaly_detection_kql_jobs",
@@ -786,7 +832,7 @@
       "subdomain": null,
       "title": "MCP Anomaly Detection — Sentinel Data Lake KQL Jobs",
       "filename": "mcp_anomaly_detection_kql_jobs.md",
-      "sizeBytes": 55191
+      "sizeBytes": 59903
     },
     {
       "slug": "identity/privileged_account_detection",
@@ -794,7 +840,7 @@
       "subdomain": null,
       "title": "Privileged Account Creation & Escalation Detection",
       "filename": "privileged_account_detection.md",
-      "sizeBytes": 26155
+      "sizeBytes": 36243
     },
     {
       "slug": "identity/service_principal_scope_drift",
@@ -810,7 +856,7 @@
       "subdomain": null,
       "title": "Microsoft Teams — Threat Defense Program & Hunting Playbook",
       "filename": "teams_threat_defense_program.md",
-      "sizeBytes": 84091
+      "sizeBytes": 104475
     },
     {
       "slug": "incidents/security_incident_analysis",
@@ -826,7 +872,7 @@
       "subdomain": null,
       "title": "Global Secure Access — Generative AI Insights (Client GenAI + Agent MCP)",
       "filename": "gsa_generative_ai_insights.md",
-      "sizeBytes": 31301
+      "sizeBytes": 34408
     },
     {
       "slug": "network/internet_exposure_analysis",
@@ -834,7 +880,7 @@
       "subdomain": null,
       "title": "Internet Exposure Analysis",
       "filename": "internet_exposure_analysis.md",
-      "sizeBytes": 35253
+      "sizeBytes": 43996
     },
     {
       "slug": "network/network_anomaly_detection",
@@ -850,7 +896,7 @@
       "subdomain": "2026-02",
       "title": "Infostealer Hunting Campaign — PXA Stealer, Eternidade, CrystalPDF & macOS Stealers",
       "filename": "infostealer_hunting_campaign.md",
-      "sizeBytes": 50398
+      "sizeBytes": 81287
     },
     {
       "slug": "threat-intelligence/2026-03/npm_supply_chain_attack",
@@ -858,7 +904,7 @@
       "subdomain": "2026-03",
       "title": "npm Supply Chain Attack Hunting — axios Compromise",
       "filename": "npm_supply_chain_attack.md",
-      "sizeBytes": 60031
+      "sizeBytes": 80358
     },
     {
       "slug": "threat-intelligence/2026-03/python_supply_chain_attack",
@@ -866,7 +912,7 @@
       "subdomain": "2026-03",
       "title": "Python Supply Chain Attack Hunting — LiteLLM / PyPI Compromise",
       "filename": "python_supply_chain_attack.md",
-      "sizeBytes": 69196
+      "sizeBytes": 90618
     },
     {
       "slug": "threat-intelligence/2026-04/adobe_reader_zero_day_hunt",
@@ -874,7 +920,7 @@
       "subdomain": "2026-04",
       "title": "Adobe Reader Zero-Day Exploitation & NTLM Leak Hunting Campaign",
       "filename": "adobe_reader_zero_day_hunt.md",
-      "sizeBytes": 39593
+      "sizeBytes": 52511
     },
     {
       "slug": "threat-intelligence/2026-04/dns_hijacking_soho_compromise",
@@ -882,7 +928,7 @@
       "subdomain": "2026-04",
       "title": "DNS Hijacking via SOHO Router Compromise — Detection Queries",
       "filename": "dns_hijacking_soho_compromise.md",
-      "sizeBytes": 25498
+      "sizeBytes": 33713
     },
     {
       "slug": "threat-intelligence/2026-04/email_threat_landscape_q1_2026",
@@ -890,7 +936,7 @@
       "subdomain": "2026-04",
       "title": "Email Threat Landscape Q1 2026 — TTPs & IOCs",
       "filename": "email_threat_landscape_q1_2026.md",
-      "sizeBytes": 26127
+      "sizeBytes": 37273
     },
     {
       "slug": "threat-intelligence/2026-04/sapphire_sleet_macos_intrusion",
@@ -898,7 +944,7 @@
       "subdomain": "2026-04",
       "title": "Sapphire Sleet macOS Intrusion — From Lure to Compromise",
       "filename": "sapphire_sleet_macos_intrusion.md",
-      "sizeBytes": 35583
+      "sizeBytes": 48923
     },
     {
       "slug": "threat-intelligence/2026-04/storm_1175_medusa_ransomware_campaign",
@@ -906,7 +952,7 @@
       "subdomain": "2026-04",
       "title": "Storm-1175 / Medusa Ransomware — Threat Hunting Campaign",
       "filename": "storm_1175_medusa_ransomware_campaign.md",
-      "sizeBytes": 33441
+      "sizeBytes": 52816
     },
     {
       "slug": "threat-intelligence/2026-04/storm_2755_payroll_pirate",
@@ -914,7 +960,7 @@
       "subdomain": "2026-04",
       "title": "Storm-2755 \"Payroll Pirate\" — AiTM Campaign Targeting Canadian Employees",
       "filename": "storm_2755_payroll_pirate.md",
-      "sizeBytes": 31700
+      "sizeBytes": 41688
     },
     {
       "slug": "threat-intelligence/2026-05/code_of_conduct_aitm_phishing",
@@ -922,7 +968,7 @@
       "subdomain": "2026-05",
       "title": "Code of Conduct AiTM Phishing Campaign — TTPs & IOCs",
       "filename": "code_of_conduct_aitm_phishing.md",
-      "sizeBytes": 27431
+      "sizeBytes": 37063
     },
     {
       "slug": "threat-intelligence/2026-05/gentlemen_ransomware_go_encryptor",
@@ -930,7 +976,7 @@
       "subdomain": "2026-05",
       "title": "The Gentlemen Ransomware (Storm-2697) — Threat Hunts",
       "filename": "gentlemen_ransomware_go_encryptor.md",
-      "sizeBytes": 24747
+      "sizeBytes": 34091
     },
     {
       "slug": "threat-intelligence/2026-05/kazuar_secret_blizzard",
@@ -938,7 +984,7 @@
       "subdomain": "2026-05",
       "title": "Kazuar / Secret Blizzard (Turla) — Threat Hunts",
       "filename": "kazuar_secret_blizzard.md",
-      "sizeBytes": 26017
+      "sizeBytes": 31205
     },
     {
       "slug": "threat-intelligence/2026-05/npm_dependency_confusion",
@@ -946,7 +992,7 @@
       "subdomain": "2026-05",
       "title": "npm Dependency Confusion Campaign Hunting — 33 Malicious Packages (May 2026)",
       "filename": "npm_dependency_confusion.md",
-      "sizeBytes": 59102
+      "sizeBytes": 73423
     },
     {
       "slug": "threat-intelligence/2026-05/trusted_third_party_intrusion",
@@ -954,7 +1000,7 @@
       "subdomain": "2026-05",
       "title": "Trusted Third-Party Intrusion (HPE OA / HPOM Abuse) — TTPs & Hunting",
       "filename": "trusted_third_party_intrusion.md",
-      "sizeBytes": 44192
+      "sizeBytes": 58053
     },
     {
       "slug": "threat-intelligence/2026-06/ai_brands_as_bait_social_engineering",
@@ -962,7 +1008,7 @@
       "subdomain": "2026-06",
       "title": "AI Brands as Bait — Social Engineering Threat Hunts",
       "filename": "ai_brands_as_bait_social_engineering.md",
-      "sizeBytes": 28072
+      "sizeBytes": 34312
     },
     {
       "slug": "threat-intelligence/2026-06/mastra_npm_supply_chain",
@@ -970,7 +1016,7 @@
       "subdomain": "2026-06",
       "title": "Sapphire Sleet — Mastra npm Supply Chain Compromise (easy-day-js) — Threat Hunts",
       "filename": "mastra_npm_supply_chain.md",
-      "sizeBytes": 25670
+      "sizeBytes": 35793
     },
     {
       "slug": "threat-intelligence/2026-06/stealc_amadey_infostealer",
@@ -978,7 +1024,7 @@
       "subdomain": "2026-06",
       "title": "StealC & Amadey — Infostealer + Loader-as-a-Service — Threat Hunts",
       "filename": "stealc_amadey_infostealer.md",
-      "sizeBytes": 25098
+      "sizeBytes": 33352
     },
     {
       "slug": "threat-intelligence/2026-07/acr_stealer_clickfix_intrusion_chains",
@@ -986,7 +1032,7 @@
       "subdomain": "2026-07",
       "title": "ACR Stealer — ClickFix Intrusion Chains (WebDAV/Python & MSHTA/Steganography) — Threat Hunts",
       "filename": "acr_stealer_clickfix_intrusion_chains.md",
-      "sizeBytes": 29584
+      "sizeBytes": 38078
     },
     {
       "slug": "threat-intelligence/2026-07/asyncapi_npm_import_time_compromise",
@@ -994,7 +1040,7 @@
       "subdomain": "2026-07",
       "title": "AsyncAPI npm Supply Chain Compromise — Import-Time Payload (Miasma) — Threat Hunts",
       "filename": "asyncapi_npm_import_time_compromise.md",
-      "sizeBytes": 30169
+      "sizeBytes": 41599
     },
     {
       "slug": "threat-intelligence/2026-07/email_threat_landscape_q2_2026",
@@ -1002,7 +1048,7 @@
       "subdomain": "2026-07",
       "title": "Email Threat Landscape Q2 2026 — Notable Campaign Hunts",
       "filename": "email_threat_landscape_q2_2026.md",
-      "sizeBytes": 30107
+      "sizeBytes": 36703
     },
     {
       "slug": "threat-intelligence/2026-07/legacyhive_profsvc_hive_hijack",
@@ -1010,7 +1056,7 @@
       "subdomain": "2026-07",
       "title": "LegacyHive — ProfSvc Registry Hive Hijack Local Privilege Escalation — Threat Hunts",
       "filename": "legacyhive_profsvc_hive_hijack.md",
-      "sizeBytes": 34852
+      "sizeBytes": 42914
     },
     {
       "slug": "threat-intelligence/2026-08/deadlock_ransomware_rust_encryptor",
@@ -1018,7 +1064,7 @@
       "subdomain": "2026-08",
       "title": "DeadLock Ransomware — Rust Encryptor Threat Hunts",
       "filename": "deadlock_ransomware_rust_encryptor.md",
-      "sizeBytes": 22915
+      "sizeBytes": 31172
     },
     {
       "slug": "threat-intelligence/2026-08/macos_clickfix_fingerprinting_gate",
@@ -1026,7 +1072,7 @@
       "subdomain": "2026-08",
       "title": "macOS ClickFix — Cloaked Fingerprinting Gates Delivering AMOS/MacSync — Threat Hunts",
       "filename": "macos_clickfix_fingerprinting_gate.md",
-      "sizeBytes": 17255
+      "sizeBytes": 18963
     },
     {
       "slug": "threat-intelligence/2026-09/ai_assisted_executive_impersonation_invoice_fraud",
@@ -1034,7 +1080,7 @@
       "subdomain": "2026-09",
       "title": "AI-Assisted Executive Impersonation and Vendor Invoice Fraud (ACH) — Threat Hunts",
       "filename": "ai_assisted_executive_impersonation_invoice_fraud.md",
-      "sizeBytes": 38380
+      "sizeBytes": 40460
     },
     {
       "slug": "threat-intelligence/2026-09/ascii_smuggling_phishing_evasion",
@@ -1042,7 +1088,7 @@
       "subdomain": "2026-09",
       "title": "ASCII Smuggling — Invisible Unicode Tag Characters for Phishing Filter Evasion — Threat Hunts",
       "filename": "ascii_smuggling_phishing_evasion.md",
-      "sizeBytes": 34993
+      "sizeBytes": 38558
     },
     {
       "slug": "threat-intelligence/2026-09/counterfeit_installers_fake_download_sites",
@@ -1050,7 +1096,7 @@
       "subdomain": "2026-09",
       "title": "Counterfeit Software Installers — Silver Fox-Consistent Fake Download Sites to Persistent Implant — Threat Hunts",
       "filename": "counterfeit_installers_fake_download_sites.md",
-      "sizeBytes": 61951
+      "sizeBytes": 79153
     },
     {
       "slug": "threat-intelligence/2026-09/eviltokens_storm_2992_device_code_postcompromise",
@@ -1066,7 +1112,7 @@
       "subdomain": "2026-09",
       "title": "Passkey-Themed Social Engineering → MFA Persistence, Graph Reconnaissance and Cloud Data Collection — Threat Hunts",
       "filename": "passkey_themed_social_engineering_cloud_compromise.md",
-      "sizeBytes": 65746
+      "sizeBytes": 67651
     },
     {
       "slug": "threat-intelligence/2026-09/storm_2570_ransomware_affiliate_tradecraft",
@@ -1074,7 +1120,7 @@
       "subdomain": "2026-09",
       "title": "Storm-2570 — Cross-RaaS Ransomware Affiliate Tradecraft (Qilin, DragonForce, Anubis, BERT) — Threat Hunts",
       "filename": "storm_2570_ransomware_affiliate_tradecraft.md",
-      "sizeBytes": 58919
+      "sizeBytes": 60923
     },
     {
       "slug": "threat-intelligence/2026-09/storm_3168_agentic_cloud_spn_destruction",
@@ -1082,7 +1128,7 @@
       "subdomain": "2026-09",
       "title": "Storm-3168 (JADEPUFFER) — Agentic Azure Destruction via Compromised Service Principals — Threat Hunts",
       "filename": "storm_3168_agentic_cloud_spn_destruction.md",
-      "sizeBytes": 53123
+      "sizeBytes": 62702
     },
     {
       "slug": "threat-intelligence/2026-09/teams_helpdesk_impersonation_nodejs_implant",
@@ -1090,7 +1136,119 @@
       "subdomain": "2026-09",
       "title": "Teams Helpdesk Impersonation — Remote Session to MSI Loader, Node.js Implant, and WinRM Lateral Movement — Threat Hunts",
       "filename": "teams_helpdesk_impersonation_nodejs_implant.md",
-      "sizeBytes": 52130
+      "sizeBytes": 60222
+    },
+    {
+      "slug": "threat-intelligence/2026-10/litellm_1_107_0_privcollect_supply_chain",
+      "domain": "threat-intelligence",
+      "subdomain": "2026-10",
+      "title": "LiteLLM 1.107.0 Supply Chain Compromise (PRIVCOLLECT) — Threat Hunts",
+      "filename": "litellm_1_107_0_privcollect_supply_chain.md",
+      "sizeBytes": 49220
+    },
+    {
+      "slug": "threat-intelligence/2026-10/storm_3285_entra_to_aws_federation_abuse",
+      "domain": "threat-intelligence",
+      "subdomain": "2026-10",
+      "title": "Storm-3285 — Entra ID to AWS Federation Abuse Hunts",
+      "filename": "storm_3285_entra_to_aws_federation_abuse.md",
+      "sizeBytes": 36163
+    },
+    {
+      "slug": "threat-intelligence/2026-11/storm_3014_valid_account_cloud_data_extortion",
+      "domain": "threat-intelligence",
+      "subdomain": "2026-11",
+      "title": "Storm-3014 — Valid-Account Cloud Data Theft and Extortion Hunts",
+      "filename": "storm_3014_valid_account_cloud_data_extortion.md",
+      "sizeBytes": 39779
+    },
+    {
+      "slug": "threat-intelligence/2026-12/artex_ai_agent_pentest_framework",
+      "domain": "threat-intelligence",
+      "subdomain": "2026-12",
+      "title": "ARTEX — AI-Agent-Driven Offensive Framework — Threat Hunts",
+      "filename": "artex_ai_agent_pentest_framework.md",
+      "sizeBytes": 48418
+    },
+    {
+      "slug": "threat-intelligence/2026-12/aspnet_iis_cve_2026_142748_105519_exploitation",
+      "domain": "threat-intelligence",
+      "subdomain": "2026-12",
+      "title": "ASP.NET CVE-2026-142748 and IIS CVE-2026-105519 — Exploitation Threat Hunts",
+      "filename": "aspnet_iis_cve_2026_142748_105519_exploitation.md",
+      "sizeBytes": 53316
+    },
+    {
+      "slug": "threat-intelligence/2026-12/cyberstrikeai_linux_application_server_intrusion",
+      "domain": "threat-intelligence",
+      "subdomain": "2026-12",
+      "title": "CyberStrikeAI-Linked Operation Against Linux Application Servers — Threat Hunts",
+      "filename": "cyberstrikeai_linux_application_server_intrusion.md",
+      "sizeBytes": 61286
+    },
+    {
+      "slug": "threat-intelligence/2026-12/obsidian_sandstorm_github_requireobject_backdoor",
+      "domain": "threat-intelligence",
+      "subdomain": "2026-12",
+      "title": "Obsidian Sandstorm — Spoofed GitHub Repositories and the requireObject.js JavaScript Backdoor Hunts",
+      "filename": "obsidian_sandstorm_github_requireobject_backdoor.md",
+      "sizeBytes": 46966
+    },
+    {
+      "slug": "threat-intelligence/2026-12/onyx_sleet_apt45_intrusion_tradecraft",
+      "domain": "threat-intelligence",
+      "subdomain": "2026-12",
+      "title": "Onyx Sleet (APT45 / Andariel) — Intrusion Tradecraft and Indicator Hunts",
+      "filename": "onyx_sleet_apt45_intrusion_tradecraft.md",
+      "sizeBytes": 62317
+    },
+    {
+      "slug": "threat-intelligence/2026-12/persistence_by_design_teams_autohotkey_edge_native_messaging",
+      "domain": "threat-intelligence",
+      "subdomain": "2026-12",
+      "title": "Persistence by Design — Teams Lure, Renamed AutoHotkey, Edge Extension and Python Native Messaging Backdoor — Threat Hunts",
+      "filename": "persistence_by_design_teams_autohotkey_edge_native_messaging.md",
+      "sizeBytes": 44187
+    },
+    {
+      "slug": "threat-intelligence/2026-12/php_cve_2026_109618_109619_rce",
+      "domain": "threat-intelligence",
+      "subdomain": "2026-12",
+      "title": "PHP CVE-2026-109618 and CVE-2026-109619 — Critical PHP Remote Code Execution Hunts",
+      "filename": "php_cve_2026_109618_109619_rce.md",
+      "sizeBytes": 28682
+    },
+    {
+      "slug": "threat-intelligence/2026-12/remoteaxiom_hazel_sandstorm_onedrive_dll_sideload",
+      "domain": "threat-intelligence",
+      "subdomain": "2026-12",
+      "title": "RemoteAxiom (Hazel Sandstorm) — OneDrive Updater DLL Side-Loading and Cloudflare Workers C2 Hunts",
+      "filename": "remoteaxiom_hazel_sandstorm_onedrive_dll_sideload.md",
+      "sizeBytes": 65964
+    },
+    {
+      "slug": "threat-intelligence/2026-12/serdia_agentic_updater_supply_chain_credential_theft",
+      "domain": "threat-intelligence",
+      "subdomain": "2026-12",
+      "title": "SerDia Updater Supply Chain Compromise — Agentic Credential-Theft Hunts",
+      "filename": "serdia_agentic_updater_supply_chain_credential_theft.md",
+      "sizeBytes": 82079
+    },
+    {
+      "slug": "threat-intelligence/2026-12/storm_2838_clickfix_modelorat_ransomware_affiliate",
+      "domain": "threat-intelligence",
+      "subdomain": "2026-12",
+      "title": "Storm-2838 — ClickFix, ModeloRAT and Ransomware Affiliate Tradecraft Hunts",
+      "filename": "storm_2838_clickfix_modelorat_ransomware_affiliate.md",
+      "sizeBytes": 46655
+    },
+    {
+      "slug": "threat-intelligence/2026-12/storm_3355_n0n_credential_stuffing_ransomware",
+      "domain": "threat-intelligence",
+      "subdomain": "2026-12",
+      "title": "Storm-3355 (n0n Group) — Credential Stuffing and n0n Ransomware Hunts",
+      "filename": "storm_3355_n0n_credential_stuffing_ransomware.md",
+      "sizeBytes": 56569
     }
   ],
   "automations": [
