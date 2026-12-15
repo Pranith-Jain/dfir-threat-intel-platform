@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T16:09:20.908Z",
+  "generatedAt": "2026-12-15T12:57:20.823Z",
   "upstream": {
     "site": "https://tldrcve.com",
     "list": "https://tldrcve.com/cves/",
@@ -10,7 +10,7 @@
   "stats": {
     "cves": 79,
     "details": 79,
-    "versions": 68,
+    "versions": 70,
     "byVerdict": {
       "Patch now": 31,
       "Patch now if…": 42,
@@ -6712,11 +6712,11 @@
           },
           {
             "yes": true,
-            "text": "✓ Attacks seen in the wild 12,13"
+            "text": "✓ Attacks seen in the wild 12,13,14"
           },
           {
             "yes": true,
-            "text": "✓ On CISA's exploited list (fix by 14 Dec) 7,13"
+            "text": "✓ On CISA's exploited list (since 11 Dec) 7,13"
           }
         ],
         "affected": [
@@ -6752,13 +6752,27 @@
           },
           {
             "num": "2",
-            "title": "Exposed it? Look for a break-in",
+            "title": "Was your dev server exposed? Check for a break-in",
             "hint": null,
-            "body": "Unit 42 lists the attacker address 185.189.160[.]75 , a download from 167.254.242[.]39 of cellbudget.exe (SHA-256 ed8381e7d14b8df61dc73133c030d1cce3e51c867853f192792cf5f1518516f0 ), and connections to verify.windows-upgrade[.]app ; the implant can hollow out dllhost.exe to load shell.dll . Unit 42 gives no cleanup advice, but CISA's KEV entry calls for forensic triage, checking for a compromise from before the patch. Ours: if a dev server was reachable from the internet before you updated, updating doesn't remove an attacker, so check the machine and change any secrets the dev server process could read. 12,7,13",
+            "body": "CISA calls for a forensic check. Lupovis saw attacks on its Vite sensors from 15 Nov 2026. On 12 Dec it saw a different backdoor targeting Claude Code, Codex, Gemini CLI and Antigravity logins. Check server and proxy logs for requests to paths ending in /_sw_rpc . Review SSH authorized_keys files for unexpected keys. An added key can still give someone access after you patch Vite. 7,14",
             "code": []
           },
           {
             "num": "3",
+            "title": "Check Windows machines for malware too",
+            "hint": null,
+            "body": "Unit 42 lists the attacker address 185.189.160[.]75 , a download from 167.254.242[.]39 of cellbudget.exe (SHA-256 ed8381e7d14b8df61dc73133c030d1cce3e51c867853f192792cf5f1518516f0 ), and connections to verify.windows-upgrade[.]app ; the implant can hollow out dllhost.exe to load shell.dll . 12",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Protect your credentials",
+            "hint": null,
+            "body": "If your dev server was open to the internet, we'd change any secrets it could read. If you find a break-in, Lupovis recommends removing unauthorised SSH keys and treating every SSH private key on the machine as stolen. Replace those keys everywhere they were trusted and check those systems for unexpected logins. Revoke affected AI tool sessions and app access. Rotate API keys and cloud credentials, including secrets in .env files. 14",
+            "code": []
+          },
+          {
+            "num": "5",
             "title": "Keep the dev server private",
             "hint": null,
             "body": "In our view, a dev server shouldn't face the network. If you need --host , for example in a container, we'd keep its port reachable only from your own machine, and stop the server when you're done. 1,5",
@@ -6830,9 +6844,18 @@
             "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
             "title": "CISA: adds one known exploited vulnerability to the catalog, 11 Dec 2026",
             "date": "2026-12-11"
+          },
+          {
+            "url": "https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity",
+            "title": "Lupovis: Vite backdoor targeting AI coding logins, signs of compromise and recovery steps",
+            "date": "2026-12-13"
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-15",
+            "text": "Lupovis saw a Vite backdoor targeting AI coding logins and SSH keys. Added checks for access that can survive an update and steps to replace exposed credentials."
+          },
           {
             "date": "2026-12-12",
             "text": "Attackers are exploiting exposed Vite dev servers (Unit 42, 10 Dec), and CISA added it to KEV on 11 Dec 2026. Dev servers behind a reverse proxy count as exposed too (Unit 42). Scare level raised; added signs of a break-in to look for."
@@ -11549,7 +11572,7 @@
           },
           {
             "yes": true,
-            "text": "✓ On CISA's exploited list (fix by 14 Dec) 3"
+            "text": "✓ On CISA's exploited list (since 30 Nov) 3"
           }
         ],
         "affected": [
@@ -14265,6 +14288,19 @@
       "url": "https://tldrcve.com/versions/litellm/"
     },
     {
+      "slug": "mailbird-next",
+      "name": "Mailbird Next",
+      "meta": "1 bug · checked 15 Dec",
+      "nofix": false,
+      "chips": [
+        {
+          "line": "Windows",
+          "version": "4.39.1"
+        }
+      ],
+      "url": "https://tldrcve.com/versions/mailbird-next/"
+    },
+    {
       "slug": "microsoft-365-apps",
       "name": "Microsoft 365 Apps",
       "meta": "1 bug · checked 3 Dec",
@@ -14676,6 +14712,19 @@
         }
       ],
       "url": "https://tldrcve.com/versions/php/"
+    },
+    {
+      "slug": "popup-maker",
+      "name": "Popup Maker",
+      "meta": "1 bug · checked 15 Dec",
+      "nofix": false,
+      "chips": [
+        {
+          "line": "Core (update via host)",
+          "version": "1.25.0"
+        }
+      ],
+      "url": "https://tldrcve.com/versions/popup-maker/"
     },
     {
       "slug": "rabbitmq",
