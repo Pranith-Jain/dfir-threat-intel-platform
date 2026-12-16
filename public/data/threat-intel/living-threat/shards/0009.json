@@ -3,6 +3,1289 @@
     "Adversary": {
       "Aliases": [],
       "Associated_Groups": [],
+      "Description": "The adversary behind the GhostPoster campaign is leveraging malicious Firefox extensions to conduct browser activity monitoring and ad fraud.",
+      "Known_Campaigns": ["GhostPoster"],
+      "Motivation": "Financial gain through click and ad fraud.",
+      "Sophistication": "Medium",
+      "Strategic_Objectives": "To gain persistent high-privilege access to browsers for financial exploitation.",
+      "TTPs_Employed": ["Steganography", "Obfuscation", "Backdoor Installation"]
+    },
+    "Analyses": [
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "JavaScript code is hidden in image logos using steganography.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary develops resources to support operations.",
+            "tactic_id": "TA0042",
+            "tactic_name": "Resource Development"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary uses steganography to hide malicious code.",
+            "technique_id": "T1027",
+            "technique_name": "Obfuscated Files or Information"
+          }
+        ],
+        "Techniques": ["T1027"]
+      },
+      {
+        "Description": "Malicious extensions are distributed via Firefox's Add-Ons page.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary gains initial access through malicious browser extensions.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary exploits browser extensions to execute code.",
+            "technique_id": "T1203",
+            "technique_name": "Exploitation for Client Execution"
+          }
+        ],
+        "Techniques": ["T1203"]
+      },
+      {
+        "Description": "The JavaScript loader is activated to fetch the main payload.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary executes malicious code within the browser.",
+            "tactic_id": "TA0002",
+            "tactic_name": "Execution"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary uses JavaScript to execute malicious code.",
+            "technique_id": "T1059.007",
+            "technique_name": "JavaScript"
+          }
+        ],
+        "Techniques": ["T1059.007"]
+      },
+      {
+        "Description": "The payload is installed and obfuscated to evade detection.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary maintains persistence through browser extensions.",
+            "tactic_id": "TA0003",
+            "tactic_name": "Persistence"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary uses browser extensions for persistence.",
+            "technique_id": "T1546.005",
+            "technique_name": "Event Triggered Execution: Windows Management Instrumentation Event Subscription"
+          }
+        ],
+        "Techniques": ["T1546.005"]
+      },
+      {
+        "Description": "The payload communicates with remote servers to receive commands.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary establishes command and control channels.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary uses HTTP for command and control.",
+            "technique_id": "T1071.001",
+            "technique_name": "Application Layer Protocol: Web Protocols"
+          }
+        ],
+        "Techniques": ["T1071.001"]
+      },
+      {
+        "Description": "The adversary hijacks affiliate links and commits click and ad fraud.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary impacts the victim's environment for financial gain.",
+            "tactic_id": "TA0040",
+            "tactic_name": "Impact"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary uses hijacked links for financial gain.",
+            "technique_id": "T1566.002",
+            "technique_name": "Phishing: Spearphishing Link"
+          }
+        ],
+        "Techniques": ["T1566.002"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": ["Obfuscation", "Steganography"],
+      "Description": "The GhostPoster campaign uses steganography to hide JavaScript in image logos, which acts as a loader to fetch obfuscated payloads.",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": ["GhostPoster"],
+      "Persistence_Mechanisms": ["Browser Extension"],
+      "Tools": ["JavaScript Loader"],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["Web Browsers"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Mozilla"],
+      "Countries": [],
+      "Domains": ["hardcoded domain", "backup domain"],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["GhostPoster", "steganography", "JavaScript", "backdoor", "click fraud", "ad fraud"],
+      "Malware_Families": ["GhostPoster"],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["General Public"],
+      "Software": ["Firefox"],
+      "Technologies": ["JavaScript", "PNG"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": ["HTTP"],
+      "Description": "The campaign uses remote servers to host and deliver payloads, with backup domains for redundancy.",
+      "Domains": ["hardcoded domain", "backup domain"],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": ["hardcoded domain", "backup domain"],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["Steganography", "Obfuscation", "Backdoor Installation"],
+      "Tools": ["JavaScript Loader"]
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": [],
+    "Timestamp": "2025-12-16T17:17:00Z",
+    "Title": "GhostPoster Campaign: Malicious Firefox Extensions with Hidden JavaScript",
+    "Tools": ["JavaScript Loader", "Firefox"],
+    "Victim": {
+      "Access_Vectors": ["Browser Extensions"],
+      "Data_Types_At_Risk": ["Browser Activity"],
+      "Description": "Users of compromised Firefox extensions, particularly those in popular categories.",
+      "Geography": "Global",
+      "Impact_Severity": "High",
+      "Industry": "General Public",
+      "Security_Posture": "Vulnerable due to malicious extensions",
+      "Targeted_Assets": ["Web Browsers"]
+    },
+    "diamond_model_summary": "The GhostPoster campaign involves an adversary using malicious Firefox extensions to conduct browser activity monitoring and ad fraud. The campaign employs steganography to hide JavaScript in image logos, which acts as a loader to fetch obfuscated payloads. The infrastructure includes remote servers and backup domains for redundancy. Victims are users of compromised Firefox extensions, with a high impact severity due to the potential for financial exploitation.",
+    "doc_summary": "The GhostPoster campaign involves malicious Firefox extensions with over 50,000 downloads, embedding JavaScript code in image logos to monitor browser activity and plant backdoors. Discovered by Koi Security, the campaign uses steganography to hide scripts in PNG logos, which act as loaders to fetch payloads from remote servers. The payloads, retrieved only 10% of the time, are heavily obfuscated and encrypted, allowing operators to hijack affiliate links, inject tracking code, and commit click and ad fraud. The FreeVPN Forever extension was initially flagged for parsing raw bytes of its logo image file. The campaign poses a significant threat to user privacy, with potential for more harmful payloads. Users are advised to remove affected extensions and reset passwords for critical accounts.",
+    "enrichment": { "processed_at": "2026-02-18T00:38:21.796111+00:00", "source_fields": ["title"], "version": "v1" },
+    "id": "d8f5b436b8ad9988553024f5dbdade14",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The GhostPoster campaign follows a structured kill chain, starting with the weaponization of JavaScript code hidden in image logos using steganography. The delivery stage involves distributing malicious extensions via Firefox's Add-Ons page. Exploitation occurs when the JavaScript loader is activated to fetch the main payload. Installation involves the obfuscation of the payload to evade detection. Command and control are established through communication with remote servers. The final stage, actions on objectives, involves hijacking affiliate links and committing click and ad fraud.",
+    "operational_tags": ["High Priority", "C2"],
+    "priority_score": 86,
+    "pyramid_of_pain_summary": "The GhostPoster campaign presents challenges at various levels of the Pyramid of Pain. The use of steganography and obfuscation makes it difficult to detect hash values and network host artifacts. The campaign's reliance on remote servers and backup domains complicates the identification of IP addresses and domain names. The use of JavaScript loaders and browser extensions as tools further complicates detection efforts. Overall, the campaign's tactics, techniques, and procedures (TTPs) present significant challenges for defenders.",
+    "relevance_score": 55,
+    "sequence": 18697,
+    "source": "https://www.bleepingcomputer.com/news/security/ghostposter-attacks-hide-malicious-javascript-in-firefox-addon-logos/",
+    "slug": "GhostPoster_Campaign__Malicious_Firefox_Extensions_with_Hidden_JavaScrip-018697",
+    "shard": 9
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "The adversary used typosquatting and impersonation tactics to distribute a malicious NuGet package.",
+      "Known_Campaigns": [],
+      "Motivation": "Financial gain through cryptocurrency theft",
+      "Sophistication": "Moderate",
+      "Strategic_Objectives": "Steal cryptocurrency wallet data",
+      "TTPs_Employed": ["Typosquatting", "Impersonation", "Data Exfiltration"]
+    },
+    "Analyses": [
+      {
+        "Description": "The adversary likely researched popular .NET packages to target.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary gathers information to plan future operations.",
+            "tactic_id": "TA0043",
+            "tactic_name": "Reconnaissance"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary gathers information about the victim's host.",
+            "technique_id": "T1592",
+            "technique_name": "Gather Victim Host Information"
+          }
+        ],
+        "Techniques": ["T1592"]
+      },
+      {
+        "Description": "The adversary created a malicious package mimicking a legitimate one.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary develops resources to support operations.",
+            "tactic_id": "TA0042",
+            "tactic_name": "Resource Development"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary develops capabilities to support operations.",
+            "technique_id": "T1587.001",
+            "technique_name": "Develop Capabilities"
+          }
+        ],
+        "Techniques": ["T1587.001"]
+      },
+      {
+        "Description": "The malicious package was uploaded to the NuGet repository.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary delivers the payload to the victim.",
+            "tactic_id": "TA0007",
+            "tactic_name": "Execution"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary exploits a vulnerability to execute code.",
+            "technique_id": "T1203",
+            "technique_name": "Exploitation for Client Execution"
+          }
+        ],
+        "Techniques": ["T1203"]
+      },
+      {
+        "Description": "The package exploits the victim's system to access wallet data.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary attempts to steal account credentials.",
+            "tactic_id": "TA0006",
+            "tactic_name": "Credential Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary extracts credentials from password stores.",
+            "technique_id": "T1555.003",
+            "technique_name": "Credentials from Password Stores"
+          }
+        ],
+        "Techniques": ["T1555.003"]
+      },
+      {
+        "Description": "The package installs itself as a dependency in the victim's project.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary maintains access to the victim's system.",
+            "tactic_id": "TA0003",
+            "tactic_name": "Persistence"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary hijacks a component object model to maintain persistence.",
+            "technique_id": "T1546.015",
+            "technique_name": "Component Object Model Hijacking"
+          }
+        ],
+        "Techniques": ["T1546.015"]
+      },
+      {
+        "Description": "The package exfiltrates data to a command and control server.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary communicates with compromised systems.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary uses web protocols for command and control.",
+            "technique_id": "T1071.001",
+            "technique_name": "Web Protocols"
+          }
+        ],
+        "Techniques": ["T1071.001"]
+      },
+      {
+        "Description": "The package steals and exfiltrates cryptocurrency wallet data.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary exfiltrates data from the victim's system.",
+            "tactic_id": "TA0010",
+            "tactic_name": "Exfiltration"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary exfiltrates data over a command and control channel.",
+            "technique_id": "T1041",
+            "technique_name": "Exfiltration Over C2 Channel"
+          }
+        ],
+        "Techniques": ["T1041"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": ["Use of Cyrillic lookalike characters", "Silent exception handling"],
+      "Description": "The adversary leveraged a malicious NuGet package to exfiltrate cryptocurrency wallet data.",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": [],
+      "Tools": ["Tracer.Fody.NLog"],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["Stratis wallet"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Socket"],
+      "Countries": ["Russia"],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": ["176.113.82.163"],
+      "Keywords": ["NuGet", "typosquatting", "cryptocurrency", "wallet stealer"],
+      "Malware_Families": [],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Technology"],
+      "Software": ["Tracer.Fody", "Tracer.Fody.NLog"],
+      "Technologies": [".NET"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": [],
+      "Description": "The infrastructure includes a Russian-hosted IP address used for data exfiltration.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": ["176.113.82.163"],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": ["176.113.82.163"],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["Typosquatting", "Data Exfiltration"],
+      "Tools": ["Tracer.Fody.NLog"]
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": [],
+    "Timestamp": "2025-12-15T18:30:00Z",
+    "Title": "Malicious NuGet Package 'Tracer.Fody.NLog' Discovered as Cryptocurrency Wallet Stealer",
+    "Tools": ["Tracer.Fody.NLog", "Tracer.Fody"],
+    "Victim": {
+      "Access_Vectors": ["NuGet package download"],
+      "Data_Types_At_Risk": ["Wallet data", "Wallet passwords"],
+      "Description": "Victims are users of the .NET ecosystem who downloaded the malicious package.",
+      "Geography": "",
+      "Impact_Severity": "High",
+      "Industry": "Technology",
+      "Security_Posture": "Vulnerable to supply chain attacks",
+      "Targeted_Assets": ["Cryptocurrency wallets"]
+    },
+    "diamond_model_summary": "The incident involves a malicious NuGet package 'Tracer.Fody.NLog' that impersonates a legitimate .NET library to steal cryptocurrency wallet data. The adversary used typosquatting and Cyrillic lookalike characters to evade detection. The package exfiltrates data to an IP address in Russia, highlighting the risks of supply chain attacks in open-source ecosystems.",
+    "doc_summary": "Cybersecurity researchers identified a malicious NuGet package named 'Tracer.Fody.NLog' that impersonates the popular .NET tracing library 'Tracer.Fody' to steal cryptocurrency wallet data. Published by 'csnemess', it mimics 'csnemes' and has been downloaded over 2,000 times. The package scans the Stratis wallet directory, exfiltrating data to an IP in Russia. The attack uses typosquatting and Cyrillic lookalike characters to evade detection. The same IP was involved in a previous attack with a package named 'Cleary.AsyncExtensions'. The incident highlights the risks of supply chain attacks in open-source ecosystems.",
+    "enrichment": { "processed_at": "2026-02-18T00:38:21.796060+00:00", "source_fields": ["title"], "version": "v1" },
+    "id": "236222812a48e7e7db8494d48dbbae2bcea3dd6e06915748396f36601d8cfc26",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The attack follows a typical supply chain compromise pattern: reconnaissance to identify a target package, weaponization by creating a malicious package, delivery through the NuGet repository, exploitation by accessing wallet data, installation as a dependency, command and control via data exfiltration to a Russian IP, and actions on objectives by stealing cryptocurrency wallet data.",
+    "operational_tags": ["High Priority", "C2"],
+    "priority_score": 89,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes an IP address used for data exfiltration, which is a moderately difficult indicator for adversaries to change. The use of typosquatting and Cyrillic lookalike characters represents a higher level of sophistication, making it challenging for defenders to detect and mitigate without specific indicators.",
+    "relevance_score": 57,
+    "sequence": 18696,
+    "source": "https://thehackernews.com/2025/12/rogue-nuget-package-poses-as-tracerfody.html",
+    "slug": "Malicious_NuGet_Package__Tracer.Fody.NLog__Discovered_as_Cryptocurrency_-018696",
+    "shard": 9
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "The adversary is leveraging compromised AWS IAM credentials to conduct cryptocurrency mining operations.",
+      "Known_Campaigns": [],
+      "Motivation": "Financial gain through unauthorized cryptocurrency mining.",
+      "Sophistication": "High, due to the use of advanced persistence techniques and understanding of AWS infrastructure.",
+      "Strategic_Objectives": "Maximize resource consumption for cryptocurrency mining while evading detection and incident response.",
+      "TTPs_Employed": [
+        "Compromised IAM credentials",
+        "Persistence techniques",
+        "Resource enumeration",
+        "Crypto mining deployment"
+      ]
+    },
+    "Analyses": [
+      {
+        "Description": "The adversary uses compromised IAM credentials to enumerate AWS resources and permissions.",
+        "Detection": "Monitor IAM credential usage for unusual patterns. • Detect enumeration of AWS resources and permissions.",
+        "Remediation": "Implement strict IAM policies and monitor for anomalies. • Regularly rotate IAM credentials and enforce MFA.",
+        "Stage": "Reconnaissance",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary gathers information to plan future operations.",
+            "tactic_id": "TA0043",
+            "tactic_name": "Reconnaissance"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary gathers information about the victim's network infrastructure.",
+            "technique_id": "T1590",
+            "technique_name": "Gather Victim Network Information"
+          }
+        ],
+        "Techniques": ["T1590"]
+      },
+      {
+        "Description": "The adversary prepares a malicious DockerHub image for deployment.",
+        "Detection": "Monitor DockerHub for suspicious images. • Detect unauthorized image deployments.",
+        "Remediation": "Restrict access to DockerHub and monitor image usage. • Implement image scanning for vulnerabilities.",
+        "Stage": "Weaponization",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary develops resources to support operations.",
+            "tactic_id": "TA0042",
+            "tactic_name": "Resource Development"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary develops capabilities to support operations.",
+            "technique_id": "T1587.001",
+            "technique_name": "Develop Capabilities"
+          }
+        ],
+        "Techniques": ["T1587.001"]
+      },
+      {
+        "Description": "The adversary deploys the malicious DockerHub image to AWS ECS.",
+        "Detection": "Monitor ECS deployments for unauthorized images. • Detect unusual ECS cluster activity.",
+        "Remediation": "Implement strict ECS deployment policies. • Regularly audit ECS configurations.",
+        "Stage": "Delivery",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary executes malicious code on victim systems.",
+            "tactic_id": "TA0007",
+            "tactic_name": "Execution"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary exploits a vulnerability to execute code.",
+            "technique_id": "T1203",
+            "technique_name": "Exploitation for Client Execution"
+          }
+        ],
+        "Techniques": ["T1203"]
+      },
+      {
+        "Description": "The adversary exploits AWS IAM roles to gain further access.",
+        "Detection": "Monitor IAM role creation and usage. • Detect unauthorized role assignments.",
+        "Remediation": "Enforce least privilege for IAM roles. • Regularly review IAM role permissions.",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary attempts to steal account credentials.",
+            "tactic_id": "TA0006",
+            "tactic_name": "Credential Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary uses valid accounts to gain access.",
+            "technique_id": "T1078",
+            "technique_name": "Valid Accounts"
+          }
+        ],
+        "Techniques": ["T1078"]
+      },
+      {
+        "Description": "The adversary installs crypto mining software on AWS resources.",
+        "Detection": "Monitor for unusual command execution on AWS resources. • Detect unauthorized software installations.",
+        "Remediation": "Implement application whitelisting on AWS resources. • Regularly audit installed software on AWS instances.",
+        "Stage": "Installation",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary executes malicious code on victim systems.",
+            "tactic_id": "TA0002",
+            "tactic_name": "Execution"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary uses a command shell to execute commands.",
+            "technique_id": "T1059.003",
+            "technique_name": "Command and Scripting Interpreter: Windows Command Shell"
+          }
+        ],
+        "Techniques": ["T1059.003"]
+      },
+      {
+        "Description": "The adversary maintains control over the compromised AWS resources.",
+        "Detection": "Monitor network traffic for unusual patterns. • Detect unauthorized outbound connections.",
+        "Remediation": "Implement network segmentation and monitoring. • Use intrusion detection systems to detect anomalies.",
+        "Stage": "Command and Control",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary communicates with compromised systems to control them.",
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary uses web protocols for command and control.",
+            "technique_id": "T1071.001",
+            "technique_name": "Application Layer Protocol: Web Protocols"
+          }
+        ],
+        "Techniques": ["T1071.001"]
+      },
+      {
+        "Description": "The adversary conducts cryptocurrency mining on AWS resources.",
+        "Detection": "Monitor resource usage for anomalies. • Detect unauthorized cryptocurrency mining activity.",
+        "Remediation": "Implement resource usage monitoring and alerts. • Regularly review and adjust resource quotas.",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary manipulates, interrupts, or destroys systems and data.",
+            "tactic_id": "TA0040",
+            "tactic_name": "Impact"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "The adversary uses victim resources for their own purposes.",
+            "technique_id": "T1496",
+            "technique_name": "Resource Hijacking"
+          }
+        ],
+        "Techniques": ["T1496"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": ["Use of DryRun flag in RunInstances API"],
+      "Description": "The adversary has the capability to exploit AWS IAM credentials and deploy crypto mining operations across AWS infrastructure.",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": ["ModifyInstanceAttribute with disableApiTermination"],
+      "Tools": ["DockerHub image yenik65958/secret:user"],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["EC2 instances", "ECS clusters"],
+      "Breach_Types": [],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Amazon"],
+      "Countries": [],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["cryptocurrency mining", "IAM credentials", "GuardDuty", "DockerHub", "ModifyInstanceAttribute"],
+      "Malware_Families": [],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Cloud Computing"],
+      "Software": ["AWS IAM", "AWS EC2", "AWS ECS", "AWS Lambda", "Amazon SES"],
+      "Technologies": ["AWS"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": [],
+      "Description": "The attack infrastructure includes AWS ECS clusters, EC2 instances, and Lambda functions.",
+      "Domains": [],
+      "Hosting_Providers": ["External hosting provider"],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["ModifyInstanceAttribute with disableApiTermination", "Use of DryRun flag in RunInstances API"],
+      "Tools": ["DockerHub image yenik65958/secret:user"]
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": [],
+    "Timestamp": "2025-12-15T18:30:00Z",
+    "Title": "AWS IAM Credential Compromise for Cryptocurrency Mining",
+    "Tools": ["DockerHub image yenik65958/secret:user", "AWS IAM", "AWS EC2", "AWS ECS", "AWS Lambda", "Amazon SES"],
+    "Victim": {
+      "Access_Vectors": ["Compromised IAM credentials"],
+      "Data_Types_At_Risk": ["Compute resources"],
+      "Description": "AWS customers targeted for unauthorized cryptocurrency mining.",
+      "Geography": "Global",
+      "Impact_Severity": "High",
+      "Industry": "Cloud Computing",
+      "Security_Posture": "Compromised",
+      "Targeted_Assets": ["AWS IAM credentials", "EC2 instances", "ECS clusters"]
+    },
+    "diamond_model_summary": "The adversary in this incident is leveraging compromised AWS IAM credentials to conduct unauthorized cryptocurrency mining operations. The capability involves deploying a malicious DockerHub image and using advanced persistence techniques to evade detection. The infrastructure includes AWS ECS clusters and EC2 instances, with the victim being AWS customers in the cloud computing sector. The attack demonstrates a high level of sophistication and understanding of AWS infrastructure.",
+    "doc_summary": "An ongoing campaign targets Amazon Web Services (AWS) customers using compromised Identity and Access Management (IAM) credentials for cryptocurrency mining. Detected by Amazon's GuardDuty on November 2, 2025, the attack employs persistence techniques to evade incident response. The threat actor uses compromised IAM credentials to enumerate resources and deploy crypto mining resources across ECS and EC2. The attack chain involves leveraging the RunInstances API with the DryRun flag, creating IAM roles for autoscaling and Lambda, and deploying a malicious DockerHub image. The campaign uses the ModifyInstanceAttribute action to prevent instance termination, impacting incident response. The attack also involves creating a Lambda function and an IAM user with AmazonSESFullAccess, likely for phishing. Amazon urges customers to follow security steps to mitigate the threat.",
+    "enrichment": { "processed_at": "2026-02-18T00:38:21.796028+00:00", "source_fields": ["title"], "version": "v1" },
+    "id": "f5d903a2537c9b6eb5ed706803ba4776aa00e9d454785bb546b2f25f1a893d89",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The attack begins with reconnaissance using compromised IAM credentials to enumerate AWS resources. Weaponization involves preparing a malicious DockerHub image. Delivery is achieved by deploying the image to AWS ECS. Exploitation occurs through the misuse of IAM roles. Installation involves deploying crypto mining software. Command and control is maintained over AWS resources, and actions on objectives include conducting cryptocurrency mining. The attack employs advanced persistence techniques to evade detection and maximize resource consumption.",
+    "operational_tags": ["High Priority", "C2"],
+    "priority_score": 100,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes the use of a specific DockerHub image, yenik65958/secret:user, as a tool for cryptocurrency mining. The adversary employs advanced TTPs such as the misuse of the ModifyInstanceAttribute action to prevent instance termination. The attack leverages AWS infrastructure, including ECS clusters and EC2 instances, for unauthorized mining operations. The use of compromised IAM credentials and advanced persistence techniques makes detection and response challenging.",
+    "relevance_score": 69,
+    "sequence": 18695,
+    "source": "https://thehackernews.com/2025/12/compromised-iam-credentials-power-large.html",
+    "slug": "AWS_IAM_Credential_Compromise_for_Cryptocurrency_Mining-018695",
+    "shard": 9
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "The Akira ransomware group is actively targeting hypervisors to deploy ransomware at scale.",
+      "Known_Campaigns": [],
+      "Motivation": "Financial gain through ransomware deployment",
+      "Sophistication": "High",
+      "Strategic_Objectives": "Compromise hypervisors to encrypt virtual machines and demand ransom",
+      "TTPs_Employed": ["Exploitation of known vulnerabilities", "Use of built-in tools for encryption"]
+    },
+    "Analyses": [
+      {
+        "Description": "Adversaries identify vulnerable hypervisor management interfaces.",
+        "Detection": "Monitor for unusual scanning activity targeting hypervisor management interfaces.",
+        "Remediation": "Regularly patch and update hypervisor management interfaces.",
+        "Stage": "Reconnaissance",
+        "Tactics": [
+          {
+            "tactic_description": "Gathering information to identify vulnerabilities in hypervisor management interfaces.",
+            "tactic_id": "TA0043",
+            "tactic_name": "Reconnaissance"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Scanning for unpatched management interfaces and exposed protocols.",
+            "technique_id": "T1595",
+            "technique_name": "Active Scanning"
+          }
+        ],
+        "Techniques": ["T1595"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Exploitation of known vulnerabilities in hypervisor management interfaces.",
+        "Detection": "Monitor for exploitation attempts on hypervisor management interfaces.",
+        "Remediation": "Apply patches to known vulnerabilities promptly.",
+        "Stage": "Exploitation",
+        "Tactics": [
+          {
+            "tactic_description": "Exploiting vulnerabilities to gain access to hypervisors.",
+            "tactic_id": "TA0001",
+            "tactic_name": "Initial Access"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Exploiting unpatched vulnerabilities in hypervisor management interfaces.",
+            "technique_id": "T1190",
+            "technique_name": "Exploit Public-Facing Application"
+          }
+        ],
+        "Techniques": ["T1190"]
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "Deployment of ransomware to encrypt virtual machines.",
+        "Detection": "Monitor for changes in VIB acceptance levels, enabling SSH, and creation of new admin accounts.",
+        "Remediation": "Implement strong access controls and monitor for unauthorized changes.",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "Encrypting virtual machines to demand ransom.",
+            "tactic_id": "TA0040",
+            "tactic_name": "Impact"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Using built-in tools like OpenSSL to encrypt virtual machine volumes.",
+            "technique_id": "T1486",
+            "technique_name": "Data Encrypted for Impact"
+          }
+        ],
+        "Techniques": ["T1486"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": ["Bypassing traditional endpoint protections"],
+      "Description": "The Akira group exploits hypervisor vulnerabilities to deploy ransomware, using tools like OpenSSL for encryption.",
+      "Exploits": ["Exploitation of unpatched SLP vulnerabilities"],
+      "Lateral_Movement_Tools": [],
+      "Malware": ["Akira ransomware"],
+      "Persistence_Mechanisms": [],
+      "Tools": ["OpenSSL"],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["hypervisors", "virtual machines"],
+      "Breach_Types": ["Ransomware"],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Huntress"],
+      "Countries": [],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": ["OpenSSL"],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["hypervisor", "ransomware", "encryption", "vulnerabilities", "virtual machines"],
+      "Malware_Families": ["Akira"],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": [],
+      "Software": ["ESXi"],
+      "Technologies": ["Type 1 hypervisor", "Type 2 hypervisor"],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": ["Service Location Protocol (SLP)"],
+      "Description": "The Akira group targets ESXi hypervisors, exploiting management interface vulnerabilities.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": ["Exploitation of known vulnerabilities", "Data Encrypted for Impact"],
+      "Tools": ["OpenSSL"]
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": ["Akira"],
+    "Timestamp": "2025-12-16T10:01:00Z",
+    "Title": "Hypervisor Ransomware Surge by Akira Group in 2025",
+    "Tools": ["OpenSSL", "ESXi"],
+    "Victim": {
+      "Access_Vectors": ["Unpatched management interfaces"],
+      "Data_Types_At_Risk": ["Virtual machine data"],
+      "Description": "Organizations using ESXi hypervisors in virtualized environments are targeted.",
+      "Geography": "Global",
+      "Impact_Severity": "High",
+      "Industry": "Various",
+      "Security_Posture": "Vulnerable due to inadequate patching and segmentation",
+      "Targeted_Assets": ["ESXi hypervisors", "Virtual machines"]
+    },
+    "diamond_model_summary": "The Akira ransomware group has been identified as the primary adversary targeting hypervisors, particularly ESXi hosts, to deploy ransomware. Their capability involves exploiting known vulnerabilities and using built-in tools like OpenSSL for encryption. The infrastructure targeted includes hypervisor management interfaces, with victims being organizations using ESXi hypervisors. The impact is high due to the potential for mass encryption of virtual machines.",
+    "doc_summary": "In 2025, the Akira ransomware group significantly increased their targeting of hypervisors, particularly ESXi hosts, to deploy ransomware at scale. This shift was observed by Huntress, noting a rise in hypervisor ransomware incidents from 3% to 25% within the year. The attacks exploit known vulnerabilities and security lapses in hypervisor management interfaces, such as unpatched Service Location Protocol (SLP) and inadequate security segmentation. Attackers leverage built-in tools like OpenSSL for encryption, bypassing traditional endpoint protections. The hypervisor layer, often less visible to security tools, becomes a critical target for adversaries seeking to amplify their impact. Organizations are advised to harden hypervisor security through patching, access control, runtime hardening, and robust recovery strategies. The Akira group's activities highlight the need for a layered, proactive security approach to protect virtualized environments from ransomware threats.",
+    "enrichment": { "processed_at": "2026-02-18T00:38:21.795966+00:00", "source_fields": ["title"], "version": "v1" },
+    "id": "46c48d37ae92c198f68a8047d2dccd89",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The attack begins with reconnaissance to identify vulnerable hypervisor management interfaces, followed by exploitation of known vulnerabilities to gain initial access. The adversary then deploys ransomware to encrypt virtual machines, using tools like OpenSSL. The attack highlights the need for robust patching, access control, and monitoring to detect unauthorized changes and prevent ransomware deployment.",
+    "operational_tags": ["High Priority"],
+    "priority_score": 75,
+    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes the use of OpenSSL as a tool for encryption, exploitation of known vulnerabilities in hypervisor management interfaces, and the deployment of Akira ransomware. These elements highlight the need for strong detection and remediation strategies to address the high-impact threat posed by hypervisor-targeted ransomware attacks.",
+    "relevance_score": 57,
+    "sequence": 18694,
+    "source": "https://www.bleepingcomputer.com/news/security/the-hidden-risk-in-virtualization-why-hypervisors-are-a-ransomware-magnet/",
+    "slug": "Hypervisor_Ransomware_Surge_by_Akira_Group_in_2025-018694",
+    "shard": 9
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "The adversary is suspected to be foreign interests in collusion with domestic conspirators, possibly linked to the United States.",
+      "Known_Campaigns": [],
+      "Motivation": "Undermine national stability and seize Venezuelan oil.",
+      "Sophistication": "",
+      "Strategic_Objectives": "Disrupt PDVSA operations and impact Venezuela's oil export capabilities.",
+      "TTPs_Employed": []
+    },
+    "Analyses": [
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Exploitation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "The attack led to network disconnections and shutdowns, affecting crude terminal operations.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to manipulate, interrupt, or destroy systems and data.",
+            "tactic_id": "TA0040",
+            "tactic_name": "Impact"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may destroy data to interrupt availability to system and network resources.",
+            "technique_id": "T1485",
+            "technique_name": "Data Destruction"
+          }
+        ],
+        "Techniques": ["T1485"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": [],
+      "Description": "The attack targeted administrative systems, causing network disconnections and shutdowns.",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": [],
+      "Tools": [],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["crude terminal systems"],
+      "Breach_Types": ["Network Disconnection", "System Shutdown"],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Petróleos de Venezuela"],
+      "Countries": ["Venezuela", "United States"],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["cyberattack", "export operations", "administrative systems", "network disconnections"],
+      "Malware_Families": [],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Oil & Gas"],
+      "Software": [],
+      "Technologies": [],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": [],
+      "Description": "PDVSA's network, including systems managing the main crude terminal, was affected.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": [],
+      "Tools": []
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": ["Foreign Interests", "Domestic Conspirators"],
+    "Timestamp": "2025-12-16T10:19:00Z",
+    "Title": "Cyberattack on Petróleos de Venezuela (PDVSA) Disrupts Export Operations",
+    "Tools": [],
+    "Victim": {
+      "Access_Vectors": [],
+      "Data_Types_At_Risk": [],
+      "Description": "Petróleos de Venezuela (PDVSA), Venezuela's state-owned oil company.",
+      "Geography": "Venezuela",
+      "Impact_Severity": "High",
+      "Industry": "Oil & Gas",
+      "Security_Posture": "",
+      "Targeted_Assets": ["Administrative systems", "Crude terminal systems"]
+    },
+    "diamond_model_summary": "The cyberattack on PDVSA involved adversaries suspected to be foreign interests and domestic conspirators, possibly linked to the United States. The attack targeted administrative systems, causing network disconnections and shutdowns, affecting crude terminal operations. PDVSA's role as a critical infrastructure in the Oil & Gas sector makes it a significant target.",
+    "doc_summary": "Petróleos de Venezuela (PDVSA), Venezuela's state-owned oil company, experienced a cyberattack over the weekend, disrupting export operations. PDVSA claimed the breach was limited to administrative systems, maintaining operational continuity through secure protocols. However, internal memos and sources indicated network disconnections and shutdowns, with crude terminal systems offline. The incident occurred amid escalating tensions between Venezuela and the United States, following a U.S. seizure of Venezuelan crude. PDVSA accused the United States and domestic conspirators of orchestrating the attack to undermine national stability and seize Venezuelan oil. PDVSA oversees Venezuela's oil production, refining, and exports, making it a critical infrastructure target.",
+    "enrichment": { "processed_at": "2026-02-18T00:38:21.249812+00:00", "source_fields": ["title"], "version": "v1" },
+    "id": "3bc8dd156d126975ef2e85737bac9832",
+    "index": "data_cached_global_airball",
+    "kill_chain_summary": "The cyberattack on PDVSA primarily impacted the 'Actions on Objectives' stage, leading to network disconnections and shutdowns. The attack disrupted crude terminal operations, highlighting the adversary's intent to impact PDVSA's export capabilities. The incident occurred amid geopolitical tensions, suggesting a strategic motive.",
+    "operational_tags": ["High Priority"],
+    "priority_score": 63,
+    "pyramid_of_pain_summary": "The attack on PDVSA did not reveal specific indicators such as hashes, IPs, or domains. The focus was on network disconnections and system shutdowns, impacting operational continuity. The lack of specific indicators limits the ability to apply the Pyramid of Pain effectively in this case.",
+    "relevance_score": 53,
+    "sequence": 18693,
+    "source": "https://www.bleepingcomputer.com/news/security/cyberattack-disrupts-venezuelan-oil-giant-pdvsas-operations/",
+    "slug": "Cyberattack_on_Petr_leos_de_Venezuela__PDVSA__Disrupts_Export_Operations-018693",
+    "shard": 9
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
+      "Description": "The adversary is suspected to be foreign interests in collusion with domestic conspirators, possibly linked to the United States.",
+      "Known_Campaigns": [],
+      "Motivation": "Undermine national stability and seize Venezuelan oil.",
+      "Sophistication": "",
+      "Strategic_Objectives": "Disrupt PDVSA operations and impact Venezuela's oil export capabilities.",
+      "TTPs_Employed": []
+    },
+    "Analyses": [
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Reconnaissance",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Weaponization",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Delivery",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Exploitation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Installation",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "No significant activity detected",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Command and Control",
+        "Tactics": [],
+        "Technique_Details": [],
+        "Techniques": []
+      },
+      {
+        "Description": "The attack led to network disconnections and shutdowns, affecting crude terminal operations.",
+        "Detection": "",
+        "Remediation": "",
+        "Stage": "Actions on Objectives",
+        "Tactics": [
+          {
+            "tactic_description": "The adversary is trying to manipulate, interrupt, or destroy systems and data.",
+            "tactic_id": "TA0040",
+            "tactic_name": "Impact"
+          }
+        ],
+        "Technique_Details": [
+          {
+            "technique_description": "Adversaries may destroy data to interrupt availability to system and network resources.",
+            "technique_id": "T1485",
+            "technique_name": "Data Destruction"
+          }
+        ],
+        "Techniques": ["T1485"]
+      }
+    ],
+    "Behavioral_Indicators_of_Attackers": [],
+    "CVEs": [],
+    "Capability": {
+      "Defensive_Evasion_Tactics": [],
+      "Description": "The attack targeted administrative systems, causing network disconnections and shutdowns.",
+      "Exploits": [],
+      "Lateral_Movement_Tools": [],
+      "Malware": [],
+      "Persistence_Mechanisms": [],
+      "Tools": [],
+      "Zero_Days": []
+    },
+    "Data_Exfiltration_Indicators": [],
+    "Detection_Hints": [],
+    "Detection_Rules_And_Indicators": [],
+    "Extracted_Entities": {
+      "Assets": ["crude terminal systems"],
+      "Breach_Types": ["Network Disconnection", "System Shutdown"],
+      "Command_Lines_Or_Scripts": [],
+      "Companies": ["Petróleos de Venezuela"],
+      "Countries": ["Venezuela", "United States"],
+      "Domains": [],
+      "Email_Addresses": [],
+      "Encryption_Tools": [],
+      "File_Hashes": [],
+      "IP_Addresses": [],
+      "Keywords": ["cyberattack", "export operations", "administrative systems", "network disconnections"],
+      "Malware_Families": [],
+      "Malware_Filenames": [],
+      "Patches": [],
+      "Phishing_Infrastructure": [],
+      "Sectors": ["Oil & Gas"],
+      "Software": [],
+      "Technologies": [],
+      "Threat_Infrastructure": [],
+      "Vulnerabilities": []
+    },
+    "Infrastructure": {
+      "Botnets": [],
+      "C2_Servers": [],
+      "Communication_Protocols": [],
+      "Description": "PDVSA's network, including systems managing the main crude terminal, was affected.",
+      "Domains": [],
+      "Hosting_Providers": [],
+      "IPs": [],
+      "SSL_Certificates": []
+    },
+    "Post_Incident_Recommendations": [],
+    "Pyramid_Of_Pain": {
+      "Domain_Names": [],
+      "Hash_Values": [],
+      "IP_Addresses": [],
+      "Network_Host_Artifacts": [],
+      "TTPs": [],
+      "Tools": []
+    },
+    "Recommended_Tools_And_Techniques_For_Analysis": [],
+    "Severity": "High",
+    "Threat_Actors": ["Foreign Interests", "Domestic Conspirators"],
+    "Timestamp": "2025-12-16T10:19:00Z",
+    "Title": "Cyberattack on Petróleos de Venezuela (PDVSA) Disrupts Export Operations",
+    "Tools": [],
+    "Victim": {
+      "Access_Vectors": [],
+      "Data_Types_At_Risk": [],
+      "Description": "Petróleos de Venezuela (PDVSA), Venezuela's state-owned oil company.",
+      "Geography": "Venezuela",
+      "Impact_Severity": "High",
+      "Industry": "Oil & Gas",
+      "Security_Posture": "",
+      "Targeted_Assets": ["Administrative systems", "Crude terminal systems"]
+    },
+    "diamond_model_summary": "The cyberattack on PDVSA involved adversaries suspected to be foreign interests and domestic conspirators, possibly linked to the United States. The attack targeted administrative systems, causing network disconnections and shutdowns, affecting crude terminal operations. PDVSA's role as a critical infrastructure in the Oil & Gas sector makes it a significant target.",
+    "doc_summary": "Petróleos de Venezuela (PDVSA), Venezuela's state-owned oil company, experienced a cyberattack over the weekend, disrupting export operations. PDVSA claimed the breach was limited to administrative systems, maintaining operational continuity through secure protocols. However, internal memos and sources indicated network disconnections and shutdowns, with crude terminal systems offline. The incident occurred amid escalating tensions between Venezuela and the United States, following a U.S. seizure of Venezuelan crude. PDVSA accused the United States and domestic conspirators of orchestrating the attack to undermine national stability and seize Venezuelan oil. PDVSA oversees Venezuela's oil production, refining, and exports, making it a critical infrastructure target.",
+    "enrichment": { "processed_at": "2026-02-18T00:31:30.063138+00:00", "source_fields": ["title"], "version": "v1" },
+    "id": "3bc8dd156d126975ef2e85737bac9832",
+    "index": "data_cached_kakashi",
+    "kill_chain_summary": "The cyberattack on PDVSA primarily impacted the 'Actions on Objectives' stage, leading to network disconnections and shutdowns. The attack disrupted crude terminal operations, highlighting the adversary's intent to impact PDVSA's export capabilities. The incident occurred amid geopolitical tensions, suggesting a strategic motive.",
+    "operational_tags": ["High Priority"],
+    "priority_score": 63,
+    "pyramid_of_pain_summary": "The attack on PDVSA did not reveal specific indicators such as hashes, IPs, or domains. The focus was on network disconnections and system shutdowns, impacting operational continuity. The lack of specific indicators limits the ability to apply the Pyramid of Pain effectively in this case.",
+    "relevance_score": 53,
+    "sequence": 18693,
+    "source": "https://www.bleepingcomputer.com/news/security/cyberattack-disrupts-venezuelan-oil-giant-pdvsas-operations/",
+    "slug": "Cyberattack_on_Petr_leos_de_Venezuela__PDVSA__Disrupts_Export_Operations-018693",
+    "shard": 9
+  },
+  {
+    "Adversary": {
+      "Aliases": [],
+      "Associated_Groups": [],
       "Description": "Hackers exploiting Fortinet vulnerabilities for unauthorized access and data exfiltration.",
       "Known_Campaigns": [],
       "Motivation": "Potential future attacks and data theft.",
@@ -101799,1300 +103082,6 @@
     "sequence": 18213,
     "source": "https://www.bleepingcomputer.com/news/security/malicious-nuget-packages-drop-disruptive-time-bombs/",
     "slug": "Malicious_NuGet_Packages_Targeting_.NET_Applications_and_Siemens_S7_PLCs-018213",
-    "shard": 9
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": ["Summoning Team", "DEVCORE", "Team DDOS", "CyCraft"],
-      "Description": "The vulnerabilities were demonstrated by the Summoning Team, DEVCORE, Team DDOS, and a CyCraft technology intern.",
-      "Known_Campaigns": [],
-      "Motivation": "Demonstration of vulnerabilities for competition purposes",
-      "Sophistication": "High",
-      "Strategic_Objectives": "Exploit zero-day vulnerabilities in QNAP products",
-      "TTPs_Employed": []
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Exploitation of zero-day vulnerabilities in QNAP products",
-        "Detection": "",
-        "Remediation": "Update QNAP software to the latest version. • Change all passwords for increased security.",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to get into your network.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Exploitation of a vulnerability in an internet-facing application.",
-            "technique_id": "T1190",
-            "technique_name": "Exploit Public-Facing Application"
-          }
-        ],
-        "Techniques": ["T1190"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "Exploitation of zero-day vulnerabilities in QNAP products",
-      "Exploits": [
-        "CVE-2025-62847",
-        "CVE-2025-62848",
-        "CVE-2025-62849",
-        "CVE-2025-59389",
-        "CVE-2025-11837",
-        "CVE-2025-62840",
-        "CVE-2025-62842"
-      ],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": [],
-      "Zero_Days": [
-        "CVE-2025-62847",
-        "CVE-2025-62848",
-        "CVE-2025-62849",
-        "CVE-2025-59389",
-        "CVE-2025-11837",
-        "CVE-2025-62840",
-        "CVE-2025-62842"
-      ]
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["QNAP NAS devices"],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["QNAP"],
-      "Countries": [],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["zero-day", "vulnerabilities", "Pwn2Own", "security", "NAS"],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["Technology"],
-      "Software": [
-        "QTS",
-        "QuTS hero",
-        "Hyper Data Protector",
-        "Malware Remover",
-        "HBS 3 Hybrid Backup Sync",
-        "QuMagie"
-      ],
-      "Technologies": ["NAS devices"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": [
-        "CVE-2025-62847",
-        "CVE-2025-62848",
-        "CVE-2025-62849",
-        "CVE-2025-59389",
-        "CVE-2025-11837",
-        "CVE-2025-62840",
-        "CVE-2025-62842",
-        "CVE-2025-52425"
-      ]
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "QNAP NAS devices running vulnerable software versions",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [
-      "Regularly update QNAP systems to the latest version.",
-      "Monitor for any unusual activity on NAS devices."
-    ],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": [],
-      "Tools": []
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "High",
-    "Threat_Actors": ["Summoning Team", "DEVCORE", "Team DDOS", "CyCraft"],
-    "Timestamp": "2025-11-07T13:24:00Z",
-    "Title": "QNAP Zero-Day Vulnerabilities Exploited at Pwn2Own",
-    "Tools": ["QTS", "QuTS hero", "Hyper Data Protector", "Malware Remover", "HBS 3 Hybrid Backup Sync", "QuMagie"],
-    "Victim": {
-      "Access_Vectors": ["Exploitation of zero-day vulnerabilities"],
-      "Data_Types_At_Risk": ["Data stored on NAS devices"],
-      "Description": "QNAP NAS devices and their users",
-      "Geography": "",
-      "Impact_Severity": "High",
-      "Industry": "Technology",
-      "Security_Posture": "Vulnerable prior to patching",
-      "Targeted_Assets": ["QNAP NAS devices"]
-    },
-    "diamond_model_summary": "The incident involves the exploitation of zero-day vulnerabilities in QNAP NAS devices by security researchers during the Pwn2Own competition. The adversaries, including the Summoning Team, DEVCORE, Team DDOS, and a CyCraft intern, demonstrated these vulnerabilities. The capabilities involved exploiting specific CVEs in QNAP's software. The infrastructure targeted was QNAP NAS devices, and the victims were users of these devices. The incident highlights the importance of timely software updates and password changes to mitigate such vulnerabilities.",
-    "doc_summary": "QNAP has addressed seven zero-day vulnerabilities exploited during the Pwn2Own competition, affecting QTS, QuTS hero, Hyper Data Protector, Malware Remover, and HBS 3 Hybrid Backup Sync. The vulnerabilities, identified as CVE-2025-62847, CVE-2025-62848, CVE-2025-62849, CVE-2025-59389, CVE-2025-11837, CVE-2025-62840, and CVE-2025-62842, were demonstrated by the Summoning Team, DEVCORE, Team DDOS, and a CyCraft intern. QNAP advises updating software and changing passwords. QuMagie 2.7.0 was also released, addressing CVE-2025-52425. The incident highlights the importance of regular updates to mitigate risks.",
-    "enrichment": { "processed_at": "2026-02-18T00:37:17.673331+00:00", "source_fields": ["title"], "version": "v1" },
-    "id": "8b45cb9b0eb2bbcc62a6f959d4c875f9",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The kill chain for this incident primarily involves the exploitation stage, where adversaries exploited zero-day vulnerabilities in QNAP NAS devices. The vulnerabilities were demonstrated during the Pwn2Own competition, showcasing the potential for initial access through public-facing application exploits. While other stages of the kill chain, such as delivery, installation, and command and control, were not explicitly detailed, the incident underscores the critical need for organizations to patch vulnerabilities promptly to prevent exploitation.",
-    "operational_tags": ["High Priority"],
-    "priority_score": 63,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident is primarily focused on the exploitation of zero-day vulnerabilities, which are challenging to detect and mitigate. The lack of specific indicators such as hashes, IP addresses, or domains makes detection difficult. The incident emphasizes the importance of proactive measures, such as regular software updates and vulnerability management, to address potential threats before they can be exploited.",
-    "relevance_score": 82,
-    "sequence": 18212,
-    "source": "https://www.bleepingcomputer.com/news/security/qnap-fixes-seven-nas-zero-day-vulnerabilities-exploited-at-pwn2own/",
-    "slug": "QNAP_Zero-Day_Vulnerabilities_Exploited_at_Pwn2Own-018212",
-    "shard": 9
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": ["Stealth Falcon"],
-      "Description": "The adversary exploited a zero-day vulnerability in Samsung Galaxy devices to deploy LANDFALL spyware.",
-      "Known_Campaigns": ["CL-UNK-1054"],
-      "Motivation": "Espionage",
-      "Sophistication": "High",
-      "Strategic_Objectives": "Data exfiltration and surveillance",
-      "TTPs_Employed": ["Zero-click exploitation", "Remote code execution"]
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "The adversary weaponized DNG files to exploit the vulnerability.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary developed malicious DNG files to exploit the vulnerability.",
-            "tactic_id": "TA0042",
-            "tactic_name": "Resource Development"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "The adversary developed malware to exploit the vulnerability.",
-            "technique_id": "T1587.001",
-            "technique_name": "Develop Capabilities: Malware"
-          }
-        ],
-        "Techniques": ["T1587.001"]
-      },
-      {
-        "Description": "Malicious DNG files were delivered via WhatsApp.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary delivered malicious DNG files via WhatsApp.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "The adversary exploited a vulnerability to execute code on the target device.",
-            "technique_id": "T1203",
-            "technique_name": "Exploitation for Client Execution"
-          }
-        ],
-        "Techniques": ["T1203"]
-      },
-      {
-        "Description": "Exploitation of CVE-2025-21042 allowed remote code execution.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary exploited a vulnerability to gain initial access.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "The adversary exploited a vulnerability to execute code on the target device.",
-            "technique_id": "T1203",
-            "technique_name": "Exploitation for Client Execution"
-          }
-        ],
-        "Techniques": ["T1203"]
-      },
-      {
-        "Description": "LANDFALL spyware was installed on the target devices.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary installed spyware to maintain persistence.",
-            "tactic_id": "TA0003",
-            "tactic_name": "Persistence"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "The adversary used techniques to ensure the spyware persisted on the device.",
-            "technique_id": "T1547.001",
-            "technique_name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder"
-          }
-        ],
-        "Techniques": ["T1547.001"]
-      },
-      {
-        "Description": "The spyware communicated with a C2 server over HTTPS.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary established a C2 channel to control the spyware.",
-            "tactic_id": "TA0011",
-            "tactic_name": "Command and Control"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "The adversary used HTTPS for C2 communication.",
-            "technique_id": "T1071.001",
-            "technique_name": "Application Layer Protocol: Web Protocols"
-          }
-        ],
-        "Techniques": ["T1071.001"]
-      },
-      {
-        "Description": "The spyware harvested sensitive data from the devices.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary collected sensitive data from the compromised devices.",
-            "tactic_id": "TA0009",
-            "tactic_name": "Collection"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "The adversary captured input data from the device.",
-            "technique_id": "T1056.001",
-            "technique_name": "Input Capture: Keylogging"
-          }
-        ],
-        "Techniques": ["T1056.001"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": ["Zero-click exploitation"],
-      "Description": "The adversary used LANDFALL spyware to exploit CVE-2025-21042, enabling remote code execution and data exfiltration.",
-      "Exploits": ["CVE-2025-21042"],
-      "Lateral_Movement_Tools": [],
-      "Malware": ["LANDFALL"],
-      "Persistence_Mechanisms": ["SELinux policy manipulation"],
-      "Tools": ["LANDFALL"],
-      "Zero_Days": ["CVE-2025-21042"]
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["Samsung Galaxy Android devices"],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Samsung", "Palo Alto Networks", "WhatsApp", "Apple"],
-      "Countries": ["Iraq", "Iran", "Turkey", "Morocco"],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["LANDFALL", "zero-day", "spyware", "CVE-2025-21042", "Stealth Falcon"],
-      "Malware_Families": ["LANDFALL"],
-      "Malware_Filenames": ["WhatsApp Image 2025-02-10 at 4.54.17 PM.jpeg", "IMG-20240723-WA0000.jpg"],
-      "Patches": ["Samsung April 2025 patch"],
-      "Phishing_Infrastructure": [],
-      "Sectors": [],
-      "Software": ["Samsung Galaxy Android", "WhatsApp"],
-      "Technologies": ["libimagecodec.quram.so", "DNG files"],
-      "Threat_Infrastructure": ["C2 server"],
-      "Vulnerabilities": ["CVE-2025-21042", "CVE-2025-21043", "CVE-2025-55177", "CVE-2025-43300"]
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": ["HTTPS-based C2 server"],
-      "Communication_Protocols": ["HTTPS"],
-      "Description": "The infrastructure included C2 servers communicating over HTTPS, potentially linked to Stealth Falcon.",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["Zero-click exploitation", "Remote code execution", "HTTPS-based C2 communication"],
-      "Tools": ["LANDFALL"]
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "High",
-    "Threat_Actors": ["Stealth Falcon"],
-    "Timestamp": "2025-11-06T18:30:00Z",
-    "Title": "Exploitation of CVE-2025-21042 in Samsung Galaxy Devices by LANDFALL Spyware",
-    "Tools": ["LANDFALL", "Samsung Galaxy Android", "WhatsApp"],
-    "Victim": {
-      "Access_Vectors": ["WhatsApp DNG files"],
-      "Data_Types_At_Risk": [
-        "Microphone recordings",
-        "Location data",
-        "Photos",
-        "Contacts",
-        "SMS",
-        "Files",
-        "Call logs"
-      ],
-      "Description": "Targets were located in the Middle East, specifically Iraq, Iran, Turkey, and Morocco.",
-      "Geography": "Iraq, Iran, Turkey, Morocco",
-      "Impact_Severity": "High",
-      "Industry": "Unknown",
-      "Security_Posture": "Vulnerable to zero-day exploitation",
-      "Targeted_Assets": ["Samsung Galaxy Android devices"]
-    },
-    "diamond_model_summary": "The LANDFALL spyware campaign exploited a zero-day vulnerability in Samsung Galaxy devices, targeting users in the Middle East. The adversary, potentially linked to Stealth Falcon, used sophisticated techniques including zero-click exploitation and HTTPS-based C2 communication. The campaign highlights the risks of unpatched vulnerabilities and the need for timely security updates.",
-    "doc_summary": "A zero-day vulnerability, CVE-2025-21042, in Samsung Galaxy Android devices was exploited to deliver LANDFALL spyware in targeted attacks in the Middle East. The flaw, an out-of-bounds write in libimagecodec.quram.so, allowed remote code execution. The attacks, tracked as CL-UNK-1054, targeted Iraq, Iran, Turkey, and Morocco. LANDFALL, a comprehensive spy tool, harvested sensitive data using a zero-click exploit via malicious DNG files sent over WhatsApp. The spyware communicated with a C2 server, potentially linked to Stealth Falcon. Samsung patched the flaw in April 2025.",
-    "enrichment": { "processed_at": "2026-02-18T00:37:17.673272+00:00", "source_fields": ["title"], "version": "v1" },
-    "id": "dc6889a68febf648a3ab6da1844dc0b0282927919c7c55e8305b235848485589",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The LANDFALL campaign followed a structured kill chain, beginning with the weaponization of DNG files to exploit CVE-2025-21042. The delivery was executed via WhatsApp, leading to the exploitation of the vulnerability for remote code execution. The spyware was installed, establishing persistence and communicating with a C2 server. The final stage involved the collection of sensitive data from the compromised devices.",
-    "operational_tags": ["High Priority", "C2"],
-    "priority_score": 83,
-    "pyramid_of_pain_summary": "The LANDFALL campaign's indicators include the CVE-2025-21042 vulnerability, HTTPS-based C2 communication, and the use of DNG files for exploitation. These elements represent significant challenges for defenders, as they require advanced detection capabilities and timely patching to mitigate. The campaign underscores the importance of monitoring for zero-day exploits and maintaining robust security postures.",
-    "relevance_score": 65,
-    "sequence": 18211,
-    "source": "https://thehackernews.com/2025/11/samsung-zero-click-flaw-exploited-to.html",
-    "slug": "Exploitation_of_CVE-2025-21042_in_Samsung_Galaxy_Devices_by_LANDFALL_Spy-018211",
-    "shard": 9
-  },
-  {
-    "Adversary": {
-      "Aliases": ["Salt Typhoon", "Earth Longzhi", "Space Pirates"],
-      "Associated_Groups": ["APT41"],
-      "Description": "China-linked threat actor targeting U.S. non-profit organizations.",
-      "Known_Campaigns": ["Deed RAT", "Snappybee"],
-      "Motivation": "Influence U.S. government policy on international issues.",
-      "Sophistication": "High",
-      "Strategic_Objectives": "Establish long-term persistence and influence policy.",
-      "TTPs_Employed": ["DLL sideloading", "Command and control", "Persistence mechanisms"]
-    },
-    "Analyses": [
-      {
-        "Description": "Mass scanning efforts detected against a server.",
-        "Detection": "Monitor network traffic for unusual scanning activity.",
-        "Remediation": "Implement network segmentation and intrusion detection systems.",
-        "Stage": "Reconnaissance",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to gather information they can use to plan future operations.",
-            "tactic_id": "TA0043",
-            "tactic_name": "Reconnaissance"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may perform scanning to gather information about a target.",
-            "technique_id": "T1595",
-            "technique_name": "Active Scanning"
-          }
-        ],
-        "Techniques": ["T1595"]
-      },
-      {
-        "Description": "Exploitation of known vulnerabilities to gain access.",
-        "Detection": "Monitor for exploitation attempts of known vulnerabilities.",
-        "Remediation": "Apply patches for known vulnerabilities promptly.",
-        "Stage": "Weaponization",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to establish resources they can use to support operations.",
-            "tactic_id": "TA0042",
-            "tactic_name": "Resource Development"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may develop exploits for vulnerabilities.",
-            "technique_id": "T1588.006",
-            "technique_name": "Vulnerability Exploitation"
-          }
-        ],
-        "Techniques": ["T1588.006"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Exploitation of vulnerabilities to gain initial access.",
-        "Detection": "Monitor for exploitation attempts on public-facing applications.",
-        "Remediation": "Regularly update and patch public-facing applications.",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to get into your network.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may exploit weaknesses in an Internet-facing computer or program.",
-            "technique_id": "T1190",
-            "technique_name": "Exploit Public-Facing Application"
-          }
-        ],
-        "Techniques": ["T1190"]
-      },
-      {
-        "Description": "Setting up persistence using scheduled tasks.",
-        "Detection": "Monitor for the creation of new scheduled tasks.",
-        "Remediation": "Restrict permissions to create scheduled tasks.",
-        "Stage": "Installation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to maintain their foothold.",
-            "tactic_id": "TA0003",
-            "tactic_name": "Persistence"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may abuse task scheduling functionality to execute programs at system startup or on a scheduled basis.",
-            "technique_id": "T1053.005",
-            "technique_name": "Scheduled Task/Job: Scheduled Task"
-          }
-        ],
-        "Techniques": ["T1053.005"]
-      },
-      {
-        "Description": "Establishing communication with a C2 server.",
-        "Detection": "Monitor for unusual outbound traffic to known C2 IPs.",
-        "Remediation": "Block known C2 IPs and domains at the network perimeter.",
-        "Stage": "Command and Control",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to communicate with compromised systems to control them.",
-            "tactic_id": "TA0011",
-            "tactic_name": "Command and Control"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may communicate using application layer protocols to avoid detection/network filtering by blending in with existing traffic.",
-            "technique_id": "T1071.001",
-            "technique_name": "Application Layer Protocol: Web Protocols"
-          }
-        ],
-        "Techniques": ["T1071.001"]
-      },
-      {
-        "Description": "Targeting domain controllers to spread across the network.",
-        "Detection": "Monitor for unusual account activity on domain controllers.",
-        "Remediation": "Implement multi-factor authentication for sensitive accounts.",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to move through your environment.",
-            "tactic_id": "TA0008",
-            "tactic_name": "Lateral Movement"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may use valid accounts to interact with systems they otherwise would not have access to.",
-            "technique_id": "T1078",
-            "technique_name": "Valid Accounts"
-          }
-        ],
-        "Techniques": ["T1078"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": ["Use of legitimate binaries", "DLL sideloading"],
-      "Description": "Exploitation of known vulnerabilities and use of legitimate tools for persistence.",
-      "Exploits": ["CVE-2022-26134", "CVE-2021-44228", "CVE-2017-9805", "CVE-2017-17562"],
-      "Lateral_Movement_Tools": ["Dcsync", "Imjpuexc"],
-      "Malware": ["Deed RAT", "Snappybee"],
-      "Persistence_Mechanisms": ["Scheduled tasks", "DLL sideloading"],
-      "Tools": ["msbuild.exe", "netstat", "curl"],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": ["Domain controllers"],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Symantec", "Carbon Black", "Broadcom", "ESET"],
-      "Countries": ["United States", "China"],
-      "Domains": ["mimosa.gleeze.com"],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": ["38.180.83.166"],
-      "Keywords": ["CVE-2022-26134", "CVE-2021-44228", "CVE-2017-9805", "CVE-2017-17562"],
-      "Malware_Families": ["Deed RAT", "Snappybee"],
-      "Malware_Filenames": ["vetysafe.exe", "sbamres.dll"],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["Non-Profit"],
-      "Software": ["Atlassian", "Apache Log4j", "Apache Struts", "GoAhead Web Server"],
-      "Technologies": ["msbuild.exe", "netstat", "curl"],
-      "Threat_Infrastructure": ["C2 server"],
-      "Vulnerabilities": ["CVE-2022-26134", "CVE-2021-44228", "CVE-2017-9805", "CVE-2017-17562"]
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": ["38.180.83.166"],
-      "Communication_Protocols": [],
-      "Description": "Command and control infrastructure set up for long-term persistence.",
-      "Domains": ["mimosa.gleeze.com"],
-      "Hosting_Providers": [],
-      "IPs": ["38.180.83.166"],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": ["mimosa.gleeze.com"],
-      "Hash_Values": [],
-      "IP_Addresses": ["38.180.83.166"],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["DLL sideloading", "Command and control", "Persistence mechanisms"],
-      "Tools": ["msbuild.exe", "netstat", "curl"]
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "High",
-    "Threat_Actors": ["Salt Typhoon", "Earth Longzhi", "Space Pirates"],
-    "Timestamp": "2025-11-06T18:30:00Z",
-    "Title": "China-linked Cyber Attack on U.S. Non-Profit Organization",
-    "Tools": ["msbuild.exe", "netstat", "curl", "Atlassian", "Apache Log4j", "Apache Struts", "GoAhead Web Server"],
-    "Victim": {
-      "Access_Vectors": ["Exploited vulnerabilities", "Scheduled tasks"],
-      "Data_Types_At_Risk": ["Policy-related data"],
-      "Description": "U.S. non-profit organization involved in policy issues.",
-      "Geography": "United States",
-      "Impact_Severity": "High",
-      "Industry": "Non-Profit",
-      "Security_Posture": "Compromised",
-      "Targeted_Assets": ["Domain controllers", "Network infrastructure"]
-    },
-    "diamond_model_summary": "The incident involves a China-linked threat actor targeting a U.S. non-profit organization. The adversary, associated with groups like Salt Typhoon and Earth Longzhi, employed sophisticated techniques such as DLL sideloading and command-and-control infrastructure to establish persistence and target domain controllers. The attack highlights the sharing of tools among Chinese threat actors and their focus on U.S. entities linked to policy issues.",
-    "doc_summary": "A China-linked threat actor targeted a U.S. non-profit organization involved in influencing U.S. government policy on international issues. The attack, attributed to groups like Salt Typhoon and Earth Longzhi, involved exploiting vulnerabilities such as CVE-2022-26134 and CVE-2021-44228. The attackers established persistence using msbuild.exe and set up a command-and-control server at 38.180.83.166. They used DLL sideloading techniques with components like sbamres.dll and vetysafe.exe, linked to Deed RAT and Space Pirates. The attack aimed to establish a stealthy presence and target domain controllers. The incident highlights the sharing of tools among Chinese threat actors and their focus on U.S. entities linked to policy issues.",
-    "enrichment": { "processed_at": "2026-02-18T00:37:07.931310+00:00", "source_fields": ["title"], "version": "v1" },
-    "id": "2acddc8a521a1d37b3733791047703de1ba39ab4e36c2fbe5419ab557b49da91",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The attack began with reconnaissance through mass scanning efforts, followed by weaponization using known vulnerabilities like CVE-2022-26134 and CVE-2021-44228. Exploitation allowed initial access, leading to installation of persistence mechanisms via scheduled tasks. Command and control was established through a C2 server at 38.180.83.166. The attackers aimed to achieve their objectives by targeting domain controllers for lateral movement.",
-    "operational_tags": ["High Priority", "C2"],
-    "priority_score": 98,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes IP addresses like 38.180.83.166 and domain names such as mimosa.gleeze.com, which are critical for command and control. Tools like msbuild.exe and malware families like Deed RAT and Snappybee were used for persistence and evasion. The use of known vulnerabilities such as CVE-2022-26134 and CVE-2021-44228 highlights the adversary's capability to exploit public-facing applications.",
-    "relevance_score": 91,
-    "sequence": 18210,
-    "source": "https://thehackernews.com/2025/11/from-log4j-to-iis-chinas-hackers-turn.html",
-    "slug": "China-linked_Cyber_Attack_on_U.S._Non-Profit_Organization-018210",
-    "shard": 9
-  },
-  {
-    "Adversary": {
-      "Aliases": ["STORM-1849"],
-      "Associated_Groups": ["UAT4356"],
-      "Description": "The UAT4356 threat group, also known as STORM-1849, is responsible for exploiting Cisco firewall vulnerabilities.",
-      "Known_Campaigns": ["ArcaneDoor"],
-      "Motivation": "State-sponsored",
-      "Sophistication": "High",
-      "Strategic_Objectives": "Compromise government networks and maintain persistence.",
-      "TTPs_Employed": ["Zero-day exploitation", "Remote code execution", "Denial of service"]
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "Exploitation of vulnerabilities CVE-2025-20362 and CVE-2025-20333 in Cisco firewalls.",
-        "Detection": "Monitor for unusual firewall reboots or crashes. • Check for unauthorized access attempts to firewall management interfaces.",
-        "Remediation": "Apply Cisco's security patches for CVE-2025-20362 and CVE-2025-20333. • Disconnect unsupported ASA devices from networks.",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to get into your network.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Exploitation of a vulnerability in an internet-facing application.",
-            "technique_id": "T1190",
-            "technique_name": "Exploit Public-Facing Application"
-          }
-        ],
-        "Techniques": ["T1190"]
-      },
-      {
-        "Description": "Installation of in-memory shellcode loader and backdoor malware.",
-        "Detection": "Monitor for unusual in-memory execution patterns. • Check for persistence mechanisms in firewall configurations.",
-        "Remediation": "Regularly update and patch firewall software. • Implement strict access controls and monitoring on firewall management interfaces.",
-        "Stage": "Installation",
-        "Tactics": [
-          {
-            "tactic_description": "The adversary is trying to maintain their foothold.",
-            "tactic_id": "TA0003",
-            "tactic_name": "Persistence"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries may abuse PowerShell commands and scripts for execution.",
-            "technique_id": "T1059.001",
-            "technique_name": "Command and Scripting Interpreter: PowerShell"
-          }
-        ],
-        "Techniques": ["T1059.001"]
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [
-      "Use of in-memory shellcode loaders.",
-      "Exploitation of public-facing applications."
-    ],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "Exploitation of vulnerabilities in Cisco ASA and FTD firewalls to gain unauthorized access and control.",
-      "Exploits": ["CVE-2025-20362", "CVE-2025-20333"],
-      "Lateral_Movement_Tools": [],
-      "Malware": ["Backdoor malware"],
-      "Persistence_Mechanisms": ["In-memory shellcode loader"],
-      "Tools": ["In-memory shellcode loader", "Backdoor malware"],
-      "Zero_Days": ["CVE-2025-20362", "CVE-2025-20333"]
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": ["Monitor for firewall reboots and unauthorized access attempts."],
-    "Extracted_Entities": {
-      "Assets": ["Cisco ASA firewalls", "Cisco FTD firewalls"],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Cisco"],
-      "Countries": ["United States"],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["zero-day", "vulnerability", "exploit", "firewall", "remote code execution"],
-      "Malware_Families": ["Backdoor malware"],
-      "Malware_Filenames": [],
-      "Patches": ["Cisco security patches for CVE-2025-20362 and CVE-2025-20333"],
-      "Phishing_Infrastructure": [],
-      "Sectors": ["Government"],
-      "Software": ["Cisco ASA", "Cisco FTD"],
-      "Technologies": ["Cisco Secure Firewall ASA software", "Cisco Secure FTD Software"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": ["CVE-2025-20362", "CVE-2025-20333"]
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "Compromised Cisco ASA and FTD firewalls used for unauthorized access and control.",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [
-      "Apply all available security patches from Cisco.",
-      "Conduct a thorough review of firewall configurations and access logs."
-    ],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["Zero-day exploitation", "Remote code execution"],
-      "Tools": ["In-memory shellcode loader"]
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [
-      "Network traffic analysis tools to detect unusual patterns.",
-      "Vulnerability scanners to ensure all systems are patched."
-    ],
-    "Severity": "Critical",
-    "Threat_Actors": ["UAT4356", "STORM-1849"],
-    "Timestamp": "2025-11-07T10:44:00Z",
-    "Title": "Exploitation of Cisco ASA and FTD Vulnerabilities by UAT4356",
-    "Tools": ["In-memory shellcode loader", "Backdoor malware", "Cisco ASA", "Cisco FTD"],
-    "Victim": {
-      "Access_Vectors": ["Remote"],
-      "Data_Types_At_Risk": [],
-      "Description": "U.S. federal agencies and other organizations using Cisco ASA and FTD firewalls.",
-      "Geography": "United States",
-      "Impact_Severity": "Critical",
-      "Industry": "Government",
-      "Security_Posture": "Vulnerable due to unpatched systems",
-      "Targeted_Assets": ["Cisco ASA firewalls", "Cisco FTD firewalls"]
-    },
-    "diamond_model_summary": "The incident involves the UAT4356 threat group exploiting vulnerabilities in Cisco ASA and FTD firewalls. The adversary's capability includes using zero-day exploits and backdoor malware to gain unauthorized access and maintain persistence. The infrastructure targeted includes U.S. government networks, with the victim being primarily government agencies. The attack is part of the ArcaneDoor campaign, with strategic objectives to compromise and control critical infrastructure.",
-    "doc_summary": "Cisco has identified two critical vulnerabilities, CVE-2025-20362 and CVE-2025-20333, in its ASA and FTD firewalls, which are being exploited in zero-day attacks. These vulnerabilities allow remote, unauthenticated attackers to gain control over unpatched systems, leading to denial of service conditions. The UAT4356 threat group, also known as STORM-1849, is linked to these attacks, which are part of the ArcaneDoor campaign. CISA has mandated U.S. federal agencies to secure their Cisco firewall devices against these exploits. Cisco has released patches to address these vulnerabilities and urges customers to apply them immediately. The vulnerabilities have been exploited to force firewalls into reboot loops, and attackers have used in-memory shellcode loaders and backdoor malware to maintain persistence on compromised systems.",
-    "enrichment": { "processed_at": "2026-02-18T00:37:07.931356+00:00", "source_fields": ["title"], "version": "v1" },
-    "id": "3d0c3dc5de7cb183b7d124d535c43f1a",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The attack follows a structured kill chain, starting with the exploitation of vulnerabilities in Cisco firewalls (CVE-2025-20362 and CVE-2025-20333) to gain initial access. The adversary then installs in-memory shellcode loaders and backdoor malware to maintain persistence. The exploitation stage is critical, as it allows remote code execution and control over unpatched systems. The installation stage involves deploying malware to ensure continued access. The attack highlights the importance of patching and monitoring to prevent unauthorized access and control.",
-    "operational_tags": ["High Priority"],
-    "priority_score": 92,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes TTPs such as zero-day exploitation and remote code execution, which are challenging to detect and mitigate. The use of in-memory shellcode loaders and backdoor malware adds complexity to detection efforts. While specific IP addresses and domains were not identified, the focus on exploiting vulnerabilities in widely used Cisco firewalls underscores the need for robust patch management and monitoring. The incident emphasizes the importance of addressing high-impact indicators to disrupt adversary operations effectively.",
-    "relevance_score": 71,
-    "sequence": 18209,
-    "source": "https://www.bleepingcomputer.com/news/security/cisco-actively-exploited-firewall-flaws-now-abused-for-dos-attacks/",
-    "slug": "Exploitation_of_Cisco_ASA_and_FTD_Vulnerabilities_by_UAT4356-018209",
-    "shard": 9
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "No significant information detected",
-      "Known_Campaigns": [],
-      "Motivation": "",
-      "Sophistication": "",
-      "Strategic_Objectives": "",
-      "TTPs_Employed": []
-    },
-    "Analyses": [
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      },
-      {
-        "Description": "No significant activity detected",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [],
-        "Technique_Details": [],
-        "Techniques": []
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": [],
-      "Description": "No significant information detected",
-      "Exploits": [],
-      "Lateral_Movement_Tools": [],
-      "Malware": [],
-      "Persistence_Mechanisms": [],
-      "Tools": [],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": [],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Google", "OpenAI"],
-      "Countries": [],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["AI models", "coding", "image generation", "Vertex AI", "SWE-Bench Verified"],
-      "Malware_Families": [],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": [],
-      "Software": ["Gemini 3", "Nano Banano 2", "Gemini 2.5 Pro", "Claude Sonnet 4.5", "GPT 5.1", "Codex"],
-      "Technologies": ["AI", "cloud platform"],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "No significant information detected",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": [],
-      "Tools": []
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "Low",
-    "Threat_Actors": [],
-    "Timestamp": "2025-11-07T08:06:00Z",
-    "Title": "No Cyber Incident Detected in Provided Text",
-    "Tools": ["Gemini 3", "Nano Banano 2", "Gemini 2.5 Pro", "Claude Sonnet 4.5", "GPT 5.1", "Codex"],
-    "Victim": {
-      "Access_Vectors": [],
-      "Data_Types_At_Risk": [],
-      "Description": "No significant information detected",
-      "Geography": "",
-      "Impact_Severity": "",
-      "Industry": "",
-      "Security_Posture": "",
-      "Targeted_Assets": []
-    },
-    "diamond_model_summary": "Information is not available to provide a detailed diamond model summary. Due to a lack of data, no adversary, capability, infrastructure, or victim details could be inferred. This is a fallback summary generated due to insufficient information. To meet the 300-character requirement, additional text is included here. Please note that this placeholder summary lacks substantive insight and is only used because insufficient information was available from the provided text.",
-    "doc_summary": "The provided text discusses Google's plans to release new AI models, Gemini 3 and Nano Banano 2, optimized for coding and image generation, respectively. It mentions the current model, Gemini 2.5 Pro, and its performance on SWE-Bench Verified. The text also references OpenAI's work on GPT 5.1 and Codex models. No cyber incidents, attacks, or security-related events are described. The focus is on AI model development and release timelines, with no mention of adversaries, vulnerabilities, or threat actors.",
-    "enrichment": { "processed_at": "2026-02-18T00:37:17.673546+00:00", "source_fields": ["title"], "version": "v1" },
-    "id": "06419995efff9677f7558a164015864b",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "Information is not available to provide a detailed kill chain summary. No relevant tactics or techniques could be identified beyond generic placeholders. This fallback summary is extended to meet the 300-character minimum requirement. It should not be considered a meaningful analytical product, merely a placeholder due to lack of input. Additional padding text ensures the length requirement is met.",
-    "operational_tags": [],
-    "priority_score": 20,
-    "pyramid_of_pain_summary": "Information is not available to provide a meaningful pyramid of pain summary. Since no specific indicators (hashes, IPs, domains, tools, TTPs) were identified, this summary is purely a fallback. To meet the 300-char requirement, extra text is added. This placeholder does not offer substantive insight and is used due to insufficient data.",
-    "relevance_score": 55,
-    "sequence": 18208,
-    "source": "https://www.bleepingcomputer.com/news/artificial-intelligence/leak-confirms-google-gemini-3-pro-and-nano-banana-2-could-launch-soon/",
-    "slug": "No_Cyber_Incident_Detected_in_Provided_Text-018208",
-    "shard": 9
-  },
-  {
-    "Adversary": {
-      "Aliases": [],
-      "Associated_Groups": [],
-      "Description": "Financially motivated group using AI-powered malware for dynamic script generation and code obfuscation.",
-      "Known_Campaigns": [],
-      "Motivation": "Financial",
-      "Sophistication": "High",
-      "Strategic_Objectives": "Deploy AI-powered malware for financial gain and evasion of security measures.",
-      "TTPs_Employed": ["Dynamic script generation", "Code obfuscation", "On-demand function creation"]
-    },
-    "Analyses": [
-      {
-        "Description": "Adversaries use AI to identify vulnerabilities and craft phishing lures.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Reconnaissance",
-        "Tactics": [
-          {
-            "tactic_description": "Gathering information to plan future operations.",
-            "tactic_id": "TA0043",
-            "tactic_name": "Reconnaissance"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Adversaries actively scan for vulnerabilities.",
-            "technique_id": "T1595",
-            "technique_name": "Active Scanning"
-          }
-        ],
-        "Techniques": ["T1595"]
-      },
-      {
-        "Description": "Development of AI-powered malware using LLMs for dynamic script generation.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Weaponization",
-        "Tactics": [
-          {
-            "tactic_description": "Developing resources to support operations.",
-            "tactic_id": "TA0042",
-            "tactic_name": "Resource Development"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Developing malware and tools for operations.",
-            "technique_id": "T1587.001",
-            "technique_name": "Develop Capabilities"
-          }
-        ],
-        "Techniques": ["T1587.001"]
-      },
-      {
-        "Description": "Delivery of AI-powered malware via removable drives and network shares.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Delivery",
-        "Tactics": [
-          {
-            "tactic_description": "Gaining access to a network or system.",
-            "tactic_id": "TA0001",
-            "tactic_name": "Initial Access"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Spreading malware via removable media.",
-            "technique_id": "T1091",
-            "technique_name": "Replication Through Removable Media"
-          }
-        ],
-        "Techniques": ["T1091"]
-      },
-      {
-        "Description": "Exploitation of vulnerabilities identified using AI for malware deployment.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Exploitation",
-        "Tactics": [
-          {
-            "tactic_description": "Running malicious code on a system.",
-            "tactic_id": "TA0002",
-            "tactic_name": "Execution"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Executing scripts using Visual Basic.",
-            "technique_id": "T1059.005",
-            "technique_name": "Command and Scripting Interpreter: Visual Basic"
-          }
-        ],
-        "Techniques": ["T1059.005"]
-      },
-      {
-        "Description": "Installation of malware using startup folder entries for persistence.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Installation",
-        "Tactics": [
-          {
-            "tactic_description": "Maintaining access to a system.",
-            "tactic_id": "TA0003",
-            "tactic_name": "Persistence"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Using startup folder for persistence.",
-            "technique_id": "T1547.001",
-            "technique_name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder"
-          }
-        ],
-        "Techniques": ["T1547.001"]
-      },
-      {
-        "Description": "Establishing C2 using AI-powered malware for remote access and control.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Command and Control",
-        "Tactics": [
-          {
-            "tactic_description": "Communicating with compromised systems.",
-            "tactic_id": "TA0011",
-            "tactic_name": "Command and Control"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Using web protocols for C2 communication.",
-            "technique_id": "T1071.001",
-            "technique_name": "Application Layer Protocol: Web Protocols"
-          }
-        ],
-        "Techniques": ["T1071.001"]
-      },
-      {
-        "Description": "Exfiltration of data and execution of arbitrary commands using AI-powered malware.",
-        "Detection": "",
-        "Remediation": "",
-        "Stage": "Actions on Objectives",
-        "Tactics": [
-          {
-            "tactic_description": "Stealing data from a network.",
-            "tactic_id": "TA0010",
-            "tactic_name": "Exfiltration"
-          }
-        ],
-        "Technique_Details": [
-          {
-            "technique_description": "Exfiltrating data over a C2 channel.",
-            "technique_id": "T1041",
-            "technique_name": "Exfiltration Over C2 Channel"
-          }
-        ],
-        "Techniques": ["T1041"]
-      }
-    ],
-    "Behavioral_Indicators_of_Attackers": [],
-    "CVEs": [],
-    "Capability": {
-      "Defensive_Evasion_Tactics": ["Dynamic script generation", "Code obfuscation"],
-      "Description": "Use of AI-powered malware like PromptFlux and PromptSteal for dynamic script generation and code obfuscation.",
-      "Exploits": [],
-      "Lateral_Movement_Tools": ["Removable drives", "Mapped network shares"],
-      "Malware": ["PromptFlux", "PromptSteal", "FruitShell", "QuietVault"],
-      "Persistence_Mechanisms": ["Startup folder entries"],
-      "Tools": ["Gemini LLM", "PromptFlux", "PromptSteal"],
-      "Zero_Days": []
-    },
-    "Data_Exfiltration_Indicators": [],
-    "Detection_Hints": [],
-    "Detection_Rules_And_Indicators": [],
-    "Extracted_Entities": {
-      "Assets": [],
-      "Breach_Types": [],
-      "Command_Lines_Or_Scripts": [],
-      "Companies": ["Google"],
-      "Countries": ["Ukraine"],
-      "Domains": [],
-      "Email_Addresses": [],
-      "Encryption_Tools": [],
-      "File_Hashes": [],
-      "IP_Addresses": [],
-      "Keywords": ["AI-powered malware", "dynamic script generation", "code obfuscation"],
-      "Malware_Families": ["PromptFlux", "PromptSteal", "FruitShell", "QuietVault"],
-      "Malware_Filenames": [],
-      "Patches": [],
-      "Phishing_Infrastructure": [],
-      "Sectors": [],
-      "Software": ["Gemini LLM"],
-      "Technologies": [],
-      "Threat_Infrastructure": [],
-      "Vulnerabilities": []
-    },
-    "Infrastructure": {
-      "Botnets": [],
-      "C2_Servers": [],
-      "Communication_Protocols": [],
-      "Description": "AI-powered malware infrastructure leveraging Gemini LLM for dynamic code generation and evasion.",
-      "Domains": [],
-      "Hosting_Providers": [],
-      "IPs": [],
-      "SSL_Certificates": []
-    },
-    "Post_Incident_Recommendations": [],
-    "Pyramid_Of_Pain": {
-      "Domain_Names": [],
-      "Hash_Values": [],
-      "IP_Addresses": [],
-      "Network_Host_Artifacts": [],
-      "TTPs": ["Dynamic script generation", "Code obfuscation"],
-      "Tools": ["Gemini LLM"]
-    },
-    "Recommended_Tools_And_Techniques_For_Analysis": [],
-    "Severity": "Moderate",
-    "Threat_Actors": ["Financially Motivated Group"],
-    "Timestamp": "2025-11-05T09:59:00Z",
-    "Title": "AI-Powered Malware PromptFlux and PromptSteal Identified by Google",
-    "Tools": ["Gemini LLM", "PromptFlux", "PromptSteal"],
-    "Victim": {
-      "Access_Vectors": [],
-      "Data_Types_At_Risk": [],
-      "Description": "Targets include entities in Ukraine and potentially other regions affected by AI-powered malware.",
-      "Geography": "Ukraine",
-      "Impact_Severity": "Medium",
-      "Industry": "",
-      "Security_Posture": "",
-      "Targeted_Assets": []
-    },
-    "diamond_model_summary": "The incident involves a financially motivated group using AI-powered malware like PromptFlux and PromptSteal. These tools leverage Google's LLM Gemini for dynamic script generation and code obfuscation, indicating a high level of sophistication. The infrastructure includes AI-powered malware components, and the primary victim geography is Ukraine. The adversary's strategic objective is financial gain through advanced evasion techniques.",
-    "doc_summary": "Google's Threat Intelligence Group (GTIG) identified a shift in cyber threats with adversaries using AI to deploy new malware families like PromptFlux and PromptSteal. These malware leverage large language models (LLMs) for dynamic script generation and code obfuscation. PromptFlux, an experimental VBScript dropper, uses Google's LLM Gemini for evasion, while PromptSteal is a data miner deployed in Ukraine. Google disabled access to Gemini API to mitigate threats. Other AI-powered malware includes FruitShell, a PowerShell reverse shell, and QuietVault, a JavaScript credential stealer. Threat actors from China, Iran, and North Korea have abused Gemini for various malicious activities. The cybercrime market for AI tools is growing, with underground forums advertising AI-based malicious services. Google's report emphasizes the need for strong safety guardrails in AI systems to prevent abuse.",
-    "enrichment": { "processed_at": "2026-02-18T00:37:17.673523+00:00", "source_fields": ["title"], "version": "v1" },
-    "id": "3336565e3991f1a05898422f1578982f",
-    "index": "data_cached_global_airball",
-    "kill_chain_summary": "The kill chain involves reconnaissance using AI to identify vulnerabilities, weaponization through the development of AI-powered malware, and delivery via removable drives and network shares. Exploitation occurs through dynamic script execution, with installation achieved via startup folder entries. Command and control are established using web protocols, and actions on objectives include data exfiltration and arbitrary command execution.",
-    "operational_tags": ["C2"],
-    "priority_score": 69,
-    "pyramid_of_pain_summary": "The Pyramid of Pain for this incident includes tools like Gemini LLM and malware families such as PromptFlux and PromptSteal. These elements indicate a high level of sophistication and challenge for defenders. The lack of specific hashes, IPs, and domains suggests a focus on dynamic and evasive techniques, making detection and response more difficult.",
-    "relevance_score": 69,
-    "sequence": 18207,
-    "source": "https://www.bleepingcomputer.com/news/security/google-warns-of-new-ai-powered-malware-families-deployed-in-the-wild/",
-    "slug": "AI-Powered_Malware_PromptFlux_and_PromptSteal_Identified_by_Google-018207",
     "shard": 9
   }
 ]
