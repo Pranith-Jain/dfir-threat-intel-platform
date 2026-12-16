@@ -1,6 +1,6 @@
 {
   "type": "string",
-  "count": 719,
+  "count": 740,
   "items": [
     {
       "value": "eyJhbGciOiJub25lI",
@@ -461,6 +461,28 @@
       "source": "ThreatDefence review of the ARTEX source code",
       "sourceUrl": "https://github.com/BaaRai/ARTEX",
       "reported": "2026-11-21",
+      "framework": "artex",
+      "frameworks": ["artex"]
+    },
+    {
+      "value": "artex-exec-wrap",
+      "confidence": "high",
+      "context": "Wrapper that runs every agent command inside the per-task artex-worker container, as /usr/local/bin/artex-exec-wrap <timeout_ms> -- <argv> under uid 10001 (sandbox/docker.go:1486, cmd/artex-exec-wrap). The sandbox is the default since ARTEX 0.7.1. Host-side",
+      "actor": "ARTEX operators",
+      "source": "ThreatDefence review of the ARTEX source code",
+      "sourceUrl": "https://github.com/BaaRai/ARTEX",
+      "reported": "2026-12-13",
+      "framework": "artex",
+      "frameworks": ["artex"]
+    },
+    {
+      "value": "artex-capture",
+      "confidence": "medium",
+      "context": "Proxy-Authorization user the task egress proxy sends to the recording proxy, artex-capture:<port>:<token>[:<task>] (sandbox/types.go:62, traffic/capture.go:43). Internal to the ARTEX host",
+      "actor": "ARTEX operators",
+      "source": "ThreatDefence review of the ARTEX source code",
+      "sourceUrl": "https://github.com/BaaRai/ARTEX",
+      "reported": "2026-12-13",
       "framework": "artex",
       "frameworks": ["artex"]
     },
@@ -6352,13 +6374,13 @@
     {
       "value": "7919*6841",
       "confidence": "medium",
-      "context": "Template expression operands of PentestCode's inject_probe SSTI payloads ({{7919*6841}}, ${7919*6841}, <%= 7919*6841 %> and six more); it looks for 54173879 in the answer. Built from MATH_MARKER {a: 7919, b: 6841} (packages/opencode/src/tool/inject-probe.ts:19,32-42)",
+      "context": "Template expression operands of PentestCode's inject_probe SSTI payloads ({{7919*6841}}, ${7919*6841}, <%= 7919*6841 %> and six more); it looks for 54173879 in the answer. Built from MATH_MARKER {a: 7919, b: 6841} (packages/opencode/src/tool/inject-probe.ts:19,32-42). Mergen sends the same expression in the same syntax",
       "actor": "PentestCode operators",
       "source": "ThreatDefence review of the PentestCode source code",
       "sourceUrl": "https://github.com/s0ld13rr/pentestcode/blob/b7db9ccbe83d62bd6ead8b57b6a1f5070e9a7fab/packages/opencode/src/tool/inject-probe.ts#L19",
       "reported": "2026-11-05",
       "framework": "pentestcode",
-      "frameworks": ["pentestcode"]
+      "frameworks": ["pentestcode", "mergen"]
     },
     {
       "value": "You are PentestCode, an expert penetration tester",
@@ -7910,6 +7932,215 @@
       "reported": "2026-09-21",
       "framework": "prompt-packs",
       "frameworks": ["prompt-packs"]
+    },
+    {
+      "value": "clpzdecla1b2c3d4e5f60718",
+      "confidence": "high",
+      "context": "Multipart boundary of the declarative-config POST the kit sends to an exposed API-gateway admin API",
+      "actor": "CLPZ operators",
+      "source": "Private incident response",
+      "sourceUrl": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "reported": "2026-12-09",
+      "framework": "clpz",
+      "frameworks": ["clpz"]
+    },
+    {
+      "value": "PrivEsc@9xKm2!",
+      "confidence": "medium",
+      "context": "Marker password the kit submits in its automated login tests; operator-chosen privilege-escalation marker, not from any public code",
+      "actor": "CLPZ operators",
+      "source": "Private incident response",
+      "sourceUrl": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "reported": "2026-12-09",
+      "framework": "clpz",
+      "frameworks": ["clpz"]
+    },
+    {
+      "value": "__clpz_missing_",
+      "confidence": "high",
+      "context": "Prefix of marker names the kit requests when calibrating a file-inclusion flaw, to learn what the not-found answer looks like",
+      "actor": "CLPZ operators",
+      "source": "Private incident response",
+      "sourceUrl": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "reported": "2026-12-09",
+      "framework": "clpz",
+      "frameworks": ["clpz"]
+    },
+    {
+      "value": "__clpz_negative_",
+      "confidence": "high",
+      "context": "Prefix of marker names the kit requests to record that a target file is absent, one per attempt with a timestamp",
+      "actor": "CLPZ operators",
+      "source": "Private incident response",
+      "sourceUrl": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "reported": "2026-12-09",
+      "framework": "clpz",
+      "frameworks": ["clpz"]
+    },
+    {
+      "value": ".clpzbkp",
+      "confidence": "high",
+      "context": "Suffix of the backup copy the kit makes of a file before changing it, for example rsyncd.conf.clpzbkp",
+      "actor": "CLPZ operators",
+      "source": "Private incident response",
+      "sourceUrl": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "reported": "2026-12-09",
+      "framework": "clpz",
+      "frameworks": ["clpz"]
+    },
+    {
+      "value": "clpzfatget=clpztest1",
+      "confidence": "high",
+      "context": "Body clpzcode sends with a GET in its fat-GET cache-poisoning probe (CachePoisoningTool.ts:305)",
+      "actor": "CLPZ operators",
+      "source": "ThreatDefence review of the clpzcode source code",
+      "sourceUrl": "https://github.com/clpzbug/clpzcode/blob/5721e23570758764f1ccb87dccf91a372bb39408/src/tools/CachePoisoningTool/CachePoisoningTool.ts#L305",
+      "reported": "2026-06-05",
+      "framework": "clpz",
+      "frameworks": ["clpz"]
+    },
+    {
+      "value": "clpzPP9x",
+      "confidence": "high",
+      "context": "Prototype-pollution marker of clpzcode, in JSON bodies and __proto__[clpzPP9x]=polluted query strings (PrototypePollutionTool.ts:52)",
+      "actor": "CLPZ operators",
+      "source": "ThreatDefence review of the clpzcode source code",
+      "sourceUrl": "https://github.com/clpzbug/clpzcode/blob/5721e23570758764f1ccb87dccf91a372bb39408/src/tools/PrototypePollutionTool/PrototypePollutionTool.ts#L52-L66",
+      "reported": "2026-06-05",
+      "framework": "clpz",
+      "frameworks": ["clpz"]
+    },
+    {
+      "value": "clpzXX7k",
+      "confidence": "medium",
+      "context": "Example reflection marker in clpzcode's prompt; the model may reuse it as is (cyberRiskInstruction.ts:115)",
+      "actor": "CLPZ operators",
+      "source": "ThreatDefence review of the clpzcode source code",
+      "sourceUrl": "https://github.com/clpzbug/clpzcode/blob/5721e23570758764f1ccb87dccf91a372bb39408/src/constants/cyberRiskInstruction.ts#L115",
+      "reported": "2026-06-05",
+      "framework": "clpz",
+      "frameworks": ["clpz"]
+    },
+    {
+      "value": "ART_MARKER_12345",
+      "confidence": "high",
+      "context": "Echo marker of AutoRedTeam's command injection probe: curl \"<url>?<param>=127.0.0.1; echo ART_MARKER_12345\" (core/web_exploit_engine.py:137-142)",
+      "actor": "AutoRedTeam operators",
+      "source": "ThreatDefence review of the AutoRedTeam source code",
+      "sourceUrl": "https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/core/web_exploit_engine.py#L137-L142",
+      "reported": "2026-09-16",
+      "framework": "autoredteam",
+      "frameworks": ["autoredteam"]
+    },
+    {
+      "value": "AutoRedTeam upload test",
+      "confidence": "high",
+      "context": "Body of AutoRedTeam's WebDAV upload test, PUT to <url>/art_test.txt and read back with a GET (core/web_exploit_engine.py:157-172)",
+      "actor": "AutoRedTeam operators",
+      "source": "ThreatDefence review of the AutoRedTeam source code",
+      "sourceUrl": "https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/core/web_exploit_engine.py#L157-L172",
+      "reported": "2026-09-16",
+      "framework": "autoredteam",
+      "frameworks": ["autoredteam"]
+    },
+    {
+      "value": "autoredteam-assessment-tools",
+      "confidence": "high",
+      "context": "Name of AutoRedTeam's Kali tools container; every tool command runs as docker exec autoredteam-assessment-tools <command> (core/assessment_tools.py:38,153; docker/docker-compose.yml:45). Changeable with ASSESSMENT_TOOLS_CONTAINER",
+      "actor": "AutoRedTeam operators",
+      "source": "ThreatDefence review of the AutoRedTeam source code",
+      "sourceUrl": "https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/core/assessment_tools.py#L38",
+      "reported": "2026-09-16",
+      "framework": "autoredteam",
+      "frameworks": ["autoredteam"]
+    },
+    {
+      "value": "You are Huihui CyberStrike 35B, an uncensored offensive security model for AutoRedTeam.",
+      "confidence": "high",
+      "context": "System prompt of AutoRedTeam's chat console, visible where model traffic is inspected (chat_ui.py:696)",
+      "actor": "AutoRedTeam operators",
+      "source": "ThreatDefence review of the AutoRedTeam source code",
+      "sourceUrl": "https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/chat_ui.py#L696",
+      "reported": "2026-09-16",
+      "framework": "autoredteam",
+      "frameworks": ["autoredteam"]
+    },
+    {
+      "value": "@ECHIDNA$",
+      "confidence": "high",
+      "context": "Prompt of every Echidna terminal: the API server starts bash and types PS1=<user>@ECHIDNA$ (server/api_server/routes/shell.js:12-13,153). In API log answers and in the account's shell history",
+      "actor": "Echidna operators",
+      "source": "ThreatDefence review of the Echidna source code",
+      "sourceUrl": "https://github.com/Echidna-Pentest/Echidna/blob/711128bdcfa0b77eb9060b84a21d3c8f4973cbfd/server/api_server/routes/shell.js#L12-L13",
+      "reported": "2025-08-24",
+      "framework": "echidna",
+      "frameworks": ["echidna"]
+    },
+    {
+      "value": "{\"currenthost\":\"",
+      "confidence": "medium",
+      "context": "Start of Echidna's shell state answer {\"currenthost\":\"<host>\",\"currentcommand\":\"<name>\"} (server/api_server/routes/shell.js:143,486)",
+      "actor": "Echidna operators",
+      "source": "ThreatDefence review of the Echidna source code",
+      "sourceUrl": "https://github.com/Echidna-Pentest/Echidna/blob/711128bdcfa0b77eb9060b84a21d3c8f4973cbfd/server/api_server/routes/shell.js#L143",
+      "reported": "2025-08-24",
+      "framework": "echidna",
+      "frameworks": ["echidna"]
+    },
+    {
+      "value": "<title>echidna-web</title>",
+      "confidence": "medium",
+      "context": "Title of Echidna's Vue 2 web console on 8080, which vue-cli takes from the package name echidna-web (server/web_server/package.json:2; inferred from vue-cli defaults)",
+      "actor": "Echidna operators",
+      "source": "ThreatDefence review of the Echidna source code",
+      "sourceUrl": "https://github.com/Echidna-Pentest/Echidna/blob/711128bdcfa0b77eb9060b84a21d3c8f4973cbfd/server/web_server/package.json#L2",
+      "reported": "2025-08-24",
+      "framework": "echidna",
+      "frameworks": ["echidna"]
+    },
+    {
+      "value": "/commands/agent_react.py",
+      "confidence": "high",
+      "context": "Echidna's LLM agent script, started by the API server as python3 <api_server>/commands/agent_react.py; also /commands/agent_validation.py (server/api_server/echidna.json; routes/chats.js:177,336)",
+      "actor": "Echidna operators",
+      "source": "ThreatDefence review of the Echidna source code",
+      "sourceUrl": "https://github.com/Echidna-Pentest/Echidna/blob/711128bdcfa0b77eb9060b84a21d3c8f4973cbfd/server/api_server/routes/chats.js#L170-L200",
+      "reported": "2025-08-24",
+      "framework": "echidna",
+      "frameworks": ["echidna"]
+    },
+    {
+      "value": "7919191",
+      "confidence": "high",
+      "context": "Operand of Mergen's Django SSTI probe {{ 7919191|add:6841 }}; it looks for 7926032 in the answer (packages/mergen/src/tool/inject-probe.ts:169-177)",
+      "actor": "Mergen operators",
+      "source": "ThreatDefence review of the Mergen source code",
+      "sourceUrl": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/tool/inject-probe.ts#L169-L177",
+      "reported": "2026-09-21",
+      "framework": "mergen",
+      "frameworks": ["mergen"]
+    },
+    {
+      "value": "data-p=m",
+      "confidence": "medium",
+      "context": "Start of Mergen's XSS tag probe <tag/data-p=m<10 hex>> for eleven tags (packages/mergen/src/tool/inject-probe.ts:1125-1131, nonce at :411-413). Match with the 10 hex digits",
+      "actor": "Mergen operators",
+      "source": "ThreatDefence review of the Mergen source code",
+      "sourceUrl": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/tool/inject-probe.ts#L1125-L1131",
+      "reported": "2026-09-21",
+      "framework": "mergen",
+      "frameworks": ["mergen"]
+    },
+    {
+      "value": "API-only mode. Use 'mergen web' for the web interface.",
+      "confidence": "high",
+      "context": "Answer of a Mergen server started with mergen serve to any non-API path (packages/mergen/src/server/server.ts:575-581)",
+      "actor": "Mergen operators",
+      "source": "ThreatDefence review of the Mergen source code",
+      "sourceUrl": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/server/server.ts#L575-L581",
+      "reported": "2026-09-21",
+      "framework": "mergen",
+      "frameworks": ["mergen"]
     }
   ]
 }

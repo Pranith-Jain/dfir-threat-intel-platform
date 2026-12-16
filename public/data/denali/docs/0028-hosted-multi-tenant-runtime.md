@@ -53,6 +53,12 @@ the same-origin API boundary instead of exposing the Clerk secret in Vercel:
   with a server-configured `DENALI_WEB_URL` invitation redirect and returns a per-address result
   so partial failure can be retried. Clerk's shared Account Portal must not choose another
   Transilience application as the invitation destination.
+- The Denali sign-in form preserves Clerk's invitation ticket on invitation handoffs while ordinary
+  sign-ins keep Denali's forced return URL. After authentication, the workspace picker lists the
+  signed-in user's existing memberships and pending invitations from Clerk. The user can accept
+  an invitation or open a membership; Denali does not offer self-service Organization creation.
+  When the newly accepted Organization is the user's only membership, it becomes active
+  automatically.
 - `POST /v1/profile/organization/users` creates a Clerk user and adds it to the active Organization.
   The initial password is accepted only as transient request material, forwarded to Clerk, and is
   never persisted, logged, or returned by the Denali API. If membership creation fails after user

@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-08T19:42:09.142Z",
+  "generatedAt": "2026-12-16T03:05:12.196Z",
   "source": "github.com/ThreatDefence/agentic-attack-detections",
   "sourceUrl": "https://github.com/ThreatDefence/agentic-attack-detections",
   "license": "MIT",
   "description": "Detection rules, hunting queries and sourced indicators for agentic attack frameworks, curated by ThreatDefence.",
   "stats": {
-    "frameworks": 81,
-    "indicators": 1912,
+    "frameworks": 85,
+    "indicators": 1991,
     "indicatorTypes": 16,
-    "attackTechniques": 132,
-    "behaviorRules": 54,
-    "generalRules": 49
+    "attackTechniques": 144,
+    "behaviorRules": 70,
+    "generalRules": 93
   },
   "indicatorTypes": [
     {
       "type": "account_name",
-      "count": 7
+      "count": 8
     },
     {
       "type": "docker_image",
@@ -27,23 +27,23 @@
     },
     {
       "type": "favicon_mmh3",
-      "count": 35
+      "count": 37
     },
     {
       "type": "file_name",
-      "count": 125
+      "count": 126
     },
     {
       "type": "file_path",
-      "count": 179
+      "count": 187
     },
     {
       "type": "http_header",
-      "count": 28
+      "count": 31
     },
     {
       "type": "ipv4",
-      "count": 264
+      "count": 283
     },
     {
       "type": "ipv6",
@@ -63,11 +63,11 @@
     },
     {
       "type": "string",
-      "count": 719
+      "count": 740
     },
     {
       "type": "uri_string",
-      "count": 79
+      "count": 92
     },
     {
       "type": "url",
@@ -75,7 +75,7 @@
     },
     {
       "type": "user_agent",
-      "count": 173
+      "count": 184
     }
   ],
   "frameworks": [
@@ -210,7 +210,7 @@
         "sigma": 16,
         "suricata": 46,
         "yara": 4,
-        "indicators": 351
+        "indicators": 358
       },
       "techniqueCount": 30
     },
@@ -256,6 +256,21 @@
         "suricata": 6,
         "yara": 2,
         "indicators": 8
+      },
+      "techniqueCount": 7
+    },
+    {
+      "slug": "autoredteam",
+      "name": "AutoRedTeam",
+      "description": "Python red team platform: a deterministic exploit engine for Metasploitable2-class services and web apps, an LLM advisor and an autonomous agent in a Kali container",
+      "seenIn": "No public report of use in an attack. Covered from its source code",
+      "counts": {
+        "kqlHunts": 2,
+        "analytics": 1,
+        "sigma": 3,
+        "suricata": 4,
+        "yara": 2,
+        "indicators": 9
       },
       "techniqueCount": 7
     },
@@ -410,6 +425,21 @@
       "techniqueCount": 12
     },
     {
+      "slug": "clpz",
+      "name": "CLPZ",
+      "description": "Open-source AI pentest agent (clpzcode) and the strings it left in one intrusion",
+      "seenIn": "clpzcode source; one intrusion against a Brazilian government agency (private incident response, October to December 2026)",
+      "counts": {
+        "kqlHunts": 2,
+        "analytics": 1,
+        "sigma": 3,
+        "suricata": 0,
+        "yara": 0,
+        "indicators": 49
+      },
+      "techniqueCount": 5
+    },
+    {
       "slug": "cochise",
       "name": "Cochise",
       "description": "Research prototype that drives an assumed-breach attack on an Active Directory lab from an attacker host",
@@ -558,6 +588,21 @@
         "indicators": 31
       },
       "techniqueCount": 11
+    },
+    {
+      "slug": "echidna",
+      "name": "Echidna",
+      "description": "Pentest collaboration server that holds testers' shells and suggests the next command with an LLM; its API has no authentication",
+      "seenIn": "No public report of use in an attack. Covered from its source code",
+      "counts": {
+        "kqlHunts": 2,
+        "analytics": 1,
+        "sigma": 1,
+        "suricata": 4,
+        "yara": 2,
+        "indicators": 5
+      },
+      "techniqueCount": 6
     },
     {
       "slug": "exploit-agent",
@@ -766,6 +811,21 @@
         "suricata": 8,
         "yara": 3,
         "indicators": 15
+      },
+      "techniqueCount": 6
+    },
+    {
+      "slug": "mergen",
+      "name": "Mergen",
+      "description": "Rebrand of CyberStrike on OpenCode with an injection prober and an autonomous campaign mode",
+      "seenIn": "No public report of use in an attack. Covered from its source code",
+      "counts": {
+        "kqlHunts": 2,
+        "analytics": 1,
+        "sigma": 2,
+        "suricata": 8,
+        "yara": 2,
+        "indicators": 10
       },
       "techniqueCount": 6
     },
@@ -1297,8 +1357,13 @@
   ],
   "shared": {
     "behaviors": {
-      "count": 54,
+      "count": 70,
       "rules": [
+        {
+          "path": "behaviors/pipeline/github-actions/ai-assistant-settings-changed.yml",
+          "kind": "pipeline",
+          "name": "github-actions/ai-assistant-settings-changed.yml"
+        },
         {
           "path": "behaviors/sentinel/analytics/coding-agent-bypass-mode-spawns-attack-tools.yaml",
           "kind": "sentinel",
@@ -1370,6 +1435,46 @@
           "name": "hunting/10-probes-for-ai-assistant-files-mcp-servers-and-model-endpoints.kql"
         },
         {
+          "path": "behaviors/sentinel/hunting/11-your-model-access-used-by-someone-else.kql",
+          "kind": "sentinel",
+          "name": "hunting/11-your-model-access-used-by-someone-else.kql"
+        },
+        {
+          "path": "behaviors/sentinel/hunting/12-model-server-appearing-on-a-server.kql",
+          "kind": "sentinel",
+          "name": "hunting/12-model-server-appearing-on-a-server.kql"
+        },
+        {
+          "path": "behaviors/sentinel/hunting/13-a-web-client-that-reads-the-answers-like-an-ai-agent.kql",
+          "kind": "sentinel",
+          "name": "hunting/13-a-web-client-that-reads-the-answers-like-an-ai-agent.kql"
+        },
+        {
+          "path": "behaviors/sigma/cloud/aws/aws_bedrock_access_probe_refused_or_invalid.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_bedrock_access_probe_refused_or_invalid.yml"
+        },
+        {
+          "path": "behaviors/sigma/cloud/aws/aws_bedrock_invocation_logging_or_guardrail_removed.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_bedrock_invocation_logging_or_guardrail_removed.yml"
+        },
+        {
+          "path": "behaviors/sigma/cloud/aws/aws_bedrock_model_access_checked_by_access_key.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_bedrock_model_access_checked_by_access_key.yml"
+        },
+        {
+          "path": "behaviors/sigma/cloud/aws/aws_bedrock_model_access_enabled_by_access_key.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_bedrock_model_access_enabled_by_access_key.yml"
+        },
+        {
+          "path": "behaviors/sigma/cloud/aws/aws_bedrock_model_invoked_by_access_key.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_bedrock_model_invoked_by_access_key.yml"
+        },
+        {
           "path": "behaviors/sigma/cloud/aws/aws_cloudtrail_access_denied.yml",
           "kind": "sigma",
           "name": "cloud/aws/aws_cloudtrail_access_denied.yml"
@@ -1385,9 +1490,19 @@
           "name": "cloud/azure/azure_activity_arm_validate.yml"
         },
         {
+          "path": "behaviors/sigma/cloud/azure/azure_activity_openai_keys_listed.yml",
+          "kind": "sigma",
+          "name": "cloud/azure/azure_activity_openai_keys_listed.yml"
+        },
+        {
           "path": "behaviors/sigma/correlations/aws_access_denied_sweep.yml",
           "kind": "sigma",
           "name": "correlations/aws_access_denied_sweep.yml"
+        },
+        {
+          "path": "behaviors/sigma/correlations/aws_bedrock_enumeration_then_invocation.yml",
+          "kind": "sigma",
+          "name": "correlations/aws_bedrock_enumeration_then_invocation.yml"
         },
         {
           "path": "behaviors/sigma/correlations/aws_dryrun_burst.yml",
@@ -1400,9 +1515,34 @@
           "name": "correlations/azure_arm_validate_sweep.yml"
         },
         {
+          "path": "behaviors/sigma/file_event/file_event_lnx_ai_assistant_settings_tampering.yml",
+          "kind": "sigma",
+          "name": "file_event/file_event_lnx_ai_assistant_settings_tampering.yml"
+        },
+        {
+          "path": "behaviors/sigma/file_event/file_event_macos_ai_assistant_settings_tampering.yml",
+          "kind": "sigma",
+          "name": "file_event/file_event_macos_ai_assistant_settings_tampering.yml"
+        },
+        {
+          "path": "behaviors/sigma/file_event/file_event_model_weights_written.yml",
+          "kind": "sigma",
+          "name": "file_event/file_event_model_weights_written.yml"
+        },
+        {
+          "path": "behaviors/sigma/file_event/file_event_win_ai_assistant_settings_tampering.yml",
+          "kind": "sigma",
+          "name": "file_event/file_event_win_ai_assistant_settings_tampering.yml"
+        },
+        {
           "path": "behaviors/sigma/process_creation/proc_creation_lnx_coding_agent_bypass_spawns_attack_tool.yml",
           "kind": "sigma",
           "name": "process_creation/proc_creation_lnx_coding_agent_bypass_spawns_attack_tool.yml"
+        },
+        {
+          "path": "behaviors/sigma/process_creation/proc_creation_model_server_started.yml",
+          "kind": "sigma",
+          "name": "process_creation/proc_creation_model_server_started.yml"
         },
         {
           "path": "behaviors/sigma/proxy/proxy_coding_agent_cli_model_api.yml",
@@ -1572,7 +1712,7 @@
       ]
     },
     "general": {
-      "count": 49,
+      "count": 93,
       "rules": [
         {
           "path": "general/sentinel/analytics/adaptixc2-default-beacon-and-persistence.yaml",
@@ -1715,6 +1855,136 @@
           "name": "cloud/aws/aws_cloudtrail_filterlogevents_secret_search.yml"
         },
         {
+          "path": "general/sigma/cloud/aws/aws_ec2_instance_connect_key_pushed.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_ec2_instance_connect_key_pushed.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_ec2_instance_profile_attached_by_key_or_instance_role.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_ec2_instance_profile_attached_by_key_or_instance_role.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_ec2_network_exposure_by_key_or_instance_role.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_ec2_network_exposure_by_key_or_instance_role.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_ec2_user_data_modified.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_ec2_user_data_modified.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_ec2_user_data_or_console_read_by_key_or_instance_role.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_ec2_user_data_or_console_read_by_key_or_instance_role.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_iam_permission_mapping_by_key_or_instance_role.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_iam_permission_mapping_by_key_or_instance_role.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_iam_persistence_by_key_or_instance_role.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_iam_persistence_by_key_or_instance_role.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_logging_or_threat_detection_tampered.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_logging_or_threat_detection_tampered.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_rds_snapshot_restored_shared_or_public.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_rds_snapshot_restored_shared_or_public.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_root_user_activity.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_root_user_activity.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_s3_access_control_loosened.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_s3_access_control_loosened.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_secretsmanager_secret_read_by_key_or_instance_role.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_secretsmanager_secret_read_by_key_or_instance_role.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_security_logs_read_by_key_or_instance_role.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_security_logs_read_by_key_or_instance_role.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_snapshot_or_table_export_by_key_or_instance_role.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_snapshot_or_table_export_by_key_or_instance_role.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_sns_topic_or_subscription_by_key_or_instance_role.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_sns_topic_or_subscription_by_key_or_instance_role.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_ssm_command_labelled_as_pentest.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_ssm_command_labelled_as_pentest.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_ssm_command_or_session_by_key_or_instance_role.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_ssm_command_or_session_by_key_or_instance_role.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_ssm_parameter_decrypted_by_access_key.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_ssm_parameter_decrypted_by_access_key.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_sts_assume_role_denied.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_sts_assume_role_denied.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_sts_organization_admin_role_assumed.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_sts_organization_admin_role_assumed.yml"
+        },
+        {
+          "path": "general/sigma/cloud/aws/aws_sts_session_or_signin_token_from_key.yml",
+          "kind": "sigma",
+          "name": "cloud/aws/aws_sts_session_or_signin_token_from_key.yml"
+        },
+        {
+          "path": "general/sigma/cloud/azure/azure_activity_diagnostic_setting_deleted.yml",
+          "kind": "sigma",
+          "name": "cloud/azure/azure_activity_diagnostic_setting_deleted.yml"
+        },
+        {
+          "path": "general/sigma/cloud/azure/azure_activity_network_rule_written_by_app.yml",
+          "kind": "sigma",
+          "name": "cloud/azure/azure_activity_network_rule_written_by_app.yml"
+        },
+        {
+          "path": "general/sigma/cloud/azure/azure_activity_publishing_credentials_listed_by_app.yml",
+          "kind": "sigma",
+          "name": "cloud/azure/azure_activity_publishing_credentials_listed_by_app.yml"
+        },
+        {
+          "path": "general/sigma/cloud/azure/azure_activity_storage_keys_or_sas_listed_by_app.yml",
+          "kind": "sigma",
+          "name": "cloud/azure/azure_activity_storage_keys_or_sas_listed_by_app.yml"
+        },
+        {
+          "path": "general/sigma/cloud/azure/azure_activity_vm_run_command_by_app.yml",
+          "kind": "sigma",
+          "name": "cloud/azure/azure_activity_vm_run_command_by_app.yml"
+        },
+        {
           "path": "general/sigma/cloud/azure/azure_audit_app_credential_added.yml",
           "kind": "sigma",
           "name": "cloud/azure/azure_audit_app_credential_added.yml"
@@ -1725,9 +1995,59 @@
           "name": "cloud/azure/azure_audit_app_role_assignment_to_sp.yml"
         },
         {
+          "path": "general/sigma/cloud/azure/azure_keyvault_access_denied_app.yml",
+          "kind": "sigma",
+          "name": "cloud/azure/azure_keyvault_access_denied_app.yml"
+        },
+        {
+          "path": "general/sigma/cloud/azure/azure_keyvault_scripted_client.yml",
+          "kind": "sigma",
+          "name": "cloud/azure/azure_keyvault_scripted_client.yml"
+        },
+        {
+          "path": "general/sigma/cloud/azure/azure_keyvault_secret_read_by_app.yml",
+          "kind": "sigma",
+          "name": "cloud/azure/azure_keyvault_secret_read_by_app.yml"
+        },
+        {
           "path": "general/sigma/cloud/azure/azure_signin_failure.yml",
           "kind": "sigma",
           "name": "cloud/azure/azure_signin_failure.yml"
+        },
+        {
+          "path": "general/sigma/cloud/azure/azure_storage_terraform_state_read_by_other_client.yml",
+          "kind": "sigma",
+          "name": "cloud/azure/azure_storage_terraform_state_read_by_other_client.yml"
+        },
+        {
+          "path": "general/sigma/correlations/aws_assume_role_spray.yml",
+          "kind": "sigma",
+          "name": "correlations/aws_assume_role_spray.yml"
+        },
+        {
+          "path": "general/sigma/correlations/aws_ec2_user_data_harvest.yml",
+          "kind": "sigma",
+          "name": "correlations/aws_ec2_user_data_harvest.yml"
+        },
+        {
+          "path": "general/sigma/correlations/aws_secretsmanager_harvest.yml",
+          "kind": "sigma",
+          "name": "correlations/aws_secretsmanager_harvest.yml"
+        },
+        {
+          "path": "general/sigma/correlations/aws_ssm_parameter_harvest.yml",
+          "kind": "sigma",
+          "name": "correlations/aws_ssm_parameter_harvest.yml"
+        },
+        {
+          "path": "general/sigma/correlations/azure_keyvault_denied_across_vaults.yml",
+          "kind": "sigma",
+          "name": "correlations/azure_keyvault_denied_across_vaults.yml"
+        },
+        {
+          "path": "general/sigma/correlations/azure_keyvault_secret_harvest.yml",
+          "kind": "sigma",
+          "name": "correlations/azure_keyvault_secret_harvest.yml"
         },
         {
           "path": "general/sigma/correlations/azure_password_spray_one_source.yml",
@@ -1750,6 +2070,16 @@
           "name": "dns_query/dns_query_out_of_band_testing_domain.yml"
         },
         {
+          "path": "general/sigma/file_event/file_event_lnx_cloud_init_boothook_written.yml",
+          "kind": "sigma",
+          "name": "file_event/file_event_lnx_cloud_init_boothook_written.yml"
+        },
+        {
+          "path": "general/sigma/file_event/file_event_lnx_ssh_authorized_keys_modified.yml",
+          "kind": "sigma",
+          "name": "file_event/file_event_lnx_ssh_authorized_keys_modified.yml"
+        },
+        {
           "path": "general/sigma/file_event/file_event_win_msimg32_in_templates_folder.yml",
           "kind": "sigma",
           "name": "file_event/file_event_win_msimg32_in_templates_folder.yml"
@@ -1760,6 +2090,11 @@
           "name": "process_creation/proc_creation_frp_or_nps_tunnel_client.yml"
         },
         {
+          "path": "general/sigma/process_creation/proc_creation_lnx_credential_file_hunting.yml",
+          "kind": "sigma",
+          "name": "process_creation/proc_creation_lnx_credential_file_hunting.yml"
+        },
+        {
           "path": "general/sigma/process_creation/proc_creation_lnx_memfd_or_kworker_masquerade.yml",
           "kind": "sigma",
           "name": "process_creation/proc_creation_lnx_memfd_or_kworker_masquerade.yml"
@@ -1768,6 +2103,11 @@
           "path": "general/sigma/process_creation/proc_creation_lnx_web_service_spawns_shell_or_downloader.yml",
           "kind": "sigma",
           "name": "process_creation/proc_creation_lnx_web_service_spawns_shell_or_downloader.yml"
+        },
+        {
+          "path": "general/sigma/process_creation/proc_creation_lnx_web_user_reads_cloud_credentials.yml",
+          "kind": "sigma",
+          "name": "process_creation/proc_creation_lnx_web_user_reads_cloud_credentials.yml"
         },
         {
           "path": "general/sigma/process_creation/proc_creation_win_remote_tasklist.yml",
@@ -1810,9 +2150,29 @@
           "name": "registry_set/registry_set_win_adaptixc2_updater_run_key.yml"
         },
         {
+          "path": "general/sigma/web/web_encoded_path_traversal.yml",
+          "kind": "sigma",
+          "name": "web/web_encoded_path_traversal.yml"
+        },
+        {
           "path": "general/sigma/web/web_jwt_alg_none_probe.yml",
           "kind": "sigma",
           "name": "web/web_jwt_alg_none_probe.yml"
+        },
+        {
+          "path": "general/sigma/web/web_nextjs_revalidate_or_draft_post.yml",
+          "kind": "sigma",
+          "name": "web/web_nextjs_revalidate_or_draft_post.yml"
+        },
+        {
+          "path": "general/sigma/web/web_php_executed_from_uploads.yml",
+          "kind": "sigma",
+          "name": "web/web_php_executed_from_uploads.yml"
+        },
+        {
+          "path": "general/sigma/web/web_ssrf_cloud_metadata_in_parameter.yml",
+          "kind": "sigma",
+          "name": "web/web_ssrf_cloud_metadata_in_parameter.yml"
         },
         {
           "path": "general/sigma/web/web_wsus_admin_api_from_internet.yml",
