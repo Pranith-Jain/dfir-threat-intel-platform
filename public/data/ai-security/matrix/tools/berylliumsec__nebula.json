@@ -3,13 +3,13 @@
   "repo": "berylliumsec/nebula",
   "category": "agent",
   "scope": ["network", "recon"],
-  "stars": 1188,
+  "stars": 1189,
   "description": "Cybersecurity Harness",
   "homepage": "https://www.berylliumsec.com",
   "added": "2026-09-12",
-  "checkedAt": "2026-12-14T03:17:38Z",
+  "checkedAt": "2026-12-15T03:17:39Z",
   "pushedAt": "2026-12-14",
-  "daysIdle": 0,
+  "daysIdle": 1,
   "archived": false,
   "license": "BSD-2-Clause",
   "upstream": {
@@ -23,29 +23,29 @@
       "description": "A desktop workspace holding the terminal, notes, findings and report in one place, with an approval pause between what the model proposes and what actually runs."
     },
     "derived": {
-      "checked_at": "2026-12-14T03:17:38Z",
+      "checked_at": "2026-12-15T03:17:39Z",
       "cloned": true,
       "alive": {
         "archived": false,
         "pushed_at": "2026-12-14",
-        "days_since_push": 0,
-        "total_commits": 3052,
+        "days_since_push": 1,
+        "total_commits": 3057,
         "last100_span_days": 7,
         "last100_authors": 1,
-        "last_commit_sha": "b6934f3",
-        "last_commit_message": "Keep Butler monitors for one goal from waking other threads (#1653)\n\nnebula.monitors.create silently made a project-wide monitor when Butler\nleft out goal_id. Butler often did, because the \"About the chat\"\npreamble only gives the goal chat's conversation id, which the tool\nrefused as \"that goal does not exist\". Two threads, each meant to watch\none goal in the same project, then held project monitors and woke each\nother on every goal's events.\n\nThe Butler tool now requires goal_id or project_id, and goal_id also\naccepts a goal chat's conversation id. The tool and prompt guidance say\nwhen a project monitor is right.\n\nPublic-Review-Bypass: Codex review unavailable (Daybreak model error); Claude reviewer sign-in failed\n\nCo-authored-by: berylliumsec-handler <41898282+github-actions[bot]@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+        "last_commit_sha": "ca5553b",
+        "last_commit_message": "Pause Claude harness goals that only poll peer messages (#1659)\n\n* Attribute streamed tool deltas to their status read\n\nAdd status_read_events_only to harness_idle_goals with the idle status-read\ntool set, so a streamed output_delta that names no tool counts as part of\nthe status read with the same item_id. The status-read guard test now emits\nthe Claude-shaped delta. harnesses.py switches to it in the next commit\n(split for the public commit size limit).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* Pause Claude harness goals that only poll peer messages\n\nThe harness goal guard pauses a goal after three automatic continuations\nthat only made status reads such as agent.read. It never fired on Claude\nAgent SDK goals: Claude streams each tool input as an output_delta event\nthat carries the item_id but no server_id or tool_name, and the guard\ncounted any such event as real activity, so a stalled goal kept\ncontinuing every few seconds.\n\nThe guard now uses status_read_events_only from harness_idle_goals, which\nattributes an unnamed delta to the status read with the same item_id. The\nidle status-read tool set moves there with it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: berylliumsec-handler <41898282+github-actions[bot]@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
         "last_commit_at": "2026-12-14",
         "releases": 28,
         "latest_release_at": "2026-12-13",
-        "days_since_release": 1,
-        "days_idle": 0,
+        "days_since_release": 2,
+        "days_idle": 1,
         "relocated": false,
         "gone": false
       },
       "identity": {
         "canonical_repo": "berylliumsec/nebula",
-        "stars": 1188,
-        "forks": 190,
+        "stars": 1189,
+        "forks": 191,
         "created_at": "2023-09-30",
         "is_fork": false,
         "contributors": 11,
@@ -70,7 +70,7 @@
       },
       "licence": { "file": "BSD-2", "api_spdx": "BSD-2-Clause", "readme_claim": null, "conflict": null },
       "shape": {
-        "loc": 911031,
+        "loc": 911199,
         "code_files": 2147,
         "files": 2597,
         "has_ci": true,
@@ -95,7 +95,7 @@
         "advisory": false
       },
       "advisories": { "total": 0, "open": 0, "worst": null, "latest_at": null },
-      "risk_where": { "phones_home": "ui/src/components/NebulaVoice.tsx:206" }
+      "risk_where": { "phones_home": "scripts/build_nebula_core.py:268" }
     }
   }
 }
