@@ -1,0 +1,54 @@
+{
+  "slug": "expl_nemesiis_cve_2026_142748",
+  "filename": "expl_nemesiis_cve_2026_142748.yar",
+  "source": "github.com/Neo23x0/signature-base",
+  "license": "Detection Rule License 1.1",
+  "headerComment": "",
+  "rules": [
+    {
+      "name": "LOG_EXPL_NemesIIS_CVE_2026_142748_Request_Dec26",
+      "meta": {
+        "description": "Detects NemesIIS (CVE-2026-142748) exploit requests in IIS, HTTPERR, load balancer and WAF logs and in ASP.NET event log entries, except requests answered with status 404",
+        "author": "Florian Roth, X__Junior",
+        "date": "2026-12-09",
+        "reference": "https://www.slcyber.io/research/nemesiis-writeup",
+        "score": "80",
+        "id": "5d4dd8fc-4260-4777-9ca6-0e4f6d80e861"
+      }
+    },
+    {
+      "name": "EXPL_NemesIIS_CVE_2026_142748_Request_Dec26_1",
+      "meta": {
+        "description": "Detects NemesIIS (CVE-2026-142748) exploit requests against IIS with ASP.NET Framework in exploit code, captured requests, web server logs",
+        "author": "Florian Roth, X__Junior",
+        "date": "2026-12-09",
+        "reference": "https://www.slcyber.io/research/nemesiis-writeup",
+        "score": "75",
+        "id": "25ccc5c6-3645-491f-9995-2fc0a18d8cd4"
+      }
+    },
+    {
+      "name": "LOG_EXPL_NemesIIS_CVE_2026_142748_VB_Injection_Dec26",
+      "meta": {
+        "description": "Detects VB.NET code injected into a compiled ASP.NET page by NemesIIS (CVE-2026-142748) exploitation in IIS logs",
+        "author": "Florian Roth, X__Junior",
+        "date": "2026-12-09",
+        "reference": "https://www.slcyber.io/research/nemesiis-writeup",
+        "score": "70",
+        "id": "4b84a7ae-2547-46cb-9ce0-df48c41cd45d"
+      }
+    },
+    {
+      "name": "EXPL_NemesIIS_CVE_2026_142748_VB_Injection_Dec26",
+      "meta": {
+        "description": "Detects VB.NET code injected into a compiled ASP.NET page by NemesIIS (CVE-2026-142748) exploitation in generated sources and assemblies in Temporary ASP.NET Files",
+        "author": "Florian Roth, X__Junior",
+        "date": "2026-12-09",
+        "reference": "https://www.slcyber.io/research/nemesiis-writeup",
+        "score": "70",
+        "id": "6b1d6fd3-1a98-42f8-8d54-7bfb2bff6f9e"
+      }
+    }
+  ],
+  "body": "rule LOG_EXPL_NemesIIS_CVE_2026_142748_Request_Dec26 {\n   meta:\n      description = \"Detects NemesIIS (CVE-2026-142748) exploit requests in IIS, HTTPERR, load balancer and WAF logs and in ASP.NET event log entries, except requests answered with status 404\"\n      author = \"Florian Roth, X__Junior\"\n      date = \"2026-12-09\"\n      reference = \"https://www.slcyber.io/research/nemesiis-writeup\"\n      score = 80\n      id = \"5d4dd8fc-4260-4777-9ca6-0e4f6d80e861\"\n   strings:\n      $xa1 = \",1)%E2%80%A8\" ascii nocase\n      $xa2 = \"%2C1%29%E2%80%A8\" ascii nocase\n      $xa3 = \",1)%u2028\" ascii nocase\n\n      $xb1 = \"%E2%80%A8Shared%20Sub%20New\" ascii\n      $xb2 = \"%E2%80%A8%23End%20ExternalSource\" ascii\n      $xb3 = \"%E2%80%A8%23If%20\" ascii\n      $xb4 = \"%80%A8With%20New%20Net.WebClient%E2\" ascii\n      $xb5 = \").Uri)%E2%80%A8End%20With%E2\" ascii\n\n      $xc1 = \"\\\\u201d,1)\" ascii nocase\n      $xc2 = \"\\\\u201c,1)\" ascii nocase\n      $xc3 = \"\\\\uFF02,1)\" ascii nocase\n\n      $xd1 = \"/.../.../Windows/WinSxS/\" ascii\n      $xd2 = \"/.../.../windows/winsxs/\" ascii\n      $xd3 = \"/.../.../WINDOWS/WINSXS/\" ascii\n\n      $xe1 = \"X-Marker: hackedhacked\" ascii\n      $xe2 = \"%E2%80%9Chackedhacked%E2%80%9D\" ascii\n\n      $xf1 = { (E2 80 9D | E2 80 9C | EF BC 82) 2C 31 29 E2 80 (A8 | A9) }\n      $xf2 = /\\xE2\\x80[\\xA8\\xA9]#(If|Const|End)\\+/\n      $xf3 = /\\xE2\\x80[\\xA8\\xA9]Shared\\+Sub\\+New/\n      $xf4 = /\\xE2\\x80[\\xA8\\xA9]Dim\\+r=HttpContext\\.Current\\.Response/\n      $xf5 = /\\xE2\\x80[\\xA8\\xA9]With\\+New\\+Net\\.WebClient/\n      $xf6 = /\\)\\.Uri\\)\\xE2\\x80[\\xA8\\xA9]End\\+With/\n      $xf7 = /(\\xE2\\x80[\\x9C\\x9D]|\\xEF\\xBC\\x82)hackedhacked(\\xE2\\x80[\\x9C\\x9D]|\\xEF\\xBC\\x82)/\n\n      $sa1 = \"/(X(\" ascii\n      $sa2 = \"/(S(\" ascii\n      $sa3 = \"/(A(\" ascii\n      $sa4 = \"/(F(\" ascii\n\n      $sb1 = \"..?\\\\..\\\\\" ascii\n      $sb2 = \"..?\\\\\\\\..\\\\\\\\\" ascii\n      $sb3 = \"..?%5C..%5C\" ascii\n      $sb4 = \"..?%5c..%5c\" ascii\n\n      // W3C log files (IIS, HTTPERR); the LOG_ rule checks their lines\n      $fp1 = \" 404\" ascii\n   condition:\n      (\n         1 of ($x*)\n         or (\n            1 of ($sa*)\n            and 1 of ($sb*)\n         )\n      )\n      and not 1 of ($fp*)\n}\n\nrule EXPL_NemesIIS_CVE_2026_142748_Request_Dec26_1 {\n   meta:\n      description = \"Detects NemesIIS (CVE-2026-142748) exploit requests against IIS with ASP.NET Framework in exploit code, captured requests, web server logs\"\n      author = \"Florian Roth, X__Junior\"\n      date = \"2026-12-09\"\n      reference = \"https://www.slcyber.io/research/nemesiis-writeup\"\n      score = 75\n      id = \"25ccc5c6-3645-491f-9995-2fc0a18d8cd4\"\n   strings:\n      $xa1 = \",1)%E2%80%A8\" ascii nocase\n      $xa2 = \"%2C1%29%E2%80%A8\" ascii nocase\n      $xa3 = \",1)%u2028\" ascii nocase\n\n      $xb1 = \"%E2%80%A8Shared%20Sub%20New\" ascii\n      $xb2 = \"%E2%80%A8%23End%20ExternalSource\" ascii\n      $xb3 = \"%E2%80%A8%23If%20\" ascii\n      $xb4 = \"%80%A8With%20New%20Net.WebClient%E2\" ascii\n      $xb5 = \").Uri)%E2%80%A8End%20With%E2\" ascii\n\n      $xc1 = \"\\\\u201d,1)\" ascii nocase\n      $xc2 = \"\\\\u201c,1)\" ascii nocase\n      $xc3 = \"\\\\uFF02,1)\" ascii nocase\n\n      $xd1 = \"/.../.../Windows/WinSxS/\" ascii\n      $xd2 = \"/.../.../windows/winsxs/\" ascii\n      $xd3 = \"/.../.../WINDOWS/WINSXS/\" ascii\n\n      $xe1 = \"X-Marker: hackedhacked\" ascii\n      $xe2 = \"%E2%80%9Chackedhacked%E2%80%9D\" ascii\n\n      $xf1 = { (E2 80 9D | E2 80 9C | EF BC 82) 2C 31 29 E2 80 (A8 | A9) }\n      $xf2 = /\\xE2\\x80[\\xA8\\xA9]#(If|Const|End)\\+/\n      $xf3 = /\\xE2\\x80[\\xA8\\xA9]Shared\\+Sub\\+New/\n      $xf4 = /\\xE2\\x80[\\xA8\\xA9]Dim\\+r=HttpContext\\.Current\\.Response/\n      $xf5 = /\\xE2\\x80[\\xA8\\xA9]With\\+New\\+Net\\.WebClient/\n      $xf6 = /\\)\\.Uri\\)\\xE2\\x80[\\xA8\\xA9]End\\+With/\n      $xf7 = /(\\xE2\\x80[\\x9C\\x9D]|\\xEF\\xBC\\x82)hackedhacked(\\xE2\\x80[\\x9C\\x9D]|\\xEF\\xBC\\x82)/\n\n      $sa1 = \"/(X(\" ascii\n      $sa2 = \"/(S(\" ascii\n      $sa3 = \"/(A(\" ascii\n      $sa4 = \"/(F(\" ascii\n\n      $sb1 = \"..?\\\\..\\\\\" ascii\n      $sb2 = \"..?\\\\\\\\..\\\\\\\\\" ascii\n      $sb3 = \"..?%5C..%5C\" ascii\n      $sb4 = \"..?%5c..%5c\" ascii\n\n      // W3C log files (IIS, HTTPERR); the LOG_ rule checks their lines\n      $ex1 = \"#Fields: date time \" ascii\n   condition:\n      (\n         1 of ($x*)\n         or (\n            1 of ($sa*)\n            and 1 of ($sb*)\n         )\n      )\n      and not 1 of ($ex*)\n\n}\n\nrule EXPL_NemesIIS_CVE_2026_142748_Request_Dec26_2: SCRIPT {\n   meta:\n      description = \"Detects NemesIIS (CVE-2026-142748) exploit requests against IIS with ASP.NET Framework in exploit code, captured requests, web server logs\"\n      author = \"X__Junior\"\n      date = \"2026-12-09\"\n      reference = \"https://www.slcyber.io/research/nemesiis-writeup\"\n      score = 70\n      id = \"7ed76921-fc24-4e4c-8dec-34be4e6401b8\"\n   strings:\n      $sa1 = \"%E2%80%9C\" nocase\n      $sa2 = \"%E2%80%9D\" nocase\n      $sa3 = \"%EF%BC%82\" nocase\n      $sa4 = { E2 80 (9D | 9C) 2C }\n      $sa5 = { E2 BC 82 2C }\n\n      $sb1 = \"%E2%80%A8\" nocase\n      $sb2 = \"%E2%80%A9\" nocase\n      $sb3 = { 29 E2 80 (A9 | A8) }\n\n      $sc1 = \"End%20\"\n      $sc2 = \"End Sub\"\n      $sc3 = \"UriBuilder\"\n      $sc4 = \"DownloadString\"\n      $sc5 = \"Net.WebClient\"\n      $sc6 = \"HttpContext.Current.Response\"\n      $sc7 = \".Headers\"\n      $sc8 = \"powershell%20\"\n      $sc9 = \"(__ctrl)\"\n      $sc10 = \"End+Sub\"\n      $sc11 = \"powershell+\"\n\n      $fp1 = \" 404\" ascii\n   condition:\n      filesize < 20KB\n      and 1 of ($sa*)\n      and 1 of ($sb*)\n      and 1 of ($sc*)\n      and not 1 of ($fp*)\n}\n\nrule LOG_EXPL_NemesIIS_CVE_2026_142748_VB_Injection_Dec26 {\n   meta:\n      description = \"Detects VB.NET code injected into a compiled ASP.NET page by NemesIIS (CVE-2026-142748) exploitation in IIS logs\"\n      author = \"Florian Roth, X__Junior\"\n      date = \"2026-12-09\"\n      reference = \"https://www.slcyber.io/research/nemesiis-writeup\"\n      score = 70\n      id = \"4b84a7ae-2547-46cb-9ce0-df48c41cd45d\"\n   strings:\n      $xa1 = { E2 80 (9D | 9C) 2C [1-6] 29 E2 80 (A8 | A9) }\n      $xa2 = { E2 BC 82 2C [1-6] 29 E2 80 (A8 | A9) }\n\n      // UTF-16LE\n      $xb1 = { (1C | 1D) 20 2C 00 [2-12] 29 00 (28 | 29) 20 }\n      $xb2 = { 02 FF 2C 00 [2-12] 29 00 (28 | 29) 20 }\n\n      $fp1 = \" 404\" ascii\n   condition:\n      1 of ($x*)\n      and not 1 of ($fp*)\n}\n\nrule EXPL_NemesIIS_CVE_2026_142748_VB_Injection_Dec26 {\n   meta:\n      description = \"Detects VB.NET code injected into a compiled ASP.NET page by NemesIIS (CVE-2026-142748) exploitation in generated sources and assemblies in Temporary ASP.NET Files\"\n      author = \"Florian Roth, X__Junior\"\n      date = \"2026-12-09\"\n      reference = \"https://www.slcyber.io/research/nemesiis-writeup\"\n      score = 70\n      id = \"6b1d6fd3-1a98-42f8-8d54-7bfb2bff6f9e\"\n   strings:\n      $sa1 = { E2 80 (9C | 9D) 2C [1-6] 29 E2 80 (A8 | A9) }\n      $sa2 = { EF BC 82 2C [1-6] 29 E2 80 (A8 | A9) }\n      $sb1 = \"#ExternalSource(\\\"\" ascii\n\n      // App_Web_*.dll (UTF-16LE user strings with the virtual path of the page)\n      $sc1 = { (1C | 1D) 20 2C 00 [2-12] 29 00 (28 | 29) 20 }\n      $sc2 = { 02 FF 2C 00 [2-12] 29 00 (28 | 29) 20 }\n   condition:\n      (\n         uint16(0) == 0x5a4d\n         and filesize < 2MB\n         and 1 of ($sc*)\n      )\n      or (\n         filesize < 2MB\n         and $sb1\n         and 1 of ($sa*)\n      )\n}\n"
+}
