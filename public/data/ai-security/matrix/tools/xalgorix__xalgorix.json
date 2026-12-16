@@ -3,13 +3,13 @@
   "repo": "xalgorix/xalgorix",
   "category": "agent",
   "scope": ["recon", "webapp", "network"],
-  "stars": 1606,
+  "stars": 1615,
   "description": "Open-source AI penetration testing agent that exploit-verifies every finding. Autonomous 22-phase pentests of web apps & APIs with CVSS-scored PDF reports. Self-hosted, bring your own LLM, or run fully local with Ollama.",
   "homepage": "https://www.xalgorix.com",
   "added": "2026-09-14",
-  "checkedAt": "2026-12-15T03:19:16Z",
-  "pushedAt": "2026-12-14",
-  "daysIdle": 1,
+  "checkedAt": "2026-12-16T14:34:50Z",
+  "pushedAt": "2026-12-16",
+  "daysIdle": 0,
   "archived": false,
   "license": "Apache-2.0",
   "upstream": {
@@ -23,28 +23,28 @@
       "description": "Runs a second, independent agent whose only job is to re-exploit what the first one claimed, so a finding is either reproduced or dropped. One self-hosted binary with a local dashboard."
     },
     "derived": {
-      "checked_at": "2026-12-15T03:19:16Z",
+      "checked_at": "2026-12-16T14:34:50Z",
       "cloned": true,
       "alive": {
         "archived": false,
-        "pushed_at": "2026-12-14",
-        "days_since_push": 1,
-        "total_commits": 1490,
-        "last100_span_days": 36,
+        "pushed_at": "2026-12-16",
+        "days_since_push": 0,
+        "total_commits": 1496,
+        "last100_span_days": 34,
         "last100_authors": 1,
-        "last_commit_sha": "4452524",
-        "last_commit_message": "feat(scan): anonymous scan traffic by default (no scanner fingerprint) (#980)\n\nTarget-facing scan traffic announced the tool in two ways: the external\nCLI tools the agent runs (nuclei, httpx, ffuf, katana, feroxbuster, curl,\nwget) sent their own tool-identifying User-Agent, and a handful of probes\nused fixed brand markers a target's logs or WAF could fingerprint.\n\nUser-Agent\n- One shared DefaultScanUserAgent (a realistic desktop browser string) now\n  backs the HTTP client, the raw sender, the headless browser, and the\n  external-tool command rewriter, so every path presents the same identity.\n- InjectScanHeadersIntoCommand now also injects that User-Agent into the HTTP\n  CLI tools (ffuf/katana/feroxbuster added alongside httpx/nuclei/curl/wget)\n  so they stop sending their native User-Agent. A User-Agent the agent set\n  itself (curl -A, wget -U, -H \"User-Agent: …\") is respected and never\n  duplicated.\n- XALGORIX_SCAN_USER_AGENT overrides it (e.g. a bug-bounty handle); a\n  \"User-Agent\" entry in XALGORIX_SCAN_HEADERS still wins. Exposed in the\n  --web Settings/Environment tab.\n- ProbeTarget no longer clobbers an operator-configured User-Agent.\n\nProbe markers\n- The reflection/SSTI probe value (\"xalg\") and the baseline 404 path\n  (\"xalgorix-missing-…\") now use a per-request random, brand-free token\n  (randMarker) in batch_probe, verify_ssti and verify_path_traversal.\n- The prompt's reflection canary and an example HTTP verb no longer use a\n  scanner-identifying literal, and the canary guidance says to use a fresh\n  random token each probe.\n\nDefault behaviour is anonymous; identification is opt-in.",
-        "last_commit_at": "2026-12-14",
+        "last_commit_sha": "3a7d9d7",
+        "last_commit_message": "fix(scan): drop the remaining brand markers from target-facing probes (follow-up to #980) (#985)\n\nFollow-up to #980. Target-facing values that still named the scanner now\nuse fresh brand-free random values:\n\n- batch_probe XSS screen marker (was \"<xalg...>\")\n- verify_timing {{TIMING_NONCE}} (was \"xalg_<hex>\"; keeps its 21-character\n  length)\n- verify_authbypass catch-all control path (was \"-xalgorix-nonexistent-\")\n- verify_xxe missing-file URI and anchors (four independent 128-bit hex\n  tokens; an echoed control URI never contains an anchor)\n- probe_body_contract sentinel (was \"xalgorix_probe\"; same 8+_+5 letter\n  shape, one value per call)\n- browser snapshot ref attribute (was \"data-xalgo-id\"; now a random\n  per-process data-* name)\n- the system prompt's signup walkthrough (no fixed agentmail username;\n  EMAIL_A / EMAIL_B placeholders)\n- the verify_ssti base_value description\n\nRemoves the dead \"xalg0r1x\" check in the injection-tracking hook.\nrandMarker/randLetters live in rand_marker.go and never emit the brand\nprefix. Checks and verdicts are unchanged.\n\nTests: AST scans of the probe/verifier sources, the other request-building\nagent files, browser.go and the prompt's signup examples fail on any brand\nliteral; generator shape/freshness tests; XXE fixtures and the Python\nverifier oracle follow the new marker shape.",
+        "last_commit_at": "2026-12-16",
         "releases": 100,
-        "latest_release_at": "2026-12-14",
-        "days_since_release": 1,
-        "days_idle": 1,
+        "latest_release_at": "2026-12-16",
+        "days_since_release": 0,
+        "days_idle": 0,
         "relocated": false,
         "gone": false
       },
       "identity": {
         "canonical_repo": "xalgorix/xalgorix",
-        "stars": 1606,
+        "stars": 1615,
         "forks": 374,
         "created_at": "2026-03-13",
         "is_fork": false,
@@ -77,9 +77,9 @@
       },
       "licence": { "file": "Apache-2.0", "api_spdx": "Apache-2.0", "readme_claim": "Apache-2.0", "conflict": null },
       "shape": {
-        "loc": 200610,
-        "code_files": 680,
-        "files": 1095,
+        "loc": 201151,
+        "code_files": 685,
+        "files": 1100,
         "has_ci": true,
         "has_tests": true,
         "has_dockerfile": true,
@@ -96,16 +96,17 @@
       "risk": {
         "licence": false,
         "install": true,
-        "phones_home": true,
+        "phones_home": false,
         "opaque": false,
         "host_access": true,
         "advisory": false
       },
       "advisories": { "total": 0, "open": 0, "worst": null, "latest_at": null },
-      "risk_where": {
-        "host_access": "docker-compose.yml:27",
-        "install": "README.md:62",
-        "phones_home": "internal/tools/reporting/reporting.go:2832"
+      "risk_revision": "3a7d9d7c43ed3428cbb24bd9e94f35abd2f6e3e1",
+      "risk_where": { "install": "README.md:65", "host_access": "docker-compose.yml:27" },
+      "risk_evidence": {
+        "install": { "download": "curl", "shell": "bash", "sudo": false },
+        "host_access": "privileged"
       }
     }
   }

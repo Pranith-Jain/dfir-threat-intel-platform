@@ -7,9 +7,9 @@
   "description": "LLM-powered system that discovers and patches zero-day vulnerabilities in open source projects. 4th place, DARPA AIxCC.",
   "homepage": "https://fuzzingbrain.github.io/",
   "added": "2026-12-11",
-  "checkedAt": "2026-12-15T03:21:23Z",
-  "pushedAt": "2026-12-14",
-  "daysIdle": 1,
+  "checkedAt": "2026-12-16T14:39:23Z",
+  "pushedAt": "2026-12-16",
+  "daysIdle": 0,
   "archived": false,
   "license": "Apache-2.0",
   "upstream": {
@@ -23,22 +23,22 @@
       "description": "Drives Claude Code or Codex over any C or C++ repository to write harnesses, fuzz, confirm each crash and propose a patch. An older mode takes OSS-Fuzz projects as JSON tasks and calls the model APIs directly."
     },
     "derived": {
-      "checked_at": "2026-12-15T03:21:23Z",
+      "checked_at": "2026-12-16T14:39:23Z",
       "cloned": true,
       "alive": {
         "archived": false,
-        "pushed_at": "2026-12-14",
-        "days_since_push": 1,
-        "total_commits": 1470,
-        "last100_span_days": 2,
+        "pushed_at": "2026-12-16",
+        "days_since_push": 0,
+        "total_commits": 1474,
+        "last100_span_days": 4,
         "last100_authors": 1,
-        "last_commit_sha": "a713a5e",
-        "last_commit_message": "Run native harness smoke checks for three minutes by default",
-        "last_commit_at": "2026-12-14",
+        "last_commit_sha": "279c438",
+        "last_commit_message": "Pick entry points one session at a time and run harness writing and smoke checks in parallel\n\nProgram analysis keeps choosing entry points until discovery.max_targets is reached.\nThe first session analyses the whole program; every further entry point is chosen by\nits own session, which sees the overview and the entries already taken, and may say\nthat none remain. A new tool rejects a repeated function or a shared entry symbol on\nthe spot, and the whole picking phase is capped at a tenth of the remaining budget.\n\nHarness research and writing run for all pending targets at once (harness.parallelism).\n\nThe smoke fuzz of each built harness runs at the same time as the others, each in its\nown container with its own memory cap and a read-only workspace. A new smoke starts\nonly while the sum of the caps stays inside a budget taken from the memory the host\nand the Docker engine can give, and while the host reports enough free memory\n(harness.smoke_parallelism, harness.smoke_memory_mb). The small profile runs one at a time.\n\nAdd docs/architecture.md describing the whole run, with the pitfalls found.",
+        "last_commit_at": "2026-12-16",
         "releases": 3,
         "latest_release_at": "2026-02-06",
-        "days_since_release": 312,
-        "days_idle": 1,
+        "days_since_release": 313,
+        "days_idle": 0,
         "relocated": false,
         "gone": false
       },
@@ -56,9 +56,9 @@
       },
       "licence": { "file": "Apache-2.0", "api_spdx": "Apache-2.0", "readme_claim": "Apache-2.0", "conflict": null },
       "shape": {
-        "loc": 150956,
-        "code_files": 720,
-        "files": 1527,
+        "loc": 153989,
+        "code_files": 732,
+        "files": 1541,
         "has_ci": true,
         "has_tests": true,
         "has_dockerfile": true,
@@ -71,7 +71,7 @@
         "evidence": null
       },
       "substrate": { "bundled": [], "manifests": [] },
-      "rebadge": null,
+      "rebadge": [],
       "risk": {
         "licence": false,
         "install": false,
@@ -81,7 +81,9 @@
         "advisory": false
       },
       "advisories": { "total": 0, "open": 0, "worst": null, "latest_at": null },
-      "risk_where": { "host_access": "docker-compose.yml:36" }
+      "risk_revision": "279c438b58883a801c822b4bbe30674868464d99",
+      "risk_where": { "host_access": "docker-compose.yml:36" },
+      "risk_evidence": { "host_access": "docker_socket" }
     }
   }
 }
