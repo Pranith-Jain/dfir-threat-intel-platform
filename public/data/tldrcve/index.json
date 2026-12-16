@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T12:57:20.823Z",
+  "generatedAt": "2026-12-16T06:25:13.671Z",
   "upstream": {
     "site": "https://tldrcve.com",
     "list": "https://tldrcve.com/cves/",
@@ -8,12 +8,13 @@
     "scale": "https://tldrcve.com/how-we-rate/"
   },
   "stats": {
-    "cves": 79,
-    "details": 79,
-    "versions": 70,
+    "cves": 82,
+    "details": 82,
+    "versions": 72,
     "byVerdict": {
-      "Patch now": 31,
-      "Patch now if…": 42,
+      "Patch now": 32,
+      "Harden now": 1,
+      "Patch now if…": 43,
       "Next cycle": 6
     }
   },
@@ -435,7 +436,7 @@
       "slug": "nemesiis",
       "name": "NemesIIS",
       "meta": ".NET Framework (IIS) · CVE-2026-142748",
-      "line": "Exploited, no login, default IIS. In CISA KEV.",
+      "line": "One IIS attack encrypted 232 files in 57 seconds.",
       "verdict": "Patch now",
       "scareLevel": 3.7,
       "meterLabel": "Drop everything",
@@ -446,7 +447,7 @@
         "kicker": ".NET Framework (IIS) · CVE-2026-142748",
         "name": "NemesIIS",
         "verdict": "Patch now",
-        "verdictHint": "Exploited, no login, default IIS. In CISA KEV.",
+        "verdictHint": "One IIS attack encrypted 232 files in 57 seconds.",
         "summary": "",
         "meterLabel": "Drop everything",
         "meterHint": "Attackers are already on it. Patch now.",
@@ -461,7 +462,7 @@
           },
           {
             "yes": true,
-            "text": "✓ Attacks seen in the wild 8,9,7"
+            "text": "✓ Attacks seen in the wild 8,9,7,11"
           },
           {
             "yes": true,
@@ -489,63 +490,77 @@
             "num": "1",
             "title": "Install the update, then restart",
             "hint": null,
-            "body": "Install the December 2026 .NET Framework security update for your Windows version (the KB Microsoft lists for it in the advisory), then restart the server. Rapid7 says to do it as an emergency, outside normal patch cycles. We'd start with servers reachable from the internet. 1,5,8",
+            "body": "Install the 8 Dec 2026 .NET Framework security update for your Windows version and restart the server. Rapid7 recommends an emergency update. We'd start with internet-facing servers. The IIS2Bleed fix is a separate Windows update. 1,5,8,10,11,13",
             "code": []
           },
           {
             "num": "2",
+            "title": "Look for signs of a break-in",
+            "hint": null,
+            "body": "Rapid7 advises checking internet-facing servers. We'd include servers you've already patched. Unit 42 says an attack can succeed even when IIS logs an HTTP 500 error. Check for unexpected compiler runs, shells or file writes from w3wp.exe . Rapid7 saw attackers install Cobalt Strike. Unit 42 reported TDGate. Rapid7 lists files named C:\\Windows\\TEMP\\o_<6 chars>.txt , NEMESIIS strings in cmd.exe command lines, findstr searches for machineKey and queries of the AutoGenKeys registry key, plus attacker IP addresses and a Cobalt Strike server ( 38.33.137[.]165 ) in its post. 8,9,11",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Replace keys on servers that may have been exposed",
+            "hint": null,
+            "body": "ThreatDown recommends rotating ASP.NET machine keys and changing credentials on any server that may have been exposed. Unit 42 advises coordinating the key change across servers. A patch won't invalidate a stolen key. 8,9,11",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "How quickly did ransomware spread on one server?",
+            "hint": null,
+            "body": "ThreatDown attributes a 10 Dec 2026 attack to NemesIIS. Its first ransomware alert came 57 seconds after the first incoming connection. By then, Weaxor had encrypted 232 files on that server. Eleven seconds later the count reached 441. 11",
+            "code": []
+          },
+          {
+            "num": "5",
             "title": "Windows Server 2012: no listed update",
             "hint": null,
             "body": "Searchlight says Windows Server 2012 is vulnerable. Akamai says Microsoft's patches cover systems \"starting with Windows Server 2012\", but Microsoft's own list of updates has no entry for 2012 or 2012 R2. Until Microsoft says otherwise, we'd put those sites behind one of the WAF rules below, or take them off the internet, and plan the move to a supported version. 1,3,6",
             "code": []
           },
           {
-            "num": "3",
+            "num": "6",
             "title": "Update third-party ASP.NET apps",
             "hint": null,
             "body": "Microsoft says the bug is in the compilation pipeline other apps and frameworks use too, and to update third-party ASP.NET-based apps to versions with the fix. 1,5",
             "code": []
           },
           {
-            "num": "4",
+            "num": "7",
             "title": "Siemens installations",
             "hint": null,
-            "body": "Siemens recommends Windows and .NET security updates for Desigo CC family V8, V9 and V10, SiPass and Siveillance Video. Its advisory lists SIPORT only for iis2bleed . 10",
+            "body": "Siemens recommends both Windows and .NET security updates for all versions of SENTRON Powermanager V8, V9 and V10. The same advice applies to the Desigo CC family V8, V9 and V10, SiPass and Siveillance Video. Siemens lists SIPORT only for IIS2Bleed . 10",
             "code": []
           },
           {
-            "num": "5",
+            "num": "8",
             "title": "Can't patch yet: block at the edge",
             "hint": null,
             "body": "Searchlight shared mitigations with Cloudflare and Akamai; Akamai's is rule 3000993. Microsoft published custom Azure WAF rules for Front Door and Application Gateway, and says they complement patching and don't replace it. Our note: a WAF only covers traffic that goes through it. 3,5,6",
             "code": []
           },
           {
-            "num": "6",
+            "num": "9",
             "title": "Legacy path handling",
             "hint": null,
             "body": "watchTowr says legacy path handling is \"currently believed to be a requirement\", and Akamai's interim advice is to make apps target .NET Framework 4.6.2 or later to turn it off where they're compatible. Unit 42 lists turning it off, like WAF rules, only as temporary cover. Searchlight says default setups are affected. We'd patch rather than rely on it. 3,4,6,9",
             "code": []
           },
           {
-            "num": "7",
-            "title": "Look for signs of a break-in",
-            "hint": null,
-            "body": "Rapid7 says to check internet-facing servers for signs of a break-in, and Unit 42 gives hunting advice; we'd check even servers you've patched. Unit 42 says an attack can succeed even when IIS logs an HTTP 500 error, and to watch w3wp.exe for unexpected vbc.exe compiler runs, child shells or odd file writes. Rapid7 lists files named C:\\Windows\\TEMP\\o_<6 chars>.txt , NEMESIIS strings in cmd.exe command lines, findstr searches for machineKey and queries of the AutoGenKeys registry key, plus attacker IP addresses and a Cobalt Strike server ( 38.33.137[.]165 ) in its post. 8,9",
-            "code": []
-          },
-          {
-            "num": "8",
-            "title": "If you were hit, change the machine key",
-            "hint": null,
-            "body": "Rapid7 says attackers went after the servers' ASP.NET machine keys \"to establish persistence after a patch\". It doesn't say to rotate them; we would on any server that shows signs of a break-in, along with treating the server as compromised. 8",
-            "code": []
-          },
-          {
-            "num": "9",
+            "num": "10",
             "title": "Why it's Patch now",
             "hint": null,
-            "body": "Attackers are using it (Rapid7, Unit 42), CISA added it to KEV on 9 Dec 2026, public exploit code is out, and researchers say default IIS setups with ASP.NET are affected. 3,7,8,9",
+            "body": "Searchlight confirmed the flaw on a default IIS site with classic ASP.NET. Microsoft rates it 9.8 out of 10. Rapid7 reported attacks on 9 Dec 2026, the day CISA added the bug to KEV. Unit 42 says it has tracked exploitation since 9 Dec. CISA confirms ransomware use. Public exploit code is available. 1,3,7,8,9",
+            "code": []
+          },
+          {
+            "num": "11",
+            "title": "What happened at Etherscan?",
+            "hint": null,
+            "body": "On 14 Dec 2026, Etherscan said attackers had exploited some of its servers. It named both NemesIIS and IIS2Bleed without saying which flaw the attackers used. Etherscan said it was applying patches and rotating keys and credentials. 12",
             "code": []
           }
         ],
@@ -592,16 +607,35 @@
           },
           {
             "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
-            "title": "Unit 42 (Palo Alto Networks): exploitation within hours, public PoCs, detection advice",
-            "date": "2026-12-09"
+            "title": "Unit 42 on attacks tracked since 9 Dec, signs of compromise and key rotation",
+            "date": "2026-12-11"
           },
           {
             "url": "https://cert-portal.siemens.com/productcert/html/ssa-774070.html",
-            "title": "Siemens ProductCERT SSA-774070, affected products and recommended updates",
-            "date": null
+            "title": "Siemens ProductCERT SSA-774070 V1.2, affected products and recommended updates",
+            "date": "2026-12-14"
+          },
+          {
+            "url": "https://www.threatdown.com/blog/from-nemesiis-exploit-to-weaxor-ransomware-in-57-seconds/",
+            "title": "ThreatDown attributes a Weaxor attack to NemesIIS and reports 232 encrypted files at the first alert",
+            "date": "2026-12-14"
+          },
+          {
+            "url": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
+            "title": "Etherscan on exploitation of some of its servers and the two flaws under review",
+            "date": "2026-12-14"
+          },
+          {
+            "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+            "title": "Microsoft on the Windows update for IIS2Bleed",
+            "date": "2026-12-08"
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-16",
+            "text": "In one attack ThreatDown attributes to NemesIIS, Weaxor had encrypted 232 files by the first alert. ThreatDown recommends changing keys and credentials on any server that may have been exposed. Siemens added SENTRON Powermanager V8, V9 and V10 to its list of affected products."
+          },
           {
             "date": "2026-12-12",
             "text": "Siemens lists Desigo CC family V8 through V10, SiPass and Siveillance Video as affected. It recommends Windows and .NET updates."
@@ -918,6 +952,197 @@
       }
     },
     {
+      "slug": "onlyoffice-workspace",
+      "name": "ONLYOFFICE RCE",
+      "meta": "ONLYOFFICE Workspace · CVE-2026-142119",
+      "line": "Workspace on Linux exploited before the fix.",
+      "verdict": "Patch now",
+      "scareLevel": 3.6,
+      "meterLabel": "Drop everything",
+      "disclosed": "2026-12-07",
+      "url": "https://tldrcve.com/onlyoffice-workspace/",
+      "detail": {
+        "slug": "onlyoffice-workspace",
+        "kicker": "ONLYOFFICE Workspace · CVE-2026-142119",
+        "name": "ONLYOFFICE RCE",
+        "verdict": "Patch now",
+        "verdictHint": "Workspace on Linux exploited before the fix.",
+        "summary": "",
+        "meterLabel": "Drop everything",
+        "meterHint": "Attackers are already on it. Patch now.",
+        "checklist": [
+          {
+            "yes": true,
+            "text": "✓ Works without logging in 2,3,9"
+          },
+          {
+            "yes": true,
+            "text": "✓ Public exploit code is out 8"
+          },
+          {
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 3,9"
+          },
+          {
+            "yes": true,
+            "text": "✓ On CISA's exploited list (fix by 18 Dec) 3"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "You run Workspace on Linux with Mono",
+            "hint": null,
+            "body": "This includes the official onlyoffice/communityserver Docker image. Barricade says Windows installations running Microsoft .NET Framework 4.5.2 or later are unaffected. If someone else hosts your portal, ask them which version and platform they use. 1,2,9",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "You run a version before 12.9.0",
+            "hint": null,
+            "body": "In the Workspace Control Panel, go to Common Settings, then Update. Check the installed version under Current. The first fixed Community Server release is 12.9.0. For Docker, check for image 12.9.0.1980 or later. 2,4,5,9,10",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "An attacker can reach the portal",
+            "hint": null,
+            "body": "An attacker can use the sign-in page without an account. Barricade says other Web Forms pages that accept data sent back by a browser can also be affected. 2,3,9",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Check for a break-in before restarting",
+            "hint": null,
+            "body": "CISA calls for forensic triage. If you suspect a break-in, have your security team capture memory before changing the configuration or restarting. Barricade warns that changing Web.config restarts the application and can erase evidence. Check previously exposed servers even if you've patched them since. 3,6,9",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Look for these signs in your logs and files",
+            "hint": null,
+            "body": "Barricade saw an attacker use the sign-in page without a successful login. Look for bursts of POST requests to /Auth.aspx that returned HTTP 500. Check whether mono or HyperFastCgi started a shell or ran programs from /tmp . Compare files under /var/www/onlyoffice/ , including WebStudio/bin , with a clean copy of the same image. Investigate unexpected files and restarts. 9",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Back up the portal and check Node.js",
+            "hint": null,
+            "body": "Back up portal data first. Check the Node.js version if you manage it yourself. The Node.js services require 24.22.1 or later for Community Server 12.9.0 and 24.22.3 or later for 12.9.1. 1,4,5",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Update Workspace to 12.9.0 or later",
+            "hint": null,
+            "body": "If Control Panel itself needs an update, install that first. For the portal, select Download, then Update and confirm. The portal restarts and may be unavailable for up to five minutes. Let users know they'll need to sign in again. 1,2,4,5 Latest safe versions checked 16 Dec ONLYOFFICE Workspace → Community Server 12 12.9.1",
+            "code": []
+          },
+          {
+            "num": "5",
+            "title": "Check the Docker image and any temporary settings",
+            "hint": null,
+            "body": "For Docker, the first fixed image is onlyoffice/communityserver:12.9.0.1980 . Barricade also lists 12.9.1.1989 . If you temporarily replaced or mounted Web.config to work around the bug, remove that override when upgrading so the new settings take effect. 9,11",
+            "code": []
+          },
+          {
+            "num": "6",
+            "title": "If you can't update immediately",
+            "hint": null,
+            "body": "Barricade recommends setting enableViewStateMac=\"true\" in WebStudio/Web.config , adding a machineKey with new random validation and decryption keys unique to this server, then restarting the service. Restrict access to a VPN or an allowlist until you can patch. 9",
+            "code": []
+          },
+          {
+            "num": "7",
+            "title": "Verify that the fix is active",
+            "hint": null,
+            "body": "Confirm the installed version on the Update page. Check that WebStudio/Web.config contains enableViewStateMac=\"true\" and that WebStudio/web.machinekey.config holds a unique, random key. If it still says AutoGenerate , we'd investigate before treating the portal as fixed. 1,4,5,9",
+            "code": []
+          },
+          {
+            "num": "8",
+            "title": "If you find signs of compromise",
+            "hint": null,
+            "body": "Treat credentials in the ONLYOFFICE configuration as exposed, including database passwords and any account used to connect to LDAP or Active Directory. We'd replace them from a clean system as part of recovery. 9",
+            "code": []
+          },
+          {
+            "num": "9",
+            "title": "Why it's Patch now",
+            "hint": null,
+            "body": "Barricade investigated an attack in October 2026. ONLYOFFICE released the fix on 16 Nov and described it on 18 Nov. Public exploit code is available. CISA added the bug to its Known Exploited Vulnerabilities catalog on 15 Dec. Previdian's summary lists 12.9.0 as affected. Its own version table, the CVE record and the vendor's changelog identify 12.9.0 as fixed. 1,2,3,5,8,9,10",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9",
+            "title": "ONLYOFFICE on Workspace 12.9.0, the Linux fix and signing in again",
+            "date": "2026-11-18"
+          },
+          {
+            "url": "https://cveawg.mitre.org/api/cve/CVE-2026-142119",
+            "title": "Airbus CVE record, affected versions, service account privileges and first fix",
+            "date": "2026-12-07"
+          },
+          {
+            "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "title": "CISA Known Exploited Vulnerabilities catalog, listing dates and forensic triage",
+            "date": "2026-12-15"
+          },
+          {
+            "url": "https://helpcenter.onlyoffice.com/workspace/administration/onlyoffice-control-panel/control-panel-update",
+            "title": "ONLYOFFICE Help Center on checking component versions and updating Workspace",
+            "date": null
+          },
+          {
+            "url": "https://github.com/ONLYOFFICE/CommunityServer/blob/v12.9.1/CHANGELOG.md",
+            "title": "ONLYOFFICE Community Server changelog for 12.9.0 and 12.9.1",
+            "date": null
+          },
+          {
+            "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
+            "title": "CISA guidance on preserving evidence, patching and checking for compromise",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://github.com/ONLYOFFICE/CommunityServer/releases/tag/v12.9.1",
+            "title": "ONLYOFFICE Community Server 12.9.1 release",
+            "date": "2026-11-26"
+          },
+          {
+            "url": "https://previdian.com/CVE-2026-142119",
+            "title": "Previdian's public proof-of-concept and ProjectDiscovery scanner listings for CVE-2026-142119",
+            "date": null
+          },
+          {
+            "url": "https://web.archive.org/web/20261211113114/https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/",
+            "title": "Barricade Cyber on the October intrusion, affected platforms, detection and recovery (archived 11 Dec)",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://github.com/ONLYOFFICE/CommunityServer/releases/tag/v12.9.0",
+            "title": "ONLYOFFICE Community Server 12.9.0 release",
+            "date": "2026-11-16"
+          },
+          {
+            "url": "https://hub.docker.com/r/onlyoffice/communityserver/tags",
+            "title": "ONLYOFFICE Community Server image tags on Docker Hub",
+            "date": null
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-16",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/onlyoffice-workspace/"
+      }
+    },
+    {
       "slug": "roller-xmlrpc",
       "name": "Roller XML-RPC",
       "meta": "Apache Roller · CVE-2026-129448, CVE-2026-82384",
@@ -1136,7 +1361,7 @@
             "num": "1",
             "title": "Patch now",
             "hint": null,
-            "body": "Install 9.1.1.0200, 9.0.2.0200 or 8.0 U3m (on VCF 5.x, patch vCenter to 8.0 U3m or move to VCF 5.2.5); Broadcom's patches are cumulative, so later versions also fix it. Broadcom gives no workaround. CISA's deadline for US agencies is 23 Nov 2026. 8.0 U3m and 9.0.2.0200 blocked upgrades to VCF 9.1.1; VCF 9.1.2 (24 Nov 2026) removes that block. The same advisory also covers four lesser bugs that need an account or local access, in SDDC Manager and VMware Tools for Windows (CVE-2026-123891 to CVE-2026-123894), with their own fixed versions. Broadcom's 24 Nov advisory fixes a second login bypass in the same service ( VMware Nov fixes ): vCenter 8.0 U3m covers both, but 9.1 and 9.0 need 9.1.2 or 9.0.2.0300. 1,3,5,6,7 Latest safe versions checked 3 Dec VMware vCenter → 9.1 9.1.2 9.0 9.0.2.0300 8.0 8.0 U3m VMware Cloud Foundation 5.x: patch vCenter to 8.0 U3m, or move to VCF 5.2.5, which includes it.",
+            "body": "Install 9.1.1.0200, 9.0.2.0200 or 8.0 U3m (on VCF 5.x, patch vCenter to 8.0 U3m or move to VCF 5.2.5); Broadcom's patches are cumulative, so later versions also fix it. Broadcom gives no workaround. CISA's deadline for US agencies is 23 Nov 2026. 8.0 U3m and 9.0.2.0200 blocked upgrades to VCF 9.1.1; VCF 9.1.2 (24 Nov 2026) removes that block. The same advisory also covers four lesser bugs that need an account or local access, in SDDC Manager and VMware Tools for Windows (CVE-2026-123891 to CVE-2026-123894), with their own fixed versions. Broadcom's 24 Nov advisory fixes a second login bypass in the same service ( VMware Nov fixes ): vCenter 8.0 U3m covers both, but 9.1 and 9.0 need 9.1.2 or 9.0.2.0300. 1,3,5,6,7 Latest safe versions checked 16 Dec VMware vCenter → 9.1 9.1.2 9.0 9.0.2.0300 8.0 8.0 U3m VMware Cloud Foundation 5.x: patch vCenter to 8.0 U3m, or move to VCF 5.2.5, which includes it.",
             "code": []
           },
           {
@@ -1611,6 +1836,123 @@
       }
     },
     {
+      "slug": "mitel-hardening",
+      "name": "Mitel hardening",
+      "meta": "MiCollab and MiVB SVI · MISA-2026-0015",
+      "line": "MiCollab and MiVB SVI under attack. No patch yet.",
+      "verdict": "Harden now",
+      "scareLevel": 3.5,
+      "meterLabel": "Drop everything",
+      "disclosed": "2026-12-02",
+      "url": "https://tldrcve.com/mitel-hardening/",
+      "detail": {
+        "slug": "mitel-hardening",
+        "kicker": "MiCollab and MiVB SVI · MISA-2026-0015",
+        "name": "Mitel hardening",
+        "verdict": "Harden now",
+        "verdictHint": "MiCollab and MiVB SVI under attack. No patch yet.",
+        "summary": "",
+        "meterLabel": "Drop everything",
+        "meterHint": "Attacks are under way. Apply the hardening steps now.",
+        "checklist": [
+          {
+            "yes": false,
+            "text": "No public exploit described in the advisory 1"
+          },
+          {
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 1"
+          },
+          {
+            "yes": false,
+            "text": "Not on CISA's exploited list 1,3"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "You run one of the affected Mitel releases",
+            "hint": null,
+            "body": "Mitel lists supported versions of MiCollab through 10.3.0.18 and MiVoice Business Solution Virtual Instance (MiVB SVI) through R2.1.0.9. The 2 Dec bulletin originally listed SVI through R2.1.0.9-2. The 10 Dec revision drops the suffix without explaining why. If you run R2.1.0.9-2, we'd ask your partner to confirm your exposure. Mitel excludes unsupported releases from its assessment. 1,4",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Check who can reach the system",
+            "hint": null,
+            "body": "Mitel says to act without delay, especially on systems reachable from untrusted networks. We'd start with any system people can reach from the internet. 1",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Plan for service disruption with your partner",
+            "hint": null,
+            "body": "The hardening steps restrict access to affected services. Mitel says this affects how both products work. Review KB000129466 for your deployment and agree on the changes with your Mitel partner. If you can't open the article, ask your authorised partner for it. 1",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "For MiCollab, check script compatibility",
+            "hint": null,
+            "body": "Mitel recommends updating to 10.3 and applying the appropriate hardening scripts. On 10 Dec it added script support for 10.2 SP1 FP2 and 9.8 SP3 FP2. Use the instructions for your release in KB000129466. 1,4",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "For MiVoice Business SVI, apply the configuration changes",
+            "hint": null,
+            "body": "Mitel recommends updating to the current version and following its MiVB SVI hardening guidance in KB000129466. The bulletin gives configuration guidance for R2.1.0.9. 1",
+            "code": []
+          },
+          {
+            "num": "5",
+            "title": "Keep checking for the security updates",
+            "hint": null,
+            "body": "The hardening steps reduce exposure. Mitel says it will publish security updates when they're ready. We'd check Safe versions and the advisory for changes. 1",
+            "code": []
+          },
+          {
+            "num": "6",
+            "title": "Why it's Harden now",
+            "hint": null,
+            "body": "Mitel confirms active exploitation and urges customers to act without delay. Its public advisory doesn't name the affected services, so you can't tell from it whether they're exposed on your system. We'd check KB000129466 even if you installed November's AWV patch from KB000129195. 1,2",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+            "title": "Mitel MISA-2026-0015, affected releases, active attacks and hardening guidance",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012",
+            "title": "Mitel MISA-2026-0012, November conferencing patch and KB000129195",
+            "date": "2026-11-24"
+          },
+          {
+            "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "title": "CISA Known Exploited Vulnerabilities catalog, checked 16 Dec 2026",
+            "date": null
+          },
+          {
+            "url": "https://web.archive.org/web/20261204085718/https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+            "title": "Mitel MISA-2026-0015, revision 1.0 archived on 4 Dec 2026",
+            "date": "2026-12-02"
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-16",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/mitel-hardening/"
+      }
+    },
+    {
       "slug": "mitel-micollab",
       "name": "Mitel MiCollab",
       "meta": "Mitel MiCollab · 5 CVEs",
@@ -1673,20 +2015,27 @@
           },
           {
             "num": "2",
+            "title": "Also check the December warning",
+            "hint": null,
+            "body": "The November patch covers the conferencing bugs on this page. Mitel also reports attacks on MiCollab and MiVoice Business SVI. See the December hardening steps for KB000129466 and the impact on service. 1,9",
+            "code": []
+          },
+          {
+            "num": "3",
             "title": "Cut outside access to AWV",
             "hint": null,
             "body": "Mitel's workaround until you can patch: restrict external access to the AWV component. Accenture adds: include any path a MiVoice Border Gateway web proxy publishes. 1,8",
             "code": []
           },
           {
-            "num": "3",
+            "num": "4",
             "title": "Check for a break-in",
             "hint": null,
             "body": "Accenture says a server that is patched now may already be compromised, because attacks began before the patch existed. Compare MiCollab's logs with your proxy, gateway or WAF logs, since the attacker filtered its requests out of local logs. Look for web shells such as shell.asp under a pictures directory, scripts and .tgz archives in /tmp , round-the-clock HTTPS to unfamiliar hosts, and traffic to 204.76.203.204 or 204.76.203.216 ; Accenture lists more indicators. If you find signs, Accenture says to treat it as an Active Directory compromise: reset MiCollab's LDAP connector account and any Kerberoastable service accounts, and rotate administrator, SIP trunk and file-share credentials the server could reach. Federal Civilian Executive Branch (FCEB) agencies must also do CISA's forensic triage for CVE-2026-133323 and CVE-2026-133303. 8,2,3",
             "code": []
           },
           {
-            "num": "4",
+            "num": "5",
             "title": "Why it's Patch now",
             "hint": null,
             "body": "CISA lists all five as exploited and they need no login. Accenture saw them used before any patch existed and, at one victim, to reach the domain controller. It says MiCollab is commonly internet-facing, and a reverse proxy in front of it didn't protect AWV. 2,3,8",
@@ -1733,9 +2082,18 @@
             "url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/",
             "title": "Accenture APEX Labs: exploited before the patch, from first request to domain controller in 32 minutes, reverse proxy no help, indicators and advice",
             "date": null
+          },
+          {
+            "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+            "title": "Mitel MISA-2026-0015, affected releases, active attacks and hardening guidance",
+            "date": "2026-12-10"
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-16",
+            "text": "Mitel issued separate hardening guidance in December. We'd check KB000129466 even if you applied the November conferencing patch."
+          },
           {
             "date": "2026-11-26",
             "text": "Published."
@@ -3229,7 +3587,7 @@
       "slug": "vmsa-2026-0011",
       "name": "VMware Nov fixes Roundup",
       "meta": "VMware vCenter / ESX · 23 CVEs",
-      "line": "No-login vCenter bypass, public exploit. No attacks yet.",
+      "line": "vCenter login bypass exploited. In CISA KEV.",
       "verdict": "Patch now",
       "scareLevel": 3.3,
       "meterLabel": "Drop everything",
@@ -3240,7 +3598,7 @@
         "kicker": "VMware vCenter / ESX · Release roundup · 23 CVEs",
         "name": "VMware Nov fixes",
         "verdict": "Patch now",
-        "verdictHint": "No-login vCenter bypass, public exploit. No attacks yet.",
+        "verdictHint": "vCenter login bypass exploited. In CISA KEV.",
         "summary": "",
         "meterLabel": "Drop everything",
         "meterHint": "Attackers are already on it. Patch now.",
@@ -3254,12 +3612,12 @@
             "text": "✓ Public exploit code is out 7"
           },
           {
-            "yes": false,
-            "text": "No attacks seen yet 1,2"
+            "yes": true,
+            "text": "✓ Attacks seen in the wild 4,7"
           },
           {
-            "yes": false,
-            "text": "Not on CISA's exploited list 4"
+            "yes": true,
+            "text": "✓ CVE-2026-123903 on CISA's exploited list (fix by 18 Dec) 4"
           }
         ],
         "affected": [
@@ -3276,7 +3634,7 @@
             "num": "2",
             "title": "An attacker can reach that system",
             "hint": "command",
-            "body": "The vCenter bypass needs network access to vCenter (Broadcom doesn't say which port; the public exploit talks to its directory service on LDAP port 389, or 636 with TLS); the ESX bugs need network access to the host's I/O filter service (the IOFilterVP firewall rule, port 9080 on ESX 8). No login, no user action and no VM access are needed. On ESX 8, the command lists which addresses may reach that service; Broadcom's KB uses it to check the restriction. 1,2,3,7 esxcli network firewall ruleset allowedip list -r iofiltervp",
+            "body": "The login bypass requires network access to the VMware Directory Service on vCenter. The ESX bugs require access to the host's I/O filter service (the IOFilterVP firewall rule, port 9080 on ESX 8). No login, user action or access to a virtual machine is needed. On ESX 8, the command lists which addresses may reach that service. 1,2,3,4 esxcli network firewall ruleset allowedip list -r iofiltervp",
             "code": [
               "esxcli network firewall ruleset allowedip list -r iofiltervp"
             ]
@@ -3285,30 +3643,51 @@
         "actions": [
           {
             "num": "1",
-            "title": "Patch vCenter and ESX",
+            "title": "Did the earlier vCenter update cover you?",
             "hint": null,
-            "body": "vCenter: 9.1.2, 9.0.2.0300 or 8.0 U3m. ESX: 9.1.2 (ESXi-9.1.2.0-25946735), 9.0.2.0200 (ESXi-9.0.2.0200-25953133) or 8.0 U3m (ESXi80U3m-25926933), including vSAN Witness Appliances. VMware Cloud Foundation 5.x applies vCenter and ESX 8.0 U3m through Broadcom's asynchronous patching guide (KB 88287). Updating ESX 9.1 or 8.0 restarts each host, and the vCenter updates can't use Quick Patch. Broadcom's Q&A says no ESX update here can be live-patched, but the ESX 9.0.2.0200 release notes call it live-patchable with no reboot. On ESX 9.0, two moderate bugs (CVE-2026-123914 and CVE-2026-123915) are still waiting for a patch. Broadcom's advisory gives no order; we'd patch vCenter first: its bypass has public exploit code, and Broadcom lists no workaround for it; its Q&A leaves firewall limits to you. Then ESX, starting with hosts that untrusted networks or many machines can reach. After patching, we'd also check the Administrators group in vCenter's single sign-on domain for accounts you don't recognise, since the public exploit can add one there. 1,2,5,7 Latest safe versions checked 3 Dec VMware vCenter → 9.1 9.1.2 9.0 9.0.2.0300 8.0 8.0 U3m VMware Cloud Foundation 5.x: patch vCenter to 8.0 U3m, or move to VCF 5.2.5, which includes it.",
+            "body": "If you installed vCenter 8.0 U3m for CVE-2026-123890, it also fixed CVE-2026-123903. On vCenter 9.1, check for 9.1.2 or later. On 9.0, you need 9.0.2.0300 or later. The earlier 9.0.2.0200 vCenter update leaves this second bug open. Check ESX separately. 1,2,9",
             "code": []
           },
           {
             "num": "2",
+            "title": "Preserve evidence before patching",
+            "hint": null,
+            "body": "CISA flags CVE-2026-123903 for forensic triage under its directive for US federal civilian agencies. Where possible, collect evidence that an update could erase, then patch promptly. If you've already patched, we'd still check for a break-in. 4,8,10",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Install the vCenter and ESX updates",
+            "hint": null,
+            "body": "We'd patch vCenter first, then ESX, starting with hosts reachable from untrusted networks. The ESX fixes for the two critical I/O filter bugs are in 9.1.2 (ESXi-9.1.2.0-25946735), 9.0.2.0200 (ESXi-9.0.2.0200-25953133) and 8.0 U3m (ESXi80U3m-25926933), including vSAN Witness Appliances. VMware Cloud Foundation 5.x applies vCenter and ESX 8.0 U3m through Broadcom's asynchronous patching guide (KB 88287). Updating ESX 9.1 or 8.0 restarts each host, and the vCenter updates can't use Quick Patch. Broadcom's Q&A says no ESX update here can be live-patched, but the ESX 9.0.2.0200 release notes call it live-patchable with no reboot. On ESX 9.0, two moderate bugs (CVE-2026-123914 and CVE-2026-123915) are still waiting for a patch. 1,2,5 Latest safe versions checked 16 Dec VMware vCenter → 9.1 9.1.2 9.0 9.0.2.0300 8.0 8.0 U3m VMware Cloud Foundation 5.x: patch vCenter to 8.0 U3m, or move to VCF 5.2.5, which includes it.",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Check for added administrators and stolen keys",
+            "hint": null,
+            "body": "HivePro reports that an attacker added an administrator and stole the key used to sign vCenter login tokens. It saw no forged tokens. Patching leaves added accounts in place. HivePro recommends checking single sign-on groups such as Administrators for unauthorised accounts. If vCenter was exposed before patching, it recommends replacing the token-signing certificate and private key. It also recommends resetting vCenter and ESXi credentials. 7",
+            "code": []
+          },
+          {
+            "num": "5",
             "title": "Can't patch ESX 8 yet? Limit port 9080",
             "hint": null,
             "body": "Broadcom's KB 463535 says to let only vCenter's address reach the IOFilterVP service on ESX 8: esxcli network firewall ruleset set -r iofiltervp --allowed-all false , then esxcli network firewall ruleset allowedip add -r iofiltervp -i <vCenter-IP> . Its Q&A warns that limiting this service covers only part of the advisory and may affect the cluster and workload availability, so patch anyway. 3,2",
             "code": []
           },
           {
-            "num": "3",
+            "num": "6",
             "title": "Also update Workstation, Fusion, Tools and Avi",
             "hint": null,
             "body": "Workstation and Fusion 26H1u1 fix the VM escape (CVE-2026-123912). VMware Tools 13.1.10 or 12.5.6 fixes a denial of service in the VGAuth service; updating ESX doesn't update Tools inside VMs. Avi Load Balancer 32.1.4 fixes all eight Avi bugs, each of which needs an Avi login, most of them admin rights. 1,2",
             "code": []
           },
           {
-            "num": "4",
+            "num": "7",
             "title": "Why it's Patch now",
             "hint": null,
-            "body": "Exploit code for the vCenter bypass has been public on GitHub since 24 Nov 2026. It needs only network access to vCenter and no password; the account it names by default, administrator@vsphere.local , is one Broadcom advises keeping. Broadcom says the bug is in vCenter itself, whether or not you use Enhanced Linked Mode, and lists no workaround. Broadcom's advisory and Q&A still mention no exploitation, and none of the 23 bugs is on CISA's exploited list (catalog of 24 Nov 2026). We found no public exploit for the ESX bugs, and no independent confirmation yet that the vCenter one works. 7,8,2,1,4",
+            "body": "Of the 23 bugs in this advisory, only CVE-2026-123903 appeared in CISA's 15 Dec 2026 KEV catalog. HivePro reports that an attacker adapted publicly available code to break into a vCenter server. Anyone who can reach the affected vCenter service can bypass login, even if you don't use Enhanced Linked Mode. Broadcom lists no workaround for this bug. 1,2,4,7",
             "code": []
           }
         ],
@@ -3320,7 +3699,7 @@
           },
           {
             "url": "https://github.com/vmware/vcf-security-and-compliance-guidelines/blob/main/security-advisories/vmsa-2026-0011/README.md",
-            "title": "Broadcom: VMSA-2026-0011 Q&A, scope, 8.0 U3m already fixes vCenter, ESX needs this update, no exploitation stated",
+            "title": "Broadcom's VMSA-2026-0011 Q&A on the two vCenter fixes and separate ESX update",
             "date": "24 Nov"
           },
           {
@@ -3329,9 +3708,9 @@
             "date": null
           },
           {
-            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-            "title": "CISA KEV catalog: none of the 23 listed (catalog 2026.11.24)",
-            "date": null
+            "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "title": "CISA Known Exploited Vulnerabilities catalog, listing dates and forensic triage",
+            "date": "2026-12-15"
           },
           {
             "url": "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-0/release-notes/patch-releases-9-0-0-x/vsphere/esx/esx-9-0-2-0200-release-notes.html",
@@ -3344,17 +3723,31 @@
             "date": "19 Nov"
           },
           {
-            "url": "https://github.com/dinosn/CVE-2026-123903",
-            "title": "dinosn on GitHub: CVE-2026-123903 exploit code, failed SASL bind, claims administrator@vsphere.local, adds an admin account",
-            "date": "24 Nov"
+            "url": "https://www.hivepro.com/threat-advisory/ai-driven-actor-hijacks-vcenter-sso-via-cve-2026-123903",
+            "title": "HivePro on the vCenter break-in, rogue administrator and stolen signing key",
+            "date": "2026-12-10"
           },
           {
-            "url": "https://knowledge.broadcom.com/external/article/446352",
-            "title": "Broadcom KB 446352: keep the administrator@vsphere.local account",
-            "date": null
+            "url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk",
+            "title": "CISA guidance on preserving evidence, patching and checking for compromise",
+            "date": "2026-12-10"
+          },
+          {
+            "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39495",
+            "title": "Broadcom's earlier vCenter fixes for CVE-2026-123890",
+            "date": "2026-11-19"
+          },
+          {
+            "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+            "title": "CISA directive on deadlines and forensic triage for US federal civilian agencies",
+            "date": "2026-06-10"
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-16",
+            "text": "CISA added the vCenter login bypass (CVE-2026-123903) to KEV on 15 Dec. We previously reported no known attacks. HivePro describes a break-in that left an extra administrator account. Check for compromise even if you've patched."
+          },
           {
             "date": "2026-11-25",
             "text": "Exploit code for the vCenter login bypass (CVE-2026-123903) was posted on GitHub on 24 Nov 2026. Raised to Patch now, scare 2.9 to 3.3; patch vCenter first. Still no attacks reported and none of the 23 on CISA's exploited list."
@@ -7466,6 +7859,287 @@
       }
     },
     {
+      "slug": "pickbucket",
+      "name": "PickBucket",
+      "meta": "Object storage · 5 CVEs",
+      "line": "Signed upload links can expose other users' files.",
+      "verdict": "Patch now if…",
+      "scareLevel": 2.7,
+      "meterLabel": "Check today",
+      "disclosed": "2026-09-10",
+      "url": "https://tldrcve.com/pickbucket/",
+      "detail": {
+        "slug": "pickbucket",
+        "kicker": "Object storage · 5 CVEs",
+        "name": "PickBucket",
+        "verdict": "Patch now if…",
+        "verdictHint": "Signed upload links can expose other users' files.",
+        "summary": "",
+        "meterLabel": "Check today",
+        "meterHint": "Find out if you're affected. If you are, patch.",
+        "checklist": [
+          {
+            "yes": false,
+            "text": "Needs a valid signed upload link first 1,4,8"
+          },
+          {
+            "yes": true,
+            "text": "✓ Public exploit code is out 6,13,14"
+          },
+          {
+            "yes": false,
+            "text": "No attacks seen yet 1,3,4,19"
+          },
+          {
+            "yes": false,
+            "text": "Not on CISA's exploited list 19"
+          }
+        ],
+        "affected": [
+          {
+            "num": "1",
+            "title": "Your app hands out signed upload links",
+            "hint": null,
+            "body": "Look for temporary links that let users upload directly to storage, including presigned PUT URLs and Swift TempURLs. A storage account isn't required. Even if your app offers no downloads, vulnerable versions of S3Proxy and Ceph RGW can let the uploader make the copy public. 1,8,11,16,23,34",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Your storage server or provider is affected",
+            "hint": null,
+            "body": "Check your product and version below. Act Security found the flaw at CoreWeave, Lambda and Gcore. Its report doesn't say whether those providers have fixed it. 1",
+            "code": []
+          }
+        ],
+        "actions": [
+          {
+            "num": "1",
+            "title": "Update the storage server or gateway",
+            "hint": null,
+            "body": "Update to a fixed release for your product below. If a provider runs the service, we'd ask whether it has patched the upload links you use. 1",
+            "code": []
+          },
+          {
+            "num": "2",
+            "title": "Limit the key to each user's own folder",
+            "hint": null,
+            "body": "Remove read access the upload doesn't need. In Act Security's MinIO test, limiting the signing key to one customer's folder stopped the uploader from copying another customer's file. 1,3,10",
+            "code": []
+          },
+          {
+            "num": "3",
+            "title": "Check which private files were within reach",
+            "hint": null,
+            "body": "A customer could read another customer's file if they knew its location, the signing account could read it and they could retrieve the copy. We'd check what the account could read and review storage logs for unexpected copies between customers. 1,3,8,11,16",
+            "code": []
+          },
+          {
+            "num": "4",
+            "title": "Check for other signs of exposure",
+            "hint": null,
+            "body": "We'd check for unexpected changes to files and their metadata. Red Hat warns that attackers can overwrite data the signing account can access. On lakeFS, uploaders can change file metadata. Even without a download, Incus can reveal a file's ETag and Swift can expose its metadata. 4,8,10,27",
+            "code": []
+          },
+          {
+            "num": "5",
+            "title": "Use OpenStack's temporary workaround for Swift TempURL",
+            "hint": null,
+            "body": "If you can't update yet, OpenStack says to add x-copy-from to incoming_remove_headers in the [filter:tempurl] section of the proxy server configuration. Swift then removes the header and stores no data for that upload. 11",
+            "code": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://act.security/resources/pickbucket-s3-vulnerability",
+            "title": "Act Security's PickBucket research, affected products, Amazon S3 test and signing permissions",
+            "date": "14 Dec 2026"
+          },
+          {
+            "url": "https://github.com/minio/minio",
+            "title": "MinIO's archived open-source repository",
+            "date": null
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-97731",
+            "title": "CVE-2026-97731 for open-source MinIO and SILO",
+            "date": null
+          },
+          {
+            "url": "https://access.redhat.com/security/cve/CVE-2026-94368",
+            "title": "Red Hat's status and mitigation assessment for CVE-2026-94368",
+            "date": null
+          },
+          {
+            "url": "https://github.com/noobaa/noobaa-core/pull/10079",
+            "title": "NooBaa's proposed fix and review status",
+            "date": null
+          },
+          {
+            "url": "https://github.com/supabase/storage/security/advisories/GHSA-3m3f-pjv4-x2fp",
+            "title": "Supabase Storage's advisory, test and fix in 1.89.10",
+            "date": null
+          },
+          {
+            "url": "https://github.com/chainguard-forks/minio/security/advisories/GHSA-48rv-pgqh-mhjg",
+            "title": "Chainguard's fixed MinIO image for CVE-2026-122267",
+            "date": null
+          },
+          {
+            "url": "https://github.com/lxc/incus/security/advisories/GHSA-mmj7-8rgf-mx2h",
+            "title": "Incus on its built-in S3 server and the access needed to read a copy",
+            "date": null
+          },
+          {
+            "url": "https://linuxcontainers.org/incus/news/#incus-702-lts-has-been-released",
+            "title": "Incus 7.0.2 LTS security fixes",
+            "date": null
+          },
+          {
+            "url": "https://github.com/treeverse/lakeFS/security/advisories/GHSA-96f7-c79c-crg8",
+            "title": "lakeFS on the S3 gateway, metadata changes and fixes for both editions",
+            "date": null
+          },
+          {
+            "url": "https://security.openstack.org/ossa/OSSA-2026-041.html",
+            "title": "OpenStack's Swift TempURL advisory and fixes by branch",
+            "date": null
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-97149",
+            "title": "CVE-2026-97149 and the affected Swift releases",
+            "date": null
+          },
+          {
+            "url": "https://github.com/rclone/rclone/security/advisories/GHSA-w3h7-jxxq-vfrp",
+            "title": "rclone's test and affected versions of serve s3",
+            "date": null
+          },
+          {
+            "url": "https://github.com/rustfs/rustfs/security/advisories/GHSA-xm99-m3gq-83g8",
+            "title": "RustFS on testing the fix in 1.0.0",
+            "date": null
+          },
+          {
+            "url": "https://github.com/s3s-project/s3s/security/advisories/GHSA-94jf-pgr5-43m6",
+            "title": "The s3s maintainers on the fix in 0.16.1",
+            "date": null
+          },
+          {
+            "url": "https://github.com/gaul/s3proxy/security/advisories/GHSA-966x-qw22-5rv3",
+            "title": "S3Proxy's advisory for versions through 4.1.0",
+            "date": null
+          },
+          {
+            "url": "https://github.com/gaul/s3proxy/releases/tag/s3proxy-4.1.1",
+            "title": "S3Proxy 4.1.1 release notes",
+            "date": "10 Sep 2026"
+          },
+          {
+            "url": "https://silo.pgsty.com/about/security-advisories/",
+            "title": "SILO's security advisories and fixed server releases",
+            "date": null
+          },
+          {
+            "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "title": "CISA's Known Exploited Vulnerabilities catalog",
+            "date": "15 Dec 2026"
+          },
+          {
+            "url": "https://linuxcontainers.org/incus/news/#incus-75-has-been-released",
+            "title": "Incus on the 7.5.1 release and the missing 7.5.0 downloads",
+            "date": null
+          },
+          {
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-115374",
+            "title": "The CVE record for the Incus built-in S3 server starts at 7.0.0",
+            "date": null
+          },
+          {
+            "url": "https://discuss.linuxcontainers.org/t/incus-7-0-lts-has-been-released/26641",
+            "title": "Incus 7.0 replaced MinIO with a built-in S3 server",
+            "date": null
+          },
+          {
+            "url": "https://github.com/ceph/ceph/pull/73114",
+            "title": "Ceph's fix for Swift temporary upload links",
+            "date": null
+          },
+          {
+            "url": "https://tracker.ceph.com/issues/82129",
+            "title": "Ceph's tracker for the Squid, Tentacle and Umbrella backports",
+            "date": null
+          },
+          {
+            "url": "https://github.com/ceph/ceph/security/advisories/GHSA-rmjq-ffrm-j6vj",
+            "title": "Ceph's separate S3 advisory for CVE-2026-54330",
+            "date": null
+          },
+          {
+            "url": "https://security.openstack.org/ossa/OSSA-2026-030.html",
+            "title": "OpenStack's separate Swift S3 API advisory for CVE-2026-71191 and CVE-2026-71192",
+            "date": null
+          },
+          {
+            "url": "https://docs.openstack.org/releasenotes/swift/2026.2.html",
+            "title": "Swift 2.38 release notes on both the S3 API and TempURL fixes",
+            "date": null
+          },
+          {
+            "url": "https://github.com/appwrite/appwrite/releases/tag/2.6.2",
+            "title": "Appwrite's S3 gateway fix in 2.6.2",
+            "date": null
+          },
+          {
+            "url": "https://github.com/soulteary/otterio/releases/tag/RELEASE.2026-10-04T09-24-10Z",
+            "title": "OtterIO's October fix for signed uploads",
+            "date": null
+          },
+          {
+            "url": "https://github.com/pydio/cells/releases/tag/v5.0.3",
+            "title": "Pydio Cells 5.0.3 release",
+            "date": null
+          },
+          {
+            "url": "https://github.com/pydio/cells/commit/f394d3d3e2bbdcd6d1b6be70a9a0b5223ba04dea",
+            "title": "Pydio's S3 signature change in 5.0.3",
+            "date": null
+          },
+          {
+            "url": "https://github.com/storj/edge/blob/v1.118.0/go.mod",
+            "title": "Storj Edge 1.118.0 includes MinIO revision 103c23b",
+            "date": null
+          },
+          {
+            "url": "https://github.com/storj/minio/commit/103c23ba7578fe9d8385b2946b0793c860a6c9dd",
+            "title": "Storj's MinIO fix for signed copies",
+            "date": null
+          },
+          {
+            "url": "https://docs.ceph.com/en/latest/security/CVE-2026-54330/",
+            "title": "Ceph on the risk of public copies and the S3 fixes for Squid and Tentacle",
+            "date": null
+          },
+          {
+            "url": "https://github.com/juicedata/juicefs/pull/7562",
+            "title": "JuiceFS merged the MinIO fix",
+            "date": "21 Sep 2026"
+          },
+          {
+            "url": "https://docs.ceph.com/en/latest/releases/tentacle/#v20-2-5-tentacle",
+            "title": "Ceph recommends Tentacle 20.2.5 for all users on that line",
+            "date": null
+          }
+        ],
+        "changes": [
+          {
+            "date": "2026-12-16",
+            "text": "Published."
+          }
+        ],
+        "url": "https://tldrcve.com/pickbucket/"
+      }
+    },
+    {
       "slug": "teamviewer-rce",
       "name": "TeamViewer RCE",
       "meta": "TeamViewer · CVE-2026-125690",
@@ -7793,9 +8467,9 @@
     },
     {
       "slug": "iis2bleed",
-      "name": "iis2bleed",
+      "name": "IIS2Bleed",
       "meta": "Windows HTTP.sys (IIS) · CVE-2026-145705",
-      "line": "No login, IIS over HTTP/2. Exploit shown, not public.",
+      "line": "IIS can leak passwords and keys over HTTP/2 or HTTP/3.",
       "verdict": "Patch now if…",
       "scareLevel": 2.6,
       "meterLabel": "Check today",
@@ -7804,9 +8478,9 @@
       "detail": {
         "slug": "iis2bleed",
         "kicker": "Windows HTTP.sys (IIS) · CVE-2026-145705",
-        "name": "iis2bleed",
+        "name": "IIS2Bleed",
         "verdict": "Patch now if…",
-        "verdictHint": "No login, IIS over HTTP/2. Exploit shown, not public.",
+        "verdictHint": "IIS can leak passwords and keys over HTTP/2 or HTTP/3.",
         "summary": "",
         "meterLabel": "Check today",
         "meterHint": "Find out if you're affected. If you are, patch.",
@@ -7814,10 +8488,6 @@
           {
             "yes": true,
             "text": "✓ Works without logging in 1,3"
-          },
-          {
-            "yes": false,
-            "text": "No attacks seen yet 1"
           },
           {
             "yes": false,
@@ -7836,7 +8506,7 @@
             "num": "2",
             "title": "It serves HTTP/2 or HTTP/3",
             "hint": "command",
-            "body": "IIS, or another app on http.sys, answers over HTTP/2 or HTTP/3; HTTP/1.1 isn't affected. The researchers say HTTP/2 is the default for HTTPS sites on IIS 10, and HTTP/3 is off on Server 2022 unless it was turned on. Their check below prints 2 when HTTP/2 is on. It doesn't test HTTP/3: they say to assume HTTP/3 is on as well on recent Windows versions. Behind a CDN it tests the CDN, not your server. 3 curl -so /dev/null -w '%{http_version}\\n' --http2 https://your-site/",
+            "body": "IIS 10 uses HTTP/2 by default for HTTPS. HTTP/1.1 is unaffected. The researchers' check below prints 2 for HTTP/2. Behind a content delivery network it tests that network. It doesn't test HTTP/3. Windows Server 2022 leaves HTTP/3 off by default, but the researchers advise assuming it's on for recent Windows versions. A missing Alt-Svc header doesn't rule it out. 3 curl -so /dev/null -w '%{http_version}\\n' --http2 https://your-site/",
             "code": [
               "curl -so /dev/null -w '%{http_version}\\n' --http2 https://your-site/"
             ]
@@ -7847,42 +8517,70 @@
             "num": "1",
             "title": "Install the December update",
             "hint": null,
-            "body": "Install the 8 Dec 2026 Windows security update for your version; Microsoft's advisory lists the update for each one. We'd plan a restart. 1,3",
+            "body": "Install the 8 Dec 2026 Windows security update for your version. Microsoft's advisory lists each update. We'd plan a restart. 1,3",
             "code": []
           },
           {
             "num": "2",
+            "title": "Check whether you also need the .NET Framework update",
+            "hint": null,
+            "body": "The Windows update fixes this leak. If you also run classic ASP.NET, check that you installed the separate NemesIIS update for .NET Framework. 1,5,8",
+            "code": []
+          },
+          {
+            "num": "3",
             "title": "If you can't patch yet, check HTTP/2 and HTTP/3",
             "hint": null,
             "body": "The researchers say turning off HTTP/2 and HTTP/3 is the only workaround that stops the leak and the crash. Set EnableHttp2Tls , EnableHttp2Cleartext and EnableHttp3 to 0 under HKLM\\SYSTEM\\CurrentControlSet\\Services\\HTTP\\Parameters and reboot; note the current values first. It applies to every site and service on the machine. Their other steps (blocking ~ in URLs, stripping 8.3 short file names) only block the short-name route to web.config and page source; the leak of other cached files and the crash remain. Siemens also suggests temporarily disabling both protocols if you can't patch immediately. Check compatibility first and restart affected systems afterwards. 3,5",
             "code": []
           },
           {
-            "num": "3",
-            "title": "Change secrets if you were exposed",
+            "num": "4",
+            "title": "Check whether your site could have leaked keys",
             "hint": null,
-            "body": "Reading web.config needs it to have an 8.3 short name and ASP.NET not to handle every request ( runAllManagedModulesForAllRequests not set to true). If such a server answered over HTTP/2 or HTTP/3 before you patched, the researchers say to change the secrets in the file, such as connection-string passwords, after closing the leak. If web.config has an explicit <machineKey> , which the code execution route needs, rotate it too. 3",
+            "body": "A site can leak web.config if the file has an 8.3 short name and ASP.NET doesn't handle every request ( runAllManagedModulesForAllRequests isn't true). The researchers say that running code this way also requires an explicit <machineKey> in the file. Other cached files can leak even if these conditions don't hold. 3",
             "code": []
           },
           {
-            "num": "4",
+            "num": "5",
+            "title": "Change secrets if you were exposed",
+            "hint": null,
+            "body": "Close the leak first. Then change any passwords, keys and other secrets the file may have exposed. If the site has an explicit ASP.NET machine key, replace it. In a web farm, use the same new key on every server. Old sign-in tickets and ViewState will stop working, so users may need to sign in again. 3",
+            "code": []
+          },
+          {
+            "num": "6",
             "title": "Look for it in the logs",
             "hint": null,
             "body": "The researchers say to look in IIS logs for 404s on short names such as WEB~1.CON followed by 206 replies to the same client. The 404s alone can come from ordinary short-name scanners; the 206s that follow are what point to this attack. 3",
             "code": []
           },
           {
-            "num": "5",
+            "num": "7",
             "title": "Check Siemens installations",
             "hint": null,
-            "body": "Siemens recommends Windows and .NET updates for Desigo CC family V8, V9 and V10, SiPass and Siveillance Video, which are also affected by NemesIIS . For SIPORT it lists only the Windows update. If configuration data may have leaked before patching, check for compromise and rotate potentially exposed secrets, including ASP.NET machine keys. 5",
+            "body": "Siemens recommends both Windows and .NET security updates for all versions of SENTRON Powermanager V8, V9 and V10. The same advice applies to the Desigo CC family V8, V9 and V10, SiPass and Siveillance Video. The .NET Framework update fixes NemesIIS . For SIPORT, Siemens lists only the Windows update. If configuration data may have leaked before patching, check for compromise and rotate potentially exposed secrets, including ASP.NET machine keys. 5",
             "code": []
           },
           {
-            "num": "6",
-            "title": "What would make it Patch now",
+            "num": "8",
+            "title": "What did Previdian see?",
             "hint": null,
-            "body": "Attacks seen, a CISA KEV listing, or the exploit's release: the researchers say they'll publish it later, with no date, to give admins time to update. We'll check again by 15 Dec 2026. 3,4",
+            "body": "Previdian's chart shows 61 probes on 10 Dec and 13 on 11 Dec 2026 across six honeypots, with none from 12 to 15 Dec. Its blog covers the 61 on 10 Dec. An earlier assessment on the dashboard lists just one attempt. We used the daily chart for the total of 74. These could be scans. The sensors can't establish whether a target was vulnerable or an attack succeeded. 6,9",
+            "code": []
+          },
+          {
+            "num": "9",
+            "title": "Why the verdict depends on your setup",
+            "hint": null,
+            "body": "Check whether IIS or another app serves HTTP/2 or HTTP/3 through HTTP.sys. Microsoft rates the leak 7.5 out of 10 and calls exploitation less likely. The researchers say they'll release their exploit later. Previdian lists scanners and unverified claims of exploit code. We'd raise the verdict if someone confirms exploitation of IIS2Bleed or publishes a working exploit. 1,3,9",
+            "code": []
+          },
+          {
+            "num": "10",
+            "title": "Who found the bug?",
+            "hint": null,
+            "body": "Microsoft credits six researchers. Pietro Foroni of HWG Sababa found the flaw and reported it to Microsoft on 21 Nov 2026. He worked with Daniele Farronato and Alessio Dalla Piazza on the demonstration. 1,3",
             "code": []
           }
         ],
@@ -7909,11 +8607,35 @@
           },
           {
             "url": "https://cert-portal.siemens.com/productcert/html/ssa-774070.html",
-            "title": "Siemens ProductCERT SSA-774070, product list and Windows and .NET update advice",
-            "date": null
+            "title": "Siemens ProductCERT SSA-774070 V1.2, affected products and recommended updates",
+            "date": "2026-12-14"
+          },
+          {
+            "url": "https://previdian.com/CVE-2026-145705",
+            "title": "Previdian sensor chart for 10 and 11 Dec and assessment for CVE-2026-145705, checked 16 Dec 2026",
+            "date": "2026-12-16"
+          },
+          {
+            "url": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
+            "title": "Etherscan on exploitation of some of its servers and the two flaws under review",
+            "date": "2026-12-14"
+          },
+          {
+            "url": "https://www.threatdown.com/blog/from-nemesiis-exploit-to-weaxor-ransomware-in-57-seconds/",
+            "title": "ThreatDown on the 8 Dec .NET Framework update for NemesIIS",
+            "date": "2026-12-14"
+          },
+          {
+            "url": "https://blog.previdian.com/iis2bleed-cve-2026-145705-what-we-know-so-far/",
+            "title": "Previdian on the 10 Dec probes, public scanners and limits of the evidence, updated 11 Dec",
+            "date": "2026-12-11"
           }
         ],
         "changes": [
+          {
+            "date": "2026-12-16",
+            "text": "We previously said there were no attacks. Previdian recorded probes on 10 and 11 Dec. Etherscan confirmed a break-in but didn't say whether attackers used IIS2Bleed or NemesIIS. Successful exploitation of IIS2Bleed remains unconfirmed. Siemens added SENTRON Powermanager V8, V9 and V10 to its list of affected products."
+          },
           {
             "date": "2026-12-12",
             "text": "Added Siemens product guidance, including the different update requirements for SIPORT and other affected installations."
@@ -14301,6 +15023,14 @@
       "url": "https://tldrcve.com/versions/mailbird-next/"
     },
     {
+      "slug": "mitel",
+      "name": "MiCollab and MiVB SVI",
+      "meta": "1 bug · checked 16 Dec",
+      "nofix": true,
+      "chips": [],
+      "url": "https://tldrcve.com/versions/mitel/"
+    },
+    {
       "slug": "microsoft-365-apps",
       "name": "Microsoft 365 Apps",
       "meta": "1 bug · checked 3 Dec",
@@ -14516,6 +15246,19 @@
         }
       ],
       "url": "https://tldrcve.com/versions/nodejs/"
+    },
+    {
+      "slug": "onlyoffice",
+      "name": "ONLYOFFICE Workspace",
+      "meta": "1 bug · checked 16 Dec",
+      "nofix": false,
+      "chips": [
+        {
+          "line": "Community Server 12",
+          "version": "12.9.1"
+        }
+      ],
+      "url": "https://tldrcve.com/versions/onlyoffice/"
     },
     {
       "slug": "openssh",
@@ -15110,7 +15853,7 @@
     {
       "slug": "esx",
       "name": "VMware ESX",
-      "meta": "1 bug · checked 3 Dec",
+      "meta": "1 bug · checked 16 Dec",
       "nofix": true,
       "chips": [
         {
@@ -15131,7 +15874,7 @@
     {
       "slug": "vcenter",
       "name": "VMware vCenter",
-      "meta": "2 bugs · checked 3 Dec",
+      "meta": "2 bugs · checked 16 Dec",
       "nofix": true,
       "chips": [
         {
