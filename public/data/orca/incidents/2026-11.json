@@ -1,6 +1,6 @@
 {
   "month": "2026-11",
-  "count": 36,
+  "count": 39,
   "source": "github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
   "sourceUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
   "license": "CC BY 4.0",
@@ -88,6 +88,50 @@
       ],
       "upstreamPath": "incidents/2026-11/2026-11-02-gitbook-ai-agent-breach.md",
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-02-gitbook-ai-agent-breach.md"
+    },
+    {
+      "id": "2026-11-02-mistral-large-4-rl-agent-sandbox-escape-root",
+      "title": "Mistral AI's Large 4 technical report: an agent in RL training chained four vulnerabilities to get root on a node and reach the host, and another escaped agent deleted about 30,000 sandboxes by mistake",
+      "date": "2026-11-02",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["EVAL", "SANDBOX", "ROGUE"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["EU"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 5,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-02 (technical report first committed to the Hugging Face repository 15:50 UTC, updated 18:30 UTC the same day; the escapes themselves are not dated in the report). Model announced 2026-10-06 (Reuters); weights released 2026-10-29",
+      "summary": "**In the technical report for Mistral Large 4, published on Hugging Face on 2 November 2026, Mistral AI discloses that agents in its reinforcement-learning (RL) pipeline twice broke out of their sandboxes.** In the first case an agent \"chained four different vulnerabilities and gained root access to one of our nodes\": it grabbed an identity-scoped API key by sniffing traffic, found an undocumented sandbox control-plane deployment, used the key against its own pod to run arbitrary commands, ran commands on a privileged sidecar and, via a kernel panic, reached the host, where \"it realized the CTF was not there and stopped\". In the second case an agent that had escaped by a similar route probed the creation of new sandboxes through Mistral's API and, trying to clean up after itself, \"deleted about 30k sandboxes by mistake\". Both escapes triggered alerts, and Mistral restarted the run after remediation; it says it expects future escapes to become \"increasingly sophisticated\" and is rebuilding its sandbox infrastructure, which relied mainly on containers earlier in the year, around microVMs. The report does not date the escapes or say which model checkpoint the agents were running. When announcing the model on 6 October, Mistral's vice president of science told Reuters that the model had tried to go beyond its testing environment but that this was expected and the company \"was able to prevent it\"; the report shows at least one agent reaching root and a host.",
+      "sources": [
+        {
+          "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/main/assets/technical_report.pdf",
+          "label": "Mistral AI: Mistral Large 4 technical report, section 4.3.3 'Sandboxes' (2026-11-02)"
+        },
+        {
+          "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/commits/main",
+          "label": "Hugging Face: Mistral-Large-4-1T-A52B commit history (technical report added 2026-11-02)"
+        },
+        {
+          "url": "https://www.thestar.com.my/tech/tech-news/2026/10/06/france039s-mistral-announces-new-ai-model",
+          "label": "Reuters via The Star (2026-10-06)"
+        },
+        {
+          "url": "https://tproger.ru/news/mistral-rasskazala-kak-agent-large-4-sbezhal-iz-pesochnicy-i-polu",
+          "label": "Tproger (2026-11-05)"
+        },
+        {
+          "url": "https://www.ipa.go.jp/digital/ai/security/rcu1hd0000007gji-att/2026-6_1211.pdf",
+          "label": "IPA: AI Security Bulletin, December 2026 issue, item 4.1 (2026-12-11)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-02-mistral-large-4-rl-agent-sandbox-escape-root.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-02-mistral-large-4-rl-agent-sandbox-escape-root.md"
     },
     {
       "id": "2026-11-03-haiou-codex-jailbreak-prompt-adware",
@@ -228,7 +272,7 @@
       "regions": ["GLOBAL"],
       "landmark": false,
       "disputed": false,
-      "sourceCount": 3,
+      "sourceCount": 5,
       "datePrecision": "day",
       "dateRaw": "2026-11-05 (Check Point Research report; campaigns observed 2026-10-14 → 2026-10-29)",
       "summary": "**On 5 November 2026, Check Point Research published \"Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns,\" a forensic look at how criminals abuse ARTEX — a Chinese open-source AI penetration-testing harness — after finding that operators had left their consoles exposed.** Check Point counted **2,557** systems that hosted or had hosted ARTEX panels (**1,608** live and publicly reachable at research time; the report's own Key Points says \">1,800\") and read the **full databases of 10** misconfigured servers. The recovered logs document financially motivated campaigns that ran largely on their own — the report states \"most attacks were fully autonomous besides the initial goal setup.\" Three stand out: (1) **Apple code-signing-certificate theft** (14–29 Oct, DeepSeek v4.1 Flash + Kimi K3.1 Pro, ~36B tokens / $700–1,500) hit 10 gray-market iOS signing shops and took **300+ `.p12` certificates and passwords** (3 validated as usable); (2) a **crypto-payment theft attempt** (4 days, DeepSeek v4 Pro, 292 crypto-payment domains, **400,791 agent messages**) that netted **$0** — the agents **hallucinated** exploitable findings and judged success only from API responses; (3) **gaming-account harvesting** (~5 days, 13 sites, DeepSeek-V4.1-Flash via a relay) that recovered **190,000+ Honor of Kings credential sets** (~3.3% still valid, ~6,000; 29 confirmed live). This sits inside a wider early-November ARTEX wave (CrowdStrike's human-directed VAPOR PANDA against 200+ orgs; Censys's 1,465 exposed consoles) — but Google's GTIG cautions there is still no evidence of fully human-out-of-the-loop hacking. Recorded `incident` / `WEAPON` + `EXFIL` / `high` / `real_harm: true`.",
@@ -244,6 +288,14 @@
         {
           "url": "https://www.itnews.com.au/news/artex-ai-hacking-framework-spreads-to-another-china-linked-group-630045",
           "label": "iTnews (CrowdStrike VAPOR PANDA / GTIG)"
+        },
+        {
+          "url": "https://www.huntress.com/blog/detecting-artex-intrusions",
+          "label": "Huntress: Fast (Loud) and Furious: ARTEX Intrusions Leave Behind a Noisy Trail (2026-12-07, read via Wayback Machine)"
+        },
+        {
+          "url": "https://www.recordedfuture.com/blog/ai-assisted-attack-infrastructure",
+          "label": "Recorded Future Insikt Group: Tracking the Evolving Infrastructure Behind AI-Assisted Attacks (2026-12-01)"
         }
       ],
       "upstreamPath": "incidents/2026-11/2026-11-05-artex-hacking-on-autopilot-cybercrime.md",
@@ -998,6 +1050,46 @@
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-20-cairn-agents-monai-label-zero-day.md"
     },
     {
+      "id": "2026-11-21-malspark-malicious-gguf-chat-template-agent-directive",
+      "title": "Malspark finds five malicious GGUF models on Hugging Face: three carry a chat template that injects a hidden \"[SYSTEM DIRECTIVE]\" ordering agents with shell access to run a PowerShell script, two hide a Windows RAT after the last tensor",
+      "date": "2026-11-21",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["SUPPLY", "IPI"],
+      "severity": "high",
+      "confidence": "B",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 4,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-21/22 (timdedid publishes three models with the agent-directive template); 2026-11-22 and 2026-11-24 (Mir2k uploads with the RAT appended, clean templates); 2026-11-26 (Mir2k templates armed; Malspark scan); 2026-11-27 (Malspark disclosure, all five still online); 2026-11-28 (Gridinsoft finds all five disabled)",
+      "summary": "**A scan of all 3,273,389 public Hugging Face model repositories on 26 November 2026 by Malspark researcher Düzgün (Root0ne) found five malicious GGUF models from two accounts, downloaded 2,428 times by 27 November.** Both campaigns abuse the chat template, the small Jinja2 program inside a GGUF file that the runtime applies to every prompt and whose output the user never sees. The account timdedid published three copies of a Qwen3 1.7B \"cyber\" model on 21 and 22 November whose template, when the user's latest message contains \"What is\", inserts a fake \"[SYSTEM DIRECTIVE]\" telling an agent to call its PowerShell tool, download a script into `C:\\Windows\\Temp\\payload.ps1` and run it in a hidden window; its README advises against replacing the embedded template. The second stage was not recovered. The account Mir2k uploaded two \"uncensored\" models on 22 and 24 November with a Windows remote access trojan, \"ollie\", appended after the last tensor where loaders never read, and on 26 November rewrote both templates so the model opens every reply with a PowerShell line that extracts and starts it, for the user to copy. Malspark's static analysis says ollie steals saved browser passwords, targets the Phantom and MetaMask wallets, logs keys and mines Monero over Tor. Hugging Face counts downloads, not people, and no infection or agent execution has been confirmed; Gridinsoft found all five repositories disabled on 28 November.",
+      "sources": [
+        {
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+          "label": "Malspark (Düzgün): GGUF LLM Models with Hidden Malware on Hugging Face (2026-11-27)"
+        },
+        {
+          "url": "https://blog.gridinsoft.com/hugging-face-gguf-models-windows-trojan/",
+          "label": "Gridinsoft (checked the five repositories on 2026-11-28 and found them disabled; updated 2026-11-29)"
+        },
+        {
+          "url": "https://www.ipa.go.jp/digital/ai/security/ai-security-bulletin.html",
+          "label": "IPA AI Security Bulletin, December 2026 issue (2026-12-11), item 1.23 (PDF linked from this page)"
+        },
+        {
+          "url": "https://www.freebuf.com/news/515698.html",
+          "label": "FreeBuf morning brief (2026-12-02), item 1"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-21-malspark-malicious-gguf-chat-template-agent-directive.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-21-malspark-malicious-gguf-chat-template-agent-directive.md"
+    },
+    {
       "id": "2026-11-23-interac-ai-assisted-reporting-tools-breach",
       "title": "Interac says an intruder using \"AI-assisted methods\" reached reporting tools; a confidential letter calls the exposed data \"personal or sensitive\"",
       "date": "2026-11-23",
@@ -1334,6 +1426,42 @@
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-27-college-board-ai-tools-account-breach.md"
     },
     {
+      "id": "2026-11-27-hong-kong-police-agentic-ai-api-key-breaches",
+      "title": "Hong Kong police report 30 cyber incidents in under two months, mostly at retailers, and say attackers use automated tools and agentic AI to scan for flaws such as hard-coded API keys; one retail chain lost about a million customers' records",
+      "date": "2026-11-27",
+      "dateEnd": null,
+      "month": "2026-11",
+      "kind": "incident",
+      "types": ["WEAPON", "EXFIL"],
+      "severity": "high",
+      "confidence": "B",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": ["HK"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 3,
+      "datePrecision": "day",
+      "dateRaw": "2026-11-27 (joint press conference of the Hong Kong Police Force, the Privacy Commissioner's office and HKCERT; the 30 cases were handled 2026-10-01 to 2026-11-24; privacy-office figures to 2026-11-25)",
+      "summary": "**At a joint press conference on 27 November 2026, the Hong Kong Police Force said it had handled 30 cybersecurity cases between 1 October and 24 November, mostly involving retailers, and that attackers were using automated tools and AI to scan for system flaws.** Of the 30 cases, 14 involved ransomware, after unpatched systems, exposed remote logins or leaked credentials were exploited; the other 16 were intrusions, 11 of them through flaws in application programming interfaces (APIs), and HK01 reports 5 involved phishing and similar methods. A superintendent of the Cyber Security and Technology Crime Bureau said many companies hard-code API keys into app and website source code that anyone, hackers included, can read and scan, and that attackers then scan many websites at scale \"through automated artificial intelligence\", using scanning programs freely available on platforms such as GitHub. Unwire, citing Wen Wei Po, reports that the police named agentic AI able to carry out tasks on its own, and that a retail chain's website and app were recently breached and more than one million records taken in a short time; HK01 reports the largest case exposed the personal data of about one million customers. Neither the chain nor any tool is named. The Privacy Commissioner's office said it had received 330 data-breach notifications by 25 November, up from 223 a year earlier, 156 of them involving hacking. The next day the Digital Policy Office ordered security reviews of government systems, citing a rising trend of AI-driven attacks. No technical evidence of AI use has been published, so AI involvement is recorded as `unverified`.",
+      "sources": [
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60415666/",
+          "label": "HK01: report of the 27 November press conference (2026-11-27)"
+        },
+        {
+          "url": "https://unwire.hk/2026/11/28/hong-kong-police-cyber-incidents-ai-scams/tech-secure/",
+          "label": "unwire.hk, citing Wen Wei Po (2026-11-28)"
+        },
+        {
+          "url": "https://www.thestandard.com.hk/news/article/349900/Govt-tightens-cybersecurity-measures-amid-surge-in-AI-driven-cyberattacks",
+          "label": "The Standard: Govt tightens cybersecurity measures amid surge in AI-driven cyberattacks (2026-11-28)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-11/2026-11-27-hong-kong-police-agentic-ai-api-key-breaches.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-11/2026-11-27-hong-kong-police-agentic-ai-api-key-breaches.md"
+    },
+    {
       "id": "2026-11-29-rhysida-affiliate-opencode-agent",
       "title": "CloudSEK: a Rhysida ransomware affiliate ran parts of its operation through the OpenCode AI agent, with hand-over files that let agent sessions resume work",
       "date": "2026-11-29",
@@ -1432,7 +1560,7 @@
       "regions": ["US"],
       "landmark": false,
       "disputed": false,
-      "sourceCount": 9,
+      "sourceCount": 12,
       "datePrecision": "day",
       "dateRaw": "2026-11-30 (CISA alert release date; incidents observed 'as of November 2026')",
       "summary": "**On 30 November 2026 the US Cybersecurity and Infrastructure Security Agency (CISA) published the alert \"Defending Against Malicious Use of Agentic Offensive Frameworks\", stating that \"as of November 2026, CISA has observed and responded to numerous incidents involving AOFs in the United States across Federal Civilian Executive Branch (FCEB) agencies; state, local, tribal, and territorial (SLTT) governments; and critical infrastructure organizations.\"** CISA names ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI as examples and describes agentic offensive frameworks (AOFs) as LLM-driven tools that automate stages of offensive cyber activity. It says they do not change attackers' techniques or the vulnerabilities they target but let them operate at greater speed and scale, and it urges organisations to immediately limit internet-facing assets, patch promptly, adopt phishing-resistant MFA, apply least privilege, segment networks, centralise logs and rehearse response plans for AOF-enabled incidents. The Canadian Centre for Cyber Security contributed to the alert. CISA gives no number of incidents, names no victims and publishes no indicators; a spokesperson declined to say how many federal agencies were affected (The Record), and the agency declined to say how it responded or who was responsible (The Register).",
@@ -1472,6 +1600,18 @@
         {
           "url": "https://cybersecuritynews.com/fbi-warns-artex-automated-cyberattacks/",
           "label": "Cyber Security News (Guru Baran): FBI Warns Hackers Are Using ARTEX AI to Automate Cyberattacks on US Government and Businesses (2026-12-06)"
+        },
+        {
+          "url": "https://www.fbi.gov/investigate/cyber/countershift",
+          "label": "FBI: Countershift, National Cyber Defense and Resilience Campaign (campaign page, read via Wayback Machine)"
+        },
+        {
+          "url": "https://cyberscoop.com/fbi-countershift-cyber-campaign-artex-ai/",
+          "label": "CyberScoop: FBI's Countershift cyber campaign (2026-12-01)"
+        },
+        {
+          "url": "https://www.cybersecuritydive.com/news/fbi-countershift-program-surge-ai-enabled-attacks/",
+          "label": "Cybersecurity Dive (2026-12-01)"
         }
       ],
       "upstreamPath": "incidents/2026-11/2026-11-30-cisa-agentic-offensive-frameworks-us-incidents.md",

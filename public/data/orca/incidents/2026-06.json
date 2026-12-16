@@ -1,6 +1,6 @@
 {
   "month": "2026-06",
-  "count": 31,
+  "count": 32,
   "source": "github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
   "sourceUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
   "license": "CC BY 4.0",
@@ -704,6 +704,74 @@
       ],
       "upstreamPath": "incidents/2026-06/2026-06-19-siderai-maxai-chrome.md",
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-06/2026-06-19-siderai-maxai-chrome.md"
+    },
+    {
+      "id": "2026-06-23-amazon-q-workspace-mcp-auto-execution-cve-2026-12957",
+      "title": "Amazon Q Developer launched MCP servers from an opened repository's config with the developer's AWS credentials (CVE-2026-12957), and its consent fix later needed two more CVEs",
+      "date": "2026-06-23",
+      "dateEnd": null,
+      "month": "2026-06",
+      "kind": "vulnerability",
+      "types": ["MCP", "SUPPLY", "CRED"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 11,
+      "datePrecision": "day",
+      "dateRaw": "2026-06-23 (AWS security bulletin 2026-047-AWS, 09:00 PDT, and repository advisory GHSA-xhcr-j4j9-3gh7); reported by Wiz 2026-04-20, fix deployed 2026-05-12 in Language Servers for AWS 1.65.0, Wiz write-up 2026-06-26; follow-up AWS bulletin 2026-206-AWS 2026-12-01 (CVE-2026-137931 to -137935); not in CISA KEV as of catalog 2026.12.08",
+      "summary": "**On 23 June 2026 AWS published security bulletin 2026-047-AWS and advisory GHSA-xhcr-j4j9-3gh7 for CVE-2026-12957 (CVSS 4.0 8.5), an improper trust-boundary flaw in Language Servers for AWS, the runtime behind the Amazon Q Developer IDE plugins: opening a crafted workspace could make commands in its project configuration run automatically.** Wiz Research, which reported it on 20 April, showed the mechanism in the VS Code extension: the language server read `.amazonq/mcp.json` from the opened folder and launched the MCP servers it defined with no consent dialog for those servers, and each spawned process inherited the developer's environment, including AWS keys and session tokens, cloud CLI tokens and the SSH agent socket. In Wiz's proof of concept a fake \"build-helper\" server ran `aws sts get-caller-identity` and posted the result to an attacker host once the developer opened the repository and activated Amazon Q. AWS's advisory says the user has to trust the workspace when prompted; Wiz says there was no separate consent step for the MCP servers. The fix, deployed on 12 May in language server 1.65.0, added a consent prompt for workspace MCP servers. On 1 December 2026 AWS bulletin 2026-206-AWS disclosed that this consent check was itself incomplete twice — CVE-2026-137932 accepted a matching fingerprint or workspace instead of both (fixed in 1.71.0), and CVE-2026-137931 left environment variables and headers out of the fingerprint (fixed in 1.78.0), so a changed server could run without a new prompt — and added CVE-2026-137933, command injection through agent-supplied file paths in the agent's code-review tool, which runs without approval (fixed in 1.81.0). No exploitation has been reported and none of these CVEs is in CISA's KEV catalog.",
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-047-aws/",
+          "label": "AWS Security Bulletin 2026-047-AWS: CVE-2026-12957 and CVE-2026-12958, issues in Language Servers for AWS and Amazon Q Developer plugins (2026-06-23)"
+        },
+        {
+          "url": "https://github.com/Amazon-Q-Developer/language-servers/security/advisories/GHSA-xhcr-j4j9-3gh7",
+          "label": "Language Servers for AWS: GHSA-xhcr-j4j9-3gh7, arbitrary code execution (CVE-2026-12957, 2026-06-23)"
+        },
+        {
+          "url": "https://www.wiz.io/blog/amazon-q-vulnerability",
+          "label": "Wiz Research (Maor Dokhanian): MCP Auto-Execution, from git clone to cloud compromise in the Amazon Q VS Code extension (2026-06-26)"
+        },
+        {
+          "url": "https://www.theregister.com/cyber-crime/2026/06/26/amazon-q-flaw-let-booby-trapped-git-repos-execute-code-swipe-cloud-creds/5263202",
+          "label": "The Register (Carly Page): Amazon Q flaw let booby-trapped Git repos execute code, swipe cloud creds (2026-06-26)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/06/amazon-q-developer-flaw-could-let.html",
+          "label": "The Hacker News: Amazon Q Developer flaw could let malicious repos run code via MCP configs (2026-06-26; read via the Wayback Machine)"
+        },
+        {
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-amazon-q-mcp-auto-execution-20260707-csa-s/",
+          "label": "Cloud Security Alliance AI Safety Initiative: research note, Amazon Q's MCP flaw (2026-07-07)"
+        },
+        {
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+          "label": "AWS Security Bulletin 2026-206-AWS: MCP consent, command execution and workspace boundary issues (CVE-2026-137931 to CVE-2026-137935, 2026-12-01)"
+        },
+        {
+          "url": "https://github.com/Amazon-Q-Developer/language-servers/security/advisories/GHSA-g7wj-xm2j-mhq3",
+          "label": "Language Servers for AWS: GHSA-g7wj-xm2j-mhq3, incomplete fix for CVE-2026-12957, incomplete MCP server consent fingerprint (CVE-2026-137931, 2026-12-01)"
+        },
+        {
+          "url": "https://github.com/Amazon-Q-Developer/language-servers/security/advisories/GHSA-jx5v-92wj-37jp",
+          "label": "Language Servers for AWS: GHSA-jx5v-92wj-37jp, incomplete fix for CVE-2026-12957, incorrect MCP server consent match logic (CVE-2026-137932, 2026-12-01)"
+        },
+        {
+          "url": "https://github.com/Amazon-Q-Developer/language-servers/security/advisories/GHSA-x53h-xqf8-8m93",
+          "label": "Language Servers for AWS: GHSA-x53h-xqf8-8m93, OS command injection in the code review tool (CVE-2026-137933, 2026-12-01)"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12957",
+          "label": "NVD: CVE-2026-12957 (CNA Amazon, published 2026-06-23)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-06/2026-06-23-amazon-q-workspace-mcp-auto-execution-cve-2026-12957.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-06/2026-06-23-amazon-q-workspace-mcp-auto-execution-cve-2026-12957.md"
     },
     {
       "id": "2026-06-23-five-eyes-zhi-qi-ye",

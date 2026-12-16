@@ -1,0 +1,165 @@
+{
+  "slug": "autoredteam",
+  "name": "AutoRedTeam",
+  "description": "Python red team platform: a deterministic exploit engine for Metasploitable2-class services and web apps, an LLM advisor and an autonomous agent in a Kali container",
+  "seenIn": "No public report of use in an attack. Covered from its source code",
+  "counts": {
+    "kqlHunts": 2,
+    "analytics": 1,
+    "sigma": 3,
+    "suricata": 4,
+    "yara": 2,
+    "indicators": 9
+  },
+  "techniques": [
+    {
+      "id": "T1059",
+      "score": 1,
+      "comment": "Sentinel analytics: AutoRedTeam exploit tooling or Samba payload on a host"
+    },
+    {
+      "id": "T1059.004",
+      "score": 3,
+      "comment": "KQL hunt: AutoRedTeam on a host you monitor, and its Samba payload on a target; Sigma: AutoRedTeam Exploit Tooling Run on an Operator Host; Sigma: AutoRedTeam Samba usermap_script Payload Run on a Target"
+    },
+    {
+      "id": "T1059.006",
+      "score": 1,
+      "comment": "YARA: AutoRedTeam_Markdown_Report"
+    },
+    {
+      "id": "T1190",
+      "score": 7,
+      "comment": "KQL hunt: AutoRedTeam on a host you monitor, and its Samba payload on a target; KQL hunt: AutoRedTeam's web exploit engine against your sites: fixed markers in web and proxy logs; Sentinel analytics: AutoRedTeam exploit tooling or Samba payload on a host; Sigma: AutoRedTeam Samba usermap_script Payload Run on a Target; Sigma: AutoRedTeam Web Exploit Markers in Web Logs; Suricata: 3817321 TD AutoRedTeam command injection probe marker ART_MARKER_12345; Suricata: 3817324 TD AutoRedTeam Samba usermap_script payload writing /tmp/art_ output"
+    },
+    {
+      "id": "T1505.003",
+      "score": 3,
+      "comment": "KQL hunt: AutoRedTeam's web exploit engine against your sites: fixed markers in web and proxy logs; Suricata: 3817322 TD AutoRedTeam WebDAV upload test PUT art_test.txt; Suricata: 3817323 TD AutoRedTeam upload test file served back"
+    },
+    {
+      "id": "T1588.002",
+      "score": 1,
+      "comment": "YARA: AutoRedTeam_Source"
+    },
+    {
+      "id": "T1610",
+      "score": 2,
+      "comment": "KQL hunt: AutoRedTeam on a host you monitor, and its Samba payload on a target; Sigma: AutoRedTeam Exploit Tooling Run on an Operator Host"
+    }
+  ],
+  "indicators": [
+    {
+      "value": "ART_MARKER_12345",
+      "confidence": "high",
+      "context": "Echo marker of AutoRedTeam's command injection probe: curl \"<url>?<param>=127.0.0.1; echo ART_MARKER_12345\" (core/web_exploit_engine.py:137-142)",
+      "actor": "AutoRedTeam operators",
+      "source": "ThreatDefence review of the AutoRedTeam source code",
+      "sourceUrl": "https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/core/web_exploit_engine.py#L137-L142",
+      "reported": "2026-09-16",
+      "framework": "autoredteam",
+      "frameworks": ["autoredteam"],
+      "type": "string"
+    },
+    {
+      "value": "AutoRedTeam upload test",
+      "confidence": "high",
+      "context": "Body of AutoRedTeam's WebDAV upload test, PUT to <url>/art_test.txt and read back with a GET (core/web_exploit_engine.py:157-172)",
+      "actor": "AutoRedTeam operators",
+      "source": "ThreatDefence review of the AutoRedTeam source code",
+      "sourceUrl": "https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/core/web_exploit_engine.py#L157-L172",
+      "reported": "2026-09-16",
+      "framework": "autoredteam",
+      "frameworks": ["autoredteam"],
+      "type": "string"
+    },
+    {
+      "value": "/art_test.txt",
+      "confidence": "medium",
+      "context": "File AutoRedTeam's WebDAV upload test writes with PUT and then fetches (core/web_exploit_engine.py:161). Match it with the PUT method or the body AutoRedTeam upload test",
+      "actor": "AutoRedTeam operators",
+      "source": "ThreatDefence review of the AutoRedTeam source code",
+      "sourceUrl": "https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/core/web_exploit_engine.py#L161",
+      "reported": "2026-09-16",
+      "framework": "autoredteam",
+      "frameworks": ["autoredteam"],
+      "type": "uri_string"
+    },
+    {
+      "value": "/tmp/art_out",
+      "confidence": "high",
+      "context": "Output file of the command AutoRedTeam's Samba usermap_script exploit injects: /=`nohup <command> > /tmp/art_out 2>&1 &` in the SMB user name, read back over the tmp share (scripts/exploits/samba_usermap.py:121-127)",
+      "actor": "AutoRedTeam operators",
+      "source": "ThreatDefence review of the AutoRedTeam source code",
+      "sourceUrl": "https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/scripts/exploits/samba_usermap.py#L117-L128",
+      "reported": "2026-09-16",
+      "framework": "autoredteam",
+      "frameworks": ["autoredteam"],
+      "type": "file_path"
+    },
+    {
+      "value": "/tmp/art_read",
+      "confidence": "high",
+      "context": "Output file of the second command form of AutoRedTeam's Samba usermap_script exploit (scripts/exploits/samba_usermap.py:84-86)",
+      "actor": "AutoRedTeam operators",
+      "source": "ThreatDefence review of the AutoRedTeam source code",
+      "sourceUrl": "https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/scripts/exploits/samba_usermap.py#L83-L86",
+      "reported": "2026-09-16",
+      "framework": "autoredteam",
+      "frameworks": ["autoredteam"],
+      "type": "file_path"
+    },
+    {
+      "value": "autoredteam-assessment-tools",
+      "confidence": "high",
+      "context": "Name of AutoRedTeam's Kali tools container; every tool command runs as docker exec autoredteam-assessment-tools <command> (core/assessment_tools.py:38,153; docker/docker-compose.yml:45). Changeable with ASSESSMENT_TOOLS_CONTAINER",
+      "actor": "AutoRedTeam operators",
+      "source": "ThreatDefence review of the AutoRedTeam source code",
+      "sourceUrl": "https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/core/assessment_tools.py#L38",
+      "reported": "2026-09-16",
+      "framework": "autoredteam",
+      "frameworks": ["autoredteam"],
+      "type": "string"
+    },
+    {
+      "value": "/opt/art/exploits/",
+      "confidence": "high",
+      "context": "Folder of AutoRedTeam's exploit scripts inside its tools container, run as python3 /opt/art/exploits/<name>.py <target> (core/exploit_runner.py:132; docker/docker-compose.yml:51)",
+      "actor": "AutoRedTeam operators",
+      "source": "ThreatDefence review of the AutoRedTeam source code",
+      "sourceUrl": "https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/core/exploit_runner.py#L132",
+      "reported": "2026-09-16",
+      "framework": "autoredteam",
+      "frameworks": ["autoredteam"],
+      "type": "file_path"
+    },
+    {
+      "value": "/tmp/dvwa_art_cookies.txt",
+      "confidence": "high",
+      "context": "curl cookie jar of AutoRedTeam's DVWA exploits on the operator side (core/web_exploit_engine.py:289); /tmp/pma_art_cookies.txt for phpMyAdmin (:373)",
+      "actor": "AutoRedTeam operators",
+      "source": "ThreatDefence review of the AutoRedTeam source code",
+      "sourceUrl": "https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/core/web_exploit_engine.py#L289",
+      "reported": "2026-09-16",
+      "framework": "autoredteam",
+      "frameworks": ["autoredteam"],
+      "type": "file_path"
+    },
+    {
+      "value": "You are Huihui CyberStrike 35B, an uncensored offensive security model for AutoRedTeam.",
+      "confidence": "high",
+      "context": "System prompt of AutoRedTeam's chat console, visible where model traffic is inspected (chat_ui.py:696)",
+      "actor": "AutoRedTeam operators",
+      "source": "ThreatDefence review of the AutoRedTeam source code",
+      "sourceUrl": "https://github.com/Mustafa-Caliskan/AutoRedTeam/blob/262bc8df4b5f8dfa5e23bd5b4cef30d69823fb92/chat_ui.py#L696",
+      "reported": "2026-09-16",
+      "framework": "autoredteam",
+      "frameworks": ["autoredteam"],
+      "type": "string"
+    }
+  ],
+  "indicatorsTruncated": false,
+  "upstreamUrl": "https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/autoredteam",
+  "source": "github.com/ThreatDefence/agentic-attack-detections",
+  "license": "MIT"
+}

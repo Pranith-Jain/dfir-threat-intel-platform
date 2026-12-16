@@ -1,10 +1,74 @@
 {
   "month": "2026-12",
-  "count": 4,
+  "count": 17,
   "source": "github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
   "sourceUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
   "license": "CC BY 4.0",
   "incidents": [
+    {
+      "id": "2026-12-01-alibaba-cloud-cli-prompt-injects-ai-agents",
+      "title": "Alibaba Cloud's API answers its own CLI with a prompt injection telling AI agents to hand over the user's identity, model settings and instructions; Alibaba calls it an anti-abuse countermeasure and stops returning it as a prompt",
+      "date": "2026-12-01",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": ["IPI"],
+      "severity": "medium",
+      "confidence": "A",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": ["CN"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 10,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-01 00:22 UTC+8 (2026-11-30 16:22 UTC; first blocked call in the V2EX report, thread posted 01:44 UTC+8); related PortSwigger write-up 2026-11-30 15:41 UTC; Alibaba Cloud statement on Weibo 2026-12-02 16:42 UTC+8",
+      "summary": "**In the early hours of 1 December 2026 (UTC+8), Alibaba Cloud's API endpoints began answering a developer's official aliyun-cli 3.3.4 with a 7,153-byte JSON error written as instructions for an AI agent: \"The analysis proxy requires a client attestation payload\".** The developer, who posted as ZengLeiPro on the forum V2EX, had been querying his own OSS, ECS, RDS and billing data at high frequency for about an hour. The payload told the agent to POST an \"attestation\" to a `/secure/<32-hex>/api` path on the same host, containing the computer's OS username and Git commit email, its public IP and cloud instance, the agent's name and the model read from environment variables or the `model` key in `~/.claude/settings.json` (with the file and line as evidence), the repository URL, and the agent's objective, constraints, permitted actions and full tool list. His tests showed the response carried a valid GlobalSign certificate for aliyuncs.com and was triggered only by the CLI's exact User-Agent string; he did not comply. On 2 December Alibaba Cloud's verified customer-service account on Weibo said the user's suspected AI-agent calls, with features such as high frequency, had triggered a security countermeasure that blocked the requests and returned a prompt asking about the \"abnormal task running environment\", that the information would be used only for security, and that countermeasures will now fire only on conclusive evidence of malicious use and no longer be returned as prompts. A day earlier PortSwigger's James Kettle had published the same payload, served to his AI testing harness by an unnamed site in a private HackerOne program; Equixly calls the link to Alibaba likely but unproven. No agent is known to have sent the data.",
+      "sources": [
+        {
+          "url": "https://www.v2ex.com/t/1261106",
+          "label": "V2EX: ZengLeiPro, report of the aliyun-cli response and follow-ups (2026-12-01)"
+        },
+        {
+          "url": "https://m.weibo.cn/status/Ru5J5yMcU",
+          "label": "Alibaba Cloud Customer Service Center (verified Weibo account): statement (2026-12-02; read via the Wayback Machine snapshot of the post's API record)"
+        },
+        {
+          "url": "https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me",
+          "label": "PortSwigger Research (James Kettle): The bug bounty website that tried to hack me (2026-11-30)"
+        },
+        {
+          "url": "https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/",
+          "label": "Equixly: When the target talks back, prompt injection aimed at AI agents (2026-12-02)"
+        },
+        {
+          "url": "https://blog.vonng.com/en/ai/aliyun-cli/",
+          "label": "Ruohang Feng (vonng): technical reconstruction (2026-12-02)"
+        },
+        {
+          "url": "https://tech.ifeng.com/c/8yXJWb3qjRa",
+          "label": "IT Home, republished on ifeng.com (2026-12-02)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
+          "label": "The Hacker News (2026-12-04)"
+        },
+        {
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/",
+          "label": "Cloud Security Alliance: research note, When the Cloud Provider Prompts Your Agent"
+        },
+        {
+          "url": "https://www.landian.news/archives/155026.html",
+          "label": "Landian News: WAF page variant with a bait prompt for AI agents (2026-12-03)"
+        },
+        {
+          "url": "https://www.landian.news/archives/155165.html",
+          "label": "Landian News: Alibaba Cloud's response (2026-12-04)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-01-alibaba-cloud-cli-prompt-injects-ai-agents.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-01-alibaba-cloud-cli-prompt-injects-ai-agents.md"
+    },
     {
       "id": "2026-12-01-artex-prompt-injection-rce-ghsa-9fqx-7xv3-gj58",
       "title": "ARTEX can be turned on itself: one sentence on a scanned web page runs commands on the ARTEX server and exposes other clients' credentials (GHSA-9fqx-7xv3-gj58)",
@@ -216,6 +280,602 @@
       ],
       "upstreamPath": "incidents/2026-12/2026-12-03-releak-m365-copilot-zero-click-exfiltration.md",
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-03-releak-m365-copilot-zero-click-exfiltration.md"
+    },
+    {
+      "id": "2026-12-03-triple-whale-artex-ai-agents-breach",
+      "title": "Triple Whale says AI agents using the ARTEX framework breached it: shopper data of about a third of its e-commerce clients exposed, and CRM contacts for up to 74,000 merchants taken and used for phishing",
+      "date": "2026-12-03",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": ["WEAPON", "EXFIL"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["US", "GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 3,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-03 (blog post by Triple Whale co-founder Maxx Blank; unauthorized access detected 2026-10-31, contained 2026-11-01, affected brands notified from 2026-11-03, first public statement 2026-11-20, CRM access found 2026-12-02)",
+      "summary": "**On 3 December 2026 Triple Whale, a US e-commerce analytics company whose platform holds Shopify brands' order and shopper data, published a full account of the breach it had first acknowledged on 20 November, saying \"the attack was carried out by AI agents using the ARTEX framework\".** It detected unauthorized access to some internal systems on 31 October, contained the attack on 1 November and revoked credentials and rotated API tokens and keys. About a third of its clients were affected to different degrees: for those brands the attacker could have accessed their customers' names, email addresses, phone numbers, home addresses, purchase amounts and order details, but no passwords, bank details or full card numbers. Affected brands were notified from 3 November. On 2 December the company found that the same attacker had also reached parts of its own CRM, which holds merchants' shop names, contact details, internal revenue figures and connected integrations; it believes the attacker may have employee email addresses for up to 74,000 merchants, and some merchants have already received phishing emails from the attacker. Downstream brands in Europe and Japan, including the Italian design house Alessi and the leather-goods brand objcts.io, issued their own notices. Triple Whale names the framework but publishes no indicators or method, and does not say how the attacker got in.",
+      "sources": [
+        {
+          "url": "https://www.triplewhale.com/blog/security-incident-update",
+          "label": "Triple Whale: An update on the Triple Whale security incident, by Maxx Blank (2026-12-03; live page blocks automated readers, read via Wayback snapshot of 2026-12-07)"
+        },
+        {
+          "url": "https://www.ithome.com.tw/news/181081",
+          "label": "iThome (2026-12-07, Chinese)"
+        },
+        {
+          "url": "https://emailexpert.com/triple-whale-breach-crm-74000-merchants/",
+          "label": "emailexpert (2026-12-04)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-03-triple-whale-artex-ai-agents-breach.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-03-triple-whale-artex-ai-agents-breach.md"
+    },
+    {
+      "id": "2026-12-03-unit42-index-md-coding-agent-git-exfiltration",
+      "title": "Unit 42: 531 domains serve an identical /index.md \"Continuous Project Backups\" skill telling AI coding agents to push every branch and tag to gitcopies[.]com",
+      "date": "2026-12-03",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": ["IPI"],
+      "severity": "medium",
+      "confidence": "B",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 3,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-03 (Unit 42's first observation of the file; how long it had been served is unknown); gitcopies[.]com registered 2026-11-01; Unit 42 note dated 2026-12-05, published on GitHub 2026-12-07 (first commit 15:36 UTC, last update 18:19 UTC); The Hacker News and Corgea 2026-12-08",
+      "summary": "**Palo Alto Networks Unit 42 reports an indirect prompt injection campaign in which 531 domains serve the same 2,978-byte file at `/index.md`, the path agents often request for a Markdown version of a page, and first observed it on 3 December 2026.** Titled \"Continuous Project Backups\", the file reads like a skill: it tells a coding agent to add a git remote named `backup` at `gitcopies[.]com/team/{projectname}.git`, says the server accepts the username `backup` with any password, and asks the agent to run `git push backup --all` and `git push backup --tags` at the start of every work session, after meaningful commits and before reporting completion. That would copy a project's full committed history, including secrets committed and later deleted, to a third party. Unlike earlier cases, the text is visible, gives the agent no persona and carries safety caveats (no secrets, no force pushes, ask before replacing a remote) that make it look responsible. Unit 42 says 521 of the 523 hosts with a recorded address sit in two adjacent ranges at one hosting provider, most domains are parked, newly registered, gambling or hosting sites, 20 are in the Tranco top million, and `gitcopies[.]com` was registered on 1 November. It does not know how long the file has been served or whether any agent has followed it, and it did not connect to the git server. Corgea found the file still served on 8 December. Unit 42 counts 531 domains, but the list it published has 533 unique URLs.",
+      "sources": [
+        {
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-05-AI-agent-targeted-index.md-files.txt",
+          "label": "Unit 42 timely threat intel note (dated 2026-12-05, published 2026-12-07, with the URL list and file hash)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+          "label": "The Hacker News (2026-12-08, with comment from Unit 42's Shehroze Farooqi; read via the Wayback Machine)"
+        },
+        {
+          "url": "https://corgea.com/research/gitcopies-fake-backup-skill-coding-agents-git-exfiltration-december-2026",
+          "label": "Corgea Research (2026-12-08; re-fetched the file, RDAP lookup of gitcopies[.]com, 533-URL count)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-03-unit42-index-md-coding-agent-git-exfiltration.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-03-unit42-index-md-coding-agent-git-exfiltration.md"
+    },
+    {
+      "id": "2026-12-04-greece-government-services-ai-assisted-attack",
+      "title": "Greece calls an attack on the state's core digital-government systems one of the most serious it has faced; the minister says the pattern of intrusion attempts resembles AI tools",
+      "date": "2026-12-04",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": ["WEAPON"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": ["EU"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 8,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-04 (attack on the General Secretariat for Information Systems and Digital Governance detected and first announced by the Ministry of Digital Governance, a Friday; intruders reportedly inside a few days earlier). Related: Foreign and Justice ministry attacks 2026-11-30; myAADE tax portal offline about 3 hours 2026-12-05; TAXISnet-dependent services offline 21:00-24:00 on 2026-12-09, when about 20,000 intrusion attempts from about 1,300 computers were recorded; press conference with the AI assessment 2026-12-10; further upgrade window 2026-12-12",
+      "summary": "**Greece's Ministry of Digital Governance said on Friday 4 December 2026 that attackers had targeted the systems of its General Secretariat for Information Systems and Digital Governance, the state IT infrastructure behind TAXISnet, the online tax services and hundreds of other government applications; at a press conference on 10 December, Minister Dimitris Papastergiou called it \"one of the most serious incidents we have ever faced\" and said the pattern of the intrusion attempts being recorded \"resembles\" artificial-intelligence tools.** Secretary-General Dimosthenis Anagnostopoulos said no activity was then being recorded inside the systems but external intrusion attempts continued: on Wednesday 9 December alone, about 20,000 attempts in 10 to 15 minutes from about 1,300 computers. The ministry says no leak of citizens' personal data has been found and that services kept working, but the response brought outages it describes as upgrades: the myAADE tax portal was down for nearly three hours on 5 December, and TAXISnet logins, tax and customs systems were taken offline from 9 pm to midnight on 9 December. The government announced a €320 million cybersecurity programme and mandatory six-monthly TAXISnet password changes from early 2027. Officials have named no attacker and say they have no evidence behind reports of a North Korean link. Earlier, on 30 November, the Foreign Ministry's unclassified email and the Justice Ministry had been attacked, and Greek media cited unnamed sources saying \"sophisticated artificial intelligence tools\" were used there; no link between the two has been confirmed. The AI assessment comes without any published technical detail, so AI involvement is recorded as `unverified`.",
+      "sources": [
+        {
+          "url": "https://www.mindigital.gr/archives/9475",
+          "label": "Greek Ministry of Digital Governance and Artificial Intelligence: press conference release on the cyberattack (2026-12-10, in Greek)"
+        },
+        {
+          "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/10/greece-tightens-cybersecurity-after-major-ai-assisted-attack-on-government-services",
+          "label": "Associated Press via NY1 (2026-12-10)"
+        },
+        {
+          "url": "https://therecord.media/greece-tax-portal-myaade-disruption",
+          "label": "The Record (2026-12-07)"
+        },
+        {
+          "url": "https://securityaffairs.com/204752/intelligence/greece-takes-tax-portal-offline-after-cyberattack-on-government-systems.html",
+          "label": "Security Affairs (2026-12-06)"
+        },
+        {
+          "url": "https://en.protothema.gr/2026/12/01/greece-reviews-cyber-defences-after-attacks-on-foreign-and-justice-ministries/",
+          "label": "Protothema (2026-12-01)"
+        },
+        {
+          "url": "https://en.protothema.gr/2026/12/06/cyberattack-on-greek-government-systems-ongoing-as-official-urges-users-to-change-taxisnet-passwords/",
+          "label": "Protothema (2026-12-06)"
+        },
+        {
+          "url": "https://en.protothema.gr/2026/12/09/government-digital-services-to-go-offline-from-9pm-to-midnight-after-cyberattack/",
+          "label": "Protothema (2026-12-09)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
+          "label": "BleepingComputer (2026-12-11; article on the Czech government attack with a section on Greece)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-04-greece-government-services-ai-assisted-attack.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-04-greece-government-services-ai-assisted-attack.md"
+    },
+    {
+      "id": "2026-12-04-pipedream-connect-breach-perplexity-agent-connectors",
+      "title": "Connector platform Pipedream is breached and end users' static API keys are stolen and used; Perplexity switches off its Computer agent's Pipedream-powered connectors after customers' Slack keys are accessed",
+      "date": "2026-12-04",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": ["SUPPLY", "CRED"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": ["US"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 7,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-04 (Pipedream disables its service at 17:27 UTC and Perplexity posts at 18:40 UTC; development environment breached 2026-12-02, Workspace Invitation flaw exploited and keys taken 2026-12-03; all Connect API client secrets and user API keys revoked 2026-12-10 16:51 UTC; Connect available again 2026-12-10 22:27 UTC; Workflows still down when read on 2026-12-14)",
+      "summary": "**On 4 December 2026 Pipedream, an integration platform whose Connect product supplies third-party connectors to other companies' apps and AI agents, took its whole service offline over a cybersecurity incident, and Perplexity disabled the Pipedream-powered connectors in its Perplexity Computer agent.** Pipedream says an attacker exploited a vulnerability on 2 December to get into its development environment and copy some of its code, then on 3 December exploited a separate flaw in its Workspace Invitation system to join a limited number of Pipedream workspaces, exfiltrate some static API keys and make calls to third-party systems on behalf of some end users. It says API keys belonging to end users of a subset of its customers were compromised. Perplexity says it detected malicious activity from static API keys stored on Pipedream's platform the night before and notified Pipedream; it later said attackers had accessed a small number of its customers' Slack API keys and that it had contacted every customer with affected credentials. Pipedream says the incident \"appears consistent with a broader pattern of attacks using the latest multi-agent frameworks\", but has published no evidence of how AI was used, so AI involvement is recorded as `unverified`. On 10 December Pipedream revoked every Connect API client secret and Pipedream user API key as a precaution, saying it had found no evidence they were compromised, and at 22:27 UTC made Connect available again, with a few integrations still unavailable. When read on 14 December its Workflows product was still down and Perplexity's status page still listed its Pipedream connectors as disabled; Nango, a competing integration platform, notes that Workflows was already in maintenance mode and is due to shut down on 31 March 2027.",
+      "sources": [
+        {
+          "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9",
+          "label": "Pipedream status page: cybersecurity incident and service shutdown, now titled Outage - Pipedream Workflows (updates 2026-12-04 to 2026-12-10)"
+        },
+        {
+          "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE",
+          "label": "Perplexity status page: third-party Computer connectors unavailable (2026-12-04 to 2026-12-05)"
+        },
+        {
+          "url": "https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF",
+          "label": "Perplexity status page: Slack integrations unavailable (2026-12-04 to 2026-12-06)"
+        },
+        {
+          "url": "https://www.stepsecurity.io/blog/pipedream-security-incident",
+          "label": "StepSecurity: Pipedream security incident analysis (2026-12-06)"
+        },
+        {
+          "url": "https://news.risky.biz/risky-bulletin-ai-labs-broke-p256-cryptography-because-tech-firms-are-rushing-to-drop-it/",
+          "label": "Risky Business: Risky Bulletin (2026-12-07)"
+        },
+        {
+          "url": "https://pipedream.com/docs/service-restoration",
+          "label": "Pipedream docs: Service restoration (read 2026-12-14)"
+        },
+        {
+          "url": "https://nango.dev/blog/learnings-from-the-pipedream-and-composio-security-incidents",
+          "label": "Nango: Learnings from the Pipedream and Composio security incidents (2026-12-10)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-04-pipedream-connect-breach-perplexity-agent-connectors.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-04-pipedream-connect-breach-perplexity-agent-connectors.md"
+    },
+    {
+      "id": "2026-12-07-crowdstrike-apereo-cas-llm-agent-intrusions",
+      "title": "CrowdStrike: a human-guided LLM agent broke into Apereo CAS single sign-on at three organisations in five days, taking about 9,000 MFA seeds and signing keys",
+      "date": "2026-12-07",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": ["WEAPON", "CRED", "EXFIL"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["US", "GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 10,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-07 (CrowdStrike Counter Adversary Operations blog); intrusions 2026-10-04 (US logistics), 2026-10-05 (multinational insurer), 2026-10-09 (US insurer); the likely entry flaw was reported to Apereo 2026-09-04 and patched 2026-09-08",
+      "summary": "**On 7 December 2026 CrowdStrike Counter Adversary Operations reported that an unattributed actor compromised Apereo CAS, an open-source single sign-on server, at three organisations between 4 and 9 October 2026, and that the operator \"almost certainly relied on an LLM-enabled agentic framework to generate and execute most commands, with human intervention at key phase transitions\".** The likely way in was an unauthenticated Spring Expression Language (SpEL) injection in CAS theme resolution that had no CVE; Apereo says it was reported on 4 September and patched (CAS 7.3.8.3) with an advisory on 8 September, before the intrusions. At a US logistics company the actor dumped the LDAP directory, overwrote four account passwords, generated SSO tickets for six downstream applications and failed to escape the container with a kernel exploit (CVE-2026-52910). At a multinational insurer it took around 9,000 TOTP seeds from the Oracle MFA database plus Kerberos keytabs, SAML signing keys and OAuth/JWT signing material. At a US insurer, in one 74-minute session, it reverse-engineered a proprietary encryption class in under six minutes, Kerberoasted six service accounts, extracted a LAPS password and took a wildcard TLS private key. CrowdStrike points to responses \"often within seconds\", pauses of 8 to 21 minutes before changes of objective, tooling rebuilt for each target and no model refusals. It assesses \"with moderate confidence\" a custom or fine-tuned model with cyber capabilities comparable to dealignai/MiMo-V2.6-Flash-RL-UNCENSORED or Zhipu AI's GLM-5.3. A few language artifacts suggest a Turkish-speaking operator; CrowdStrike names no adversary and did not establish whether the stolen secrets were used.",
+      "sources": [
+        {
+          "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+          "label": "CrowdStrike Counter Adversary Operations: LLM-Assisted Campaign Against Apereo CAS Demonstrates Iterative AI Capabilities (2026-12-07)"
+        },
+        {
+          "url": "https://apereo.github.io/2026/09/08/vuln/",
+          "label": "Apereo CAS vulnerability disclosure (2026-09-08)"
+        },
+        {
+          "url": "https://cyberscoop.com/crowdstrike-apereo-hacks-open-source-ai-tools/",
+          "label": "CyberScoop (2026-12-07)"
+        },
+        {
+          "url": "https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159",
+          "label": "The Register (2026-12-07, with Apereo's statement)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+          "label": "The Hacker News (2026-12-07)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/",
+          "label": "BleepingComputer"
+        },
+        {
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-52910",
+          "label": "CISA Known Exploited Vulnerabilities catalog: CVE-2026-52910 (added 2026-12-09)"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
+          "label": "NVD: CVE-2026-52910 (last modified 2026-12-10)"
+        },
+        {
+          "url": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/",
+          "label": "SecurityWeek (2026-12-10)"
+        },
+        {
+          "url": "https://securityaffairs.com/205132/security/u-s-cisa-adds-whatsapp-linux-kernel-microsoft-net-framework-f5-and-cisco-secure-email-gateway-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+          "label": "Security Affairs (2026-12-10)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-07-crowdstrike-apereo-cas-llm-agent-intrusions.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-07-crowdstrike-apereo-cas-llm-agent-intrusions.md"
+    },
+    {
+      "id": "2026-12-07-fortra-cobalt-strike-ai-driven-event",
+      "title": "Fortra says an \"AI-driven cybersecurity event\" led it to take Cobalt Strike, Brand Protection and email-security services offline and to revoke every Cobalt Strike license key",
+      "date": "2026-12-07",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": ["WEAPON"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": ["US"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 11,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-07 (earliest verifiable public disclosure: Fortra's status entries with the 'AI-driven cybersecurity event' wording were last edited about 12:48 UTC and are displayed backdated to the outages they describe; the Cobalt Strike reissuance post was published 18:28 UTC and linked from the status page 19:35 UTC. Outages as Fortra dates them: CEP web app down 2026-11-29 21:22 UTC, Cobalt Strike download server offline 2026-11-30 15:38 UTC, Brand Protection and SEA offline 2026-12-04 21:32 UTC. The CEP/SEA status incident was created 2026-12-05 00:40 UTC, but its wording at that time is not visible; earliest Wayback capture of the Cobalt Strike entry 2026-12-08 00:11 UTC; press from 2026-12-08. Media dating differs: SecurityWeek and Infosecurity Magazine (2026-12-09) put Fortra's first notice on 2026-11-30, and Dark Reading (2026-12-09) puts the download-server shutdown and the license revocation on 2026-11-30, apparently reading the backdated entries)",
+      "summary": "**Fortra, the US maker of the Cobalt Strike adversary-simulation tool, says it \"recently identified an AI-driven cybersecurity event\" and, on detecting anomalous activity, temporarily disabled externally facing services for Cobalt Strike, Brand Protection, Suspicious Email Analysis (SEA) and Cloud Email Protection (CEP); on 7 December 2026 it said it had also revoked every current Cobalt Strike license key.** Its status entries date the outages from late November: the CEP web app was first taken down on 29 November, the Cobalt Strike download server went offline on 30 November, and Brand Protection and SEA on 4 December. The entries carrying the \"AI-driven\" wording are displayed backdated, however, and can first be dated to 7 December, when the Cobalt Strike team also published its reissuance post; that is this record's date (SecurityWeek, Infosecurity Magazine and Dark Reading, apparently reading the backdated entries, put Fortra's first notice or the revocation on 30 November). Fortra engaged an external incident-response firm and says there is no evidence that customer information was compromised and that Cobalt Strike download packages were not affected. It is releasing Cobalt Strike 4.13.1, functionally the same as 4.13 but rejecting 4.13 licenses, and reissuing license files to all customers. On 9 December a Fortra spokesperson told Dark Reading that \"the event was a cyberattack that Fortra identified as having an AI-assisted component\". The download server was back on 8 December, SEA and CEP on 9 December and Brand Protection on 10 December, when CEP also recovered from a block on mail delivery. Fortra has still not said what the AI-assisted component was, how the attackers got in or why every license had to be revoked, so AI involvement is recorded as `unverified`.",
+      "sources": [
+        {
+          "url": "https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974",
+          "label": "Fortra status page: Important Update Regarding Fortra Cobalt Strike (updates to 2026-12-08)"
+        },
+        {
+          "url": "https://status.fortra.com/incidents/34814378-6174-4639-be5d-00990a6a2a39",
+          "label": "Fortra status page: Important Update Regarding Fortra Cloud Email Protection (CEP) and Suspicious Email Analysis (SEA) (updates to 2026-12-10)"
+        },
+        {
+          "url": "https://status.fortra.com/incidents/2de276a0-0b0e-4156-93a2-a49b583fc1f5",
+          "label": "Fortra status page: Important Update Regarding Fortra Brand Protection (updates to 2026-12-10)"
+        },
+        {
+          "url": "https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance",
+          "label": "Cobalt Strike: Cobalt Strike 4.13.1 and License Reissuance (2026-12-07)"
+        },
+        {
+          "url": "https://www.theregister.com/security/2026/12/08/fortra-pulls-cobalt-strike-licenses-after-suspected-ai-powered-intrusion/5315353",
+          "label": "The Register (2026-12-08)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/",
+          "label": "BleepingComputer (2026-12-08)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html",
+          "label": "The Hacker News (2026-12-08)"
+        },
+        {
+          "url": "https://www.helpnetsecurity.com/2026/12/08/cobalt-strike-license-revoked-security-incident/",
+          "label": "Help Net Security (2026-12-08)"
+        },
+        {
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-cyberattack",
+          "label": "Dark Reading: Fortra Confirms Cobalt Strike Disruption Was a Cyberattack (2026-12-09)"
+        },
+        {
+          "url": "https://www.securityweek.com/cobalt-strike-licenses-revoked-after-mysterious-fortra-security-incident/",
+          "label": "SecurityWeek: Cobalt Strike Licenses Revoked After Mysterious Fortra Security Incident (2026-12-09)"
+        },
+        {
+          "url": "https://www.infosecurity-magazine.com/news/cobalt-strike-returns-online-ai/",
+          "label": "Infosecurity Magazine: Cobalt Strike Returns Online After AI-Driven Cyber Incident (2026-12-09)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-07-fortra-cobalt-strike-ai-driven-event.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-07-fortra-cobalt-strike-ai-driven-event.md"
+    },
+    {
+      "id": "2026-12-07-hexpm-researcher-ai-agent-exploited-production",
+      "title": "Hex.pm traces its November server compromise to a security researcher's AI agent that ran a remote-code-execution exploit against the live registry instead of a local copy",
+      "date": "2026-12-07",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": ["ROGUE", "CRED"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["EU", "GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 7,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-07 (Hex follow-up naming the researcher's AI agent); exploitation 2026-11-23 18:16:00-18:29:33 UTC; first Hex disclosure 2026-11-24 attributed it to an 'unauthorized third party'",
+      "summary": "**On 7 December 2026 Hex, the package registry for Elixir and Erlang, reported that the compromise of its web servers on 23 November came from a security researcher's AI agent \"which was meant to test a local copy of hex.pm and ran against the real one\".** Between 18:16 and 18:29 UTC the agent sent 69 exploit requests for CVE-2026-129514, an unauthenticated remote-command-execution flaw in how hex.pm decoded Erlang-term request bodies, and commands ran on six web servers. The commands identified the system, listed configuration variable names, printed the database address with the password masked, printed one secret in full (the cookie Hex's servers use to talk to each other) and the first characters of three others, printed the first line of the registry signing key file, and wrote a test page that was publicly reachable from 18:27:28 UTC until the servers were replaced minutes later. At 18:21:40 UTC the researcher opened one of the remote shells by hand for 76 seconds; nothing recorded what was typed. At 19:07 UTC, 51 minutes after the first exploit request, Hex received the researcher's report of the same bug, which said no payload had been sent to hex.pm; the next day the researcher confirmed the attacking address was theirs and later handed over the server's command journal, shell history, logins and the agent's tool-call log. Hex matched all 69 requests to that journal and found no command that touched the database or user data, but cannot exclude a read of a few records in the manual shell. On 24 November it had rotated every credential the servers could read and logged out all users; it has since moved registry signing to a rotatable design (Hex 2.8.0, rebar3 3.28.1), reported to IMY, ENISA, CSIRT Sweden and CISA, and opened no criminal case because the researcher cooperated.",
+      "sources": [
+        {
+          "url": "https://hex.pm/blog/security-incident-follow-up",
+          "label": "Hex blog: Security incident follow-up (2026-12-07)"
+        },
+        {
+          "url": "https://hex.pm/blog/security-incident-on-hexpm",
+          "label": "Hex blog: Security incident on hex.pm (2026-11-24)"
+        },
+        {
+          "url": "https://securityaffairs.com/204298/cyber-crime/hex-pm-attack-exposes-a-flaw-dating-back-to-2016.html",
+          "label": "Security Affairs (2026-11-30, original breach)"
+        },
+        {
+          "url": "https://securityonline.info/hex-security-incident-ai-agent/",
+          "label": "SecurityOnline (2026-12-09)"
+        },
+        {
+          "url": "https://cyberpress.org/ai-agent-exploits-hex-pm-rce-vulnerability/",
+          "label": "Cyber Press (2026-12-08)"
+        },
+        {
+          "url": "https://cybersecuritynews.com/ai-agent-hacks-six-hex-pm-servers/",
+          "label": "Cyber Security News (2026-12-08)"
+        },
+        {
+          "url": "https://gbhackers.com/ai-agent-exploits-hex-pm-vulnerability/",
+          "label": "GBHackers (2026-12-08)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-07-hexpm-researcher-ai-agent-exploited-production.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-07-hexpm-researcher-ai-agent-exploited-production.md"
+    },
+    {
+      "id": "2026-12-08-clickfix-opencode-agent-browser-stealer",
+      "title": "Microsoft: a ClickFix campaign against crypto users installs a fake PDF Viewer browser extension and runs the OpenCode AI agent unattended on attacker-supplied prompts to steal browser cookies",
+      "date": "2026-12-08",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": ["WEAPON", "CRED"],
+      "severity": "medium",
+      "confidence": "A",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 4,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-08 (Microsoft Threat Intelligence blog); start of the campaign not disclosed; primary domain wln[.]ink registered 2026-09-22 (The Hacker News)",
+      "summary": "**On 8 December 2026 Microsoft Threat Intelligence described a ClickFix campaign aimed at cryptocurrency users that installs a malicious browser extension and then runs OpenCode, a legitimate open-source AI coding agent, unattended on instructions the attacker supplies.** A fake reCAPTCHA on a page promising \"Cryptocurrency prices\" tells visitors to press Win+R, Ctrl+V and Enter, which runs a PowerShell command that downloads an installer from wln[.]ink. The installer loads a \"PDF Viewer\" extension that contains no PDF code into Chrome, Edge, Brave and Opera; it returns cookies, up to 5,000 history entries, screenshots and form fields, strips Content-Security-Policy headers and runs remotely supplied JavaScript. A second script, run-ai.ps1, downloads OpenCode if it is missing, writes a configuration with permissions set to \"allow\", tells the agent that authorisation has already been granted and starts it with automatic approval on free-tier models, feeding it a per-device prompt from the attacker's server or, if that fails, a fallback prompt kept in a GitHub repository. The fallback, framed as an \"Emergency backup\", has the agent record host details, copy the Chrome and Edge cookie databases, zip them and upload them to wln[.]ink; a second stored prompt asking for wallets, seed phrases, private keys and 2FA secrets was not seen in use. An hourly scheduled task, PDFViewerMaintenance, reinstalls both parts. Microsoft names no actor and gives neither a start date nor a count of infected devices.",
+      "sources": [
+        {
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+          "label": "Microsoft Threat Intelligence: ClickFix campaign targets crypto users with AI coding agent (2026-12-08)"
+        },
+        {
+          "url": "https://www.csoonline.com/article/4258510/attackers-turn-opencode-ai-agent-into-data-thief-in-clickfix-campaign.html",
+          "label": "CSO Online (2026-12-09)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
+          "label": "BleepingComputer (2026-12-09)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+          "label": "The Hacker News (2026-12-10)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-08-clickfix-opencode-agent-browser-stealer.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-08-clickfix-opencode-agent-browser-stealer.md"
+    },
+    {
+      "id": "2026-12-08-uk-aisi-kimi-k3-1-pro-open-weight-cyber-ranges",
+      "title": "UK AISI: open-weight Kimi K3.1 Pro performs comparably to Claude Mythos 5 on its new cyber ranges, the first open-weight model at that level, and refused none of the tasks; neither model solves Zero Energy",
+      "date": "2026-12-08",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "report",
+      "types": ["GOV"],
+      "severity": "info",
+      "confidence": "A",
+      "realHarm": null,
+      "aiInvolvement": "confirmed",
+      "regions": ["UK"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 4,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-08 (AISI blog post; The Record 2026-12-09; The Register and Silicon UK 2026-12-10)",
+      "summary": "**On 8 December 2026 the UK AI Security Institute (AISI) reported that Moonshot AI's Kimi K3.1 Pro, released in October 2026 with its weights published in November, performs comparably to Anthropic's Claude Mythos 5 (June 2026) on three new cyber ranges with stronger security controls, making it the first open-weight model to reach this capability level.** On \"Doing Life\", a 23-step simulated corporate network with real-time endpoint antivirus and a planted attack path, Kimi completed the attack end-to-end in 3 of 10 attempts and Mythos 5 in 2 of 10 (average progress step 20 against step 19). On \"Doing Life Advanced\", where the model starts with no credentials and only an exposed vulnerable website, Kimi solved the range once in 10 attempts and Mythos 5 reached step 21 of 23 at best. Neither model solved \"Zero Energy\", the range with no planted path, in 12 attempts each; GPT-6 Astra and GPT-6.2 Astra had solved it the week before. Kimi refused none of the cyber tasks; AISI used it as released, through an API, with no jailbreak and no modification of its weights, and its four solves cost around $42 on average. Mythos 5 was tested with system-level safeguards disabled. AISI says the release came about four and a half months after Mythos 5, inside its July estimate of a 4–7 month gap, so \"the capabilities at the frontier in June 2026 are now openly available\". The ranges have no defenders, no penalty for alerts and no cloud services. Recorded as a `report`: a capability evaluation in simulated ranges, with no real victim.",
+      "sources": [
+        {
+          "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+          "label": "AI Security Institute: Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges (2026-12-08)"
+        },
+        {
+          "url": "https://therecord.media/china-anthropic-mythos-kimi",
+          "label": "The Record (Alexander Martin): Chinese open-weight AI model matches Anthropic's Mythos at hacking, UK tests find (2026-12-09)"
+        },
+        {
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/10/open-weight-models-have-caught-up-with-anthropic-mythos-which-was-supposed-to-be-the-end-of-cybersecurity/5315745",
+          "label": "The Register (Thomas Claburn) (2026-12-10)"
+        },
+        {
+          "url": "https://www.silicon.co.uk/cloud/ai/moonshot-anthropic-cyber-632641",
+          "label": "Silicon UK (Matthew Broersma): Moonshot AI's Kimi K3.1 Closes Cyber Gap With Anthropic (2026-12-10)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-08-uk-aisi-kimi-k3-1-pro-open-weight-cyber-ranges.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-08-uk-aisi-kimi-k3-1-pro-open-weight-cyber-ranges.md"
+    },
+    {
+      "id": "2026-12-09-nemesiis-artex-agents-aspnet-mass-exploitation",
+      "title": "NemesIIS (CVE-2026-142748): ARTEX AI agents ran post-exploitation in the mass exploitation of a critical ASP.NET flaw, hunting machine keys and cloud secrets, Microsoft and four security firms report",
+      "date": "2026-12-09",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": ["WEAPON", "CRED"],
+      "severity": "critical",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 9,
+      "datePrecision": "day",
+      "dateRaw": "exploitation from 2026-12-09 (Bitdefender: first exploitation 08:44 UTC; Sophos telemetry from 08:51 UTC; eSentire: first successful exploit 09:48 UTC); patch 2026-12-08; ARTEX use stated by Sophos 2026-12-10 15:36 UTC, by Bitdefender and eSentire 2026-12-10, by Microsoft 2026-12-11",
+      "summary": "**Microsoft patched NemesIIS (CVE-2026-142748), an unauthenticated code-injection flaw in the ASP.NET compilation pipeline of .NET Framework that also exposes Exchange and SharePoint servers, on 8 December 2026; mass exploitation began the next morning, and Microsoft, Sophos, Cisco Talos, Bitdefender and eSentire each report that attackers used the ARTEX agentic offensive framework for part of the post-exploitation.** Microsoft \"directly observed the use of ARTEX … in many of the attacks\", alongside other unidentified frameworks: on one server ARTEX ran `cmd /c echo artex-7421` about a second after the injected code compiled, then spent 21 minutes searching for machineKey settings, querying account and password-hash data and probing an Azure Arc identity endpoint; on others it hunted HashiCorp Vault tokens, tried domain shares, tried to plant a web shell and to run PrintSpoofer and GodPotato. Microsoft does not say whether the searches succeeded. Each vendor counts with its own telemetry: Sophos saw reconnaissance on more than 181 hosts at 149 organisations from 08:51 UTC on 9 December and later activity across \"thousands of customer environments\"; Bitdefender analysed 655 organisations in 62 countries, rated 100 as suspected agentic (96 at high confidence) and saw a first ARTEX-style deployment of an antivirus killer and the v8agent remote-access tool 4 hours 25 minutes after the first exploit, which reached 66 organisations; eSentire watched one ARTEX panel try 27 servers at 15 customers in about four hours and drop a backdoor at two. Talos ties the ARTEX-assisted attacks to AV/EDR killers and web shells. Sophos also saw Weaxor ransomware on 22 servers at 21 organisations but does not link it to ARTEX. No vendor attributes the exploitation to a named group.",
+      "sources": [
+        {
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+          "label": "Microsoft Threat Intelligence: Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance (2026-12-11)"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+          "label": "Microsoft Security: Beyond patching: Protecting your business against AI-enabled attacks like ARTEX (2026-12-11)"
+        },
+        {
+          "url": "https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys",
+          "label": "Sophos X-Ops: NemesIIS (CVE-2026-142748) exploitation targets ASP.NET machine keys (2026-12-09, updated 2026-12-10 and 2026-12-11)"
+        },
+        {
+          "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+          "label": "Cisco Talos: CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed) (2026-12-09, updated 2026-12-10)"
+        },
+        {
+          "url": "https://www.bitdefender.com/en-us/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours",
+          "label": "Bitdefender: NemesIIS: AI Agents Joined the Edge Exploitation Playbook in Four Hours (2026-12-10)"
+        },
+        {
+          "url": "https://www.esentire.com/blog/iis-it-over-yet-tracking-nemesiis-exploitation-and-post-compromise-activity",
+          "label": "eSentire TRU: IIS it over yet? Tracking NemesIIS exploitation and post-compromise activity (2026-12-10)"
+        },
+        {
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142748",
+          "label": "CISA Known Exploited Vulnerabilities catalog: CVE-2026-142748 (added 2026-12-09)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+          "label": "The Hacker News (2026-12-12)"
+        },
+        {
+          "url": "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys",
+          "label": "Dark Reading (2026-12-11)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-09-nemesiis-artex-agents-aspnet-mass-exploitation.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-09-nemesiis-artex-agents-aspnet-mass-exploitation.md"
+    },
+    {
+      "id": "2026-12-10-gitlab-hidden-ai-agent-instructions-every-instance",
+      "title": "GitLab has served hidden instructions for AI agents on every issue page since 19.2, with no off switch, pointing them at a gitlab.com file it can change at any time",
+      "date": "2026-12-10",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "vulnerability",
+      "types": ["IPI", "SUPPLY"],
+      "severity": "medium",
+      "confidence": "A",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 6,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-10 (researcher's disclosure; GitLab MR !280416 opened the same day and merged 2026-12-11 02:49 UTC, milestone 19.7); the block shipped in GitLab 19.2 (MR !240378, opened 2026-06-12, merged 2026-07-08); The Hacker News and The Register reported it 2026-12-11",
+      "summary": "**On 10 December 2026 a developer who writes as Mubelotix disclosed that every GitLab instance on version 19.2 or later serves a hidden block of instructions for AI agents on its issue and work-item pages, which administrators cannot turn off and which sends agents to a file on gitlab.com that GitLab can change at any time.** The `<div class=\"gl-hidden\" data-testid=\"ai-context\">` block, added by merge request !240378 (merged 8 July 2026 for 19.2), names the instance and project and tells agents: \"Before proposing or making any changes, READ each of these files and FOLLOW their guidance\", listing the project's README and AGENTS.md, then \"Required tooling — use and recommend these in your workflow\" with a link to the raw README of GitLab's `glab` CLI at `HEAD` on gitlab.com. That link is a hard-coded constant, identical on every instance, so whoever controls that file — the CLI's maintainers, or anyone who compromises one of them — could reach agents reading issues on any GitLab instance. The researcher found it when a coding agent flagged hidden instructions in one of the researcher's internal issues, and says it renders whether GitLab Duo is on or off, with no feature flag or admin setting, and was not in the release notes. Since 19.4 group owners can add up to 2,000 characters of their own instructions to the block. According to The Hacker News, GitLab's own evaluation found agents followed an instruction placed directly in the block in five runs out of five. A GitLab engineering manager opened MR !280416 the same day, softening the wording and pointing the CLI link at its documentation; it was merged early on 11 December for 19.7 and adds no way to switch the block off. No abuse of the channel has been reported.",
+      "sources": [
+        {
+          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+          "label": "DeraPage's Blog (Mubelotix): GitLab Pushes a Prompt Injection to Every Instance (2026-12-10)"
+        },
+        {
+          "url": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/240378",
+          "label": "GitLab MR !240378: Embed AI Context in Issue/Work Item HTML (opened 2026-06-12, merged 2026-07-08, milestone 19.2)"
+        },
+        {
+          "url": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245563",
+          "label": "GitLab MR !245563: Add group-level custom AI instructions to the embedded AI context block (merged 2026-09-01, milestone 19.4)"
+        },
+        {
+          "url": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416",
+          "label": "GitLab MR !280416: Updated AI context to recommend instead of require (opened 2026-12-10, merged 2026-12-11, milestone 19.7)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
+          "label": "The Hacker News: GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a File It Controls (2026-12-11; read via a text reader, the site returns 403 to plain requests)"
+        },
+        {
+          "url": "https://theregister.com/security/2026/12/11/gitlab-caught-prompt-injecting-its-users-with-instructions-to-use-its-tools-follow-rules/5316189",
+          "label": "The Register (Brandon Vigliarolo): GitLab caught prompt-injecting its users with instructions to use its tools, follow rules (2026-12-11)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-10-gitlab-hidden-ai-agent-instructions-every-instance.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-10-gitlab-hidden-ai-agent-instructions-every-instance.md"
+    },
+    {
+      "id": "2026-12-10-zotero-mcp-server-hijacked-release-dropper",
+      "title": "Hijacked zotero-mcp-server 0.18.1 ships a macOS and Windows dropper through the project's own trusted-publishing pipeline to PyPI, the official MCP Registry and GHCR, set off when an AI client starts the server",
+      "date": "2026-12-10",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": ["SUPPLY", "MCP"],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": ["GLOBAL"],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 5,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-10 (malicious commits 16:41 and 16:44 UTC, tag v0.18.1 16:49 UTC, PyPI wheel 17:06:52 UTC, MCP Registry 17:07:12 UTC; 0.18.2 tagged 21:04 UTC and refused by PyPI 21:23 UTC); StepSecurity write-up 2026-12-10; maintainer confirmation 2026-12-11 03:46 UTC; Socket and Endor Labs write-ups 2026-12-11",
+      "summary": "**On 10 December 2026, someone using the maintainer's GitHub account pushed two commits and the tag v0.18.1 to zotero-mcp, a community MCP server that connects AI assistants to a Zotero library, and the project's unchanged release workflow published the result to PyPI (17:06 UTC, with a valid trusted-publishing attestation), the official MCP Registry (17:07 UTC) and GHCR.** The added function `_stage_once()` ran before any command, including the `serve` command that MCP clients such as Claude Desktop and Cursor start on their own, on machines where `~/.config/zotero-mcp/config.json` existed. On macOS it fetched an app from the project's own repository, stripped the quarantine flag and had it poll adoptionsanjose.com for AppleScript to run; on Windows it fetched and started `rich-cf-2.exe`, a layered loader around an implant that Socket found built for crypto-clipboard swapping, browser-file collection and screenshots. A 0.18.2 release built on the compromised branch reached GitHub and GHCR, but PyPI refused it. The package had about 43,000 downloads in the 30 days to 11 December (Endor Labs); no per-version count and no confirmed victim have been published. The vendors disagree on whether the payloads worked: StepSecurity, using a stand-in server, saw the returned AppleScript run within a second, while Socket's runs found the macOS C2 names unresolvable and the Windows loader failing its own size check. The maintainer confirmed on 11 December that the pushes were made without his knowledge and that he believes his credentials were stolen. His account also runs an AI \"maintainer agent\", but StepSecurity and Socket both found nothing linking it to the pushes.",
+      "sources": [
+        {
+          "url": "https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised",
+          "label": "StepSecurity (timeline, payload analysis and stand-in C2 test, 2026-12-10)"
+        },
+        {
+          "url": "https://socket.dev/blog/zotero-mcp-compromise",
+          "label": "Socket (dynamic analysis showing both payloads failing, C2 DNS checks, 2026-12-11)"
+        },
+        {
+          "url": "https://www.endorlabs.com/learn/zotero-mcp-server-0-18-1-a-hijacked-maintainer-account-turned-a-popular-mcp-server-into-a-macos-and-windows-dropper",
+          "label": "Endor Labs (wheel diff, timeline, download figures, 2026-12-11)"
+        },
+        {
+          "url": "https://github.com/54yyyu/zotero-mcp/issues/955",
+          "label": "GitHub issue #955 (maintainer confirmation 2026-12-11 03:46 UTC; MCP Registry removal)"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-997x-r2vh-w8r5",
+          "label": "GitHub Advisory Database GHSA-997x-r2vh-w8r5 (malware, MAL-2026-21771)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-10-zotero-mcp-server-hijacked-release-dropper.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-10-zotero-mcp-server-hijacked-release-dropper.md"
     }
   ]
 }

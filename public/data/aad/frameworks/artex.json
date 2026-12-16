@@ -9,7 +9,7 @@
     "sigma": 16,
     "suricata": 46,
     "yara": 4,
-    "indicators": 351
+    "indicators": 358
   },
   "techniques": [
     {
@@ -154,7 +154,7 @@
     },
     {
       "id": "T1595.002",
-      "score": 28,
+      "score": 29,
       "comment": "KQL hunt: ARTEX page reads (norma/0.4) and the enrichment probe that follows; KQL hunt: Accounts registered by a source that is also probing the application; KQL hunt: Application reconnaissance in web logs; KQL hunt: Metronomic request rates that match the ARTEX noise profiles; KQL hunt: The ARTEX container toolchain seen from one source; Sigma: ARTEX Agentic Attack Framework User Agent in Proxy Logs; Sigma: ARTEX Agentic Attack Framework User Agent in Web Logs; Sigma: ARTEX OAuth Callback Probe; Sigma: ARTEX Placeholder Probe Paths; Sigma: ARTEX Probe Marker in HTTP Request; Suricata: 380000"
     },
     {
@@ -244,6 +244,18 @@
       "source": "Datadog Security Labs",
       "sourceUrl": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/",
       "reported": "2026-11-09",
+      "framework": "artex",
+      "frameworks": ["artex"],
+      "type": "user_agent"
+    },
+    {
+      "value": "artex-canary-",
+      "confidence": "high",
+      "context": "Prefix of run-time canary user agents, artex-canary-<8 random lowercase letters and digits>, sent alone or at the end of a browser user agent to a public JSON API in December 2026, probably to catch blind or stored injection through the User-Agent header. The suffix changes between runs, so match the prefix. Chosen at ",
+      "actor": "ARTEX operators",
+      "source": "First-hand edge (CDN and WAF) logs reported in issue 120",
+      "sourceUrl": "https://github.com/ThreatDefence/agentic-attack-detections/issues/120",
+      "reported": "2026-12-11",
       "framework": "artex",
       "frameworks": ["artex"],
       "type": "user_agent"
@@ -460,6 +472,18 @@
       "source": "Datadog Security Labs",
       "sourceUrl": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/",
       "reported": "2026-11-09",
+      "framework": "artex",
+      "frameworks": ["artex"],
+      "type": "uri_string"
+    },
+    {
+      "value": "zzz-nonexistent",
+      "confidence": "high",
+      "context": "Stem of the placeholder paths requested once per host to learn what not found looks like: /zzz-nonexistent-404 and /zzz-nonexistent-probe-12345.txt in December 2026, besides the /zzz-nonexistent-xyz123 Wiz published. The suffix changes, so match the stem. Chosen by the agents, not in the public code",
+      "actor": "ARTEX operators",
+      "source": "First-hand edge (CDN and WAF) logs reported in issue 120",
+      "sourceUrl": "https://github.com/ThreatDefence/agentic-attack-detections/issues/120",
+      "reported": "2026-12-11",
       "framework": "artex",
       "frameworks": ["artex"],
       "type": "uri_string"
@@ -2757,6 +2781,66 @@
       "type": "string"
     },
     {
+      "value": "81682008",
+      "confidence": "high",
+      "context": "ARTEX console /icon.png since BaaRai/ARTEX b61306f7 (November 22 2026, web/src/app/icon.png resized). Older builds keep -1898746557. Hashed from a lab build of ad8d12f8",
+      "actor": "ARTEX operators",
+      "source": "ThreatDefence review of the ARTEX source code",
+      "sourceUrl": "https://github.com/BaaRai/ARTEX",
+      "reported": "2026-12-13",
+      "framework": "artex",
+      "frameworks": ["artex"],
+      "type": "favicon_mmh3"
+    },
+    {
+      "value": "-408041191",
+      "confidence": "high",
+      "context": "ARTEX console /logo.png since BaaRai/ARTEX b61306f7 (November 22 2026). Older builds served the same file as /icon.png (-1898746557)",
+      "actor": "ARTEX operators",
+      "source": "ThreatDefence review of the ARTEX source code",
+      "sourceUrl": "https://github.com/BaaRai/ARTEX",
+      "reported": "2026-12-13",
+      "framework": "artex",
+      "frameworks": ["artex"],
+      "type": "favicon_mmh3"
+    },
+    {
+      "value": "ARTEX-Assessment/1.0",
+      "confidence": "medium",
+      "context": "Opt-in label an operator can turn on per task for authorized assessments, sent as ARTEX-Assessment/1.0 or ARTEX-Assessment/1.0 (engagement=<reference>) by http custom tools (config/task_user_agents.go:15, docs/scanner-user-agent.md, ARTEX 0.7.x). Self-declared: confirm the engagement independently",
+      "actor": "ARTEX operators",
+      "source": "ThreatDefence review of the ARTEX source code",
+      "sourceUrl": "https://github.com/BaaRai/ARTEX",
+      "reported": "2026-12-13",
+      "framework": "artex",
+      "frameworks": ["artex"],
+      "type": "user_agent"
+    },
+    {
+      "value": "artex-exec-wrap",
+      "confidence": "high",
+      "context": "Wrapper that runs every agent command inside the per-task artex-worker container, as /usr/local/bin/artex-exec-wrap <timeout_ms> -- <argv> under uid 10001 (sandbox/docker.go:1486, cmd/artex-exec-wrap). The sandbox is the default since ARTEX 0.7.1. Host-side",
+      "actor": "ARTEX operators",
+      "source": "ThreatDefence review of the ARTEX source code",
+      "sourceUrl": "https://github.com/BaaRai/ARTEX",
+      "reported": "2026-12-13",
+      "framework": "artex",
+      "frameworks": ["artex"],
+      "type": "string"
+    },
+    {
+      "value": "artex-capture",
+      "confidence": "medium",
+      "context": "Proxy-Authorization user the task egress proxy sends to the recording proxy, artex-capture:<port>:<token>[:<task>] (sandbox/types.go:62, traffic/capture.go:43). Internal to the ARTEX host",
+      "actor": "ARTEX operators",
+      "source": "ThreatDefence review of the ARTEX source code",
+      "sourceUrl": "https://github.com/BaaRai/ARTEX",
+      "reported": "2026-12-13",
+      "framework": "artex",
+      "frameworks": ["artex"],
+      "type": "string"
+    },
+    {
       "value": "1.14.104.208",
       "confidence": "low",
       "context": "ARTEX and PentAGI consoles on one server, ports 8443 and 8787. An exposed console is not proof of malicious use",
@@ -3076,90 +3160,6 @@
       "source": "Threat Landscape",
       "sourceUrl": "https://threatlandscape.io/blog/antifox-artex-agentic-platform-iis-webshell-aws-secrets",
       "reported": "2026-11-13",
-      "framework": "artex",
-      "frameworks": ["artex"],
-      "type": "ipv4"
-    },
-    {
-      "value": "103.158.45.246",
-      "confidence": "medium",
-      "context": "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking",
-      "actor": "ARTEX operators",
-      "source": "FBI PSA I-120526-PSA",
-      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
-      "reported": "2026-12-05",
-      "framework": "artex",
-      "frameworks": ["artex"],
-      "type": "ipv4"
-    },
-    {
-      "value": "185.152.181.15",
-      "confidence": "medium",
-      "context": "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking",
-      "actor": "ARTEX operators",
-      "source": "FBI PSA I-120526-PSA",
-      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
-      "reported": "2026-12-05",
-      "framework": "artex",
-      "frameworks": ["artex"],
-      "type": "ipv4"
-    },
-    {
-      "value": "193.86.97.83",
-      "confidence": "medium",
-      "context": "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking",
-      "actor": "ARTEX operators",
-      "source": "FBI PSA I-120526-PSA",
-      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
-      "reported": "2026-12-05",
-      "framework": "artex",
-      "frameworks": ["artex"],
-      "type": "ipv4"
-    },
-    {
-      "value": "220.134.98.202",
-      "confidence": "medium",
-      "context": "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking",
-      "actor": "ARTEX operators",
-      "source": "FBI PSA I-120526-PSA",
-      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
-      "reported": "2026-12-05",
-      "framework": "artex",
-      "frameworks": ["artex"],
-      "type": "ipv4"
-    },
-    {
-      "value": "80.78.226.43",
-      "confidence": "medium",
-      "context": "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking",
-      "actor": "ARTEX operators",
-      "source": "FBI PSA I-120526-PSA",
-      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
-      "reported": "2026-12-05",
-      "framework": "artex",
-      "frameworks": ["artex"],
-      "type": "ipv4"
-    },
-    {
-      "value": "109.120.37.30",
-      "confidence": "medium",
-      "context": "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking",
-      "actor": "ARTEX operators",
-      "source": "FBI PSA I-120526-PSA",
-      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
-      "reported": "2026-12-05",
-      "framework": "artex",
-      "frameworks": ["artex"],
-      "type": "ipv4"
-    },
-    {
-      "value": "185.160.21.61",
-      "confidence": "medium",
-      "context": "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking",
-      "actor": "ARTEX operators",
-      "source": "FBI PSA I-120526-PSA",
-      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261205",
-      "reported": "2026-12-05",
       "framework": "artex",
       "frameworks": ["artex"],
       "type": "ipv4"
