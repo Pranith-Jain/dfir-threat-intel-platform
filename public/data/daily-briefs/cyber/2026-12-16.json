@@ -1,0 +1,111 @@
+{
+  "type": "cyber",
+  "date": "2026-12-16",
+  "threatLevel": "",
+  "executiveSummary": "Verify exposed systems today; do not treat this brief as evidence of a local OT incident. CISA- and JPCERT/CC-attributed alerts report active exploitation affecting Microsoft IIS and classic ASP.NET. Internet-facing hosts that support operations or share privileged access with OT warrant immediate review. Patching does not revoke stolen application keys. CISA Alert · JPCERT/CC Advisory The December advisories for Schneider Electric controllers and Siemens SENTRON energy monitoring warrant immediate exposure checks: the supplied excerpts list no product fix and report no active exploitation. Schneider Advisory · Siemens Advisory Earlier joint reporting describes reconnaissance and capability development against Siemens S7 controllers, with no confirmed facility compromise. Separately, French attribution and EU sanctions concerning supermarket refrigeration point to reported sabotage in food retail, not water or wastewater. S7 Advisory · Supporting Report No supplied record confirms a malicious compromise of a water or wastewater system, a water-service interruption, or an AI-caused disruption of an industrial process.",
+  "keyFindings": [
+    {
+      "title": "Network management is a priority. Reported exploitation of PAN-OS and Fortinet m",
+      "summary": "Network management is a priority. Reported exploitation of PAN-OS and Fortinet management products could affect boundary availability or administration. Verify the exact configuration and release before scheduling changes. CISA Notice"
+    },
+    {
+      "title": "Virtualization can bring enterprise vulnerabilities into OT scope. Verify the re",
+      "summary": "Virtualization can bring enterprise vulnerabilities into OT scope. Verify the reported vCenter KEV addition first where vCenter manages virtualized HMIs, historians, or other plant-support workloads. CISA Notice"
+    },
+    {
+      "title": "Water-sector exercise evidence supports tighter jump-host controls. An authorize",
+      "summary": "Water-sector exercise evidence supports tighter jump-host controls. An authorized assume-breach exercise reached an OT DMZ bastion, but outbound filtering blocked the callback. No controller access or process disruption was reported. Exercise Advisory"
+    },
+    {
+      "title": "AI framework observations do not establish autonomy. Microsoft and incident resp",
+      "summary": "AI framework observations do not establish autonomy. Microsoft and incident responders reportedly observed ARTEX in some IIS intrusions. The reporting does not establish how much was autonomous or link those cases to OT. Supporting Report"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [
+      "Industrial control and engineering: Siemens SIMATIC S7, SENTRON, Polarion and COMOS; Schneider Electric Modicon, PacDrive, EcoStruxure Microgrid and battery energy storage equipment using CODESYS Control; Advantech Modbus/OPC UA gateways. Belden products are flagged, but specific affected devices are not supplied. Boundary, management, and recovery: Palo Alto Networks PAN-OS; Fortinet FortiManager and FortiAnalyzer, including reported cloud editions; Citrix NetScaler; F5 BIG-IP APM; Cisco routing and Secure Email Gateway; Broadcom VMware vCenter; Acronis Backup. Check versions and configurations against the cited event sources. Enterprise and development: Microsoft IIS/classic ASP.NET, Exchange Server, Exchange Online and Azure API Management; Zimbra Collaboration Suite; Mitel MiCollab and MiVoice Business Solution Virtual Instance; PingIDM; Vite; GitHub Enterprise Server and Nx Console. Exchange Online spoofing and on-premises Exchange exploitation are separate events."
+    ],
+    "sectors": [
+      "Food retail: Reported refrigeration-controller targeting in France; the cited installation footprint is not a verified outage or victim count. View Article Energy and critical manufacturing: Product exposure through industrial controls, engineering software, and energy monitoring; reported espionage involving energy entities does not establish process impact. Industrial Advisory",
+      "Espionage Advisory Water and wastewater: Controller and remote-access exposure are conditional; the cited water operator was part of an authorized exercise. Exercise Advisory Government, healthcare, education, and commercial organizations: Sectors cited in IIS reporting. The nuclear-fusion research report concerns enterprise communications; it does not establish a safety-system outage. IIS Reporting",
+      "UKAEA Reporting"
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "Shahid Kaveh: Reported French attribution ties the Iran-linked group to refrigeration-controller attacks. Do not extend that attribution to S7, IIS, or water systems. View Article",
+        "FSB Center 16: A joint advisory links the Russian service to router targeting. Separately, a UK energy incident and Microsoft's moderate-confidence Storm-2453/Turla assessment warrant tracking; the records do not establish a shared intrusion chain. Router Advisory",
+        "LAUNDRY BEAR: Reported Zimbra espionage includes energy and defense entities; no OT compromise is documented. Joint Advisory",
+        "Ransomware: Operation Dystopia reportedly disrupted Akira infrastructure but did not demonstrate that the group can no longer operate. SafePay, Gunra, and Qilin reporting reinforces the need to protect shared identity and recovery services. Akira Report · SafePay Advisory"
+      ]
+    }
+  ],
+  "relevance": "Direct exposure: Controllers, industrial gateways, and energy monitors can affect control, telemetry, or supervisory visibility. Check actual device inventory and authorized network paths rather than inferring exposure from a vendor name. Indirect exposure: Public web services, identity platforms, VPNs, virtualization, backup consoles, and engineering tools become OT priorities when they support plant operations, share privileged credentials, or can reach OT management networks. Check those dependencies before isolating equipment or changing firewall rules. Water and wastewater: The strongest site-level lessons concern controller exposure and IT-to-OT access. An EPA oversight report adds preparedness context, not evidence of an intrusion. Oversight Reporting",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "CVE-2026-127148 · Schneider Electric/CODESYS: Reported CVSS 9.8; no fix listed in the excerpt. Restrict programming access and verify affected product lines and remediation status. Security Advisory",
+        "CVE-2026-98432 · Siemens SENTRON 7KT PAC1261: Reported CVSS 9.8; all product versions listed, no fix identified. Limit connectivity to trusted services in the controlled zone. Security Advisory",
+        "CVE-2026-136204 · SIMATIC S7 web server: Legacy sessions may persist after account deletion. Confirm device-specific guidance before restricting legacy web access or applying firmware updates. Security Advisory",
+        "CVE-2026-73172 and CVE-2026-73173 · Advantech industrial gateways: Check inventory and reachability. Model identifiers vary in the excerpt, and it does not specify fixed firmware. This is an earlier disclosure, not a new exploitation report. Vulnerability Bulletin",
+        "Siemens engineering software: Verify Polarion V2506 applicability with Siemens because the excerpt's entries differ; V2506.2610 meets the thresholds given there. COMOS versions before 10.6.2 are reported affected by PDFium flaws; restrict untrusted imports and validate the update. Polarion Advisory · COMOS Advisory"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Initial access: Reported exploitation of public-facing systems and spearphishing via attachments or links (T1566.001 and T1566.002 in the StormBamboo reporting). Prioritize mail, web, and endpoint correlation.",
+      "Persistence and credential access: Reported web shells, suspected application-key exposure, and unusual privileged logons. Check for related endpoint behavior and follow-on session activity; single indicators are not proof.",
+      "Discovery and collection: Watch for unexpected router configuration exports and access to sensitive application configuration. The reported LAUNDRY BEAR mapping to T1588.007 reflects suspected AI assistance, not independently confirmed use.",
+      "Impact: Reported ransomware encryption and backup destruction are enterprise behaviors that can impair OT recovery. Watch industrial sites for unexpected engineering sessions, unauthorized logic writes, telemetry loss, and changes without approved work orders."
+    ],
+    "mitreIds": [
+      "T1566.001",
+      "T1566.002",
+      "T1588.007"
+    ]
+  },
+  "outlook72h": "0-24 hours: Assign owners to each exposed priority asset, verify current advisories and affected builds, preserve telemetry, and restrict unnecessary access with OT approval. 24-48 hours: Apply validated fixes where available, confirm restarts and operational health, review historical logs, and scope secret rotation and session revocation where exposure is suspected. 48-72 hours: Recheck reachability, review remaining exceptions with operations, and validate recovery for critical dependencies. Record which issues remain unverified or lack a fix. Escalation triggers: Corroborated unauthorized execution, credential misuse, configuration or controller changes, or compromise of an asset with trusted access to OT. An affected critical controller or boundary interface reachable from an untrusted network warrants immediate exposure escalation even without intrusion evidence. No specific facility outage or attack timing can be forecast from the supplied material.",
+  "relatedCves": [
+    "CVE-2026-142748",
+    "CVE-2026-105519",
+    "CVE-2026-127148",
+    "CVE-2026-0342",
+    "CVE-2026-98432",
+    "CVE-2026-136204",
+    "CVE-2026-73172",
+    "CVE-2026-73173",
+    "CVE-2026-145705",
+    "CVE-2025-66376",
+    "CVE-2026-147577",
+    "CVE-2026-141110",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-123903",
+    "CVE-2026-142119",
+    "CVE-2026-80325",
+    "CVE-2026-80326",
+    "CVE-2026-139934",
+    "CVE-2026-145693",
+    "CVE-2026-87887",
+    "CVE-2026-140097",
+    "CVE-2026-143204",
+    "CVE-2026-143466",
+    "CVE-2026-141248",
+    "CVE-2026-151669",
+    "CVE-2026-147450",
+    "CVE-2026-113585",
+    "CVE-2026-40554",
+    "CVE-2026-71412",
+    "CVE-2026-127144",
+    "CVE-2026-125615",
+    "CVE-2026-132225"
+  ]
+}
