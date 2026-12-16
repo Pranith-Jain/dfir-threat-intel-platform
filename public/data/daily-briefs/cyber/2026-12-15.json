@@ -1,0 +1,106 @@
+{
+  "type": "cyber",
+  "date": "2026-12-15",
+  "threatLevel": "",
+  "executiveSummary": "Verify PLC exposure and investigate exposed web and remote-access systems first. An August advisory attributed to CISA and partner agencies reports reconnaissance and capability development against Siemens S7 controllers, including equipment used in water and wastewater. It does not establish a successful controller compromise, water-service outage, or safety incident, and the supplied material does not establish that activity continued into December. Security Advisory December reporting describes active exploitation of classic ASP.NET on IIS and attempts to obtain application secrets that could preserve access after patching. Separate reporting flags F5 BIG-IP APM exploitation where affected deployments use a VDI profile. Neither report identifies an OT victim; local urgency depends on exposure and whether these systems provide access to operations. IIS Advisory · F5 Report CISA-attributed advisories warrant immediate exposure or safety review for Sungrow Logger1000A and Dynon SkyView HDX, even without reports of known public exploitation. Do not treat technical severity as evidence of an active attack. Sungrow Advisory · Dynon Advisory",
+  "keyFindings": [
+    {
+      "title": "Central firewall management is a priority. Reported FortiManager/FortiAnalyzer e",
+      "summary": "Central firewall management is a priority. Reported FortiManager/FortiAnalyzer exploitation warrants urgent review wherever those systems administer or monitor IT/OT boundaries. Palo Alto Networks separately reported exploitation attempts against PAN-OS devices with active SAML profiles; attempts do not establish firewall compromise or downtime. Fortinet Report · PAN-OS Report"
+    },
+    {
+      "title": "Patch status is not proof of eviction. Reporting attributed to Google Threat Int",
+      "summary": "Patch status is not proof of eviction. Reporting attributed to Google Threat Intelligence Group and Mandiant describes Plume Castle persistence on NetScaler appliances that reportedly survived firmware upgrades. The appliance entry vector was not established. Supporting Report"
+    },
+    {
+      "title": "Water-sector exercise evidence supports retaining outbound controls. In an autho",
+      "summary": "Water-sector exercise evidence supports retaining outbound controls. In an authorized CISA assessment, outbound filtering blocked a simulated callback from an OT DMZ bastion and defenders isolated the host. No control-system access or water-service disruption was reported. Assessment"
+    },
+    {
+      "title": "Alarm and telemetry loss may not appear in gateway logs. A CISA-attributed advis",
+      "summary": "Alarm and telemetry loss may not appear in gateway logs. A CISA-attributed advisory says reachable embedded database services in affected Cirrus Link modules could allow disruption to alarm persistence or buffered telemetry without a gateway log entry. No exploitation is reported. Security Advisory"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [
+      "Industrial and safety-related: Siemens SIMATIC S7 and engineering software; Advantech WISE and EKI gateways; Cirrus Link MQTT and injector modules hosted on Inductive Automation Ignition; Systerel S2OPC; AVEVA Pipeline Integrity Monitor; Sungrow Logger1000A; Sunhillo Sureline; Dynon SkyView HDX; FUXA SCADA/HMI, Baylan metering, and Frauscher diagnostics. Belden product and version applicability are not supplied. Perimeter and operational support: F5 BIG-IP APM, Fortinet FortiManager/FortiAnalyzer, PAN-OS, Citrix NetScaler, Cisco Secure Email Gateway, Mitel MiCollab/MiVoice Business SVI, Microsoft IIS/ASP.NET/SharePoint/Exchange, and Ivanti ITSM. Review Vite, TeamCity, GitHub Enterprise Server and HCP Terraform for deployment authority or secrets that can reach OT. Product mentions in incident reports do not necessarily mean those products are vulnerable."
+    ],
+    "sectors": [
+      "Direct relevance, not confirmed victim status: Water and wastewater, energy, and manufacturing use some of the equipment in the advisories. Transportation and aviation have separate safety and availability concerns. Reported enterprise targeting or disruption: Government, telecommunications, aerospace, defense, energy, and healthcare appear in incident and campaign reporting. The UKAEA account documents email and collaboration disruption, not a fusion research equipment or energy-supply outage. UKAEA Coverage"
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "Russia-linked reporting: A joint advisory attributes router compromises and configuration theft to FSB Center 16. UK reporting separately attributes a June energy-sector incident to that organization; it does not prove that the router activity was the incident's entry path. Microsoft's reported Storm-2453 link to Secret Blizzard carries moderate confidence and is not a case-level link to the UK incident. Joint Advisory · UK Energy Report",
+        "China-linked reporting: Keep the suspected Plume Castle activity separate from the government-linked activity associated with Integrity Technology Group and the StormBamboo phishing reports. The records do not establish one operator or shared OT targeting. Plume Castle Report · Joint Advisory",
+        "Ransomware: Reported disruptions to Akira and Kazu infrastructure do not demonstrate that either group can no longer operate. Akira's port claim is unverified. SafePay and Qilin reporting supports continuing credential, segmentation, and recovery checks, not declaring an OT incident. Akira Report · SafePay Advisory"
+      ]
+    }
+  ],
+  "relevance": "Direct OT: PLCs, industrial gateways, embedded alarm and telemetry services, OPC UA discovery, and sector-specific monitoring equipment warrant asset-level verification. Verify reachability from vendor access, remote sites, and enterprise networks before changing production controls. OT-adjacent: Firewalls, remote-access brokers, web portals, ITSM, identity services, build pipelines, and backups increase operational risk only where they can reach OT, administer an OT dependency, or interrupt a service operations need. Water and wastewater: The supplied exercise shows why the OT DMZ matters. The EPA audit coverage identifies readiness and funding gaps, not a new intrusion. Validate manual operating procedures, reporting contacts, and recovery dependencies locally. CISA Assessment · Audit Coverage",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Cirrus Link modules for Ignition - CVE-2026-134908: Reported module fixes are 4.0.37 for Ignition 8.1.x and 5.0.5 for Ignition 8.3.x; these are not Ignition core updates. Confirm the specific module and coordinate verification of alarms and buffered telemetry. Security Advisory",
+        "Systerel S2OPC - CVE-2026-142466: Applies to the non-default OPC UA Discovery Server role. Confirm deployment before prioritizing upgrade to the reported fixed version 1.7.4. Security Advisory",
+        "Advantech: Verify WISE-6610/WISE-6610P CVE-2026-79697 and CVE-2026-79698 and the reported firmware fix. Reported public exploit availability is not evidence of active exploitation. The separate EKI gateway bulletin has conflicting model labels; confirm model and firmware with the vendor. WISE Bulletin · EKI Bulletin",
+        "Sector-specific equipment: Sungrow Logger1000A, Sunhillo Sureline, and Dynon SkyView HDX warrant exposure and operational safety review. The Sunhillo excerpt's vulnerability count conflicts with its body; the Dynon excerpt lists no fix. Details and links are in the escalation cards below."
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Exploit Public-Facing Application (T1190); Web Shell (T1505.003): Review exposed IIS hosts for unauthorized web files and anomalous worker-process activity; correlate web and endpoint timestamps. IIS Advisory",
+      "Supply Chain Compromise (T1195): Review provenance, signing material, and build identity changes after reported compromise of trusted release or developer channels. GitHub Report",
+      "Valid Accounts (T1078); Data Encrypted for Impact (T1486): Hunt anomalous remote logons and unauthorized privileged accounts; test recovery of critical services from isolated backups. SafePay Advisory",
+      "OT monitoring: Investigate unexpected engineering connections, controller writes outside approved change windows, and logic deviations without work orders. These are defensive monitoring priorities, not observed process manipulation. S7 Advisory"
+    ],
+    "mitreIds": [
+      "T1190",
+      "T1505.003",
+      "T1195",
+      "T1078",
+      "T1486"
+    ]
+  },
+  "outlook72h": "0-24 hours: Confirm asset owners, versions, external reachability, and operational trust paths for the five priorities. Route affected avionics and other safety-relevant deployments to the responsible maintenance and safety teams. Preserve volatile or short-retention evidence where compromise is suspected. 24-48 hours: Apply verified fixes or approved temporary restrictions to priority assets. Review web-server persistence, gateway administration, identity activity, and unexpected controller changes. Track assets awaiting vendor confirmation separately from patched assets. 48-72 hours: Confirm running versions, failover, access restrictions, alarm retention, and recovery readiness. Escalate immediately if an affected controller is reachable from an untrusted network, a credible compromise indicator appears on an OT-connected host, or unexplained controller or boundary configuration changes are detected. This is a defensive planning window, not a prediction of a specific attack or outage.",
+  "relatedCves": [
+    "CVE-2026-142748",
+    "CVE-2026-105519",
+    "CVE-2026-145717",
+    "CVE-2026-144435",
+    "CVE-2026-147577",
+    "CVE-2026-0342",
+    "CVE-2026-131530",
+    "CVE-2026-140097",
+    "CVE-2026-134908",
+    "CVE-2026-142466",
+    "CVE-2026-79697",
+    "CVE-2026-79698",
+    "CVE-2026-56164",
+    "CVE-2026-81821",
+    "CVE-2026-81822",
+    "CVE-2026-125615",
+    "CVE-2026-87887",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-107189",
+    "CVE-2026-136270",
+    "CVE-2026-143204",
+    "CVE-2026-143466",
+    "CVE-2026-132225",
+    "CVE-2026-67280",
+    "CVE-2026-141248",
+    "CVE-2026-71412",
+    "CVE-2026-127118",
+    "CVE-2026-113585",
+    "CVE-2026-40554"
+  ]
+}
