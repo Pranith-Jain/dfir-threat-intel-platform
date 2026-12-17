@@ -7,34 +7,35 @@
   "description": "Static security scanner for ML model files — detects pickle bombs, Keras Lambda RCE and GGUF template injection, and generates CycloneDX / SPDX AI-BOMs (AIBOM) as EU AI Act, CRA and FDA §524B evidence.",
   "homepage": "https://www.aisbom.io/",
   "added": "2026-09-14",
-  "checkedAt": "2026-12-12T03:19:57Z",
-  "pushedAt": "2026-12-06",
-  "daysIdle": 6,
+  "checkedAt": "2026-12-17T03:19:34Z",
+  "pushedAt": "2026-12-14",
+  "daysIdle": 3,
   "archived": false,
   "license": "Apache-2.0",
   "upstream": {
     "entry": { "category": "scanner", "repo": "Lab700xOrg/aisbom", "scope": ["modfile"], "added": "2026-09-14" },
     "written": {
-      "description": "Produces the compliance artefact as well as the verdict: a CycloneDX or SPDX bill of materials for a model file, alongside the Keras, GGUF and ONNX payloads it found while reading it."
+      "description": "Checks a model file for code that runs when it loads, such as pickle bombs, Keras Lambda layers and GGUF chat-template escapes, and writes a CycloneDX or SPDX bill of materials as compliance evidence. It can scan a Hugging Face model over HTTP without downloading the weights."
     },
     "derived": {
-      "checked_at": "2026-12-12T03:19:57Z",
+      "checked_at": "2026-12-17T03:19:34Z",
       "cloned": true,
       "alive": {
         "archived": false,
-        "pushed_at": "2026-12-06",
-        "days_since_push": 6,
-        "total_commits": 272,
-        "last100_span_days": 118,
+        "pushed_at": "2026-12-14",
+        "days_since_push": 3,
+        "total_commits": 274,
+        "last100_span_days": 121,
         "last100_authors": 2,
-        "last_commit_sha": "1800fc8",
-        "last_commit_message": "fix: an object NEWOBJ builds from an allowlisted class is not an import name (#174)\n\n* fix: an object NEWOBJ builds from an allowlisted class is not an import name\n\njoblib 1.5 and later write an object array as a second pickle inside the\nfile, read with a fresh memo, and reuse a memo slot number that the first\npart gave to a NumpyArrayWrapper built by NEWOBJ. Walked as one stream,\nthat object looked like a name computed at load time, and every such file\nwas rated CRITICAL as UNRESOLVED_IMPORT.\n\nAn unpickler takes an import name only if it is exactly a str. A NEWOBJ\nresult is now treated as an ordinary object when its class is on strict\nmode's allowlist and is not str or an alias of it. Other classes keep\ncounting as a possible name: ast.Index.__new__, for one, returns its\nargument unchanged. REDUCE, OBJ and INST are unchanged, because they can\ncall a function that returns a string.\n\n* fix: exempt only NEWOBJ classes checked one by one\n\nA whole allowlisted package can hold str under another name: NumPy\n1.26's numpy.compat.py3k.unicode and basestring both pass the allowlist.\nThe exemption is now the one class the joblib layout needs,\njoblib.numpy_pickle.NumpyArrayWrapper, which inherits object.__new__ in\njoblib 1.3, 1.5 and 1.6. Every other NEWOBJ result still counts as a\npossible name.",
-        "last_commit_at": "2026-12-04",
-        "releases": 55,
-        "latest_release_at": "2026-11-30",
-        "days_since_release": 12,
-        "days_idle": 6,
-        "relocated": false
+        "last_commit_sha": "3106c8c",
+        "last_commit_message": "docs(changelog): list the path-markup and tensor-shape fixes in 1.9.0 (#177)",
+        "last_commit_at": "2026-12-14",
+        "releases": 56,
+        "latest_release_at": "2026-12-13",
+        "days_since_release": 4,
+        "days_idle": 3,
+        "relocated": false,
+        "gone": false
       },
       "identity": {
         "canonical_repo": "Lab700xOrg/aisbom",
@@ -87,7 +88,18 @@
       },
       "substrate": { "bundled": [], "manifests": [] },
       "rebadge": [],
-      "risk": { "licence": false, "install": false, "phones_home": false, "opaque": false, "host_access": false }
+      "risk": {
+        "licence": false,
+        "install": false,
+        "phones_home": false,
+        "opaque": false,
+        "host_access": false,
+        "advisory": false
+      },
+      "advisories": { "total": 1, "open": 0, "worst": "high", "latest_at": "2026-12-14" },
+      "risk_where": {},
+      "risk_revision": "3106c8c93ed4a47385b5320a8e41bf1914145b3d",
+      "risk_evidence": {}
     }
   }
 }

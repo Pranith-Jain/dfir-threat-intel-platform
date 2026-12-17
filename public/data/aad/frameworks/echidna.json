@@ -1,0 +1,112 @@
+{
+  "slug": "echidna",
+  "name": "Echidna",
+  "description": "Pentest collaboration server that holds testers' shells and suggests the next command with an LLM; its API has no authentication",
+  "seenIn": "No public report of use in an attack. Covered from its source code",
+  "counts": {
+    "kqlHunts": 2,
+    "analytics": 1,
+    "sigma": 1,
+    "suricata": 4,
+    "yara": 2,
+    "indicators": 5
+  },
+  "techniques": [
+    {
+      "id": "T1057",
+      "score": 2,
+      "comment": "KQL hunt: Echidna's API server on a host you monitor; Sigma: Echidna Pentest Server Helper Commands"
+    },
+    {
+      "id": "T1059",
+      "score": 1,
+      "comment": "Sentinel analytics: Echidna pentest server running on a host"
+    },
+    {
+      "id": "T1059.004",
+      "score": 5,
+      "comment": "KQL hunt: Echidna's API reached over the network: shell commands sent to it, and connections from outside your network; KQL hunt: Echidna's API server on a host you monitor; Sigma: Echidna Pentest Server Helper Commands; Suricata: 3817341 TD Echidna API command sent to a terminal shell; YARA: Echidna_Shell_History"
+    },
+    {
+      "id": "T1071.001",
+      "score": 3,
+      "comment": "Suricata: 3817342 TD Echidna API shell state answer; Suricata: 3817343 TD Echidna terminal prompt in an API answer; Suricata: 3817344 TD Echidna web console page"
+    },
+    {
+      "id": "T1133",
+      "score": 1,
+      "comment": "KQL hunt: Echidna's API reached over the network: shell commands sent to it, and connections from outside your network"
+    },
+    {
+      "id": "T1588.002",
+      "score": 1,
+      "comment": "YARA: Echidna_Source"
+    }
+  ],
+  "indicators": [
+    {
+      "value": "@ECHIDNA$",
+      "confidence": "high",
+      "context": "Prompt of every Echidna terminal: the API server starts bash and types PS1=<user>@ECHIDNA$ (server/api_server/routes/shell.js:12-13,153). In API log answers and in the account's shell history",
+      "actor": "Echidna operators",
+      "source": "ThreatDefence review of the Echidna source code",
+      "sourceUrl": "https://github.com/Echidna-Pentest/Echidna/blob/711128bdcfa0b77eb9060b84a21d3c8f4973cbfd/server/api_server/routes/shell.js#L12-L13",
+      "reported": "2025-08-24",
+      "framework": "echidna",
+      "frameworks": ["echidna"],
+      "type": "string"
+    },
+    {
+      "value": "/shell/env",
+      "confidence": "low",
+      "context": "Echidna API path /terminals/<n>/shell/env, answered with {\"currenthost\":...,\"currentcommand\":...} (server/api_server/routes/shell.js:484-487); the command path is /terminals/<n>/shell. Context only",
+      "actor": "Echidna operators",
+      "source": "ThreatDefence review of the Echidna source code",
+      "sourceUrl": "https://github.com/Echidna-Pentest/Echidna/blob/711128bdcfa0b77eb9060b84a21d3c8f4973cbfd/server/api_server/routes/shell.js#L471-L487",
+      "reported": "2025-08-24",
+      "framework": "echidna",
+      "frameworks": ["echidna"],
+      "type": "uri_string"
+    },
+    {
+      "value": "{\"currenthost\":\"",
+      "confidence": "medium",
+      "context": "Start of Echidna's shell state answer {\"currenthost\":\"<host>\",\"currentcommand\":\"<name>\"} (server/api_server/routes/shell.js:143,486)",
+      "actor": "Echidna operators",
+      "source": "ThreatDefence review of the Echidna source code",
+      "sourceUrl": "https://github.com/Echidna-Pentest/Echidna/blob/711128bdcfa0b77eb9060b84a21d3c8f4973cbfd/server/api_server/routes/shell.js#L143",
+      "reported": "2025-08-24",
+      "framework": "echidna",
+      "frameworks": ["echidna"],
+      "type": "string"
+    },
+    {
+      "value": "<title>echidna-web</title>",
+      "confidence": "medium",
+      "context": "Title of Echidna's Vue 2 web console on 8080, which vue-cli takes from the package name echidna-web (server/web_server/package.json:2; inferred from vue-cli defaults)",
+      "actor": "Echidna operators",
+      "source": "ThreatDefence review of the Echidna source code",
+      "sourceUrl": "https://github.com/Echidna-Pentest/Echidna/blob/711128bdcfa0b77eb9060b84a21d3c8f4973cbfd/server/web_server/package.json#L2",
+      "reported": "2025-08-24",
+      "framework": "echidna",
+      "frameworks": ["echidna"],
+      "type": "string"
+    },
+    {
+      "value": "/commands/agent_react.py",
+      "confidence": "high",
+      "context": "Echidna's LLM agent script, started by the API server as python3 <api_server>/commands/agent_react.py; also /commands/agent_validation.py (server/api_server/echidna.json; routes/chats.js:177,336)",
+      "actor": "Echidna operators",
+      "source": "ThreatDefence review of the Echidna source code",
+      "sourceUrl": "https://github.com/Echidna-Pentest/Echidna/blob/711128bdcfa0b77eb9060b84a21d3c8f4973cbfd/server/api_server/routes/chats.js#L170-L200",
+      "reported": "2025-08-24",
+      "framework": "echidna",
+      "frameworks": ["echidna"],
+      "type": "string"
+    }
+  ],
+  "indicatorsTruncated": false,
+  "upstreamUrl": "https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/echidna",
+  "source": "github.com/ThreatDefence/agentic-attack-detections",
+  "license": "MIT"
+}

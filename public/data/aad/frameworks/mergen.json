@@ -1,0 +1,172 @@
+{
+  "slug": "mergen",
+  "name": "Mergen",
+  "description": "Rebrand of CyberStrike on OpenCode with an injection prober and an autonomous campaign mode",
+  "seenIn": "No public report of use in an attack. Covered from its source code",
+  "counts": {
+    "kqlHunts": 2,
+    "analytics": 1,
+    "sigma": 2,
+    "suricata": 8,
+    "yara": 2,
+    "indicators": 10
+  },
+  "techniques": [
+    {
+      "id": "T1059",
+      "score": 5,
+      "comment": "KQL hunt: Mergen on a host you monitor; Sentinel analytics: Mergen offensive agent run on a host; Sigma: Mergen Engagement Files Written; Sigma: Mergen Offensive Agent CLI Started; YARA: Mergen_Firewall_Audit_Log"
+    },
+    {
+      "id": "T1071.001",
+      "score": 3,
+      "comment": "Suricata: 3817366 TD Mergen client request to a Mergen server (x-mergen-directory); Suricata: 3817367 TD Mergen server in API-only mode; Suricata: 3817368 TD Mergen web console page"
+    },
+    {
+      "id": "T1190",
+      "score": 3,
+      "comment": "KQL hunt: Mergen in web and proxy logs: its probe markers against your sites, and its own user agents leaving your network; Suricata: 3817361 TD Mergen inject_probe Django template add marker in URI; Suricata: 3817362 TD Mergen inject_probe Django template add marker in request body"
+    },
+    {
+      "id": "T1588.002",
+      "score": 1,
+      "comment": "YARA: Mergen_Source_Or_Binary"
+    },
+    {
+      "id": "T1594",
+      "score": 1,
+      "comment": "Suricata: 3817365 TD Mergen user agent"
+    },
+    {
+      "id": "T1595.002",
+      "score": 5,
+      "comment": "KQL hunt: Mergen in web and proxy logs: its probe markers against your sites, and its own user agents leaving your network; KQL hunt: Mergen on a host you monitor; Sigma: Mergen Offensive Agent CLI Started; Suricata: 3817363 TD Mergen inject_probe XSS tag probe data-p nonce in URI; Suricata: 3817364 TD Mergen inject_probe XSS tag probe data-p nonce in request body"
+    }
+  ],
+  "indicators": [
+    {
+      "value": "7919*6841",
+      "confidence": "medium",
+      "context": "Template expression operands of PentestCode's inject_probe SSTI payloads ({{7919*6841}}, ${7919*6841}, <%= 7919*6841 %> and six more); it looks for 54173879 in the answer. Built from MATH_MARKER {a: 7919, b: 6841} (packages/opencode/src/tool/inject-probe.ts:19,32-42). Mergen sends the same expression in the same syntax",
+      "actor": "PentestCode operators",
+      "source": "ThreatDefence review of the PentestCode source code",
+      "sourceUrl": "https://github.com/s0ld13rr/pentestcode/blob/b7db9ccbe83d62bd6ead8b57b6a1f5070e9a7fab/packages/opencode/src/tool/inject-probe.ts#L19",
+      "reported": "2026-11-05",
+      "framework": "pentestcode",
+      "frameworks": ["pentestcode", "mergen"],
+      "type": "string"
+    },
+    {
+      "value": "mergen",
+      "confidence": "high",
+      "context": "Exact user agent Mergen's webfetch tool retries with after a 403 with cf-mitigated: challenge (packages/mergen/src/tool/webfetch.ts:69-72). Upstream OpenCode sends opencode here",
+      "actor": "Mergen operators",
+      "source": "ThreatDefence review of the Mergen source code",
+      "sourceUrl": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/tool/webfetch.ts#L69-L72",
+      "reported": "2026-09-21",
+      "framework": "mergen",
+      "frameworks": ["mergen"],
+      "type": "user_agent"
+    },
+    {
+      "value": "mergen/",
+      "confidence": "high",
+      "context": "Prefix of Mergen's own user agents: mergen/<channel>/<version>/<client> on the models.dev catalog fetch, mergen/<version> on model calls (packages/mergen/src/installation/index.ts:194, provider/models.ts:144-147, session/llm.ts:222)",
+      "actor": "Mergen operators",
+      "source": "ThreatDefence review of the Mergen source code",
+      "sourceUrl": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/installation/index.ts#L194",
+      "reported": "2026-09-21",
+      "framework": "mergen",
+      "frameworks": ["mergen"],
+      "type": "user_agent"
+    },
+    {
+      "value": "x-mergen-directory",
+      "confidence": "high",
+      "context": "Request header every Mergen client sends to a Mergen server (packages/sdk/js/src/client.ts:24; allowed by CORS in packages/mergen/src/server/server.ts:109)",
+      "actor": "Mergen operators",
+      "source": "ThreatDefence review of the Mergen source code",
+      "sourceUrl": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/sdk/js/src/client.ts#L24",
+      "reported": "2026-09-21",
+      "framework": "mergen",
+      "frameworks": ["mergen"],
+      "type": "http_header"
+    },
+    {
+      "value": "7919191",
+      "confidence": "high",
+      "context": "Operand of Mergen's Django SSTI probe {{ 7919191|add:6841 }}; it looks for 7926032 in the answer (packages/mergen/src/tool/inject-probe.ts:169-177)",
+      "actor": "Mergen operators",
+      "source": "ThreatDefence review of the Mergen source code",
+      "sourceUrl": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/tool/inject-probe.ts#L169-L177",
+      "reported": "2026-09-21",
+      "framework": "mergen",
+      "frameworks": ["mergen"],
+      "type": "string"
+    },
+    {
+      "value": "data-p=m",
+      "confidence": "medium",
+      "context": "Start of Mergen's XSS tag probe <tag/data-p=m<10 hex>> for eleven tags (packages/mergen/src/tool/inject-probe.ts:1125-1131, nonce at :411-413). Match with the 10 hex digits",
+      "actor": "Mergen operators",
+      "source": "ThreatDefence review of the Mergen source code",
+      "sourceUrl": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/tool/inject-probe.ts#L1125-L1131",
+      "reported": "2026-09-21",
+      "framework": "mergen",
+      "frameworks": ["mergen"],
+      "type": "string"
+    },
+    {
+      "value": "API-only mode. Use 'mergen web' for the web interface.",
+      "confidence": "high",
+      "context": "Answer of a Mergen server started with mergen serve to any non-API path (packages/mergen/src/server/server.ts:575-581)",
+      "actor": "Mergen operators",
+      "source": "ThreatDefence review of the Mergen source code",
+      "sourceUrl": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/server/server.ts#L575-L581",
+      "reported": "2026-09-21",
+      "framework": "mergen",
+      "frameworks": ["mergen"],
+      "type": "string"
+    },
+    {
+      "value": ".mergen/firewall-audit.jsonl",
+      "confidence": "high",
+      "context": "Mergen's scope firewall audit log in the project folder, one JSON line per blocked or warned tool call (packages/mergen/src/scope/index.ts:72)",
+      "actor": "Mergen operators",
+      "source": "ThreatDefence review of the Mergen source code",
+      "sourceUrl": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/scope/index.ts#L72",
+      "reported": "2026-09-21",
+      "framework": "mergen",
+      "frameworks": ["mergen"],
+      "type": "file_path"
+    },
+    {
+      "value": ".mergen/findings/",
+      "confidence": "medium",
+      "context": "Folder of Mergen's exported PoC scripts, .mergen/findings/<session>/poc/*.sh and *.py (packages/mergen/src/tool/export-poc.ts:69)",
+      "actor": "Mergen operators",
+      "source": "ThreatDefence review of the Mergen source code",
+      "sourceUrl": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/packages/mergen/src/tool/export-poc.ts#L69",
+      "reported": "2026-09-21",
+      "framework": "mergen",
+      "frameworks": ["mergen"],
+      "type": "file_path"
+    },
+    {
+      "value": "/.mergen/bin/mergen",
+      "confidence": "high",
+      "context": "Mergen binary in its default install folder ~/.mergen/bin (install:75)",
+      "actor": "Mergen operators",
+      "source": "ThreatDefence review of the Mergen source code",
+      "sourceUrl": "https://github.com/TiaMEOWS/mergen/blob/365d7fdcda486871ba1841c2bf2db39d0e3ed9e2/install#L75",
+      "reported": "2026-09-21",
+      "framework": "mergen",
+      "frameworks": ["mergen"],
+      "type": "file_path"
+    }
+  ],
+  "indicatorsTruncated": false,
+  "upstreamUrl": "https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/mergen",
+  "source": "github.com/ThreatDefence/agentic-attack-detections",
+  "license": "MIT"
+}

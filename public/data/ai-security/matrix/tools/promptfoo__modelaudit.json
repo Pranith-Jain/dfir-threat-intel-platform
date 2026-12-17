@@ -3,56 +3,57 @@
   "repo": "promptfoo/modelaudit",
   "category": "scanner",
   "scope": ["modfile"],
-  "stars": 139,
+  "stars": 143,
   "description": "Security scanner for AI/ML model files. Detects malicious code, backdoors, and vulnerabilities before deployment",
   "homepage": "https://www.promptfoo.dev/docs/model-audit/",
   "added": "2026-09-14",
-  "checkedAt": "2026-12-12T03:19:59Z",
-  "pushedAt": "2026-12-12",
-  "daysIdle": 0,
+  "checkedAt": "2026-12-17T03:19:37Z",
+  "pushedAt": "2026-12-16",
+  "daysIdle": 1,
   "archived": false,
   "license": "MIT",
   "upstream": {
     "entry": { "category": "scanner", "repo": "promptfoo/modelaudit", "scope": ["modfile"], "added": "2026-09-14" },
     "written": {
-      "description": "Covers the widest range of model formats of any of these, emits SARIF for a CI gate, and says plainly where its own analysis was bounded rather than reporting clean."
+      "description": "Scans model files in pickle, PyTorch, SafeTensors, ONNX, TensorFlow, Keras and GGUF formats and emits SARIF for a CI gate. Where its own analysis was bounded, it says so plainly rather than reporting the file clean."
     },
     "derived": {
-      "checked_at": "2026-12-12T03:19:59Z",
+      "checked_at": "2026-12-17T03:19:37Z",
       "cloned": true,
       "alive": {
         "archived": false,
-        "pushed_at": "2026-12-12",
-        "days_since_push": 0,
-        "total_commits": 1964,
-        "last100_span_days": 20,
+        "pushed_at": "2026-12-16",
+        "days_since_push": 1,
+        "total_commits": 2020,
+        "last100_span_days": 6,
         "last100_authors": 4,
-        "last_commit_sha": "a668b18",
-        "last_commit_message": "fix: bound trusted pickle probe work and isolate scanner tests (#2177)",
-        "last_commit_at": "2026-12-11",
-        "releases": 58,
-        "latest_release_at": "2026-12-10",
-        "days_since_release": 2,
-        "days_idle": 0,
-        "relocated": false
+        "last_commit_sha": "d755836",
+        "last_commit_message": "fix: report file coverage and keep SafeTensors shard results separate (#2234)\n\n* fix: report file coverage and keep SafeTensors shard results separate\n\nTrack independent shard evidence alongside the combined verdict. Record bounded JSON routing and header diagnostics, and allow Python callers to adjust validation budgets within fixed ceilings.\n\n* fix: preserve SafeTensors shard evidence across limits and cache hits\n\nValidate only explicit overrides so exhausted internal budgets still report incomplete shard analysis. Keep per-shard snapshots in the private cache metadata and avoid assigning family totals to files with missing evidence.\n\n* fix: retain SafeTensors completion evidence in the large-file cache\n\nExercise the large-file handler with a tiny fixture and require a real cache hit before comparing coverage. Keep checking isolation across limit changes and modified content.\n\n* fix: use physical shard evidence for direct and directory scans\n\nKeep failures on the aggregate while distinguishing a sibling's finding from findings on the requested shard. Use the same snapshot for the asset and its per-file metadata.\n\n* fix: reconcile missing peer evidence for explicit shard families\n\nPreserve the missing shard reason on physical file reports. Clear the family flag only when validated inputs disprove that isolated gap. Cover explicit and implicit CLI grouping.",
+        "last_commit_at": "2026-12-16",
+        "releases": 62,
+        "latest_release_at": "2026-12-14",
+        "days_since_release": 3,
+        "days_idle": 1,
+        "relocated": false,
+        "gone": false
       },
       "identity": {
         "canonical_repo": "promptfoo/modelaudit",
-        "stars": 139,
+        "stars": 143,
         "forks": 26,
         "created_at": "2025-03-07",
         "is_fork": false,
         "contributors": 19,
-        "top_contributor_share": 0.53,
+        "top_contributor_share": 0.54,
         "homepage": "https://www.promptfoo.dev/docs/model-audit/",
         "description": "Security scanner for AI/ML model files. Detects malicious code, backdoors, and vulnerabilities before deployment",
         "topics": null
       },
       "licence": { "file": "MIT", "api_spdx": "MIT", "readme_claim": "MIT", "conflict": null },
       "shape": {
-        "loc": 582672,
-        "code_files": 529,
-        "files": 822,
+        "loc": 566398,
+        "code_files": 538,
+        "files": 853,
         "has_ci": true,
         "has_tests": true,
         "has_dockerfile": true,
@@ -66,8 +67,18 @@
       },
       "substrate": { "bundled": [], "manifests": [] },
       "rebadge": [],
-      "risk": { "licence": false, "install": false, "phones_home": true, "opaque": false, "host_access": false },
-      "risk_where": { "phones_home": "modelaudit/cli.py:5699" }
+      "risk": {
+        "licence": false,
+        "install": false,
+        "phones_home": true,
+        "opaque": false,
+        "host_access": false,
+        "advisory": false
+      },
+      "advisories": { "total": 0, "open": 0, "worst": null, "latest_at": null },
+      "risk_revision": "d7558365a3a8d02f3e99e1d7300905b3dca2d280",
+      "risk_where": { "phones_home": "modelaudit/telemetry.py:36" },
+      "risk_evidence": { "phones_home": { "library": "posthog", "action": "import" } }
     }
   }
 }
