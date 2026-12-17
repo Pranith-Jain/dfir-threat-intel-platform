@@ -179,11 +179,28 @@ export default function RansomReport({ embedded = false }: { embedded?: boolean 
     };
   }, [selected]);
 
+  // The hub opens this tab with `?tab=report&group=<slug>`; a plain
+  // `setSearchParams({ group })` would drop `tab` and bounce back to the
+  // hub's default view. Keep every existing param and only touch `group`.
+  useEffect(() => {
+    const g = searchParams.get('group') ?? '';
+    setSelected(g);
+    setInput(g);
+  }, [searchParams]);
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const g = input.trim();
     setSelected(g);
-    setSearchParams(g ? { group: g } : {}, { replace: true });
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (g) next.set('group', g);
+        else next.delete('group');
+        return next;
+      },
+      { replace: true }
+    );
   };
 
   const ttps = useMemo(() => (profile?.ttps ?? []).filter((t) => (t.techniques?.length ?? 0) > 0), [profile]);

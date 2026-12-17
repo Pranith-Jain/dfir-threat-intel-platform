@@ -459,8 +459,40 @@ egress via Tor, same constraint as `onion-watch.ts`).
 - `scripts/build-ransomware-groups.mjs` → `public/data/ransomware-groups/`
 - `worker/lib/ransomware-groups-manifest.ts` (+ `api/` symlink) — loader + filters
 - `api/src/routes/ransomware-groups.ts` — 4 REST routes under `/api/v1/ransomware-groups/`
-- `src/pages/threatintel/RansomwareGroups.tsx` — SPA at `/threatintel/ransomware-groups`
+- `src/pages/threatintel/RansomwareHub.tsx` — SPA at
+  `/threatintel/ransomware-hub?tab=groups` (`/threatintel/ransomware-groups`
+  redirects there)
 - `.github/workflows/ransomware-groups-sync.yml` — weekly sync + PR
+
+## Unified Ransomware Hub (`/threatintel/ransomware-hub`)
+
+One SOCRadar-style surface merges the former `ransomware-groups`,
+`ransomscope`, `breachhouse` and `leakscope` pages into hub tabs. Those four
+paths (plus the older `ransom-report` / `ransom-map` / `ransomwhere` aliases)
+are `QueryRedirect`s into the hub, so `?group=`, `?q=` and similar deep links
+survive the hop. The underlying REST APIs (`/api/v1/ransomware-groups/*`,
+`/ransomscope/*`, `/breachhouse/*`, `/threat-intel/leakscope`) are unchanged.
+
+- **Hub SPA** (`src/pages/threatintel/RansomwareHub.tsx`): primary tabs
+  `overview|victims|groups|countries|industries|ttps|iocs|breaches|sources|search`
+  plus the legacy `report|activity|map|ransomwhere|recovery` tool tabs. Each tab
+  fetches on its own; the default tab is `overview`.
+- **Consolidated API**: `api/src/routes/ransomware-intel.ts` exposes GET-only
+  `/api/v1/ransomware-intel/*` (overview, victims, groups, groups/:slug,
+  countries, industries, ttps, iocs, breaches, sources, search, stats).
+- **Composition library**: `worker/lib/ransomware-intel.ts` (+ `api/` symlink)
+  is pure and deterministic — callers load the existing manifests through their
+  cached loaders and pass them in. It never fetches upstream.
+- **Recent-claims payload**: the router must never call
+  `fetchRansomwareRecent()` inline (free-plan CPU budget). It reads the warmed
+  Cache API slot (`RANSOMWARE_RECENT_CACHE_KEY`) first and the KV last-good
+  slot (`RANSOMWARE_LASTGOOD_KV_KEY`) second, returning null when both are
+  empty so static manifests still answer.
+- **Tab registry**: `src/components/threatintel/ClusterTabs.tsx`
+  (`RANSOMWARE_TABS`) points Groups at `?tab=groups`; matching there is
+  exact-path plus specificity so a query-pinned tab and its parent never
+  highlight together.
+- Tests: `api/test/routes/ransomware-intel.test.ts`.
 
 ## AI Escape Watch (agent containment-failure registry)
 
@@ -1635,8 +1667,9 @@ identities), `iocs.json` (~1,000 ThreatFox indicators), `cves.json` (~1,000),
 mode) + `scripts/build-ransomscope.test.mjs` (`npm run test:ransomscope`),
 `worker/lib/ransomscope-manifest.ts` (+ `.test.ts`, + `api/` symlink),
 `api/src/routes/ransomscope-edge-tools.ts` (8 GET routes under
-`/api/v1/ransomscope/*`), `src/pages/threatintel/RansomScope.tsx` (SPA at
-`/threatintel/ransomscope`), MCP + bridge: `rsc_list_groups`, `rsc_get_group`,
+`/api/v1/ransomscope/*`), `src/pages/threatintel/RansomwareHub.tsx` (SPA at
+`/threatintel/ransomware-hub?tab=ttps`; `/threatintel/ransomscope` redirects
+there), MCP + bridge: `rsc_list_groups`, `rsc_get_group`,
 `rsc_list_iocs`, `rsc_list_cves`, `rsc_list_detections`, `rsc_stats`.
 Rides `cti-verticals-sync.yml`. Rebuild:
 `node scripts/build-ransomscope-manifest.mjs`.
@@ -1661,8 +1694,9 @@ prose/code/images, no gated Telegram links, and hidden `details-row` blocks
 mode) + `scripts/build-breachhouse.test.mjs` (`npm run test:breachhouse`),
 `worker/lib/breachhouse-manifest.ts` (+ `.test.ts`, + `api/` symlink),
 `api/src/routes/breachhouse-edge-tools.ts` (9 GET routes under
-`/api/v1/breachhouse/*`), `src/pages/threatintel/BreachHouse.tsx` (SPA at
-`/threatintel/breachhouse`), MCP + bridge: `bh_list_victims`,
+`/api/v1/breachhouse/*`), `src/pages/threatintel/RansomwareHub.tsx` (SPA at
+`/threatintel/ransomware-hub?tab=victims`; `/threatintel/breachhouse`
+redirects there), MCP + bridge: `bh_list_victims`,
 `bh_list_groups`, `bh_list_breaches`, `bh_list_countries`, `bh_stats`.
 Rides `cti-verticals-sync.yml`. Rebuild:
 `node scripts/build-breachhouse-manifest.mjs`.
