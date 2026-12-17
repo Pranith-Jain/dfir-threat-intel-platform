@@ -576,7 +576,7 @@ export const HUB_META: readonly HubMeta[] = [
         path: '/threatintel/ransomware-hub',
         tabId: 'ransomware-hub',
         label: 'Ransomware Hub',
-        desc: 'Unified ransomware and breach intelligence — victims, groups, countries, industries, TTPs, IOCs, sources and search. Includes a merged leak-site directory with status, recent victims and profiles (666 groups), plus legacy activity, map and report tools.',
+        desc: 'Unified ransomware and breach intelligence — victims, groups, countries, industries, TTPs, IOCs, sources and search. Includes a merged leak-site directory with status, recent victims and profiles (673 groups), plus legacy activity, map and report tools.',
         compVar: 'RansomwareHub',
         keywords: [
           'ransomware',

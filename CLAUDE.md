@@ -447,7 +447,7 @@ future-ish "added" dates (platform test/seed data). Parser notes live in
 
 ## Ransomware Groups directory (Sinon-style reference)
 
-`public/data/ransomware-groups/` (built, committed): `index.json` (620 slim rows,
+`public/data/ransomware-groups/` (built, committed): `index.json` (673 slim rows,
 rows with bodies carry a `shard` pointer) + `groups/shard-NNNN.json` maps for
 active/profiled groups (capped 200 bodies, 16/shard — sharded because per-slug
 files pushed dist/ over the 20k static-asset cap). Clearnet
