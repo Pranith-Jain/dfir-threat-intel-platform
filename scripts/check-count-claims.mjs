@@ -130,7 +130,7 @@ const CLAIMS = [
   { file: 'README.md', anchor: 'test files', group: 'testFiles', re: /across (\d+) test files/ },
 
   // The product's own copies of the same numbers.
-  { file: 'src/data/threatintel-hubs.ts', anchor: 'leak site - status', group: 'ransomwareGroups', re: /profiles \((\d+) groups\)/ },
+  { file: 'src/data/threatintel-hubs.ts', anchor: 'merged leak-site directory', group: 'ransomwareGroups', re: /profiles \((\d+) groups\)/ },
   { file: 'src/data/threatintel-hubs.ts', anchor: 'tools across 13 providers', group: 'darknetTools', re: /'(\d+) tools across 13 providers/ },
   { file: 'src/data/threatintel-hubs.ts', anchor: 'events across', group: 'pulseLayers', re: /events across (\d+) layers/ },
   { file: 'src/data/threatintel-sections.ts', anchor: 'tools across 13 providers', group: 'darknetTools', re: /'(\d+) tools across 13 providers/ },

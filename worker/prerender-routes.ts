@@ -38,8 +38,6 @@ export const PRERENDERED_ROUTES = new Map<string, string>([
   ['/threatintel/recon-sources', '/__prerendered/threatintel__recon-sources'],
   ['/threatintel/vulnology', '/__prerendered/threatintel__vulnology'],
   ['/dfir/darkus', '/__prerendered/dfir__darkus'],
-  ['/threatintel/ransomscope', '/__prerendered/threatintel__ransomscope'],
-  ['/threatintel/breachhouse', '/__prerendered/threatintel__breachhouse'],
   ['/threatintel/actors/hub', '/__prerendered/threatintel__actors__hub'],
   ['/threatintel/actors/attribution', '/__prerendered/threatintel__actors__attribution'],
   ['/threatintel/breach-hub', '/__prerendered/threatintel__breach-hub'],
@@ -139,7 +137,6 @@ export const PRERENDERED_ROUTES = new Map<string, string>([
   // CVE triage, the breach/dark-forum leak index, the forum IP map, the
   // newly-registered domain monitor and the forum actor directory.
   ['/threatintel/cve-triage', '/__prerendered/threatintel__cve-triage'],
-  ['/threatintel/leakscope', '/__prerendered/threatintel__leakscope'],
   ['/threatintel/darkforums-ip', '/__prerendered/threatintel__darkforums-ip'],
   ['/threatintel/domain-registrations', '/__prerendered/threatintel__domain-registrations'],
   ['/threatintel/forum-actors', '/__prerendered/threatintel__forum-actors'],

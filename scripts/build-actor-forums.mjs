@@ -33,7 +33,8 @@
  * written, and not present in any emitted artifact.
  */
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
+import { writeCompactJsonIfChanged } from './lib/write-if-changed.mjs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 
@@ -112,14 +113,30 @@ const KEPT_COLUMNS = [
 /**
  * The salt for the email-hash lookup table.
  *
- * Regenerated on every build. It is not a secret — it is published in the
- * manifest — it is only there to stop the hashes from being trivially
- * reversible with a precomputed table of every possible address.
+ * It is not a secret — it is published in the manifest — it is only there to
+ * stop the hashes from being trivially reversible with a precomputed table of
+ * every possible address. It MUST stay stable across builds: regenerating it
+ * changed every hash and rewrote all 256 email shards (plus broke lookups in
+ * the previous deployment). The build preserves the salt already committed
+ * in index.json and only falls back to a fixed seed on a cold start.
  */
-const EMAIL_SALT = createHash('sha256')
-  .update(`${Date.now()}:${process.pid}:actor-forums`)
+const FALLBACK_EMAIL_SALT = createHash('sha256')
+  .update('actor-forums-email-salt-v1')
   .digest('hex')
   .slice(0, 32);
+let EMAIL_SALT = FALLBACK_EMAIL_SALT;
+
+function resolveEmailSalt() {
+  try {
+    const prev = JSON.parse(readFileSync(join(OUT, 'index.json'), 'utf8'));
+    if (typeof prev?.email_salt === 'string' && /^[a-f0-9]{16,64}$/.test(prev.email_salt)) {
+      return prev.email_salt;
+    }
+  } catch {
+    /* no prior manifest — use the fixed seed */
+  }
+  return FALLBACK_EMAIL_SALT;
+}
 
 /** The shard a username belongs to. */
 export function usernameShard(username) {
@@ -273,9 +290,9 @@ function readStaging(file) {
 }
 
 function main() {
-  if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
   mkdirSync(join(OUT, 'actors'), { recursive: true });
   mkdirSync(join(OUT, 'emails'), { recursive: true });
+  EMAIL_SALT = resolveEmailSalt();
 
   const source = JSON.parse(readStaging('source.json'));
   const dbPath = join(STAGING, 'databoose_full.db');
@@ -385,19 +402,31 @@ function main() {
   }
 
   const shardStats = [];
+  const writtenActorShards = new Set();
   for (const [shard, bucket] of [...actorShards.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-    writeFileSync(join(OUT, 'actors', `${shard}.json`), JSON.stringify({ shard, actors: bucket }));
+    writeCompactJsonIfChanged(join(OUT, 'actors', `${shard}.json`), { shard, actors: bucket });
+    writtenActorShards.add(`${shard}.json`);
     shardStats.push({ shard, actors: bucket.length });
   }
+  for (const existing of readdirSync(join(OUT, 'actors'))) {
+    if (existing.endsWith('.json') && !writtenActorShards.has(existing)) unlinkSync(join(OUT, 'actors', existing));
+  }
 
+  const writtenEmailShards = new Set();
   for (const [shard, bucket] of [...emailShards.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     // The table maps hash → { uid, username }. The username is carried so a
     // hash hit can be resolved by loading exactly ONE username shard —
     // without it, resolving an email to its actor would mean reading every
-    // shard.
+    // shard. Sort by hash so the entry order is deterministic across builds.
     const map = {};
-    for (const [hash, uid, username] of bucket) map[hash] = { uid, username };
-    writeFileSync(join(OUT, 'emails', `${shard}.json`), JSON.stringify(map));
+    for (const [hash, uid, username] of [...bucket].sort((a, b) => a[0].localeCompare(b[0]))) {
+      map[hash] = { uid, username };
+    }
+    writeCompactJsonIfChanged(join(OUT, 'emails', `${shard}.json`), map);
+    writtenEmailShards.add(`${shard}.json`);
+  }
+  for (const existing of readdirSync(join(OUT, 'emails'))) {
+    if (existing.endsWith('.json') && !writtenEmailShards.has(existing)) unlinkSync(join(OUT, 'emails', existing));
   }
 
   const index = {
@@ -421,7 +450,7 @@ function main() {
     excluded_columns: [...FORBIDDEN_COLUMNS].sort(),
   };
 
-  writeFileSync(join(OUT, 'index.json'), JSON.stringify(index));
+  writeCompactJsonIfChanged(join(OUT, 'index.json'), index, { ignoreKeys: ['syncedAt'] });
 
   db.close();
 

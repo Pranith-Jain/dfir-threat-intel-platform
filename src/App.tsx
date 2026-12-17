@@ -98,12 +98,9 @@ const ThreatFeedReader = lazy(() => import('./pages/threatintel/ThreatFeedReader
 const ReconSources = lazy(() => import('./pages/threatintel/ReconSources'));
 const Vulnology = lazy(() => import('./pages/threatintel/Vulnology'));
 const Darkus = lazy(() => import('./pages/dfir/Darkus'));
-const RansomScope = lazy(() => import('./pages/threatintel/RansomScope'));
-const BreachHouse = lazy(() => import('./pages/threatintel/BreachHouse'));
 const StixHub = lazy(() => import('./pages/threatintel/StixHub'));
 const RansomwareHub = lazy(() => import('./pages/threatintel/RansomwareHub'));
 const ExposureCheck = lazy(() => import('./pages/threatintel/Exposure'));
-const RansomwareGroups = lazy(() => import('./pages/threatintel/RansomwareGroups'));
 const AiEscape = lazy(() => import('./pages/threatintel/AiEscape'));
 const AiSecurityHub = lazy(() => import('./pages/threatintel/AiSecurityHub'));
 const Glasswing = lazy(() => import('./pages/threatintel/Glasswing'));
@@ -249,7 +246,6 @@ const CveIntel = lazy(() => import('./pages/threatintel/CveIntel'));
 // are compatibility redirects into the single unified globe, not pages.
 const GlobeAlias = () => <Navigate to="/threatintel/globe" replace />;
 const CveTriage = lazy(() => import('./pages/threatintel/CveTriage'));
-const LeakScope = lazy(() => import('./pages/threatintel/LeakScope'));
 const DarkforumsMap = lazy(() => import('./pages/threatintel/DarkforumsMap'));
 const DomainRegistrationMonitor = lazy(() => import('./pages/threatintel/DomainRegistrationMonitor'));
 const ForumActors = lazy(() => import('./pages/threatintel/ForumActors'));
@@ -555,8 +551,6 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/recon-sources', Component: ReconSources },
   { path: '/threatintel/vulnology', Component: Vulnology },
   { path: '/dfir/darkus', Component: Darkus },
-  { path: '/threatintel/ransomscope', Component: RansomScope },
-  { path: '/threatintel/breachhouse', Component: BreachHouse },
   { path: '/dfir/detection-chokepoints', Component: DetectionChokepointsHub },
   { path: '/dfir/subdomain-takeover', Component: SubdomainTakeover },
   { path: '/dfir/grc', Component: Grc },
@@ -604,7 +598,6 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/cve/:id', Component: CveDetail },
   { path: '/threatintel/cves/:cveId', Component: CveDetail },
   { path: '/threatintel/cve-triage', Component: CveTriage },
-  { path: '/threatintel/leakscope', Component: LeakScope },
   { path: '/threatintel/darkforums-ip', Component: DarkforumsMap },
   { path: '/threatintel/domain-registrations', Component: DomainRegistrationMonitor },
   { path: '/threatintel/forum-actors', Component: ForumActors },
@@ -622,7 +615,6 @@ const ROUTES: ReadonlyArray<RouteDef> = [
 
   { path: '/threatintel/ransomware-hub', Component: RansomwareHub },
   { path: '/threatintel/exposure', Component: ExposureCheck },
-  { path: '/threatintel/ransomware-groups', Component: RansomwareGroups },
   { path: '/threatintel/cig-portal', Component: CigPortal },
   { path: '/threatintel/ai-escape', Component: AiEscape },
   { path: '/threatintel/ai-security', Component: AiSecurityHub },
@@ -851,10 +843,16 @@ const REDIRECTS: ReadonlyArray<{ path: string; to: string; preserveQuery?: boole
   { path: '/threatintel/social/x-watch', to: '/threatintel/social/x-hub' },
   { path: '/threatintel/tools/stix', to: '/threatintel/tools/stix-hub' },
   { path: '/threatintel/tools/stix-ip-export', to: '/threatintel/tools/stix-hub' },
-  { path: '/threatintel/darkweb/ransom-report', to: '/threatintel/ransomware-hub' },
-  { path: '/threatintel/darkweb/ransom-activity', to: '/threatintel/ransomware-hub?tab=activity' },
-  { path: '/threatintel/darkweb/ransom-map', to: '/threatintel/ransomware-hub' },
-  { path: '/threatintel/darkweb/ransomwhere', to: '/threatintel/ransomware-hub' },
+  // Ransomware pages collapsed into one hub. `preserveQuery` is required so a
+  // `?group=` / `?q=` deep link survives the hop into the pinned hub tab.
+  { path: '/threatintel/darkweb/ransom-report', to: '/threatintel/ransomware-hub?tab=report', preserveQuery: true },
+  { path: '/threatintel/darkweb/ransom-activity', to: '/threatintel/ransomware-hub?tab=activity', preserveQuery: true },
+  { path: '/threatintel/darkweb/ransom-map', to: '/threatintel/ransomware-hub?tab=map', preserveQuery: true },
+  { path: '/threatintel/darkweb/ransomwhere', to: '/threatintel/ransomware-hub?tab=ransomwhere', preserveQuery: true },
+  { path: '/threatintel/ransomware-groups', to: '/threatintel/ransomware-hub?tab=groups', preserveQuery: true },
+  { path: '/threatintel/breachhouse', to: '/threatintel/ransomware-hub?tab=victims', preserveQuery: true },
+  { path: '/threatintel/ransomscope', to: '/threatintel/ransomware-hub?tab=ttps', preserveQuery: true },
+  { path: '/threatintel/leakscope', to: '/threatintel/ransomware-hub?tab=sources', preserveQuery: true },
   { path: '/threatintel/tools/investigations', to: '/threatintel/investigation-suite' },
   { path: '/threatintel/tools/watches', to: '/threatintel/investigation-suite' },
   { path: '/threatintel/tools/workspaces', to: '/threatintel/investigation-suite' },
@@ -995,11 +993,11 @@ const REDIRECTS: ReadonlyArray<{ path: string; to: string; preserveQuery?: boole
   // ── Dark Web Hub ────────────────────────────────────────────────
   { path: '/threatintel/deepdarkcti', to: '/threatintel/darkweb/deepdark' },
   { path: '/threatintel/re-leaks', to: '/threatintel/darkweb/leaks' },
-  { path: '/threatintel/ransomware-map', to: '/threatintel/darkweb/ransom-map' },
-  { path: '/threatintel/ransomware-activity', to: '/threatintel/ransomware-hub?tab=activity' },
-  { path: '/threatintel/ransom-report', to: '/threatintel/darkweb/ransom-report' },
-  { path: '/threatintel/negotiations', to: '/threatintel/ransomware-hub?tab=activity' },
-  { path: '/threatintel/ransomwhere', to: '/threatintel/darkweb/ransomwhere' },
+  { path: '/threatintel/ransomware-map', to: '/threatintel/ransomware-hub?tab=map', preserveQuery: true },
+  { path: '/threatintel/ransomware-activity', to: '/threatintel/ransomware-hub?tab=activity', preserveQuery: true },
+  { path: '/threatintel/ransom-report', to: '/threatintel/ransomware-hub?tab=report', preserveQuery: true },
+  { path: '/threatintel/negotiations', to: '/threatintel/ransomware-hub?tab=activity', preserveQuery: true },
+  { path: '/threatintel/ransomwhere', to: '/threatintel/ransomware-hub?tab=ransomwhere', preserveQuery: true },
   { path: '/threatintel/breach-forums', to: '/threatintel/breach-hub' },
   { path: '/threatintel/darkweb-tools', to: '/threatintel/darkweb/watch' },
   // ── Duplicate standalone pages → hub tabs ────────────────────────

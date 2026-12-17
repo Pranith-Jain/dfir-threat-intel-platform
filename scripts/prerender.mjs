@@ -61,8 +61,6 @@ const ROUTES = [
   '/threatintel/recon-sources',
   '/threatintel/vulnology',
   '/dfir/darkus',
-  '/threatintel/ransomscope',
-  '/threatintel/breachhouse',
   '/threatintel/actors/hub',
   '/threatintel/actors/attribution',
   '/threatintel/cves/advisories',
@@ -72,7 +70,6 @@ const ROUTES = [
   // ── OSINT / dark-web verticals (added with the external-tool
   // integrations) ─────────────────────────────────────────────────
   '/threatintel/cve-triage',
-  '/threatintel/leakscope',
   '/threatintel/darkforums-ip',
   '/threatintel/domain-registrations',
   '/threatintel/forum-actors',

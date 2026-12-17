@@ -856,7 +856,7 @@ export async function fetchRansomwareRecent(env?: Env): Promise<{
  * victims guard lives at the call site below — same guarantee as the old
  * inline reader.
  */
-const RANSOMWARE_LASTGOOD_KV_KEY = 'ransomware-recent:lastgood:v1';
+export const RANSOMWARE_LASTGOOD_KV_KEY = 'ransomware-recent:lastgood:v1';
 const LASTGOOD_TTL_SECONDS = 172800;
 
 /**

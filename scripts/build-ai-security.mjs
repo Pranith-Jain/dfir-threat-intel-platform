@@ -29,7 +29,8 @@
  *
  * Usage: node scripts/build-ai-security.mjs
  */
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
+import { writeCompactJsonIfChanged } from './lib/write-if-changed.mjs';
 import { join } from 'node:path';
 
 const ROOT = process.cwd();
@@ -63,8 +64,8 @@ if (!existsSync(parityPath) && !existsSync(incidentsPath)) {
   process.exit(1);
 }
 
-// Fresh rebuild (same wipe-then-rebuild convention as build-threatcluster.mjs).
-if (existsSync(OUT)) rmSync(OUT, { recursive: true });
+// Incremental rebuild: each file goes through writeCompactJsonIfChanged and
+// stale tool bodies are pruned explicitly, so a quiet sync commits nothing.
 ensureDir(join(OUT, 'matrix', 'tools'));
 ensureDir(join(OUT, 'incidents'));
 ensureDir(join(OUT, 'vulns'));
@@ -76,7 +77,11 @@ let parity = null;
 const parityStaging = join(STAGING, 'escape-parity.json');
 if (existsSync(parityStaging)) {
   parity = JSON.parse(readFileSync(parityStaging, 'utf8'));
-  writeFileSync(join(OUT, 'escape-parity.json'), JSON.stringify({ ...parity, builtAt: new Date().toISOString() }));
+  writeCompactJsonIfChanged(
+    join(OUT, 'escape-parity.json'),
+    { ...parity, builtAt: new Date().toISOString() },
+    { ignoreKeys: ['builtAt', 'updatedAt'] }
+  );
 } else {
   console.warn('  ⚠ escape-parity.json missing in staging — hub will show parity as unknown');
 }
@@ -84,6 +89,7 @@ if (existsSync(parityStaging)) {
 // ── matrix ──────────────────────────────────────────────────────────────────
 let matrixRows = [];
 let matrixByCategory = {};
+const writtenTools = new Set();
 if (existsSync(parityPath)) {
   const raw = JSON.parse(readFileSync(parityPath, 'utf8'));
   const seen = new Set();
@@ -112,12 +118,20 @@ if (existsSync(parityPath)) {
     };
     matrixRows.push(row);
     matrixByCategory[row.category] = (matrixByCategory[row.category] ?? 0) + 1;
-    writeFileSync(join(OUT, 'matrix', 'tools', `${row.slug}.json`), JSON.stringify({ ...row, upstream: item }));
+    const toolFile = `${row.slug}.json`;
+    writeCompactJsonIfChanged(join(OUT, 'matrix', 'tools', toolFile), { ...row, upstream: item });
+    writtenTools.add(toolFile);
   }
-  matrixRows.sort((a, b) => b.stars - a.stars);
-  writeFileSync(
+  for (const existing of readdirSync(join(OUT, 'matrix', 'tools'))) {
+    if (existing.endsWith('.json') && !writtenTools.has(existing)) {
+      unlinkSync(join(OUT, 'matrix', 'tools', existing));
+    }
+  }
+  matrixRows.sort((a, b) => b.stars - a.stars || a.slug.localeCompare(b.slug));
+  writeCompactJsonIfChanged(
     join(OUT, 'matrix', 'index.json'),
-    JSON.stringify({ updatedAt: new Date().toISOString(), total: matrixRows.length, byCategory: matrixByCategory, tools: matrixRows })
+    { updatedAt: new Date().toISOString(), total: matrixRows.length, byCategory: matrixByCategory, tools: matrixRows },
+    { ignoreKeys: ['updatedAt'] }
   );
 }
 
@@ -145,12 +159,15 @@ if (existsSync(incidentsPath)) {
     incidentRows.push(row);
     incidentBodies[row.id] = { ...row, description: it.description ?? '' };
   }
-  incidentRows.sort((a, b) => Date.parse(b.pubDate || 0) - Date.parse(a.pubDate || 0));
-  writeFileSync(
+  incidentRows.sort((a, b) => Date.parse(b.pubDate || 0) - Date.parse(a.pubDate || 0) || String(a.id).localeCompare(String(b.id)));
+  writeCompactJsonIfChanged(
     join(OUT, 'incidents', 'index.json'),
-    JSON.stringify({ updatedAt: new Date().toISOString(), source: 'https://incidentdatabase.ai/rss.xml', total: incidentRows.length, reports: incidentRows })
+    { updatedAt: new Date().toISOString(), source: 'https://incidentdatabase.ai/rss.xml', total: incidentRows.length, reports: incidentRows },
+    { ignoreKeys: ['updatedAt'] }
   );
-  writeFileSync(join(OUT, 'incidents', 'bodies.json'), JSON.stringify(incidentBodies));
+  const orderedIncidentBodies = {};
+  for (const id of Object.keys(incidentBodies).sort()) orderedIncidentBodies[id] = incidentBodies[id];
+  writeCompactJsonIfChanged(join(OUT, 'incidents', 'bodies.json'), orderedIncidentBodies);
 }
 
 // ── vulns (EUVD + NVD + OSV + KEV + EPSS) ────────────────────────────────────
@@ -198,13 +215,17 @@ if (existsSync(vulnsPath)) {
   vulnRows.sort((a, b) => {
     if (!!b.kev !== !!a.kev) return b.kev ? 1 : -1;
     if ((b.epss ?? -1) !== (a.epss ?? -1)) return (b.epss ?? -1) - (a.epss ?? -1);
-    return (b.cvssBase ?? -1) - (a.cvssBase ?? -1);
+    if ((b.cvssBase ?? -1) !== (a.cvssBase ?? -1)) return (b.cvssBase ?? -1) - (a.cvssBase ?? -1);
+    return String(a.id).localeCompare(String(b.id));
   });
-  writeFileSync(
+  writeCompactJsonIfChanged(
     join(OUT, 'vulns', 'index.json'),
-    JSON.stringify({ updatedAt: new Date().toISOString(), total: vulnRows.length, kev: kevCount, vulns: vulnRows })
+    { updatedAt: new Date().toISOString(), total: vulnRows.length, kev: kevCount, vulns: vulnRows },
+    { ignoreKeys: ['updatedAt'] }
   );
-  writeFileSync(join(OUT, 'vulns', 'bodies.json'), JSON.stringify(vulnBodies));
+  const orderedVulnBodies = {};
+  for (const id of Object.keys(vulnBodies).sort()) orderedVulnBodies[id] = vulnBodies[id];
+  writeCompactJsonIfChanged(join(OUT, 'vulns', 'bodies.json'), orderedVulnBodies);
 } else {
   console.warn('  ⚠ vulns.json missing in staging — run node scripts/sync-ai-vulns.mjs');
 }
@@ -233,10 +254,11 @@ if (existsSync(advisoriesPath)) {
     advisoryRows.push(row);
     advisoryBySource[row.source] = (advisoryBySource[row.source] ?? 0) + 1;
   }
-  advisoryRows.sort((a, b) => Date.parse(b.updated || 0) - Date.parse(a.updated || 0));
-  writeFileSync(
+  advisoryRows.sort((a, b) => Date.parse(b.updated || 0) - Date.parse(a.updated || 0) || String(a.id).localeCompare(String(b.id)));
+  writeCompactJsonIfChanged(
     join(OUT, 'advisories', 'index.json'),
-    JSON.stringify({ updatedAt: new Date().toISOString(), total: advisoryRows.length, bySource: advisoryBySource, items: advisoryRows })
+    { updatedAt: new Date().toISOString(), total: advisoryRows.length, bySource: advisoryBySource, items: advisoryRows },
+    { ignoreKeys: ['updatedAt'] }
   );
 } else {
   console.warn('  ⚠ advisories.json missing in staging — run node scripts/sync-ai-vulns.mjs');
@@ -264,10 +286,11 @@ if (existsSync(researchPath)) {
     researchRows.push(row);
     researchBySource[row.source] = (researchBySource[row.source] ?? 0) + 1;
   }
-  researchRows.sort((a, b) => Date.parse(b.pubDate || 0) - Date.parse(a.pubDate || 0));
-  writeFileSync(
+  researchRows.sort((a, b) => Date.parse(b.pubDate || 0) - Date.parse(a.pubDate || 0) || String(a.id).localeCompare(String(b.id)));
+  writeCompactJsonIfChanged(
     join(OUT, 'research', 'index.json'),
-    JSON.stringify({ updatedAt: new Date().toISOString(), total: researchRows.length, bySource: researchBySource, items: researchRows })
+    { updatedAt: new Date().toISOString(), total: researchRows.length, bySource: researchBySource, items: researchRows },
+    { ignoreKeys: ['updatedAt'] }
   );
 } else {
   console.warn('  ⚠ research.json missing in staging — run node scripts/sync-ai-vulns.mjs');
@@ -303,7 +326,7 @@ const index = {
   latestAdvisoryAt: advisoryRows[0]?.updated ?? null,
   latestResearchAt: researchRows[0]?.pubDate ?? null,
 };
-writeFileSync(join(OUT, 'index.json'), JSON.stringify(index));
+writeCompactJsonIfChanged(join(OUT, 'index.json'), index, { ignoreKeys: ['builtAt', 'updatedAt'] });
 
 console.log('✔ Built:');
 console.log(`    ${matrixRows.length} matrix tools (${Object.keys(matrixByCategory).length} categories)`);

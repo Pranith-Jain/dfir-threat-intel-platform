@@ -196,7 +196,7 @@ export default function ExposureCheck(): JSX.Element {
               </ul>
             )}
             <Link
-              to="/threatintel/ransomware-groups"
+              to="/threatintel/ransomware-hub?tab=groups"
               className="inline-flex items-center gap-1 mt-2 text-xs font-mono text-rose-600 dark:text-rose-400 hover:underline"
             >
               <ExternalLink size={10} /> Ransomware Groups directory

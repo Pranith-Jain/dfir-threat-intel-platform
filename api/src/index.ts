@@ -1157,6 +1157,7 @@ import { aiEscapeRouter } from './routes/ai-escape';
 import { aiSecurityRouter } from './routes/ai-security';
 import { glasswingRouter } from './routes/anthropic-glasswing';
 import { ransomwareGroupsRouter } from './routes/ransomware-groups';
+import { ransomwareIntelRouter } from './routes/ransomware-intel';
 import { anarchyRouter } from './routes/anarchy';
 import { ossFeedsRouter } from './routes/oss-feeds-edge-tools';
 import { winRegRouter } from './routes/winreg-edge-tools';
@@ -2255,6 +2256,11 @@ app.get('/api/v1/si/scripts/:name', siScriptHandler);
 // Data from github.com/cybershujin/Threat-Actors-use-of-Artifical-Intelligence (MIT).
 // Source: https://cybershujin.github.io/Threat-Actors-use-of-Artifical-Intelligence/
 app.route('/api/v1', aiThreatsRouter);
+
+// Unified Ransomware Intelligence — one read-model over breach-watch,
+// ransomware-groups, breach.house, RansomScope and the cron-warmed
+// /ransomware-recent payload. Backs the Ransomware Hub SPA.
+app.route('/api/v1', ransomwareIntelRouter);
 
 // Ransomware Groups directory — Sinon-style leak-site group reference.
 // Static manifest in public/data/ransomware-groups/ (Ransomlook + ransomware.live).

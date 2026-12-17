@@ -3182,10 +3182,27 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
   {
     path: '/threatintel/ransomware-hub',
     label: 'Ransomware Hub',
-    description: 'Ransomware tracking - activity feed, map, ransomwhere, and negotiation reports.',
+    description:
+      'Unified ransomware and breach intelligence - victims, groups, countries, industries, TTPs, IOCs, sources and cross-source search, plus legacy activity/map/report tools.',
     sectionLabel: 'Threat Intel · Dark Web',
     group: 'threatintel',
-    keywords: ['ransomware', 'activity', 'map', 'ransomwhere', 'report'],
+    keywords: [
+      'ransomware',
+      'victims',
+      'groups',
+      'breach watch',
+      'breachhouse',
+      'ransomscope',
+      'leakscope',
+      'countries',
+      'industries',
+      'ttps',
+      'iocs',
+      'activity',
+      'map',
+      'ransomwhere',
+      'report',
+    ],
   },
   {
     path: '/threatintel/exposure',
@@ -3194,14 +3211,6 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
     sectionLabel: 'Threat Intel · Dark Web',
     group: 'threatintel',
     keywords: ['exposure', 'domain', 'ransomware', 'blocklist'],
-  },
-  {
-    path: '/threatintel/ransomware-groups',
-    label: 'Ransomware Groups',
-    description: 'Directory of every tracked ransomware leak site - status, recent victims, and profiles.',
-    sectionLabel: 'Threat Intel · Dark Web',
-    group: 'threatintel',
-    keywords: ['ransomware', 'groups', 'leak site', 'directory', 'status'],
   },
   {
     path: '/threatintel/ai-escape',
@@ -4480,44 +4489,6 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
     keywords: ['darkus', 'onion', 'ahmia', 'tor', 'blacklist', 'dark web search'],
   },
   {
-    path: '/threatintel/ransomscope',
-    label: 'RansomScope',
-    description:
-      'TLP:CLEAR mirror of ransomscope.com public STIX 2.1 bundle and RSS changelog — ransomware groups, victim sightings, ThreatFox IOCs, CVEs, KQL/Sigma/YARA detections and MITRE techniques. Restricted-source records withheld upstream.',
-    sectionLabel: 'Threat Intel · Ransomware',
-    group: 'threatintel',
-    keywords: [
-      'ransomscope',
-      'ransomware',
-      'stix',
-      'taxii',
-      'tlp clear',
-      'threatfox',
-      'ioc',
-      'detection rules',
-      'kql',
-      'ransomware.live restricted',
-    ],
-  },
-  {
-    path: '/threatintel/breachhouse',
-    label: 'BreachHouse',
-    description:
-      'Metadata-only mirror of breach.house public listings — ransomware victims, groups, sectors, countries, data breaches, leads and stealer logs with leak status. Public HTML only; upstream API never called.',
-    sectionLabel: 'Threat Intel · Ransomware',
-    group: 'threatintel',
-    keywords: [
-      'breachhouse',
-      'breach.house',
-      'ransomware victims',
-      'data breaches',
-      'leads',
-      'stealer logs',
-      'leak status',
-      'haveibeenransom',
-    ],
-  },
-  {
     path: '/threatintel/cyberview',
     label: 'CyberView — Event Map (shortcut)',
     description:
@@ -4584,15 +4555,6 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
     sectionLabel: 'DFIR · Identity & OSINT',
     group: 'dfir',
     keywords: ['geox', 'geolocation', 'twitter', 'x search', 'geocode', 'radius', 'social media', 'map'],
-  },
-  {
-    path: '/threatintel/leakscope',
-    label: 'LeakScope',
-    description:
-      'Breach and dark-forum leak thread index - title, author, date and engagement. Metadata only, no links to leaked data.',
-    sectionLabel: 'Threat Intel · Dark Web',
-    group: 'threatintel',
-    keywords: ['leak', 'breach', 'dark forum', 'leakscope', 'dump', 'exposure', 'metadata', 'forum', 'seller'],
   },
   {
     path: '/threatintel/forum-actors',

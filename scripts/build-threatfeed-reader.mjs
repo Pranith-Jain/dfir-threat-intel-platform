@@ -15,7 +15,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { writeJsonIfChanged } from './lib/write-if-changed.mjs';
+import { writeCompactJsonIfChanged } from './lib/write-if-changed.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const OUT = join(ROOT, 'public', 'data', 'threatfeed-reader', 'index.json');
@@ -58,7 +58,11 @@ export function parseSnapshot(snapshot, entities, feeds = []) {
       severityScore: typeof a.severityScore === 'number' ? a.severityScore : null,
     }))
     .filter((a) => a.url)
-    .sort((a, b) => String(b.publishedAt ?? '').localeCompare(String(a.publishedAt ?? '')));
+    .sort(
+      (a, b) =>
+        String(b.publishedAt ?? '').localeCompare(String(a.publishedAt ?? '')) ||
+        String(a.id).localeCompare(String(b.id))
+    );
 
   // Upstream's /#/sources view is built from feeds.json (catalogue) joined
   // with snapshot.feedHealth (runtime status). Mirror that join so the in-site
@@ -127,7 +131,9 @@ async function main() {
   try { feeds = (await load('feeds.json')).feeds ?? []; } catch { /* category mapping is optional */ }
   const parsed = parseSnapshot(snapshot, entities, feeds);
   if (!parsed.articles.length) throw new Error('no articles parsed — upstream snapshot shape changed');
-  writeJsonIfChanged(OUT, {
+  writeCompactJsonIfChanged(
+    OUT,
+    {
     source: 'ThreatFeed',
     sourceUrl: SITE,
     repoUrl: REPO,
@@ -140,7 +146,12 @@ async function main() {
     // exclusion cannot silently suppress an upstream-only refresh: the
     // upstream stamp is also carried here and is part of the data comparison.
     upstreamGeneratedAt: parsed.generatedAt ?? null,
-  });
+    },
+    // Per-article `fetchedAt` and feed-health check timestamps move on every
+    // upstream refresh without changing the article list; ignore them when
+    // deciding whether the snapshot actually changed.
+    { ignoreKeys: ['fetchedAt', 'lastFetchedAt', 'lastSuccessAt'] }
+  );
   console.log(`  ✓ ThreatFeed reader: ${parsed.counts.articles} articles / ${parsed.counts.sources} sources → ${OUT}\n`);
 }
 

@@ -14,7 +14,8 @@
  * The manifest is read at runtime by worker/lib/threat-intel-manifest.ts
  * through env.ASSETS — no D1, no KV, no public fetch.
  */
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync } from 'node:fs';
+import { writeCompactJsonIfChanged } from './lib/write-if-changed.mjs';
 import { join } from 'node:path';
 
 const ROOT = process.cwd();
@@ -47,7 +48,6 @@ function byRecency(a, b) {
 }
 
 function main() {
-  if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
 
   const source = readStaging('source.json');
@@ -78,7 +78,7 @@ function main() {
     entries,
   };
 
-  writeFileSync(join(OUT, 'index.json'), JSON.stringify(index));
+  writeCompactJsonIfChanged(join(OUT, 'index.json'), index, { ignoreKeys: ['syncedAt'] });
 
   console.log(`  ✓ ${entries.length} entries (${breach.length} breach, ${darkforum.length} dark forum)`);
   console.log(`  ✓ ${authors.size} authors, ${prefixes.size} prefixes`);

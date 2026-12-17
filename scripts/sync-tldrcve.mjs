@@ -11,7 +11,8 @@
  * Output: public/data/tldrcve/index.json
  * Run: node scripts/sync-tldrcve.mjs
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
+import { writeCompactJsonIfChanged } from './lib/write-if-changed.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -193,7 +194,7 @@ async function main() {
     versions,
   };
   mkdirSync(OUT, { recursive: true });
-  writeFileSync(join(OUT, 'index.json'), `${JSON.stringify(payload, null, 2)}\n`);
+  writeCompactJsonIfChanged(join(OUT, 'index.json'), payload);
   console.log(`  ✓ ${cves.length} CVEs · ${details.length} details · ${versions.length} version lines → ${OUT}/index.json\n`);
 }
 
