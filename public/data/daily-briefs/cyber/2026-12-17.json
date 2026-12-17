@@ -1,0 +1,98 @@
+{
+  "type": "cyber",
+  "date": "2026-12-17",
+  "threatLevel": "",
+  "executiveSummary": "Prioritize two checks today: verify that Siemens S7 controllers cannot be reached from untrusted networks, and identify exposed enterprise systems that can reach operational networks or hold credentials for critical services. The August multi-agency advisory excerpt reports reconnaissance targeting Siemens S7 PLCs across U.S. critical sectors, including water and wastewater. It does not document a facility compromise, outage, or sabotage, and the supplied reporting does not establish whether the activity is ongoing in December. Security Advisory December reporting describes exploitation of Cisco ASA/FTD VPN gateways and widespread exploitation of IIS/classic ASP.NET, including reported use of ARTEX to look for secrets after compromise. Validate local exposure and investigate previously exposed systems; patching does not remove an existing intruder or invalidate stolen secrets. Cisco Reporting · IIS Reporting A separate Siemens advisory lists all SENTRON 7KT PAC1261 Data Manager versions as affected and identifies no fix at publication. Verify current vendor guidance and restrict access now where affected devices are deployed. Security Advisory",
+  "keyFindings": [
+    {
+      "title": "Direct OT risk is distinct from confirmed exploitation. Siemens S7 targeting is ",
+      "summary": "Direct OT risk is distinct from confirmed exploitation. Siemens S7 targeting is reported in an older advisory; the newer SENTRON flaw has no exploitation reported and had no fix at publication. S7 Advisory · SENTRON Advisory"
+    },
+    {
+      "title": "Peripheral infrastructure can expose operational access. Reporting describes Net",
+      "summary": "Peripheral infrastructure can expose operational access. Reporting describes NetScaler configuration theft and unauthorized FortiWeb administrator accounts that can survive patching. Check management-plane reachability and investigate account or configuration changes. NetScaler Report · FortiWeb Report"
+    },
+    {
+      "title": "Apply the latest KEV additions to the local inventory. The December 16 notice re",
+      "summary": "Apply the latest KEV additions to the local inventory. The December 16 notice reports 22 additions to CISA's Known Exploited Vulnerabilities catalog; the supplied excerpt does not enumerate them or identify OT impact. Duplicate feed entries are not corroboration. CISA Notice"
+    },
+    {
+      "title": "Containment at the OT boundary is testable. In an authorized CISA assessment, a ",
+      "summary": "Containment at the OT boundary is testable. In an authorized CISA assessment, a simulated foothold led to a water operator's OT DMZ bastion; outbound filtering blocked the callback and defenders quarantined the host. No control-system compromise was reported. Assessment Report"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [
+      "Industrial and engineering: Siemens SIMATIC S7, SENTRON, PCS neo, WinCC OA, SIMIT and Polarion; Schneider Electric PowerLogic Engineering Suite; Advantech EKI and WISE-6610; AVEVA Pipeline Integrity Monitor; Danfoss iC7; Eclipse Milo OPC UA; Baylan metering, FUXA SCADA/HMI, FAYDAM Datalogger, and Frauscher FDS 102. The Belden excerpt does not identify models. Perimeter, identity, and communications: Cisco ASA/FTD and Secure Email Gateway, Citrix NetScaler, Fortinet FortiWeb/FortiManager/FortiAnalyzer, F5 BIG-IP APM, Palo Alto Networks PAN-OS, PingIDM, Mitel MiCollab/MiVoice, and Microsoft Exchange, Outlook, and Azure API Management. Operational dependencies: Microsoft IIS/classic ASP.NET, Broadcom VMware vCenter, SAP NetWeaver, Oracle Database XML DB and Utilities Framework, N-able N-central, AhsayCBS, and supplier build or distribution platforms. A product's appearance here does not establish deployment or compromise at an operator."
+    ],
+    "sectors": [
+      "Water and wastewater: Reported S7 targeting and a separate authorized assessment are relevant; neither establishes a malicious water-sector process compromise. S7 Advisory",
+      "Exercise Report Energy and critical manufacturing: Siemens and Schneider disclosures identify industrial exposure. Separately, a roundup reports a U.K. energy-sector attack with limited impact and no threat to energy supply. SENTRON Advisory",
+      "Energy Reporting Other documented context: Joint advisories identify government, healthcare, IT, communications, defense, and financial services among reported targets or at-risk sectors. UKAEA reporting describes a separate nuclear fusion research incident affecting enterprise services, not demonstrated control-system compromise. Joint Advisory",
+      "UKAEA Reporting"
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [],
+  "relevance": "Direct: S7 controllers, industrial gateways, drives, metering equipment, and embedded OPC UA dependencies warrant asset and network-path checks even when exploitation is not reported. S7 Advisory · OPC UA Roundup Indirect: Prioritize edge appliances, virtualization management, shared identity, communications, backup, and deployment systems by the privileges and routes they actually have. The CISA water exercise illustrates why a reachable bastion and restrictive outbound filtering should be tested separately. Assessment Report",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Siemens SENTRON: CVE-2026-98432, all versions listed; no product fix at publication. Security Advisory",
+        "Siemens CodeMeter and Polarion: Review network-reachable CodeMeter Runtime used by SIMATIC PCS neo, WinCC OA, and SIMIT. For Polarion V2506, the advisory excerpt reports V2506.2610 or later addresses all five detailed entries, despite a conflicting header count. CodeMeter Advisory · Polarion Advisory",
+        "Schneider Electric PowerLogic Engineering Suite: CVE-2026-132613 affects releases before 2.36.3; local access is required. Security Advisory",
+        "Industrial gateways and drives: August and September roundups flag Advantech EKI (including reported CVE-2026-73172 and CVE-2026-73173 on EKI-1242EIMS), Advantech WISE-6610, and Danfoss iC7 (CVE-2026-15203). Validate installed models and restrict management access; the excerpts do not establish active exploitation of these issues. Industrial watch cards",
+        "Microsoft IIS family: CVE-2026-142748 recurs across NemesIIS reporting. Verify CVE-2026-105519 and the separately reported HTTP.sys issue CVE-2026-145705 against Microsoft guidance; they are not interchangeable, and probing alone does not establish successful exploitation. CISA Alert · HTTP.sys Reporting"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Initial access and persistence: Exploitation of exposed applications, web shells, or unexpected privileged accounts. Correlate edge events with account creation, configuration changes, and unusual IIS worker-process behavior. IIS Advisory · FortiWeb Report",
+      "Credential access and lateral movement: Review appliance configuration exports, sensitive signing-material access, and unexpected account-to-host logons at the IT/OT boundary. Baselines require analyst validation. Router Advisory · Detection Case Study",
+      "Defense evasion and impact: Pendlock reporting cites environmental keying (T1480.001); correlate host and network telemetry rather than relying on hashes alone. SafePay reporting describes encryption and backup interference; test recovery independently of production identity. Pendlock Report · SafePay Advisory",
+      "Industrial change monitoring: Investigate unexpected S7comm writes or changes outside approved windows and reconcile with engineering work orders and known-good configurations. An anomaly is a lead, not proof of malicious control. Security Advisory"
+    ],
+    "mitreIds": [
+      "T1480.001"
+    ]
+  },
+  "outlook72h": "0-24 hours: Validate priority advisories and identify site owners for reachable S7, SENTRON, Cisco VPN, NetScaler, and internet-facing IIS assets. Retrieve the December 16 KEV entries and match them against inventory. 24-48 hours: Apply verified fixes or compensating controls in approved windows. Hunt for anomalous privileged accounts, configuration exports, unexpected IIS activity, and unapproved control changes. Preserve evidence before disruptive containment where safe. 48-72 hours: Confirm remediation, review downstream identity and supplier access, and verify rollback and recovery readiness. Escalate locally on confirmed vulnerable exposure that reaches critical operations, credible compromise indicators, or unexplained control changes. The supplied reporting does not support predicting a specific attack or outage.",
+  "relatedCves": [
+    "CVE-2026-98432",
+    "CVE-2026-132613",
+    "CVE-2026-73172",
+    "CVE-2026-73173",
+    "CVE-2026-15203",
+    "CVE-2026-142748",
+    "CVE-2026-105519",
+    "CVE-2026-145705",
+    "CVE-2026-142383",
+    "CVE-2026-145717",
+    "CVE-2026-144435",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-123903",
+    "CVE-2026-142119",
+    "CVE-2026-145693",
+    "CVE-2026-139934",
+    "CVE-2026-124194",
+    "CVE-2026-140097",
+    "CVE-2026-127507",
+    "CVE-2026-151084",
+    "CVE-2026-125615",
+    "CVE-2026-145930",
+    "CVE-2026-141248",
+    "CVE-2026-147450",
+    "CVE-2026-147451",
+    "CVE-2026-151669",
+    "CVE-2026-127144",
+    "CVE-2026-132225",
+    "CVE-2026-71412",
+    "CVE-2026-40554"
+  ]
+}
