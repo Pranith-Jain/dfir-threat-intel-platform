@@ -22,6 +22,9 @@ const CyberNewsFeed = lazy(() => import('./CyberNewsFeed'));
 const CveHealthCheck = lazy(() => import('./CveHealthCheck'));
 const ZeroWire = lazy(() => import('./ZeroWire'));
 const VulnSocial = lazy(() => import('./VulnSocial'));
+const GithubAdvisories = lazy(() => import('./GithubAdvisories'));
+const CveResourcesCatalog = lazy(() => import('../dfir/CveResourcesCatalog'));
+const CveTriage = lazy(() => import('./CveTriage'));
 
 type TabId =
   | 'rdintel'
@@ -41,7 +44,10 @@ type TabId =
   | 'news'
   | 'health'
   | 'zero-wire'
-  | 'vulnsocial';
+  | 'vulnsocial'
+  | 'advisories'
+  | 'resources'
+  | 'triage';
 
 const TABS: Array<{ id: TabId; label: string; desc: string }> = [
   {
@@ -108,6 +114,21 @@ const TABS: Array<{ id: TabId; label: string; desc: string }> = [
     id: 'vulnsocial',
     label: 'VulnSocial',
     desc: 'Working replication of vulnsocial.com — radar/PoC/exploited hubs, 52k-CVE catalog, technical briefs, vendor and industry directories, plus per-CVE triage decisions, SLA, CVSS and artifact links.',
+  },
+  {
+    id: 'advisories',
+    label: 'Advisories',
+    desc: 'GitHub security advisories with affected versions and patch references',
+  },
+  {
+    id: 'resources',
+    label: 'Resources',
+    desc: 'CVE resource catalogs - patch priority, exploit DB and vendor bulletins',
+  },
+  {
+    id: 'triage',
+    label: 'Triage',
+    desc: 'Score one CVE, order a patch list, and track what changed this week',
   },
   {
     id: 'zero-wire',
@@ -193,6 +214,9 @@ export default function CveIntel(): JSX.Element {
           {activeTab === 'health' && <CveHealthCheck bare />}
           {activeTab === 'zero-wire' && <ZeroWire bare />}
           {activeTab === 'vulnsocial' && <VulnSocial bare />}
+          {activeTab === 'advisories' && <GithubAdvisories />}
+          {activeTab === 'resources' && <CveResourcesCatalog />}
+          {activeTab === 'triage' && <CveTriage />}
         </Suspense>
       </div>
     </DataPageLayout>

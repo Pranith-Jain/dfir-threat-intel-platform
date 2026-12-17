@@ -39,7 +39,6 @@ export const PRERENDERED_ROUTES = new Map<string, string>([
   ['/threatintel/vulnology', '/__prerendered/threatintel__vulnology'],
   ['/dfir/darkus', '/__prerendered/dfir__darkus'],
   ['/threatintel/actors/hub', '/__prerendered/threatintel__actors__hub'],
-  ['/threatintel/actors/attribution', '/__prerendered/threatintel__actors__attribution'],
   ['/threatintel/breach-hub', '/__prerendered/threatintel__breach-hub'],
   ['/threatintel/darkweb/watch', '/__prerendered/threatintel__darkweb__watch'],
   ['/threatintel/darkweb/markets', '/__prerendered/threatintel__darkweb__markets'],
@@ -75,14 +74,7 @@ export const PRERENDERED_ROUTES = new Map<string, string>([
   ['/threatintel/infra/infra', '/__prerendered/threatintel__infra__infra'],
   ['/threatintel/infra/webamon', '/__prerendered/threatintel__infra__webamon'],
   ['/threatintel/infra/domain', '/__prerendered/threatintel__infra__domain'],
-  ['/threatintel/iocs/live', '/__prerendered/threatintel__iocs__live'],
-  ['/threatintel/iocs/enrichment', '/__prerendered/threatintel__iocs__enrichment'],
-  ['/threatintel/iocs/feeds', '/__prerendered/threatintel__iocs__feeds'],
-  ['/threatintel/iocs/entity', '/__prerendered/threatintel__iocs__entity'],
-  ['/threatintel/iocs/c2', '/__prerendered/threatintel__iocs__c2'],
-  ['/threatintel/iocs/c2-playbooks', '/__prerendered/threatintel__iocs__c2__playbooks'],
-  ['/threatintel/iocs/map', '/__prerendered/threatintel__iocs__map'],
-  ['/threatintel/iocs/correlation', '/__prerendered/threatintel__iocs__correlation'],
+  ['/threatintel/iocs/hub', '/__prerendered/threatintel__iocs__hub'],
   ['/threatintel/wiki/wiki', '/__prerendered/threatintel__wiki__wiki'],
   ['/threatintel/wiki/mitre', '/__prerendered/threatintel__wiki__mitre'],
   ['/threatintel/wiki/f3ead', '/__prerendered/threatintel__wiki__f3ead'],
@@ -130,13 +122,10 @@ export const PRERENDERED_ROUTES = new Map<string, string>([
   ['/threatintel/tools/unified-search', '/__prerendered/threatintel__tools__unified-search'],
   ['/threatintel/vera', '/__prerendered/threatintel__vera'],
   ['/threatintel/cves/cves', '/__prerendered/threatintel__cves__cves'],
-  ['/threatintel/cves/advisories', '/__prerendered/threatintel__cves__advisories'],
-  ['/threatintel/cves/resources', '/__prerendered/threatintel__cves__resources'],
   // ── CyberView replication (5 separate pages) ──────────────────
   // ── ThreatIntel: external-tool integrations (2026-10-21) ──────
   // CVE triage, the breach/dark-forum leak index, the forum IP map, the
   // newly-registered domain monitor and the forum actor directory.
-  ['/threatintel/cve-triage', '/__prerendered/threatintel__cve-triage'],
   ['/threatintel/darkforums-ip', '/__prerendered/threatintel__darkforums-ip'],
   ['/threatintel/domain-registrations', '/__prerendered/threatintel__domain-registrations'],
   ['/threatintel/forum-actors', '/__prerendered/threatintel__forum-actors'],
