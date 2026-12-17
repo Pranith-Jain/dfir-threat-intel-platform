@@ -35,21 +35,12 @@ export const routePreloaders: Record<string, Preloader> = {
 
   // Threat-intel app nav
   '/threatintel': () => import('../pages/threatintel/Home'),
-  '/threatintel/iocs/live': () => import('../pages/threatintel/LiveIocs'),
-  '/threatintel/iocs/correlation': () => import('../pages/threatintel/IocCorrelation'),
+  '/threatintel/iocs/hub': () => import('../pages/threatintel/IocHub'),
   '/threatintel/actors/hub': () => import('../pages/threatintel/ActorHub'),
   '/threatintel/writeups': () => import('../pages/threatintel/Writeups'),
   '/threatintel/metrics': () => import('../pages/threatintel/Metrics'),
   '/threatintel/catalog': () => import('../pages/threatintel/Catalog'),
-  '/threatintel/c2-tracker': () => import('../pages/threatintel/C2Tracker'),
   '/threatintel/domain-monitor': () => import('../pages/threatintel/DomainMonitor'),
-  '/threatintel/iocs/map': () => {
-    // Threat-map's bottleneck is the 190KB world-110m.json topojson on top of
-    // the react-simple-maps chunk. Warm both concurrently so the first render
-    // doesn't sit on a sequential 250-400ms wait.
-    void fetch('/world-110m.json', { credentials: 'omit' }).catch(() => {});
-    return import('../pages/dfir/ThreatMap');
-  },
   '/threatintel/ransomware-hub': () => import('../pages/threatintel/RansomwareHub'),
   '/threatintel/predictive/certstream': () => import('../pages/threatintel/CertStreamLive'),
 

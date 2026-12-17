@@ -494,6 +494,30 @@ survive the hop. The underlying REST APIs (`/api/v1/ransomware-groups/*`,
   highlight together.
 - Tests: `api/test/routes/ransomware-intel.test.ts`.
 
+## IOC Radar / CVE Intel / Actor Hub consolidation
+
+Three SOCRadar-style merges keep one canonical page per domain; the old
+direct URLs are `QueryRedirect`s (or `?tab=` aliases) so deep links survive.
+
+- **IOC Radar** (`/threatintel/iocs/hub`, `src/pages/threatintel/IocHub.tsx`):
+  new `radar` overview (live-indicator KPIs, source mix, indicator mix, C2
+  frameworks, latest indicators, one-box pivot to
+  `/dfir/ioc-investigate?indicator=`) plus tabs embedding the former
+  standalone pages: live stream, enrichment, feeds, entity resolution, C2
+  tracker, C2 playbooks, threat map, correlation. The eight old
+  `/threatintel/iocs/*` routes redirect into their tab with `preserveQuery`.
+- **CVE Intel** (`/threatintel/cves/cves`, `CveIntel.tsx`): now also owns the
+  GitHub Advisories, CVE Resources and CVE Triage tabs;
+  `/threatintel/cves/advisories`, `/threatintel/cves/resources` and
+  `/threatintel/cve-triage` redirect there.
+- **Actor Hub** (`/threatintel/actors/hub`, `ActorHub.tsx`): now also owns the
+  Attribution tab; `/threatintel/actors/attribution` (and
+  `/threatintel/attribution`) redirect there.
+
+The underlying page components and their APIs are unchanged - they are just
+rendered inside a parent hub, so their nested `DataPageLayout` demotes the
+heading and hides the duplicate back link.
+
 ## AI Escape Watch (agent containment-failure registry)
 
 `public/data/ai-escape/` (built, committed): `index.json` + `incidents/<id>.json`

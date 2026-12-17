@@ -160,7 +160,7 @@ export function getIocPivots(ioc: DetectedIoc): Pivot[] {
       desc: 'Cross-source: is this in 2+ feeds? Confidence + per-feed attribution',
       // IocCorrelation owns the ?q= indicator filter; /threatintel/correlation
       // is a different page (sector cross-correlate) with no query box.
-      path: `/threatintel/iocs/correlation?q=${enc}`,
+      path: `/threatintel/iocs/hub?tab=correlation&q=${enc}`,
     });
   }
 

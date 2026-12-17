@@ -226,10 +226,7 @@ const AIReportShowcase = lazy(() => import('./pages/threatintel/AIReportShowcase
 const AgenticReports = lazy(() => import('./pages/threatintel/AgenticReports'));
 
 const AttackFlowLibrary = lazy(() => import('./pages/threatintel/AttackFlowLibrary'));
-const Attribution = lazy(() => import('./pages/threatintel/AttributionFramework'));
 const AwesomeLists = lazy(() => import('./pages/dfir/AwesomeLists'));
-const C2Tracker = lazy(() => import('./pages/threatintel/C2Tracker'));
-const C2Playbooks = lazy(() => import('./pages/threatintel/C2Playbooks'));
 const CertStreamLive = lazy(() => import('./pages/threatintel/CertStreamLive'));
 const CloudThreatLandscape = lazy(() => import('./pages/threatintel/CloudThreatLandscape'));
 const Copilot = lazy(() => import('./pages/threatintel/Copilot'));
@@ -245,11 +242,9 @@ const CveIntel = lazy(() => import('./pages/threatintel/CveIntel'));
 // CyberView, Global Pulse and Global Hack Map are now one surface. Old URLs
 // are compatibility redirects into the single unified globe, not pages.
 const GlobeAlias = () => <Navigate to="/threatintel/globe" replace />;
-const CveTriage = lazy(() => import('./pages/threatintel/CveTriage'));
 const DarkforumsMap = lazy(() => import('./pages/threatintel/DarkforumsMap'));
 const DomainRegistrationMonitor = lazy(() => import('./pages/threatintel/DomainRegistrationMonitor'));
 const ForumActors = lazy(() => import('./pages/threatintel/ForumActors'));
-const CveResourcesCatalog = lazy(() => import('./pages/dfir/CveResourcesCatalog'));
 const CyberCrime = lazy(() => import('./pages/threatintel/CyberCrime'));
 const DarkWeb = lazy(() => import('./pages/threatintel/DarkWebOsintTools'));
 const DarkWebRecon = lazy(() => import('./pages/threatintel/DarkWebRecon'));
@@ -264,7 +259,6 @@ const DetectionWiki = lazy(() => import('./pages/threatintel/DetectionWiki'));
 const ThreatActorMonitor = lazy(() => import('./pages/threatintel/ThreatActorMonitor'));
 const DisarmFramework = lazy(() => import('./pages/threatintel/DisarmFramework'));
 const DomainMonitor = lazy(() => import('./pages/threatintel/DomainMonitor'));
-const EntityResolution = lazy(() => import('./pages/threatintel/EntityResolution'));
 const ExternalResources = lazy(() => import('./pages/threatintel/ExternalResources'));
 const F3ead = lazy(() => import('./pages/threatintel/F3ead'));
 const F2t2ea = lazy(() => import('./pages/threatintel/F2t2ea'));
@@ -287,17 +281,13 @@ const ThreatClusterEntities = lazy(() => import('./pages/threatintel/ThreatClust
 const FlowViz = lazy(() => import('./pages/threatintel/FlowViz'));
 const TiMindmap = lazy(() => import('./pages/threatintel/TiMindmap'));
 
-const GithubAdvisories = lazy(() => import('./pages/threatintel/GithubAdvisories'));
 const UnifiedGlobe = lazy(() => import('./pages/threatintel/UnifiedGlobe'));
 const Infostealer = lazy(() => import('./pages/threatintel/Infostealer'));
 const InfraIntel = lazy(() => import('./pages/threatintel/InfraIntel'));
 const InsiderThreatMatrix = lazy(() => import('./pages/threatintel/InsiderThreatMatrix'));
 const IntelDashboard = lazy(() => import('./pages/threatintel/IntelDashboard'));
-const IocCorrelation = lazy(() => import('./pages/threatintel/IocCorrelation'));
-const IocEnrichment = lazy(() => import('./pages/threatintel/IocEnrichment'));
-const IocFeedsPage = lazy(() => import('./pages/threatintel/IocFeedsPage'));
+const IocHub = lazy(() => import('./pages/threatintel/IocHub'));
 const KnowledgeGraph = lazy(() => import('./pages/threatintel/KnowledgeGraph'));
-const LiveIocs = lazy(() => import('./pages/threatintel/LiveIocs'));
 const LlmThreatAtlas = lazy(() => import('./pages/threatintel/LlmThreatAtlas'));
 const MalpediaPage = lazy(() => import('./pages/threatintel/MalpediaPage'));
 const MaltrailTrails = lazy(() => import('./pages/threatintel/MaltrailTrails'));
@@ -334,7 +324,6 @@ const ActorHub = lazy(() => import('./pages/threatintel/ActorHub'));
 const BreachHub = lazy(() => import('./pages/threatintel/BreachHub'));
 const SupplyChainHub = lazy(() => import('./pages/threatintel/SupplyChainHub'));
 const ThreatFeeds = lazy(() => import('./pages/dfir/ThreatFeeds'));
-const ThreatMap = lazy(() => import('./pages/dfir/ThreatMap'));
 const ThreatPulse = lazy(() => import('./pages/threatintel/ThreatPulse'));
 const ThreatSignalRss = lazy(() => import('./pages/threatintel/ThreatSignalRss'));
 const UnifiedSearch = lazy(() => import('./pages/threatintel/UnifiedSearch'));
@@ -597,13 +586,11 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/live-feed', Component: LiveFeed },
   { path: '/threatintel/cve/:id', Component: CveDetail },
   { path: '/threatintel/cves/:cveId', Component: CveDetail },
-  { path: '/threatintel/cve-triage', Component: CveTriage },
   { path: '/threatintel/darkforums-ip', Component: DarkforumsMap },
   { path: '/threatintel/domain-registrations', Component: DomainRegistrationMonitor },
   { path: '/threatintel/forum-actors', Component: ForumActors },
   // ── Threat Intel: direct page URLs (auto-added by audit) ──
   { path: '/threatintel/actors/hub', Component: ActorHub },
-  { path: '/threatintel/actors/attribution', Component: Attribution },
   { path: '/threatintel/darkweb/watch', Component: DarkWeb },
   { path: '/threatintel/darkweb/markets', Component: DarknetMarketsTimeline },
   { path: '/threatintel/darkweb/darknetlist', Component: DarknetList },
@@ -684,14 +671,7 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/infra/infra', Component: InfraIntel },
   { path: '/threatintel/infra/webamon', Component: Webamon },
   { path: '/threatintel/infra/domain', Component: DomainMonitor },
-  { path: '/threatintel/iocs/live', Component: LiveIocs },
-  { path: '/threatintel/iocs/enrichment', Component: IocEnrichment },
-  { path: '/threatintel/iocs/feeds', Component: IocFeedsPage },
-  { path: '/threatintel/iocs/entity', Component: EntityResolution },
-  { path: '/threatintel/iocs/c2', Component: C2Tracker },
-  { path: '/threatintel/iocs/c2-playbooks', Component: C2Playbooks },
-  { path: '/threatintel/iocs/map', Component: ThreatMap },
-  { path: '/threatintel/iocs/correlation', Component: IocCorrelation },
+  { path: '/threatintel/iocs/hub', Component: IocHub },
   { path: '/threatintel/wiki/wiki', Component: Wiki },
   { path: '/threatintel/wiki/mitre', Component: MitreMatrix },
   { path: '/threatintel/wiki/f3ead', Component: F3ead },
@@ -754,8 +734,6 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/cyberview/archive', Component: GlobeAlias },
   { path: '/threatintel/cyberview/trends', Component: GlobeAlias },
   { path: '/threatintel/cyberview/tabletop', Component: GlobeAlias },
-  { path: '/threatintel/cves/advisories', Component: GithubAdvisories },
-  { path: '/threatintel/cves/resources', Component: CveResourcesCatalog },
   { path: '/dfir/blocklists', Component: Blocklists },
   { path: '/dfir/frameworks/tid-cmm', Component: TidCmm },
   { path: '/dfir/frameworks/utiom', Component: Utiom },
@@ -1005,13 +983,23 @@ const REDIRECTS: ReadonlyArray<{ path: string; to: string; preserveQuery?: boole
   { path: '/threatintel/knowledge-graph', to: '/threatintel/research-hub/knowledge' },
 
   // ── IOC Hub ─────────────────────────────────────────────────────
-  { path: '/threatintel/c2-tracker', to: '/threatintel/iocs/c2' },
+  // IOC tools collapsed into /threatintel/iocs/hub. `preserveQuery` keeps
+  // deep links like ?q=<indicator> / ?domain= alive across the hop.
+  { path: '/threatintel/iocs/live', to: '/threatintel/iocs/hub?tab=live', preserveQuery: true },
+  { path: '/threatintel/iocs/enrichment', to: '/threatintel/iocs/hub?tab=enrichment', preserveQuery: true },
+  { path: '/threatintel/iocs/feeds', to: '/threatintel/iocs/hub?tab=feeds', preserveQuery: true },
+  { path: '/threatintel/iocs/entity', to: '/threatintel/iocs/hub?tab=entity', preserveQuery: true },
+  { path: '/threatintel/iocs/c2', to: '/threatintel/iocs/hub?tab=c2', preserveQuery: true },
+  { path: '/threatintel/iocs/c2-playbooks', to: '/threatintel/iocs/hub?tab=c2-playbooks', preserveQuery: true },
+  { path: '/threatintel/iocs/map', to: '/threatintel/iocs/hub?tab=map', preserveQuery: true },
+  { path: '/threatintel/iocs/correlation', to: '/threatintel/iocs/hub?tab=correlation', preserveQuery: true },
+  { path: '/threatintel/c2-tracker', to: '/threatintel/iocs/hub?tab=c2' },
   { path: '/threatintel/iocs/soc', to: '/threatintel/soc-dashboard' }, // tab of SocDashboard
-  { path: '/threatintel/soc-iocs', to: '/threatintel/iocs/live' },
-  { path: '/threatintel/live-iocs', to: '/threatintel/iocs/live' },
-  { path: '/threatintel/ioc-enrichment', to: '/threatintel/iocs/enrichment' },
-  { path: '/threatintel/entity-resolution', to: '/threatintel/iocs/entity' },
-  { path: '/threatintel/threat-map', to: '/threatintel/iocs/map' },
+  { path: '/threatintel/soc-iocs', to: '/threatintel/iocs/hub?tab=live' },
+  { path: '/threatintel/live-iocs', to: '/threatintel/iocs/hub?tab=live' },
+  { path: '/threatintel/ioc-enrichment', to: '/threatintel/iocs/hub?tab=enrichment' },
+  { path: '/threatintel/entity-resolution', to: '/threatintel/iocs/hub?tab=entity' },
+  { path: '/threatintel/threat-map', to: '/threatintel/iocs/hub?tab=map' },
   { path: '/threatintel/threat-feeds', to: '/threatintel/feeds/threatfeeds' },
   { path: '/threatintel/aggregated-feeds', to: '/threatintel/feeds/threatfeeds' },
   { path: '/threatintel/correlation', to: '/threatintel/catalog?cat=iocs' },
@@ -1057,7 +1045,7 @@ const REDIRECTS: ReadonlyArray<{ path: string; to: string; preserveQuery?: boole
   { path: '/threatintel/cross-correlate', to: '/threatintel/catalog?cat=iocs' },
   { path: '/threatintel/observable-db', to: '/threatintel/catalog?cat=iocs' },
   { path: '/threatintel/bitwire-blocklist', to: '/threatintel/feeds/threatfeeds' },
-  { path: '/threatintel/certstream', to: '/threatintel/iocs/live' },
+  { path: '/threatintel/certstream', to: '/threatintel/iocs/hub?tab=live' },
   { path: '/threatintel/domain-monitor', to: '/threatintel/catalog?cat=iocs' },
   { path: '/threatintel/facilities', to: '/threatintel/catalog?cat=iocs' },
   { path: '/threatintel/pulse', to: '/threatintel/catalog?cat=iocs' },
@@ -1099,7 +1087,7 @@ const REDIRECTS: ReadonlyArray<{ path: string; to: string; preserveQuery?: boole
   //    external links and the in-app components that point at them).
   { path: '/threatintel/actors', to: '/threatintel/catalog?cat=actors' },
   { path: '/threatintel/campaigns', to: '/threatintel/catalog?cat=campaigns' },
-  { path: '/threatintel/iocs', to: '/threatintel/catalog?cat=iocs' },
+  { path: '/threatintel/iocs', to: '/threatintel/iocs/hub' },
   { path: '/threatintel/darkweb', to: '/threatintel/catalog?cat=darkweb' },
   { path: '/threatintel/feeds', to: '/threatintel/catalog?cat=feeds' },
   { path: '/threatintel/tools', to: '/threatintel/catalog?cat=tools' },
@@ -1170,7 +1158,12 @@ const REDIRECTS: ReadonlyArray<{ path: string; to: string; preserveQuery?: boole
 
   // ── Campaign Hub ───────────────────────────────────────────────
   { path: '/threatintel/campaign-lifecycle', to: '/threatintel/campaigns/lifecycle' },
-  { path: '/threatintel/attribution', to: '/threatintel/actors/attribution' },
+  // IOC / CVE / Actor tools collapsed into their hubs.
+  { path: '/threatintel/attribution', to: '/threatintel/actors/hub?tab=attribution' },
+  { path: '/threatintel/actors/attribution', to: '/threatintel/actors/hub?tab=attribution', preserveQuery: true },
+  { path: '/threatintel/cve-triage', to: '/threatintel/cves/cves?tab=triage', preserveQuery: true },
+  { path: '/threatintel/cves/advisories', to: '/threatintel/cves/cves?tab=advisories', preserveQuery: true },
+  { path: '/threatintel/cves/resources', to: '/threatintel/cves/cves?tab=resources', preserveQuery: true },
 
   // ── Phishing Hub ────────────────────────────────────────────────
   { path: '/threatintel/phishing-wordlists', to: '/threatintel/phishing/urls' },

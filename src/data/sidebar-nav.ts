@@ -22,9 +22,7 @@ import {
   Bug,
   Camera as CameraIcon,
   Cloud,
-  Code as CodeIcon,
   Compass,
-  Crosshair,
   Database,
   ExternalLink,
   Eye,
@@ -35,7 +33,6 @@ import {
   Globe,
   Grid3x3 as GridIcon,
   KeyRound,
-  Layers,
   LayoutDashboard,
   List,
   Lock as LockIcon,
@@ -67,7 +64,6 @@ import {
   UserSearch,
   Users,
   Wallet,
-  Wifi,
   Wrench,
   Zap,
   type LucideIcon,
@@ -137,21 +133,11 @@ export interface SidebarConfig {
 const PAGE_ICON_OVERRIDES: Record<string, LucideIcon> = {
   // Actors
   '/threatintel/actors/hub': Users,
-  '/threatintel/actors/attribution': Telescope,
   // Campaigns
   // IOCs
-  '/threatintel/iocs/live': Radar,
-  '/threatintel/iocs/enrichment': Search,
-  '/threatintel/iocs/feeds': Rss,
-  '/threatintel/iocs/entity': Layers,
-  '/threatintel/iocs/c2': Wifi,
-  '/threatintel/iocs/c2-playbooks': Crosshair,
-  '/threatintel/iocs/map': Map,
-  '/threatintel/iocs/correlation': Share2,
+  '/threatintel/iocs/hub': Radar,
   // CVEs
   '/threatintel/cves/cves': AlertTriangle,
-  '/threatintel/cves/advisories': CodeIcon,
-  '/threatintel/cves/resources': Wrench,
   '/threatintel/cves/k8s': Package,
   '/threatintel/cves/exploitable': Bug,
   '/threatintel/cves/list': List,

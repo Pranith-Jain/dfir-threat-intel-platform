@@ -13,8 +13,10 @@ const ActorProfiles = lazy(() => import('./ActorProfiles'));
 const ThreatActorCatalog = lazy(() => import('./ThreatActorCatalog'));
 const RelationshipGraph = lazy(() => import('./RelationshipGraph'));
 const RdintelActors = lazy(() => import('./RdintelActors'));
+const AttributionFramework = lazy(() => import('./AttributionFramework'));
 
-type TabId = 'rdintel' | 'directory' | 'timeline' | 'dna' | 'usernames' | 'profiles' | 'catalog' | 'graph';
+type TabId =
+  'rdintel' | 'directory' | 'timeline' | 'dna' | 'usernames' | 'profiles' | 'catalog' | 'graph' | 'attribution';
 
 const TABS: Array<{ id: TabId; label: string; desc: string }> = [
   {
@@ -29,6 +31,11 @@ const TABS: Array<{ id: TabId; label: string; desc: string }> = [
   { id: 'profiles', label: 'Profiles', desc: 'Expandable actor cards - aliases, malware, targeted sectors, campaigns' },
   { id: 'catalog', label: 'Catalog', desc: 'Curated profiles of 15 major groups - APTs, cybercrime, and ransomware' },
   { id: 'graph', label: 'Graph', desc: 'Visualize actor to actor to IOC connections' },
+  {
+    id: 'attribution',
+    label: 'Attribution',
+    desc: 'Attribution framework - confidence language and analytic standards for naming an actor',
+  },
 ];
 
 export default function ActorHub(): JSX.Element {
@@ -67,7 +74,7 @@ export default function ActorHub(): JSX.Element {
             className={`border-b-2 px-3 py-2 font-mono text-sm font-semibold transition-colors ${
               activeTab === t.id
                 ? 'border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400'
-                : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+                : 'border-transparent text-muted hover:text-heading'
             }`}
             aria-selected={activeTab === t.id}
             role="tab"
@@ -89,6 +96,7 @@ export default function ActorHub(): JSX.Element {
           {activeTab === 'profiles' && <ActorProfiles />}
           {activeTab === 'catalog' && <ThreatActorCatalog />}
           {activeTab === 'graph' && <RelationshipGraph />}
+          {activeTab === 'attribution' && <AttributionFramework />}
         </Suspense>
       </div>
     </DataPageLayout>

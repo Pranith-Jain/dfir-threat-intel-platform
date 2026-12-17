@@ -678,7 +678,7 @@ const PANOPTICON_NAV: NavLinkExt = {
   children: [
     { label: 'Catalog', href: '/threatintel/catalog' },
     { label: 'Briefings', href: '/threatintel/briefings' },
-    { label: 'Live IOCs', href: '/threatintel/iocs/live' },
+    { label: 'Live IOCs', href: '/threatintel/iocs/hub?tab=live' },
     { label: 'Unified Globe', href: '/threatintel/globe' },
     { label: 'Intel Dashboard', href: '/threatintel/predictive/dashboard' },
     { label: 'Most Wanted', href: '/threatintel/most-wanted' },

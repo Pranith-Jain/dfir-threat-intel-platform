@@ -6,7 +6,7 @@
  * legacy tool tabs stay mounted behind the same tab bar so existing
  * `?tab=report&group=…` deep links keep working.
  */
-import { Suspense, lazy, useCallback, useMemo, useState, type JSX, type ReactNode } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState, type JSX, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   Building2,
@@ -21,6 +21,7 @@ import {
   Skull,
   Target,
   Users,
+  X,
 } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { ClusterTabs, RANSOMWARE_TABS } from '../../components/threatintel/ClusterTabs';
@@ -510,6 +511,135 @@ function fmt(value: number | undefined): string {
   return formatNumber(value ?? 0);
 }
 
+/**
+ * Leak-site screenshot thumbnail with a zoom lightbox.
+ *
+ * The URL is attacker-influenced, so it goes through `sanitizeUrl` before it
+ * ever reaches an `src`. Screenshots are clearnet-rehosted PNGs captured by
+ * the upstream tracker's Tor backend - the browser never touches the .onion -
+ * and the content is untrusted (actor branding, malicious links baked into
+ * the image). `no-referrer` keeps our origin out of the upstream request and
+ * a load failure degrades to the same dash as "no screenshot".
+ */
+function VictimProof({
+  victim,
+  group,
+  url,
+}: {
+  victim: string;
+  group: string | null;
+  url: string | null | undefined;
+}): JSX.Element {
+  const src = sanitizeUrl(url);
+  const [broken, setBroken] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  if (!src || broken) return <MutedCell>—</MutedCell>;
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="group relative block h-10 w-16 overflow-hidden rounded border border-line-1 bg-surface-200 transition-colors hover:border-brand-500/60"
+        title="Click to view the full leak-site screenshot"
+        aria-label={`View leak-site screenshot for ${victim}`}
+      >
+        <img
+          src={src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className="h-full w-full object-cover object-left-top opacity-90 transition-opacity group-hover:opacity-100"
+          onError={() => setBroken(true)}
+        />
+        <span className="absolute bottom-0.5 right-0.5 rounded bg-surface-100/70 px-1 font-mono text-micro text-muted opacity-0 transition-opacity group-hover:opacity-100">
+          zoom
+        </span>
+      </button>
+      {open && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-surface-100/80 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Leak-site screenshot for ${victim}`}
+        >
+          <button
+            type="button"
+            className="absolute inset-0 cursor-zoom-out"
+            aria-label="Close screenshot"
+            onClick={() => setOpen(false)}
+          />
+          <div className="relative flex max-h-[90vh] w-full max-w-5xl flex-col gap-2">
+            <div className="flex items-baseline justify-between gap-2">
+              <div className="flex items-baseline gap-2 font-display font-semibold text-heading">
+                {victim}
+                {group && (
+                  <span className="rounded border border-rose-500/40 bg-rose-500/10 px-1.5 py-0.5 font-mono text-micro uppercase tracking-wider text-rose-700 dark:text-rose-300">
+                    {group}
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center gap-1 font-mono text-sm text-muted hover:text-heading"
+                aria-label="Close"
+              >
+                <X size={14} /> close (esc)
+              </button>
+            </div>
+            <img
+              src={src}
+              alt={`Leak-site screenshot of ${victim}`}
+              className="max-h-[80vh] w-full rounded border border-line-1 bg-surface-200 object-contain"
+              referrerPolicy="no-referrer"
+            />
+            <p className="text-center font-mono text-micro text-muted">
+              Clearnet-rehosted screenshot of the .onion leak post. Treat as untrusted content.
+            </p>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+/**
+ * Per-tab AI summary. `autoFetch` stays false so opening a tab never spends
+ * an LLM call - the analyst clicks Generate. The card renders nothing when a
+ * tab has no rows to summarise.
+ */
+function TabAi({
+  surface,
+  items,
+  dayKey,
+}: {
+  surface: string;
+  items: Array<{ title: string; body?: string; source?: string }>;
+  dayKey?: string;
+}): JSX.Element | null {
+  if (items.length === 0) return null;
+  return (
+    <AiSummaryCard
+      surface={`Ransomware Hub · ${surface}`}
+      items={items.slice(0, 40)}
+      requireAdmin={false}
+      autoFetch={false}
+      dayKey={dayKey}
+    />
+  );
+}
+
 /* ─── Overview ─────────────────────────────────────────────────────── */
 
 function OverviewTab({
@@ -557,6 +687,11 @@ function OverviewTab({
       header: 'Victim',
       render: (v) => <span className="text-body">{v.victim}</span>,
       sortValue: (v) => v.victim,
+    },
+    {
+      key: 'proof',
+      header: 'Proof',
+      render: (v) => <VictimProof victim={v.victim} group={v.group} url={v.screen_url} />,
     },
     {
       key: 'group',
@@ -822,6 +957,11 @@ function VictimsTab({ windowDays, refreshKey }: { windowDays: number; refreshKey
       render: (v) => <span className="text-body">{v.victim}</span>,
       sortValue: (v) => v.victim,
     },
+    {
+      key: 'proof',
+      header: 'Proof',
+      render: (v) => <VictimProof victim={v.victim} group={v.group} url={v.screenUrl} />,
+    },
     { key: 'group', header: 'Group', render: (v) => <MutedCell>{v.group}</MutedCell>, sortValue: (v) => v.group ?? '' },
     { key: 'sector', header: 'Sector', render: (v) => <MutedCell>{v.sector}</MutedCell> },
     { key: 'country', header: 'Country', render: (v) => <MutedCell>{v.country}</MutedCell> },
@@ -925,6 +1065,14 @@ function VictimsTab({ windowDays, refreshKey }: { windowDays: number; refreshKey
               </button>
             </span>
           </div>
+          <TabAi
+            surface="Victims"
+            items={data.victims.map((v) => ({
+              title: v.victim,
+              body: [v.group, v.sector, v.country].filter(Boolean).join(' · '),
+              source: v.origin,
+            }))}
+          />
           <DataTable
             columns={columns}
             rows={data.victims}
@@ -1089,6 +1237,14 @@ function GroupsTab({ refreshKey }: { refreshKey: number }): JSX.Element {
             {formatNumber(data.counts.breachhouse ?? 0)} BreachHouse / {formatNumber(data.counts.ransomscope ?? 0)}{' '}
             RansomScope
           </p>
+          <TabAi
+            surface="Groups"
+            items={data.groups.map((g) => ({
+              title: g.name,
+              body: `${g.victimsTotal} victims · ${g.victims7d} in 7d · sources: ${g.sources.join(', ')}`,
+              source: g.online === true ? 'online' : g.online === false ? 'offline' : 'unknown',
+            }))}
+          />
           <DataTable
             columns={columns}
             rows={data.groups}
@@ -1110,9 +1266,17 @@ function GroupsTab({ refreshKey }: { refreshKey: number }): JSX.Element {
                   'No profile text available.'}
               </p>
             </div>
-            <button type="button" onClick={() => openReport(selected)} className={buttonCls}>
-              Open in Ransom Report →
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <PostAnalysisButton
+                title={`Ransomware group: ${d?.group?.name ?? selected}`}
+                description={d?.group?.blurb || d?.directory?.description || d?.ransomscope?.description || ''}
+                source="Ransomware Hub · Groups"
+                link={d?.group?.ransomScopeUrl ?? undefined}
+              />
+              <button type="button" onClick={() => openReport(selected)} className={buttonCls}>
+                Open in Ransom Report →
+              </button>
+            </div>
           </div>
           {!d ? (
             <QueryState loading={detail.loading} error={detail.error} onRetry={detail.refetch} />
@@ -1139,8 +1303,11 @@ function GroupsTab({ refreshKey }: { refreshKey: number }): JSX.Element {
                         key={`${v.victim}-${i}`}
                         className="flex items-center justify-between gap-3 border-b border-line-1 py-1 text-mini"
                       >
-                        <span className="text-body">{v.victim}</span>
-                        <span className="text-muted">{timeAgo(v.discovered)}</span>
+                        <span className="flex min-w-0 items-center gap-2">
+                          <VictimProof victim={v.victim} group={v.group} url={v.screen_url} />
+                          <span className="truncate text-body">{v.victim}</span>
+                        </span>
+                        <span className="shrink-0 text-muted">{timeAgo(v.discovered)}</span>
                       </div>
                     ))}
                   </div>
@@ -1218,6 +1385,14 @@ function CountriesTab({ refreshKey }: { refreshKey: number }): JSX.Element {
             {formatNumber(data.total)} countries · {formatNumber(data.breachWatchTotal)} Breach Watch rows with country
             attribution
           </p>
+          <TabAi
+            surface="Countries"
+            items={data.countries.map((c) => ({
+              title: c.name,
+              body: `${c.total} victims · ${c.breachWatch} Breach Watch rows`,
+              source: c.code,
+            }))}
+          />
           <DataTable
             columns={columns}
             rows={data.countries}
@@ -1280,6 +1455,13 @@ function IndustriesTab({ windowDays, refreshKey }: { windowDays: number; refresh
             {formatNumber(data.total)} industries · {formatNumber(data.bhTotalVictims)} BH victims ·{' '}
             {formatNumber(data.liveTotal)} live claims
           </p>
+          <TabAi
+            surface="Industries"
+            items={data.sectors.map((s) => ({
+              title: s.name,
+              body: `${s.victims} BreachHouse victims (${s.sharePct}%) · ${s.liveClaims} live claims`,
+            }))}
+          />
           <DataTable
             columns={columns}
             rows={data.sectors}
@@ -1409,6 +1591,26 @@ function TtpsTab({ refreshKey }: { refreshKey: number }): JSX.Element {
               </SocSection>
             </SocPanel>
           </div>
+          <TabAi
+            surface="TTPs"
+            items={[
+              ...data.techniques.slice(0, 20).map((t) => ({
+                title: `${t.techniqueId} ${t.name}`,
+                body: t.tactic ?? '',
+                source: 'technique',
+              })),
+              ...data.detections.slice(0, 10).map((d2) => ({
+                title: d2.name,
+                body: d2.ruleType,
+                source: 'detection',
+              })),
+              ...data.cves.slice(0, 10).map((v) => ({
+                title: v.cveId,
+                body: v.description,
+                source: 'cve',
+              })),
+            ]}
+          />
           <TabStrip tabs={tabs} active={kind} onChange={setKind} label="TTP result type" />
           {kind === 'techniques' && (
             <DataTable
@@ -1495,6 +1697,14 @@ function IocsTab({ refreshKey }: { refreshKey: number }): JSX.Element {
               </button>
             ))}
           </div>
+          <TabAi
+            surface="IOCs"
+            items={data.iocs.map((i) => ({
+              title: `${i.type}: ${i.value}`,
+              body: i.pattern,
+              source: i.groupName ?? 'RansomScope',
+            }))}
+          />
           <DataTable columns={columns} rows={data.iocs} rowKey={(i) => i.id} empty="No indicators match." />
         </>
       )}
@@ -1577,6 +1787,14 @@ function BreachesTab({ windowDays, refreshKey }: { windowDays: number; refreshKe
             {formatNumber(data.total)} records · {formatNumber(data.counts.breaches ?? 0)} breaches /{' '}
             {formatNumber(data.counts.leads ?? 0)} leads / {formatNumber(data.counts.stealers ?? 0)} stealer logs
           </p>
+          <TabAi
+            surface="Breaches"
+            items={data.breaches.map((b) => ({
+              title: b.title,
+              body: [b.group, b.kind, b.category, b.country].filter(Boolean).join(' · '),
+              source: b.source,
+            }))}
+          />
           <DataTable columns={columns} rows={data.breaches} rowKey={(b) => b.id} empty="No breaches match." />
         </>
       )}
@@ -1593,6 +1811,15 @@ function SourcesTab({ refreshKey }: { refreshKey: number }): JSX.Element {
         Source registry generated {timeAgo(data.generatedAt)} · licences and redistribution policy shown as declared
         upstream.
       </p>
+      <TabAi
+        surface="Sources"
+        items={data.sources.map((s) => ({
+          title: s.name,
+          body: s.description,
+          source: s.license ?? 'licence not stated',
+        }))}
+        dayKey={dayKeyFor(data.generatedAt) ?? undefined}
+      />
       <div className="grid gap-4 lg:grid-cols-2">
         {data.sources.map((s) => (
           <SocPanel key={s.id}>
@@ -1711,6 +1938,20 @@ function SearchTab({ refreshKey }: { refreshKey: number }): JSX.Element {
               </span>
             ))}
           </div>
+          <TabAi
+            surface="Search"
+            items={[
+              ...(data.groups ?? []).map((g) => ({ title: g.name, body: 'group', source: 'group' })),
+              ...(data.victims ?? []).map((v) => ({ title: v.victim, body: v.group ?? '', source: 'victim' })),
+              ...(data.breaches ?? []).map((b) => ({ title: b.title, body: b.group ?? '', source: 'breach' })),
+              ...(data.iocs ?? []).map((i) => ({ title: `${i.type}: ${i.value}`, body: i.pattern, source: 'ioc' })),
+              ...(data.techniques ?? []).map((t) => ({
+                title: `${t.techniqueId} ${t.name}`,
+                body: t.tactic ?? '',
+                source: 'technique',
+              })),
+            ]}
+          />
           <div className="grid gap-4 lg:grid-cols-2">
             <SocPanel>
               <SocSection title="Groups">
