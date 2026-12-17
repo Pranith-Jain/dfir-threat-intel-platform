@@ -2566,7 +2566,7 @@
   {
     "rid": "splunk:detections/cloud/asl_aws_iam_assume_role_policy_brute_force.yml",
     "source": "splunk",
-    "title": "User $user$ has caused multiple failures with errorCode AccessDenied, which potentially means adversary is attempting to identify a role name.",
+    "title": "User [$user$] has failed multiple times to assume a role with errorCode AccessDenied.",
     "url": "https://github.com/splunk/security_content/blob/develop/detections/cloud/asl_aws_iam_assume_role_policy_brute_force.yml",
     "level": null,
     "techniques": ["T1110", "T1580"],
@@ -2574,22 +2574,15 @@
     "updated": null,
     "products": [
       "user",
-      "caused",
+      "failed",
       "multiple",
-      "failures",
+      "times",
+      "assume",
+      "role",
       "with",
       "errorcode",
       "accessdenied",
-      "which",
-      "potentially",
-      "means",
-      "adversary",
-      "attempting",
-      "identify",
-      "role",
-      "name",
       "detections",
-      "assume",
       "policy",
       "brute",
       "force"
@@ -3438,7 +3431,7 @@
   {
     "rid": "splunk:detections/cloud/aws_iam_assume_role_policy_brute_force.yml",
     "source": "splunk",
-    "title": "User $user$ has caused multiple failures with errorCode $errorCode$, which potentially means adversary is attempting to identify a role name.",
+    "title": "User [$user$] has failed multiple times to assume a role with errorCode AccessDenied.",
     "url": "https://github.com/splunk/security_content/blob/develop/detections/cloud/aws_iam_assume_role_policy_brute_force.yml",
     "level": null,
     "techniques": ["T1110", "T1580"],
@@ -3446,21 +3439,15 @@
     "updated": null,
     "products": [
       "user",
-      "caused",
+      "failed",
       "multiple",
-      "failures",
+      "times",
+      "assume",
+      "role",
       "with",
       "errorcode",
-      "which",
-      "potentially",
-      "means",
-      "adversary",
-      "attempting",
-      "identify",
-      "role",
-      "name",
+      "accessdenied",
       "detections",
-      "assume",
       "policy",
       "brute",
       "force"
@@ -10437,17 +10424,6 @@
     ]
   },
   {
-    "rid": "splunk:detections/endpoint/disable_etw_through_registry.yml",
-    "source": "splunk",
-    "title": "Disable ETW Through Registry on $dest$",
-    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/disable_etw_through_registry.yml",
-    "level": null,
-    "techniques": ["T1685"],
-    "cves": [],
-    "updated": null,
-    "products": ["disable", "through", "registry", "dest", "detections", "endpoint"]
-  },
-  {
     "rid": "splunk:detections/endpoint/disable_logs_using_wevtutil.yml",
     "source": "splunk",
     "title": "WevtUtil.exe used to disable Event Logging on $dest$",
@@ -11201,24 +11177,13 @@
   {
     "rid": "splunk:detections/endpoint/etw_registry_disabled.yml",
     "source": "splunk",
-    "title": "Modified/added/deleted registry entry $registry_path$ on $dest$",
+    "title": "The ETWEnabled registry value was set to zero at [$registry_path$] on [$dest$].",
     "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/etw_registry_disabled.yml",
     "level": null,
     "techniques": ["T1127", "T1685"],
     "cves": [],
     "updated": null,
-    "products": [
-      "modified",
-      "added",
-      "deleted",
-      "registry",
-      "entry",
-      "path",
-      "dest",
-      "detections",
-      "endpoint",
-      "disabled"
-    ]
+    "products": ["etwenabled", "registry", "value", "zero", "path", "dest", "detections", "endpoint", "disabled"]
   },
   {
     "rid": "splunk:detections/endpoint/eventvwr_uac_bypass.yml",
@@ -13033,6 +12998,17 @@
     ]
   },
   {
+    "rid": "splunk:detections/endpoint/linux_auditd_cross_process_ptrace_activity.yml",
+    "source": "splunk",
+    "title": "linux_auditd_cross_process_ptrace_activity.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_auditd_cross_process_ptrace_activity.yml",
+    "level": null,
+    "techniques": ["T1003", "T1055", "T1055.008"],
+    "cves": ["CVE-2019-13272"],
+    "updated": null,
+    "products": ["auditd", "cross", "process", "ptrace", "activity", "detections", "endpoint"]
+  },
+  {
     "rid": "splunk:detections/endpoint/linux_auditd_data_destruction_command.yml",
     "source": "splunk",
     "title": "A [$proctitle$] event occurred on host - [$dest$] to destroy data.",
@@ -13155,6 +13131,17 @@
     "cves": [],
     "updated": null,
     "products": ["auditd", "doas", "execution", "detections", "endpoint"]
+  },
+  {
+    "rid": "splunk:detections/endpoint/linux_auditd_ebpf_program_load_by_executable_in_home_or_temp_paths.yml",
+    "source": "splunk",
+    "title": "linux_auditd_ebpf_program_load_by_executable_in_home_or_temp_paths.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_auditd_ebpf_program_load_by_executable_in_home_or_temp_paths.yml",
+    "level": null,
+    "techniques": ["T1003", "T1014", "T1556", "T1556.003"],
+    "cves": [],
+    "updated": null,
+    "products": ["auditd", "ebpf", "program", "load", "executable", "home", "temp", "paths", "detections", "endpoint"]
   },
   {
     "rid": "splunk:detections/endpoint/linux_auditd_edit_cron_table_parameter.yml",
@@ -13393,6 +13380,17 @@
     "products": ["auditd", "osquery", "service", "stop", "detections", "endpoint"]
   },
   {
+    "rid": "splunk:detections/endpoint/linux_auditd_pam_configuration_write_access_or_change.yml",
+    "source": "splunk",
+    "title": "linux_auditd_pam_configuration_write_access_or_change.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_auditd_pam_configuration_write_access_or_change.yml",
+    "level": null,
+    "techniques": ["T1556", "T1556.003"],
+    "cves": [],
+    "updated": null,
+    "products": ["auditd", "configuration", "write", "access", "change", "detections", "endpoint"]
+  },
+  {
     "rid": "splunk:detections/endpoint/linux_auditd_possible_access_or_modification_of_sshd_config_file.yml",
     "source": "splunk",
     "title": "linux_auditd_possible_access_or_modification_of_sshd_config_file.yml",
@@ -13537,6 +13535,17 @@
       "under",
       "same"
     ]
+  },
+  {
+    "rid": "splunk:detections/endpoint/linux_auditd_rapid_host_enumeration.yml",
+    "source": "splunk",
+    "title": "linux_auditd_rapid_host_enumeration.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_auditd_rapid_host_enumeration.yml",
+    "level": null,
+    "techniques": ["T1057", "T1082", "T1083", "T1518"],
+    "cves": [],
+    "updated": null,
+    "products": ["auditd", "rapid", "host", "enumeration", "detections", "endpoint"]
   },
   {
     "rid": "splunk:detections/endpoint/linux_auditd_rules_removed_at_runtime.yml",
@@ -14611,6 +14620,17 @@
     "products": ["kernel", "module", "enumeration", "detections", "endpoint"]
   },
   {
+    "rid": "splunk:detections/endpoint/linux_kernel_oops_internal_error.yml",
+    "source": "splunk",
+    "title": "linux_kernel_oops_internal_error.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_kernel_oops_internal_error.yml",
+    "level": null,
+    "techniques": ["T1210"],
+    "cves": ["CVE-2026-99362"],
+    "updated": null,
+    "products": ["kernel", "oops", "internal", "error", "detections", "endpoint"]
+  },
+  {
     "rid": "splunk:detections/endpoint/linux_kworker_process_in_writable_process_path.yml",
     "source": "splunk",
     "title": "linux_kworker_process_in_writable_process_path.yml",
@@ -15108,6 +15128,17 @@
     "cves": [],
     "updated": null,
     "products": ["root", "execution", "detections", "endpoint"]
+  },
+  {
+    "rid": "splunk:detections/endpoint/linux_rpc_reply_exceeds_reserved_space.yml",
+    "source": "splunk",
+    "title": "linux_rpc_reply_exceeds_reserved_space.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_rpc_reply_exceeds_reserved_space.yml",
+    "level": null,
+    "techniques": ["T1210"],
+    "cves": ["CVE-2026-99362"],
+    "updated": null,
+    "products": ["reply", "exceeds", "reserved", "space", "detections", "endpoint"]
   },
   {
     "rid": "splunk:detections/endpoint/linux_rpm_privilege_escalation.yml",
@@ -16858,6 +16889,17 @@
       "execute",
       "object"
     ]
+  },
+  {
+    "rid": "splunk:detections/endpoint/powershell_execution_using_isinrole_method.yml",
+    "source": "splunk",
+    "title": "powershell_execution_using_isinrole_method.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/powershell_execution_using_isinrole_method.yml",
+    "level": null,
+    "techniques": ["T1059.001"],
+    "cves": [],
+    "updated": null,
+    "products": ["powershell", "execution", "using", "isinrole", "method", "detections", "endpoint"]
   },
   {
     "rid": "splunk:detections/endpoint/powershell_fileless_process_injection_via_getprocaddress.yml",
@@ -20227,6 +20269,7 @@
       "CVE-2022-22965",
       "CVE-2023-47246",
       "CVE-2025-59287",
+      "CVE-2026-105519",
       "CVE-2026-109618",
       "CVE-2026-109619",
       "CVE-2026-114938",
@@ -20235,7 +20278,8 @@
       "CVE-2026-123633",
       "CVE-2026-125396",
       "CVE-2026-132825",
-      "CVE-2026-142748"
+      "CVE-2026-142748",
+      "CVE-2026-145705"
     ],
     "updated": null,
     "products": [
@@ -20788,7 +20832,7 @@
   {
     "rid": "splunk:detections/endpoint/windows_ad_privileged_object_access_activity.yml",
     "source": "splunk",
-    "title": "The account $user$ accessed $object_count$ privileged AD object(s).",
+    "title": "The account [$user$] read membership attributes on [$object_count$] privileged AD group(s).",
     "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_ad_privileged_object_access_activity.yml",
     "level": null,
     "techniques": ["T1087.002"],
@@ -20797,10 +20841,13 @@
     "products": [
       "account",
       "user",
-      "accessed",
+      "read",
+      "membership",
+      "attributes",
       "object",
       "count",
       "privileged",
+      "group",
       "detections",
       "endpoint",
       "access",
@@ -20926,14 +20973,14 @@
   {
     "rid": "splunk:detections/endpoint/windows_ad_short_lived_domain_account_serviceprincipalname.yml",
     "source": "splunk",
-    "title": "A Servince Principal Name for $user$ was set and shortly deleted",
+    "title": "A Service Principal Name for [$user$] was set and shortly deleted.",
     "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_ad_short_lived_domain_account_serviceprincipalname.yml",
     "level": null,
     "techniques": ["T1098"],
     "cves": [],
     "updated": null,
     "products": [
-      "servince",
+      "service",
       "principal",
       "name",
       "user",
@@ -25188,6 +25235,17 @@
     ]
   },
   {
+    "rid": "splunk:detections/endpoint/windows_iis_worker_started_asp_net_visual_basic_compilation.yml",
+    "source": "splunk",
+    "title": "windows_iis_worker_started_asp_net_visual_basic_compilation.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_iis_worker_started_asp_net_visual_basic_compilation.yml",
+    "level": null,
+    "techniques": ["T1027", "T1027.004", "T1190"],
+    "cves": ["CVE-2026-142748"],
+    "updated": null,
+    "products": ["worker", "started", "visual", "basic", "compilation", "detections", "endpoint"]
+  },
+  {
     "rid": "splunk:detections/endpoint/windows_impair_defense_add_xml_applocker_rules.yml",
     "source": "splunk",
     "title": "windows_impair_defense_add_xml_applocker_rules.yml",
@@ -29012,6 +29070,17 @@
     "products": ["powershell", "script", "block", "browser", "cache", "access", "detections", "endpoint"]
   },
   {
+    "rid": "splunk:detections/endpoint/windows_powershell_script_block_credential_and_permission_keywords.yml",
+    "source": "splunk",
+    "title": "windows_powershell_script_block_credential_and_permission_keywords.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_powershell_script_block_credential_and_permission_keywords.yml",
+    "level": null,
+    "techniques": ["T1059", "T1059.001", "T1087", "T1552"],
+    "cves": [],
+    "updated": null,
+    "products": ["powershell", "script", "block", "credential", "permission", "keywords", "detections", "endpoint"]
+  },
+  {
     "rid": "splunk:detections/endpoint/windows_powershell_script_block_with_malicious_string.yml",
     "source": "splunk",
     "title": "The user $user_id$ ran a known malicious PowerShell string matching *$match$* on $dest$",
@@ -29034,6 +29103,28 @@
       "script",
       "block",
       "with"
+    ]
+  },
+  {
+    "rid": "splunk:detections/endpoint/windows_powershell_script_block_with_section_banner_echo_pattern.yml",
+    "source": "splunk",
+    "title": "windows_powershell_script_block_with_section_banner_echo_pattern.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_powershell_script_block_with_section_banner_echo_pattern.yml",
+    "level": null,
+    "techniques": ["T1059", "T1059.001"],
+    "cves": [],
+    "updated": null,
+    "products": [
+      "powershell",
+      "script",
+      "block",
+      "with",
+      "section",
+      "banner",
+      "echo",
+      "pattern",
+      "detections",
+      "endpoint"
     ]
   },
   {
@@ -29388,6 +29479,39 @@
     "cves": [],
     "updated": null,
     "products": ["process", "accessing", "recall", "directory", "detections", "endpoint"]
+  },
+  {
+    "rid": "splunk:detections/endpoint/windows_process_command_line_credential_and_permission_keywords.yml",
+    "source": "splunk",
+    "title": "windows_process_command_line_credential_and_permission_keywords.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_process_command_line_credential_and_permission_keywords.yml",
+    "level": null,
+    "techniques": ["T1059", "T1059.001", "T1059.003", "T1087", "T1552"],
+    "cves": [],
+    "updated": null,
+    "products": ["process", "command", "line", "credential", "permission", "keywords", "detections", "endpoint"]
+  },
+  {
+    "rid": "splunk:detections/endpoint/windows_process_command_line_with_agentic_intent_identifier.yml",
+    "source": "splunk",
+    "title": "windows_process_command_line_with_agentic_intent_identifier.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_process_command_line_with_agentic_intent_identifier.yml",
+    "level": null,
+    "techniques": ["T1059", "T1059.001", "T1059.003"],
+    "cves": [],
+    "updated": null,
+    "products": ["process", "command", "line", "with", "agentic", "intent", "identifier", "detections", "endpoint"]
+  },
+  {
+    "rid": "splunk:detections/endpoint/windows_process_command_line_with_section_banner_echo_pattern.yml",
+    "source": "splunk",
+    "title": "windows_process_command_line_with_section_banner_echo_pattern.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_process_command_line_with_section_banner_echo_pattern.yml",
+    "level": null,
+    "techniques": ["T1059", "T1059.001", "T1059.003"],
+    "cves": [],
+    "updated": null,
+    "products": ["process", "command", "line", "with", "section", "banner", "echo", "pattern", "detections", "endpoint"]
   },
   {
     "rid": "splunk:detections/endpoint/windows_process_commandline_discovery.yml",
@@ -30232,6 +30356,33 @@
     "cves": [],
     "updated": null,
     "products": ["registry", "protocol", "modified", "enable", "dest", "detections", "endpoint", "remote", "services"]
+  },
+  {
+    "rid": "splunk:detections/endpoint/windows_remotepanel_rat_execution.yml",
+    "source": "splunk",
+    "title": "Process [$process_name$] located at [$process_path$] ran on [$dest$] by [$user$] with a command-line argument [$process$] associated with RemotePanel RAT",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_remotepanel_rat_execution.yml",
+    "level": null,
+    "techniques": ["T1204.002"],
+    "cves": [],
+    "updated": null,
+    "products": [
+      "process",
+      "name",
+      "located",
+      "path",
+      "dest",
+      "user",
+      "with",
+      "command",
+      "line",
+      "argument",
+      "associated",
+      "remotepanel",
+      "detections",
+      "endpoint",
+      "execution"
+    ]
   },
   {
     "rid": "splunk:detections/endpoint/windows_renamed_command_interpreter_was_executed.yml",
@@ -31240,7 +31391,7 @@
     "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_shell_or_script_execution_from_iis_directory.yml",
     "level": null,
     "techniques": ["T1190", "T1505.004"],
-    "cves": ["CVE-2026-142748"],
+    "cves": ["CVE-2026-105519", "CVE-2026-142748", "CVE-2026-145705"],
     "updated": null,
     "products": ["shell", "script", "execution", "from", "directory", "detections", "endpoint"]
   },
@@ -31301,6 +31452,35 @@
     "cves": [],
     "updated": null,
     "products": ["winverifytrust", "failed", "trust", "validation", "detections", "endpoint"]
+  },
+  {
+    "rid": "splunk:detections/endpoint/windows_smb_share_write_check_with_random_temporary_names.yml",
+    "source": "splunk",
+    "title": "Source [$src_ip$] requested write access as [$user$] to temporary names across [$dc_ShareName$] SMB shares on [$dest$].",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_smb_share_write_check_with_random_temporary_names.yml",
+    "level": null,
+    "techniques": ["T1021", "T1021.002", "T1135"],
+    "cves": [],
+    "updated": null,
+    "products": [
+      "source",
+      "requested",
+      "write",
+      "access",
+      "user",
+      "temporary",
+      "names",
+      "across",
+      "sharename",
+      "shares",
+      "dest",
+      "detections",
+      "endpoint",
+      "share",
+      "check",
+      "with",
+      "random"
+    ]
   },
   {
     "rid": "splunk:detections/endpoint/windows_snake_malware_file_modification_crmlog.yml",
@@ -31980,12 +32160,14 @@
       "CVE-2023-24489",
       "CVE-2023-47246",
       "CVE-2025-59287",
+      "CVE-2026-105519",
       "CVE-2026-109618",
       "CVE-2026-109619",
       "CVE-2026-114938",
       "CVE-2026-115560",
       "CVE-2026-132825",
-      "CVE-2026-142748"
+      "CVE-2026-142748",
+      "CVE-2026-145705"
     ],
     "updated": null,
     "products": ["suspicious", "child", "process", "spawned", "from", "webserver", "detections", "endpoint"]
@@ -34084,6 +34266,17 @@
     ]
   },
   {
+    "rid": "splunk:detections/network/cisco_secure_firewall___malformed_http_chunk.yml",
+    "source": "splunk",
+    "title": "cisco_secure_firewall___malformed_http_chunk.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/network/cisco_secure_firewall___malformed_http_chunk.yml",
+    "level": null,
+    "techniques": ["T1190"],
+    "cves": ["CVE-2026-131524"],
+    "updated": null,
+    "products": ["cisco", "secure", "firewall", "malformed", "http", "chunk", "detections", "network"]
+  },
+  {
     "rid": "splunk:detections/network/cisco_secure_firewall___malware_file_downloaded.yml",
     "source": "splunk",
     "title": "cisco_secure_firewall___malware_file_downloaded.yml",
@@ -34945,24 +35138,28 @@
   {
     "rid": "splunk:detections/network/internal_horizontal_port_scan_nmap_top_20.yml",
     "source": "splunk",
-    "title": "$src_ip$ has scanned for ports $dest_ports$ across $totalDestIPCount$ destination IPs",
+    "title": "The source [$src_ip$] contacted at least 250 destination IPs on each reported port and protocol pair ($dest_ports$).",
     "url": "https://github.com/splunk/security_content/blob/develop/detections/network/internal_horizontal_port_scan_nmap_top_20.yml",
     "level": null,
     "techniques": ["T1046"],
     "cves": [],
     "updated": null,
     "products": [
-      "scanned",
-      "ports",
-      "dest",
-      "across",
-      "totaldestipcount",
+      "source",
+      "contacted",
+      "least",
       "destination",
+      "each",
+      "reported",
+      "port",
+      "protocol",
+      "pair",
+      "dest",
+      "ports",
       "detections",
       "network",
       "internal",
       "horizontal",
-      "port",
       "scan",
       "nmap"
     ]
@@ -35740,6 +35937,31 @@
     "products": ["high", "volume", "bytes", "detections"]
   },
   {
+    "rid": "splunk:detections/web/http_agentic_attack_framework_user_agent.yml",
+    "source": "splunk",
+    "title": "HTTP requests from [$src$] to [$dest$] used a user agent associated with the agentic attack framework [$framework$].",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/web/http_agentic_attack_framework_user_agent.yml",
+    "level": null,
+    "techniques": ["T1190", "T1595", "T1595.002"],
+    "cves": [],
+    "updated": null,
+    "products": [
+      "http",
+      "requests",
+      "from",
+      "dest",
+      "used",
+      "user",
+      "agent",
+      "associated",
+      "with",
+      "agentic",
+      "attack",
+      "framework",
+      "detections"
+    ]
+  },
+  {
     "rid": "splunk:detections/web/http_duplicated_header.yml",
     "source": "splunk",
     "title": "http_duplicated_header.yml",
@@ -35751,6 +35973,17 @@
     "products": ["http", "duplicated", "header", "detections"]
   },
   {
+    "rid": "splunk:detections/web/http_hyphenated_tool_name_user_agent.yml",
+    "source": "splunk",
+    "title": "http_hyphenated_tool_name_user_agent.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/web/http_hyphenated_tool_name_user_agent.yml",
+    "level": null,
+    "techniques": ["T1595", "T1595.002"],
+    "cves": [],
+    "updated": null,
+    "products": ["http", "hyphenated", "name", "user", "agent", "detections"]
+  },
+  {
     "rid": "splunk:detections/web/http_large_post_and_oversized_multipart_header_activity.yml",
     "source": "splunk",
     "title": "http_large_post_and_oversized_multipart_header_activity.yml",
@@ -35760,6 +35993,17 @@
     "cves": ["CVE-2026-132825"],
     "updated": null,
     "products": ["http", "large", "post", "oversized", "multipart", "header", "activity", "detections"]
+  },
+  {
+    "rid": "splunk:detections/web/http_multiple_user_agents_from_single_source.yml",
+    "source": "splunk",
+    "title": "http_multiple_user_agents_from_single_source.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/web/http_multiple_user_agents_from_single_source.yml",
+    "level": null,
+    "techniques": ["T1595", "T1595.002", "T1595.003"],
+    "cves": [],
+    "updated": null,
+    "products": ["http", "multiple", "user", "agents", "from", "single", "source", "detections"]
   },
   {
     "rid": "splunk:detections/web/http_possible_request_smuggling.yml",
@@ -35819,6 +36063,28 @@
     ]
   },
   {
+    "rid": "splunk:detections/web/http_request_with_out_of_band_testing_domain.yml",
+    "source": "splunk",
+    "title": "http_request_with_out_of_band_testing_domain.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/web/http_request_with_out_of_band_testing_domain.yml",
+    "level": null,
+    "techniques": ["T1190", "T1595", "T1595.002"],
+    "cves": ["CVE-2021-44228"],
+    "updated": null,
+    "products": ["http", "request", "with", "band", "testing", "domain", "detections"]
+  },
+  {
+    "rid": "splunk:detections/web/http_request_with_repeated_single_character_string.yml",
+    "source": "splunk",
+    "title": "http_request_with_repeated_single_character_string.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/web/http_request_with_repeated_single_character_string.yml",
+    "level": null,
+    "techniques": ["T1190", "T1595", "T1595.002"],
+    "cves": [],
+    "updated": null,
+    "products": ["http", "request", "with", "repeated", "single", "character", "string", "detections"]
+  },
+  {
     "rid": "splunk:detections/web/http_scripting_tool_user_agent.yml",
     "source": "splunk",
     "title": "http_scripting_tool_user_agent.yml",
@@ -35839,6 +36105,17 @@
     "cves": ["CVE-2021-44228"],
     "updated": null,
     "products": ["hunting", "log4shell", "detections"]
+  },
+  {
+    "rid": "splunk:detections/web/iis2bleed_web_requests.yml",
+    "source": "splunk",
+    "title": "iis2bleed_web_requests.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/web/iis2bleed_web_requests.yml",
+    "level": null,
+    "techniques": ["T1190", "T1212"],
+    "cves": ["CVE-2026-145705"],
+    "updated": null,
+    "products": ["iis2bleed", "requests", "detections"]
   },
   {
     "rid": "splunk:detections/web/ivanti_connect_secure_command_injection_attempts.yml",
@@ -36226,6 +36503,17 @@
     ]
   },
   {
+    "rid": "splunk:detections/web/nemesiis_asp_net_web_request.yml",
+    "source": "splunk",
+    "title": "NemesIIS exploitation markers observed in a web request to [$dest$].",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/web/nemesiis_asp_net_web_request.yml",
+    "level": null,
+    "techniques": ["T1190"],
+    "cves": ["CVE-2026-142748"],
+    "updated": null,
+    "products": ["nemesiis", "exploitation", "markers", "observed", "request", "dest", "detections"]
+  },
+  {
     "rid": "splunk:detections/web/nginx_connectwise_screenconnect_authentication_bypass.yml",
     "source": "splunk",
     "title": "An authentication bypass attempt against ScreenConnect has been detected on $dest$.",
@@ -36587,6 +36875,17 @@
     ]
   },
   {
+    "rid": "splunk:detections/web/web_multiple_winrm_client_user_agents_from_single_source.yml",
+    "source": "splunk",
+    "title": "web_multiple_winrm_client_user_agents_from_single_source.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/web/web_multiple_winrm_client_user_agents_from_single_source.yml",
+    "level": null,
+    "techniques": ["T1021", "T1021.006"],
+    "cves": [],
+    "updated": null,
+    "products": ["multiple", "winrm", "user", "agents", "from", "single", "source", "detections"]
+  },
+  {
     "rid": "splunk:detections/web/web_remote_shellservlet_access.yml",
     "source": "splunk",
     "title": "An attempt to access the Remote ShellServlet on a web server was detected. The source IP is $src$ and the destination hostname is $dest$.",
@@ -36607,6 +36906,17 @@
       "dest",
       "detections"
     ]
+  },
+  {
+    "rid": "splunk:detections/web/web_requests_to_artex_api_endpoints.yml",
+    "source": "splunk",
+    "title": "web_requests_to_artex_api_endpoints.yml",
+    "url": "https://github.com/splunk/security_content/blob/develop/detections/web/web_requests_to_artex_api_endpoints.yml",
+    "level": null,
+    "techniques": ["T1071", "T1071.001"],
+    "cves": [],
+    "updated": null,
+    "products": ["requests", "artex", "endpoints", "detections"]
   },
   {
     "rid": "splunk:detections/web/web_spring_cloud_function_functionrouter.yml",
