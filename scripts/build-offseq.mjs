@@ -11,7 +11,8 @@
  * The manifest is read at runtime by worker/lib/threat-intel-manifest.ts
  * through env.ASSETS — no D1, no KV, no public fetch.
  */
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
+import { writeCompactJsonIfChanged } from './lib/write-if-changed.mjs';
 import { join } from 'node:path';
 
 const ROOT = process.cwd();
@@ -204,10 +205,10 @@ function main() {
     process.exit(1);
   }
 
-  if (existsSync(OUT)) rmSync(OUT, { recursive: true });
   mkdirSync(join(OUT, 'threats'), { recursive: true });
 
   const slim = [];
+  const writtenThreats = new Set();
   const byType = {};
   const bySeverity = {};
   let exploited = 0;
@@ -216,7 +217,9 @@ function main() {
     const body = toBody(t, slug);
     const s = toSlim(t, slug);
     s.sizeBytes = body.sizeBytes;
-    writeFileSync(join(OUT, 'threats', `${safeFilename(slug)}.json`), JSON.stringify(body));
+    const threatFile = `${safeFilename(slug)}.json`;
+    writeCompactJsonIfChanged(join(OUT, 'threats', threatFile), body);
+    writtenThreats.add(threatFile);
     slim.push(s);
     const ty = t.type || 'unknown';
     byType[ty] = (byType[ty] ?? 0) + 1;
@@ -252,11 +255,16 @@ function main() {
     tags: topTags,
     threats: slim,
   };
-  writeFileSync(join(OUT, 'index.json'), JSON.stringify(index));
+  for (const existing of readdirSync(join(OUT, 'threats'))) {
+    if (existing.endsWith('.json') && !writtenThreats.has(existing)) {
+      unlinkSync(join(OUT, 'threats', existing));
+    }
+  }
+  writeCompactJsonIfChanged(join(OUT, 'index.json'), index, { ignoreKeys: ['syncedAt'] });
   const feeds = buildFeedsManifest(staged);
   const countries = buildCountriesManifest(staged);
-  writeFileSync(join(OUT, 'feeds.json'), JSON.stringify(feeds));
-  writeFileSync(join(OUT, 'countries.json'), JSON.stringify(countries));
+  writeCompactJsonIfChanged(join(OUT, 'feeds.json'), feeds, { ignoreKeys: ['syncedAt'] });
+  writeCompactJsonIfChanged(join(OUT, 'countries.json'), countries, { ignoreKeys: ['syncedAt'] });
 
   console.log(`    ✔ index.json (${threats.length} threats, ${exploited} exploited)`);
   console.log(`    ✔ feeds.json (${feeds.counts.sources} sources), countries.json (${countries.counts.countries} countries)`);

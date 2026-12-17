@@ -18,7 +18,8 @@
  * The manifest is read at runtime by worker/lib/threat-intel-manifest.ts
  * through env.ASSETS — no D1, no KV, no public fetch.
  */
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
+import { writeCompactJsonIfChanged } from './lib/write-if-changed.mjs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -94,7 +95,6 @@ function main() {
     process.exit(1);
   }
 
-  if (existsSync(OUT)) rmSync(OUT, { recursive: true });
   mkdirSync(join(OUT, 'indicators'), { recursive: true });
 
   const slim = [];
@@ -112,8 +112,19 @@ function main() {
     byCategory[ind.category] = (byCategory[ind.category] ?? 0) + 1;
     if (!ind.revoked) active += 1;
   }
-  for (const [shard, bodies] of shards) {
-    writeFileSync(join(OUT, 'indicators', `${shard}.json`), JSON.stringify(bodies));
+  const writtenShards = new Set();
+  for (const shard of [...shards.keys()].sort()) {
+    const bodies = shards.get(shard);
+    // Stable key order so the shard only changes when an indicator body does.
+    const ordered = {};
+    for (const key of Object.keys(bodies).sort()) ordered[key] = bodies[key];
+    writeCompactJsonIfChanged(join(OUT, 'indicators', `${shard}.json`), ordered);
+    writtenShards.add(`${shard}.json`);
+  }
+  for (const existing of readdirSync(join(OUT, 'indicators'))) {
+    if (existing.endsWith('.json') && !writtenShards.has(existing)) {
+      unlinkSync(join(OUT, 'indicators', existing));
+    }
   }
 
   const index = {
@@ -132,7 +143,7 @@ function main() {
     },
     indicators: slim,
   };
-  writeFileSync(join(OUT, 'index.json'), JSON.stringify(index));
+  writeCompactJsonIfChanged(join(OUT, 'index.json'), index, { ignoreKeys: ['syncedAt'] });
 
   console.log(`    ✔ index.json (${indicators.length} indicators, ${active} active) + ${shards.size} shard(s)`);
   for (const [cat, n] of Object.entries(byCategory).sort((a, b) => b[1] - a[1])) {

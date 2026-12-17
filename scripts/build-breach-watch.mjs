@@ -26,7 +26,8 @@
  * pushes dist past that. Keep only the most recent breaches so deploys stay
  * under the cap while the index still reflects live feed state.
  */
-import { writeFileSync, mkdirSync, rmSync, existsSync, readFileSync } from 'node:fs';
+import { mkdirSync, existsSync, readFileSync, readdirSync, unlinkSync } from 'node:fs';
+import { writeCompactJsonIfChanged } from './lib/write-if-changed.mjs';
 import { join } from 'node:path';
 
 const ROOT = process.cwd();
@@ -535,9 +536,10 @@ async function main() {
 
   console.log(`  merged (deduped):      ${merged.length} entries`);
 
-  // Wipe output dir
-  if (existsSync(OUT)) rmSync(OUT, { recursive: true });
+  // Incremental write: existing bodies are rewritten only when their data
+  // changes and bodies for aged-out/removed breaches are pruned explicitly.
   ensureDir(join(OUT, 'breaches'));
+  const writtenBodies = new Set();
 
   // Build index entries + write per-breach bodies
   const breachIndex = [];
@@ -568,20 +570,28 @@ async function main() {
       sizeBytes: 0,
     };
 
-    const bodyJson = e._retained
-      ? e._bodyJson
-      : JSON.stringify({
+    const body = e._retained
+      ? JSON.parse(e._bodyJson)
+      : {
           ...indexEntry,
           description: e.description,
           source_url: e.source_url,
           groupAliases: darkfieldGroup?.aliases || [],
           activity: e.sector,
           references: [`${e.source}`],
-        });
-    indexEntry.sizeBytes = Buffer.byteLength(bodyJson, 'utf-8');
+        };
+    indexEntry.sizeBytes = Buffer.byteLength(JSON.stringify(body), 'utf-8');
 
-    writeFileSync(join(OUT, 'breaches', `${slug}.json`), bodyJson);
+    const bodyFile = `${slug}.json`;
+    writeCompactJsonIfChanged(join(OUT, 'breaches', bodyFile), body);
+    writtenBodies.add(bodyFile);
     breachIndex.push(indexEntry);
+  }
+
+  for (const existing of readdirSync(join(OUT, 'breaches'))) {
+    if (existing.endsWith('.json') && !writtenBodies.has(existing)) {
+      unlinkSync(join(OUT, 'breaches', existing));
+    }
   }
 
   // Build groups list (sorted by count desc)
@@ -590,7 +600,7 @@ async function main() {
       const groupCategory = deriveCategory(name, {});
       return { name, count, topCategory: groupCategory };
     })
-    .sort((a, b) => b.count - a.count);
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
   // Build categories list
   const categories = [...categoryCounts.entries()]
@@ -599,7 +609,7 @@ async function main() {
       label: key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
       count,
     }))
-    .sort((a, b) => b.count - a.count);
+    .sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
 
   const index = {
     source: SOURCE,
@@ -616,7 +626,7 @@ async function main() {
     breachIndex,
   };
 
-  writeFileSync(join(OUT, 'index.json'), JSON.stringify(index));
+  writeCompactJsonIfChanged(join(OUT, 'index.json'), index, { ignoreKeys: ['replicatedAt', 'lastSyncedAt'] });
   console.log(`\nWrote ${breachIndex.length} breaches, ${groups.length} groups, ${categories.length} categories`);
   console.log(`  -> ${OUT}/`);
 }

@@ -30,7 +30,8 @@
  *
  * Run:  node scripts/build-threat-targeting.mjs
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { writeCompactJsonIfChanged } from './lib/write-if-changed.mjs';
 import { join } from 'node:path';
 
 const ROOT = process.cwd();
@@ -206,10 +207,9 @@ function main() {
   const victimSide = countries.filter((c) => c.events > 0);
 
   mkdirSync(OUT, { recursive: true });
-  writeFileSync(
+  writeCompactJsonIfChanged(
     join(OUT, 'countries.json'),
-    JSON.stringify(
-      {
+    {
         schemaVersion: 'threat-targeting-v1',
         generatedAt: new Date().toISOString(),
         // The caveat travels with the data, not just with the UI, so any
@@ -231,10 +231,7 @@ function main() {
           breachEvents: countries.reduce((s, c) => s + c.breachVictims, 0),
         },
         countries,
-      },
-      null,
-      2
-    )
+    }
   );
 
   console.log(`  ✓ ${victimSide.length} countries with victim-side evidence`);

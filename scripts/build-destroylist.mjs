@@ -14,7 +14,8 @@
  * asset ~60-70KB for the ~193k-domain primary feed — one subrequest per
  * cold lookup, zero KV, no public egress.
  */
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
+import { writeCompactJsonIfChanged } from './lib/write-if-changed.mjs';
 import { join } from 'node:path';
 
 const ROOT = process.cwd();
@@ -43,7 +44,8 @@ function readStaging() {
 const domains = readStaging();
 
 // ── Bucket ──────────────────────────────────────────────────────────────
-rmSync(OUT, { recursive: true, force: true });
+// Buckets are hash-addressed, so an upstream list change only rewrites the
+// buckets whose membership actually changed — never all 64 (~4 MB) per sync.
 mkdirSync(join(OUT, 'buckets'), { recursive: true });
 
 const buckets = Array.from({ length: BUCKET_COUNT }, () => []);
@@ -51,10 +53,18 @@ for (const d of domains) buckets[bucketOf(d)].push(d);
 for (const b of buckets) b.sort();
 
 let written = 0;
+const writtenBuckets = new Set();
 for (let i = 0; i < BUCKET_COUNT; i++) {
+  const name = `${String(i).padStart(2, '0')}.json`;
   if (buckets[i].length === 0) continue;
-  writeFileSync(join(OUT, 'buckets', `${String(i).padStart(2, '0')}.json`), JSON.stringify(buckets[i]));
+  writeCompactJsonIfChanged(join(OUT, 'buckets', name), buckets[i]);
+  writtenBuckets.add(name);
   written += 1;
+}
+for (const existing of readdirSync(join(OUT, 'buckets'))) {
+  if (existing.endsWith('.json') && !writtenBuckets.has(existing)) {
+    unlinkSync(join(OUT, 'buckets', existing));
+  }
 }
 
 // Root-domain rollup for the blocklists feed + UI stats: registered label
@@ -89,12 +99,12 @@ const index = {
     primaryActive: meta.counts?.primaryActive ?? null,
   },
 };
-writeFileSync(join(OUT, 'index.json'), JSON.stringify(index));
+writeCompactJsonIfChanged(join(OUT, 'index.json'), index, { ignoreKeys: ['syncedAt'] });
 
 // Sorted root-domain list consumed by build-blocklists.mjs (pfSense/iptables/
 // suricata formats) — root domains only, per destroylist's own guidance that
 // full lists carry hosting-platform subdomains unsuitable for firewall rules.
-writeFileSync(join(OUT, 'roots.json'), JSON.stringify([...roots].sort()));
+writeCompactJsonIfChanged(join(OUT, 'roots.json'), [...roots].sort());
 
 console.log(
   `destroylist build: ${domains.length.toLocaleString()} domains → ${written}/${BUCKET_COUNT} buckets, ` +

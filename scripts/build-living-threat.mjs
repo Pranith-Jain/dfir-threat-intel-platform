@@ -7,9 +7,11 @@
  * `node scripts/sync-living-threat.mjs`) and emits:
  *   index.json            (slim — source meta, counts, tactic/severity
  *                          breakdowns, per-incident slim entries)
- *   shards/<nnnn>.json    (full incident bodies, 500 per shard — keeps the
- *                          deployment well under the 20k static-asset cap;
- *                          the index points each incident at its shard)
+ *   shards/<nnnn>.json    (full incident bodies, deterministically hash-
+ *                          sharded by slug into 64 files — keeps the
+ *                          deployment well under the 20k static-asset cap and
+ *                          means a new/dropped incident only rewrites the one
+ *                          shard it hashes to, not every shard in array order)
  *
  * The manifest is read at runtime by worker/lib/threat-intel-manifest.ts
  * through env.ASSETS — no D1, no KV, no public fetch.
@@ -18,14 +20,16 @@
  * this build ships the newest 5000 — a documented cap, same trade-off as
  * the Threaticon catalog exclusion.
  */
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
+import { writeCompactJsonIfChanged } from './lib/write-if-changed.mjs';
 import { join } from 'node:path';
 
 const ROOT = process.cwd();
 const STAGING = join(ROOT, 'threat-intel-staging', 'living-threat');
 const OUT = join(ROOT, 'public', 'data', 'threat-intel', 'living-threat');
 
-const SHARD_SIZE = 500; // ~4 MB of UTF-8 JSON per shard
+const SHARD_COUNT = 64;
+const SHARD_SIZE = 500; // legacy informational value retained for the index shape
 const TACTIC_KEY_RE = /_(tactic|tactics)(_|$)/i;
 
 const TACTIC_NAMES = [
@@ -147,7 +151,6 @@ function main() {
     process.exit(1);
   }
 
-  if (existsSync(OUT)) rmSync(OUT, { recursive: true });
   mkdirSync(join(OUT, 'shards'), { recursive: true });
 
   // Order docs by upstream order (already priority/timestamp sorted), keep as-is.
@@ -159,13 +162,13 @@ function main() {
   const actorSets = new Map();
   const toolSets = new Map();
   const sourceCounts = new Map();
-  let shardIndex = 0;
-  const shardBodies = [];
+  const shardBodies = new Map();
 
   for (let i = 0; i < docs.length; i++) {
     const doc = docs[i];
-    if (i % SHARD_SIZE === 0 && i > 0) shardIndex += 1;
     const slug = incidentSlug(doc);
+    // Deterministic hash shard: stable across runs regardless of array order.
+    const shardIndex = Number.parseInt(hashString(slug), 16) % SHARD_COUNT;
     const t = collectTechniques(doc);
     for (const name of t.tactics) byTactic[name] = (byTactic[name] ?? 0) + 1;
     for (const tid of t.techniques) techCounts.set(tid, (techCounts.get(tid) ?? 0) + 1);
@@ -185,16 +188,29 @@ function main() {
 
     const body = JSON.stringify(doc);
     const entry = { ...doc, slug, shard: shardIndex };
-    shardBodies[shardIndex] ??= [];
-    shardBodies[shardIndex].push(entry);
+    if (!shardBodies.has(shardIndex)) shardBodies.set(shardIndex, []);
+    shardBodies.get(shardIndex).push(entry);
     const sl = toSlim(doc, slug, shardIndex);
     sl.sizeBytes = Buffer.byteLength(body, 'utf8');
     slim.push(sl);
   }
 
-  for (let s = 0; s < shardBodies.length; s++) {
-    const shard = shardBodies[s];
-    writeFileSync(join(OUT, 'shards', String(s).padStart(4, '0') + '.json'), JSON.stringify(shard));
+  // Sort each shard by slug (stable order), write only changed shards, then
+  // prune files for shards that no longer hold any incidents.
+  const writtenShards = new Set();
+  const sortedShardIds = [...shardBodies.keys()].sort((a, b) => a - b);
+  for (const shardIndex of sortedShardIds) {
+    const shard = shardBodies.get(shardIndex).sort((a, b) => a.slug.localeCompare(b.slug));
+    const name = `${String(shardIndex).padStart(4, '0')}.json`;
+    writeCompactJsonIfChanged(join(OUT, 'shards', name), shard);
+    writtenShards.add(name);
+  }
+  for (const existing of readdirSync(join(OUT, 'shards'))) {
+    if (!existing.endsWith('.json')) continue;
+    if (!writtenShards.has(existing)) {
+      unlinkSync(join(OUT, 'shards', existing));
+      console.log(`  - pruned obsolete shard: ${existing}`);
+    }
   }
 
   const topTechniques = [...techCounts.entries()]
@@ -222,8 +238,8 @@ function main() {
     },
     counts: {
       incidents: docs.length,
-      shards: shardBodies.length,
-      shardSize: SHARD_SIZE,
+      shards: shardBodies.size,
+      shardSize: Math.ceil(docs.length / SHARD_COUNT),
       bySeverity,
       byTactic: Object.fromEntries(TACTIC_NAMES.filter((n) => byTactic[n] !== undefined).map((n) => [n, byTactic[n]])),
       uniqueCves: cveSet.size,
@@ -235,10 +251,10 @@ function main() {
     topSources,
     incidents: slim,
   };
-  writeFileSync(join(OUT, 'index.json'), JSON.stringify(index));
+  writeCompactJsonIfChanged(join(OUT, 'index.json'), index, { ignoreKeys: ['syncedAt', 'fetchedAt'] });
 
   const idxBytes = Buffer.byteLength(JSON.stringify(index), 'utf8');
-  console.log(`    ✔ index.json (${docs.length} incidents, ${shardBodies.length} shards, ${(idxBytes / 1e6).toFixed(2)} MB)`);
+  console.log(`    ✔ index.json (${docs.length} incidents, ${shardBodies.size} shards, ${(idxBytes / 1e6).toFixed(2)} MB)`);
   console.log('    ✔ severity:', JSON.stringify(bySeverity));
   console.log('    ✔ tactics:', Object.keys(byTactic).length, '| techniques:', techCounts.size, '| cves:', cveSet.size);
 }
