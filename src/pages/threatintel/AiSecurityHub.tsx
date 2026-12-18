@@ -9,12 +9,13 @@
  */
 import { Suspense, lazy, useEffect, useState, type ComponentType, type JSX } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Shield, Bot, Newspaper, Wrench, ScanLine, Bug, AlertTriangle, Rss } from 'lucide-react';
+import { Shield, Bot, Newspaper, Wrench, ScanLine, Bug, AlertTriangle, Rss, LayoutGrid } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { TabLoader } from '../../components/ui/TabLoader';
 import { errMessage } from '../../lib/log';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
+import { HubTabBar } from '../../components/threatintel/HubTabBar';
 
 interface HubIndex {
   hub: string;
@@ -426,7 +427,8 @@ export default function AiSecurityHub(): JSX.Element {
     requested && (TAB_IDS as readonly string[]).includes(requested) ? (requested as TabId) : 'overview';
   const current = TABS.find((t) => t.id === active) ?? TABS[0]!;
 
-  const select = (id: TabId): void => {
+  const select = (raw: string): void => {
+    const id: TabId = (TAB_IDS as readonly string[]).includes(raw) ? (raw as TabId) : 'overview';
     setParams(
       (prev) => {
         const next = new URLSearchParams(prev);
@@ -448,33 +450,33 @@ export default function AiSecurityHub(): JSX.Element {
       icon={<Shield size={28} />}
       title="AI Security Hub"
       description="One tracking surface for AI risk: rogue-agent containment failures, real-world AI incidents, offensive tooling, non-human identities, prompt hunting, live vuln tracking, frameworks and advisories."
-    >
-      <div className="mb-4 flex justify-end">
+      maxWidthClass="max-w-7xl"
+      headerExtra={
         <PostAnalysisButton
           title="AI Security Hub"
           description="AI risk: rogue agents, incidents, offensive tooling, prompt hunting, live vulns, frameworks and advisories."
           source="AI Security Hub"
+          compact
         />
+      }
+    >
+      <section className="mb-5 overflow-hidden rounded-xl border border-line-1 bg-surface-100/40">
+        <div className="flex items-center justify-between gap-3 border-b border-line-1 px-4 py-2">
+          <span className="inline-flex items-center gap-1.5 font-mono text-micro font-semibold uppercase tracking-wider text-muted">
+            <LayoutGrid size={12} aria-hidden /> {TABS.length} sections
+          </span>
+          <span className="hidden font-mono text-micro text-muted sm:inline">Use ← → to move between sections</span>
+        </div>
+        <HubTabBar tabs={TABS} active={active} onChange={select} label="AI Security Hub" />
+      </section>
+
+      <div className="mb-5 flex items-start gap-3 rounded-xl border border-rose-500/20 bg-rose-500/[0.04] px-4 py-3">
+        <span className="mt-0.5 shrink-0 rounded bg-rose-500/10 px-1.5 py-0.5 font-mono text-micro font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
+          {current.label}
+        </span>
+        <p className="text-xs leading-relaxed text-body">{current.desc}</p>
       </div>
-      <nav className="flex flex-wrap gap-1 border-b border-line-1 mb-6" aria-label="AI Security Hub" role="tablist">
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => select(t.id)}
-            className={`border-b-2 px-3 py-2 font-mono text-sm font-semibold transition-colors ${
-              active === t.id
-                ? 'border-rose-600 text-rose-600 dark:border-rose-400 dark:text-rose-400'
-                : 'border-transparent text-muted hover:text-heading'
-            }`}
-            aria-selected={active === t.id}
-            role="tab"
-          >
-            {t.label}
-          </button>
-        ))}
-      </nav>
-      <p className="text-xs font-mono text-muted mb-4">{current.desc}</p>
+
       <div role="tabpanel">
         <Suspense fallback={<TabLoader />}>
           {active === 'overview' ? <OverviewTab /> : Active ? <Active /> : null}
