@@ -16,7 +16,9 @@
  *   was a single page that switched between sub-pages via query params
  *   (e.g. ?tab=directory) or path params (e.g. /<hub>/<tab>). The tabs
  *   were real React components but not real URLs - the user couldn't
- *   bookmark them, share them, or use Cmd+K to jump to them.
+ *   bookmark them, share them, or use Cmd+K to jump to them. That pattern
+ *   was replaced: hub landings are now index pages (HubIndex) that link to
+ *   these direct URLs, and no page is registered twice as an embedded tab.
  *
  *   This file is the single source of truth that drives:
  *     - App.tsx route registration
