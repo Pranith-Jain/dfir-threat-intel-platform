@@ -86,9 +86,123 @@ const CARDS = [
     stats: [['6', 'views'], ['APT', 'data'], ['interactive', 'visual']],
     footer: 'pranithjain.qzz.io/threatnexus  ·  standalone',
   },
+
+  // ── Portfolio & main pages ─────────────────────────────────────────────
+  // Each main page gets its own colour, eyebrow, copy and pill instead of a
+  // generic "SECURITY TOOLS" page card.
+  {
+    slug: 'og-about',
+    label: 'About (/about)',
+    pill: 'ABOUT',
+    accent: '#0d9488', accent2: '#2dd4bf', accentText: '#99f6e4',
+    eyebrow: 'ABOUT · PRANITH JAIN',
+    headline: ['Security engineer building', 'defensive tooling & CTI'],
+    accentFrom: 1,
+    features: 'DFIR · threat intelligence · detection engineering · cloud security',
+    stats: [['DFIR', 'forensics'], ['CTI', 'intelligence'], ['SOC', 'detection']],
+    footer: 'pranithjain.qzz.io/about  ·  background & focus',
+  },
+  {
+    slug: 'og-skills',
+    label: 'Skills (/skills)',
+    pill: 'SKILLS',
+    accent: '#7c3aed', accent2: '#a78bfa', accentText: '#ddd6fe',
+    eyebrow: 'SKILLS · CAPABILITIES',
+    headline: ['DFIR, threat intel and', 'detection engineering'],
+    accentFrom: 1,
+    features: 'Forensics · intel · cloud & appsec · security automation',
+    stats: [['DFIR', 'forensics'], ['CTI', 'intel'], ['CLOUD', 'security']],
+    footer: 'pranithjain.qzz.io/skills  ·  capabilities',
+  },
+  {
+    slug: 'og-experience',
+    label: 'Experience (/experience)',
+    pill: 'CAREER',
+    accent: '#d97706', accent2: '#fbbf24', accentText: '#fde68a',
+    eyebrow: 'EXPERIENCE · CAREER',
+    headline: ['Roles in security', 'engineering and DFIR'],
+    accentFrom: 1,
+    features: 'Security engineering · DFIR · threat intelligence · cloud',
+    stats: [['ROLES', 'history'], ['DFIR', 'focus'], ['CTI', 'focus']],
+    footer: 'pranithjain.qzz.io/experience  ·  work history',
+  },
+  {
+    slug: 'og-projects',
+    label: 'Projects (/projects)',
+    pill: 'PROJECTS',
+    accent: '#e11d48', accent2: '#fb7185', accentText: '#fecdd3',
+    eyebrow: 'PROJECTS · CASE STUDIES',
+    headline: ['Security projects &', 'case studies'],
+    accentFrom: 1,
+    features: 'Detection tooling · threat-intel platforms · DFIR utilities',
+    stats: [['90+', 'tools'], ['145+', 'feeds'], ['EDGE', 'deployed']],
+    footer: 'pranithjain.qzz.io/projects  ·  selected work',
+  },
+  {
+    slug: 'og-blog',
+    label: 'Blog (/blog)',
+    pill: 'BLOG',
+    accent: '#0284c7', accent2: '#38bdf8', accentText: '#bae6fd',
+    eyebrow: 'BLOG · FIELD NOTES',
+    headline: ['Writing on threat intel,', 'DFIR & detection'],
+    accentFrom: 1,
+    features: 'Field notes · deep dives · vulnerability analysis · detection',
+    stats: [['CTI', 'research'], ['DFIR', 'writeups'], ['DET', 'deep dives']],
+    footer: 'pranithjain.qzz.io/blog  ·  security writing',
+  },
+  {
+    slug: 'og-daily-briefs',
+    label: 'Daily Briefs (/daily-briefs)',
+    pill: 'DAILY',
+    accent: '#ea580c', accent2: '#fb923c', accentText: '#fed7aa',
+    eyebrow: 'DAILY BRIEFS · OPEN-SOURCE INTEL',
+    headline: ['Daily intelligence', 'briefings & assessments'],
+    accentFrom: 1,
+    features: 'Cyber · deepfake · disaster · maritime · water · refrigeration OT',
+    stats: [['6', 'brief types'], ['DAILY', 'cadence'], ['AI', 'assessments']],
+    footer: 'pranithjain.qzz.io/daily-briefs  ·  six daily briefs',
+  },
+  {
+    slug: 'og-mcp',
+    label: 'MCP server (/mcp)',
+    pill: 'MCP',
+    accent: '#0891b2', accent2: '#22d3ee', accentText: '#a5f3fc',
+    eyebrow: 'MCP · MODEL CONTEXT PROTOCOL',
+    headline: ['504 tools on one', 'MCP endpoint'],
+    accentFrom: 1,
+    features: 'IOC · CVE · actor · STIX · SI · threat-intel · OSINT · DFIR tools',
+    stats: [['504', 'tools'], ['1', 'endpoint'], ['JSON', 'RPC']],
+    footer: 'pranithjain.qzz.io/mcp  ·  connect an AI client',
+  },
+  {
+    slug: 'og-status',
+    label: 'Status (/status)',
+    pill: 'STATUS',
+    accent: '#059669', accent2: '#34d399', accentText: '#a7f3d0',
+    eyebrow: 'STATUS · PLATFORM HEALTH',
+    headline: ['Live status of the', 'threat-intel platform'],
+    accentFrom: 1,
+    features: 'Feed health · data freshness · source reliability · incidents',
+    stats: [['30+', 'feeds'], ['24/7', 'monitored'], ['EDGE', 'hosted']],
+    footer: 'pranithjain.qzz.io/status  ·  live health',
+  },
+  {
+    slug: 'og-cve-kev',
+    label: 'CVE & KEV Catalog (/threat-intel)',
+    accent: '#be123c', accent2: '#fb7185', accentText: '#fecdd3',
+    eyebrow: 'CVE & KEV CATALOG · THREAT INTEL',
+    headline: ['CVE, KEV and IOC', 'families with sector briefs'],
+    accentFrom: 1,
+    features: 'NVD · CISA KEV · EPSS · Daily-Hunt IOC families',
+    stats: [['CVEs', 'tracked'], ['KEV', 'catalog'], ['IOCs', 'families']],
+    footer: 'pranithjain.qzz.io/threat-intel  ·  vulnerability intel',
+  },
 ];
 
 function buildSvg(c) {
+  const pillLabel = c.pill ?? 'LIVE';
+  const pillW = Math.max(104, 44 + pillLabel.length * 10);
+  const pillX = 1120 - pillW;
   const lh = c.headline.length >= 3 ? 62 : 70;
   const hSize = c.headline.length >= 3 ? 50 : 58;
   const y0 = c.headline.length >= 3 ? 268 : 286;
@@ -133,12 +247,13 @@ function buildSvg(c) {
   <text x="152" y="92" font-size="27" font-weight="800" letter-spacing="0.5" fill="#ffffff">pranithjain.qzz.io</text>
   <text x="153" y="116" font-size="13" font-weight="700" letter-spacing="3" fill="${c.accentText}">BUILT ON CLOUDFLARE WORKERS</text>
 
-  <!-- live indicator pill (top-right) -->
+  <!-- status pill (top-right). Label is card-specific so About/Skills/Status
+       cards do not claim to be a live feed. -->
   <g>
-    <rect x="1016" y="66" width="104" height="36" rx="18" fill="#34d399" fill-opacity="0.12" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5"/>
-    <circle cx="1040" cy="84" r="5.5" fill="#34d399"/>
-    <circle cx="1040" cy="84" r="9" fill="none" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.5"/>
-    <text x="1056" y="90" font-size="15" font-weight="800" letter-spacing="2.5" fill="#6ee7b7">LIVE</text>
+    <rect x="${pillX}" y="66" width="${pillW}" height="36" rx="18" fill="#34d399" fill-opacity="0.12" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5"/>
+    <circle cx="${pillX + 24}" cy="84" r="5.5" fill="#34d399"/>
+    <circle cx="${pillX + 24}" cy="84" r="9" fill="none" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.5"/>
+    <text x="${pillX + 40}" y="90" font-size="15" font-weight="800" letter-spacing="2" fill="#6ee7b7">${esc(pillLabel)}</text>
   </g>
 
   <!-- section eyebrow -->

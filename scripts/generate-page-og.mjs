@@ -62,7 +62,22 @@ const { ogMetaForPath } = await import(BUNDLE);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // Branded surfaces already have hand-tuned static cards (public/og-*.png).
-const SKIP_ROUTES = new Set(['/', '/dfir', '/threatintel', '/radar', '/threatnexus']);
+const SKIP_ROUTES = new Set([
+  '/',
+  '/dfir',
+  '/threatintel',
+  '/radar',
+  '/threatnexus',
+  '/about',
+  '/skills',
+  '/experience',
+  '/projects',
+  '/blog',
+  '/daily-briefs',
+  '/mcp',
+  '/status',
+  '/threat-intel',
+]);
 
 /** Collect routes from prerendered HTML: dist/__prerendered/<slug>.html.
  *  Slug -> route mirrors scripts/prerender.mjs in reverse:

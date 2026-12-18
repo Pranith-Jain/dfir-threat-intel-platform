@@ -69,25 +69,63 @@ export const OG_OVERRIDES: Record<string, OgOverride> = {
     title: 'About Pranith Jain · Security Engineer & Detection Engineer',
     description:
       'Security engineer working across DFIR, threat intelligence, detection engineering, and cloud security. Background, focus areas, and how to get in touch.',
+    image: '/og-about.png',
+    imageAlt: 'About Pranith Jain — security engineer building defensive tooling and threat intelligence',
   },
   '/skills': {
     title: 'Security Skills · DFIR, Threat Intel & Detection Engineering',
     description:
       'Capabilities across digital forensics & incident response, threat intelligence, detection engineering, cloud & application security, and security automation.',
+    image: '/og-skills.png',
+    imageAlt: 'Security skills — DFIR, threat intelligence, detection engineering and cloud security',
   },
   '/experience': {
     title: 'Experience · pranithjain.qzz.io',
     description: 'Professional experience and roles in security engineering, DFIR, and threat intelligence.',
+    image: '/og-experience.png',
+    imageAlt: 'Experience — roles in security engineering, DFIR and threat intelligence',
   },
   '/projects': {
     title: 'Security Projects & Case Studies · Pranith Jain',
     description:
       'Selected security projects and case studies — detection tooling, threat-intel platforms, and DFIR utilities built and shipped on the edge.',
+    image: '/og-projects.png',
+    imageAlt: 'Security projects and case studies — detection tooling, threat-intel platforms and DFIR utilities',
   },
   '/blog': {
     title: 'Security Blog · Threat Intelligence & DFIR Write-ups',
     description:
       'Writing on threat intelligence, detection engineering, DFIR, and cloud security — field notes, deep dives, and analysis.',
+    image: '/og-blog.png',
+    imageAlt: 'Security blog — writing on threat intelligence, DFIR and detection engineering',
+  },
+  '/daily-briefs': {
+    title: 'Daily Intelligence Briefs · Threat & AI Assessments',
+    description:
+      'Six daily open-source briefs — cyber, deepfake, disaster, maritime, water and refrigeration OT — with KPIs and incident detail.',
+    image: '/og-daily-briefs.png',
+    imageAlt: 'Daily intelligence briefs — cyber, deepfake, disaster, maritime, water and refrigeration OT assessments',
+  },
+  '/mcp': {
+    title: 'MCP Server · 504 Threat-Intel & DFIR Tools',
+    description:
+      'One MCP endpoint for IOC, CVE, actor, STIX, threat-intel, OSINT and DFIR tools. Connect an AI client and query the platform.',
+    image: '/og-mcp.png',
+    imageAlt: 'MCP server — 504 threat-intel, OSINT and DFIR tools on one Model Context Protocol endpoint',
+  },
+  '/status': {
+    title: 'Platform Status · Feed Health & Freshness',
+    description:
+      'Live health of the threat-intel platform: feed freshness, source reliability, incidents and data-pipeline status.',
+    image: '/og-status.png',
+    imageAlt: 'Platform status — live feed health, freshness and source reliability for the threat-intel platform',
+  },
+  '/threat-intel': {
+    title: 'CVE & KEV Catalog · NVD, CISA KEV & IOC Families',
+    description:
+      'NVD and CISA KEV ingestion, EPSS scoring, 130+ IOC families and sector briefs for financial, healthcare and government teams.',
+    image: '/og-cve-kev.png',
+    imageAlt: 'CVE and KEV catalog — NVD, CISA KEV, EPSS scoring and IOC families with sector briefs',
   },
   // The two highest-value organic-search surfaces previously fell through to
   // index.html's 97-char home <title>; give them their own short cards.
@@ -219,6 +257,10 @@ export interface OgPageMeta {
  *   3. `OG_OVERRIDES` prefix match (section branding)
  * Returns null only for the home page (which keeps the static home card).
  */
+/** Top-level portfolio routes — their generated cards should carry portfolio
+ *  branding, not the generic "SECURITY TOOLS / CRUCIBLE" labels. */
+const PORTFOLIO_ROOTS = new Set(['about', 'skills', 'experience', 'projects', 'blog', 'daily-briefs', 'mcp', 'status']);
+
 export function ogMetaForPath(pathname: string): OgPageMeta | null {
   const exact = OG_OVERRIDES[pathname];
   const override = findOgOverride(pathname);
@@ -240,7 +282,9 @@ export function ogMetaForPath(pathname: string): OgPageMeta | null {
           ? 'RECON SCANNER'
           : first === 'blog'
             ? 'BLOG POST'
-            : 'SECURITY TOOLS';
+            : PORTFOLIO_ROOTS.has(first)
+              ? 'PORTFOLIO'
+              : 'SECURITY TOOLS';
   const product =
     first === 'threatintel'
       ? 'PANOPTICON'
@@ -248,7 +292,11 @@ export function ogMetaForPath(pathname: string): OgPageMeta | null {
         ? 'SCOUT'
         : first === 'threatnexus'
           ? 'ARGUS'
-          : 'CRUCIBLE';
+          : first === 'dfir'
+            ? 'CRUCIBLE'
+            : PORTFOLIO_ROOTS.has(first)
+              ? 'PRANITH JAIN'
+              : 'CRUCIBLE';
 
   // Byte-clamp to X/Twitter card limits (some validators count UTF-8 bytes).
   return { title: clampToBytes(title, 70), description: clampToBytes(description, 200), badge, product };
