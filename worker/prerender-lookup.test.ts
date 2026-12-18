@@ -80,12 +80,12 @@ describe('fetchPrerenderedOrShell — tools surface', () => {
   it('serves the portfolio prerender when the tools tree has no entry', async () => {
     // The tools tree is empty for this route (AppShell routes are not
     // written there), the portfolio tree has it.
-    const env = makeEnv({ '/__prerendered/threatintel__cve-triage': PRERENDERED });
+    const env = makeEnv({ '/__prerendered/threatintel__cves__cves': PRERENDERED });
     const res = await fetchPrerenderedOrShell(
-      new Request('https://panopticon.pranithjain.qzz.io/threatintel/cve-triage'),
+      new Request('https://panopticon.pranithjain.qzz.io/threatintel/cves/cves'),
       env,
       mockCtx(),
-      new URL('https://panopticon.pranithjain.qzz.io/threatintel/cve-triage'),
+      new URL('https://panopticon.pranithjain.qzz.io/threatintel/cves/cves'),
       NONCE,
       'tools'
     );
@@ -97,10 +97,10 @@ describe('fetchPrerenderedOrShell — tools surface', () => {
   it('falls back to the shell when no candidate has real content', async () => {
     const env = makeEnv({});
     const res = await fetchPrerenderedOrShell(
-      new Request('https://panopticon.pranithjain.qzz.io/threatintel/cve-triage'),
+      new Request('https://panopticon.pranithjain.qzz.io/threatintel/cves/cves'),
       env,
       mockCtx(),
-      new URL('https://panopticon.pranithjain.qzz.io/threatintel/cve-triage'),
+      new URL('https://panopticon.pranithjain.qzz.io/threatintel/cves/cves'),
       NONCE,
       'tools'
     );
@@ -112,12 +112,12 @@ describe('fetchPrerenderedOrShell — tools surface', () => {
 
 describe('fetchPrerenderedOrShell — portfolio surface', () => {
   it('serves the prerender directly', async () => {
-    const env = makeEnv({ '/__prerendered/threatintel__cve-triage': PRERENDERED });
+    const env = makeEnv({ '/__prerendered/threatintel__cves__cves': PRERENDERED });
     const res = await fetchPrerenderedOrShell(
-      new Request('https://pranithjain.qzz.io/threatintel/cve-triage'),
+      new Request('https://pranithjain.qzz.io/threatintel/cves/cves'),
       env,
       mockCtx(),
-      new URL('https://pranithjain.qzz.io/threatintel/cve-triage'),
+      new URL('https://pranithjain.qzz.io/threatintel/cves/cves'),
       NONCE,
       'portfolio'
     );

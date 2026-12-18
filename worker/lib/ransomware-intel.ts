@@ -81,10 +81,6 @@ function parseTime(iso: string | null | undefined): number {
   return Number.isFinite(t) ? t : 0;
 }
 
-function sortByDiscoveredDesc<T extends { discovered: string | null | undefined }>(rows: T[]): T[] {
-  return [...rows].sort((a, b) => parseTime(b.discovered) - parseTime(a.discovered));
-}
-
 /* ─── Live payload windowing + summary ──────────────────────────────── */
 
 export interface LiveSummary {

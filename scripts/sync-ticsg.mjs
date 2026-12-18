@@ -20,15 +20,17 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { writeJsonIfChanged } from './lib/write-if-changed.mjs';
+import { feedMeta, SYNC_UA } from './lib/feed-registry.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const OUT = join(ROOT, 'public', 'data', 'ticsg', 'index.json');
-const SITE = 'https://tic.sg';
+const FEED = feedMeta('ticsg');
+const OUT = join(ROOT, 'public', 'data', FEED.dataDir, 'index.json');
+const SITE = FEED.site;
 const CATALOG_URL = `${SITE}/api/v1/catalog.json`;
 const RSS_URL = `${SITE}/rss.xml`;
-const UA = 'Mozilla/5.0 (compatible; pranithjain-ticsg-sync/1.0; +https://pranithjain.qzz.io)';
+const UA = SYNC_UA;
 
-const MAX_ITEMS = 200;
+const MAX_ITEMS = FEED.maxItems;
 const SLUG_RE = /^[a-z0-9][a-z0-9_-]{2,120}$/i;
 
 function decodeEntities(s) {

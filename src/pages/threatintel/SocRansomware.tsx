@@ -6,6 +6,7 @@ import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
 import { SocShell, SocKpi, SocSection, SocPanel, type SocStatus } from '../../components/threatintel/soc/SocShell';
+import { SourceKindBadge } from '../../components/DataProvenance';
 import { SocBar, SocDonut, type BarItem, type DonutSlice } from '../../components/threatintel/soc/SocCharts';
 import { downloadCsv, dayKey, formatNumber } from '../../components/threatintel/soc/utils';
 import { CHART_RANK, CHART_DAILY, CHART_SECTOR } from '../../components/threatintel/soc/tone';
@@ -240,7 +241,8 @@ export default function SocRansomware({ titleAs }: { titleAs?: 'h1' | 'h2' }): J
         </span>
       }
       meta={
-        <span>
+        <span className="inline-flex flex-wrap items-center gap-1.5">
+          <SourceKindBadge kind="raw" />
           source: <span className="uppercase">{data?.source ?? '-'}</span>
           {data && data.victims.length > 0
             ? ` · ${data.victims.length} cross-claim record${data.victims.length === 1 ? '' : 's'}`

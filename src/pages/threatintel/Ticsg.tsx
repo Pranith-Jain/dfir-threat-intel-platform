@@ -7,9 +7,10 @@
  *  upstream assessments, not our verdicts.
  */
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ExternalLink, Rss, ShieldCheck } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { DataProvenance } from '../../components/DataProvenance';
 import { Input } from '../../components/ui/Input';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
@@ -77,7 +78,8 @@ export function Ticsg({ bare = false }: { bare?: boolean }): JSX.Element {
   const [domain, setDomain] = useState('all');
   const [kevOnly, setKevOnly] = useState(false);
   const [sort, setSort] = useState<Sort>('newest');
-  const [query, setQuery] = useState('');
+  const [params] = useSearchParams();
+  const [query, setQuery] = useState(params.get('q') ?? '');
 
   const domains = useMemo(() => Object.keys(data?.stats.byDomain ?? {}).sort(), [data]);
   const rows = useMemo(() => {
@@ -187,6 +189,14 @@ export function Ticsg({ bare = false }: { bare?: boolean }): JSX.Element {
         Verified advisories with multi-SIEM detection coverage. Tier, CVSS and KEV flags are tic.sg's own assessments;
         exposure is an architectural estimate, not local topology. Rules, detection packs and IOCs stay upstream.
       </p>
+      <DataProvenance
+        className="mt-1.5"
+        source="tic.sg"
+        url={data?.upstream.site}
+        generatedAt={data?.generatedAt}
+        attribution={data?.upstream.attribution}
+        tlp="TLP:CLEAR"
+      />
       <div className="mt-2 max-w-sm">
         <Input
           value={query}

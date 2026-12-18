@@ -7,9 +7,10 @@
  *  Publication times are shown verbatim: upstream does not state a timezone.
  */
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ExternalLink, Radio } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { DataProvenance } from '../../components/DataProvenance';
 import { Input } from '../../components/ui/Input';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
@@ -47,7 +48,8 @@ export function SecureFlow({ bare = false }: { bare?: boolean }): JSX.Element {
   });
   const [category, setCategory] = useState('all');
   const [source, setSource] = useState('all');
-  const [query, setQuery] = useState('');
+  const [params] = useSearchParams();
+  const [query, setQuery] = useState(params.get('q') ?? '');
 
   const categories = useMemo(() => Object.keys(data?.stats.byCategory ?? {}).sort(), [data]);
   const sources = useMemo(
@@ -69,13 +71,11 @@ export function SecureFlow({ bare = false }: { bare?: boolean }): JSX.Element {
 
   const summaryItems = useMemo(
     () =>
-      rows
-        .slice(0, 20)
-        .map((i) => ({
-          title: i.title,
-          body: `${i.source} · ${i.category} · ${i.published ?? ''}`,
-          source: 'SecureFlow',
-        })),
+      rows.slice(0, 20).map((i) => ({
+        title: i.title,
+        body: `${i.source} · ${i.category} · ${i.published ?? ''}`,
+        source: 'SecureFlow',
+      })),
     [rows]
   );
 
@@ -114,6 +114,13 @@ export function SecureFlow({ bare = false }: { bare?: boolean }): JSX.Element {
         <strong>mentions, not verified advisories</strong>. Publication times are shown as upstream publishes them (no
         timezone stated).
       </p>
+      <DataProvenance
+        className="mt-1.5"
+        source="SecureFlow"
+        url={data?.upstream.all}
+        generatedAt={data?.generatedAt}
+        attribution={data?.upstream.attribution}
+      />
       <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="flex-1">
           <Input

@@ -197,7 +197,7 @@ export default function McpCatalogPage(): JSX.Element {
         <ToolJsonLd
           section="mcp"
           toolName="DFIR-ThreatIntel MCP"
-          description="Model Context Protocol server exposing 426 DFIR + threat-intel tools for AI agents (Claude Desktop, Cursor, VS Code)."
+          description="Model Context Protocol server exposing 504 DFIR + threat-intel tools for AI agents (Claude Desktop, Cursor, VS Code)."
           path="/mcp"
           category="AI Agent Interop"
           features={[
@@ -230,6 +230,11 @@ export default function McpCatalogPage(): JSX.Element {
         {/* Config snippets */}
         <section className="mb-8">
           <h2 className="mb-3 text-lg font-display font-semibold text-heading">Connect in 30 seconds</h2>
+          <p className="mb-4 rounded-control border border-line-1 bg-surface-100 px-3 py-2 text-tool text-muted">
+            <strong className="text-heading">Browsing is keyless by design.</strong> No signup, no account, no API key
+            needed to use any page or Cmd+K here. Keys exist only for MCP/API consumers and per-client quota — every
+            public read is served anonymously, so a key never unlocks secret data.
+          </p>
           <ol className="mb-5 list-decimal space-y-2 pl-5 text-tool text-muted leading-relaxed">
             <li>
               An API key is required to test this MCP.{' '}

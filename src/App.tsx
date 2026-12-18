@@ -239,6 +239,9 @@ const OsintGithubRepos = lazy(() => import('./pages/threatintel/OsintGithubRepos
 const Cheyenne = lazy(() => import('./pages/threatintel/Cheyenne'));
 const CtiBookmarks = lazy(() => import('./pages/threatintel/CtiBookmarks'));
 const CveIntel = lazy(() => import('./pages/threatintel/CveIntel'));
+const Cantina = lazy(() => import('./pages/threatintel/Cantina'));
+const Ticsg = lazy(() => import('./pages/threatintel/Ticsg'));
+const SecureFlow = lazy(() => import('./pages/threatintel/SecureFlow'));
 // CyberView, Global Pulse and Global Hack Map are now one surface. Old URLs
 // are compatibility redirects into the single unified globe, not pages.
 const GlobeAlias = () => <Navigate to="/threatintel/globe" replace />;
@@ -757,6 +760,9 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/tools/unified-search', Component: UnifiedSearch },
   { path: '/threatintel/tools/stix-bundles', Component: ThreatLandscapeStix },
   { path: '/threatintel/cves/cves', Component: CveIntel },
+  { path: '/threatintel/cves/cantina', Component: Cantina },
+  { path: '/threatintel/cves/tic-sg', Component: Ticsg },
+  { path: '/threatintel/cves/secureflow', Component: SecureFlow },
   { path: '/threatintel/cyberview', Component: GlobeAlias },
   { path: '/threatintel/cyberview/vulnerabilities', Component: GlobeAlias },
   { path: '/threatintel/cyberview/archive', Component: GlobeAlias },

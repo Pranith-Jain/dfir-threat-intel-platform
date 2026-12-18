@@ -4472,6 +4472,31 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
     ],
   },
   {
+    path: '/threatintel/cves/cantina',
+    label: 'Cantina Intel',
+    description: 'Maintainer-published GHSA/CVE advisories from seven public Cantina Atom feeds, before GitHub review.',
+    sectionLabel: 'Threat Intel · CVEs',
+    group: 'threatintel',
+    keywords: ['cantina', 'ghsa', 'advisory', 'early warning', 'npm', 'pypi', 'maven', 'exploited', 'epss'],
+  },
+  {
+    path: '/threatintel/cves/tic-sg',
+    label: 'tic.sg Advisories',
+    description: 'TLP:CLEAR advisories with upstream CVSS, EPSS, CISA KEV flags and multi-SIEM detection coverage.',
+    sectionLabel: 'Threat Intel · CVEs',
+    group: 'threatintel',
+    keywords: ['tic.sg', 'tlp:clear', 'advisory', 'kev', 'epss', 'sigma', 'sentinel', 'detection coverage'],
+  },
+  {
+    path: '/threatintel/cves/secureflow',
+    label: 'SecureFlow',
+    description:
+      'Aggregated security article stream from Chinese communities, HackerOne and ZDI, with CVE title mentions.',
+    sectionLabel: 'Threat Intel · CVEs',
+    group: 'threatintel',
+    keywords: ['secureflow', 'rss', 'aggregator', 'hackerone', 'zdi', 'feed', 'cve'],
+  },
+  {
     path: '/threatintel/ai-cti-feed',
     label: 'GenAI Threat Intel',
     description:

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { SourceKindBadge } from '../../components/DataProvenance';
 import { fetchJsonCached } from '../../lib/api-client';
 import { sanitizeUrl } from '../../lib/sanitize-url';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
@@ -194,6 +195,7 @@ function ClusterCard({ item }: { item: TcCluster }) {
       <summary className="cursor-pointer list-none">
         <div className="flex items-start justify-between gap-2 mb-1.5">
           <h3 className="text-sm font-bold text-heading leading-snug">{item.title}</h3>
+          <SourceKindBadge kind="raw" />
           {item.sourceCount != null && (
             <Badge cls="border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300 shrink-0">
               <LinkIcon className="w-2.5 h-2.5" />

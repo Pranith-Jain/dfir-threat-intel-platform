@@ -10,7 +10,7 @@
  * catalog content is merged in once `loadCatalogIndex()` resolves.
  */
 
-export type SearchKind = 'tool' | 'wiki' | 'telegram' | 'secops' | 'cve' | 'actor' | 'threatintel';
+export type SearchKind = 'tool' | 'wiki' | 'telegram' | 'secops' | 'cve' | 'actor' | 'threatintel' | 'data';
 
 export interface SearchEntry {
   kind: SearchKind;
@@ -32,6 +32,7 @@ export const KIND_LABEL: Record<SearchKind, string> = {
   cve: 'CVE Res.',
   actor: 'Actor',
   threatintel: 'Threat Intel',
+  data: 'Data',
 };
 
 /** Tailwind colour pill per kind for the result-row badge. */
@@ -43,6 +44,7 @@ export const KIND_PILL: Record<SearchKind, string> = {
   cve: 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300',
   actor: 'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300',
   threatintel: 'border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-300',
+  data: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300',
 };
 
 /**
@@ -58,6 +60,7 @@ export const KIND_PRIORITY: Record<SearchKind, number> = {
   telegram: 4,
   cve: 5,
   secops: 6,
+  data: 7,
 };
 
 let catalogCache: SearchEntry[] | null = null;
@@ -156,6 +159,62 @@ export function loadCatalogIndex(): Promise<SearchEntry[]> {
         sectionLabel: p.hub.label ?? 'Threat Intel',
       });
     }
+
+    // Mirrored data rows — Cmd+K can find an advisory, GHSA id or CVE title
+    // and land on the page with ?q= prefilled. Fail-soft and bounded: a dead
+    // or oversized mirror only removes/its own results, never the palette.
+    type DataRow = Record<string, unknown>;
+    const dataSources: Array<{
+      url: string;
+      path: string;
+      section: string;
+      label: (row: DataRow) => string;
+      desc: (row: DataRow) => string;
+    }> = [
+      {
+        url: '/data/cantina/index.json',
+        path: '/threatintel/cves/cantina',
+        section: 'Cantina advisories',
+        label: (r) => String(r.id ?? ''),
+        desc: (r) => `${String(r.title ?? '')}${r.repository ? ` · ${String(r.repository)}` : ''}`,
+      },
+      {
+        url: '/data/ticsg/index.json',
+        path: '/threatintel/cves/tic-sg',
+        section: 'tic.sg advisories',
+        label: (r) => String((r.cveIds as string[] | undefined)?.[0] ?? r.slug ?? ''),
+        desc: (r) => String(r.title ?? ''),
+      },
+      {
+        url: '/data/secureflow/index.json',
+        path: '/threatintel/cves/secureflow',
+        section: 'SecureFlow articles',
+        label: (r) => String(r.title ?? ''),
+        desc: (r) => `${String(r.source ?? '')} · ${String(r.category ?? '')}`,
+      },
+    ];
+    const dataResults = await Promise.allSettled(
+      dataSources.map(async (s) => {
+        const res = await fetch(s.url);
+        if (!res.ok) throw new Error(`${s.url}: HTTP ${res.status}`);
+        return res.json() as Promise<{ items?: DataRow[] }>;
+      })
+    );
+    dataResults.forEach((result, i) => {
+      if (result.status !== 'fulfilled') return;
+      const source = dataSources[i]!;
+      for (const row of (result.value.items ?? []).slice(0, 150)) {
+        const label = source.label(row);
+        if (!label) continue;
+        out.push({
+          kind: 'data',
+          label,
+          desc: source.desc(row),
+          path: `${source.path}?q=${encodeURIComponent(label)}`,
+          sectionLabel: source.section,
+        });
+      }
+    });
 
     catalogCache = out;
     return out;

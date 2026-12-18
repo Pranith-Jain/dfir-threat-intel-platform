@@ -24,6 +24,7 @@ import {
   X,
 } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { SourceKindBadge } from '../../components/DataProvenance';
 import { ClusterTabs, RANSOMWARE_TABS } from '../../components/threatintel/ClusterTabs';
 import { TabLoader } from '../../components/ui/TabLoader';
 import { DataTable, type DataTableColumn } from '../../components/ui/DataTable';
@@ -901,13 +902,16 @@ function OverviewTab({
       <SocSection
         title="Latest victim claims"
         right={
-          <button
-            type="button"
-            onClick={() => onTab('victims')}
-            className="font-mono text-mini text-brand-600 dark:text-brand-400 hover:underline"
-          >
-            Full feed →
-          </button>
+          <span className="inline-flex items-center gap-2">
+            <SourceKindBadge kind="raw" />
+            <button
+              type="button"
+              onClick={() => onTab('victims')}
+              className="font-mono text-mini text-brand-600 dark:text-brand-400 hover:underline"
+            >
+              Full feed →
+            </button>
+          </span>
         }
       >
         <DataTable

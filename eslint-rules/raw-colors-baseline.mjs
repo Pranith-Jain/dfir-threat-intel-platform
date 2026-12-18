@@ -124,7 +124,6 @@ export const RAW_COLORS_BASELINE = [
   "src/pages/threatintel/MalwareIocs.tsx",
   "src/pages/threatintel/OsintCountryMap.tsx",
   "src/pages/threatintel/PhishFeed.tsx",
-  "src/pages/threatintel/RansomwareGroups.tsx",
   "src/pages/threatintel/RansomwareMap.tsx",
   "src/pages/threatintel/RedHuntInsights.tsx",
   "src/pages/threatintel/SupplyChainFeed.tsx",

@@ -51,7 +51,7 @@ describe('<AiSummaryCard>', () => {
     renderCard();
     expect(screen.getByText(/AI Summary - Test Surface/i)).toBeInTheDocument();
     // The inline Generate text button (not the header toggle).
-    expect(screen.getByText('Generate')).toBeInTheDocument();
+    expect(screen.getByText('Summarize')).toBeInTheDocument();
   });
 
   it('fetches + renders the summary on Generate click', async () => {
@@ -68,7 +68,7 @@ describe('<AiSummaryCard>', () => {
     );
     renderCard();
     // Click the inline Generate text button (not the header toggle).
-    await fireEvent.click(screen.getByText('Generate'));
+    await fireEvent.click(screen.getByText('Summarize'));
     await waitFor(() => {
       expect(screen.getByText(/Test summary/i)).toBeInTheDocument();
     });
@@ -81,7 +81,7 @@ describe('<AiSummaryCard>', () => {
   it('shows an error + Retry on a 503', async () => {
     fetchMock.mockResolvedValueOnce(new Response('Service Unavailable', { status: 503 }));
     renderCard();
-    await fireEvent.click(screen.getByText('Generate'));
+    await fireEvent.click(screen.getByText('Summarize'));
     await waitFor(() => {
       expect(screen.getByText(/temporarily unavailable/i)).toBeInTheDocument();
     });
@@ -96,7 +96,7 @@ describe('<AiSummaryCard>', () => {
       })
     );
     renderCard();
-    await fireEvent.click(screen.getByText('Generate'));
+    await fireEvent.click(screen.getByText('Summarize'));
     await waitFor(() => {
       expect(screen.getByText(/bad surface/i)).toBeInTheDocument();
     });
@@ -106,12 +106,12 @@ describe('<AiSummaryCard>', () => {
     renderCard();
     const header = screen.getByRole('button', { name: /AI Summary - Test Surface/i });
     // Initially expanded — shows the Generate hint
-    expect(screen.getByText(/Click "Generate"/i)).toBeInTheDocument();
+    expect(screen.getByText(/Click "Summarize"/i)).toBeInTheDocument();
     await fireEvent.click(header);
     // Collapsed — hint gone
-    expect(screen.queryByText(/Click "Generate"/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Click "Summarize"/i)).not.toBeInTheDocument();
     await fireEvent.click(header);
-    expect(screen.getByText(/Click "Generate"/i)).toBeInTheDocument();
+    expect(screen.getByText(/Click "Summarize"/i)).toBeInTheDocument();
   });
 
   it('auto-fetches on mount when autoFetch is set', async () => {

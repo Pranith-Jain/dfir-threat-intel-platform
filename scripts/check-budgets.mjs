@@ -8,7 +8,7 @@
  * Usage: node scripts/check-budgets.mjs
  */
 
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -92,7 +92,10 @@ const BUDGETS = {
   // (+173KB) cost more than the entry grew (+81KB). This per-file budget
   // moved up only to stop it masking that trade; the eager-total gate below
   // is the metric that guards real page-load cost.
-  'index-*.js': { uncompressed: 365_000, gzip: 112_000 },
+  // 365→367KB raw (2026-12-18): three hub registry + pages-index entries and
+  // the shared provenance/search kinds added ~0.7KB to the entry chunk. Gzip
+  // unchanged; the eager-total gate below is the user-facing metric.
+  'index-*.js': { uncompressed: 367_000, gzip: 112_000 },
   // gzip 58→60KB: the OSINT Mapper's IdentifierGraph (@xyflow/react) added ~0.1KB
   // gzip to this shared vendor chunk, just past 58KB. 2KB headroom for the new
   // graph feature; transfer impact is negligible.
@@ -127,6 +130,15 @@ function globMatch(pattern, name) {
 // removed entirely 2026-09-13.)
 const MAX_DIST_FILES = 19980;
 const WORKERS_ASSET_CAP = 20000;
+// Early warning well before the hard cap. The 2026-12-07 incident proved that
+// a single feed growing from 300 to 10,703 files can break *every* downstream
+// deploy; by the time the 19,980 tripwire fires there is no slack to react.
+const WARN_DIST_FILES = 15000;
+// Advisory only: large committed JSON blobs are downloaded by single pages.
+// Existing shards such as dphish/index.json (~7MB) predate this guard, so the
+// check reports rather than fails until they are paginated.
+const WARN_DATA_FILE_BYTES = 3_000_000;
+const DATA_DIR = join(__dirname, '..', 'public', 'data');
 
 // Eager-graph total: every JS file index.html actually loads on first paint —
 // all modulepreload links plus the module <script> entry. Per-file budgets
@@ -198,7 +210,44 @@ function checkAssetCount() {
     );
     return 1;
   }
+  if (total > WARN_DIST_FILES) {
+    console.log(
+      `  ⚠  dist/ holds ${total} files — past the early warning (${WARN_DIST_FILES}) with only ${WORKERS_ASSET_CAP - total} left before the hard cap. Shard new per-slice bodies now.`
+    );
+  }
   console.log(`  ✓  dist/ file count: ${total} (tripwire ${MAX_DIST_FILES}, cap ${WORKERS_ASSET_CAP})`);
+  return 0;
+}
+
+/** Report oversized committed JSON blobs before they become a client perf bug. */
+function checkDataFileSizes() {
+  const large = [];
+  const walk = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, e.name);
+      if (e.isDirectory()) walk(full);
+      else if (e.isFile() && e.name.endsWith('.json')) {
+        const bytes = statSync(full).size;
+        if (bytes > WARN_DATA_FILE_BYTES) large.push([full.slice(DATA_DIR.length + 1), bytes]);
+      }
+    }
+  };
+  try {
+    walk(DATA_DIR);
+  } catch {
+    console.log('  ⚠  no public/data/ found — skipping data-size check');
+    return 0;
+  }
+  if (large.length === 0) {
+    console.log(`  ✓  public/data JSON blobs all under ${(WARN_DATA_FILE_BYTES / 1_000_000).toFixed(0)}MB`);
+    return 0;
+  }
+  const listing = large
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 8)
+    .map(([p, bytes]) => `      ${p}: ${(bytes / 1_000_000).toFixed(1)}MB`)
+    .join('\n');
+  console.log(`  ⚠  ${large.length} committed JSON blobs exceed ${(WARN_DATA_FILE_BYTES / 1_000_000).toFixed(0)}MB — shard or paginate before adding more rows:\n${listing}`);
   return 0;
 }
 
@@ -215,6 +264,7 @@ function main() {
   let failed = 0;
 
   failed += checkAssetCount();
+  checkDataFileSizes();
   failed += checkEagerTotal();
   for (const [pattern, limits] of Object.entries(BUDGETS)) {
     const matches = files.filter((f) => globMatch(pattern, f));

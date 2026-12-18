@@ -200,7 +200,7 @@ export function AiSummaryCard({
               }}
               className="text-mini font-mono text-brand-600 dark:text-brand-400 hover:underline"
             >
-              Generate
+              Summarize
             </button>
           )}
           <span className="text-micro text-muted">{expanded ? '▲' : '▼'}</span>
@@ -210,6 +210,11 @@ export function AiSummaryCard({
       {/* Body */}
       {expanded && (
         <div className="px-4 pb-4">
+          {!data && !loading && !error && (
+            <p className="pt-1 text-micro text-muted">
+              Opt-in: nothing is sent until you click Summarize. Results are cached per view for a day.
+            </p>
+          )}
           {loading && (
             <div className="flex items-center gap-2 py-4 text-sm text-muted">
               <Loader2 size={14} className="animate-spin" />
@@ -256,7 +261,7 @@ export function AiSummaryCard({
 
           {!loading && !error && !data && (
             <p className="text-sm text-muted py-2 italic">
-              Click "Generate" to create an AI-powered summary of today's {surface.toLowerCase()}.
+              Click "Summarize" to create an AI-powered summary of today's {surface.toLowerCase()}.
             </p>
           )}
         </div>

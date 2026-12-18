@@ -22,12 +22,14 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { writeJsonIfChanged } from './lib/write-if-changed.mjs';
+import { feedMeta, SYNC_UA } from './lib/feed-registry.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const OUT = join(ROOT, 'public', 'data', 'cantina', 'index.json');
-const SITE = 'https://intel.cantina.security';
+const FEED = feedMeta('cantina');
+const OUT = join(ROOT, 'public', 'data', FEED.dataDir, 'index.json');
+const SITE = FEED.site;
 const PRODUCT = 'https://www.cantina.security/vulnerability-intelligence';
-const UA = 'Mozilla/5.0 (compatible; pranithjain-cantina-sync/1.0; +https://pranithjain.qzz.io)';
+const UA = SYNC_UA;
 
 const FEEDS = [
   { id: 'all', label: 'All changes', url: `${SITE}/feeds/all.atom`, ecosystem: null },
@@ -40,7 +42,7 @@ const FEEDS = [
 ];
 
 const MAX_PER_FEED = 50;
-const MAX_ITEMS = 300;
+const MAX_ITEMS = FEED.maxItems;
 const TITLE_MAX = 240;
 const ADVISORY_RE = /\b(GHSA-[a-z0-9-]+|CVE-\d{4}-\d{4,7})\b/i;
 const SEVERITY_RE = /\b(critical|high|medium|low)\b/i;

@@ -19,15 +19,17 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { writeJsonIfChanged } from './lib/write-if-changed.mjs';
+import { feedMeta, SYNC_UA } from './lib/feed-registry.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const OUT = join(ROOT, 'public', 'data', 'secureflow', 'index.json');
-const SITE = 'https://secureflow.scope-sentry.top';
+const FEED = feedMeta('secureflow');
+const OUT = join(ROOT, 'public', 'data', FEED.dataDir, 'index.json');
+const SITE = FEED.site;
 const API = `${SITE}/api/rss/all/articles`;
-const UA = 'Mozilla/5.0 (compatible; pranithjain-secureflow-sync/1.0; +https://pranithjain.qzz.io)';
+const UA = SYNC_UA;
 
-const PAGE_SIZE = 300;
-const MAX_ITEMS = 300;
+const PAGE_SIZE = Math.min(300, FEED.maxItems);
+const MAX_ITEMS = FEED.maxItems;
 const TITLE_MAX = 240;
 const CVE_RE = /CVE-\d{4}-\d{4,7}/gi;
 
