@@ -8,11 +8,10 @@
  */
 import { Suspense, useId, type ComponentType, type JSX, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { LayoutGrid } from 'lucide-react';
 import { DataPageLayout } from '../DataPageLayout';
 import { TabLoader } from '../ui/TabLoader';
 import { PostAnalysisButton } from './PostAnalysisButton';
-import { HubTabBar } from './HubTabBar';
+import { HubChrome } from './HubChrome';
 
 export interface CategoryHubTab {
   id: string;
@@ -64,22 +63,7 @@ export function CategoryHub({ title, description, icon, tabs, defaultTab }: Cate
       maxWidthClass="max-w-7xl"
       headerExtra={<PostAnalysisButton title={title} description={description} source={title} compact />}
     >
-      <section className="mb-5 overflow-hidden rounded-xl border border-line-1 bg-surface-100/40">
-        <div className="flex items-center justify-between gap-3 border-b border-line-1 px-4 py-2">
-          <span className="inline-flex items-center gap-1.5 font-mono text-micro font-semibold uppercase tracking-wider text-muted">
-            <LayoutGrid size={12} aria-hidden /> {tabs.length} sections
-          </span>
-          <span className="hidden font-mono text-micro text-muted sm:inline">Use ← → to move between sections</span>
-        </div>
-        <HubTabBar tabs={tabs} active={active} onChange={select} label={title} />
-      </section>
-
-      <div className="mb-5 flex items-start gap-3 rounded-xl border border-rose-500/20 bg-rose-500/[0.04] px-4 py-3">
-        <span className="mt-0.5 shrink-0 rounded bg-rose-500/10 px-1.5 py-0.5 font-mono text-micro font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
-          {current.label}
-        </span>
-        <p className="text-xs leading-relaxed text-body">{current.desc}</p>
-      </div>
+      <HubChrome tabs={tabs} active={active} onChange={select} label={title} />
 
       <div role="tabpanel" id={`${baseId}-panel`} aria-labelledby={`${baseId}-tab-${current.id}`}>
         <Suspense fallback={<TabLoader />}>

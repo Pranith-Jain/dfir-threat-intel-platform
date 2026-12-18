@@ -8,6 +8,7 @@ import { LatestBriefingCard } from '../../components/threatintel/LatestBriefingC
 import { LivePulse } from '../../components/threatintel/LivePulse';
 import { HubTabs } from '../../components/threatintel/HubTabs';
 import { CATALOG, catalogSearch } from '../../data/threatintel-catalog';
+import { HUB_META, type HubMeta } from '../../data/threatintel-hubs';
 import { ThreatIntelStructuredData } from '../../components/ToolStructuredData';
 import { FaqStructuredData } from '../../components/FaqStructuredData';
 import { BreadcrumbListSchema } from '../../components/BreadcrumbStructuredData';
@@ -41,6 +42,44 @@ import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisBut
  * generated from `data/threatintel-hubs.ts` so the tab list can never drift
  * out of sync with the routes that actually exist.
  */
+
+/* ------------------------------------------------------------------ */
+/*  Featured hubs                                                      */
+/* ------------------------------------------------------------------ */
+
+/** Hub order shown on the landing page — the highest-traffic surfaces first. */
+const FEATURED_HUB_IDS = [
+  'actors',
+  'darkweb',
+  'cves',
+  'iocs',
+  'feeds',
+  'ai-security',
+  'malware',
+  'detections',
+  'osint',
+  'tools',
+  'research-hub',
+  'wiki',
+] as const;
+
+/** Pick the hub's landing page: its consolidated hub page when one exists,
+ *  otherwise the first registered page in the hub. */
+function hubLanding(hub: HubMeta) {
+  return (
+    hub.pages.find(
+      (p) =>
+        p.path.endsWith('/hub') ||
+        p.path === '/threatintel/ai-security' ||
+        p.path === '/threatintel/cves/cves' ||
+        p.path === '/threatintel/breach-hub'
+    ) ?? hub.pages[0]!
+  );
+}
+
+const FEATURED_HUBS = FEATURED_HUB_IDS.map((id) => HUB_META.find((h) => h.id === id)).filter((h): h is HubMeta =>
+  Boolean(h)
+);
 
 /* ------------------------------------------------------------------ */
 /*  Main component                                                     */
@@ -174,7 +213,9 @@ export default function ThreatIntelHome(): JSX.Element {
           <span>Popular:</span>
           {[
             { label: 'CVE Intel', href: '/threatintel/cves/cves' },
-            { label: 'Live IOCs', href: '/threatintel/iocs/live' },
+            { label: 'Live IOCs', href: '/threatintel/iocs/hub?tab=live' },
+            { label: 'Intel Feeds', href: '/threatintel/feeds/hub' },
+            { label: 'AI Security', href: '/threatintel/ai-security' },
           ].map((link) => (
             <Link
               key={link.href}
@@ -184,6 +225,24 @@ export default function ThreatIntelHome(): JSX.Element {
               {link.label}
             </Link>
           ))}
+        </div>
+
+        {/* Primary calls to action - jump to the hub grid or full catalog */}
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          <a
+            href="#intel-hubs"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60"
+          >
+            Explore hubs
+            <ChevronDown size={14} aria-hidden="true" />
+          </a>
+          <Link
+            to="/threatintel/catalog"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line-1 bg-surface-100 px-3.5 py-2 text-xs font-medium text-body transition-colors hover:border-rose-500/40 hover:text-heading"
+          >
+            Full catalog
+            <ArrowRight size={13} aria-hidden="true" />
+          </Link>
         </div>
 
         {/* Stat band - same hairline-divided treatment as the DFIR home so
@@ -323,6 +382,56 @@ export default function ThreatIntelHome(): JSX.Element {
                       size={14}
                       className="ml-auto text-inverted group-hover:text-rose-500 transition-colors shrink-0"
                     />
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* ── Featured hubs - one workspace per topic. Each card links to
+                the hub's consolidated tabbed surface (or first page). */}
+          <section id="intel-hubs" className="mt-8 scroll-mt-4 sm:mt-10">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+              <div>
+                <h2 className="font-display text-lg font-bold text-heading">Threat intel hubs</h2>
+                <p className="mt-1 max-w-2xl text-sm text-muted">
+                  One workspace per topic — each hub groups its feeds, tools and references behind a tab bar.
+                </p>
+              </div>
+              <Link
+                to="/threatintel/catalog"
+                className="group inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-heading"
+              >
+                All {HUB_META.length} hubs
+                <ArrowRight size={12} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {FEATURED_HUBS.map((hub) => {
+                const Icon = hub.icon;
+                const landing = hubLanding(hub);
+                return (
+                  <Link
+                    key={hub.id}
+                    to={landing.path}
+                    className="group flex h-full flex-col surface-card card-hover p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg border ${hub.tone}`}>
+                        <Icon size={17} aria-hidden="true" />
+                      </span>
+                      <span className="font-mono text-micro uppercase tracking-wider text-muted">
+                        {hub.pages.length} {hub.pages.length === 1 ? 'page' : 'pages'}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-display text-base font-bold leading-snug text-heading transition-colors group-hover:text-rose-600 dark:group-hover:text-rose-400">
+                      {hub.label}
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{hub.blurb}</p>
+                    <span className="mt-3 inline-flex items-center gap-1 font-mono text-micro font-semibold text-rose-600 dark:text-rose-400">
+                      Open hub
+                      <ArrowRight size={11} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+                    </span>
                   </Link>
                 );
               })}

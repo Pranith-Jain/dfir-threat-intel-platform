@@ -9,13 +9,13 @@
  */
 import { Suspense, lazy, useEffect, useState, type ComponentType, type JSX } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Shield, Bot, Newspaper, Wrench, ScanLine, Bug, AlertTriangle, Rss, LayoutGrid } from 'lucide-react';
+import { Shield, Bot, Newspaper, Wrench, ScanLine, Bug, AlertTriangle, Rss } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
 import { TabLoader } from '../../components/ui/TabLoader';
 import { errMessage } from '../../lib/log';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
-import { HubTabBar } from '../../components/threatintel/HubTabBar';
+import { HubChrome } from '../../components/threatintel/HubChrome';
 
 interface HubIndex {
   hub: string;
@@ -460,22 +460,7 @@ export default function AiSecurityHub(): JSX.Element {
         />
       }
     >
-      <section className="mb-5 overflow-hidden rounded-xl border border-line-1 bg-surface-100/40">
-        <div className="flex items-center justify-between gap-3 border-b border-line-1 px-4 py-2">
-          <span className="inline-flex items-center gap-1.5 font-mono text-micro font-semibold uppercase tracking-wider text-muted">
-            <LayoutGrid size={12} aria-hidden /> {TABS.length} sections
-          </span>
-          <span className="hidden font-mono text-micro text-muted sm:inline">Use ← → to move between sections</span>
-        </div>
-        <HubTabBar tabs={TABS} active={active} onChange={select} label="AI Security Hub" />
-      </section>
-
-      <div className="mb-5 flex items-start gap-3 rounded-xl border border-rose-500/20 bg-rose-500/[0.04] px-4 py-3">
-        <span className="mt-0.5 shrink-0 rounded bg-rose-500/10 px-1.5 py-0.5 font-mono text-micro font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
-          {current.label}
-        </span>
-        <p className="text-xs leading-relaxed text-body">{current.desc}</p>
-      </div>
+      <HubChrome tabs={TABS} active={active} onChange={select} label="AI Security Hub" />
 
       <div role="tabpanel">
         <Suspense fallback={<TabLoader />}>

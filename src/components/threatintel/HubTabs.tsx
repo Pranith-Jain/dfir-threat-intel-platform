@@ -116,7 +116,7 @@ export function HubTabs(): JSX.Element {
       <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
           <h2 id={`${baseId}-heading`} className="font-display text-lg font-bold text-heading">
-            Explore by topic
+            All pages by hub
           </h2>
           <p className="mt-0.5 text-xs text-muted">
             {HUB_META.length} categories · {TOTAL_PAGES} pages · every tab is a shareable URL
