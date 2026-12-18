@@ -346,6 +346,112 @@ const PORTFOLIO_PAGES: readonly PageEntry[] = [
 /* ------------------------------------------------------------------ */
 
 const DFIR_PAGES: readonly PageEntry[] = [
+  // Category hubs
+  {
+    path: '/dfir/ioc-triage/hub',
+    label: 'IOC Triage Hub',
+    description: 'Index of indicator triage tools in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
+  {
+    path: '/dfir/malware/hub',
+    label: 'Malware Hub',
+    description: 'Index of malware analysis tools in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
+  {
+    path: '/dfir/file-analysis/hub',
+    label: 'File Analysis Hub',
+    description: 'Index of file and binary analysis tools in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
+  {
+    path: '/dfir/artifacts/hub',
+    label: 'Artifacts Hub',
+    description: 'Index of artifact parsers in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
+  {
+    path: '/dfir/asset-attack/hub',
+    label: 'Attack Surface Hub',
+    description: 'Index of asset and attack-surface tools in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
+  {
+    path: '/dfir/email/hub',
+    label: 'Email Security Hub',
+    description: 'Index of email security tools in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
+  {
+    path: '/dfir/identity-osint/hub',
+    label: 'Identity & OSINT Hub',
+    description: 'Index of identity and OSINT tools in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
+  {
+    path: '/dfir/vuln/hub',
+    label: 'Vulnerability Hub',
+    description: 'Index of vulnerability prioritisation tools in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
+  {
+    path: '/dfir/detection/hub',
+    label: 'Detection Hub',
+    description: 'Index of detection engineering tools in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
+  {
+    path: '/dfir/cloud/hub',
+    label: 'Cloud Security Hub',
+    description: 'Index of cloud security tools in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
+  {
+    path: '/dfir/ai-security/hub',
+    label: 'AI Security Hub',
+    description: 'Index of AI security tools in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
+  {
+    path: '/dfir/api/hub',
+    label: 'API Security Hub',
+    description: 'Index of API and application security tools in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
+  {
+    path: '/dfir/reports/hub',
+    label: 'Reports Hub',
+    description: 'Index of report analysis and export tools in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
+  {
+    path: '/dfir/grc/hub',
+    label: 'GRC Hub',
+    description: 'Index of GRC and posture tools in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
+  {
+    path: '/dfir/frameworks/hub',
+    label: 'Frameworks Hub',
+    description: 'Index of framework models in DFIR.',
+    sectionLabel: 'DFIR · Hubs',
+    group: 'dfir',
+  },
   // Overview
   {
     path: '/dfir/catalog',

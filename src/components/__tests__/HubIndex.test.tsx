@@ -35,4 +35,9 @@ describe('HubIndex', () => {
     renderAt('/threatintel/feeds/hub?view=offseq');
     expect(screen.getByTestId('at').textContent).toBe('/threatintel/feeds/offseq');
   });
+
+  it('does not list the hub landing itself as a page card', () => {
+    renderAt('/threatintel/feeds/hub');
+    expect(screen.queryByText('Intel Feeds Hub')).toBeNull();
+  });
 });

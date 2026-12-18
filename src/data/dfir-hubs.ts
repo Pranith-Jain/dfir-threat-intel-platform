@@ -82,6 +82,14 @@ export const HUB_META: readonly HubMeta[] = [
     tone: 'text-rose-700 dark:text-rose-300 border-rose-500/30 bg-rose-500/10',
     pages: [
       {
+        path: '/dfir/ioc-triage/hub',
+        tabId: 'ioc-triage-hub',
+        label: 'IOC Triage Hub',
+        desc: 'Indicator triage tools index.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
+      {
         path: '/dfir/ioc-investigate',
         tabId: 'ioc-investigate',
         label: 'IOC Investigator',
@@ -153,6 +161,14 @@ export const HUB_META: readonly HubMeta[] = [
     tone: 'text-orange-700 dark:text-orange-300 border-orange-500/30 bg-orange-500/10',
     pages: [
       {
+        path: '/dfir/malware/hub',
+        tabId: 'malware-hub',
+        label: 'Malware Hub',
+        desc: 'Malware analysis and stealer tools.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
+      {
         path: '/dfir/malware-analyzer',
         tabId: 'malware-analyzer',
         label: 'Malware Analyzer',
@@ -191,6 +207,14 @@ export const HUB_META: readonly HubMeta[] = [
     icon: FileText,
     tone: 'text-amber-700 dark:text-amber-300 border-amber-500/30 bg-amber-500/10',
     pages: [
+      {
+        path: '/dfir/file-analysis/hub',
+        tabId: 'file-analysis-hub',
+        label: 'File Analysis Hub',
+        desc: 'File and binary analysis tools.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
       {
         path: '/dfir/codec',
         tabId: 'codec',
@@ -276,6 +300,14 @@ export const HUB_META: readonly HubMeta[] = [
     icon: FolderTree,
     tone: 'text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/10',
     pages: [
+      {
+        path: '/dfir/artifacts/hub',
+        tabId: 'artifacts-hub',
+        label: 'Artifacts Hub',
+        desc: 'Artifact parsers index.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
       {
         path: '/dfir/pcap-triage',
         tabId: 'pcap-triage',
@@ -394,6 +426,14 @@ export const HUB_META: readonly HubMeta[] = [
     tone: 'text-sky-700 dark:text-sky-300 border-sky-500/30 bg-sky-500/10',
     pages: [
       {
+        path: '/dfir/asset-attack/hub',
+        tabId: 'asset-attack-hub',
+        label: 'Attack Surface Hub',
+        desc: 'Asset and attack-surface tools.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
+      {
         path: '/dfir/estate',
         tabId: 'estate',
         label: 'External Estate',
@@ -454,6 +494,14 @@ export const HUB_META: readonly HubMeta[] = [
     icon: Mail,
     tone: 'text-indigo-700 dark:text-indigo-300 border-indigo-500/30 bg-indigo-500/10',
     pages: [
+      {
+        path: '/dfir/email/hub',
+        tabId: 'email-hub',
+        label: 'Email Security Hub',
+        desc: 'Email security tools index.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
       {
         path: '/dfir/email-defense',
         tabId: 'email-defense',
@@ -521,6 +569,14 @@ export const HUB_META: readonly HubMeta[] = [
     icon: AtSign,
     tone: 'text-violet-700 dark:text-violet-300 border-violet-500/30 bg-violet-500/10',
     pages: [
+      {
+        path: '/dfir/identity-osint/hub',
+        tabId: 'identity-osint-hub',
+        label: 'Identity & OSINT Hub',
+        desc: 'Identity and OSINT tools.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
       {
         path: '/dfir/username-investigator',
         tabId: 'username-investigator',
@@ -636,6 +692,14 @@ export const HUB_META: readonly HubMeta[] = [
     tone: 'text-amber-700 dark:text-amber-300 border-amber-500/30 bg-amber-500/10',
     pages: [
       {
+        path: '/dfir/vuln/hub',
+        tabId: 'vuln-hub',
+        label: 'Vulnerability Hub',
+        desc: 'Vulnerability tools index.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
+      {
         path: '/dfir/cve',
         tabId: 'cve',
         label: 'CVE Lookup',
@@ -681,6 +745,14 @@ export const HUB_META: readonly HubMeta[] = [
     icon: Shield,
     tone: 'text-brand-700 dark:text-brand-300 border-brand-500/30 bg-brand-500/10',
     pages: [
+      {
+        path: '/dfir/detection/hub',
+        tabId: 'detection-hub',
+        label: 'Detection Hub',
+        desc: 'Detection engineering tools.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
       {
         path: '/dfir/rule-converter',
         tabId: 'rule-converter',
@@ -797,6 +869,14 @@ export const HUB_META: readonly HubMeta[] = [
     tone: 'text-brand-700 dark:text-brand-300 border-brand-500/30 bg-brand-500/10',
     pages: [
       {
+        path: '/dfir/cloud/hub',
+        tabId: 'cloud-hub',
+        label: 'Cloud Security Hub',
+        desc: 'Cloud security tools index.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
+      {
         path: '/dfir/iam-hub',
         tabId: 'iam-hub',
         label: 'IAM & RBAC Hub',
@@ -851,6 +931,14 @@ export const HUB_META: readonly HubMeta[] = [
     icon: Sparkles,
     tone: 'text-fuchsia-700 dark:text-fuchsia-300 border-fuchsia-500/30 bg-fuchsia-500/10',
     pages: [
+      {
+        path: '/dfir/ai-security/hub',
+        tabId: 'ai-security-hub',
+        label: 'AI Security Hub',
+        desc: 'AI security tools index.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
       {
         path: '/dfir/prompt-injection',
         tabId: 'prompt-injection',
@@ -944,6 +1032,14 @@ export const HUB_META: readonly HubMeta[] = [
     tone: 'text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/10',
     pages: [
       {
+        path: '/dfir/api/hub',
+        tabId: 'api-hub',
+        label: 'API Security Hub',
+        desc: 'API and app security tools.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
+      {
         path: '/dfir/openapi-audit',
         tabId: 'openapi-audit',
         label: 'OpenAPI Auditor',
@@ -1029,6 +1125,14 @@ export const HUB_META: readonly HubMeta[] = [
     tone: 'text-pink-700 dark:text-pink-300 border-pink-500/30 bg-pink-500/10',
     pages: [
       {
+        path: '/dfir/reports/hub',
+        tabId: 'reports-hub',
+        label: 'Reports Hub',
+        desc: 'Report and export tools.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
+      {
         path: '/dfir/report-hub',
         tabId: 'report-hub',
         label: 'Report Hub',
@@ -1053,6 +1157,14 @@ export const HUB_META: readonly HubMeta[] = [
     icon: Scale,
     tone: 'text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/10',
     pages: [
+      {
+        path: '/dfir/grc/hub',
+        tabId: 'grc-hub',
+        label: 'GRC Hub',
+        desc: 'GRC and posture tools.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
       {
         path: '/dfir/grc',
         tabId: 'grc',
@@ -1147,6 +1259,14 @@ export const HUB_META: readonly HubMeta[] = [
     icon: Workflow,
     tone: 'text-indigo-700 dark:text-indigo-300 border-indigo-500/30 bg-indigo-500/10',
     pages: [
+      {
+        path: '/dfir/frameworks/hub',
+        tabId: 'frameworks-hub',
+        label: 'Frameworks Hub',
+        desc: 'Framework models index.',
+        compVar: 'DfirCategoryHub',
+        badge: 'new',
+      },
       {
         path: '/dfir/attack-navigator',
         tabId: 'attack-navigator',

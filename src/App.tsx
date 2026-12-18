@@ -379,6 +379,7 @@ const InfostealerIntel = lazy(() => import('./pages/dfir/InfostealerIntel'));
 const DmarcAnalyzer = lazy(() => import('./pages/dfir/DmarcAnalyzer'));
 const AssessmentDetail = lazy(() => import('./pages/threatintel/AssessmentDetail'));
 const DfirCatalog = lazy(() => import('./pages/dfir/Catalog'));
+const DfirCategoryHub = lazy(() => import('./pages/dfir/DfirCategoryHub'));
 
 const Anarchy = lazy(() => import('./pages/Anarchy'));
 
@@ -589,6 +590,22 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/dfir/ai-suite', Component: AiSuite },
 
   { path: '/dfir/catalog', Component: DfirCatalog },
+  // ── DFIR category hubs (index pages; every tool keeps its direct URL) ──
+  { path: '/dfir/ioc-triage/hub', Component: DfirCategoryHub },
+  { path: '/dfir/malware/hub', Component: DfirCategoryHub },
+  { path: '/dfir/file-analysis/hub', Component: DfirCategoryHub },
+  { path: '/dfir/artifacts/hub', Component: DfirCategoryHub },
+  { path: '/dfir/asset-attack/hub', Component: DfirCategoryHub },
+  { path: '/dfir/email/hub', Component: DfirCategoryHub },
+  { path: '/dfir/identity-osint/hub', Component: DfirCategoryHub },
+  { path: '/dfir/vuln/hub', Component: DfirCategoryHub },
+  { path: '/dfir/detection/hub', Component: DfirCategoryHub },
+  { path: '/dfir/cloud/hub', Component: DfirCategoryHub },
+  { path: '/dfir/ai-security/hub', Component: DfirCategoryHub },
+  { path: '/dfir/api/hub', Component: DfirCategoryHub },
+  { path: '/dfir/reports/hub', Component: DfirCategoryHub },
+  { path: '/dfir/grc/hub', Component: DfirCategoryHub },
+  { path: '/dfir/frameworks/hub', Component: DfirCategoryHub },
   { path: '/dfir/eml', Component: EmlExtractor },
   { path: '/dfir/url-risk', Component: UrlRisk },
   { path: '/dfir/email-rep', Component: EmailReputation },

@@ -1,55 +1,106 @@
 /**
- * Index-only hub landing.
+ * Index-only hub landing shared by the threat-intel and DFIR hubs.
  *
- * Every page in a category already has its own direct, bookmarkable URL in
- * src/data/threatintel-hubs.ts (registry -> App route -> pages-index -> Cmd+K).
- * The landing page used to re-embed those same components as tabs via
- * CategoryHub, so each page existed twice: /<hub>/<page> and /<hub>/hub?view=<page>.
- * This renders the registry as a catalog of links instead — one canonical URL
- * per page, no duplicate lazy imports, no tab arrays to drift.
+ * Every page in a category already has its own direct, bookmarkable URL in a
+ * hub registry (registry -> App route -> pages-index -> Cmd+K). The hub
+ * landing is a catalogue of links — one canonical URL per page, no duplicate
+ * lazy imports, no embedded tab copies. The hub's own landing entry is
+ * excluded from the grid so it never links to itself.
  *
- * Legacy ?view=<tabId> links still work: they redirect to the direct page.
+ * Legacy `?view=<tabId>` (and DFIR `?tab=<id>`) links still land on the real
+ * page: they redirect to its direct URL.
  */
-import { Link, Navigate, useSearchParams } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
+import { ArrowUpRight, type LucideIcon } from 'lucide-react';
 import { DataPageLayout } from '../DataPageLayout';
 import { HUB_META } from '../../data/threatintel-hubs';
 
-export function HubIndex({ hubId }: { hubId: string }): JSX.Element {
+export interface HubIndexPage {
+  path: string;
+  tabId: string;
+  label: string;
+  desc: string;
+  badge?: string;
+  icon?: LucideIcon;
+}
+
+export interface HubIndexHub {
+  id: string;
+  label: string;
+  blurb: string;
+  icon: LucideIcon;
+  pages: readonly HubIndexPage[];
+}
+
+interface HubIndexProps {
+  /** Hub id. Omit to resolve the hub from the current pathname. */
+  hubId?: string;
+  /** Registry to read from. Defaults to the threat-intel registry. */
+  registry?: readonly HubIndexHub[];
+  /** Base path used for the back link. Defaults to /threatintel. */
+  basePath?: string;
+  /** Back-link label. Defaults to "Threat Intel". */
+  backLabel?: string;
+  /** Registry file shown in the footer. */
+  registryFile?: string;
+  /** Optional suffix added to the hub title (e.g. " Hub"). */
+  titleSuffix?: string;
+  /** Optional content rendered above the link grid. */
+  header?: ReactNode;
+}
+
+export function HubIndex({
+  hubId,
+  registry = HUB_META,
+  basePath = '/threatintel',
+  backLabel = 'Threat Intel',
+  registryFile = 'src/data/threatintel-hubs.ts',
+  titleSuffix = '',
+  header,
+}: HubIndexProps): JSX.Element {
+  const { pathname } = useLocation();
   const [params] = useSearchParams();
-  const hub = HUB_META.find((h) => h.id === hubId);
+  const hub = hubId
+    ? registry.find((h) => h.id === hubId)
+    : registry.find((h) => h.pages.some((p) => p.path === pathname));
 
   if (!hub) {
     return (
       <DataPageLayout
-        backTo="/threatintel"
+        backTo={basePath}
+        backLabel={backLabel}
         icon={<ArrowUpRight size={28} />}
         title="Unknown hub"
-        description={`No hub registry entry for "${hubId}".`}
+        description={`No hub registry entry for "${hubId ?? pathname}".`}
       >
-        <p className="text-sm text-muted">Add the hub to src/data/threatintel-hubs.ts first.</p>
+        <p className="text-sm text-muted">Add the hub to {registryFile} first.</p>
       </DataPageLayout>
     );
   }
 
   const Icon = hub.icon;
-  const legacyView = params.get('view');
+  // A hub's landing page is itself registered so direct routing/sidebar work;
+  // never render it as a card inside its own index.
+  const pages = hub.pages.filter((p) => p.path !== pathname);
+  const legacyView = params.get('view') ?? params.get('tab');
   if (legacyView) {
-    const target = hub.pages.find((p) => p.tabId === legacyView || p.path.endsWith(`/${legacyView}`));
+    const target = pages.find((p) => p.tabId === legacyView || p.path.endsWith(`/${legacyView}`));
     if (target) return <Navigate to={target.path} replace />;
   }
 
   return (
     <DataPageLayout
-      backTo="/threatintel"
-      backLabel="Threat Intel"
+      backTo={basePath}
+      backLabel={backLabel}
       icon={<Icon size={28} />}
-      title={hub.label}
+      title={`${hub.label}${titleSuffix}`}
       description={`${hub.blurb} Pick a page below — every page has its own bookmarkable URL.`}
       maxWidthClass="max-w-7xl"
     >
+      {header}
       <nav aria-label={`${hub.label} pages`} className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-        {hub.pages.map((page) => {
+        {pages.map((page) => {
           const PageIcon = page.icon ?? Icon;
           return (
             <Link
@@ -73,8 +124,8 @@ export function HubIndex({ hubId }: { hubId: string }): JSX.Element {
         })}
       </nav>
       <p className="mt-4 text-micro text-muted">
-        {hub.pages.length} pages in this category · registry:{' '}
-        <code className="rounded bg-surface-200 px-1">src/data/threatintel-hubs.ts</code>
+        {pages.length} pages in this category · registry:{' '}
+        <code className="rounded bg-surface-200 px-1">{registryFile}</code>
       </p>
     </DataPageLayout>
   );

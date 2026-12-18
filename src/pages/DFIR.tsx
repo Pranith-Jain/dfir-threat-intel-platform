@@ -65,7 +65,9 @@ interface CategoryCard {
 
 /** Live page counts from the hub registry - never hard-code. */
 function hubPageCount(hubId: string): number {
-  return CATALOG.find((h) => h.id === hubId)?.pages.length ?? 0;
+  const hub = CATALOG.find((h) => h.id === hubId);
+  // The hub landing page is an index, not a tool — do not count it.
+  return hub ? hub.pages.filter((p) => p.tabId !== `${hubId}-hub`).length : 0;
 }
 
 const CATEGORY_CARDS: CategoryCard[] = [
@@ -74,7 +76,7 @@ const CATEGORY_CARDS: CategoryCard[] = [
     label: 'IOC Triage',
     description: 'Check IPs, domains, URLs, and hashes across 60+ sources. Get consensus verdicts in seconds.',
     icon: Crosshair,
-    href: '/dfir/catalog?cat=ioc-triage',
+    href: '/dfir/ioc-triage/hub',
     tone: 'text-rose-600 dark:text-rose-400 hover:border-rose-500/40',
   },
   {
@@ -82,7 +84,7 @@ const CATEGORY_CARDS: CategoryCard[] = [
     label: 'Malware Analysis',
     description: 'Triage samples, parse stealer logs, extract capabilities, and submit to sandboxes.',
     icon: Bug,
-    href: '/dfir/catalog?cat=malware',
+    href: '/dfir/malware/hub',
     tone: 'text-orange-600 dark:text-orange-400 hover:border-orange-500/40',
   },
   {
@@ -90,7 +92,7 @@ const CATEGORY_CARDS: CategoryCard[] = [
     label: 'Email Security',
     description: 'Analyze phishing, audit SPF/DKIM/DMARC, check BEC risk, and inspect email headers.',
     icon: Mail,
-    href: '/dfir/catalog?cat=email',
+    href: '/dfir/email/hub',
     tone: 'text-violet-600 dark:text-violet-400 hover:border-violet-500/40',
   },
   {
@@ -98,7 +100,7 @@ const CATEGORY_CARDS: CategoryCard[] = [
     label: 'Cloud & IAM',
     description: 'Audit AWS, GCP, Azure IAM policies. Analyze CloudTrail, K8s RBAC, and security groups.',
     icon: Shield,
-    href: '/dfir/catalog?cat=cloud',
+    href: '/dfir/cloud/hub',
     tone: 'text-emerald-600 dark:text-emerald-400 hover:border-emerald-500/40',
   },
   {
@@ -106,7 +108,7 @@ const CATEGORY_CARDS: CategoryCard[] = [
     label: 'Detection & Rules',
     description: 'Author, convert, and test detection rules. Sigma, KQL, YARA, SPL - all in one place.',
     icon: FileSearch,
-    href: '/dfir/catalog?cat=detection',
+    href: '/dfir/detection/hub',
     tone: 'text-amber-600 dark:text-amber-400 hover:border-amber-500/40',
   },
   {
@@ -114,7 +116,7 @@ const CATEGORY_CARDS: CategoryCard[] = [
     label: 'Forensics & Triage',
     description: 'Parse EVTX logs, registry hives, PCAPs, prefetch files, and iOS backups.',
     icon: FileText,
-    href: '/dfir/catalog?cat=artifacts',
+    href: '/dfir/artifacts/hub',
     tone: 'text-sky-600 dark:text-sky-400 hover:border-sky-500/40',
   },
   {
@@ -122,7 +124,7 @@ const CATEGORY_CARDS: CategoryCard[] = [
     label: 'Web & Domain Intel',
     description: 'Check domain reputation, WHOIS, DNS, certificates, URL safety, and open directories.',
     icon: Globe,
-    href: '/dfir/catalog?cat=domain-network',
+    href: '/dfir/domain-investigator',
     tone: 'text-pink-600 dark:text-pink-400 hover:border-pink-500/40',
   },
   {
@@ -130,7 +132,7 @@ const CATEGORY_CARDS: CategoryCard[] = [
     label: 'Frameworks & Models',
     description: 'MITRE ATT&CK, Diamond Model, Kill Chain, OWASP, STIX/TAXII - visual frameworks for analysis.',
     icon: GitBranch,
-    href: '/dfir/catalog?cat=frameworks',
+    href: '/dfir/frameworks/hub',
     tone: 'text-indigo-600 dark:text-indigo-400 hover:border-indigo-500/40',
   },
 ];
