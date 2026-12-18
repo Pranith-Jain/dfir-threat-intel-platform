@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { findNavDrift } from './check-nav-drift.mjs';
+import { findNavDrift, findHubPrerenderDrift } from './check-nav-drift.mjs';
 
 const APP = `const ROUTES = [
   { path: '/threatintel/cves/cves', Component: CveIntel },
@@ -40,4 +40,33 @@ test('findNavDrift ignores non-hub paths and query suffixes', () => {
   const d = findNavDrift(APP, PAGES, HUBS);
   assert.ok(!d.missingApp.some((p) => p.startsWith('/dfir/')));
   assert.ok(!d.missingApp.some((p) => p.includes('?')));
+});
+
+test('findHubPrerenderDrift flags hub routes missing from prerender and the Worker map', () => {
+  const app = `${APP}
+  { path: '/dfir/ioc-triage/hub', Component: DfirCategoryHub },
+  { path: '/threatintel/feeds/hub', Component: FeedHub },
+  { path: '/threatintel/feeds/catalog', Component: Catalog },`;
+  const prerender = `const ROUTES = [\n  '/threatintel/feeds/hub',\n];`;
+  const map = `export const ROUTES = new Map([\n  ['/threatintel/feeds/hub', '/__prerendered/threatintel__feeds__hub'],\n]);`;
+  assert.deepEqual(findHubPrerenderDrift(app, prerender, map), {
+    missingPrerender: ['/dfir/ioc-triage/hub'],
+    missingWorkerMap: ['/dfir/ioc-triage/hub'],
+  });
+});
+
+test('findHubPrerenderDrift passes when every hub landing is prerendered and mapped', () => {
+  const app = `const ROUTES = [
+  { path: '/dfir/ioc-triage/hub', Component: DfirCategoryHub },
+  { path: '/threatintel/feeds/hub', Component: FeedHub },
+];`;
+  const prerender = `const ROUTES = [\n  '/dfir/ioc-triage/hub',\n  '/threatintel/feeds/hub',\n];`;
+  const map = `export const ROUTES = new Map([
+  ['/dfir/ioc-triage/hub', '/__prerendered/dfir__ioc-triage__hub'],
+  ['/threatintel/feeds/hub', '/__prerendered/threatintel__feeds__hub'],
+]);`;
+  assert.deepEqual(findHubPrerenderDrift(app, prerender, map), {
+    missingPrerender: [],
+    missingWorkerMap: [],
+  });
 });

@@ -354,6 +354,38 @@ const ROUTES = [
   '/threatintel/alerts',
   '/threatintel/infra/ai-honeypot',
   '/threatintel/infra/ai-llm-intel',
+  // ── Index-only category hub landings (static link grids) ─────
+  '/dfir/ioc-triage/hub',
+  '/dfir/malware/hub',
+  '/dfir/file-analysis/hub',
+  '/dfir/artifacts/hub',
+  '/dfir/asset-attack/hub',
+  '/dfir/email/hub',
+  '/dfir/identity-osint/hub',
+  '/dfir/vuln/hub',
+  '/dfir/detection/hub',
+  '/dfir/cloud/hub',
+  '/dfir/ai-security/hub',
+  '/dfir/api/hub',
+  '/dfir/reports/hub',
+  '/dfir/grc/hub',
+  '/dfir/frameworks/hub',
+  '/threatintel/digital-selection',
+  '/threatintel/ai-security',
+  '/threatintel/feeds/hub',
+  '/threatintel/malware/hub',
+  '/threatintel/detections/hub',
+  '/threatintel/research-hub/hub',
+  '/threatintel/wiki/hub',
+  '/threatintel/osint/hub',
+  '/threatintel/tools/hub',
+  '/threatintel/social/hub',
+  '/threatintel/phishing/hub',
+  '/threatintel/infra/hub',
+  '/threatintel/predictive/hub',
+  '/threatintel/external/hub',
+  '/threatintel/monitoring/hub',
+  '/threatintel/darkweb/hub',
 ];
 
 // Mirrors `appMode` in src/App.tsx: routes under these prefixes render the
@@ -637,15 +669,16 @@ async function main() {
   if (okCount === 0) process.exit(1);
 
   // ── Drift guard ─────────────────────────────────────────────────────────
-  // worker/router.ts (PRERENDERED_ROUTES) maps each route to /__prerendered/
-  // <slug>. With not_found_handling:"single-page-application", a MISSING
-  // prerendered asset is served as the SPA shell at status 200 — so a route
-  // listed there without a generated file is silently served (and cached 24h)
-  // as the bare shell labelled "prerendered". Fail the build on that drift,
-  // including a route here that failed to render (absent from the manifest).
+  // worker/prerender-routes.ts (PRERENDERED_ROUTES) maps each route to
+  // /__prerendered/<slug>. With not_found_handling:"single-page-application",
+  // a MISSING prerendered asset is served as the SPA shell at status 200 — so
+  // a route listed there without a generated file is silently served (and
+  // cached 24h) as the bare shell labelled "prerendered". Fail the build on
+  // that drift, including a route here that failed to render (absent from the
+  // manifest).
   const generated = new Set(manifest.map((m) => m.file.replace(/^__prerendered\//, '').replace(/\.html$/, '')));
-  const routerSrc = await readFile(resolve(ROOT, 'worker/router.ts'), 'utf8');
-  const expected = [...new Set([...routerSrc.matchAll(/\/__prerendered\/([a-zA-Z0-9_-]+)/g)].map((m) => m[1]))];
+  const routesMapSrc = await readFile(resolve(ROOT, 'worker/prerender-routes.ts'), 'utf8');
+  const expected = [...new Set([...routesMapSrc.matchAll(/\/__prerendered\/([a-zA-Z0-9_-]+)/g)].map((m) => m[1]))];
   const missing = expected.filter((slug) => !generated.has(slug));
   if (missing.length > 0) {
     console.error(
@@ -653,7 +686,9 @@ async function main() {
     );
     console.error('  (each is served as the bare SPA shell, cached 24h as "prerendered"):');
     for (const slug of missing) console.error(`    /__prerendered/${slug}`);
-    console.error('\n  Fix: add the route to ROUTES above, or remove it from worker/router.ts PRERENDERED_ROUTES.\n');
+    console.error(
+      '\n  Fix: add the route to ROUTES above, or remove it from worker/prerender-routes.ts PRERENDERED_ROUTES.\n'
+    );
     process.exit(1);
   }
   console.log(`prerender: ✓ all ${expected.length} PRERENDERED_ROUTES entries have generated HTML.`);

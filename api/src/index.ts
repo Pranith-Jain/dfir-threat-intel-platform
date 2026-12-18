@@ -1190,6 +1190,7 @@ import { aiCtiRouter } from './routes/ai-cti-feed-edge-tools';
 import { threatFeedRouter } from './routes/threatfeed-edge-tools';
 import { reconSourcesRouter } from './routes/recon-sources-edge-tools';
 import { vulnologyRouter } from './routes/vulnology-edge-tools';
+import { digitalSelectionRouter } from './routes/digital-selection-edge-tools';
 import { darkusRouter } from './routes/darkus';
 import { aadRouter } from './routes/aad-edge-tools';
 import { artRouter } from './routes/art-edge-tools';
@@ -2414,6 +2415,11 @@ app.route('/api/v1', reconSourcesRouter);
 // formalisation) + the login-gated ChainReactors Cyber platform. Built by
 // scripts/build-vulnology-manifest.mjs; no Lean source or upstream prose ships.
 app.route('/api/v1', vulnologyRouter);
+
+// Digital Selection — CC BY 4.0 catalog mirror from digitalselection.io. Data
+// ships in public/data/digital-selection/; all routes are read-only and
+// key-gated like every other /api/v1/* route.
+app.route('/api/v1', digitalSelectionRouter);
 
 // Darkus — in-site reimplementation of the Darkus onion searcher. Only the
 // Ahmia clear-web search and banned list are proxied; onion engines deep-link.

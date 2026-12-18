@@ -1312,6 +1312,14 @@ export const HUB_META: readonly HubMeta[] = [
         compVar: 'CtiBookmarks',
         badge: 'new',
       },
+      {
+        path: '/threatintel/digital-selection',
+        tabId: 'digital-selection',
+        label: 'Digital Selection',
+        desc: 'CC BY 4.0 catalog of 3,672 OSINT tools, frameworks, records and 17 investigation workflows, sorted by what you need to find.',
+        compVar: 'DigitalSelection',
+        badge: 'new',
+      },
     ],
   },
   {

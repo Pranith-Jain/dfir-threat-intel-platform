@@ -4667,6 +4667,15 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
     keywords: ['vulnology', 'lean 4', 'cwe', 'formal verification', 'chainreactors', 'proof'],
   },
   {
+    path: '/threatintel/digital-selection',
+    label: 'Digital Selection',
+    description:
+      'CC BY 4.0 OSINT and threat-intelligence catalog: 3,672 tools, GitHub repositories, frameworks, public records and 17 investigation workflows.',
+    sectionLabel: 'Threat Intel · OSINT',
+    group: 'threatintel',
+    keywords: ['digital selection', 'osint', 'catalog', 'tools', 'workflows', 'frameworks', 'records'],
+  },
+  {
     path: '/dfir/darkus',
     label: 'Darkus',
     description:
