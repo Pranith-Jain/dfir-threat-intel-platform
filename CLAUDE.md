@@ -1348,6 +1348,34 @@ Tests: `scripts/sync-cve-intel.test.mjs` (feed/verdict parsers) and
 `api/test/lib/cve-verdict.test.ts` (composer, including a regression test for
 CVE-2026-133469's generic-advice bug).
 
+## Cantina Intel — maintainer-published advisory mirror
+
+`src/pages/threatintel/Cantina.tsx` is the "Cantina Intel" tab on
+`/threatintel/cves/cves` (`?tab=cantina`). It reads
+`public/data/cantina/index.json`, built by `scripts/sync-cantina.mjs` from the
+seven public Atom feeds documented in `https://intel.cantina.security/agents.md`
+(`all`, `early`, `npm`, `pypi`, `maven`, `exploited`, `malware` — 50 newest
+changes each, no key). The parser keeps only feed metadata (GHSA/CVE id,
+repository, severity, upstream status, timestamp, advisory deep link), dedupes
+the overlapping feeds by advisory id and merges their feed/ecosystem membership;
+no advisory prose is vendored. `maintainer-published` is deliberately labelled as
+_not_ GitHub-reviewed. Parser tests: `npm run test:cantina`. The sync rides the
+existing 30-minute `.github/workflows/cve-intel-sync.yml` (isolated
+`continue-on-error` step, straight commit to main, `public/data/cantina/` staged
+in both path lists and the push-race re-sync block).
+
+`src/pages/threatintel/Ticsg.tsx` (`?tab=ticsg`) and
+`src/pages/threatintel/SecureFlow.tsx` (`?tab=secureflow`) follow the same
+pattern. tic.sg mirrors `https://tic.sg/api/v1/catalog.json` + `/rss.xml` via
+`scripts/sync-ticsg.mjs` — TLP:CLEAR advisory metadata only; the IOC CSV,
+detection packs and rule bodies are deliberately not vendored, so live IOC
+verdicts are unchanged. SecureFlow is a JS-only SPA whose real public surface
+is `https://secureflow.scope-sentry.top/api/rss/all/articles?search=&page=&pageSize=`;
+`scripts/sync-secureflow.mjs` keeps only the top 300 titles/sources/categories/
+links and CVE ids found in titles (mentions, not verified advisories). Its
+`manage/*` endpoints are never called. Both ride the 30-minute unified sync;
+parser tests: `npm run test:ticsg` and `npm run test:secureflow`.
+
 ## Global Pulse — external cache/warm (Upstash)
 
 Global Pulse cache/warm state no longer has to live in Cloudflare KV. With
