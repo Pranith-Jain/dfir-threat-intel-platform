@@ -1,7 +1,17 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+/**
+ * AI Security Hub — one tabbed surface over the platform's AI-risk pages.
+ *
+ * The Overview tab keeps the original card landing (live counts from
+ * /api/v1/ai-security/). Every other tab lazy-embeds the page that also
+ * lives at its own URL, so nothing is removed: the hub just gives one
+ * place to move between incidents, rogue agents, offensive tooling,
+ * prompt hunting, live vulns and frameworks.
+ */
+import { Suspense, lazy, useEffect, useState, type ComponentType, type JSX } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Shield, Bot, Newspaper, Wrench, ScanLine, Bug, AlertTriangle, Rss } from 'lucide-react';
 import { DataPageLayout } from '../../components/DataPageLayout';
+import { TabLoader } from '../../components/ui/TabLoader';
 import { errMessage } from '../../lib/log';
 import { AiSummaryCard } from '../../components/intel/AiSummaryCard';
 import { PostAnalysisButton } from '../../components/threatintel/PostAnalysisButton';
@@ -93,13 +103,191 @@ const CARDS = [
   },
 ];
 
-export default function AiSecurityHub(): JSX.Element {
+const TAB_IDS = [
+  'overview',
+  'ai-incidents',
+  'ai-escape',
+  'ai-matrix',
+  'ai-vulns',
+  'ai-advisories',
+  'artex',
+  'ai-cti-feed',
+  'ai-llm-intel',
+  'ai-honeypot',
+  'llm-atlas',
+  'owasp',
+  'glasswing',
+  'cairn',
+  'orca',
+  'agentic-attacks',
+  'promptintel',
+  'nova',
+  'hacking-incidents',
+  'offsec-harnesses',
+  'ai-playbook',
+  'denali',
+  'vulnology',
+  'research-projects',
+] as const;
+
+type TabId = (typeof TAB_IDS)[number];
+
+interface AiTab {
+  id: TabId;
+  label: string;
+  desc: string;
+  Component?: ComponentType;
+}
+
+const TABS: AiTab[] = [
+  { id: 'overview', label: 'OVERVIEW', desc: 'Live counts and entry points into every AI security surface' },
+  {
+    id: 'ai-incidents',
+    label: 'AI INCIDENTS',
+    desc: 'Daily mirror of incidentdatabase.ai reports — AI harms in the wild',
+    Component: lazy(() => import('./AiIncidents')),
+  },
+  {
+    id: 'ai-escape',
+    label: 'ESCAPE',
+    desc: 'AI agent containment failures indexed by the failed control',
+    Component: lazy(() => import('./AiEscape')),
+  },
+  {
+    id: 'ai-matrix',
+    label: 'MATRIX',
+    desc: 'AI-enabled pentest, scanner, MCP and skill tooling from aisecuritymatrix.com',
+    Component: lazy(() => import('./AiSecurityMatrix')),
+  },
+  {
+    id: 'ai-vulns',
+    label: 'AI VULNS',
+    desc: 'EUVD + NVD + OSV watchlist with KEV overlap and EPSS scoring',
+    Component: lazy(() => import('./AiVulns')),
+  },
+  {
+    id: 'ai-advisories',
+    label: 'ADVISORIES',
+    desc: 'CVE firehose, tool releases, ExploitDB PoCs and AI security research',
+    Component: lazy(() => import('./AiAdvisories')),
+  },
+  {
+    id: 'artex',
+    label: 'ARTEX',
+    desc: 'AI-nexus attack and tool events with defanged IoCs and exposure hits',
+    Component: lazy(() => import('./ArtexTracker')),
+  },
+  {
+    id: 'ai-cti-feed',
+    label: 'GENAI CTI',
+    desc: 'OWASP GenAI Threat Intelligence Initiative — AI threat actors and techniques from STIX 2.1',
+    Component: lazy(() => import('./AiCtiFeed')),
+  },
+  {
+    id: 'ai-llm-intel',
+    label: 'LLM INTEL',
+    desc: 'Campaigns, ATT&CK techniques, trends and write-ups on LLM-specific abuse',
+    Component: lazy(() => import('./AiLlmIntel')),
+  },
+  {
+    id: 'ai-honeypot',
+    label: 'HONEYPOT',
+    desc: 'LLM/AI endpoint honeypot telemetry — attacker categories, top IPs, attack volume',
+    Component: lazy(() => import('./AiHoneypotObservatory')),
+  },
+  {
+    id: 'llm-atlas',
+    label: 'LLM ATLAS',
+    desc: 'MITRE ATLAS — curated LLM and agentic attack vectors with framework crosswalk',
+    Component: lazy(() => import('./LlmThreatAtlas')),
+  },
+  {
+    id: 'owasp',
+    label: 'OWASP AI',
+    desc: 'OWASP AI security landscape and LLM top-10',
+    Component: lazy(() => import('./OwaspAiLandscape')),
+  },
+  {
+    id: 'glasswing',
+    label: 'GLASSWING',
+    desc: 'CVEs disclosed through Anthropic AI vulnerability-discovery programme',
+    Component: lazy(() => import('./Glasswing')),
+  },
+  {
+    id: 'cairn',
+    label: 'CAIRN',
+    desc: 'Cisco-Talos cognitive artifact intel — tiered YARA rules and families, with an edge scanner',
+    Component: lazy(() => import('./Cairn')),
+  },
+  {
+    id: 'orca',
+    label: 'ORCA',
+    desc: 'AI agent security incident archive — 417 records with real-harm and involvement triage',
+    Component: lazy(() => import('./OrcaIncidents')),
+  },
+  {
+    id: 'agentic-attacks',
+    label: 'AGENTIC ATTACKS',
+    desc: 'AI-agent attack frameworks, sourced indicators and a scored ATT&CK layer',
+    Component: lazy(() => import('./AgenticAttacks')),
+  },
+  {
+    id: 'promptintel',
+    label: 'PROMPTINTEL',
+    desc: 'IoPC taxonomy — prompt/agent attack techniques mapped to OWASP, ATLAS, SAIF, AARM and NIST',
+    Component: lazy(() => import('./PromptIntel').then((m) => ({ default: m.PromptIntel }))),
+  },
+  {
+    id: 'nova',
+    label: 'NOVA',
+    desc: 'Prompt pattern matching — jailbreak, injection and exfiltration rules with an edge scanner',
+    Component: lazy(() => import('./Nova')),
+  },
+  {
+    id: 'hacking-incidents',
+    label: 'AI HACKING',
+    desc: 'hackingincidents.ai — cyberattacks where AI use is stated or suspected',
+    Component: lazy(() => import('./HackingIncidents')),
+  },
+  {
+    id: 'offsec-harnesses',
+    label: 'OFFSEC HARNESSES',
+    desc: 'offsecharnesses.ai — offensive-AI harnesses, tiers, actors and sources',
+    Component: lazy(() => import('./OffsecHarnesses')),
+  },
+  {
+    id: 'ai-playbook',
+    label: 'PLAYBOOK',
+    desc: 'AI security taxonomy — system divisions, risk identifiers and cited CVEs joined to KEV',
+    Component: lazy(() => import('./AiSecurityPlaybook')),
+  },
+  {
+    id: 'denali',
+    label: 'DENALI',
+    desc: 'Deterministic AI security rules, asset taxonomy, ADRs and runtime checks',
+    Component: lazy(() => import('./Denali')),
+  },
+  {
+    id: 'vulnology',
+    label: 'VULNOLOGY',
+    desc: 'Lean 4 machine-checked CWE formalisation, proofs and counterexample boundaries',
+    Component: lazy(() => import('./Vulnology')),
+  },
+  {
+    id: 'research-projects',
+    label: 'RESEARCH',
+    desc: 'Grid-STIX and ARTEX-CC research projects — metadata and upstream links',
+    Component: lazy(() => import('./ResearchProjects')),
+  },
+];
+
+function OverviewTab(): JSX.Element {
   const [hub, setHub] = useState<HubIndex | null>(null);
   const [parity, setParity] = useState<Parity | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const load = async () => {
+  const load = async (): Promise<void> => {
     setLoading(true);
     setError(null);
     try {
@@ -118,7 +306,7 @@ export default function AiSecurityHub(): JSX.Element {
   };
 
   useEffect(() => {
-    load();
+    void load();
   }, []);
 
   const countFor = (key: string): string => {
@@ -132,16 +320,16 @@ export default function AiSecurityHub(): JSX.Element {
   };
 
   return (
-    <DataPageLayout
-      backTo="/threatintel"
-      backLabel="Threat Intel"
-      icon={<Shield size={28} />}
-      title="AI Security Hub"
-      description="One tracking surface for AI risk: rogue-agent containment failures, real-world AI incidents, offensive tooling, non-human identities, live vuln tracking, and advisories. Matrix + incidents + vulns sync daily; Escape Watch stays curatorial with a two-way parity check against ai-escape.watch."
-      loading={loading && !hub}
-      error={error}
-      onRetry={load}
-    >
+    <>
+      {error && (
+        <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 mb-4 flex items-center justify-between gap-3">
+          <span className="text-xs text-body">{error}</span>
+          <button type="button" onClick={() => void load()} className="text-xs font-mono underline">
+            Retry
+          </button>
+        </div>
+      )}
+      {loading && !hub && <TabLoader />}
       {hub?.counts.escapeDrift && parity && (
         <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 mb-4 flex gap-3">
           <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
@@ -159,7 +347,7 @@ export default function AiSecurityHub(): JSX.Element {
           </div>
         </div>
       )}
-      {(hub || !loading) && (
+      {!error && (hub || !loading) && (
         <>
           <div className="surface-card p-4 mb-4 flex flex-wrap gap-x-8 gap-y-3">
             {[
@@ -227,6 +415,71 @@ export default function AiSecurityHub(): JSX.Element {
           </p>
         </>
       )}
+    </>
+  );
+}
+
+export default function AiSecurityHub(): JSX.Element {
+  const [params, setParams] = useSearchParams();
+  const requested = params.get('view');
+  const active: TabId =
+    requested && (TAB_IDS as readonly string[]).includes(requested) ? (requested as TabId) : 'overview';
+  const current = TABS.find((t) => t.id === active) ?? TABS[0]!;
+
+  const select = (id: TabId): void => {
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete('tab');
+        if (id === 'overview') next.delete('view');
+        else next.set('view', id);
+        return next;
+      },
+      { replace: true }
+    );
+  };
+
+  const Active = current.Component;
+
+  return (
+    <DataPageLayout
+      backTo="/threatintel"
+      backLabel="Threat Intel"
+      icon={<Shield size={28} />}
+      title="AI Security Hub"
+      description="One tracking surface for AI risk: rogue-agent containment failures, real-world AI incidents, offensive tooling, non-human identities, prompt hunting, live vuln tracking, frameworks and advisories."
+    >
+      <div className="mb-4 flex justify-end">
+        <PostAnalysisButton
+          title="AI Security Hub"
+          description="AI risk: rogue agents, incidents, offensive tooling, prompt hunting, live vulns, frameworks and advisories."
+          source="AI Security Hub"
+        />
+      </div>
+      <nav className="flex flex-wrap gap-1 border-b border-line-1 mb-6" aria-label="AI Security Hub" role="tablist">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => select(t.id)}
+            className={`border-b-2 px-3 py-2 font-mono text-sm font-semibold transition-colors ${
+              active === t.id
+                ? 'border-rose-600 text-rose-600 dark:border-rose-400 dark:text-rose-400'
+                : 'border-transparent text-muted hover:text-heading'
+            }`}
+            aria-selected={active === t.id}
+            role="tab"
+          >
+            {t.label}
+          </button>
+        ))}
+      </nav>
+      <p className="text-xs font-mono text-muted mb-4">{current.desc}</p>
+      <div role="tabpanel">
+        <Suspense fallback={<TabLoader />}>
+          {active === 'overview' ? <OverviewTab /> : Active ? <Active /> : null}
+        </Suspense>
+      </div>
     </DataPageLayout>
   );
 }

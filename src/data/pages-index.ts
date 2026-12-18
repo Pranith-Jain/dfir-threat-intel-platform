@@ -3212,10 +3212,135 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
     path: '/threatintel/ai-security',
     label: 'AI Security Hub',
     description:
-      'Tracking hub for rogue agents, AI incidents, security-matrix tools, live vulns, advisories, and NHI scanner.',
+      'Tabbed AI security surface - rogue agents, AI incidents, security-matrix tools, live vulns, advisories, prompt hunting, frameworks, and NHI scanner.',
     sectionLabel: 'Threat Intel · AI Security',
     group: 'threatintel',
     keywords: ['ai', 'security', 'hub', 'incidents', 'rogue', 'nhi', 'matrix', 'vuln'],
+  },
+  {
+    path: '/threatintel/feeds/hub',
+    label: 'Intel Feeds Hub',
+    description:
+      'Tabbed hub over the intel feeds - threat feeds, source reliability, ThreatCluster, Threaticon, OffSeq, CTIWatch, phishing blacklists, incident briefings and the feed reader.',
+    sectionLabel: 'Threat Intel · Feeds',
+    group: 'threatintel',
+    keywords: ['feeds', 'hub', 'intel feeds', 'offseq', 'ctiwatch', 'threatcluster', 'threaticon'],
+  },
+  {
+    path: '/threatintel/malware/hub',
+    label: 'Malware Hub',
+    description:
+      'Tabbed hub over malware intelligence - IOC feeds, sandbox, supply chain, Malpedia, Maltrail, MMD toolkit and Kitploit.',
+    sectionLabel: 'Threat Intel · Malware',
+    group: 'threatintel',
+    keywords: ['malware', 'hub', 'iocs', 'sandbox', 'malpedia', 'maltrail'],
+  },
+  {
+    path: '/threatintel/detections/hub',
+    label: 'Detection Hub',
+    description:
+      'Tabbed hub over detection engineering - rule catalogs, ATT&CK mappings, YARA, DISARM, coverage gaps and emulation tests.',
+    sectionLabel: 'Threat Intel · Detection',
+    group: 'threatintel',
+    keywords: ['detections', 'hub', 'sigma', 'yara', 'rulehound', 'atomic red team', 'coverage'],
+  },
+  {
+    path: '/threatintel/research-hub/hub',
+    label: 'Research Hub',
+    description:
+      'Tabbed hub over research - reports, write-ups, vendor research, attack-flow tooling, knowledge graph and ACH.',
+    sectionLabel: 'Threat Intel · Research',
+    group: 'threatintel',
+    keywords: ['research', 'hub', 'reports', 'writeups', 'flowviz', 'mindmap'],
+  },
+  {
+    path: '/threatintel/wiki/hub',
+    label: 'Knowledge Hub',
+    description:
+      'Tabbed hub over knowledge and frameworks - intel wiki, MITRE ATT&CK, F3EAD, F2T2EA, OODA, kill chains and AI frameworks.',
+    sectionLabel: 'Threat Intel · Wiki',
+    group: 'threatintel',
+    keywords: ['wiki', 'hub', 'frameworks', 'mitre', 'attack', 'kill chain'],
+  },
+  {
+    path: '/threatintel/osint/hub',
+    label: 'OSINT Hub',
+    description:
+      'Tabbed hub over OSINT - frameworks, CLI tools, country maps, curated toolboxes, directories, satellite tracking and CTI bookmarks.',
+    sectionLabel: 'Threat Intel · OSINT',
+    group: 'threatintel',
+    keywords: ['osint', 'hub', 'framework', 'toolbox', 'directory', 'cheyenne'],
+  },
+  {
+    path: '/threatintel/tools/hub',
+    label: 'Tools Hub',
+    description:
+      'Tabbed hub over analyst tools - copilots, entity graph, MCP search, STIX hub, Telegram search and unified search.',
+    sectionLabel: 'Threat Intel · Tools',
+    group: 'threatintel',
+    keywords: ['tools', 'hub', 'copilot', 'vera', 'entity graph', 'mcp', 'stix'],
+  },
+  {
+    path: '/threatintel/social/hub',
+    label: 'Social Hub',
+    description:
+      'Tabbed hub over live social feeds - firehose, tech and AI news, crypto-scam feed and Telegram intelligence.',
+    sectionLabel: 'Threat Intel · Social',
+    group: 'threatintel',
+    keywords: ['social', 'hub', 'firehose', 'telegram', 'news', 'crypto scam'],
+  },
+  {
+    path: '/threatintel/phishing/hub',
+    label: 'Phishing Hub',
+    description: 'Tabbed hub over phishing defense - phish feed, hunting wordlists and scam watch.',
+    sectionLabel: 'Threat Intel · Phishing',
+    group: 'threatintel',
+    keywords: ['phishing', 'hub', 'phish', 'wordlists', 'scam'],
+  },
+  {
+    path: '/threatintel/infra/hub',
+    label: 'Infrastructure Hub',
+    description:
+      'Tabbed hub over infrastructure and cloud intelligence - cloud landscape, ASN/IP pivots, web asset monitoring and domain monitoring.',
+    sectionLabel: 'Threat Intel · Infra',
+    group: 'threatintel',
+    keywords: ['infra', 'hub', 'cloud', 'webamon', 'domain', 'honeypot'],
+  },
+  {
+    path: '/threatintel/predictive/hub',
+    label: 'Dashboards & Predictive Hub',
+    description:
+      'Tabbed hub over dashboards and forecasting - program health, SOC panels, unified globe, CyberPulse, metrics and predictions.',
+    sectionLabel: 'Threat Intel · Predictive',
+    group: 'threatintel',
+    keywords: ['predictive', 'dashboard', 'soc', 'globe', 'cyberpulse', 'predictions'],
+  },
+  {
+    path: '/threatintel/external/hub',
+    label: 'External Resources Hub',
+    description:
+      'Tabbed hub over external references - curated directories, awesome lists and third-party exposure lookups.',
+    sectionLabel: 'Threat Intel · External',
+    group: 'threatintel',
+    keywords: ['external', 'hub', 'resources', 'awesome', 'cerast', 'threatmon'],
+  },
+  {
+    path: '/threatintel/monitoring/hub',
+    label: 'Monitoring Hub',
+    description:
+      'Tabbed hub over continuous monitoring - actor activity, prioritised alerts and live ransomware activity.',
+    sectionLabel: 'Threat Intel · Monitoring',
+    group: 'threatintel',
+    keywords: ['monitoring', 'hub', 'alerts', 'actor monitor', 'ransomware live'],
+  },
+  {
+    path: '/threatintel/darkweb/hub',
+    label: 'Dark Web Hub',
+    description:
+      'Tabbed hub over dark-web and cybercrime intelligence - monitoring, markets, onion directories, infostealer logs, leaks and recon tools.',
+    sectionLabel: 'Threat Intel · Dark Web',
+    group: 'threatintel',
+    keywords: ['dark web', 'hub', 'onion', 'markets', 'infostealer', 'leaks'],
   },
   {
     path: '/threatintel/ai-incidents',

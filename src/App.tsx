@@ -321,6 +321,20 @@ const EntityGraphPage = lazy(() => import('./pages/threatintel/EntityGraphPage')
 const TechAiNews = lazy(() => import('./pages/dfir/TechAiNews'));
 
 const ActorHub = lazy(() => import('./pages/threatintel/ActorHub'));
+const FeedHub = lazy(() => import('./pages/threatintel/FeedHub'));
+const MalwareHub = lazy(() => import('./pages/threatintel/MalwareHub'));
+const DetectionHub = lazy(() => import('./pages/threatintel/DetectionHub'));
+const ResearchHub = lazy(() => import('./pages/threatintel/ResearchHub'));
+const WikiHub = lazy(() => import('./pages/threatintel/WikiHub'));
+const OsintHub = lazy(() => import('./pages/threatintel/OsintHub'));
+const ToolsHub = lazy(() => import('./pages/threatintel/ToolsHub'));
+const SocialHub = lazy(() => import('./pages/threatintel/SocialHub'));
+const PhishingHub = lazy(() => import('./pages/threatintel/PhishingHub'));
+const InfraHub = lazy(() => import('./pages/threatintel/InfraHub'));
+const PredictiveHub = lazy(() => import('./pages/threatintel/PredictiveHub'));
+const ExternalHub = lazy(() => import('./pages/threatintel/ExternalHub'));
+const MonitoringHub = lazy(() => import('./pages/threatintel/MonitoringHub'));
+const DarkWebHub = lazy(() => import('./pages/threatintel/DarkWebHub'));
 const BreachHub = lazy(() => import('./pages/threatintel/BreachHub'));
 const SupplyChainHub = lazy(() => import('./pages/threatintel/SupplyChainHub'));
 const ThreatFeeds = lazy(() => import('./pages/dfir/ThreatFeeds'));
@@ -591,6 +605,20 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/forum-actors', Component: ForumActors },
   // ── Threat Intel: direct page URLs (auto-added by audit) ──
   { path: '/threatintel/actors/hub', Component: ActorHub },
+  { path: '/threatintel/feeds/hub', Component: FeedHub },
+  { path: '/threatintel/malware/hub', Component: MalwareHub },
+  { path: '/threatintel/detections/hub', Component: DetectionHub },
+  { path: '/threatintel/research-hub/hub', Component: ResearchHub },
+  { path: '/threatintel/wiki/hub', Component: WikiHub },
+  { path: '/threatintel/osint/hub', Component: OsintHub },
+  { path: '/threatintel/tools/hub', Component: ToolsHub },
+  { path: '/threatintel/social/hub', Component: SocialHub },
+  { path: '/threatintel/phishing/hub', Component: PhishingHub },
+  { path: '/threatintel/infra/hub', Component: InfraHub },
+  { path: '/threatintel/predictive/hub', Component: PredictiveHub },
+  { path: '/threatintel/external/hub', Component: ExternalHub },
+  { path: '/threatintel/monitoring/hub', Component: MonitoringHub },
+  { path: '/threatintel/darkweb/hub', Component: DarkWebHub },
   { path: '/threatintel/darkweb/watch', Component: DarkWeb },
   { path: '/threatintel/darkweb/markets', Component: DarknetMarketsTimeline },
   { path: '/threatintel/darkweb/darknetlist', Component: DarknetList },

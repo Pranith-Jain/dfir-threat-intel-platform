@@ -239,6 +239,15 @@ export const HUB_META: readonly HubMeta[] = [
     tone: 'text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/10',
     pages: [
       {
+        path: '/threatintel/malware/hub',
+        tabId: 'malware-hub',
+        label: 'Malware Hub',
+        desc: 'One surface for malware intelligence - IOC feeds, sandbox lookups, supply-chain incidents, Malpedia, Maltrail and malware tooling.',
+        compVar: 'MalwareHub',
+        badge: 'new',
+        keywords: ['malware', 'hub', 'iocs', 'sandbox', 'supply chain', 'malpedia', 'maltrail', 'mmd', 'kitploit'],
+      },
+      {
         path: '/threatintel/malware/iocs',
         tabId: 'iocs',
         label: 'Malware IOCs',
@@ -284,6 +293,25 @@ export const HUB_META: readonly HubMeta[] = [
     icon: Rss,
     tone: 'text-sky-700 dark:text-sky-300 border-sky-500/30 bg-sky-500/10',
     pages: [
+      {
+        path: '/threatintel/feeds/hub',
+        tabId: 'feed-hub',
+        label: 'Intel Feeds Hub',
+        desc: 'One surface for intel feeds - curated threat feeds, source reliability, replicated catalogs (ThreatCluster, Threaticon, OffSeq, CTIWatch), phishing blacklists, incident briefings and the feed reader.',
+        compVar: 'FeedHub',
+        badge: 'new',
+        keywords: [
+          'feeds',
+          'hub',
+          'threat feeds',
+          'intel feeds',
+          'offseq',
+          'ctiwatch',
+          'threatcluster',
+          'threaticon',
+          'reader',
+        ],
+      },
       {
         path: '/threatintel/feeds/threatfeeds',
         tabId: 'threatfeeds',
@@ -412,6 +440,15 @@ export const HUB_META: readonly HubMeta[] = [
     tone: 'text-violet-700 dark:text-violet-300 border-violet-500/30 bg-violet-500/10',
     pages: [
       {
+        path: '/threatintel/social/hub',
+        tabId: 'social-hub',
+        label: 'Social Hub',
+        desc: 'One surface for live social feeds - firehose, tech and AI news, crypto-scam feed and Telegram intelligence.',
+        compVar: 'SocialHub',
+        badge: 'new',
+        keywords: ['social', 'hub', 'firehose', 'telegram', 'news', 'crypto scam'],
+      },
+      {
         path: '/threatintel/social/firehose',
         tabId: 'firehose',
         label: 'Social Firehose',
@@ -451,6 +488,15 @@ export const HUB_META: readonly HubMeta[] = [
     icon: Globe,
     tone: 'text-slate-700 dark:text-slate-300 border-slate-500/30 bg-slate-500/10',
     pages: [
+      {
+        path: '/threatintel/darkweb/hub',
+        tabId: 'darkweb-hub',
+        label: 'Dark Web Hub',
+        desc: 'One surface for dark-web and cybercrime intelligence - monitoring, markets, onion directories, infostealer logs, leaks, recon tools and playbooks.',
+        compVar: 'DarkWebHub',
+        badge: 'new',
+        keywords: ['dark web', 'hub', 'onion', 'markets', 'infostealer', 'leaks', 'darknet', 'recon'],
+      },
       {
         path: '/threatintel/darkweb/watch',
         tabId: 'watch',
@@ -624,6 +670,15 @@ export const HUB_META: readonly HubMeta[] = [
     tone: 'text-rose-700 dark:text-rose-300 border-rose-500/30 bg-rose-500/10',
     pages: [
       {
+        path: '/threatintel/phishing/hub',
+        tabId: 'phishing-hub',
+        label: 'Phishing Hub',
+        desc: 'One surface for phishing defense - phish feed, hunting wordlists and scam watch.',
+        compVar: 'PhishingHub',
+        badge: 'new',
+        keywords: ['phishing', 'hub', 'phish', 'wordlists', 'scam'],
+      },
+      {
         path: '/threatintel/phishing/phish',
         tabId: 'phish',
         label: 'Phish Feed',
@@ -654,6 +709,15 @@ export const HUB_META: readonly HubMeta[] = [
     icon: Cloud,
     tone: 'text-sky-700 dark:text-sky-300 border-cyan-500/30 bg-cyan-500/10',
     pages: [
+      {
+        path: '/threatintel/infra/hub',
+        tabId: 'infra-hub',
+        label: 'Infrastructure Hub',
+        desc: 'One surface for infrastructure and cloud intelligence - cloud landscape, ASN/IP/cert pivots, web asset monitoring, domain monitoring and AI endpoint telemetry.',
+        compVar: 'InfraHub',
+        badge: 'new',
+        keywords: ['infra', 'hub', 'cloud', 'webamon', 'domain', 'asn', 'honeypot', 'llm intel'],
+      },
       {
         path: '/threatintel/infra/cloud',
         tabId: 'cloud',
@@ -723,6 +787,15 @@ export const HUB_META: readonly HubMeta[] = [
     icon: Shield,
     tone: 'text-indigo-700 dark:text-indigo-300 border-indigo-500/30 bg-indigo-500/10',
     pages: [
+      {
+        path: '/threatintel/detections/hub',
+        tabId: 'detection-hub',
+        label: 'Detection Hub',
+        desc: 'One surface for detection engineering - rule catalogs, ATT&CK mappings, YARA, DISARM, threat-signal feeds, coverage gaps and emulation tests.',
+        compVar: 'DetectionHub',
+        badge: 'new',
+        keywords: ['detections', 'hub', 'sigma', 'yara', 'disarm', 'rulehound', 'atomic red team', 'coverage'],
+      },
       {
         path: '/threatintel/detection-wiki',
         tabId: 'detection-wiki',
@@ -974,6 +1047,15 @@ export const HUB_META: readonly HubMeta[] = [
     tone: 'text-amber-700 dark:text-amber-300 border-amber-500/30 bg-amber-500/10',
     pages: [
       {
+        path: '/threatintel/research-hub/hub',
+        tabId: 'research-hub',
+        label: 'Research Hub',
+        desc: 'One surface for research - reports, write-ups, vendor research feeds, attack-flow tooling, knowledge graph, ACH and agentic research.',
+        compVar: 'ResearchHub',
+        badge: 'new',
+        keywords: ['research', 'hub', 'reports', 'writeups', 'flowviz', 'mindmap', 'knowledge graph', 'ach'],
+      },
+      {
         path: '/threatintel/research-hub/reports',
         tabId: 'reports',
         label: 'Threat Intel Reports',
@@ -1082,6 +1164,15 @@ export const HUB_META: readonly HubMeta[] = [
     icon: Brain,
     tone: 'text-rose-700 dark:text-rose-300 border-rose-500/30 bg-rose-500/10',
     pages: [
+      {
+        path: '/threatintel/wiki/hub',
+        tabId: 'wiki-hub',
+        label: 'Knowledge Hub',
+        desc: 'One surface for knowledge and frameworks - intel wiki, MITRE ATT&CK, F3EAD, F2T2EA, OODA, kill chains, insider threat and AI frameworks.',
+        compVar: 'WikiHub',
+        badge: 'new',
+        keywords: ['wiki', 'hub', 'frameworks', 'mitre', 'attack', 'kill chain', 'ooda', 'f3ead'],
+      },
       {
         path: '/threatintel/wiki/wiki',
         tabId: 'wiki',
@@ -1310,6 +1401,15 @@ export const HUB_META: readonly HubMeta[] = [
     tone: 'text-teal-700 dark:text-teal-300 border-teal-500/30 bg-teal-500/10',
     pages: [
       {
+        path: '/threatintel/osint/hub',
+        tabId: 'osint-hub',
+        label: 'OSINT Hub',
+        desc: 'One surface for OSINT - frameworks, CLI tools, country maps, curated toolboxes, directories, satellite tracking and CTI bookmarks.',
+        compVar: 'OsintHub',
+        badge: 'new',
+        keywords: ['osint', 'hub', 'framework', 'cli', 'toolbox', 'directory', 'cheyenne', 'bookmarks'],
+      },
+      {
         path: '/threatintel/osint/framework',
         tabId: 'framework',
         label: 'OSINT Framework',
@@ -1409,6 +1509,15 @@ export const HUB_META: readonly HubMeta[] = [
     icon: Wrench,
     tone: 'text-amber-700 dark:text-amber-300 border-amber-500/30 bg-amber-500/10',
     pages: [
+      {
+        path: '/threatintel/tools/hub',
+        tabId: 'tools-hub',
+        label: 'Tools Hub',
+        desc: 'One surface for analyst tools - copilots, entity graph, MCP search, STIX hub, Telegram search, unified search and tool directories.',
+        compVar: 'ToolsHub',
+        badge: 'new',
+        keywords: ['tools', 'hub', 'copilot', 'vera', 'entity graph', 'mcp', 'stix', 'search'],
+      },
       {
         path: '/threatintel/tools/copilot',
         tabId: 'copilot',
@@ -1510,6 +1619,15 @@ export const HUB_META: readonly HubMeta[] = [
     tone: 'text-stone-700 dark:text-stone-300 border-stone-500/30 bg-stone-500/10',
     pages: [
       {
+        path: '/threatintel/external/hub',
+        tabId: 'external-hub',
+        label: 'External Resources Hub',
+        desc: 'One surface for external references - curated directories, awesome lists and third-party exposure lookups.',
+        compVar: 'ExternalHub',
+        badge: 'new',
+        keywords: ['external', 'hub', 'resources', 'awesome', 'cerast', 'threatmon'],
+      },
+      {
         path: '/threatintel/external/external',
         tabId: 'external',
         label: 'External Resources',
@@ -1547,6 +1665,15 @@ export const HUB_META: readonly HubMeta[] = [
     icon: LineChart,
     tone: 'text-purple-700 dark:text-purple-300 border-purple-500/30 bg-purple-500/10',
     pages: [
+      {
+        path: '/threatintel/predictive/hub',
+        tabId: 'predictive-hub',
+        label: 'Dashboards & Predictive Hub',
+        desc: 'One surface for dashboards and forecasting - program health, SOC panels, unified globe, CyberPulse, metrics, predictions and live OSINT tools.',
+        compVar: 'PredictiveHub',
+        badge: 'new',
+        keywords: ['predictive', 'dashboard', 'soc', 'globe', 'cyberpulse', 'metrics', 'predictions'],
+      },
       {
         path: '/threatintel/predictive/dashboard',
         tabId: 'dashboard',
@@ -1634,6 +1761,15 @@ export const HUB_META: readonly HubMeta[] = [
     icon: Bell,
     tone: 'text-amber-700 dark:text-amber-300 border-amber-500/30 bg-amber-500/10',
     pages: [
+      {
+        path: '/threatintel/monitoring/hub',
+        tabId: 'monitoring-hub',
+        label: 'Monitoring Hub',
+        desc: 'One surface for continuous monitoring - actor activity, prioritised alerts and live ransomware activity.',
+        compVar: 'MonitoringHub',
+        badge: 'new',
+        keywords: ['monitoring', 'hub', 'alerts', 'actor monitor', 'ransomware live'],
+      },
       {
         path: '/threatintel/threat-actor-monitor',
         tabId: 'threat-actor-monitor',
