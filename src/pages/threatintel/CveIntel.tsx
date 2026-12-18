@@ -23,6 +23,9 @@ const CveHealthCheck = lazy(() => import('./CveHealthCheck'));
 const ZeroWire = lazy(() => import('./ZeroWire'));
 const VulnSocial = lazy(() => import('./VulnSocial'));
 const GithubAdvisories = lazy(() => import('./GithubAdvisories'));
+const Cantina = lazy(() => import('./Cantina'));
+const Ticsg = lazy(() => import('./Ticsg'));
+const SecureFlow = lazy(() => import('./SecureFlow'));
 const CveResourcesCatalog = lazy(() => import('../dfir/CveResourcesCatalog'));
 const CveTriage = lazy(() => import('./CveTriage'));
 
@@ -46,6 +49,9 @@ type TabId =
   | 'zero-wire'
   | 'vulnsocial'
   | 'advisories'
+  | 'cantina'
+  | 'ticsg'
+  | 'secureflow'
   | 'resources'
   | 'triage';
 
@@ -121,6 +127,21 @@ const TABS: Array<{ id: TabId; label: string; desc: string }> = [
     desc: 'GitHub security advisories with affected versions and patch references',
   },
   {
+    id: 'cantina',
+    label: 'Cantina Intel',
+    desc: 'Seven public advisory feeds from Cantina Intel — maintainer-published GHSA/CVEs before GitHub review, plus ecosystem, exploited and malicious-package streams',
+  },
+  {
+    id: 'ticsg',
+    label: 'tic.sg',
+    desc: 'tic.sg TLP:CLEAR advisories — upstream tier, CVSS, EPSS and CISA KEV flags with multi-SIEM detection coverage; metadata mirror only',
+  },
+  {
+    id: 'secureflow',
+    label: 'SecureFlow',
+    desc: 'SecureFlow aggregated security stream — Chinese security communities, HackerOne and ZDI articles; CVE ids are title mentions, not verified advisories',
+  },
+  {
     id: 'resources',
     label: 'Resources',
     desc: 'CVE resource catalogs - patch priority, exploit DB and vendor bulletins',
@@ -166,8 +187,8 @@ export default function CveIntel(): JSX.Element {
           Unified CVE intelligence: <strong>plain-English tldrcve verdicts</strong>,{' '}
           <strong>RD Intelligence corpus stats</strong>, <strong>cves.io attention ranking</strong>, NVD + KEV + EPSS
           enrichment, OffSeq threat radar (threats and map), VulnSocial decision data, Cloudflare Radar Zero Wire
-          briefings and CVEs, exploit availability, and Kubernetes advisories. Scores are upstream values, refreshed on
-          their own schedules.
+          briefings and CVEs, Cantina Intel and tic.sg advisories, the SecureFlow article stream, GitHub advisories,
+          exploit availability, and Kubernetes advisories. Scores are upstream values, refreshed on their own schedules.
         </>
       }
     >
@@ -215,6 +236,9 @@ export default function CveIntel(): JSX.Element {
           {activeTab === 'zero-wire' && <ZeroWire bare />}
           {activeTab === 'vulnsocial' && <VulnSocial bare />}
           {activeTab === 'advisories' && <GithubAdvisories />}
+          {activeTab === 'cantina' && <Cantina bare />}
+          {activeTab === 'ticsg' && <Ticsg bare />}
+          {activeTab === 'secureflow' && <SecureFlow bare />}
           {activeTab === 'resources' && <CveResourcesCatalog />}
           {activeTab === 'triage' && <CveTriage />}
         </Suspense>
