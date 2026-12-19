@@ -1,0 +1,100 @@
+{
+  "type": "cyber",
+  "date": "2026-12-18",
+  "threatLevel": "",
+  "executiveSummary": "Verify two exposures first: reachable Siemens S7 controllers and Cisco ASA/FTD gateways that broker operational access. An August joint advisory excerpt reports targeting of exposed S7 controllers but does not establish a confirmed compromise or outage. Security Advisory December reporting attributes observed exploitation of the ASA/FTD VPN flaw to Cisco; no OT incident is documented. Supporting Advisory Check what industrial power and communications devices actually support. The Tycon disclosure describes potential unauthorized relay or port-power changes in equipment used in water, energy and communications. A separate Advantech digest entry describes gateway compromise or loss of industrial communications; model suffixes conflict in the supplied copy. Neither source reports active exploitation. Tycon Advisory · Advantech Bulletin Keep AI claims separate from incident evidence. The S7 excerpt alleges AI-assisted script development without independently verifiable provenance. Separate enterprise reporting attributes AI-assisted intrusion activity to ARTEX-like tooling, but does not establish industrial targeting or compromise. S7 Advisory · Enterprise Report",
+  "keyFindings": [
+    {
+      "title": "Patching and compromise assessment are separate tasks. FortiWeb reporting descri",
+      "summary": "Patching and compromise assessment are separate tasks. FortiWeb reporting describes unauthorized administrator accounts persisting after an update; Barracuda reporting describes persistence and log deletion. Include patched appliances and off-device logs in retrospective review. FortiWeb Report · Barracuda Report"
+    },
+    {
+      "title": "Protect operational data as well as uptime. The Ignition advisory describes unau",
+      "summary": "Protect operational data as well as uptime. The Ignition advisory describes unauthorized database writes by an authenticated Vision user. The 8.1 branch appears in the summary but is not confirmed in the detailed affected-product listing. Security Advisory"
+    },
+    {
+      "title": "Water-sector exercise evidence supports strict jump-host egress controls. In an ",
+      "summary": "Water-sector exercise evidence supports strict jump-host egress controls. In an authorized assessment, the assessors reached an OT DMZ bastion during an assume-breach phase. Egress controls blocked its callback and defenders quarantined the host. No control-system compromise was reported. Exercise Report"
+    },
+    {
+      "title": "Router configuration theft can expose credentials and network paths. A joint adv",
+      "summary": "Router configuration theft can expose credentials and network paths. A joint advisory attributes activity against poorly secured devices to Russia's FSB Center 16; it does not document a control-system intrusion. Joint Advisory"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [],
+    "sectors": []
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "Russia: Joint advisories attribute router compromise to FSB Center 16 and Zimbra espionage to LAUNDRY BEAR. Assess the campaigns separately. Router Advisory · Zimbra Advisory",
+        "Destructive and credential-focused activity: ESET's Rusty Boots reporting assesses possible Iran alignment, not attribution to a known group or confirmation of damage. Proofpoint's TA393 reporting describes suspected hack-for-hire phishing, including Gulf energy targets, without confirmed OT access or an Iran link. Rusty Boots Report · TA393 Report",
+        "Other monitoring: JPCERT/CC reports Kimsuky activity against Japanese organizations; FBI-attributed secondary reporting names TraderTraitor in crypto recruitment lures. Kaspersky assesses Silver Fox attribution with medium confidence. None establishes a water-sector incident. See the corresponding event cards for source context."
+      ]
+    }
+  ],
+  "relevance": "Direct exposure: Siemens controllers, Ignition Gateway, Tycon power-control units, industrial gateways, drives and embedded OPC UA components can affect process control, data integrity, or visibility if deployed and reachable. Indirect exposure: VPN, identity, web, mail, virtualization, and backup systems affect OT when they broker access, share credentials, or host services operators depend on. Affected Vendors and Technologies Industrial and field: Siemens S7 and STEP 7/TIA Portal; Inductive Automation Ignition; Tycon TPDIN-SC48-20 V3; Advantech EKI-1242 and WISE-6610; Lantronix EDS5000; Danfoss iC7; AVEVA Pipeline Integrity Monitor; Eclipse Milo OPC UA and industrial IoT components. Access and communications: Cisco ASA/FTD and network devices; SonicWall SMA 1000; Fortinet FortiWeb, FortiAnalyzer and FortiManager; Palo Alto Networks PAN-OS; F5 BIG-IP APM; Tozed Kangwei ZLT X300/X300A and Tenda HG15. Enterprise dependencies: Microsoft IIS/ASP.NET and Exchange; Broadcom VMware vCenter and virtualization platforms; SAP NetWeaver; Crebri ERP; PingAM; Barracuda ESG; Zimbra; Drupal. Confirm exact versions and local dependencies before acting. Affected Sectors Water and wastewater: Tycon deployment context, S7 exposure concerns, and an authorized boundary assessment-not a confirmed malicious incident. Energy, critical manufacturing and communications: reported product exposure, industrial telemetry or enterprise targeting, depending on the source. Defense and government: reported espionage targeting or destructive activity, with no demonstrated OT impact. Healthcare: connected-device integrity, identity exposure, and ransomware recovery concerns; assessed separately from industrial OT.",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Ignition Gateway: 8.3.0-8.3.10 listed as affected; 8.3.11 listed as fixed. Verify 8.1 applicability and review database-account privileges. Advisory",
+        "Tycon TPDIN-SC48-20 V3: Verify 3.2.0 or later and the 3.2.0T transition image for 3.1.x. The overview and body disagree on the flaw count and list differing ranges for CVE-2026-149937. Advisory",
+        "Advantech EKI-1242: CVE-2026-73172, CVE-2026-73173 and CVE-2026-73175 are cited; V1.06.01 is reported. Confirm exact models and vendor fixes. Bulletin",
+        "Lantronix EDS5000 and Tozed Kangwei ZLT X300/X300A: CVE-2026-147700 is reported fixed in EDS5000 firmware 2.3.0.1R1. CVE-2026-147761 affects Tozed firmware V7.0.0.0 and earlier as reported, with no fix listed. Lantronix Advisory · Tozed Advisory",
+        "Danfoss and Eclipse: Check iC7 drives for CVE-2026-15203 and embedded Eclipse Milo OPC UA versions against the six cited flaws. Confirm fixes with equipment suppliers. Danfoss Bulletin · Milo Bulletin"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [],
+    "mitreIds": []
+  },
+  "outlook72h": "0-24 hours: Assign OT and network owners to verify S7 reachability, Cisco VPN and SonicWall exposure, and Tycon/Advantech deployment. Record verified builds, network paths, asset criticality, and available logs. 24-48 hours: Apply verified fixes or temporary access restrictions under change control. Review historical telemetry for unexpected administrator accounts, configuration exports, controller writes, or changes to logic. Preserve evidence and coordinate with operations before isolating equipment. 48-72 hours: Verify post-change reachability and service health; confirm any required key or credential rotations. Test backup communications and recovery for dependencies that cannot be patched safely in this window. Record residual exposure, owner, and next review time. Escalation trigger: Activate local incident response if credible signs of compromise, unauthorized controller changes, or operational degradation appear. Urgently escalate exposure remediation if a verified exploited vulnerability is present on a reachable critical asset or an OT access path. Do not wait for actor or AI attribution.",
+  "relatedCves": [
+    "CVE-2026-131524",
+    "CVE-2026-152654",
+    "CVE-2026-149937",
+    "CVE-2026-73172",
+    "CVE-2026-73173",
+    "CVE-2026-73175",
+    "CVE-2026-147700",
+    "CVE-2026-147761",
+    "CVE-2026-15203",
+    "CVE-2026-142748",
+    "CVE-2026-105519",
+    "CVE-2026-133146",
+    "CVE-2026-151754",
+    "CVE-2026-154269",
+    "CVE-2026-120017",
+    "CVE-2025-66376",
+    "CVE-2026-142383",
+    "CVE-2026-147577",
+    "CVE-2026-0342",
+    "CVE-2026-145693",
+    "CVE-2026-139934",
+    "CVE-2026-124194",
+    "CVE-2026-134905",
+    "CVE-2026-146410",
+    "CVE-2026-147536",
+    "CVE-2026-140097",
+    "CVE-2026-143945",
+    "CVE-2026-125615",
+    "CVE-2026-145930",
+    "CVE-2026-127507",
+    "CVE-2026-151084",
+    "CVE-2026-71412",
+    "CVE-2026-154243",
+    "CVE-2026-154209",
+    "CVE-2026-151669",
+    "CVE-2026-147450",
+    "CVE-2026-132225",
+    "CVE-2026-127144"
+  ]
+}
