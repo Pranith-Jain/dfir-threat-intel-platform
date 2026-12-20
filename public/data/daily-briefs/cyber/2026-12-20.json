@@ -1,0 +1,101 @@
+{
+  "type": "cyber",
+  "date": "2026-12-20",
+  "threatLevel": "",
+  "executiveSummary": "Verify exposed remote-access infrastructure and controller reachability first. Reporting attributes active exploitation of Cisco ASA/FTD VPN appliances to Cisco. An affected appliance that brokers plant access warrants immediate inventory matching and compromise review. Security Advisory An August advisory reports reconnaissance targeting exposed Siemens S7 controllers, including in sectors relevant to water and wastewater; it does not document a successful controller compromise or water-service outage. Source Reported IIS/ASP.NET exploitation makes pre-patch compromise review important: a software update does not invalidate stolen application keys. Security Advisory Separately, Orlen's reported corporate IT incident disrupted fuel logistics and aviation refueling while the company said refineries and power facilities continued operating. This is evidence of reported operational disruption, not of control-system compromise. Supporting Report Secondary reporting describes possible AI-assisted enterprise intrusions, but the supplied reporting does not establish a successful AI-enabled OT compromise. Supporting Report",
+  "keyFindings": [
+    {
+      "title": "Perimeter management systems merit the same exposure review as VPN gateways. The",
+      "summary": "Perimeter management systems merit the same exposure review as VPN gateways. The supplied CISA notice associates reported exploitation with PAN-OS and Fortinet FortiAnalyzer/FortiManager; verify the exact products and builds locally. Source"
+    },
+    {
+      "title": "Alarm visibility can be at risk without an active campaign. DPS Telecom NetGuard",
+      "summary": "Alarm visibility can be at risk without an active campaign. DPS Telecom NetGuardian832-G5 is reported end-of-life with no planned fix, making isolation and replacement the priorities if deployed. Security Advisory"
+    },
+    {
+      "title": "Voice and backup systems deserve operational priority where plants depend on the",
+      "summary": "Voice and backup systems deserve operational priority where plants depend on them. The December 18 KEV notice reports additions covering Mitel communications and Acronis Backup; it does not identify affected operators. Source"
+    },
+    {
+      "title": "Industrial endpoint detection is not evidence of process disruption. Kaspersky r",
+      "summary": "Industrial endpoint detection is not evidence of process disruption. Kaspersky reports XRed detections in monitored industrial environments, notably electric power and ICS engineering and integration. Its telemetry measures blocks, not successful compromises. Supporting Report"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [
+      "Controllers, SCADA and field telemetry: Siemens SIMATIC S7, TIA Portal and STEP 7; Inductive Automation Ignition Gateway and Vision; DPS Telecom NetGuardian; Lantronix EDS5000; Advantech WISE-6610; AVEVA Pipeline Integrity Monitor. Security and access: Cisco ASA/FTD and, separately, Secure Email Gateway; Palo Alto PAN-OS; Fortinet FortiWeb, FortiAnalyzer and FortiManager; F5 BIG-IP APM; SonicWall SMA 1000; Barracuda ESG; Ping Identity PingAM. Operational support: Microsoft Windows/IIS, .NET Framework, Exchange and Azure API Management; Mitel MiCollab and MiVoice Business Solution Virtual Instance; Acronis Backup plugin for cPanel & WHM; Broadcom VMware/vCenter; SAP NetWeaver; Linux distributions and web runtimes. Inclusion does not establish local deployment or exposure."
+    ],
+    "sectors": [
+      "Water and wastewater: Identified in the Siemens targeting advisory; no named utility, successful compromise or outage is established. Security Advisory Energy and aviation: Fuel distribution and refueling disruptions are reported in the Orlen case. Supporting Report Communications, critical manufacturing and IT: Identified in device advisories; sector listings describe exposure or deployment relevance, not breaches. Security Advisory Healthcare and government: Enterprise targeting is described in the China-linked advisory. Separate glucose-monitor disclosures concern clinical safety and privacy, not industrial control. Joint Advisory"
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "State-linked enterprise and network access: Joint advisories attribute router compromise to Russia's FSB Center 16 and describe a separate China-linked data-theft campaign. Neither documents direct control-system compromise. Router Advisory Joint Advisory",
+        "Espionage and credential theft: Proofpoint reports suspected hack-for-hire cluster TA393 targeting Gulf energy and government organizations. Separate fake policy and media sites are reported with low-confidence Iranian sponsorship; this reporting does not support linking Iran to the water sector or the escalated OT cases. TA393 Report Impersonation Report",
+        "Financially motivated activity: SafePay and Qilin reporting supports recovery-readiness planning. Do not attribute Orlen to either group on this evidence. SafePay Advisory Qilin Report"
+      ]
+    }
+  ],
+  "relevance": "Direct: Siemens S7 controllers and Ignition SCADA warrant engineering-led review. The supplied Ignition advisory describes a data-integrity risk to project databases, not a reported compromise. Security Advisory Connectivity and visibility: Remote monitoring devices, serial/device servers, fiber terminals, 5G routers, firewalls and VPN appliances matter where they carry operational traffic or enforce trust boundaries. Verify actual network paths rather than assuming exposure from a product name. Continuity dependencies: Dispatch, voice, backup, virtualization, identity and web services can affect plant operations without an attacker touching a controller. A separate report describes a production halt at LG Energy Solution without identifying affected OT assets. Supporting Report",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Inductive Automation Ignition, CVE-2026-146833: Detailed listing identifies Gateway 8.3.0-8.3.10; 8.1 appears only in the summary, so confirm applicability with the vendor. Fix listed as 8.3.11 or later. Security Advisory",
+        "Lantronix EDS5000, CVE-2026-147700: Firmware earlier than 2.3.0.1R1 reportedly affected; stage the listed update and restrict network exposure. Security Advisory",
+        "Tenda HG15 and Tozed ZLT X300/X300A: CVE-2026-134905 and CVE-2026-146410 apply to reported Tenda firmware 4.0.0-260302 and earlier; CVE-2026-147761 applies to reported Tozed firmware V7.0.0.0 and earlier. No fix is listed in either excerpt. Tenda Advisory Tozed Advisory",
+        "Older inventory checks: September reporting lists Advantech WISE-6610 CVE-2026-79697/79698 and AVEVA Pipeline Integrity Monitor CVE-2026-81821/81822. The bulletin reports public exploit availability for the Advantech flaws, not observed exploitation. Confirm the reported gateway firmware fix with Advantech; no AVEVA fix version is supplied. CISA Bulletin"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Initial access: Exploitation of public-facing applications and use of compromised credentials. Review edge exposure and correlate first-seen administrative logons with approved work. SafePay Advisory",
+      "Persistence and credential access: Reported web shells and application-key theft attempts on IIS; unauthorized administrator accounts in FortiWeb honeypot observations. Check prior exposure and validate identities and credentials after patching. IIS Advisory FortiWeb Report",
+      "Defense evasion and impact: Barracuda reporting describes log deletion; SafePay reporting describes encryption and disruption to backups. Preserve independent logs and test offline restoration. Barracuda Report SafePay Advisory",
+      "OT reconnaissance: Review unexpected S7 communications and compare controller writes with authorized change records. The advisory cites T1588.007 in connection with reported AI assistance; that mapping is not evidence of a successful controller write. Security Advisory"
+    ],
+    "mitreIds": [
+      "T1588.007"
+    ]
+  },
+  "outlook72h": "0-24 hours · Verify: Assign owners to exposed gateways, IIS hosts, critical voice systems and reachable controllers. Confirm vendor notices and patch applicability. Record which assets actually support operations and who can authorize containment. 24-48 hours · Reduce exposure: Stage verified fixes and operationally safe access restrictions. Review pre-patch logs for anomalous administration, unexpected accounts, unauthorized controller changes and configuration exports. Preserve evidence and coordinate containment with plant staff. 48-72 hours · Confirm recovery: Validate running builds, remote-access restrictions, alarm coverage and fallback communications. Escalate if local telemetry indicates compromise or if verified exploitation affects a reachable system that provides OT access or supports a critical service. No specific new OT incident is forecast.",
+  "relatedCves": [
+    "CVE-2026-131524",
+    "CVE-2026-142748",
+    "CVE-2026-105519",
+    "CVE-2026-146833",
+    "CVE-2026-147700",
+    "CVE-2026-134905",
+    "CVE-2026-146410",
+    "CVE-2026-147761",
+    "CVE-2026-79697",
+    "CVE-2026-81821",
+    "CVE-2026-0342",
+    "CVE-2026-142383",
+    "CVE-2026-147577",
+    "CVE-2026-131530",
+    "CVE-2026-145717",
+    "CVE-2026-120017",
+    "CVE-2026-151754",
+    "CVE-2026-152654",
+    "CVE-2026-152070",
+    "CVE-2026-152079",
+    "CVE-2026-145930",
+    "CVE-2026-143945",
+    "CVE-2026-132058",
+    "CVE-2026-147450",
+    "CVE-2026-127144",
+    "CVE-2026-151669",
+    "CVE-2026-132225",
+    "CVE-2026-154243",
+    "CVE-2026-154209"
+  ]
+}
