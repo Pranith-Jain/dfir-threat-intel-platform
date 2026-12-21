@@ -448,8 +448,9 @@ export default function IocCheck(): JSX.Element {
         <BackLink to="/dfir" />
         <h2 className="text-3xl sm:text-4xl font-display font-semibold mb-2">IOC Checker</h2>
         <p className="text-muted mb-8 max-w-2xl">
-          Checks IPs, domains, URLs, and file hashes against 60+ threat-intel sources in parallel. Streamed per-source
-          verdicts with a weighted composite score; tags surface when a provider reports them.
+          Checks IPs, domains, URLs, and file hashes against a curated set of high-signal threat-intel sources in
+          parallel. Streamed per-source verdicts with a weighted composite score; tags surface when a provider reports
+          them.
         </p>
       </div>
 

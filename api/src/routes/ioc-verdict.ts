@@ -3,8 +3,9 @@ import type { Env } from '../env';
 import { logError } from '../lib/logger';
 import { badRequest, internalError } from '../lib/api-error';
 import { detectType } from '../lib/indicator';
-import type { Indicator, ProviderResult, ProviderId } from '../providers/types';
-import { ADAPTERS, buildProviderEnv, PROVIDER_LABELS, PROVIDER_SUPPORT, providerTimeoutMs } from '../providers';
+import type { Indicator, ProviderResult } from '../providers/types';
+import { ADAPTERS, buildProviderEnv, PROVIDER_LABELS, providerTimeoutMs } from '../providers';
+import { eligibleIocProviders } from '../lib/ioc-providers';
 import { ProviderCache } from '../lib/cache';
 import { isCircuitOpen, recordProviderFailure, recordProviderSuccess } from '../lib/circuit-breaker';
 import { compositeScore } from '../lib/scoring';
@@ -75,7 +76,7 @@ async function runProviders(
 }> {
   const type = detectType(raw);
   const indicator: Indicator = { type, value: raw.trim() };
-  const eligible = (Object.keys(ADAPTERS) as ProviderId[]).filter((p) => (PROVIDER_SUPPORT[p] ?? []).includes(type));
+  const eligible = eligibleIocProviders(type, env);
   const providerEnv = buildProviderEnv(env);
   const cache = new ProviderCache(env.KV_CACHE);
   const collected: ProviderResult[] = [];

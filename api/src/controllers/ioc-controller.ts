@@ -4,9 +4,7 @@ import { detectType, refang } from '../lib/indicator';
 import { sseStream } from '../lib/sse';
 import { claimSseSlot, SSE_MAX_CONCURRENT } from '../lib/sse-concurrency';
 import { trackEvent, visitorCountry } from '../lib/analytics';
-import { runIocProviders } from '../lib/ioc-providers';
-import type { ProviderId } from '../providers/types';
-import { ADAPTERS, PROVIDER_SUPPORT } from '../providers';
+import { runIocProviders, eligibleIocProviders } from '../lib/ioc-providers';
 
 export interface IocController {
   check(c: Context<{ Bindings: Env }>): Response | Promise<Response>;
@@ -48,7 +46,7 @@ export function createIocController(): IocController {
         );
       }
 
-      const eligible = (Object.keys(ADAPTERS) as ProviderId[]).filter((p) => PROVIDER_SUPPORT[p].includes(type));
+      const eligible = eligibleIocProviders(type, c.env);
 
       return sseStream<unknown>(async (write) => {
         write('meta', { type, value: refang(raw.trim()), providers: eligible });
@@ -72,12 +70,10 @@ export function createIocController(): IocController {
             doubles: [composite.score, composite.contributing],
             indexes: [visitorCountry(c.req.raw)],
           });
-        } catch {
-        }
+        } catch {}
         try {
           c.executionCtx.waitUntil(slot.release());
-        } catch {
-        }
+        } catch {}
       });
     },
   };

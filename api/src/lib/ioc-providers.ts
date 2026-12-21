@@ -6,8 +6,9 @@
 
 import type { Env } from '../env';
 import { detectType, refang } from './indicator';
-import type { Indicator } from '../providers/types';
-import { WEIGHTS, compositeScore } from './scoring';
+import type { IndicatorType } from './indicator';
+import type { Indicator, ProviderEnv } from '../providers/types';
+import { compositeScore } from './scoring';
 import { ProviderCache } from './cache';
 import { isCircuitOpen, recordProviderFailure, recordProviderSuccess } from './circuit-breaker';
 import { admiraltyGrade } from './admiralty';
@@ -50,40 +51,122 @@ function makeErrorResult(source: ProviderId, err: unknown): ProviderResult {
   };
 }
 
-/** Tier-2 providers that add minimal signal — skip when tier-1 has actionable results. */
-const LOW_VALUE_PROVIDERS = new Set<ProviderId>([
-  'cinsarmy',
-  'bitwire',
-  'blocklistde',
-  'binarydefense',
-  'ipsum',
-  'tweetfeed',
-  'c2tracker',
-  'sslbl',
-  'malwareworld',
-  'phishingArmy',
-  'doh',
-  'hashlookup',
-  'malshare',
-  'x4bnet',
-  'certpl',
-  'digitalside',
-  'stopforumspam',
-  'dshield',
-  'intodns',
-  'opensourcemalware',
-  'secrets',
-  'webamon',
-  'zoomeye',
-  'tre-ge',
-  'spur',
-  'phishstats',
-  'criminalip',
-  'vulncheck',
-  'emailrep',
-  'malpedia',
-  'otx',
-]);
+/**
+ * Curated provider set for the IOC checker.
+ *
+ * The old fan-out ran every registered adapter (60+ for a domain), including
+ * low-reputation blocklists, aggregators that duplicate each other (Ipsum,
+ * Phishing Army, DigitalSide, TweetFeed), non-reputation utilities (DoH,
+ * IntoDNS, IPinfo, ZoomEye, Webamon) and niche feeds (FBI Wanted, Interpol,
+ * OpenSanctions, Mozilla TLS). We keep only established, independent sources
+ * of reputation/evidence, per indicator type.
+ *
+ * Adapters stay registered in ADAPTERS for other routes (parameter lookups,
+ * sample scan, url-risk); only the IOC checker and its verdict use this list.
+ */
+export const IOC_PROVIDERS: Record<IndicatorType, ProviderId[]> = {
+  ipv4: [
+    'abuseipdb',
+    'virustotal',
+    'shodan',
+    'greynoise',
+    'spamhaus',
+    'tor',
+    'threatfox',
+    'urlhaus',
+    'crowdsec',
+    'kaspersky',
+    'maltiverse',
+    'ctiwatch',
+    'dphish',
+  ],
+  ipv6: [
+    'abuseipdb',
+    'virustotal',
+    'shodan',
+    'greynoise',
+    'threatfox',
+    'crowdsec',
+    'kaspersky',
+    'maltiverse',
+    'ctiwatch',
+    'dphish',
+  ],
+  domain: [
+    'virustotal',
+    'shodan',
+    'urlscan',
+    'otx',
+    'threatfox',
+    'urlhaus',
+    'openphish',
+    'safebrowsing',
+    'kaspersky',
+    'maltiverse',
+    'ctiwatch',
+    'destroylist',
+    'dphish',
+  ],
+  url: [
+    'virustotal',
+    'urlscan',
+    'otx',
+    'threatfox',
+    'urlhaus',
+    'openphish',
+    'safebrowsing',
+    'kaspersky',
+    'maltiverse',
+    'ctiwatch',
+    'destroylist',
+    'dphish',
+  ],
+  hash: [
+    'virustotal',
+    'hybridanalysis',
+    'threatfox',
+    'malwarebazaar',
+    'yaraify',
+    'kaspersky',
+    'maltiverse',
+    'ctiwatch',
+    'hashlookup',
+  ],
+  email: ['virustotal', 'maltiverse', 'ctiwatch'],
+  cve: [],
+  unknown: [],
+};
+
+/** Provider env field each adapter needs before it can return a verdict. */
+const REQUIRED_ENV_KEY: Partial<Record<ProviderId, keyof ProviderEnv>> = {
+  virustotal: 'VT_API_KEY',
+  abuseipdb: 'ABUSEIPDB_API_KEY',
+  shodan: 'SHODAN_API_KEY',
+  otx: 'OTX_API_KEY',
+  crowdsec: 'CROWDSEC_API_KEY',
+  kaspersky: 'KASPERSKY_API_KEY',
+  hybridanalysis: 'HYBRID_ANALYSIS_API_KEY',
+  safebrowsing: 'GOOGLE_SAFE_BROWSING_API_KEY',
+  threatfox: 'ABUSECH_AUTH_KEY',
+  urlhaus: 'ABUSECH_AUTH_KEY',
+  malwarebazaar: 'ABUSECH_AUTH_KEY',
+  yaraify: 'ABUSECH_AUTH_KEY',
+};
+
+/** True when the provider can actually answer (key present when required). */
+export function isProviderConfigured(id: ProviderId, providerEnv: ProviderEnv): boolean {
+  const field = REQUIRED_ENV_KEY[id];
+  if (!field) return true;
+  return Boolean(providerEnv[field]);
+}
+
+/** Eligible, configured providers for one indicator type in the IOC checker. */
+export function eligibleIocProviders(type: IndicatorType, env: Env): ProviderId[] {
+  const providerEnv = buildProviderEnv(env);
+  return (IOC_PROVIDERS[type] ?? []).filter(
+    (p) => PROVIDER_SUPPORT[p]?.includes(type) && isProviderConfigured(p, providerEnv)
+  );
+}
 
 export interface HuntingContext {
   /** Malware family names extracted from threatfox/malwarebazaar/otx hits. */
@@ -181,26 +264,20 @@ function buildHuntingContext(results: ProviderResult[]): HuntingContext {
 export async function runIocProviders(
   raw: string,
   env: Env,
-  onResult?: (r: ProviderResult) => void,
-  options?: { skipLowValue?: boolean }
+  onResult?: (r: ProviderResult) => void
 ): Promise<IocProviderRunResult> {
   const type = detectType(raw);
   const indicator: Indicator = { type, value: refang(raw.trim()) };
-  const allEligible = (Object.keys(ADAPTERS) as ProviderId[]).filter((p) => PROVIDER_SUPPORT[p].includes(type));
+  const allEligible = eligibleIocProviders(type, env);
   const providerEnv = buildProviderEnv(env);
   const cache = new ProviderCache(env.KV_CACHE);
 
   const collected: ProviderResult[] = [];
 
-  // Split into tier-1 (high-value) and tier-2 (low-value)
-  const tier1 = allEligible.filter((p) => !LOW_VALUE_PROVIDERS.has(p));
-  const tier2 = allEligible.filter((p) => LOW_VALUE_PROVIDERS.has(p));
-
   await cache.primeBatch(indicator);
 
-  // Always run tier-1 providers
   await runChunked(
-    tier1,
+    allEligible,
     async (p) => {
       if (isCircuitOpen(p)) {
         const skipped = makeSkippedResult(p);
@@ -235,52 +312,6 @@ export async function runIocProviders(
     },
     PROVIDER_CHUNK_SIZE
   );
-
-  // Only skip tier-2 when there's strong corroborated malicious evidence (weight >= 2, score >= 70).
-  // A single weak "suspicious" from a low-weight provider (e.g. ipinfo flagged VPN usage)
-  // should not block 30+ tier-2 corroboration sources (OTX, CINS Army, etc.).
-  const tierWeights = WEIGHTS[type] ?? {};
-  const hasStrongMalicious = collected.some(
-    (r) => r.status === 'ok' && r.verdict === 'malicious' && r.score >= 70 && (tierWeights[r.source] ?? 1) >= 2
-  );
-  if (!hasStrongMalicious && !options?.skipLowValue) {
-    await runChunked(
-      tier2,
-      async (p) => {
-        if (isCircuitOpen(p)) {
-          const skipped = makeSkippedResult(p);
-          collected.push(skipped);
-          onResult?.(skipped);
-          return;
-        }
-        const cached = cache.getBatched(p);
-        if (cached) {
-          collected.push(cached);
-          onResult?.(cached);
-          await recordProviderSuccess(p);
-          return;
-        }
-        const signal = AbortSignal.timeout(providerTimeoutMs(p));
-        try {
-          const r = await ADAPTERS[p](indicator, providerEnv, signal);
-          collected.push(r);
-          onResult?.(r);
-          if (r.status === 'ok') {
-            cache.stageBatched(p, indicator, r);
-            await recordProviderSuccess(p);
-          } else {
-            recordProviderFailure(p);
-          }
-        } catch (err) {
-          recordProviderFailure(p);
-          const errResult = makeErrorResult(p, err);
-          collected.push(errResult);
-          onResult?.(errResult);
-        }
-      },
-      PROVIDER_CHUNK_SIZE
-    );
-  }
 
   await cache.flushBatch(indicator);
 

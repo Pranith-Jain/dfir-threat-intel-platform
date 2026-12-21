@@ -49,12 +49,14 @@ describe('GET /api/v1/ioc/check', () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({}), { status: 200 }));
     const r = await SELF.fetch('https://x/api/v1/ioc/check?indicator=example.com');
     const text = await r.text();
-    // domain supports: virustotal, urlscan, otx, shodan, doh, openphish, threatfox, urlhaus
+    // Curated domain set, minus providers whose API key is absent in tests.
     const meta = text.match(/event: meta\ndata: (.+)/)?.[1];
     expect(meta).toBeTruthy();
     const m = JSON.parse(meta!);
     expect(m.type).toBe('domain');
-    expect(m.providers).toEqual(expect.arrayContaining(['virustotal', 'urlscan', 'otx', 'shodan']));
+    expect(m.providers).toEqual(expect.arrayContaining(['virustotal', 'urlscan', 'openphish']));
     expect(m.providers).not.toContain('abuseipdb'); // doesn't support domain
+    expect(m.providers).not.toContain('tweetfeed'); // low-value source removed from the checker
+    expect(m.providers).not.toContain('ipsum'); // redundant aggregator removed from the checker
   });
 });

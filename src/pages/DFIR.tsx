@@ -477,7 +477,12 @@ export default function DFIRPage(): JSX.Element {
             <section>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                  { label: 'IOC Check', desc: '60+ sources, streaming verdicts', href: '/dfir/ioc-check', icon: Hash },
+                  {
+                    label: 'IOC Check',
+                    desc: 'Curated high-signal sources, streaming verdict',
+                    href: '/dfir/ioc-check',
+                    icon: Hash,
+                  },
                   { label: 'Email Defense', desc: 'SPF / DKIM / DMARC audit', href: '/dfir/email-defense', icon: Mail },
                   {
                     label: 'CVE Prioritizer',

@@ -17,8 +17,9 @@ import { detectType } from '../lib/indicator';
 import type { Indicator } from '../providers/types';
 import { routeCacheGet, routeCachePut } from '../lib/route-cache';
 import { isCircuitOpen, recordProviderFailure, recordProviderSuccess } from '../lib/circuit-breaker';
-import type { ProviderResult, ProviderId } from '../providers/types';
-import { ADAPTERS, buildProviderEnv, PROVIDER_SUPPORT, providerTimeoutMs } from '../providers';
+import type { ProviderResult } from '../providers/types';
+import { ADAPTERS, buildProviderEnv, providerTimeoutMs } from '../providers';
+import { eligibleIocProviders } from '../lib/ioc-providers';
 
 // ── Types ────────────────────────────────────────────────────────────────
 
@@ -195,7 +196,7 @@ async function runChunked<T>(items: T[], fn: (item: T) => Promise<void>, size: n
 }
 
 async function runProviders(indicator: Indicator, env: Env): Promise<ProviderResult[]> {
-  const eligible = (Object.keys(ADAPTERS) as ProviderId[]).filter((p) => PROVIDER_SUPPORT[p].includes(indicator.type));
+  const eligible = eligibleIocProviders(indicator.type, env);
   const providerEnv = buildProviderEnv(env);
   const collected: ProviderResult[] = [];
 
