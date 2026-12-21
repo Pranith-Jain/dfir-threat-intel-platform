@@ -1,5 +1,12 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { runFeedSourceById, FEED_SOURCE_IDS, FEED_SOURCE_DEBUG_URLS, type FeedDeps } from '../../src/routes/live-iocs';
+import {
+  runFeedSourceById,
+  FEED_SOURCE_IDS,
+  FEED_SOURCE_DEBUG_URLS,
+  isFreshIoc,
+  type FeedDeps,
+} from '../../src/routes/live-iocs';
+import { parseViriback } from '../../src/lib/ioc-feed-parsers';
 
 const deps: FeedDeps = {};
 
@@ -38,6 +45,30 @@ describe('runFeedSourceById', () => {
   });
 });
 
+describe('freshness of curated C2 reference lists', () => {
+  const cutoff = '2026-12-14T00:00:00.000Z';
+  const old = '2017-06-20T00:00:00.000Z';
+
+  it('keeps historical foxit/carbonblack/threatview rows despite their old dates', () => {
+    for (const source of ['foxit-cobaltstrike', 'carbonblack-c2', 'threatview-c2']) {
+      expect(isFreshIoc({ source, observed_at: old }, cutoff)).toBe(true);
+    }
+  });
+
+  it('still drops stale rows from event feeds, and keeps undated snapshots', () => {
+    expect(isFreshIoc({ source: 'tweetfeed', observed_at: old }, cutoff)).toBe(false);
+    expect(isFreshIoc({ source: 'tweetfeed' }, cutoff)).toBe(true);
+  });
+});
+
+describe('parseViriback', () => {
+  it('does not emit the CSV header as an indicator', () => {
+    const rows = parseViriback('Family,URL,IP,FirstSeen\nHavoc,http://1.2.3.4:9443/,1.2.3.4,20-12-2026\n', 10);
+    expect(rows.some((r) => r.value === 'IP' || r.value === 'Family')).toBe(false);
+    expect(rows.map((r) => r.value)).toEqual(['1.2.3.4', 'http://1.2.3.4:9443/']);
+  });
+});
+
 describe('FEED_SOURCE_IDS', () => {
   it('lists the 45 runner units in registry order', () => {
     // Count pinned to the registry. History: 30 → 29 (threatbase removed
@@ -47,9 +78,11 @@ describe('FEED_SOURCE_IDS', () => {
     // API key configured, so it reported ok:false on every build).
     // When adding or removing a feed, bump this number AND update the
     // assertions below.
-    expect(FEED_SOURCE_IDS).toHaveLength(45);
+    // 45 → 44 on 2026-12-21: swiftioc retired after upstream removed its
+    // public feed storage (commit d06faa0c), leaving a permanent 404.
+    expect(FEED_SOURCE_IDS).toHaveLength(44);
     expect(FEED_SOURCE_IDS[0]).toBe('tweetfeed');
-    expect(FEED_SOURCE_IDS[44]).toBe('swiftioc');
+    expect(FEED_SOURCE_IDS[43]).toBe('phishunt');
     expect(FEED_SOURCE_IDS).toContain('emerging-threats');
     expect(FEED_SOURCE_IDS).toContain('crypto-scam');
     // Dedicated AI / LLM threat intel.

@@ -688,6 +688,8 @@ export const FEED_SOURCES: Record<SourceId, FeedSource> = {
     name: 'phishunt',
     url: 'https://phishunt.io/feed.txt',
   },
+  // Upstream retired its public feed storage (commit d06faa0c); the parser is
+  // kept for historical/summary use but the source is no longer registered.
   swiftioc: {
     id: 'swiftioc',
     name: 'SwiftIOC High-Confidence',
@@ -747,6 +749,9 @@ export function parseViriback(body: string, cap: number = CAP): IocEntry[] {
     const url = unquote(cols[1] ?? '');
     const ip = unquote(cols[2] ?? '');
     const timestamp = unquote(cols[3] ?? '') || undefined;
+    // Header is `Family,URL,IP,FirstSeen` — without this the literal value
+    // "IP" is emitted as a fake indicator on every fetch.
+    if (ip === 'IP' || family === 'Family') continue;
     const context = `ViriBack C2: ${family || 'unknown'}`;
     if (ip) {
       entries.push({ type: 'ipv4', value: ip, context, timestamp });

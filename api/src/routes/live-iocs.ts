@@ -18,7 +18,6 @@ import {
   parsePhishingArmy,
   parseViriback,
   parseThreatviewDomains,
-  parseSwiftioc,
   parseAiHoneypots,
   parseLlmThreatintelIocs,
   parseCobaltStrikeCsv,
@@ -89,6 +88,22 @@ const MAX_ITEMS = 20000;
 // timestamps and are not affected by this filter — they reflect the
 // upstream feed's current state by definition.
 const STALENESS_HOURS = 24 * 7;
+
+/**
+ * Curated C2 *inventories* are reference lists, not event streams: their
+ * first_seen/last_seen dates describe the infrastructure (Fox-IT 2016–2019,
+ * Carbon Black 2020, Threatview's most recent beacon in Dec 2026), not when
+ * the indicator became actionable. Filtering them by STALENESS_HOURS silently
+ * deleted every row, so the sources showed `count: 0` despite healthy fetches
+ * and a working parser. Keep their timestamps for `newest_observation`, but
+ * exempt them from the drop.
+ */
+const STALENESS_EXEMPT_SOURCES = new Set(['foxit-cobaltstrike', 'carbonblack-c2', 'threatview-c2']);
+
+/** Exported for the staleness regression test — same predicate the finalizer uses. */
+export function isFreshIoc(it: { source: string; observed_at?: string }, staleCutoffIso: string): boolean {
+  return !it.observed_at || STALENESS_EXEMPT_SOURCES.has(it.source) || it.observed_at >= staleCutoffIso;
+}
 
 type IocKind = 'ip' | 'url' | 'domain' | 'hash';
 
@@ -478,11 +493,6 @@ export const FEED_SOURCE_DEBUG_URLS: Record<string, FeedSourceDebugEntry> = {
     fallbackUrls: [
       'https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-links-ACTIVE.txt',
     ],
-  },
-  // SwiftIOC high-confidence multi-type feed (~3MB, score-desc). Correct
-  // path is under public/ (site root); the bare iocs/ path 404s.
-  swiftioc: {
-    url: 'https://raw.githubusercontent.com/PKHarsimran/SwiftIOC-Automated-Threat-Intelligence-Collector/main/public/iocs/high_confidence.csv',
   },
   // openphish is emitted as a RESPONSE id by the `phishing` source, not a
   // registry runner, so it is listed here only so `?debug=1` can reach it.
@@ -1243,16 +1253,6 @@ const FEED_SOURCES: FeedSource[] = [
     context: 'phishing URL',
     okRequiresItems: true,
   }),
-  textFeedSource({
-    id: 'swiftioc',
-    url: 'https://raw.githubusercontent.com/PKHarsimran/SwiftIOC-Automated-Threat-Intelligence-Collector/main/public/iocs/high_confidence.csv',
-    parse: parseSwiftioc,
-    kind: 'per-entry',
-    reporter: 'SwiftIOC collector',
-    context: entryContext,
-    withTimestamp: true,
-    okRequiresItems: true,
-  }),
 ];
 
 /**
@@ -1396,7 +1396,7 @@ async function finalizeLiveIocs(
   // governed by the upstream publish cadence, not per-entry).
   const staleCutoffMs = Date.now() - STALENESS_HOURS * 3600 * 1000;
   const staleCutoffIso = new Date(staleCutoffMs).toISOString();
-  const freshItems = items.filter((it) => !it.observed_at || it.observed_at >= staleCutoffIso);
+  const freshItems = items.filter((it) => isFreshIoc(it, staleCutoffIso));
 
   // Sort newest-first; entries without observed_at land at the tail.
   freshItems.sort((a, b) => {

@@ -124,6 +124,11 @@ export const RETIRED_FEEDS: readonly RetiredFeed[] = [
     reason: 'dead',
     note: 'HTTP 404 — the cydave blocklists host serves a landing page only, no list paths.',
   },
+  {
+    url: 'https://raw.githubusercontent.com/PKHarsimran/SwiftIOC-Automated-Threat-Intelligence-Collector/main/public/iocs/high_confidence.csv',
+    reason: 'dead',
+    note: 'HTTP 404 — upstream commit d06faa0c "Restrict publication to CC0 aggregate reports and retire public feed storage" removed the CSV entirely; no replacement path exists.',
+  },
 
   // ── Marked "Active" upstream but NOT machine-readable ──────────────────
   // These are the dangerous ones: a naive liveness check (status code only)
