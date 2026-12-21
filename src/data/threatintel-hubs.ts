@@ -1207,6 +1207,14 @@ export const HUB_META: readonly HubMeta[] = [
         icon: Target,
         badge: 'new',
       },
+      {
+        path: '/threatintel/adversarygraph',
+        tabId: 'adversarygraph',
+        label: 'AdversaryGraph & Threat Matrix',
+        desc: 'Metadata-only reference for the 1200km CTI research index, AdversaryGraph and the Threat Matrix ATT&CK workspace.',
+        compVar: 'AdversaryGraph',
+        badge: 'new',
+      },
     ],
   },
   {

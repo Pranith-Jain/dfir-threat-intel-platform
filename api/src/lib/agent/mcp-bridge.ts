@@ -179,6 +179,19 @@ import {
   parseEngineResults,
   searchUrlFor,
 } from '../darkus';
+import {
+  artexIntelCacheStats,
+  filterArtexIntelIocs,
+  loadArtexIntelIndex,
+  loadArtexIntelIocs,
+  lookupArtexIntelIndicator,
+} from '../artex-intel-manifest';
+import {
+  adversaryGraphCacheStats,
+  filterAdversaryGraphGuides,
+  filterAdversaryGraphResearch,
+  loadAdversaryGraphIndex,
+} from '../adversarygraph-manifest';
 
 // AAD — ThreatDefence agentic attack detections (MIT) + ART — Atomic Red Team.
 import {
@@ -4405,6 +4418,147 @@ export function bridgeMcpTools(
       if (!assets) throw new Error('ASSETS binding unavailable');
       const idx = await loadVulnologyIndex(assets);
       return { counts: idx.counts, upstream: idx.upstream, cache: vulnologyCacheStats() };
+    },
+  });
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  ARTEX Intel (artex_intel_*) — MIT IOC feed from intel-sauron-ai/artex_intel.
+  // ══════════════════════════════════════════════════════════════════════
+  add({
+    name: 'artex_intel_search',
+    description:
+      'Search the ARTEX Intel IOC feed (intel-sauron-ai/artex_intel, MIT): 3,500+ exact indicators from public ARTEX reporting. A match is a lead for investigation, not a blocklist verdict.',
+    params: [
+      { name: 'q', type: 'string', description: 'Indicator, context, technique or source keyword', required: false },
+      { name: 'type', type: 'string', description: 'ipv4 | ipv6 | domain | md5 | sha1 | sha256 | user_agent | app_id', required: false },
+      { name: 'priority', type: 'string', description: 'P1 | P2 | P3', required: false },
+      { name: 'source', type: 'string', description: 'Source id from the register (e.g. SIG, TAL, RL)', required: false },
+      { name: 'attack', type: 'string', description: 'ATT&CK technique id or prefix (e.g. T1071)', required: false },
+      { name: 'limit', type: 'number', description: 'Max rows (default 100)', required: false },
+      { name: 'offset', type: 'number', description: 'Row offset', required: false },
+    ],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const rows = await loadArtexIntelIocs(assets);
+      const iocs = filterArtexIntelIocs(rows, {
+        q: args.q as string | undefined,
+        type: args.type as string | undefined,
+        priority: args.priority as string | undefined,
+        source: args.source as string | undefined,
+        attack: args.attack as string | undefined,
+        limit: (args.limit as number) ?? 100,
+        offset: (args.offset as number) ?? 0,
+      });
+      const idx = await loadArtexIntelIndex(assets);
+      return {
+        total: rows.length,
+        returned: iocs.length,
+        caveat: idx?.upstream.caveat ?? 'A match is a lead for investigation, not a blocklist verdict.',
+        iocs,
+      };
+    },
+  });
+
+  add({
+    name: 'artex_intel_lookup',
+    description: 'Exact-value lookup in the ARTEX Intel IOC feed. Returns matching indicator rows with priority, context, ATT&CK techniques and source citations.',
+    params: [{ name: 'value', type: 'string', description: 'Exact indicator value', required: true }],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const rows = await loadArtexIntelIocs(assets);
+      const matches = lookupArtexIntelIndicator(rows, String(args.value ?? ''));
+      const idx = await loadArtexIntelIndex(assets);
+      return {
+        value: args.value,
+        match: matches.length > 0,
+        count: matches.length,
+        caveat: idx?.upstream.caveat ?? 'A match is a lead for investigation, not a blocklist verdict.',
+        matches,
+      };
+    },
+  });
+
+  add({
+    name: 'artex_intel_stats',
+    description: 'Corpus stats for the ARTEX Intel IOC feed: counts by type, priority and source, ATT&CK techniques, coverage snapshot, source register and upstream licence facts.',
+    params: [],
+    execute: async () => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const idx = await loadArtexIntelIndex(assets);
+      if (!idx) return { error: 'manifest_unavailable' };
+      return { stats: idx.stats, coverage: idx.coverage, upstream: idx.upstream, cache: artexIntelCacheStats() };
+    },
+  });
+
+  // ══════════════════════════════════════════════════════════════════════
+  //  AdversaryGraph / 1200km (ag_*) — metadata-only reference mirror.
+  // ══════════════════════════════════════════════════════════════════════
+  add({
+    name: 'ag_profile',
+    description:
+      'Metadata-only profile of AdversaryGraph, Threat Matrix and the 1200km CTI research site: versions, licence, capabilities and canonical links.',
+    params: [],
+    execute: async () => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const idx = await loadAdversaryGraphIndex(assets);
+      if (!idx) return { error: 'manifest_unavailable' };
+      return {
+        site: idx.site,
+        adversarygraph: idx.adversarygraph,
+        threatMatrix: idx.threatMatrix,
+        portfolio: idx.portfolio,
+        upstream: idx.upstream,
+      };
+    },
+  });
+
+  add({
+    name: 'ag_research',
+    description: 'List or search the 1200km CTI research index: research cards, guides, docs and repos. Metadata and deep links only.',
+    params: [
+      { name: 'kind', type: 'string', description: 'research | guides | docs | repos (default research)', required: false },
+      { name: 'q', type: 'string', description: 'Keyword filter', required: false },
+      { name: 'section', type: 'string', description: 'Guide section (guides only)', required: false },
+      { name: 'limit', type: 'number', description: 'Max rows (default 50)', required: false },
+    ],
+    execute: async (args) => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const idx = await loadAdversaryGraphIndex(assets);
+      if (!idx) return { error: 'manifest_unavailable' };
+      const max = (args.limit as number) ?? 50;
+      const kind = String(args.kind ?? 'research').toLowerCase();
+      if (kind === 'guides') {
+        const rows = filterAdversaryGraphGuides(idx, {
+          section: args.section as string | undefined,
+          q: args.q as string | undefined,
+        }).slice(0, max);
+        return { kind: 'guides', total: idx.guides.length, returned: rows.length, rows };
+      }
+      if (kind === 'docs' || kind === 'repos') {
+        const src = kind === 'docs' ? idx.docs : idx.repos;
+        const rows = src.slice(0, max);
+        return { kind, total: src.length, returned: rows.length, rows };
+      }
+      const rows = filterAdversaryGraphResearch(idx, args.q as string | undefined).slice(0, max);
+      return { kind: 'research', total: idx.research.length, returned: rows.length, rows };
+    },
+  });
+
+  add({
+    name: 'ag_stats',
+    description: 'Counts and cache stats for the 1200km / AdversaryGraph metadata mirror plus the licence boundary.',
+    params: [],
+    execute: async () => {
+      if (!assets) throw new Error('ASSETS binding unavailable');
+      const idx = await loadAdversaryGraphIndex(assets);
+      if (!idx) return { error: 'manifest_unavailable' };
+      return {
+        counts: idx.counts,
+        latestRelease: idx.adversarygraph.latestRelease,
+        generatedAt: idx.generatedAt,
+        licenceBoundary: idx.upstream.siteLicense,
+        cache: adversaryGraphCacheStats(),
+      };
     },
   });
 

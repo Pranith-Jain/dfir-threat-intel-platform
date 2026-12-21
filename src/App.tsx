@@ -98,6 +98,7 @@ const ThreatFeedReader = lazy(() => import('./pages/threatintel/ThreatFeedReader
 const ReconSources = lazy(() => import('./pages/threatintel/ReconSources'));
 const Vulnology = lazy(() => import('./pages/threatintel/Vulnology'));
 const DigitalSelection = lazy(() => import('./pages/threatintel/DigitalSelection'));
+const AdversaryGraph = lazy(() => import('./pages/threatintel/AdversaryGraph'));
 const Darkus = lazy(() => import('./pages/dfir/Darkus'));
 const StixHub = lazy(() => import('./pages/threatintel/StixHub'));
 const RansomwareHub = lazy(() => import('./pages/threatintel/RansomwareHub'));
@@ -559,6 +560,7 @@ const ROUTES: ReadonlyArray<RouteDef> = [
   { path: '/threatintel/recon-sources', Component: ReconSources },
   { path: '/threatintel/vulnology', Component: Vulnology },
   { path: '/threatintel/digital-selection', Component: DigitalSelection },
+  { path: '/threatintel/adversarygraph', Component: AdversaryGraph },
   { path: '/dfir/darkus', Component: Darkus },
   { path: '/dfir/detection-chokepoints', Component: DetectionChokepointsHub },
   { path: '/dfir/subdomain-takeover', Component: SubdomainTakeover },

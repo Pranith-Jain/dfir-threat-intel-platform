@@ -135,6 +135,21 @@ import {
   loadVulnologyIndex,
   vulnologyCacheStats,
 } from '../lib/vulnology-manifest';
+// ARTEX Intel — MIT-licensed IOC lookup (intel-sauron-ai/artex_intel).
+import {
+  artexIntelCacheStats,
+  filterArtexIntelIocs,
+  loadArtexIntelIndex,
+  loadArtexIntelIocs,
+  lookupArtexIntelIndicator,
+} from '../lib/artex-intel-manifest';
+// 1200km / AdversaryGraph / Threat Matrix — metadata-only reference mirror.
+import {
+  adversaryGraphCacheStats,
+  filterAdversaryGraphGuides,
+  filterAdversaryGraphResearch,
+  loadAdversaryGraphIndex,
+} from '../lib/adversarygraph-manifest';
 // Darkus — original TypeScript port of the onion search flow (GPL-3.0 upstream).
 import {
   DARKUS_BLACKLIST,
@@ -1120,6 +1135,139 @@ export function registerDfirManifestsTools(h: McpToolHost): void {
         counts: idx.counts,
         upstream: idx.upstream,
         cache: vulnologyCacheStats(),
+      });
+    }
+  );
+
+  // ── ARTEX Intel (artex_intel_*) — MIT-licensed IOC lookup from
+  // intel-sauron-ai/artex_intel. Matches are investigative leads, never a
+  // blocklist verdict, and rows keep their original source citations.
+  h.tools(
+    'artex_intel_search',
+    'Search the ARTEX Intel IOC feed (intel-sauron-ai/artex_intel, MIT): 3,500+ exact indicators from public ARTEX reporting. Filter by keyword, IOC type, priority (P1/P2/P3), source id or ATT&CK technique. A match is a lead for investigation, not a blocklist verdict.',
+    {
+      q: z.string().optional().describe('Indicator, context, technique or source keyword'),
+      type: z.string().optional().describe('ipv4 | ipv6 | domain | md5 | sha1 | sha256 | user_agent | app_id'),
+      priority: z.string().optional().describe('P1 | P2 | P3'),
+      source: z.string().optional().describe('Source id from the register (e.g. SIG, TAL, RL)'),
+      attack: z.string().optional().describe('ATT&CK technique id or prefix (e.g. T1071)'),
+      limit: z.number().int().min(1).max(2000).optional().describe('Max rows (default 100)'),
+      offset: z.number().int().min(0).optional().describe('Row offset'),
+    },
+    async ({ q, type, priority, source, attack, limit, offset }) => {
+      const rows = await loadArtexIntelIocs(ASSETS);
+      const iocs = filterArtexIntelIocs(rows, {
+        q,
+        type,
+        priority,
+        source,
+        attack,
+        limit: limit ?? 100,
+        offset: offset ?? 0,
+      });
+      const idx = await loadArtexIntelIndex(ASSETS);
+      return untrustedToolResult({
+        total: rows.length,
+        returned: iocs.length,
+        caveat: idx?.upstream.caveat ?? 'A match is a lead for investigation, not a blocklist verdict.',
+        iocs,
+      });
+    }
+  );
+
+  h.tools(
+    'artex_intel_lookup',
+    'Exact-value lookup in the ARTEX Intel IOC feed. Returns every matching indicator row with priority, context, ATT&CK techniques and source citations. A match is a lead, not a blocklist verdict.',
+    { value: z.string().min(1).describe('Exact indicator value (IP, domain, hash, user agent or app id)') },
+    async ({ value }) => {
+      const rows = await loadArtexIntelIocs(ASSETS);
+      const matches = lookupArtexIntelIndicator(rows, value);
+      const idx = await loadArtexIntelIndex(ASSETS);
+      return untrustedToolResult({
+        value,
+        match: matches.length > 0,
+        count: matches.length,
+        caveat: idx?.upstream.caveat ?? 'A match is a lead for investigation, not a blocklist verdict.',
+        matches,
+      });
+    }
+  );
+
+  h.tools(
+    'artex_intel_stats',
+    'Corpus stats for the ARTEX Intel IOC feed: counts by type, priority and source, ATT&CK techniques covered, coverage snapshot, source register and upstream licence/refresh facts.',
+    {},
+    async () => {
+      const idx = await loadArtexIntelIndex(ASSETS);
+      if (!idx) return untrustedToolResult({ error: 'manifest_unavailable' });
+      return untrustedToolResult({
+        stats: idx.stats,
+        coverage: idx.coverage,
+        upstream: idx.upstream,
+        cache: artexIntelCacheStats(),
+      });
+    }
+  );
+
+  // ── AdversaryGraph / 1200km (ag_*) — metadata-only reference mirror.
+  // No reuse licence upstream: factual metadata + deep links only.
+  h.tools(
+    'ag_profile',
+    'Metadata-only profile of AdversaryGraph, Threat Matrix (AdversaryGraph Light) and the 1200km CTI research site: versions, licence, public vs self-hosted capability lists and canonical links. No upstream code or prose is reproduced.',
+    {},
+    async () => {
+      const idx = await loadAdversaryGraphIndex(ASSETS);
+      if (!idx) return untrustedToolResult({ error: 'manifest_unavailable' });
+      return untrustedToolResult({
+        site: idx.site,
+        adversarygraph: idx.adversarygraph,
+        threatMatrix: idx.threatMatrix,
+        portfolio: idx.portfolio,
+        upstream: idx.upstream,
+      });
+    }
+  );
+
+  h.tools(
+    'ag_research',
+    'List or search the 1200km CTI research index: selected research cards, docs, repos and guide sections. Metadata and deep links only.',
+    {
+      kind: z.string().optional().describe('research | guides | docs | repos (default research)'),
+      q: z.string().optional().describe('Keyword filter'),
+      section: z.string().optional().describe('Guide section (guides only)'),
+      limit: z.number().int().min(1).max(200).optional().describe('Max rows (default 50)'),
+    },
+    async ({ kind, q, section, limit }) => {
+      const idx = await loadAdversaryGraphIndex(ASSETS);
+      if (!idx) return untrustedToolResult({ error: 'manifest_unavailable' });
+      const max = limit ?? 50;
+      const k = (kind || 'research').toLowerCase();
+      if (k === 'guides') {
+        const rows = filterAdversaryGraphGuides(idx, { section, q }).slice(0, max);
+        return untrustedToolResult({ kind: 'guides', total: idx.guides.length, returned: rows.length, rows });
+      }
+      if (k === 'docs' || k === 'repos') {
+        const rows = (k === 'docs' ? idx.docs : idx.repos).slice(0, max);
+        return untrustedToolResult({ kind: k, total: (k === 'docs' ? idx.docs : idx.repos).length, returned: rows.length, rows });
+      }
+      const rows = filterAdversaryGraphResearch(idx, q).slice(0, max);
+      return untrustedToolResult({ kind: 'research', total: idx.research.length, returned: rows.length, rows });
+    }
+  );
+
+  h.tools(
+    'ag_stats',
+    'Counts and cache stats for the 1200km / AdversaryGraph metadata mirror plus the licence boundary.',
+    {},
+    async () => {
+      const idx = await loadAdversaryGraphIndex(ASSETS);
+      if (!idx) return untrustedToolResult({ error: 'manifest_unavailable' });
+      return untrustedToolResult({
+        counts: idx.counts,
+        latestRelease: idx.adversarygraph.latestRelease,
+        generatedAt: idx.generatedAt,
+        licenceBoundary: idx.upstream.siteLicense,
+        cache: adversaryGraphCacheStats(),
       });
     }
   );

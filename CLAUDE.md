@@ -247,7 +247,7 @@ checkout never needs the folder until someone rebuilds locally.
 
 **Weekly sync**: `.github/workflows/si-upstream-sync.yml` re-runs sync + build every Monday 06:00 UTC; opens a PR if `public/data/si/` changed.
 
-**MCP tool inventory**: 504 tools total across the `DFIR_MCP` Durable Object — DFIR/threat-intel tools (`check_ioc`, `lookup_cve`, `enrich_actor`, `lookup_domain`, etc.) + SI tools (`si_*`) + threat-intel vertical (`ti_*`) + NHI scanner (`nhi_*`) + depx (`depx_*`) + winreg (`winreg_*`) + HudsonRock (`hr_*`) + Telegram (`tg_*`) + workspace/notebook (`ws_*`, `notebook_*`) + passive DNS + IOC watchlist + report analysis + more. Regenerate `public/mcp-manifest.json` + `public/mcp/README.md` + `public/llms-full.txt` with `node scripts/build-mcp-manifest.mjs && node scripts/build-llms-full.mjs`.
+**MCP tool inventory**: 510 tools total across the `DFIR_MCP` Durable Object — DFIR/threat-intel tools (`check_ioc`, `lookup_cve`, `enrich_actor`, `lookup_domain`, etc.) + SI tools (`si_*`) + threat-intel vertical (`ti_*`) + NHI scanner (`nhi_*`) + depx (`depx_*`) + winreg (`winreg_*`) + HudsonRock (`hr_*`) + Telegram (`tg_*`) + workspace/notebook (`ws_*`, `notebook_*`) + passive DNS + IOC watchlist + report analysis + more. Regenerate `public/mcp-manifest.json` + `public/mcp/README.md` + `public/llms-full.txt` with `node scripts/build-mcp-manifest.mjs && node scripts/build-llms-full.mjs`.
 
 ## Threat Intel vertical — CVE/KEV/IOC/sector brief (v1)
 
@@ -617,7 +617,7 @@ Two replicated verticals added 2026-10-17, plus live integrations:
 for the digest) reused; `offseq-radar` RSS entry already in `src/data/rssFeeds.ts`.
 
 **CTIWatch rides** `.github/workflows/threat-intel-sync.yml`; OffSeq has its own active
-30-minute `.github/workflows/offseq-sync.yml`. Both regenerate `public/mcp-manifest.json` (now 504 tools).
+30-minute `.github/workflows/offseq-sync.yml`. Both regenerate `public/mcp-manifest.json` (now 510 tools).
 
 ## Content-generation system (/admin)
 
@@ -1907,7 +1907,7 @@ primary path is now **keyless**:
 - **MCP**: `reddit_search`, `reddit_subreddit_posts` (Arctic Shift) and
   `tg_channel_posts` (`worker/lib/tg-ica.ts` + `api/` symlink, tg.i-c-a.su
   JSON, 30-min Cache-API) in `worker/mcp-tools/scripts-render-ai.ts` + agent
-  bridge mirrors; manifest regenerated (504 tools).
+  bridge mirrors; manifest regenerated (510 tools).
 - The `reddit-feed.yml` Action is hourly (fallback snapshot only; Worker live
   path is primary) with a freshness-verify step failing runs whose published
   snapshot is >2h old or empty. Still manual: set
@@ -1917,3 +1917,60 @@ primary path is now **keyless**:
   `api/test/routes/telegram-rss-bridge.test.ts`,
   `api/test/routes/hackernews-feed.test.ts`, `worker/lib/tg-ica.test.ts`,
   `scripts/fetch-reddit-feed.test.mjs`.
+
+## ARTEX Intel IOC feed (intel-sauron-ai/artex_intel)
+
+MIT-licensed public lookup of exact ARTEX-related indicators (3,500+ rows:
+IPv4/IPv6, domains, hashes, user agents, app ids) from
+github.com/intel-sauron-ai/artex_intel (refreshed every 6 hours). Café
+Security Research indicators are CC BY 4.0; ThreatDefence indicators are MIT.
+A match is an investigative lead, **not** a blocklist verdict — some rows are
+shared infrastructure, legitimate clients or historical addresses.
+
+- **Data**: `public/data/artex-intel/{index.json,iocs.json}` built by
+  `scripts/sync-artex-intel.mjs` (supports `--source <dir>` offline).
+- **Loader**: `worker/lib/artex-intel-manifest.ts` (+ `api/src/lib/` symlink) —
+  `loadArtexIntelIndex`, `loadArtexIntelIocs`, `filterArtexIntelIocs`,
+  `lookupArtexIntelIndicator`.
+- **REST** (`api/src/routes/artex-intel-edge-tools.ts`, mounted under
+  `/api/v1`): `/artex-intel/`, `/artex-intel/iocs` (`q`, `type`, `priority`,
+  `source`, `attack`, `limit`, `offset`), `/artex-intel/lookup?value=`,
+  `/artex-intel/sources`, `/artex-intel/stats`.
+- **MCP** (`worker/mcp-tools/dfir-manifests.ts` + agent bridge):
+  `artex_intel_search`, `artex_intel_lookup`, `artex_intel_stats`.
+- **UI**: `sauron` tab on `/threatintel/artex` (`ArtexTracker.tsx`).
+- **Sync**: rides `.github/workflows/ai-security-verticals-sync.yml` (weekly).
+- **Tests**: `scripts/sync-artex-intel.test.mjs` (`npm run test:artex-intel`),
+  `api/test/routes/artex-intel.test.ts`.
+
+## 1200km / AdversaryGraph / Threat Matrix metadata mirror
+
+Reference page `/threatintel/adversarygraph` for Andrey Pautov's 1200km CTI
+research index, AdversaryGraph and the Threat Matrix (AdversaryGraph Light)
+ATT&CK workspace. The site repository publishes **no reuse licence** (GitHub
+api reports `license: null`) and AdversaryGraph uses the Personal Use License,
+so only factual metadata + deep links are mirrored — no upstream code, CSS,
+images, prose bodies or JS bundle.
+
+- **REA evidence**: a `rea capture-browser-scenario` run on
+  `https://1200km.com/threat-matrix/` confirmed the workspace loads only local
+  static JSON (`mitre-data{,-mobile,-ics,-atlas}.json`, `defense/<bucket>.json`,
+  `demo-data/*`) — no server API or runtime upstream hop. The static bundle was
+  inspected directly for the fetch list.
+- **Data**: `public/data/adversarygraph/index.json` built by
+  `scripts/sync-adversarygraph.mjs` (supports `--source <dir>`; reads
+  `site-facts.json`, `platform-capabilities.json`, `cti.html`).
+- **Loader**: `worker/lib/adversarygraph-manifest.ts` (+ `api/src/lib/`
+  symlink) — `loadAdversaryGraphIndex`, `filterAdversaryGraphResearch`,
+  `filterAdversaryGraphGuides`.
+- **REST** (`api/src/routes/adversarygraph-edge-tools.ts`):
+  `/adversarygraph/`, `/adversarygraph/research`, `/adversarygraph/guides`,
+  `/adversarygraph/capabilities`, `/adversarygraph/stats`.
+- **MCP** (`worker/mcp-tools/dfir-manifests.ts` + agent bridge):
+  `ag_profile`, `ag_research`, `ag_stats`.
+- **SPA**: `src/pages/threatintel/AdversaryGraph.tsx`, registered in `App.tsx`,
+  `pages-index.ts`, `threatintel-hubs.ts` (AI Security hub), `prerender.mjs`
+  and `worker/prerender-routes.ts`. Also added to `external-resources.ts`.
+- **Sync**: rides `.github/workflows/ai-security-verticals-sync.yml` (weekly).
+- **Tests**: `scripts/sync-adversarygraph.test.mjs`
+  (`npm run test:adversarygraph`), `api/test/routes/adversarygraph.test.ts`.

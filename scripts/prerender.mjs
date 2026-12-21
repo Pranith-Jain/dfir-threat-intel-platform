@@ -371,6 +371,7 @@ const ROUTES = [
   '/dfir/grc/hub',
   '/dfir/frameworks/hub',
   '/threatintel/digital-selection',
+  '/threatintel/adversarygraph',
   '/threatintel/ai-security',
   '/threatintel/feeds/hub',
   '/threatintel/malware/hub',

@@ -1191,6 +1191,8 @@ import { threatFeedRouter } from './routes/threatfeed-edge-tools';
 import { reconSourcesRouter } from './routes/recon-sources-edge-tools';
 import { vulnologyRouter } from './routes/vulnology-edge-tools';
 import { digitalSelectionRouter } from './routes/digital-selection-edge-tools';
+import { artexIntelRouter } from './routes/artex-intel-edge-tools';
+import { adversaryGraphRouter } from './routes/adversarygraph-edge-tools';
 import { darkusRouter } from './routes/darkus';
 import { aadRouter } from './routes/aad-edge-tools';
 import { artRouter } from './routes/art-edge-tools';
@@ -2420,6 +2422,16 @@ app.route('/api/v1', vulnologyRouter);
 // ships in public/data/digital-selection/; all routes are read-only and
 // key-gated like every other /api/v1/* route.
 app.route('/api/v1', digitalSelectionRouter);
+
+// ARTEX Intel — MIT-licensed IOC lookup from intel-sauron-ai/artex_intel
+// (3,500+ indicators, source register, coverage). Data ships in
+// public/data/artex-intel/ built by scripts/sync-artex-intel.mjs.
+app.route('/api/v1', artexIntelRouter);
+
+// 1200km / AdversaryGraph / Threat Matrix — metadata-only reference mirror
+// (no reuse licence: factual metadata + deep links only). Data ships in
+// public/data/adversarygraph/ built by scripts/sync-adversarygraph.mjs.
+app.route('/api/v1', adversaryGraphRouter);
 
 // Darkus — in-site reimplementation of the Darkus onion searcher. Only the
 // Ahmia clear-web search and banned list are proxied; onion engines deep-link.

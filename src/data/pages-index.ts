@@ -4676,6 +4676,15 @@ const THREATINTEL_PAGES: readonly PageEntry[] = [
     keywords: ['digital selection', 'osint', 'catalog', 'tools', 'workflows', 'frameworks', 'records'],
   },
   {
+    path: '/threatintel/adversarygraph',
+    label: 'AdversaryGraph & Threat Matrix',
+    description:
+      'Metadata-only reference for the 1200km CTI research index, AdversaryGraph and the Threat Matrix ATT&CK workspace — versions, capabilities and deep links.',
+    sectionLabel: 'Threat Intel · CTI Research',
+    group: 'threatintel',
+    keywords: ['adversarygraph', '1200km', 'threat matrix', 'att&ck', 'cti research', 'detection engineering'],
+  },
+  {
     path: '/dfir/darkus',
     label: 'Darkus',
     description:

@@ -339,6 +339,7 @@ export const PRERENDERED_ROUTES = new Map<string, string>([
   ['/dfir/grc/hub', '/__prerendered/dfir__grc__hub'],
   ['/dfir/frameworks/hub', '/__prerendered/dfir__frameworks__hub'],
   ['/threatintel/digital-selection', '/__prerendered/threatintel__digital-selection'],
+  ['/threatintel/adversarygraph', '/__prerendered/threatintel__adversarygraph'],
   ['/threatintel/ai-security', '/__prerendered/threatintel__ai-security'],
   ['/threatintel/feeds/hub', '/__prerendered/threatintel__feeds__hub'],
   ['/threatintel/malware/hub', '/__prerendered/threatintel__malware__hub'],

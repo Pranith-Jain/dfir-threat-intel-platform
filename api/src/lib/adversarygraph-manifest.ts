@@ -1,0 +1,1 @@
+../../../worker/lib/adversarygraph-manifest.ts
