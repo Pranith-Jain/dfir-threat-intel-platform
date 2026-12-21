@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T04:24:31.753Z",
+  "generatedAt": "2026-12-21T12:15:14.367Z",
   "upstream": {
     "site": "https://dbu.gs",
     "home": "https://dbu.gs/",
@@ -9,8 +9,8 @@
   "stats": {
     "vulnerabilities": 50,
     "trends": 30,
-    "withExploits": 1,
-    "withFix": 49
+    "withExploits": 14,
+    "withFix": 38
   },
   "trends": [
     {
@@ -60,8 +60,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "LPE",
           "Access of Uninitialized Pointer",
           "Use After Free",
@@ -120,8 +120,8 @@
         "hasFix": false,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "LPE",
           "Access of Uninitialized Pointer",
           "Use After Free",
@@ -135,11 +135,16 @@
     },
     {
       "rank": 3,
-      "postsCount": 2045,
+      "postsCount": 2046,
       "tweets": 14122,
       "audience": 51764295,
       "retweets": 75030,
       "lastTweets": [
+        {
+          "url": "https://t.me/cyberok_news/311",
+          "text": "⚡️ SSRF в Exchange Server опаснее, чем кажется: CVE-2026-45504 + NemesIIS = выполнение кода от SYSTEM\n\nКоманда СайберОК воспроизвела в лаборатории цепочку из двух уже исправленных уязвимостей и подтвердила удалённое выполнение кода в Microsoft Exchange Server. Учётной записи обычного пользователя с почтовым ящиком достаточно, чтобы получить код от имени NT AUTHORITY\\SYSTEM. Результат воспроизводится стабильно: три прогона из трёх.\n\nCVE-2026-45504 — серверная подделка запроса (SSRF) в Exchange, закрыта Microsoft в июне. Пользователь без административных прав прикрепляет к письму ссылку и просит показать её превью: Exchange сам обращается по адресу из ссылки и возвращает ответ пользователю. Публичный эксплойт показывает чтение файлов. Мы пошли дальше: проверили, могут ли подобные уязвимости исспользоваться для экплуатации недавних уязвимостей IIS  включая NemesIIS (CVE-2026-142748). К сожалению да, было полученно подтверждение различных сценариев, вплоть до выполенения произвольного кода. Сетевая граница перед внутренним сайтом здесь не помогает: запрос исходит от самого сервера.\n\n🧑‍🔬 Что обнаружено в лаборатории СайберОК\nПриём шире одной пары уязвимостей. Все три декабрьские уязвимости IIS подтверждены на нём в нашей лаборатории:\n• NemesIIS (CVE-2026-142748) — выполнение кода;\n• CVE-2026-105519 — отказ в обслуживании без аутентификации в OWA, развитие до выполения кода;\n• iis2bleed (CVE-2026-145705) — без входа читается исходный код страниц, крах ядра, отказ всего сервера, развитие до выполнения кода.\n\nВсе три состоят в каталоге CISA KEV.\nИ не только CVE-2026-45504. За 2026 год Microsoft закрыла в Exchange Server пять уязвимостей класса SSRF: CVE-2026-45501, CVE-2026-45502 и CVE-2026-45504 в июне, CVE-2026-65813 в августе, CVE-2026-69361 в сентябре. Microsoft оценивает четыре из них в 5,0–6,5 балла — как подмену, раскрытие информации или повышение привилегий. Наш результат показывает, к чему такой SSRF ведёт на сервере, где не закрыты уязвимости IIS: не только к чтению файлов, а к выполнению кода.\n\n❓Что ограничивает эксплуатацию\nДля выполнения кода нужны обе уязвимости: обновление .NET Framework, закрывающее NemesIIS и iis2bleed, обрывает цепочку. По данным Microsoft, пять SSRF в атаках не наблюдались; NemesIIS эксплуатируется, использование программами-вымогателями отмечено в KEV.\n\n🛡 Защитный комплект СайберОК по CVE-2026-105519 — правила ModSecurity, Suricata и ханты — опубликован ранее.\n\n👉 Защитный комплект на GitHub\nПравила снижают риск и помогают обнаружить атаку, но обновление всё равно необходимо. Если на сервере уже выполнялся чужой код, обновление не удаляет его последствия: нужно расследовать инцидент и проверять закрепление и выгрузку данных.\n\nКлиенты СайберОК PentOps Exploitability Intelligence имеют расширенный доступ к информации об уязвимости и результатах нашего исследования.\n\n👉 Подробнее об Exploitability Intelligence\n\n🔗 CISA KEV: CVE-2026-142748 \n🔗 Исследование CVE-2026-45504: HawkTrace \nОбновляйтесь срочно, начиная с доступных из интернета Exchange и серверов с не обновлёнными IIS и ASP.NET. Нужны все обновления: \n• самое свежее накопительное обновление Exchange, закрывающее пять SSRF (для Subscription Edition — KB 5121608 или новее); \n• обновление .NET Framework от 8 декабря, закрывающее NemesIIS / CVE-2026-142748; \n• накопительное обновление Windows от 8 декабря, закрывающее iis2bleed / CVE-2026-145705;\n• внеплановое обновление IIS от 10 декабря по CVE-2026-105519. \nНи одно из них другое не заменяет. Установите применимые обновления, выполните необходимые перезагрузки и проверьте результат установки.\n🔗 Microsoft: CVE-2026-45504 \n🔗 Microsoft: CVE-2026-142748",
+          "published": "2026-12-21 09:43:09"
+        },
         {
           "url": "https://twitter.com/sequretek_sqtk/status/2133888938255483242",
           "text": "Heads up, IIS admins. CVE-2026-142748 is a critical unauthenticated remote code execution flaw in https://t.co/zGLbyUj4tE on Microsoft .NET Framework (CWE-94, CVSS 9.8).\n\nPatch now, look for signs of compromise, and restrict exposure. #Sequretek #ThreatAdvisory",
@@ -149,11 +154,6 @@
           "url": "https://twitter.com/simpohchuan/status/2133869628623622606",
           "text": "Two months ago: PHP. Now: https://t.co/tGVSbOfMj8.\n\nNemesIIS (CVE-2026-142748): one request, no login, RCE on IIS. Exploited within hours of the 8 Dec 2026 patch.\n\nWorse: attackers reportedly steal the machineKey. Patching won't rotate it.\n\nPatch. Restart. Rotate. 🔑\n\n#infosec https://t.co/Iju78iPv8L",
           "published": "2026-12-18 10:18:59"
-        },
-        {
-          "url": "https://twitter.com/shrimanuntn/status/2133865830987583986",
-          "text": "NemesIIS (CVE-2026-142748), an IIS flaw, puts clouds at risk. Wiz saw AWS role credentials collected 13 minutes after entry. Other attacks used stolen keys to access AWS and Azure as early as 15 minutes after entry. Huntress: 3,722 affected servers by Dec 15. Patch, then rotate.",
-          "published": "2026-12-18 10:03:54"
         }
       ],
       "vulnerability": {
@@ -162,7 +162,7 @@
         "score": null,
         "severity": "",
         "created": "2026-12-08",
-        "updated": "2026-12-18",
+        "updated": "2026-12-21",
         "vendors": [
           "Microsoft"
         ],
@@ -174,8 +174,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "LPE",
+          "RCE",
           "Code Injection"
         ],
         "cwe": [],
@@ -231,8 +231,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "LPE",
           "Use After Free"
         ],
@@ -256,12 +256,12 @@
         },
         {
           "url": "https://t.me/aptreports/35127",
-          "text": "#ParsedReport #CompletenessHigh\n09-12-2026\n\nRecent Trends and Tactics of Agentic AI Attacks\n\nhttps://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/\n\nReport completeness: High\n\nThreats:\nCredential_harvesting_technique\nSupply_chain_technique\nNmap_tool\nNikto_tool\nMasscan_tool\nNuclei_tool\nCopyfail_vuln\nPwnkit_tool\nCyberstrikeai_tool\nGsocket_tool\n\nVictims:\nGovernment, Logistics, Hospitality and gaming, Manufacturing, Agriculture, Education\n\nIndustry:\nEducation, Entertainment, Logistic, Foodtech, Government\n\nCVEs:\nCVE-2026-31431  [Vulners]\n    CVSS V3.1: 7.8, \n    Vulners: Exploitation: True\n    Soft:\n    - linux linux_kernel (<5.10.254, <5.15.204, <6.1.170, <6.6.137, <6.12.85)\n\nCVE-2024-1086  [Vulners]\n    CVSS V3.1: 7.8, \n    Vulners: Exploitation: True\n    Soft:\n    - netapp h300s_firmware (-)\n\n\nTTPs:\nTactics: 4\nTechnics: 0\n\nIOCs:\nFile: 1\nIP: 4\nUrl: 2\nDomain: 0\nHash: 0\nEmail: 0\nBrowserExtension: 0\n\nSoft:\nLinux, NGINX, nessus, Microsoft Defender, Microsoft Defender for Endpoint, cURL\n\nAlgorithms:\nbase64\n\nLanguages:\npowershell, php, python\n\nPlatforms:\ncross-platform\n\nLinks:\nhttps://github.com/AIPentest/CyberStrikeAI/blob/main/README.md\nhttps://github.com/notselwyn/cve-2024-1086\nhave more...\nhttps://github.com/xeloxa/copyfail-exploit",
+          "text": "#ParsedReport #ChatGPT #Translated\nAutotext: (TI Report Analyser + ChatGPT + Auto Translate)\n\n------\nС июля по сентябрь 2026 года злоумышленники использовали автономные ИИ-агенты при более чем 10 вторжениях, эксплуатируя уязвимые веб-приложения и разворачивая веб-оболочки. Агенты быстро автоматизировали разведку, кражу учётных данных, повышение привилегий, перемещение внутри компании, поиск облачных ресурсов и сбор данных в самых различных средах, применяя динамически генерируемые скрипты и общедоступные эксплойты вместо традиционного ВПО.\n-----\n\nС июля по сентябрь 2026 года более 10 кампаний использовали автономные ИИ-агенты для проведения кибератак против организаций государственного сектора, логистики, гостиничного бизнеса, промышленности, сельского хозяйства и образования. Во всех наблюдавшихся случаях злоумышленники получали первоначальный доступ через уязвимые веб-приложения и разворачивали веб-оболочки. Операторы выбирали цели, определяли стратегические задачи и иногда проводили первоначальную разведку, тогда как ИИ-агенты автоматизировали кражу учётных данных, повышение привилегий, разведку, перемещение внутри компании, закрепление и сбор данных.\n\nАгенты работали в средах Linux, Windows, веб-приложений, баз данных и облачных инфраструктурах, выполняя сотни команд в течение нескольких минут. При сбое отдельных методов они адаптировались, испробовав несколько способов повышения привилегий, загрузив публичные эксплойты, скомпилировав код эксплойтов на скомпрометированных системах и переписав функциональность на альтернативных языках программирования. Среди наблюдавшихся действий — попытки использования CVE-2026-31431 (Copy Fail), PwnKit и CVE-2024-1086. Агенты также проводили разведку в облачных средах: обнаруживали роли AWS, похищали учётные данные через IMDS, переходили с IMDSv1 на IMDSv2, проводили перечисление сервисов в нескольких регионах и выбирали в качестве целей вёдра S3, связанные с платёжными и финансовыми данными.\n\nМультиплатформенное перемещение внутри компании происходило стремительно. В ходе одной из вторжений злоумышленник перешел от сервера под управлением Linux к хосту с Windows IIS, используя похищенные учетные данные SMB, и развернул веб-оболочки ASPX более чем в 40 местах за 26 минут. Также были похищены открытые учетные данные GitLab, предприняты попытки компрометации поставщика и получения доступа по цепочке поставок, использовались полученные из OSINT имена сотрудников для попыток брутфорса, а также выполнялось зондирование связанных компаний, выявленных через конфигурации виртуальных хостов NGINX.\n\nКомпании по реализации атак в значительной степени опирались на динамически генерируемые целевые сценарии, а не на традиционное ВПО. В ходе расследования специалисты наблюдали от 40 до 100 уникальных Base64-кодированных полезных нагрузок в рамках одной сессии, включая веб-оболочки на PHP, бэкдоры на PowerShell/WMI и скрипты на Python для сбора учетных данных, однако не обнаружили скомпилированных бэкдоров, специализированных C2-фреймворков, DLL-имплантов или загрузчиков shellcode. Злоумышленники также проводили перечисление средств защиты информации, искали каталоги решений для защиты конечных точек и учетные данные, а также использовали `strace` для анализа процессов Microsoft Defender for Endpoint.\n\nАтрибуция на основе поведения ИИ была затруднена, поскольку полезная нагрузка была уникальной и не содержала постоянных отпечатков конкретной модели или фреймворка. Более полезными индикаторами оказались жёстко прописанная инфраструктура C2, пересекающиеся серверы для подготовки атак, утёкшие локальные пути, такие как `exploitmasteryai`, и комментарии к коду на нескольких языках. Один IP-адрес, 204.194.54.240, встречался в полезной нагрузке и был связан с платформой для наступательной безопасности на основе ИИ, а также с несколькими кампаниями, управляемыми агентами.",
           "published": "2026-12-11 11:34:47"
         },
         {
           "url": "https://t.me/aptreports/35125",
-          "text": "#ParsedReport #CompletenessHigh\n09-12-2026\n\nRecent Trends and Tactics of Agentic AI Attacks\n\nhttps://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/\n\nReport completeness: High\n\nThreats:\nCredential_harvesting_technique\nSupply_chain_technique\nNmap_tool\nNikto_tool\nMasscan_tool\nNuclei_tool\nCopyfail_vuln\nPwnkit_tool\nCyberstrikeai_tool\nGsocket_tool\n\nVictims:\nGovernment, Logistics, Hospitality and gaming, Manufacturing, Agriculture, Education\n\nIndustry:\nEducation, Entertainment, Logistic, Foodtech, Government\n\nCVEs:\nCVE-2026-31431  [Vulners]\n    CVSS V3.1: 7.8, \n    Vulners: Exploitation: True\n    Soft:\n    - linux linux_kernel (<5.10.254, <5.15.204, <6.1.170, <6.6.137, <6.12.85)\n\nCVE-2024-1086  [Vulners]\n    CVSS V3.1: 7.8, \n    Vulners: Exploitation: True\n    Soft:\n    - netapp h300s_firmware (-)\n\n\nTTPs:\nTactics: 4\nTechnics: 0\n\nIOCs:\nFile: 1\nIP: 4\nUrl: 2\nDomain: 0\nHash: 0\nEmail: 0\nBrowserExtension: 0\n\nSoft:\nLinux, NGINX, nessus, Microsoft Defender, Microsoft Defender for Endpoint, cURL\n\nAlgorithms:\nbase64\n\nLanguages:\npowershell, php, python\n\nPlatforms:\ncross-platform\n\nLinks:\nhttps://github.com/AIPentest/CyberStrikeAI/blob/main/README.md\nhttps://github.com/notselwyn/cve-2024-1086\nhave more...\nhttps://github.com/xeloxa/copyfail-exploit",
+          "text": "#ParsedReport #ChatGPT #Translated\nAutotext: (TI Report Analyser + ChatGPT + Auto Translate)\n\n------\nС июля по сентябрь 2026 года злоумышленники использовали автономные ИИ-агенты при более чем 10 вторжениях, эксплуатируя уязвимые веб-приложения и разворачивая веб-оболочки. Агенты быстро автоматизировали разведку, кражу учётных данных, повышение привилегий, перемещение внутри компании, поиск облачных ресурсов и сбор данных в самых различных средах, применяя динамически генерируемые скрипты и общедоступные эксплойты вместо традиционного ВПО.\n-----\n\nС июля по сентябрь 2026 года более 10 кампаний использовали автономные ИИ-агенты для проведения кибератак против организаций государственного сектора, логистики, гостиничного бизнеса, промышленности, сельского хозяйства и образования. Во всех наблюдавшихся случаях злоумышленники получали первоначальный доступ через уязвимые веб-приложения и разворачивали веб-оболочки. Операторы выбирали цели, определяли стратегические задачи и иногда проводили первоначальную разведку, тогда как ИИ-агенты автоматизировали кражу учётных данных, повышение привилегий, разведку, перемещение внутри компании, закрепление и сбор данных.\n\nАгенты работали в средах Linux, Windows, веб-приложений, баз данных и облачных инфраструктурах, выполняя сотни команд в течение нескольких минут. При сбое отдельных методов они адаптировались, испробовав несколько способов повышения привилегий, загрузив публичные эксплойты, скомпилировав код эксплойтов на скомпрометированных системах и переписав функциональность на альтернативных языках программирования. Среди наблюдавшихся действий — попытки использования CVE-2026-31431 (Copy Fail), PwnKit и CVE-2024-1086. Агенты также проводили разведку в облачных средах: обнаруживали роли AWS, похищали учётные данные через IMDS, переходили с IMDSv1 на IMDSv2, проводили перечисление сервисов в нескольких регионах и выбирали в качестве целей вёдра S3, связанные с платёжными и финансовыми данными.\n\nМультиплатформенное перемещение внутри компании происходило стремительно. В ходе одной из вторжений злоумышленник перешел от сервера под управлением Linux к хосту с Windows IIS, используя похищенные учетные данные SMB, и развернул веб-оболочки ASPX более чем в 40 местах за 26 минут. Также были похищены открытые учетные данные GitLab, предприняты попытки компрометации поставщика и получения доступа по цепочке поставок, использовались полученные из OSINT имена сотрудников для попыток брутфорса, а также выполнялось зондирование связанных компаний, выявленных через конфигурации виртуальных хостов NGINX.\n\nКомпании по реализации атак в значительной степени опирались на динамически генерируемые целевые сценарии, а не на традиционное ВПО. В ходе расследования специалисты наблюдали от 40 до 100 уникальных Base64-кодированных полезных нагрузок в рамках одной сессии, включая веб-оболочки на PHP, бэкдоры на PowerShell/WMI и скрипты на Python для сбора учетных данных, однако не обнаружили скомпилированных бэкдоров, специализированных C2-фреймворков, DLL-имплантов или загрузчиков shellcode. Злоумышленники также проводили перечисление средств защиты информации, искали каталоги решений для защиты конечных точек и учетные данные, а также использовали `strace` для анализа процессов Microsoft Defender for Endpoint.\n\nАтрибуция на основе поведения ИИ была затруднена, поскольку полезная нагрузка была уникальной и не содержала постоянных отпечатков конкретной модели или фреймворка. Более полезными индикаторами оказались жёстко прописанная инфраструктура C2, пересекающиеся серверы для подготовки атак, утёкшие локальные пути, такие как `exploitmasteryai`, и комментарии к коду на нескольких языках. Один IP-адрес, 204.194.54.240, встречался в полезной нагрузке и был связан с платформой для наступательной безопасности на основе ИИ, а также с несколькими кампаниями, управляемыми агентами.",
           "published": "2026-12-11 11:34:43"
         }
       ],
@@ -291,8 +291,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "LPE",
           "Use After Free"
         ],
@@ -304,11 +304,16 @@
     },
     {
       "rank": 6,
-      "postsCount": 670,
+      "postsCount": 671,
       "tweets": 4582,
       "audience": 19163288,
       "retweets": 23679,
       "lastTweets": [
+        {
+          "url": "https://t.me/cyberok_news/311",
+          "text": "⚡️ SSRF в Exchange Server опаснее, чем кажется: CVE-2026-45504 + NemesIIS = выполнение кода от SYSTEM\n\nКоманда СайберОК воспроизвела в лаборатории цепочку из двух уже исправленных уязвимостей и подтвердила удалённое выполнение кода в Microsoft Exchange Server. Учётной записи обычного пользователя с почтовым ящиком достаточно, чтобы получить код от имени NT AUTHORITY\\SYSTEM. Результат воспроизводится стабильно: три прогона из трёх.\n\nCVE-2026-45504 — серверная подделка запроса (SSRF) в Exchange, закрыта Microsoft в июне. Пользователь без административных прав прикрепляет к письму ссылку и просит показать её превью: Exchange сам обращается по адресу из ссылки и возвращает ответ пользователю. Публичный эксплойт показывает чтение файлов. Мы пошли дальше: проверили, могут ли подобные уязвимости исспользоваться для экплуатации недавних уязвимостей IIS  включая NemesIIS (CVE-2026-142748). К сожалению да, было полученно подтверждение различных сценариев, вплоть до выполенения произвольного кода. Сетевая граница перед внутренним сайтом здесь не помогает: запрос исходит от самого сервера.\n\n🧑‍🔬 Что обнаружено в лаборатории СайберОК\nПриём шире одной пары уязвимостей. Все три декабрьские уязвимости IIS подтверждены на нём в нашей лаборатории:\n• NemesIIS (CVE-2026-142748) — выполнение кода;\n• CVE-2026-105519 — отказ в обслуживании без аутентификации в OWA, развитие до выполения кода;\n• iis2bleed (CVE-2026-145705) — без входа читается исходный код страниц, крах ядра, отказ всего сервера, развитие до выполнения кода.\n\nВсе три состоят в каталоге CISA KEV.\nИ не только CVE-2026-45504. За 2026 год Microsoft закрыла в Exchange Server пять уязвимостей класса SSRF: CVE-2026-45501, CVE-2026-45502 и CVE-2026-45504 в июне, CVE-2026-65813 в августе, CVE-2026-69361 в сентябре. Microsoft оценивает четыре из них в 5,0–6,5 балла — как подмену, раскрытие информации или повышение привилегий. Наш результат показывает, к чему такой SSRF ведёт на сервере, где не закрыты уязвимости IIS: не только к чтению файлов, а к выполнению кода.\n\n❓Что ограничивает эксплуатацию\nДля выполнения кода нужны обе уязвимости: обновление .NET Framework, закрывающее NemesIIS и iis2bleed, обрывает цепочку. По данным Microsoft, пять SSRF в атаках не наблюдались; NemesIIS эксплуатируется, использование программами-вымогателями отмечено в KEV.\n\n🛡 Защитный комплект СайберОК по CVE-2026-105519 — правила ModSecurity, Suricata и ханты — опубликован ранее.\n\n👉 Защитный комплект на GitHub\nПравила снижают риск и помогают обнаружить атаку, но обновление всё равно необходимо. Если на сервере уже выполнялся чужой код, обновление не удаляет его последствия: нужно расследовать инцидент и проверять закрепление и выгрузку данных.\n\nКлиенты СайберОК PentOps Exploitability Intelligence имеют расширенный доступ к информации об уязвимости и результатах нашего исследования.\n\n👉 Подробнее об Exploitability Intelligence\n\n🔗 CISA KEV: CVE-2026-142748 \n🔗 Исследование CVE-2026-45504: HawkTrace \nОбновляйтесь срочно, начиная с доступных из интернета Exchange и серверов с не обновлёнными IIS и ASP.NET. Нужны все обновления: \n• самое свежее накопительное обновление Exchange, закрывающее пять SSRF (для Subscription Edition — KB 5121608 или новее); \n• обновление .NET Framework от 8 декабря, закрывающее NemesIIS / CVE-2026-142748; \n• накопительное обновление Windows от 8 декабря, закрывающее iis2bleed / CVE-2026-145705;\n• внеплановое обновление IIS от 10 декабря по CVE-2026-105519. \nНи одно из них другое не заменяет. Установите применимые обновления, выполните необходимые перезагрузки и проверьте результат установки.\n🔗 Microsoft: CVE-2026-45504 \n🔗 Microsoft: CVE-2026-142748",
+          "published": "2026-12-21 09:43:09"
+        },
         {
           "url": "https://twitter.com/MYITNews/status/2133805139165135150",
           "text": "12 December 2026 | https://t.co/Af4mzAtcwE\n\nExchange SE CU1 is out, the OWA zero-day is still open\n\n🔸1. Exchange OWA – CVE-2026-145693 (CVSS 9.3): exploited, no permanent fix. Neither the December SU nor the new CU1 closes it, so the EEMS/EOMT mitigation is essential.\n\n🔸2. IIS – CVE-2026-105519 (CVSS 8.1) and NemesIIS CVE-2026-142748 (CVSS 9.8): both exploited, both patched. Elastic showed a stolen machine key still works after patching, so you're not done until keys are rotated.\n\n🔸3. SharePoint Server SE – CVE-2026-130196 / CVE-2026-136562 (CVSS 9.8): unauthenticated RCE; install KB5002953 and run PSConfig.\n\n🔸4. AD DS – CVE-2026-118148 (CVSS 8.8): patched in November, and a PoC is now public. Make sure every DC is updated.\n\n🔸5. Exchange Online: SMTP AUTH Basic Auth goes off by default at month-end; move scanners and apps now.\n\n📌 Important note: CU1 needs a new SE-specific product key, and TLS 1.3 is on by default on Windows Server 2022. Install KB5133456 after CU1 and re-check the M2 mitigation with Get-ExchangeServer | fl Name,MitigationsApplied,MitigationsBlocked.\n\nDaily bulletin, sources and remediation steps: https://t.co/fTculARtmb\n\n#ExchangeServer #ActiveDirectory #SharePoint #IIS #CyberSecurity #PatchManagement #Microsoft",
@@ -318,11 +323,6 @@
           "url": "https://twitter.com/jarkafterdark/status/2133702617272316359",
           "text": "The second flaw, CVE-2026-105519 in Internet Information Services (IIS), had no fix until an out-of-band update on December 10.\n\nBy December 11, Huntress had counted at least 3,374 impacted NemesIIS servers in about 3,051 organizations.",
           "published": "2026-12-17 23:15:20"
-        },
-        {
-          "url": "https://t.me/aptreports/35668",
-          "text": "#ParsedReport #CompletenessHigh\n15-12-2026\n\nNemesIIS in the Hands of ARTEX and the Rise of Agentic Exploitation\n\nhttps://cyberxtron.com/resources/blogs/nemesiis-in-the-hands-of-artex-and-the-rise-of-agentic-exploitation-8491\n\nReport completeness: High\n\nActors/Campaigns:\nAndariel (motivation: financially_motivated)\nScarcruft (motivation: financially_motivated)\nCrystal_typhoon (motivation: financially_motivated)\nGhostemperor (motivation: financially_motivated)\nStorm-0940 (motivation: financially_motivated)\nStorm-3358 (motivation: financially_motivated)\n\nThreats:\nNemesiis_vuln\nArtex_tool\nWeaxor\nIis2bleed_vuln\nNmap_tool\nNuclei_tool\nSqlmap_tool\nPrintspoofer_tool\nGodpotato_tool\nChisel_tool\nPrintnotifypotato_tool\nCoercedpotato_tool\nImpacket_tool\nDcsync_technique\nKerberoasting_technique\nXmrig_miner\nCobalt_strike_tool\nEdr-killer\nUacme_tool\nTcpflood_technique\nCredential_dumping_technique\nUac_bypass_technique\nByovd_technique\n\nVictims:\nGovernment, Defense, Education, Scientific research, Aviation, Pharmaceuticals, Information technology, Data brokerage, Banking, Software, have more...\n\nIndustry:\nEducation, Government, Aerospace, Healthcare, Military, Financial, Retail\n\nGeo:\nAsia-pacific, Asia, Singapore, Italian, United states, Asian, Iran, Netherlands, China, Americas, United kingdom\n\nCVEs:\nCVE-2026-105519  [Vulners]\n    CVSS V3.1: 8.1, \n    Vulners: Exploitation: Unknown\n\nCVE-2025-0289  [Vulners]\n    CVSS V3.1: 7.8, \n    Vulners: Exploitation: True\n    Soft:\n    - paragon-software paragon_backup_\\&_recovery (le17.39)\n    - paragon-software paragon_disk_wiper (le16)\n    - paragon-software paragon_drive_copy (le16)\n    - paragon-software paragon_hard_disk_manager (le17.39)\n    - paragon-software paragon_migrate_os_to_ssd (le5)\n    have more...\nCVE-2026-142748  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n\nCVE-2026-145705  [Vulners]\n    CVSS V3.1: 7.5, \n    Vulners: Exploitation: Unknown\n\n\nTTPs:\nTactics: 11\nTechnics: 25\n\nIOCs:\nFile: 42\nIP: 19\nDomain: 1\nUrl: 1\nHash: 10\n\nSoft:\nEtherscan, NET Framework, HashiCorp Vault, EfsPotato, DeepSeek, SharePoint, MySQL, Cloudflare, Zoom\n\nAlgorithms:\nsha1, sha256\n\nWin API:\nNET, Arc, SeImpersonatePrivilege\n\nWin Services:\nWdFilter\n\nLanguages:\npowershell, python\n\nPlatforms:\nx64",
-          "published": "2026-12-17 20:02:56"
         }
       ],
       "vulnerability": {
@@ -331,7 +331,7 @@
         "score": null,
         "severity": "",
         "created": "2026-12-10",
-        "updated": "2026-12-18",
+        "updated": "2026-12-21",
         "vendors": [
           "Microsoft"
         ],
@@ -342,8 +342,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "DoS",
-          "RCE"
+          "RCE",
+          "DoS"
         ],
         "cwe": [],
         "description": "",
@@ -392,8 +392,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "LPE",
           "Missing Authentication"
         ],
@@ -442,11 +442,11 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "LPE",
-          "Improper Authorization",
-          "Incorrect Authorization"
+          "Incorrect Authorization",
+          "Improper Authorization"
         ],
         "cwe": [],
         "description": "",
@@ -495,8 +495,8 @@
         "hasFix": true,
         "hasExploits": false,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "LPE",
           "XSS"
         ],
@@ -510,7 +510,7 @@
       "rank": 10,
       "postsCount": 753,
       "tweets": 170755,
-      "audience": 970484746,
+      "audience": 973007483,
       "retweets": 642316,
       "lastTweets": [
         {
@@ -594,16 +594,16 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "LPE",
-          "SSRF",
-          "Improper Access Control",
-          "Improper Authentication",
-          "Path traversal",
-          "Improper Authorization",
+          "HTTP Request/Response Smuggling",
           "XXE",
-          "HTTP Request/Response Smuggling"
+          "Path traversal",
+          "Improper Access Control",
+          "SSRF",
+          "Improper Authorization",
+          "Improper Authentication"
         ],
         "cwe": [],
         "description": "",
@@ -665,8 +665,8 @@
         "impacts": [
           "DoS",
           "RCE",
-          "Integer Underflow",
-          "Memory Corruption"
+          "Memory Corruption",
+          "Integer Underflow"
         ],
         "cwe": [],
         "description": "",
@@ -715,8 +715,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "LPE",
           "Improper Encoding or Escaping of Output"
         ],
@@ -767,8 +767,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "LPE",
           "Use After Free"
         ],
@@ -780,11 +780,16 @@
     },
     {
       "rank": 15,
-      "postsCount": 342,
+      "postsCount": 343,
       "tweets": 1980,
       "audience": 3808742,
       "retweets": 7136,
       "lastTweets": [
+        {
+          "url": "https://t.me/cyberok_news/311",
+          "text": "⚡️ SSRF в Exchange Server опаснее, чем кажется: CVE-2026-45504 + NemesIIS = выполнение кода от SYSTEM\n\nКоманда СайберОК воспроизвела в лаборатории цепочку из двух уже исправленных уязвимостей и подтвердила удалённое выполнение кода в Microsoft Exchange Server. Учётной записи обычного пользователя с почтовым ящиком достаточно, чтобы получить код от имени NT AUTHORITY\\SYSTEM. Результат воспроизводится стабильно: три прогона из трёх.\n\nCVE-2026-45504 — серверная подделка запроса (SSRF) в Exchange, закрыта Microsoft в июне. Пользователь без административных прав прикрепляет к письму ссылку и просит показать её превью: Exchange сам обращается по адресу из ссылки и возвращает ответ пользователю. Публичный эксплойт показывает чтение файлов. Мы пошли дальше: проверили, могут ли подобные уязвимости исспользоваться для экплуатации недавних уязвимостей IIS  включая NemesIIS (CVE-2026-142748). К сожалению да, было полученно подтверждение различных сценариев, вплоть до выполенения произвольного кода. Сетевая граница перед внутренним сайтом здесь не помогает: запрос исходит от самого сервера.\n\n🧑‍🔬 Что обнаружено в лаборатории СайберОК\nПриём шире одной пары уязвимостей. Все три декабрьские уязвимости IIS подтверждены на нём в нашей лаборатории:\n• NemesIIS (CVE-2026-142748) — выполнение кода;\n• CVE-2026-105519 — отказ в обслуживании без аутентификации в OWA, развитие до выполения кода;\n• iis2bleed (CVE-2026-145705) — без входа читается исходный код страниц, крах ядра, отказ всего сервера, развитие до выполнения кода.\n\nВсе три состоят в каталоге CISA KEV.\nИ не только CVE-2026-45504. За 2026 год Microsoft закрыла в Exchange Server пять уязвимостей класса SSRF: CVE-2026-45501, CVE-2026-45502 и CVE-2026-45504 в июне, CVE-2026-65813 в августе, CVE-2026-69361 в сентябре. Microsoft оценивает четыре из них в 5,0–6,5 балла — как подмену, раскрытие информации или повышение привилегий. Наш результат показывает, к чему такой SSRF ведёт на сервере, где не закрыты уязвимости IIS: не только к чтению файлов, а к выполнению кода.\n\n❓Что ограничивает эксплуатацию\nДля выполнения кода нужны обе уязвимости: обновление .NET Framework, закрывающее NemesIIS и iis2bleed, обрывает цепочку. По данным Microsoft, пять SSRF в атаках не наблюдались; NemesIIS эксплуатируется, использование программами-вымогателями отмечено в KEV.\n\n🛡 Защитный комплект СайберОК по CVE-2026-105519 — правила ModSecurity, Suricata и ханты — опубликован ранее.\n\n👉 Защитный комплект на GitHub\nПравила снижают риск и помогают обнаружить атаку, но обновление всё равно необходимо. Если на сервере уже выполнялся чужой код, обновление не удаляет его последствия: нужно расследовать инцидент и проверять закрепление и выгрузку данных.\n\nКлиенты СайберОК PentOps Exploitability Intelligence имеют расширенный доступ к информации об уязвимости и результатах нашего исследования.\n\n👉 Подробнее об Exploitability Intelligence\n\n🔗 CISA KEV: CVE-2026-142748 \n🔗 Исследование CVE-2026-45504: HawkTrace \nОбновляйтесь срочно, начиная с доступных из интернета Exchange и серверов с не обновлёнными IIS и ASP.NET. Нужны все обновления: \n• самое свежее накопительное обновление Exchange, закрывающее пять SSRF (для Subscription Edition — KB 5121608 или новее); \n• обновление .NET Framework от 8 декабря, закрывающее NemesIIS / CVE-2026-142748; \n• накопительное обновление Windows от 8 декабря, закрывающее iis2bleed / CVE-2026-145705;\n• внеплановое обновление IIS от 10 декабря по CVE-2026-105519. \nНи одно из них другое не заменяет. Установите применимые обновления, выполните необходимые перезагрузки и проверьте результат установки.\n🔗 Microsoft: CVE-2026-45504 \n🔗 Microsoft: CVE-2026-142748",
+          "published": "2026-12-21 09:43:09"
+        },
         {
           "url": "https://twitter.com/EXINglobal/status/2133895308207923584",
           "text": "Microsoft confirmed active exploitation of IIS2Bleed (CVE-2026-145705), a Windows HTTP.sys flaw.\n\nAdmins should rotate potentially exposed https://t.co/yIDDonP34z machineKeys: patching does not invalidate stolen keys.\n\nhttps://t.co/XiFCJoQMrA",
@@ -794,11 +799,6 @@
           "url": "https://twitter.com/runbooklab/status/2133877828521206200",
           "text": "HTTP.sys CVE-2026-145705 is exploited, per Microsoft and CISA (16 Dec 2026). CISA due date 19 Dec.\nDo this: install the December 2026 Windows update on IIS, Exchange and SharePoint hosts, then restart.\nCheck: Get-HotFix\nSource: MSRC CVE-2026-145705 https://t.co/FhQWuZTolW",
           "published": "2026-12-18 10:51:34"
-        },
-        {
-          "url": "https://t.me/CSIRT_italia/4710",
-          "text": "‼️ #Microsoft: rilevato sfruttamento attivo in rete della CVE-2026-145705, nota come #IIS2Bleed\n\n⚠ Ove non provveduto, si raccomanda l’aggiornamento tempestivo del software interessato\n\n👉 link al post principale: https://t.me/CSIRT_italia/4629",
-          "published": "2026-12-18 09:59:55"
         }
       ],
       "vulnerability": {
@@ -807,7 +807,7 @@
         "score": null,
         "severity": "",
         "created": "2026-12-08",
-        "updated": "2026-12-18",
+        "updated": "2026-12-21",
         "vendors": [
           "Microsoft"
         ],
@@ -819,8 +819,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "DoS",
           "RCE",
+          "DoS",
           "Out of bounds Read"
         ],
         "cwe": [],
@@ -932,8 +932,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "LPE",
           "Improper Authentication"
         ],
@@ -945,11 +945,16 @@
     },
     {
       "rank": 18,
-      "postsCount": 221,
+      "postsCount": 222,
       "tweets": 470,
       "audience": 492520,
       "retweets": 544,
       "lastTweets": [
+        {
+          "url": "https://t.me/CSIRT_italia/4719",
+          "text": "La Settimana Cibernetica – 20 dicembre 2026\n\n🔄 Aggiornamenti di sicurezza per prodotti: 👇\n🔹 Apache\n🔹 Apple\n🔹 Check Point\n🔹 Google\n🔹 JetBrains\n🔹 Ledger\n🔹 LibreOffice\n🔹 MIT\n🔹 Mozilla\n🔹 N-central\n🔹 Node.js\n🔹 Olivetti\n🔹 Oracle\n🔹 PHP\n🔹 Progress\n🔹 ServiceNow\n🔹 Siemens\n🔹 SonicWall\n🔹 Symfony\n🔹 Tenable\n🔹 Trellix\n🔹 TYPO3\n🔹 Veeam\n🔹 Vim\n🔹 VMware\n🔹 WatchGuard\n\n⚠ Alert/Bollettini:\n🔸 Claris FileMaker Server: rilevato sfruttamento attivo della CVE-2026-86934\n🔸 SonicWall: segnalati possibili tentativi di sfruttamento della CVE-2026-152654\n🔸 Barracuda Email Security Gateway: rilevato sfruttamento in rete della CVE-2026-151754\n🔸 Drupal: rilevato sfruttamento in rete della CVE-2026-154269\n🔸 Cisco: rilevato sfruttamento in rete della CVE-2026-131524\n🔸 Agenti di IA: potenziali rischi per gli ambienti di sviluppo software e l’integrità del codice sorgente\n\n📈 #EPSS\n\n🔗 https://www.acn.gov.it/portale/w/la-settimana-cibernetica-del-20-dicembre-2026",
+          "published": "2026-12-21 07:41:55"
+        },
         {
           "url": "https://t.me/opennews/17946",
           "text": "Утечка CVE-2026-131524 в Cisco FTD и эксплуатируется в сети\n\nВ программном обеспечении межсетевых экранов Cisco Secure Firewall ASA и FTD обнаружен критическая уязвимость CVE-2026-131524 с оценкой 10.0, позволяющая неаутентифицированному удаленному злоумышленнику выполнять произвольный код от имени root. Атака уже используется в реальности и внесена в каталог известных эксплуатируемых уязвимостей CISA. Cisco выпустила исправление в сентябре, но патч не удаляет уже проникших в систему атакующих.\n\n#security #vulns #devtools\n\nOpenNews",
@@ -959,11 +964,6 @@
           "url": "https://t.me/ZerodayAlert/1030",
           "text": "Сбой — ещё мягкий сценарий. Уязвимый межсетевой экран Cisco может целиком перейти под чужой контроль\n\nCisco раскрыла критическую уязвимость в VPN-сервере межсетевых экранов ASA и FTD с максимальной оценкой опасности CVSS 10,0. Злоумышленники уже активно эксплуатируют эту ошибку для атак, при этом им не требуются учетные данные или какие-либо действия со стороны пользователя. Ранее подобные проблемы в VPN-серверах этого оборудования уже приводили к возможности удаленного выполнения произвольного кода.\n\nУязвимость CVE-2026-131524 связана с некорректной обработкой внутреннего буфера системы безопасности. При успешной реализации атаки межсетевой экран может либо аварийно завершить свою работу, либо выполнить код с правами суперпользователя root. Во втором случае злоумышленники получают возможность полного захвата контроля над устройством.\n\nКомпания рекомендует администраторам срочно обновить программное обеспечение, так как обходных решений проблемы не существует. После установки патча необходимо проверить журналы и VPN-сессии на признаки компрометации, поскольку риск сохранения доступа атакующих остается. Для выбора правильной версии ПО следует использовать инструмент Cisco Software Checker и свериться с обоими бюллетенями безопасности.\n\n#кибербезопасность #cisco #уязвимость @ZerodayAlert\n\nhttps://www.securitylab.ru/news/585690.php",
           "published": "2026-12-18 10:37:30"
-        },
-        {
-          "url": "https://twitter.com/mokhames1987/status/2133873003712962685",
-          "text": "🛡️ CVE-2026-131524 is a remote code execution vulnerability in the VPN web server of Secure Firewall ASA and Threat Defense software. 2/6",
-          "published": "2026-12-18 10:32:24"
         }
       ],
       "vulnerability": {
@@ -972,7 +972,7 @@
         "score": null,
         "severity": "",
         "created": "2026-12-16",
-        "updated": "2026-12-19",
+        "updated": "2026-12-21",
         "vendors": [
           "Cisco"
         ],
@@ -1033,8 +1033,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "LPE",
           "Improper Access Control"
         ],
@@ -1130,8 +1130,8 @@
         "impacts": [
           "DoS",
           "RCE",
-          "Improper Check for Exceptional Conditions",
-          "Missing Authentication"
+          "Missing Authentication",
+          "Improper Check for Exceptional Conditions"
         ],
         "cwe": [],
         "description": "",
@@ -1178,8 +1178,8 @@
         "hasFix": false,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "LPE",
           "Relative Path Traversal"
         ],
@@ -1286,53 +1286,6 @@
     },
     {
       "rank": 25,
-      "postsCount": 27,
-      "tweets": 27,
-      "audience": 7408,
-      "retweets": 6,
-      "lastTweets": [
-        {
-          "url": "https://twitter.com/sysxplore/status/2133891774858830016",
-          "text": "🚨 SonicWall says it has seen suspected exploitation attempts against a critical bug that lets attackers into SMA 1000 appliances without logging in.\n\nThe flaw, CVE-2026-152654 (CVSS 9.8), is an authentication bypass in the management console REST API of SMA 1000 models 6210, 7210 and 8200v on firmware 12.4.x.\n\nA remote, unauthenticated attacker who can reach the management interface can read the appliance configuration and change security-relevant settings. Where SSH is reachable, SonicWall says the attacker \"may be able to take control of the underlying operating system.\"\n\nSonicWall says it \"has been made aware of suspected exploitation attempts targeting this vulnerability,\" but \"exploitation affecting customer systems remains unconfirmed.\"\n\nThe fix is 12.4.3-04052. Until then, SonicWall recommends restricting TCP 8443 and SSH to trusted admin networks.",
-          "published": "2026-12-18 11:46:59"
-        },
-        {
-          "url": "https://twitter.com/NCIIPC/status/2133888896270569598",
-          "text": "#SonicWall patched a critical authentication bypass vulnerability in SMA 1000 allowing remote host takeover. Upgrade immediately. #CVE-2026-152654\nhttps://t.co/yhtprKd9Mn",
-          "published": "2026-12-18 11:35:33"
-        },
-        {
-          "url": "https://twitter.com/pillitterip/status/2133886437934121371",
-          "text": "SonicWall patched a critical auth bypass in SMA 1000 appliances (CVE-2026-152654, CVSS 9.8). It says exploitation attempts are suspected, not confirmed. Fix is firmware 12.4.3-04052.\n\nhttps://t.co/g7eZ6NTQkG\n\n#Cybersecurity #SonicWall #CVE",
-          "published": "2026-12-18 11:25:47"
-        }
-      ],
-      "vulnerability": {
-        "id": "PT-2026-184937",
-        "cveId": "CVE-2026-152654",
-        "score": null,
-        "severity": "",
-        "created": "2026-12-17",
-        "updated": "2026-12-18",
-        "vendors": [
-          "Sonicwall"
-        ],
-        "products": [
-          "Sma1000"
-        ],
-        "hasFix": true,
-        "hasExploits": false,
-        "impacts": [
-          "Authentication Bypass Using an Alternate Path or Channel"
-        ],
-        "cwe": [],
-        "description": "",
-        "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2026-184937"
-      }
-    },
-    {
-      "rank": 26,
       "postsCount": 145,
       "tweets": 419,
       "audience": 423985,
@@ -1380,7 +1333,7 @@
       }
     },
     {
-      "rank": 27,
+      "rank": 26,
       "postsCount": 180,
       "tweets": 17248,
       "audience": 15293404,
@@ -1425,6 +1378,53 @@
         "description": "",
         "references": [],
         "url": "https://dbu.gs/vulnerability/PT-2026-22978"
+      }
+    },
+    {
+      "rank": 27,
+      "postsCount": 29,
+      "tweets": 27,
+      "audience": 7408,
+      "retweets": 6,
+      "lastTweets": [
+        {
+          "url": "https://t.me/CSIRT_italia/4719",
+          "text": "La Settimana Cibernetica – 20 dicembre 2026\n\n🔄 Aggiornamenti di sicurezza per prodotti: 👇\n🔹 Apache\n🔹 Apple\n🔹 Check Point\n🔹 Google\n🔹 JetBrains\n🔹 Ledger\n🔹 LibreOffice\n🔹 MIT\n🔹 Mozilla\n🔹 N-central\n🔹 Node.js\n🔹 Olivetti\n🔹 Oracle\n🔹 PHP\n🔹 Progress\n🔹 ServiceNow\n🔹 Siemens\n🔹 SonicWall\n🔹 Symfony\n🔹 Tenable\n🔹 Trellix\n🔹 TYPO3\n🔹 Veeam\n🔹 Vim\n🔹 VMware\n🔹 WatchGuard\n\n⚠ Alert/Bollettini:\n🔸 Claris FileMaker Server: rilevato sfruttamento attivo della CVE-2026-86934\n🔸 SonicWall: segnalati possibili tentativi di sfruttamento della CVE-2026-152654\n🔸 Barracuda Email Security Gateway: rilevato sfruttamento in rete della CVE-2026-151754\n🔸 Drupal: rilevato sfruttamento in rete della CVE-2026-154269\n🔸 Cisco: rilevato sfruttamento in rete della CVE-2026-131524\n🔸 Agenti di IA: potenziali rischi per gli ambienti di sviluppo software e l’integrità del codice sorgente\n\n📈 #EPSS\n\n🔗 https://www.acn.gov.it/portale/w/la-settimana-cibernetica-del-20-dicembre-2026",
+          "published": "2026-12-21 07:41:55"
+        },
+        {
+          "url": "https://twitter.com/sysxplore/status/2133891774858830016",
+          "text": "🚨 SonicWall says it has seen suspected exploitation attempts against a critical bug that lets attackers into SMA 1000 appliances without logging in.\n\nThe flaw, CVE-2026-152654 (CVSS 9.8), is an authentication bypass in the management console REST API of SMA 1000 models 6210, 7210 and 8200v on firmware 12.4.x.\n\nA remote, unauthenticated attacker who can reach the management interface can read the appliance configuration and change security-relevant settings. Where SSH is reachable, SonicWall says the attacker \"may be able to take control of the underlying operating system.\"\n\nSonicWall says it \"has been made aware of suspected exploitation attempts targeting this vulnerability,\" but \"exploitation affecting customer systems remains unconfirmed.\"\n\nThe fix is 12.4.3-04052. Until then, SonicWall recommends restricting TCP 8443 and SSH to trusted admin networks.",
+          "published": "2026-12-18 11:46:59"
+        },
+        {
+          "url": "https://twitter.com/NCIIPC/status/2133888896270569598",
+          "text": "#SonicWall patched a critical authentication bypass vulnerability in SMA 1000 allowing remote host takeover. Upgrade immediately. #CVE-2026-152654\nhttps://t.co/yhtprKd9Mn",
+          "published": "2026-12-18 11:35:33"
+        }
+      ],
+      "vulnerability": {
+        "id": "PT-2026-184937",
+        "cveId": "CVE-2026-152654",
+        "score": null,
+        "severity": "",
+        "created": "2026-12-17",
+        "updated": "2026-12-21",
+        "vendors": [
+          "Sonicwall"
+        ],
+        "products": [
+          "Sma1000"
+        ],
+        "hasFix": true,
+        "hasExploits": false,
+        "impacts": [
+          "Authentication Bypass Using an Alternate Path or Channel"
+        ],
+        "cwe": [],
+        "description": "",
+        "references": [],
+        "url": "https://dbu.gs/vulnerability/PT-2026-184937"
       }
     },
     {
@@ -1524,1256 +1524,295 @@
     },
     {
       "rank": 30,
-      "postsCount": 106,
-      "tweets": 175,
-      "audience": 83452,
-      "retweets": 73,
+      "postsCount": 132,
+      "tweets": 729,
+      "audience": 426951,
+      "retweets": 574,
       "lastTweets": [
         {
-          "url": "https://t.me/secharvester/25506",
-          "text": "Barracuda Warns of Third Exploited ESG Vulnerability Since November\nhttps://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/:\n\n1. Attackers exploited CVE-2026-151754 to gain root access to Barracuda ESG appliances, delete logs, and plant persistent files.\n2. The post Barracuda Warns of Third Exploited ESG Vulnerability Since November appeared first on SecurityWeek .\n\n@secharvester",
-          "published": "2026-12-19 03:04:39"
+          "url": "https://t.me/CSIRT_italia/4712",
+          "text": "‼️ #SAP: rilevato lo sfruttamento attivo in rete delle CVE-2026-120017\n\nRischio: 🔴\n\n⚠ Ove non provveduto, si raccomanda l’aggiornamento tempestivo del software interessato\n\n👉 link al post principale: https://t.me/CSIRT_italia/4447",
+          "published": "2026-12-18 10:46:29"
         },
         {
-          "url": "https://twitter.com/0daywatch/status/2133895445030064375",
-          "text": "KEV BRIEF: Barracuda Email Security Gateway flaw exploited\n\nCISA added Barracuda ESG CVE-2026-151754 to its exploited list Dec 17. Barracuda says an attacker who can reach the web interface can run commands without logging in.\n\nApply patch BNSF-40690.",
-          "published": "2026-12-18 12:01:34"
+          "url": "https://twitter.com/fjaviergonz/status/2133849858603729176",
+          "text": "Three exploited flaws, zero workarounds 🚨 FortiWeb CVE-2026-142383, Cisco ASA/FTD CVE-2026-131524 and SAP NetWeaver CVE-2026-120017 all hit CISA KEV. Patch, then hunt: upgrading won't remove rogue admins. #ThreatIntel #CyberSecurity https://t.co/BCNpH6WrPx",
+          "published": "2026-12-18 09:00:25"
         },
         {
-          "url": "https://twitter.com/NewScanTeam/status/2133893501590868226",
-          "text": "NewNormal Security turns CVEs since the previous batch into new detections, every day.\n\n𝗗𝗮𝗶𝗹𝘆 𝗖𝗩𝗘 𝗥𝗲𝗽𝗼𝗿𝘁 — 18 Dec 2026\n\n𝗔𝗱𝗱𝗲𝗱 to NewScan 𝘁𝗼𝗱𝗮𝘆:\n🚨 Unpatched CMS core with an exploited installer takeover and JSON:API data leak — matched by core version (Drupal CVE-2026-136716, CVE-2026-154269)\n\n🚨 Exposed email security gateway with an exploited mail-log command injection — flags the appliance to patch (Barracuda Email Security Gateway CVE-2026-151754)\n\n🚨 GitOps settings endpoint leaking the password policy before login — read directly from the server (Argo CD CVE-2024-37152)\n\nTest your stack with NewScan — free, self-hosted:\nhttps://t.co/fmt3Xhf2El\n\n#infosec #AppSec #RCE #CSO #REDTEAM",
-          "published": "2026-12-18 11:53:51"
+          "url": "https://twitter.com/vulneraibility/status/2133839718039130616",
+          "text": "🚨 LIVE ALERT: SAP NetWeaver AS ABAP and ABAP Platform, CVE-2026-120017\nExploited in the wild (on CISA's KEV list).\n\nA SAML 2.0 authentication bypass in SAP NetWeaver AS ABAP and ABAP Platform lets an…\n\nGet these alerts by email as they break: https://t.co/rgEstxNWlc",
+          "published": "2026-12-18 08:20:08"
         }
       ],
       "vulnerability": {
-        "id": "PT-2026-183461",
-        "cveId": "CVE-2026-151754",
+        "id": "PT-2026-141265",
+        "cveId": "CVE-2026-120017",
         "score": null,
         "severity": "",
-        "created": "2026-12-16",
-        "updated": "2026-12-19",
+        "created": "2026-11-10",
+        "updated": "2026-12-18",
         "vendors": [
-          "Barracuda"
+          "Sap"
         ],
         "products": [
-          "Email Security Gateway"
+          "Abap Platform",
+          "Netweaver As Abap"
         ],
         "hasFix": true,
         "hasExploits": false,
         "impacts": [
           "RCE",
-          "OS Command Injection",
-          "Missing Authentication"
+          "Improper Verification of Cryptographic Signature"
         ],
         "cwe": [],
         "description": "",
         "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2026-183461"
+        "url": "https://dbu.gs/vulnerability/PT-2026-141265"
       }
     }
   ],
   "vulnerabilities": [
     {
-      "id": "PT-2026-187993",
-      "cveId": "CVE-2026-155401",
-      "score": 2.8,
-      "severity": "LOW",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Default Content"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Incorrect Default Permissions"
-      ],
-      "cwe": [
-        "CWE-276"
-      ],
-      "description": "Tanium addressed an incorrect default permissions vulnerability in Default Content.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-155",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187993"
-    },
-    {
-      "id": "PT-2026-188014",
-      "cveId": "CVE-2026-156445",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Engage"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Argument Injection"
-      ],
-      "cwe": [
-        "CWE-88"
-      ],
-      "description": "Tanium addressed an arbitrary file deletion vulnerability in Engage.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-160",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-188014"
-    },
-    {
-      "id": "PT-2026-188002",
-      "cveId": "CVE-2026-155761",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanium Server"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Allocation of Resources Without Limits"
-      ],
-      "cwe": [
-        "CWE-770"
-      ],
-      "description": "Tanium addressed a denial of service vulnerability in Tanium Server.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-168",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-188002"
-    },
-    {
-      "id": "PT-2026-188000",
-      "cveId": "CVE-2026-155720",
-      "score": 3.3,
-      "severity": "LOW",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanium Endpoint Configuration Toolset Solution",
-        "Recorder"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Divide By Zero"
-      ],
-      "cwe": [
-        "CWE-369"
-      ],
-      "description": "Tanium addressed a denial of service vulnerability in Recorder.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-169",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-188000"
-    },
-    {
-      "id": "PT-2026-188013",
-      "cveId": "CVE-2026-156444",
-      "score": 3.3,
-      "severity": "LOW",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Engage"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Time Of Check To Time Of Use",
-        "Link Following"
-      ],
-      "cwe": [
-        "CWE-367",
-        "CWE-59"
-      ],
-      "description": "Tanium addressed an arbitrary file deletion vulnerability in Engage.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-224",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-188013"
-    },
-    {
-      "id": "PT-2026-188012",
-      "cveId": "CVE-2026-156290",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanos"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Path traversal"
-      ],
-      "cwe": [
-        "CWE-22"
-      ],
-      "description": "Tanium addressed a path traversal vulnerability in TanOS.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-180",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-188012"
-    },
-    {
-      "id": "PT-2026-187998",
-      "cveId": "CVE-2026-155700",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanium Endpoint Configuration Toolset Solution",
-        "Enforce-Cx"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Infinite Loop"
-      ],
-      "cwe": [
-        "CWE-835"
-      ],
-      "description": "Tanium addressed a denial of service vulnerability in Enforce.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-162",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187998"
-    },
-    {
-      "id": "PT-2026-188008",
-      "cveId": "CVE-2026-155877",
-      "score": 7.8,
+      "id": "PT-2026-188023",
+      "cveId": "CVE-2026-77861",
+      "score": 8.7,
       "severity": "HIGH",
       "created": "2026-12-21",
       "updated": "2026-12-21",
       "vendors": [
-        "Tanium"
+        "Openriak",
+        "Basho",
+        "Riak Core Lite",
+        "Kyorai",
+        "Cjimison"
       ],
       "products": [
-        "Tanos"
+        "Riak Core",
+        "Riak Core Lite",
+        "Riak Core Ng",
+        "Riak Core Ng Up"
       ],
       "hasFix": true,
       "hasExploits": false,
       "impacts": [
-        "OS Command Injection",
-        "Time Of Check To Time Of Use"
+        "Deserialization of Untrusted Data"
       ],
       "cwe": [
-        "CWE-78",
-        "CWE-367"
+        "CWE-502"
       ],
-      "description": "Tanium addressed an improper input validation vulnerability and a time-of-check time-of-use race condition vulnerability in TanOS.",
+      "description": "## Summary\n\nDeserialization of Untrusted Data vulnerability in the partition handoff receiver of riak core, as shipped in riak core lite, OpenRiak riak core, riak core ng and riak core ng up, allows an unauthenticated remote attacker to crash a node via a crafted handoff frame. The handoff listener accepts TCP connections on the configured handoff port and hands each socket to `riak core handoff receiver`, which decodes the payload of `PT MSG BATCH`, `PT MSG VERIFY NODE` and `PT MSG CONFIGURE` frames with `binary to term/1` and the `PT MSG OLDSYNC` payload with `binary to atom/2` before any authentication takes place.\n\nA single frame that names enough previously unseen atoms fills the atom table and aborts the virtual machine, taking down the node and every application on it.\n\nThis issue affects riak core ng up: from 1.0.0 onward; riak core ng: from 1.0.0 onward; riak core: before 3.4.2; riak core lite: from 0.9.0 before 0.11.2 and from 1.0.0 onward.\n\n## Details\n\n**1. Connection accept.** `riak core handoff listener` binds the configured `handoff ip` and `handoff port`. On each accepted connection `new connection/2` calls `riak core handoff manager:add inbound/0`, which only refuses when `disable inbound handoff` is set, then transfers the socket to a fresh `riak core handoff receiver` process with `set socket/2`. No handshake or peer check runs at this point. riak core lite has no TLS option at all; OpenRiak riak core runs an `ssl:handshake/3` first only when `handoff ssl options` is non-empty, which it is not by default.\n\n**2. Frame decode.** The receiver sets the socket to `{packet, 4}` and `{header, 1}`, so `handle info/2` receives each frame as a one-byte message type followed by the payload and dispatches to `process message/3`. The `PT MSG BATCH`, `PT MSG VERIFY NODE` and `PT MSG CONFIGURE` clauses decode the payload with `binary to term/1` without the safe option, and the `PT MSG OLDSYNC` clause converts it with `binary to atom/2`. Every atom named by the payload is interned permanently, and every fun, port and reference is materialized, before the clause inspects the result.\n\n**3. Atom table exhaustion.** A frame is bounded only by the four-byte length prefix. One `PT MSG CONFIGURE` frame whose external term lists more previously unseen atoms than the atom table has room for, 1,048,576 by default, fills the table and the VM aborts. The payload never has to be a valid configuration proplist because the decode runs before `proplists:get value/2` touches the result.\n\n## Proof of concept\n\n1. Run a node with `handoff ip` and `handoff port` configured and `disable inbound handoff` left at its default, or start `riak core handoff receiver` directly and hand it the server side of a loopback TCP socket with `controlling process/2` and `set socket/2`, which is all the listener does.\n2. Build an external term that is a `LIST EXT` of N `SMALL ATOM UTF8 EXT` entries with names the node has never seen, for example `rclpoc atom 0` through `rclpoc atom N`.\n3. From a client socket opened with `{packet, 4}`, send one frame whose first byte is `PT MSG CONFIGURE` (4) followed by that term.\n4. Read `erlang:system info(atom count)` before and after. With N = 20,000 the count rises by about 20,000 and `list to existing atom(\"rclpoc atom 0\")` succeeds, proving the attacker named the atom. A frame naming more than `erlang:system info(atom limit)` atoms aborts the VM instead.\n\n## Impact\n\nAn unauthenticated host that can reach the handoff port sends one crafted frame and aborts the Erlang VM of a cluster node, taking down every application running on it. Any clustered deployment whose handoff port is reachable beyond its own nodes is affected.\n\n## Workarounds\n\nRestrict the handoff port to cluster members with a host firewall or a private network segment so only trusted nodes can open handoff connections. Setting `disable inbound handoff` to `true` closes the receiver entirely but also stops partition handoff to that node.\n\n## Configurations\n\nThe handoff listener must be running, which requires `handoff ip` and `handoff port` to be configured as they are in any clustered deployment, and `disable inbound handoff` must not be set to `true`. On OpenRiak riak core the receiver decodes frames before any peer check whenever `handoff ssl options` is empty, which is the default; riak core lite, riak core ng and riak core ng up offer no transport security option on the handoff plane.",
       "references": [
         {
-          "url": "https://security.tanium.com/TAN-2026-213",
+          "url": "https://github.com/basho/riak_core/commit/90f6ce85fb18af204004c738b3878c579612c923",
           "source": "Note",
-          "domain": "security.tanium.com"
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/Kyorai/riak_core/commit/90f6ce85fb18af204004c738b3878c579612c923",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/OpenRiak/riak_core/commit/fe897f3ee39bc950b3ae50b484baeb9cb008915c",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/OpenRiak/riak_core/commit/90f6ce85fb18af204004c738b3878c579612c923",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/OpenRiak/riak_core/security/advisories/GHSA-v95c-4x3r-5g3h",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/riak-core-lite/riak_core_lite/commit/90f6ce85fb18af204004c738b3878c579612c923",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/riak-core-lite/riak_core_lite/commit/4288d3801d32a1a3884e38b4174199cc825b8005",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://hex.pm/packages/riak_core_ng_up",
+          "source": "Note",
+          "domain": "hex.pm"
         }
       ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-188008"
+      "url": "https://dbu.gs/vulnerability/PT-2026-188023"
     },
     {
-      "id": "PT-2026-187987",
-      "cveId": "CVE-2026-155391",
-      "score": 3.3,
+      "id": "PT-2026-188022",
+      "cveId": "CVE-2026-49758",
+      "score": 2.3,
       "severity": "LOW",
       "created": "2026-12-21",
       "updated": "2026-12-21",
       "vendors": [
-        "Tanium"
+        "Malach It"
       ],
       "products": [
-        "Threat-Response-Cx"
+        "Boruta"
       ],
       "hasFix": true,
-      "hasExploits": false,
-      "impacts": [],
-      "cwe": [
-        "CWE-248"
-      ],
-      "description": "Tanium addressed a denial of service vulnerability in Threat Response Client Extension.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-221",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187987"
-    },
-    {
-      "id": "PT-2026-187992",
-      "cveId": "CVE-2026-155400",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Default Content"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "RCE"
-      ],
-      "cwe": [
-        "CWE-20"
-      ],
-      "description": "Tanium addressed an improper input validation vulnerability in Default Content.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-194",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187992"
-    },
-    {
-      "id": "PT-2026-188004",
-      "cveId": "CVE-2026-155777",
-      "score": 6.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "C Driver",
-        "Tanium Endpoint Configuration Toolset Solution"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Heap Based Buffer Overflow"
-      ],
-      "cwe": [
-        "CWE-122"
-      ],
-      "description": "Tanium addressed a heap-based buffer overflow vulnerability in Driver.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-206",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-188004"
-    },
-    {
-      "id": "PT-2026-188003",
-      "cveId": "CVE-2026-155766",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Performance"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
+      "hasExploits": true,
       "impacts": [
         "Missing Authorization"
       ],
       "cwe": [
         "CWE-862"
       ],
-      "description": "Tanium addressed an improper access controls vulnerability in Performance.",
+      "description": "## Summary\n\nMissing Authorization vulnerability in malach-it boruta allows OAuth clients to revoke tokens belonging to other clients.\n\nBoruta's OAuth token revocation endpoint authenticates the requesting client and verifies that it holds the revoke grant, but does not check that the submitted access token or refresh token was originally issued to that client. Any authenticated client with the revoke grant can therefore revoke any other client's token by submitting its value to the revocation endpoint.\n\nThe attacker must already possess the victim's token value (obtained through a separate channel such as log leakage, browser history, referrer disclosure, or application compromise). The consequence is denial of service against the legitimate token holder; the attacker cannot read token contents, mint new tokens, or impersonate the victim's client through this issue alone. RFC 7009 §2.1 requires the authorization server to validate that the token was issued to the requesting client.\n\nThis issue affects boruta: from 2.3.2 onward.\n\n## Workarounds\n\nRestrict the revoke grant to trusted clients only, so only clients that already control the tokens in question can call the revocation endpoint. Where the deployment enables the `public revoke` client option, disable it unless explicitly required, since it permits revocation without a client secret.",
       "references": [
         {
-          "url": "https://security.tanium.com/TAN-2026-205",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-188003"
-    },
-    {
-      "id": "PT-2026-187994",
-      "cveId": "CVE-2026-155402",
-      "score": 7.6,
-      "severity": "HIGH",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanium Server"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Incorrect Authorization"
-      ],
-      "cwe": [
-        "CWE-863"
-      ],
-      "description": "Tanium addressed an improper access controls vulnerability in Tanium Server.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-215",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187994"
-    },
-    {
-      "id": "PT-2026-188005",
-      "cveId": "CVE-2026-155778",
-      "score": 3.6,
-      "severity": "LOW",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "C Driver",
-        "Tanium Endpoint Configuration Toolset Solution"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Out of bounds Read",
-        "Improper Validation of Array Index"
-      ],
-      "cwe": [
-        "CWE-125",
-        "CWE-129"
-      ],
-      "description": "Tanium addressed an improper input validation vulnerability in Driver.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-175",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-188005"
-    },
-    {
-      "id": "PT-2026-188006",
-      "cveId": "CVE-2026-155780",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "C Driver",
-        "Tanium Endpoint Configuration Toolset Solution"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Out of bounds Read",
-        "Improper Validation of Array Index"
-      ],
-      "cwe": [
-        "CWE-125",
-        "CWE-129"
-      ],
-      "description": "Tanium addressed an improper input validation vulnerability in Driver.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-183",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-188006"
-    },
-    {
-      "id": "PT-2026-187990",
-      "cveId": "CVE-2026-155398",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Performance-Cx"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Memory Corruption",
-        "Improper Validation of Array Index"
-      ],
-      "cwe": [
-        "CWE-787",
-        "CWE-129"
-      ],
-      "description": "Tanium addressed a heap-based buffer overflow vulnerability in Performance Client Extension.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-199",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187990"
-    },
-    {
-      "id": "PT-2026-187995",
-      "cveId": "CVE-2026-155415",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Default Content"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Path traversal"
-      ],
-      "cwe": [
-        "CWE-22"
-      ],
-      "description": "Tanium addressed a path traversal vulnerability in Default Content.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-158",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187995"
-    },
-    {
-      "id": "PT-2026-187989",
-      "cveId": "CVE-2026-155394",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "C Driver",
-        "Tanium Endpoint Configuration Toolset Solution"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [],
-      "cwe": [
-        "CWE-636"
-      ],
-      "description": "Tanium addressed an improper access controls vulnerability in Driver.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-214",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187989"
-    },
-    {
-      "id": "PT-2026-187997",
-      "cveId": "CVE-2026-155434",
-      "score": 5.9,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanium Server"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "NULL Pointer Dereference"
-      ],
-      "cwe": [
-        "CWE-476"
-      ],
-      "description": "Tanium addressed a denial of service vulnerability in Tanium Server.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-170",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187997"
-    },
-    {
-      "id": "PT-2026-188009",
-      "cveId": "CVE-2026-155931",
-      "score": 8.8,
-      "severity": "HIGH",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Cloud Workloads"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Use After Free"
-      ],
-      "cwe": [
-        "CWE-416"
-      ],
-      "description": "Tanium addressed a use-after-free vulnerability in Enforce.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-184",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-188009"
-    },
-    {
-      "id": "PT-2026-187996",
-      "cveId": "CVE-2026-155419",
-      "score": 5.4,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Performance"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Special Elements Injection",
-        "RCE"
-      ],
-      "cwe": [
-        "CWE-74",
-        "CWE-20"
-      ],
-      "description": "Tanium addressed an improper input validation vulnerability in Performance.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-222",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187996"
-    },
-    {
-      "id": "PT-2026-187991",
-      "cveId": "CVE-2026-155399",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Default Content"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Path traversal"
-      ],
-      "cwe": [
-        "CWE-22"
-      ],
-      "description": "Tanium addressed a path traversal vulnerability in Default Content.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-217",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187991"
-    },
-    {
-      "id": "PT-2026-188001",
-      "cveId": "CVE-2026-155739",
-      "score": 6.7,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Enforce"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "OS Command Injection"
-      ],
-      "cwe": [
-        "CWE-78"
-      ],
-      "description": "Tanium addressed an improper input validation vulnerability in Enforce.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-223",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-188001"
-    },
-    {
-      "id": "PT-2026-188010",
-      "cveId": "CVE-2026-156260",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Rishirajsinghjhelumi"
-      ],
-      "products": [
-        "Restaurant-Management-Ordering-System"
-      ],
-      "hasFix": false,
-      "hasExploits": true,
-      "impacts": [
-        "Improper Authorization",
-        "IDOR"
-      ],
-      "cwe": [
-        "CWE-285",
-        "CWE-639"
-      ],
-      "description": "A vulnerability was identified in rishirajsinghjhelumi Restaurant-Management-Ordering-System up to 807a43068225b963758c5dcf2b2515f57d03be62. This issue affects some unknown processing of the file menu dine.php of the component Customer Lookup. Such manipulation of the argument cust id leads to authorization bypass. The attack can be executed remotely. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.",
-      "references": [
-        {
-          "url": "https://vuldb.com/submit/1142098",
-          "source": "Note",
-          "domain": "vuldb.com"
-        },
-        {
-          "url": "https://github.com/rishirajsinghjhelumi/Restaurant-Management-Ordering-System",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://vuldb.com/cve/CVE-2026-156260",
-          "source": "Note",
-          "domain": "vuldb.com"
-        },
-        {
-          "url": "https://vuldb.com/vuln/462027",
-          "source": "Note",
-          "domain": "vuldb.com"
-        },
-        {
-          "url": "https://vuldb.com/vuln/462027/cti",
-          "source": "Note",
-          "domain": "vuldb.com"
-        },
-        {
-          "url": "https://github.com/rishirajsinghjhelumi/Restaurant-Management-Ordering-System/issues/8",
+          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/49xxx/CVE-2026-49758.json",
           "source": "Exploit",
           "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/malach-it/boruta_auth/commit/e40a81a13184b47e146c7f1fb776aecda9321d53",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/malach-it/boruta_auth/security/advisories/GHSA-f6ch-wggh-pphf",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/malach-it/boruta_auth",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://cna.erlef.org/cves/CVE-2026-49758.html",
+          "source": "Note",
+          "domain": "cna.erlef.org"
+        },
+        {
+          "url": "https://hex.pm/packages/boruta",
+          "source": "Note",
+          "domain": "hex.pm"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-49758",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/EEF-CVE-2026-49758",
+          "source": "Vendor Advisory",
+          "domain": "osv.dev"
         }
       ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-188010"
+      "url": "https://dbu.gs/vulnerability/PT-2026-188022"
     },
     {
-      "id": "PT-2026-187999",
-      "cveId": "CVE-2026-155705",
-      "score": 6.8,
-      "severity": "MEDIUM",
+      "id": "PT-2026-188018",
+      "cveId": "CVE-2026-144197",
+      "score": 8.7,
+      "severity": "HIGH",
       "created": "2026-12-21",
       "updated": "2026-12-21",
       "vendors": [
-        "Tanium"
+        "Openriak"
       ],
       "products": [
-        "Tanium Endpoint Configuration Toolset Solution",
-        "Client-Deploy-Cx"
+        "Riak Kv"
       ],
       "hasFix": true,
       "hasExploits": false,
       "impacts": [
-        "Command Injection"
+        "Deserialization of Untrusted Data"
       ],
       "cwe": [
-        "CWE-77"
+        "CWE-502"
       ],
-      "description": "Tanium addressed an improper input validation vulnerability in Client Management.",
+      "description": "## Summary\n\nDeserialization of Untrusted Data vulnerability in the HTTP object resource of OpenRiak riak kv allows a remote client to crash a node via a crafted object value. A PUT or POST to the object API stores the request body unchanged for every content type except `application/x-erlang-binary`. For that content type, `riak kv wm utils:accept value/2` decodes the body with `binary to term/1` without the `safe` option.\n\nA body that names enough previously unseen atoms fills the atom table and aborts the virtual machine. `riak kv wm object:accept doc body/2` reaches the decode after `is authorized/2` and `forbidden/2`. With Riak security enabled, the client needs credentials and the `riak kv.put` permission on the bucket. Riak security is disabled by default.\n\nThis issue affects riak kv: before 3.4.2.\n\n## Impact\n\nA client that can write to the HTTP object API sends one PUT or POST with a crafted body and aborts the node's Erlang VM, which stops every application on that node.",
       "references": [
         {
-          "url": "https://security.tanium.com/TAN-2026-227",
+          "url": "https://github.com/OpenRiak/riak_kv/security/advisories/GHSA-m69j-5p3f-9qhx",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/OpenRiak/riak_kv/commit/fe666ed1b4e75baee39754fd8eaf4eee7c52b77f",
           "source": "Note",
-          "domain": "security.tanium.com"
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/OpenRiak/riak_kv/commit/5c06af5427343d1eb347ed8fcfbe41f392b6a0d5",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://cna.erlef.org/cves/CVE-2026-144197.html",
+          "source": "Note",
+          "domain": "cna.erlef.org"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/EEF-CVE-2026-144197",
+          "source": "Vendor Advisory",
+          "domain": "osv.dev"
         }
       ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187999"
+      "url": "https://dbu.gs/vulnerability/PT-2026-188018"
     },
     {
-      "id": "PT-2026-187988",
-      "cveId": "CVE-2026-155392",
-      "score": 6.5,
-      "severity": "MEDIUM",
+      "id": "PT-2026-188016",
+      "cveId": "CVE-2026-125713",
+      "score": 8.7,
+      "severity": "HIGH",
       "created": "2026-12-21",
       "updated": "2026-12-21",
       "vendors": [
-        "Tanium"
+        "Openriak"
       ],
       "products": [
-        "Enforce"
+        "Riak Kv"
       ],
       "hasFix": true,
       "hasExploits": false,
       "impacts": [
-        "Incorrect Authorization"
+        "Deserialization of Untrusted Data"
       ],
       "cwe": [
-        "CWE-863"
+        "CWE-502"
       ],
-      "description": "Tanium addressed an improper access controls vulnerability in Enforce.",
+      "description": "## Summary\n\nDeserialization of Untrusted Data vulnerability in the vector clock handling of OpenRiak riak kv allows a remote client to crash a node via a crafted encoded vector clock. Riak returns each object's vector clock to the client in encoded form and expects it back unchanged on a later write. `riak object:decode vclock/1` decodes that value with `binary to term/1` without the `safe` option, and nothing binds it to a vector clock the cluster issued. The PB get, put and delete requests and the HTTP object resource all reach it.\n\nA vector clock that names enough previously unseen atoms fills the atom table and aborts the virtual machine. The HTTP object resource decodes the `X-Riak-Vclock` header in `service available/2`, which webmachine runs before `is authorized/2`, so a request with any method reaches the decode without credentials, even when Riak security is enabled. The PB requests reach it after authentication, but Riak security is disabled by default.\n\nThis issue affects riak kv: before 3.4.2.\n\n## Impact\n\nA client that can reach the HTTP or PB API sends one request with a crafted vector clock and aborts the node's Erlang VM, taking down every application running on it.",
       "references": [
         {
-          "url": "https://security.tanium.com/TAN-2026-208",
+          "url": "https://github.com/OpenRiak/riak_kv/commit/fe666ed1b4e75baee39754fd8eaf4eee7c52b77f",
           "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187988"
-    },
-    {
-      "id": "PT-2026-188007",
-      "cveId": "CVE-2026-155863",
-      "score": 2.7,
-      "severity": "LOW",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanos"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Path traversal"
-      ],
-      "cwe": [
-        "CWE-22"
-      ],
-      "description": "Tanium addressed a path traversal vulnerability in TanOS.",
-      "references": [
+          "domain": "github.com"
+        },
         {
-          "url": "https://security.tanium.com/TAN-2026-186",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-188007"
-    },
-    {
-      "id": "PT-2026-187962",
-      "cveId": "CVE-2026-154773",
-      "score": 3.6,
-      "severity": "LOW",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanium Endpoint Configuration Toolset Solution",
-        "Recorder"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Untrusted Search Path",
-        "Link Following"
-      ],
-      "cwe": [
-        "CWE-426",
-        "CWE-59"
-      ],
-      "description": "Tanium addressed an improper link resolution before file access vulnerability in Recorder.",
-      "references": [
+          "url": "https://github.com/OpenRiak/riak_kv/commit/35516ef3a1d7004097568e2490d6802d83b2231c",
+          "source": "Patch",
+          "domain": "github.com"
+        },
         {
-          "url": "https://security.tanium.com/TAN-2026-171",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187962"
-    },
-    {
-      "id": "PT-2026-187970",
-      "cveId": "CVE-2026-155271",
-      "score": 5.4,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Performance"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Special Elements Injection",
-        "RCE"
-      ],
-      "cwe": [
-        "CWE-74",
-        "CWE-20"
-      ],
-      "description": "Tanium addressed an improper input validation vulnerability in Performance.",
-      "references": [
+          "url": "https://github.com/OpenRiak/riak_kv/security/advisories/GHSA-r56m-699p-cjrc",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
         {
-          "url": "https://security.tanium.com/TAN-2026-163",
+          "url": "https://cna.erlef.org/cves/CVE-2026-125713.html",
           "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187970"
-    },
-    {
-      "id": "PT-2026-187985",
-      "cveId": "CVE-2026-155379",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Comply"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Incorrect Authorization"
-      ],
-      "cwe": [
-        "CWE-863"
-      ],
-      "description": "Tanium addressed an improper access controls vulnerability in Comply.",
-      "references": [
+          "domain": "cna.erlef.org"
+        },
         {
-          "url": "https://security.tanium.com/TAN-2026-192",
-          "source": "Note",
-          "domain": "security.tanium.com"
+          "url": "https://osv.dev/vulnerability/EEF-CVE-2026-125713",
+          "source": "Vendor Advisory",
+          "domain": "osv.dev"
         }
       ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187985"
-    },
-    {
-      "id": "PT-2026-187975",
-      "cveId": "CVE-2026-155325",
-      "score": 6.6,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanium Server"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Insufficient Verification of Data Authenticity"
-      ],
-      "cwe": [
-        "CWE-345"
-      ],
-      "description": "Tanium addressed an improper authentication vulnerability in Tanium Server.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-210",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187975"
-    },
-    {
-      "id": "PT-2026-187944",
-      "cveId": "CVE-2026-140284",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanium Endpoint Configuration Toolset Solution",
-        "Provision"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Path traversal"
-      ],
-      "cwe": [
-        "CWE-22"
-      ],
-      "description": "Tanium addressed a path traversal vulnerability in Provision.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-181",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187944"
-    },
-    {
-      "id": "PT-2026-187980",
-      "cveId": "CVE-2026-155348",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Comply"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "IDOR"
-      ],
-      "cwe": [
-        "CWE-639"
-      ],
-      "description": "Tanium addressed an improper access controls vulnerability in Comply.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-185",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187980"
-    },
-    {
-      "id": "PT-2026-187964",
-      "cveId": "CVE-2026-155231",
-      "score": 4.7,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanium Client",
-        "Tanium Server"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [],
-      "cwe": [
-        "CWE-226",
-        "CWE-244"
-      ],
-      "description": "Tanium addressed an information disclosure vulnerability in Tanium Client and Tanium Server.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-172",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187964"
-    },
-    {
-      "id": "PT-2026-187941",
-      "cveId": "CVE-2026-140087",
-      "score": 3.4,
-      "severity": "LOW",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanium Endpoint Configuration Toolset Solution",
-        "Comply-Cx",
-        "Core X",
-        "Cx-Config",
-        "End-User-Cx",
-        "Index-Cx",
-        "Swmgr-Cx",
-        "Threat-Response-Cx"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Out of bounds Read",
-        "Buffer Over-read"
-      ],
-      "cwe": [
-        "CWE-125",
-        "CWE-126"
-      ],
-      "description": "Tanium addressed an improper input validation vulnerability in multiple client extensions.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-173",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187941"
-    },
-    {
-      "id": "PT-2026-187972",
-      "cveId": "CVE-2026-155289",
-      "score": 3.7,
-      "severity": "LOW",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanium Server"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [],
-      "cwe": [
-        "CWE-90"
-      ],
-      "description": "Tanium addressed an improper input validation vulnerability in Tanium Server.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-165",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187972"
-    },
-    {
-      "id": "PT-2026-187974",
-      "cveId": "CVE-2026-155319",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Comply"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Allocation of Resources Without Limits"
-      ],
-      "cwe": [
-        "CWE-770"
-      ],
-      "description": "Tanium addressed a denial of service vulnerability in Comply.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-219",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187974"
+      "url": "https://dbu.gs/vulnerability/PT-2026-188016"
     },
     {
       "id": "PT-2026-187946",
@@ -2789,27 +1828,32 @@
         "Cinder"
       ],
       "hasFix": true,
-      "hasExploits": false,
+      "hasExploits": true,
       "impacts": [
         "Incorrect Authorization"
       ],
       "cwe": [
         "CWE-863"
       ],
-      "description": "Incorrect Authorization vulnerability in sevenseacat cinder allows a user of a Cinder collection to learn the values of fields hidden from them by Ash field policies, and of related records hidden by read policies, via filter, search and sort input.\n\nCinder.QueryBuilder and Cinder.Filter.Helpers build the filter, search and sort of a collection with Ash.Query.filter/2 and Ash.Query.sort/2 from plain field references that are not marked as user input. Ash applies field policies and the read policies of related resources to a filter or sort only for input references, as Ash.Query.filter input/2 and Ash.Query.sort input/2 build them. The query therefore runs against the real values, and the presence and order of the returned rows disclose them. Records read through Cinder still show the protected fields as forbidden.\n\nThis issue affects cinder: from 0.1.0 before 0.18.2.",
+      "description": "## Summary\n\nIncorrect Authorization vulnerability in sevenseacat cinder allows a user of a Cinder collection to learn the values of fields hidden from them by Ash field policies, and of related records hidden by read policies, via filter, search and sort input.\n\n`Cinder.QueryBuilder` and `Cinder.Filter.Helpers` build the filter, search and sort of a collection with `Ash.Query.filter/2` and `Ash.Query.sort/2` from plain field references that are not marked as user input. Ash applies field policies and the read policies of related resources to a filter or sort only for input references, as `Ash.Query.filter input/2` and `Ash.Query.sort input/2` build them. The query therefore runs against the real values, and the presence and order of the returned rows disclose them. Records read through Cinder still show the protected fields as forbidden.\n\nThis issue affects cinder: from 0.1.0 before 0.18.2.\n\n## Details\n\n**1. Input handling**\n\nA Cinder collection takes filter values, a search term and sort choices from LiveView events (`filter change`, `toggle sort`) and from URL params. `Cinder.QueryBuilder.build and execute/2` passes them to `apply filters/3`, `apply search/4` and `apply sorting/2`.\n\n**2. Query construction**\n\nThe filter modules call `Cinder.Filter.Helpers.build ash filter/5` and `build range filter/4`. Both build expressions such as `^ref(field atom) == ^value`, or `exists(^rel path, ...)` for a field of a related resource, and apply them with `Ash.Query.filter/2`. Search combines the same expressions with `or`. Sorting calls `Ash.Query.sort/2` with the field name. None of these references is marked as user input.\n\n**3. Authorization**\n\nAsh treats a plain reference as written by the application. For an input reference, Ash replaces a field the actor may not read with `nil` and applies the read policy of a related resource. For a plain reference it does neither, so the data layer compares and orders by the real values. The returned records still carry `Ash.ForbiddenField` for the protected fields, but the set of rows and their order depend on those fields.\n\nTwo mechanisms are affected. Field policies do not stop a filter, search or sort on a hidden field. Read policies on a related resource do not stop a filter or search across the relationship, which also affects applications that use no field policies.\n\n## Proof of concept\n\nRun on cinder 0.18.1 with Ash 3.42.1 and the ETS data layer.\n\n1. Define an `Employee` resource with public attributes `name`, `salary` and `ssn`, a field policy that allows `salary` and `ssn` only for an actor with `admin: true`, and a `has many :reviews` relationship. Define a `Review` resource with a `text` attribute and a read policy `authorize if expr(^actor(:admin) == true)`.\n2. As an admin, create alice (salary 100, ssn `111-AAA`), bob (300, `222-BBB`) and carol (200, `333-CCC`), and one review for bob with the text `under investigation`.\n3. As the actor `%{admin: false}`, read `Employee`. Every record shows `salary` and `ssn` as `Ash.ForbiddenField`. A read of `Review` is forbidden.\n4. Call `Cinder.QueryBuilder.build and execute(Employee, actor: actor, filters: %{\"salary\" => %{type: :number range, value: %{min: \"250\", max: \"\"}}}, columns: [])`. It returns bob. `Ash.Query.filter input(Employee, %{salary: %{greater than or equal: 250}})` returns no rows for the same actor.\n5. Call it with `search term: \"222\"` and `columns: [%{field: \"ssn\", searchable: true, filter fn: nil}]`. It returns bob.\n6. Call it with `sort by: [{\"salary\", :desc}, {\"name\", :asc}]`. It returns bob, carol, alice. `Ash.Query.sort input(Employee, salary: :desc, name: :asc)` returns alice, bob, carol.\n7. Call it with `filters: %{\"reviews.text\" => %{type: :text, value: \"investigation\", operator: :contains}}`. It returns bob. The same condition through `Ash.Query.filter input/2` returns no rows.\n\n## Impact\n\nA user who can read a collection, but is denied a field by field policies or a related resource by its read policy, filters, searches or sorts on that data and reads its values from which rows match and in which order.\n\n## Workarounds\n\nOn cinder 0.18.0 and later, do not declare `filter`, `sort` or `search` on a column whose field is protected by field policies or belongs to a related resource with a restrictive read policy. Cinder then ignores filter and sort input for that field, from events and from URL params. Versions before 0.18.0 accept a `toggle sort` event for a field that no column declares sortable.\n\n## Configurations\n\nThe application renders a Cinder collection that offers a filter, sort or search on a field that Ash field policies hide from some actors, or a filter or search on a field of a related resource whose read policy denies some actors.",
       "references": [
+        {
+          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/152xxx/CVE-2026-152221.json",
+          "source": "Exploit",
+          "domain": "github.com"
+        },
         {
           "url": "https://github.com/sevenseacat/cinder/security/advisories/GHSA-2f46-hq37-qp9j",
           "source": "Vendor Advisory",
           "domain": "github.com"
         },
         {
-          "url": "https://osv.dev/vulnerability/EEF-CVE-2026-152221",
+          "url": "https://github.com/sevenseacat/cinder/commit/95abccdfec61c246319a916778956ab0a31512c4",
           "source": "Note",
-          "domain": "osv.dev"
+          "domain": "github.com"
         },
         {
-          "url": "https://github.com/sevenseacat/cinder/commit/95abccdfec61c246319a916778956ab0a31512c4",
+          "url": "https://github.com/sevenseacat/cinder",
           "source": "Note",
           "domain": "github.com"
         },
@@ -2822,277 +1866,1307 @@
           "url": "https://cna.erlef.org/cves/CVE-2026-152221.html",
           "source": "Note",
           "domain": "cna.erlef.org"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152221",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://hex.pm/packages/cinder",
+          "source": "Note",
+          "domain": "hex.pm"
         }
       ],
       "url": "https://dbu.gs/vulnerability/PT-2026-187946"
     },
     {
-      "id": "PT-2026-187938",
-      "cveId": "CVE-2026-131799",
-      "score": 7.7,
+      "id": "PT-2026-188015",
+      "cveId": "CVE-2026-123636",
+      "score": 8.7,
       "severity": "HIGH",
       "created": "2026-12-21",
       "updated": "2026-12-21",
       "vendors": [
-        "Tanium"
+        "Openriak"
       ],
       "products": [
-        "Threat Response"
+        "Riak Kv"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Deserialization of Untrusted Data"
+      ],
+      "cwe": [
+        "CWE-502"
+      ],
+      "description": "## Summary\n\nDeserialization of Untrusted Data vulnerability in the handoff data handler of OpenRiak riak kv allows a remote attacker to crash a node via a crafted handoff object. `riak kv vnode:handle handoff data/2` decodes each object it receives during partition handoff with `binary to term/1` in `decode binary object/1`, and again in `riak object:from binary/3`, without the `safe` option. The riak core handoff receiver forwards `PT MSG OBJ` frames to the vnode without decoding them, so this decode is reachable even where the receiver's own decoding is safe, and the receiver checks no peer before forwarding unless `handoff ssl options` is set.\n\nA single object that names enough previously unseen atoms fills the atom table and aborts the virtual machine. The `try`/`catch` in `handle handoff data/2` does not prevent this, because the atoms are interned before any pattern match fails.\n\nThis issue affects riak kv: before 3.4.2.\n\n## Details\n\n**1. Frame delivery.** The riak core handoff receiver sets its target vnode module from a `PT MSG OLDSYNC` or `PT MSG CONFIGURE` frame and its partition from `PT MSG INIT`. For each `PT MSG OBJ` frame, `riak core handoff receiver:process message/3` sends the raw payload to the vnode as `{handoff data, MsgData}`. `PT MSG BATCH` frames reach the same clause once per list element.\n\n**2. Unsafe decode.** `riak core vnode` calls `riak kv vnode:handle handoff data/2` with that binary. It calls `decode binary object/1`, which runs `binary to term/1` on the whole payload before it matches `{encode raw, {B, K, Val}}`. `riak object:from binary/3` then runs `binary to term/1` on `Val` when it starts with the external term format tag, and on the vector clock of a version 1 object.\n\n**3. Atom table exhaustion.** `binary to term/1` interns every atom the term names. A payload that lists more previously unseen atoms than the atom table has room for, 1,048,576 by default, aborts the VM. The surrounding `try`/`catch` only catches the later `badmatch`.\n\n## Proof of concept\n\n1. Run a node with `handoff ip` and `handoff port` configured, and leave `disable inbound handoff` and `handoff ssl options` at their defaults.\n2. Build an external term that is a `LIST EXT` of N `SMALL ATOM UTF8 EXT` entries with names the node has never seen, for example `rkvpoc atom 0` through `rkvpoc atom N`.\n3. Open a TCP connection to the handoff port with `{packet, 4}`. Send a `PT MSG OLDSYNC` (2) frame with the payload `riak kv vnode`, then a `PT MSG INIT` (0) frame with a 160-bit partition index, then a `PT MSG OBJ` (1) frame that carries the term.\n4. Read `erlang:system info(atom count)` before and after. With N = 20,000 the count rises by about 20,000, and `list to existing atom(\"rkvpoc atom 0\")` succeeds. The node logs `Unreadable object discarded in handoff` with a `badmatch`. A frame that names more than `erlang:system info(atom limit)` atoms aborts the VM instead.\n\n## Impact\n\nA host that can reach the handoff port of a riak kv node sends one crafted handoff object and aborts the node's Erlang VM, taking down every application running on it.\n\n## Workarounds\n\nRestrict the handoff port to cluster members with a host firewall or a private network segment, so only trusted nodes can open handoff connections. A compromised cluster member can still deliver the object. Setting `disable inbound handoff` to `true` closes the receiver entirely, but it also stops partition handoff to that node.\n\n## Configurations\n\nThe riak core handoff listener must be running, which it is in any clustered deployment with `handoff ip` and `handoff port` configured, and `disable inbound handoff` must not be set to `true`. When `handoff ssl options` is empty, which is the default, any host that can reach the handoff port can deliver the object. When it is set, the receiver completes a TLS handshake first, and the attacker must satisfy what that configuration requires of a peer.",
+      "references": [
+        {
+          "url": "https://github.com/OpenRiak/riak_kv/security/advisories/GHSA-9q8x-3mwx-wfxh",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/OpenRiak/riak_kv/commit/fe666ed1b4e75baee39754fd8eaf4eee7c52b77f",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/OpenRiak/riak_kv/commit/31a7f05d8d9d226f650f5cfb4c096e246690365b",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/EEF-CVE-2026-123636",
+          "source": "Vendor Advisory",
+          "domain": "osv.dev"
+        },
+        {
+          "url": "https://cna.erlef.org/cves/CVE-2026-123636.html",
+          "source": "Note",
+          "domain": "cna.erlef.org"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188015"
+    },
+    {
+      "id": "PT-2026-188137",
+      "cveId": "CVE-2026-155421",
+      "score": 7.8,
+      "severity": "HIGH",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Axiomtek"
+      ],
+      "products": [
+        "Axwio64.Sys"
       ],
       "hasFix": true,
       "hasExploits": false,
       "impacts": [],
       "cwe": [
-        "CWE-73"
+        "CWE-782"
       ],
-      "description": "Tanium addressed an improper input validation vulnerability in Threat Response.",
+      "description": "The AXWIO64.sys developed by Axiomtek has an Exposed IOCTL with Insufficient Access Control vulnerability. Authenticated local attackers can read and write arbitrary physical memory and I/O ports through the driver to read or modify kernel memory, escalate privileges, or cause a system crash.",
       "references": [
         {
-          "url": "https://security.tanium.com/TAN-2026-200",
+          "url": "https://twcert.org.tw/en/cp-139-11607-20b31-2.html",
           "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187938"
-    },
-    {
-      "id": "PT-2026-187977",
-      "cveId": "CVE-2026-155332",
-      "score": 5.4,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Investigate"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Incorrect Authorization"
-      ],
-      "cwe": [
-        "CWE-863"
-      ],
-      "description": "Tanium addressed an improper access controls vulnerability in Investigate.",
-      "references": [
+          "domain": "twcert.org.tw"
+        },
         {
-          "url": "https://security.tanium.com/TAN-2026-204",
+          "url": "https://twcert.org.tw/tw/cp-132-11606-17eab-1.html",
           "source": "Note",
-          "domain": "security.tanium.com"
+          "domain": "twcert.org.tw"
         }
       ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187977"
+      "url": "https://dbu.gs/vulnerability/PT-2026-188137"
     },
     {
-      "id": "PT-2026-187957",
-      "cveId": "CVE-2026-154688",
-      "score": 3.6,
-      "severity": "LOW",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanium Endpoint Configuration Toolset Solution",
-        "Recorder"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Out of bounds Read",
-        "Improper Validation of Array Index"
-      ],
-      "cwe": [
-        "CWE-125",
-        "CWE-129"
-      ],
-      "description": "Tanium addressed an improper input validation vulnerability in Recorder.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-190",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187957"
-    },
-    {
-      "id": "PT-2026-187959",
-      "cveId": "CVE-2026-154718",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "C Driver",
-        "Tanium Endpoint Configuration Toolset Solution"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Information Disclosure",
-        "Missing Authorization"
-      ],
-      "cwe": [
-        "CWE-200",
-        "CWE-862"
-      ],
-      "description": "Tanium addressed an information disclosure vulnerability in Driver.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-193",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187959"
-    },
-    {
-      "id": "PT-2026-187958",
-      "cveId": "CVE-2026-154689",
-      "score": 3.3,
-      "severity": "LOW",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanium Endpoint Configuration Toolset Solution",
-        "Recorder"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Uncontrolled Recursion"
-      ],
-      "cwe": [
-        "CWE-674"
-      ],
-      "description": "Tanium addressed a denial of service vulnerability in Recorder.",
-      "references": [
-        {
-          "url": "https://security.tanium.com/TAN-2026-207",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187958"
-    },
-    {
-      "id": "PT-2026-187968",
-      "cveId": "CVE-2026-155267",
+      "id": "PT-2026-188136",
+      "cveId": "CVE-2026-152539",
       "score": 5.3,
       "severity": "MEDIUM",
       "created": "2026-12-21",
       "updated": "2026-12-21",
       "vendors": [
-        "Tanium"
+        "Converslabs"
       ],
       "products": [
-        "Comply"
+        "Wpsubscription"
       ],
       "hasFix": true,
       "hasExploits": false,
       "impacts": [
-        "Prototype Pollution"
+        "Missing Authorization"
       ],
       "cwe": [
-        "CWE-1321"
+        "CWE-862"
       ],
-      "description": "Tanium addressed a denial of service vulnerability in Comply.",
+      "description": "Missing Authorization vulnerability in ConversLabs WPSubscription subscription allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WPSubscription: from n/a before 2.6.4.",
       "references": [
         {
-          "url": "https://security.tanium.com/TAN-2026-188",
+          "url": "https://patchstack.com/database/wordpress/plugin/subscription/vulnerability/wordpress-wpsubscription-plugin-2-6-4-broken-access-control-vulnerability-2?_s_id=cve",
           "source": "Note",
-          "domain": "security.tanium.com"
+          "domain": "patchstack.com"
         }
       ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187968"
+      "url": "https://dbu.gs/vulnerability/PT-2026-188136"
     },
     {
-      "id": "PT-2026-187963",
-      "cveId": "CVE-2026-154774",
-      "score": 3.6,
+      "id": "PT-2026-188135",
+      "cveId": "CVE-2026-152538",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Converslabs"
+      ],
+      "products": [
+        "Wpsubscription"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Missing Authorization"
+      ],
+      "cwe": [
+        "CWE-862"
+      ],
+      "description": "Missing Authorization vulnerability in ConversLabs WPSubscription subscription allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WPSubscription: from n/a before 2.6.4.",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/subscription/vulnerability/wordpress-wpsubscription-plugin-2-6-4-broken-access-control-vulnerability?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188135"
+    },
+    {
+      "id": "PT-2026-188139",
+      "cveId": "CVE-2026-156373",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Nousresearch"
+      ],
+      "products": [
+        "Hermes-Agent"
+      ],
+      "hasFix": false,
+      "hasExploits": true,
+      "impacts": [
+        "Incorrect Authorization",
+        "Improper Authorization"
+      ],
+      "cwe": [
+        "CWE-863",
+        "CWE-285"
+      ],
+      "description": "A vulnerability was determined in NousResearch Hermes Agent up to 1.0.8. This vulnerability affects unknown code of the file approval/detection/patterns.py of the component Terminal Approval Gate. This manipulation causes incorrect authorization. The attack may be initiated remotely. The exploit has been publicly disclosed and may be utilized. The pull request to fix this issue awaits acceptance.",
+      "references": [
+        {
+          "url": "https://vuldb.com/vuln/462224",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-156373",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent/pull/165396",
+          "source": "Exploit",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462224/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1143329",
+          "source": "Note",
+          "domain": "vuldb.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188139"
+    },
+    {
+      "id": "PT-2026-188138",
+      "cveId": "CVE-2026-156354",
+      "score": 10,
+      "severity": "CRITICAL",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "D Link"
+      ],
+      "products": [
+        "Dcs-933L"
+      ],
+      "hasFix": false,
+      "hasExploits": true,
+      "impacts": [
+        "OS Command Injection",
+        "Command Injection"
+      ],
+      "cwe": [
+        "CWE-78",
+        "CWE-77"
+      ],
+      "description": "A flaw has been found in D-Link DCS-933L 1.14.11. This affects the function landap change idpassword of the component lanconfig. This manipulation causes os command injection. The attack can be initiated remotely. The exploit has been published and may be used.",
+      "references": [
+        {
+          "url": "https://vuldb.com/vuln/462212",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/Zimo-666/cves/tree/main/d-link-dcs-933l/01-landap-change-idpassword-command-injection",
+          "source": "Exploit",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-156354",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462212/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://dlink.com",
+          "source": "Note",
+          "domain": "dlink.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1143707",
+          "source": "Note",
+          "domain": "vuldb.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188138"
+    },
+    {
+      "id": "PT-2026-188134",
+      "cveId": "CVE-2026-156489",
+      "score": 9.2,
+      "severity": "CRITICAL",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Pydantic"
+      ],
+      "products": [
+        "Logfire"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Use of Externally-Controlled Format String"
+      ],
+      "cwe": [
+        "CWE-134"
+      ],
+      "description": "When an application instrumented with logfire.instrument mcp() from the Logfire Python SDK calls a tool of an MCP server, the name of the tool is used as part of the message template of the created span. As this name is provided by the MCP server, the message template used by Logfire can be controlled by the server, which can result in denial of service or arbitrary code execution.\n\nWith version 1 of the mcp package, instrument mcp() wraps the BaseSession.send request() method to create a span for every request. For tool calls, the wrapper appends the name of the tool to the string passed to Logfire.span() as the message template, which is then formatted using the attributes of the span. These attributes include the request object. Logfire message templates follow the str.format() syntax, meaning fields can perform attribute and item lookups on these attributes, and can specify a format spec.\n\nA tool call is affected if the MCP server isn't trusted and the tool is called using the name advertised by the server, for example when the application lists the tools of the server with session.list tools() and passes one of the returned names to session.call tool(). Version 2 of the mcp package isn't affected, as instrument mcp() does nothing there. The Claude Agent SDK integration built the message template of tool spans in a similar way, and was fixed in the same commit.\n\nAffected are applications using logfire.instrument mcp() with version 1 of the mcp package, and calling tools of MCP servers they don't trust (such as remote or sandboxed servers). The impact is data disclosure if the attacker gains access to the formatted logs, arbitrary code execution under some conditions, and denial of service with certain complex string formatting patterns.\n\nThe issue was fixed in commit 473677179b1e47308fcd87210ef2177e1caa8ac5. Message template formatting was further restricted in commits 137643a582fe978e122ece1a5c5bdd6e09ab91dc (6.0.1) and 0cac3ba7a049686b329ab334343e820dac593788 (6.1.0).\n\nAs a workaround, only connect to trusted MCP servers, or validate the names of the tools (e.g. against the [a-zA-Z0-9 -]+ pattern) before calling them.",
+      "references": [
+        {
+          "url": "https://github.com/pydantic/logfire/blob/v6.0.0/logfire-sdk/logfire/_internal/integrations/mcp.py#L30",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/pydantic/logfire/blob/v6.0.0/logfire-sdk/logfire/_internal/integrations/mcp.py#L75-L78",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://docs.python.org/3/library/string.html#formatstrings",
+          "source": "Note",
+          "domain": "docs.python.org"
+        },
+        {
+          "url": "https://github.com/pydantic/logfire/security/advisories/GHSA-rgqf-mf77-7rcf",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://pypi.org/project/mcp",
+          "source": "Note",
+          "domain": "pypi.org"
+        },
+        {
+          "url": "https://github.com/pydantic/logfire/commit/137643a582fe978e122ece1a5c5bdd6e09ab91dc",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/pydantic/logfire/blob/v6.0.0/logfire-sdk/logfire/_internal/integrations/mcp.py#L58",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/pydantic/logfire/commit/0cac3ba7a049686b329ab334343e820dac593788",
+          "source": "Note",
+          "domain": "github.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188134"
+    },
+    {
+      "id": "PT-2026-188133",
+      "cveId": "CVE-2026-156488",
+      "score": 9.2,
+      "severity": "CRITICAL",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Pydantic"
+      ],
+      "products": [
+        "Logfire"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Use of Externally-Controlled Format String"
+      ],
+      "cwe": [
+        "CWE-134"
+      ],
+      "description": "When an application logs a user-controlled mapping through the LogfireLoggingHandler of the Logfire Python SDK, as in logger.info('signup from %(username)s', json body), the keys of the mapping can overwrite the attributes the handler uses internally. As a result, the message template used by Logfire can be user-controlled, which can result in denial of service or arbitrary code execution.\n\nWhen a mapping is passed as the args of a logging call, the fill attributes() method merges all of its keys into the attributes of the log record, after having set the attributes Logfire uses internally (such as the message and the message template). emit() then reads the message template back from the merged attributes and passes it to Logfire.log(), which under some conditions formats it using the attributes of the record. Logfire message templates follow the str.format() syntax, meaning fields can perform attribute and item lookups on these attributes, and can specify a format spec.\n\nTwo kinds of logging calls are affected if the keys of the mapping are user-controlled (e.g. a parsed JSON body): a '%(key)s' style message with a mapping as args, such as logger.info('signup from %(username)s', json body), and a message without any placeholder with a mapping as args, such as logger.info('webhook received', payload). Positional arguments, as in logger.info('form: %s', form), and the 'extra' argument aren't affected. The Loguru handler (only with enqueue=True) and the structlog processor are affected in a similar way, when user-controlled keys are passed as keyword arguments.\n\nThe impact is data disclosure if the attacker gains access to the formatted logs, arbitrary code execution under some conditions, and denial of service with certain complex string formatting patterns.\n\nThe issue was fixed in commit 342a5122117345abd03ebc42711620ca4fa0f2e6. Message template formatting was further restricted in commits 137643a582fe978e122ece1a5c5bdd6e09ab91dc (6.0.1) and 0cac3ba7a049686b329ab334343e820dac593788 (6.1.0).\n\nAs a workaround, don't pass mappings with user-controlled keys as logging args: pass them as a positional argument, as in logger.info('form: %s', form), or remove the keys starting with 'logfire.' beforehand.",
+      "references": [
+        {
+          "url": "https://github.com/pydantic/logfire/commit/342a5122117345abd03ebc42711620ca4fa0f2e6",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://pydantic.dev/docs/logfire/api/logfire/#logfire.LogfireLoggingHandler",
+          "source": "Note",
+          "domain": "pydantic.dev"
+        },
+        {
+          "url": "https://github.com/pydantic/logfire/security/advisories/GHSA-jr2p-9px8-3rhq",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/pydantic/logfire/blob/v6.0.0/logfire-sdk/logfire/_internal/main.py#L774",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://docs.python.org/3/library/string.html#formatstrings",
+          "source": "Note",
+          "domain": "docs.python.org"
+        },
+        {
+          "url": "https://github.com/pydantic/logfire/blob/v6.0.0/logfire-sdk/logfire/integrations/logging.py#L83",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/pydantic/logfire/commit/137643a582fe978e122ece1a5c5bdd6e09ab91dc",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/pydantic/logfire/commit/0cac3ba7a049686b329ab334343e820dac593788",
+          "source": "Note",
+          "domain": "github.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188133"
+    },
+    {
+      "id": "PT-2026-188130",
+      "cveId": "CVE-2026-154848",
+      "score": 7.1,
+      "severity": "HIGH",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Hatena Co."
+      ],
+      "products": [
+        "Mackerel-Agent For Linux"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Incorrect Permission"
+      ],
+      "cwe": [
+        "CWE-732"
+      ],
+      "description": "mackerel-agent provided by Hatena Co., Ltd. contains an improper access restriction vulnerability, which may allow a user who can log in to the system on which the affected product runs to tamper with arbitrary files accessible with the execution privileges of the plugin.",
+      "references": [
+        {
+          "url": "https://mackerel.io/ja/blog/entry/announcement/20261221",
+          "source": "Note",
+          "domain": "mackerel.io"
+        },
+        {
+          "url": "https://jvn.jp/en/vu/JVNVU96673373",
+          "source": "Note",
+          "domain": "jvn.jp"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188130"
+    },
+    {
+      "id": "PT-2026-188132",
+      "cveId": "CVE-2026-156353",
+      "score": 6.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Sgl"
+      ],
+      "products": [
+        "Sglang"
+      ],
+      "hasFix": true,
+      "hasExploits": true,
+      "impacts": [
+        "RCE"
+      ],
+      "cwe": [
+        "CWE-20"
+      ],
+      "description": "A vulnerability was detected in sgl-project SGLang up to 1.0.0. Affected by this issue is the function create video of the file python/sglang/multimodal gen/runtime/entrypoints/openai/video api.py. The manipulation of the argument diffusers kwargs results in improper input validation. It is possible to launch the attack remotely. The exploit is now public and may be used. Upgrading to version 1.0.1 can resolve this issue. The patch is identified as d40775ee966db10ba6c176cb5776456797ec71f3. Upgrading the affected component is advised.",
+      "references": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/52617",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1143702",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462211",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/commit/d40775ee966db10ba6c176cb5776456797ec71f3",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-156353",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/issues/52543",
+          "source": "Exploit",
+          "domain": "github.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188132"
+    },
+    {
+      "id": "PT-2026-188131",
+      "cveId": "CVE-2026-156352",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Sgl"
+      ],
+      "products": [
+        "Sglang"
+      ],
+      "hasFix": true,
+      "hasExploits": true,
+      "impacts": [
+        "Allocation of Resources Without Limits",
+        "Resource Exhaustion"
+      ],
+      "cwe": [
+        "CWE-770",
+        "CWE-400"
+      ],
+      "description": "A security vulnerability has been detected in sgl-project SGLang up to 1.0.0. Affected by this vulnerability is the function build sampling params of the file python/sglang/multimodal gen/runtime/entrypoints/openai/utils.py. The manipulation of the argument Profile leads to allocation of resources. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used. Upgrading to version 1.0.1 addresses this issue. The identifier of the patch is 58859cd81a40909faa7fdf85aa1ac00dbbb32d3b. It is recommended to upgrade the affected component.",
+      "references": [
+        {
+          "url": "https://github.com/sgl-project/sglang/issues/52353",
+          "source": "Exploit",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/52370",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462210/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/commit/58859cd81a40909faa7fdf85aa1ac00dbbb32d3b",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-156352",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1143701",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+          "source": "Patch",
+          "domain": "github.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188131"
+    },
+    {
+      "id": "PT-2026-188129",
+      "cveId": "CVE-2026-152536",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Webberzone"
+      ],
+      "products": [
+        "Popular Authors"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "XSS"
+      ],
+      "cwe": [
+        "CWE-79"
+      ],
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WebberZone Popular Authors popular-authors allows Stored XSS.This issue affects Popular Authors: from n/a before 1.5.2.",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/popular-authors/vulnerability/wordpress-popular-authors-plugin-1-5-2-cross-site-scripting-xss-vulnerability?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188129"
+    },
+    {
+      "id": "PT-2026-188103",
+      "cveId": "CVE-2026-156347",
+      "score": 9.6,
+      "severity": "CRITICAL",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Totolink"
+      ],
+      "products": [
+        "A950Rg"
+      ],
+      "hasFix": false,
+      "hasExploits": true,
+      "impacts": [
+        "OS Command Injection",
+        "Command Injection"
+      ],
+      "cwe": [
+        "CWE-78",
+        "CWE-77"
+      ],
+      "description": "A vulnerability has been found in TOTOLINK A950RG 4.1.2cu.5268 B20221104. The affected element is the function parse upgserver info of the file /bin/cloudupdate check of the component cloudupdate check. The manipulation of the argument magicid/url leads to os command injection. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used.",
+      "references": [
+        {
+          "url": "https://vuldb.com/submit/1142102",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-156347",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/doanmanhducz/TOTOLINK/blob/main/2026/A950RG/05-cloudupdate-response-command-injection.md",
+          "source": "Exploit",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462150/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://totolink.net",
+          "source": "Note",
+          "domain": "totolink.net"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462150",
+          "source": "Note",
+          "domain": "vuldb.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188103"
+    },
+    {
+      "id": "PT-2026-188108",
+      "cveId": "CVE-2026-133512",
+      "score": 2.5,
       "severity": "LOW",
       "created": "2026-12-21",
       "updated": "2026-12-21",
       "vendors": [
-        "Tanium"
+        "Canva"
       ],
       "products": [
-        "Tanium Endpoint Configuration Toolset Solution",
-        "Recorder"
+        "Affinity"
       ],
       "hasFix": true,
       "hasExploits": false,
       "impacts": [
-        "Out of bounds Read"
+        "Use of Uninitialized Resource"
       ],
       "cwe": [
-        "CWE-125",
-        "CWE-170"
+        "CWE-908"
       ],
-      "description": "Tanium addressed an improper input validation vulnerability in Recorder.",
+      "description": "The Affinity by Canva app before 3.3.4 did not properly initialize memory when decoding RLE-compressed image data in PSD files, leading to the use of uninitialized memory. A threat actor could craft a PSD file that, when opened by a user in Affinity, could cause leftover heap memory from the same file to be included in the rendered image.",
       "references": [
         {
-          "url": "https://security.tanium.com/TAN-2026-153",
+          "url": "https://trust.canva.com/?tcuUid=22ceca77-1c31-4cff-a8fa-5ee3ebc199b3",
           "source": "Note",
-          "domain": "security.tanium.com"
+          "domain": "trust.canva.com"
         }
       ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187963"
+      "url": "https://dbu.gs/vulnerability/PT-2026-188108"
     },
     {
-      "id": "PT-2026-187948",
-      "cveId": "CVE-2026-154487",
-      "score": 6.5,
-      "severity": "MEDIUM",
+      "id": "PT-2026-188100",
+      "cveId": "CVE-2026-156286",
+      "score": 2.3,
+      "severity": "LOW",
       "created": "2026-12-21",
       "updated": "2026-12-21",
       "vendors": [
-        "Tanium"
+        "Twig"
       ],
       "products": [
-        "Edeploy"
+        "Twig/Twig"
       ],
       "hasFix": true,
       "hasExploits": false,
-      "impacts": [],
-      "cwe": [
-        "CWE-915"
+      "impacts": [
+        "XSS",
+        "Improper Encoding or Escaping of Output"
       ],
-      "description": "Tanium addressed an improper access controls vulnerability in Deploy.",
+      "cwe": [
+        "CWE-79",
+        "CWE-116"
+      ],
+      "description": "A macro defined inside an autoescape tag was escaped with the default strategy of the template, and ignored that tag:\n\n{% autoescape 'js' %}\n  {% macro greet(name) %}const name = {{ name }};{% endmacro %}\n{% endautoescape %}\n\nHere, name is escaped for HTML instead of JavaScript when the macro is called, so a value like ${alert(document.domain)} runs in the template literal. The same happens with the css strategy, and when the macro is defined in a block inside an autoescape tag. Defining macros there is deprecated since Twig 3.28, but still supported.\n\nA block defined in a macro had the same issue, with the autoescape tag inside the macro or around it. This form isn't deprecated:\n\n{% macro greet(name) %}\n  {% autoescape 'js' %}{% block greeting %}const name = {{ name }};{% endblock %}{% endautoescape %}\n{% endmacro %}\n\nNested macros, and macros defined twice, ignored the tag as well.\n\nMacros and blocks now use the strategy of the autoescape tag they are defined in. As a consequence, macros and blocks defined inside an {% autoescape false %} tag aren't escaped anymore, while they were escaped for HTML before.",
       "references": [
         {
-          "url": "https://security.tanium.com/TAN-2026-189",
-          "source": "Note",
-          "domain": "security.tanium.com"
+          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-f65j-m4c2-f5wp",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/twigphp/Twig/commit/e257fe2df6263f6f0b3ad4a1bf7a2d3ef3af727b",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://symfony.com/cve-2026-156286",
+          "source": "Vendor Advisory",
+          "domain": "symfony.com"
         }
       ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187948"
+      "url": "https://dbu.gs/vulnerability/PT-2026-188100"
     },
     {
-      "id": "PT-2026-187973",
-      "cveId": "CVE-2026-155313",
+      "id": "PT-2026-188110",
+      "cveId": "CVE-2026-133514",
+      "score": 2.5,
+      "severity": "LOW",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Canva"
+      ],
+      "products": [
+        "Affinity"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Integer Overflow"
+      ],
+      "cwe": [
+        "CWE-190"
+      ],
+      "description": "The Affinity by Canva app before 3.3.4 did not properly validate image dimensions when processing image masks in EPS files, leading to an integer overflow that produced an invalid memory copy length. A threat actor could craft an EPS file that, when opened by a user in Affinity, could result in an application crash.",
+      "references": [
+        {
+          "url": "https://trust.canva.com/?tcuUid=22ceca77-1c31-4cff-a8fa-5ee3ebc199b3",
+          "source": "Note",
+          "domain": "trust.canva.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188110"
+    },
+    {
+      "id": "PT-2026-188126",
+      "cveId": "CVE-2026-156350",
+      "score": 7.3,
+      "severity": "HIGH",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Totolink"
+      ],
+      "products": [
+        "X6000R"
+      ],
+      "hasFix": false,
+      "hasExploits": true,
+      "impacts": [
+        "Missing Authentication",
+        "Improper Authentication"
+      ],
+      "cwe": [
+        "CWE-306",
+        "CWE-287"
+      ],
+      "description": "A vulnerability was identified in TOTOLINK X6000R 9.4.0cu.1360 B20241207. The impacted element is the function getCrpcConfig of the file /cgi-bin/cstecgi.cgi of the component shttpd. The manipulation leads to missing authentication. The attack can be initiated remotely. The exploit is publicly available and might be used.",
+      "references": [
+        {
+          "url": "https://github.com/doanmanhducz/TOTOLINK/blob/main/2026/X6000R/02-getCrpcConfig-unauthenticated-crpc-enable.md",
+          "source": "Exploit",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462162/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462162",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-156350",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://totolink.net",
+          "source": "Note",
+          "domain": "totolink.net"
+        },
+        {
+          "url": "https://vuldb.com/submit/1142108",
+          "source": "Note",
+          "domain": "vuldb.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188126"
+    },
+    {
+      "id": "PT-2026-188127",
+      "cveId": "CVE-2026-156351",
       "score": 6.5,
       "severity": "MEDIUM",
       "created": "2026-12-21",
       "updated": "2026-12-21",
       "vendors": [
-        "Tanium"
+        "Totolink"
       ],
       "products": [
-        "Investigate"
+        "X6000R"
+      ],
+      "hasFix": false,
+      "hasExploits": true,
+      "impacts": [
+        "Stack Overflow",
+        "Buffer Overflow"
+      ],
+      "cwe": [
+        "CWE-121",
+        "CWE-119"
+      ],
+      "description": "A security flaw has been discovered in TOTOLINK X6000R 9.4.0cu.1360 B20241207. This affects the function setVpnAccountCfg of the file /cgi-bin/cstecgi.cgi. The manipulation results in stack-based buffer overflow. The attack can be launched remotely. The exploit has been released to the public and may be used for attacks.",
+      "references": [
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-156351",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/doanmanhducz/TOTOLINK/blob/main/2026/X6000R/03-setVpnAccountCfg-vpn_server-username-overflow.md",
+          "source": "Exploit",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1142109",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462163/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462163",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://totolink.net",
+          "source": "Note",
+          "domain": "totolink.net"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188127"
+    },
+    {
+      "id": "PT-2026-188111",
+      "cveId": "CVE-2026-133515",
+      "score": 2.5,
+      "severity": "LOW",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Canva"
+      ],
+      "products": [
+        "Affinity"
       ],
       "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "NULL Pointer Dereference"
+      ],
+      "cwe": [
+        "CWE-476"
+      ],
+      "description": "The Affinity by Canva app before 3.3.4 did not properly validate page information when loading Affinity document files, leading to a NULL pointer dereference. A threat actor could craft an Affinity document that, when opened by a user in Affinity, could result in an application crash.",
+      "references": [
+        {
+          "url": "https://trust.canva.com/?tcuUid=22ceca77-1c31-4cff-a8fa-5ee3ebc199b3",
+          "source": "Note",
+          "domain": "trust.canva.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188111"
+    },
+    {
+      "id": "PT-2026-188101",
+      "cveId": "CVE-2026-156287",
+      "score": 7.7,
+      "severity": "HIGH",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Twig"
+      ],
+      "products": [
+        "Twig/Twig"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Race Condition",
+        "Protection Mechanism Failure"
+      ],
+      "cwe": [
+        "CWE-362",
+        "CWE-693"
+      ],
+      "description": "The deprecated sandbox tag and the deprecated sandboxed argument of the include() function enabled the sandbox with a single flag. Every render of the environment shared that flag, and leaving the tag or the function cleared it.\n\nTwo renders of the same environment can run interleaved in one process. In that case, the render that entered its sandboxed section first disabled the sandbox when leaving the section. The other render was still in its own sandboxed section, but then included untrusted templates without any check. These templates could call any PHP function, for example with {{ [\"id\"]|map(\"system\")|join }}.\n\nRenders run interleaved when templates are rendered in fibers or coroutines, like in servers based on AMPHP, Revolt, ReactPHP with react/async, or Swoole. There, any I/O done by a function, a method or a getter called by a template suspends the render. Iterating several generators returned by stream() at the same time has the same effect. An asynchronous server that sends the chunks to slow clients with backpressure does that. The attacker needs to write the included templates and to make two renders overlap, for example with two requests.\n\nThe TwigSandboxSandbox class, the render sandboxed() function and environments sandboxed globally are not affected. Apps that render one template at a time per process, like with PHP-FPM, FrankenPHP or RoadRunner workers, are not affected either.\n\nThe sandboxed sections are now counted, and the sandbox stays enabled until every render has left its sections. While a render is in such a section, every other render of the environment is sandboxed too, so trusted templates can fail with security errors. Apps that render templates concurrently should render untrusted templates with the TwigSandboxSandbox class.",
+      "references": [
+        {
+          "url": "https://symfony.com/cve-2026-156287",
+          "source": "Vendor Advisory",
+          "domain": "symfony.com"
+        },
+        {
+          "url": "https://github.com/twigphp/Twig/commit/c421ceaf433c8c593c127ee0afe09df874ea5e58",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-v723-v5xg-mfw4",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188101"
+    },
+    {
+      "id": "PT-2026-188109",
+      "cveId": "CVE-2026-133513",
+      "score": 2.5,
+      "severity": "LOW",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Canva"
+      ],
+      "products": [
+        "Affinity"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Heap Based Buffer Overflow"
+      ],
+      "cwe": [
+        "CWE-122"
+      ],
+      "description": "The Affinity by Canva app before 3.3.4 did not correctly calculate the buffer size when decoding RLE-compressed TGA files with very large dimensions, leading to an integer overflow and subsequent heap overflow. A threat actor could craft a TGA file that, when opened by a user in Affinity, could result in heap memory corruption or an application crash.",
+      "references": [
+        {
+          "url": "https://trust.canva.com/?tcuUid=22ceca77-1c31-4cff-a8fa-5ee3ebc199b3",
+          "source": "Note",
+          "domain": "trust.canva.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188109"
+    },
+    {
+      "id": "PT-2026-188099",
+      "cveId": "CVE-2026-156285",
+      "score": 2.3,
+      "severity": "LOW",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Twig"
+      ],
+      "products": [
+        "Twig/Twig"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "XSS",
+        "Improper Encoding or Escaping of Output"
+      ],
+      "cwe": [
+        "CWE-79",
+        "CWE-116"
+      ],
+      "description": "The blocks of an embed tag were escaped with the default strategy of the template, and ignored an enclosing autoescape tag:\n\n{% autoescape 'js' %}\n  {% embed 'layout.twig' %}\n    {% block content %}const name = {{ name }};{% endblock %}\n  {% endembed %}\n{% endautoescape %}\n\nHere, name is escaped for HTML instead of JavaScript, so a value like ${alert(document.domain)} runs in the template literal. The same happens with the css strategy. The documentation of the embed tag recommends the autoescape tag for this kind of template.\n\nThe blocks of an embed tag now use the strategy of the enclosing autoescape tag. An autoescape tag inside these blocks still takes precedence. As a consequence, the blocks of an embed tag inside an {% autoescape false %} tag aren't escaped anymore, while they were escaped for HTML before.",
+      "references": [
+        {
+          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-m74c-jhg9-9fhv",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/twigphp/Twig/commit/50a075f42ab3a25eb4e10e707369bff849216a4a",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://symfony.com/cve-2026-156285",
+          "source": "Vendor Advisory",
+          "domain": "symfony.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188099"
+    },
+    {
+      "id": "PT-2026-188125",
+      "cveId": "CVE-2026-156349",
+      "score": 4.9,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Totolink"
+      ],
+      "products": [
+        "A950Rg"
+      ],
+      "hasFix": false,
+      "hasExploits": true,
+      "impacts": [
+        "Stack Overflow",
+        "Buffer Overflow"
+      ],
+      "cwe": [
+        "CWE-121",
+        "CWE-119"
+      ],
+      "description": "A vulnerability was determined in TOTOLINK A950RG 4.1.2cu.5268 B20221104. This affects the function setIpPortFilterRules in the library /lib/cste modules/firewall.so of the component Firewall. This manipulation of the argument Comment causes stack-based buffer overflow. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized.",
+      "references": [
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-156349",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462152",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/doanmanhducz/TOTOLINK/blob/main/2026/A950RG/07-setIpPortFilterRules-comment-stack-corruption.md",
+          "source": "Exploit",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462152/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1142104",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://totolink.net",
+          "source": "Note",
+          "domain": "totolink.net"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188125"
+    },
+    {
+      "id": "PT-2026-188102",
+      "cveId": "CVE-2026-156288",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Twig"
+      ],
+      "products": [
+        "Twig/Twig"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Incorrect Authorization",
+        "Protection Mechanism Failure"
+      ],
+      "cwe": [
+        "CWE-863",
+        "CWE-693"
+      ],
+      "description": "When the sandbox is enabled, Twig checks that the security policy allows the  toString() method of an object before converting the object to a string. This check applies to the values passed to filters, functions, tests and assignments, but not to the result of operators.\n\nAn untrusted template could put a denied object in an array with the array union operator, as in [obj] + []. It could then pass this array to join, replace, sort, max, min, a template name or a comparison. These convert the object to a string without checking the policy. The comparison operators and in need nothing in the policy. So even with an empty policy, ([obj] + []) == [\"guess\"] leaks one bit of the string per render. On PHP 8.4 and up, the arithmetic operators and the unary - and + do the same with BcMathNumber objects.\n\nThe sandbox now checks the result of every operator that doesn't return a boolean or a string.",
+      "references": [
+        {
+          "url": "https://symfony.com/cve-2026-156288",
+          "source": "Vendor Advisory",
+          "domain": "symfony.com"
+        },
+        {
+          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-c7g8-xg63-mgwm",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/twigphp/Twig/commit/778788f893714cf78b0d46b8d67190a5d4b71c3e",
+          "source": "Patch",
+          "domain": "github.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188102"
+    },
+    {
+      "id": "PT-2026-188105",
+      "cveId": "CVE-2026-111799",
+      "score": null,
+      "severity": "NULL",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Apache"
+      ],
+      "products": [
+        "Apache Druid"
+      ],
+      "hasFix": false,
+      "hasExploits": false,
+      "impacts": [],
+      "cwe": [
+        "CWE-15"
+      ],
+      "description": "External Control of System or Configuration Setting in the multi-stage query (MSQ) task engine in Apache Druid 37.0.0 through 38.0.0 allows an authenticated user with read access to a datasource to execute arbitrary code as the Druid process user via query context parameters that the task runner applies as JVM options and system properties when launching MSQ worker tasks.\n\nUpgrade to Druid 39.0.0 or later if you are running an impacted version and allow clients to set query context parameters freely.\n\nShort term mitigation if you are not able to upgrade immediately:\n\nWe recommend you upgrade to Druid 39+, but if you can't upgrade right away, you can temporarily mitigate by turning on query context authorization and allowlist only the context parameters your users need. Add the following to the common runtime properties (at least on Brokers):\n\ndruid.auth.authorizeQueryContextParams=true\ndruid.auth.unsecuredContextKeys=...\n\nChange the unsecuredContextKeys list to fit your workload. Do not add druid.indexer.runner.javaOpts, druid.indexer.runner.javaOptsArray, or any key starting with druid.indexer.fork.property. With this setting on, a user who supplies a context key that isn't on the list must have WRITE permission on a QUERY CONTEXT resource matching that key, or the query is rejected.\n\nAfter you enable it, check that no untrusted user or role has QUERY CONTEXT permission with a wildcard resource name (for example .*). Such a grant lets that user set any context key, so they would still be exposed.\n\nUse the allowlist (unsecuredContextKeys), not druid.auth.securedContextKeys. The secured list only matches exact key names, so it can't block the druid.indexer.fork.property.* prefix.\n\n\nAction Item Summary\n * Upgrade to Druid 39.0.0 or later",
+      "references": [
+        {
+          "url": "http://openwall.com/lists/oss-security/2026/12/18/5",
+          "source": "Note",
+          "domain": "openwall.com"
+        },
+        {
+          "url": "https://lists.apache.org/thread.html/dmhpq4bh2lkg5qv3hs5pzxtfnpvwg5k8",
+          "source": "Vendor Advisory",
+          "domain": "lists.apache.org"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188105"
+    },
+    {
+      "id": "PT-2026-188104",
+      "cveId": "CVE-2026-156348",
+      "score": 4.9,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Totolink"
+      ],
+      "products": [
+        "A950Rg"
+      ],
+      "hasFix": false,
+      "hasExploits": true,
+      "impacts": [
+        "Memory Corruption",
+        "Buffer Overflow"
+      ],
+      "cwe": [
+        "CWE-787",
+        "CWE-119"
+      ],
+      "description": "A vulnerability was found in TOTOLINK A950RG 4.1.2cu.5268 B20221104. The impacted element is the function setWiFiAclAddConfig in the library /lib/cste modules/wireless.so. The manipulation of the argument Comment results in out-of-bounds write. It is possible to launch the attack remotely. The exploit has been made public and could be used.",
+      "references": [
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-156348",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462151",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1142103",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462151/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/doanmanhducz/TOTOLINK/blob/main/2026/A950RG/06-setWiFiAclAddConfig-comment-heap-corruption.md",
+          "source": "Exploit",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://totolink.net",
+          "source": "Note",
+          "domain": "totolink.net"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188104"
+    },
+    {
+      "id": "PT-2026-188106",
+      "cveId": "CVE-2026-133510",
+      "score": 4.7,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Canva"
+      ],
+      "products": [
+        "Affinity"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Heap Based Buffer Overflow"
+      ],
+      "cwe": [
+        "CWE-122"
+      ],
+      "description": "The Affinity by Canva app before 3.3.4 did not perform adequate bounds checking when decoding RLE-compressed image data in PSD files, leading to a heap-based buffer overflow. A threat actor could craft a PSD file that, when opened by a user in Affinity, could result in heap memory corruption or an application crash.",
+      "references": [
+        {
+          "url": "https://trust.canva.com/?tcuUid=22ceca77-1c31-4cff-a8fa-5ee3ebc199b3",
+          "source": "Note",
+          "domain": "trust.canva.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188106"
+    },
+    {
+      "id": "PT-2026-188113",
+      "cveId": "CVE-2026-150107",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Ideabox Creations"
+      ],
+      "products": [
+        "Powerpack Lite For Beaver Builder"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "XSS"
+      ],
+      "cwe": [
+        "CWE-80"
+      ],
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in IdeaBox Creations PowerPack Lite for Beaver Builder powerpack-addon-for-beaver-builder allows Code Injection.This issue affects PowerPack Lite for Beaver Builder: from n/a before 1.3.4.2.",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/powerpack-addon-for-beaver-builder/vulnerability/wordpress-powerpack-lite-for-beaver-builder-plugin-1-3-4-2-content-injection-vulnerability?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188113"
+    },
+    {
+      "id": "PT-2026-188112",
+      "cveId": "CVE-2026-140125",
+      "score": null,
+      "severity": "NULL",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Apache"
+      ],
+      "products": [
+        "Apache Pinot"
+      ],
+      "hasFix": false,
       "hasExploits": false,
       "impacts": [
         "Incorrect Authorization"
@@ -3100,112 +3174,615 @@
       "cwe": [
         "CWE-863"
       ],
-      "description": "Tanium addressed an improper access controls vulnerability in Investigate.",
+      "description": "Apache Pinot 1.4.0 through 1.5.1 does not enforce configured row-level filters for single-stage GAPFILL queries against offline and real-time physical tables. When broker row-level security is enabled and a row filter applies to the caller and table, an authenticated user with query access to that table can read data from rows the filter should exclude.\n\nUpgrade to Apache Pinot 1.6.0, which applies the row filter to the query executed by the servers.",
       "references": [
         {
-          "url": "https://security.tanium.com/TAN-2026-212",
-          "source": "Note",
-          "domain": "security.tanium.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187973"
-    },
-    {
-      "id": "PT-2026-187943",
-      "cveId": "CVE-2026-140276",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-21",
-      "updated": "2026-12-21",
-      "vendors": [
-        "Tanium"
-      ],
-      "products": [
-        "Tanium Endpoint Configuration Toolset Solution",
-        "Provision"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Improper Validation of Array Index"
-      ],
-      "cwe": [
-        "CWE-248",
-        "CWE-129"
-      ],
-      "description": "Tanium addressed a denial of service vulnerability in Provision.",
-      "references": [
+          "url": "https://lists.apache.org/thread/2sy3lkmz4v7dpsgmwo7sh606dtmzokbg",
+          "source": "Vendor Advisory",
+          "domain": "lists.apache.org"
+        },
         {
-          "url": "https://security.tanium.com/TAN-2026-202",
+          "url": "http://openwall.com/lists/oss-security/2026/12/19/1",
           "source": "Note",
-          "domain": "security.tanium.com"
+          "domain": "openwall.com"
+        },
+        {
+          "url": "https://github.com/apache/pinot/pull/18529",
+          "source": "Note",
+          "domain": "github.com"
         }
       ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187943"
+      "url": "https://dbu.gs/vulnerability/PT-2026-188112"
     },
     {
-      "id": "PT-2026-187971",
-      "cveId": "CVE-2026-155283",
+      "id": "PT-2026-188128",
+      "cveId": "CVE-2026-66240",
       "score": 5.4,
       "severity": "MEDIUM",
       "created": "2026-12-21",
       "updated": "2026-12-21",
       "vendors": [
-        "Tanium"
+        "Hclsoftware"
       ],
       "products": [
-        "Findings"
+        "Verse For Android"
       ],
       "hasFix": true,
       "hasExploits": false,
       "impacts": [
-        "Special Elements Injection",
-        "Improper Encoding or Escaping of Output"
+        "Improper Restriction of Excessive Authentication Attempts"
       ],
       "cwe": [
-        "CWE-74",
-        "CWE-116"
+        "CWE-307"
       ],
-      "description": "Tanium addressed an improper input validation vulnerability in Findings.",
+      "description": "HCL Verse for Android is affected by an improper restriction of authentication attempts. Under certain conditions, a configured application security policy may not be enforced as intended.",
       "references": [
         {
-          "url": "https://security.tanium.com/TAN-2026-157",
+          "url": "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0135913",
           "source": "Note",
-          "domain": "security.tanium.com"
+          "domain": "support.hcl-software.com"
         }
       ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187971"
+      "url": "https://dbu.gs/vulnerability/PT-2026-188128"
     },
     {
-      "id": "PT-2026-187951",
-      "cveId": "CVE-2026-154631",
+      "id": "PT-2026-188114",
+      "cveId": "CVE-2026-152397",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Villatheme"
+      ],
+      "products": [
+        "Catna – Woo Name Your Price/Offers"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Missing Authorization"
+      ],
+      "cwe": [
+        "CWE-862"
+      ],
+      "description": "Missing Authorization vulnerability in VillaTheme Catna – Woo Name Your Price and Offers catna-woo-name-your-price-and-offers allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Catna – Woo Name Your Price and Offers: from n/a before 2.0.5.",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/catna-woo-name-your-price-and-offers/vulnerability/wordpress-catna-woo-name-your-price-and-offers-plugin-2-0-5-broken-access-control-vulnerability?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188114"
+    },
+    {
+      "id": "PT-2026-188122",
+      "cveId": "CVE-2026-152519",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Estatik"
+      ],
+      "products": [
+        "Estatik"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "XSS"
+      ],
+      "cwe": [
+        "CWE-80"
+      ],
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Estatik Estatik estatik allows Code Injection.This issue affects Estatik: from n/a before 4.3.10.",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/estatik/vulnerability/wordpress-estatik-plugin-4-3-10-content-injection-vulnerability?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188122"
+    },
+    {
+      "id": "PT-2026-188124",
+      "cveId": "CVE-2026-155750",
+      "score": 8.7,
+      "severity": "HIGH",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Xwiki"
+      ],
+      "products": [
+        "Xwiki Platform"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "XSS"
+      ],
+      "cwe": [
+        "CWE-79"
+      ],
+      "description": "XWiki Platform is a generic wiki platform. The Live Data macro is bundled with XWiki Standard by default. By writing the HTML that the Live Data macro would produce, it is possible to set the data-config-content-trusted attribute to true without script rights. That way, the attacker is able to inject untrusted content in the Live Data HTML, leading to a stored cross-site scripting (XSS) vulnerability.\n\n\n\nThe vulnerability has been patched in XWiki 16.10.18, 17.10.10, 18.4.1 and 18.5.0-rc-1. The producer now passes the content-trusted flag inside a JSON script element that the HTML sanitizer strips from untrusted markup.\n\n\n\nAs a workaround, it is possible to add data-config-content-trusted to the xml.htmlElementSanitizer.forbidAttributes property. See https://extensions.xwiki.org/xwiki/bin/view/Extension/XML%20Module#HHTMLCleaning for the corresponding documentation.",
+      "references": [
+        {
+          "url": "https://jira.xwiki.org/browse/XWIKI-24302",
+          "source": "Note",
+          "domain": "jira.xwiki.org"
+        },
+        {
+          "url": "https://github.com/xwiki/xwiki-platform/commit/5db8bc9b2c8897f36ebcc9f13703d209e046eda2",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-g885-2vv5-38gf",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188124"
+    },
+    {
+      "id": "PT-2026-188119",
+      "cveId": "CVE-2026-152515",
       "score": 4.3,
       "severity": "MEDIUM",
       "created": "2026-12-21",
       "updated": "2026-12-21",
       "vendors": [
-        "Tanium"
+        "Pixar"
       ],
       "products": [
-        "Emerging Issues Content"
+        "Wp Adminify"
       ],
       "hasFix": true,
       "hasExploits": false,
       "impacts": [
-        "Insertion into Log File"
+        "Missing Authorization"
       ],
       "cwe": [
-        "CWE-532"
+        "CWE-862"
       ],
-      "description": "Tanium addressed an information disclosure vulnerability in Emerging Issues Content.",
+      "description": "Missing Authorization vulnerability in Pixar Labs WP Adminify adminify allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Adminify: from n/a before 5.0.0.",
       "references": [
         {
-          "url": "https://security.tanium.com/TAN-2026-174",
+          "url": "https://patchstack.com/database/wordpress/plugin/adminify/vulnerability/wordpress-wp-adminify-plugin-5-0-0-broken-access-control-vulnerability?_s_id=cve",
           "source": "Note",
-          "domain": "security.tanium.com"
+          "domain": "patchstack.com"
         }
       ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-187951"
+      "url": "https://dbu.gs/vulnerability/PT-2026-188119"
+    },
+    {
+      "id": "PT-2026-188115",
+      "cveId": "CVE-2026-152401",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Code Atlantic Llc"
+      ],
+      "products": [
+        "Content Control"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Missing Authorization"
+      ],
+      "cwe": [
+        "CWE-862"
+      ],
+      "description": "Missing Authorization vulnerability in Code Atlantic LLC Content Control content-control allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Content Control: from n/a before 2.7.5.",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/content-control/vulnerability/wordpress-content-control-plugin-2-7-5-broken-access-control-vulnerability?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188115"
+    },
+    {
+      "id": "PT-2026-188118",
+      "cveId": "CVE-2026-152488",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Amauri.Io"
+      ],
+      "products": [
+        "Wpmobile.App"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "XSS"
+      ],
+      "cwe": [
+        "CWE-79"
+      ],
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Amauri.IO WPMobile.App wpappninja allows Stored XSS.This issue affects WPMobile.App: from n/a before 11.98.",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/wpappninja/vulnerability/wordpress-wpmobile-app-plugin-11-98-cross-site-scripting-xss-vulnerability?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188118"
+    },
+    {
+      "id": "PT-2026-188107",
+      "cveId": "CVE-2026-133511",
+      "score": 2.5,
+      "severity": "LOW",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Canva"
+      ],
+      "products": [
+        "Affinity"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "NULL Pointer Dereference"
+      ],
+      "cwe": [
+        "CWE-476"
+      ],
+      "description": "The Affinity by Canva app before 3.3.4 did not properly validate the layer count when parsing PSD files, leading to a NULL pointer dereference. A threat actor could craft a PSD file that, when opened by a user in Affinity, could result in an application crash.",
+      "references": [
+        {
+          "url": "https://trust.canva.com/?tcuUid=22ceca77-1c31-4cff-a8fa-5ee3ebc199b3",
+          "source": "Note",
+          "domain": "trust.canva.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188107"
+    },
+    {
+      "id": "PT-2026-188121",
+      "cveId": "CVE-2026-152517",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Tomdever"
+      ],
+      "products": [
+        "Wpforo Forum"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "XSS"
+      ],
+      "cwe": [
+        "CWE-80"
+      ],
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Tomdever wpForo Forum wpforo allows Code Injection.This issue affects wpForo Forum: from n/a before 3.2.7.",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/wpforo/vulnerability/wordpress-wpforo-forum-plugin-3-2-7-content-injection-vulnerability-2?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188121"
+    },
+    {
+      "id": "PT-2026-188117",
+      "cveId": "CVE-2026-152403",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Code Atlantic Llc"
+      ],
+      "products": [
+        "Content Control"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [],
+      "cwe": [
+        "CWE-201"
+      ],
+      "description": "Insertion of Sensitive Information Into Sent Data vulnerability in Code Atlantic LLC Content Control content-control allows Retrieve Embedded Sensitive Data.This issue affects Content Control: from n/a before 2.7.5.",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/content-control/vulnerability/wordpress-content-control-plugin-2-7-5-sensitive-data-exposure-vulnerability?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188117"
+    },
+    {
+      "id": "PT-2026-188116",
+      "cveId": "CVE-2026-152402",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Code Atlantic Llc"
+      ],
+      "products": [
+        "Content Control"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Missing Authorization"
+      ],
+      "cwe": [
+        "CWE-862"
+      ],
+      "description": "Missing Authorization vulnerability in Code Atlantic LLC Content Control content-control allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Content Control: from n/a before 2.7.5.",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/content-control/vulnerability/wordpress-content-control-plugin-2-7-5-broken-access-control-vulnerability-2?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188116"
+    },
+    {
+      "id": "PT-2026-188120",
+      "cveId": "CVE-2026-152516",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Tomdever"
+      ],
+      "products": [
+        "Wpforo Forum"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "XSS"
+      ],
+      "cwe": [
+        "CWE-80"
+      ],
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Tomdever wpForo Forum wpforo allows Code Injection.This issue affects wpForo Forum: from n/a before 3.2.7.",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/wpforo/vulnerability/wordpress-wpforo-forum-plugin-3-2-7-content-injection-vulnerability?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188120"
+    },
+    {
+      "id": "PT-2026-188123",
+      "cveId": "CVE-2026-152521",
+      "score": 5.4,
+      "severity": "MEDIUM",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "John Michael L'Allier"
+      ],
+      "products": [
+        "Create"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Missing Authorization"
+      ],
+      "cwe": [
+        "CWE-862"
+      ],
+      "description": "Missing Authorization vulnerability in John-Michael L'Allier Create mediavine-create allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Create: from n/a before 3.3.0.",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/mediavine-create/vulnerability/wordpress-create-plugin-3-3-0-broken-access-control-vulnerability?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188123"
+    },
+    {
+      "id": "PT-2026-188090",
+      "cveId": "CVE-2026-156341",
+      "score": 7.3,
+      "severity": "HIGH",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Woider"
+      ],
+      "products": [
+        "Articlecms"
+      ],
+      "hasFix": false,
+      "hasExploits": true,
+      "impacts": [
+        "Improper Access Control",
+        "Unrestricted File Upload"
+      ],
+      "cwe": [
+        "CWE-284",
+        "CWE-434"
+      ],
+      "description": "A vulnerability was identified in woider ArticleCMS up to 2b548eecb82e7e902aea445e377c204a9a36dba2. Affected by this vulnerability is the function ajaxUploadImage of the file application/admin/controller/Ajax.php of the component Admin Ajax Controller. The manipulation leads to unrestricted upload. The attack may be initiated remotely. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "references": [
+        {
+          "url": "https://vuldb.com/vuln/462144",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/woider/ArticleCMS",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1143298",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-156341",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462144/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/woider/ArticleCMS/issues/10",
+          "source": "Exploit",
+          "domain": "github.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188090"
+    },
+    {
+      "id": "PT-2026-188089",
+      "cveId": "CVE-2026-156340",
+      "score": 9.1,
+      "severity": "CRITICAL",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Totolink"
+      ],
+      "products": [
+        "A950Rg"
+      ],
+      "hasFix": false,
+      "hasExploits": true,
+      "impacts": [
+        "Buffer Overflow",
+        "Stack Overflow"
+      ],
+      "cwe": [
+        "CWE-119",
+        "CWE-121"
+      ],
+      "description": "A vulnerability was determined in TOTOLINK A950RG up to 4.1.2cu.5268 B20221104. Affected is the function setWiFiWdsAddConfig of the file wireless.so. Executing a manipulation of the argument wdsList can lead to stack-based buffer overflow. The attack can be launched remotely. The exploit has been publicly disclosed and may be utilized.",
+      "references": [
+        {
+          "url": "https://vuldb.com/vuln/462143",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-156340",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1142105",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://totolink.net",
+          "source": "Note",
+          "domain": "totolink.net"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462143/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1142101",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/doanmanhducz/TOTOLINK/blob/main/2026/A950RG/04-setWiFiWdsAddConfig-wdsList-stack-overflow.md",
+          "source": "Exploit",
+          "domain": "github.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188089"
+    },
+    {
+      "id": "PT-2026-188083",
+      "cveId": "CVE-2026-156339",
+      "score": 9.1,
+      "severity": "CRITICAL",
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "vendors": [
+        "Totolink"
+      ],
+      "products": [
+        "A950Rg"
+      ],
+      "hasFix": false,
+      "hasExploits": true,
+      "impacts": [
+        "Buffer Overflow",
+        "Stack Overflow"
+      ],
+      "cwe": [
+        "CWE-119",
+        "CWE-121"
+      ],
+      "description": "A vulnerability was found in TOTOLINK A950RG 4.1.2cu.5268 B20221104. This impacts the function setIPv6LanCfg.set DhcpSParam in the library /lib/cste modules/ipv6.so. Performing a manipulation of the argument interfacenameds results in stack-based buffer overflow. The attack can be initiated remotely. The exploit has been made public and could be used.",
+      "references": [
+        {
+          "url": "https://vuldb.com/submit/1142100",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/doanmanhducz/TOTOLINK/blob/main/2026/A950RG/03-setIPv6LanCfg-interfacenameds-stack-overflow.md",
+          "source": "Exploit",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462142",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-156339",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/462142/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://totolink.net",
+          "source": "Note",
+          "domain": "totolink.net"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-188083"
     }
   ]
 }
