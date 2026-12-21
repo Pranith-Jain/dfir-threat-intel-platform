@@ -202,49 +202,6 @@ async function fetchMalwareBazaar(abuseChKey?: string): Promise<CollectedIoc[]> 
     .filter((i) => i.value);
 }
 
-async function fetchFeodoTracker(): Promise<CollectedIoc[]> {
-  const res = await safeFetch('https://feodotracker.abuse.ch/downloads/ipblocklist.json');
-  if (!res) return [];
-  const data = (await res.json()) as Array<Record<string, unknown>> | { blocklist: Array<Record<string, unknown>> };
-  const items = Array.isArray(data) ? data : data.blocklist || [];
-  const now = new Date().toISOString();
-  return items
-    .map((item) => ({
-      value: String(item.ip_address || ''),
-      type: 'ip',
-      source: 'feodo_tracker',
-      confidence: 90,
-      malware_family: String(item.malware || ''),
-      tags: ['c2', 'botnet'],
-      raw_json: item,
-      first_seen: String(item.first_seen || now),
-    }))
-    .filter((i) => i.value);
-}
-
-async function fetchSslbl(): Promise<CollectedIoc[]> {
-  const res = await safeFetch('https://sslbl.abuse.ch/blacklist/sslipblacklist.csv');
-  if (!res) return [];
-  const text = await res.text();
-  const now = new Date().toISOString();
-  return text
-    .split('\n')
-    .filter((l) => l.trim() && !l.startsWith('#'))
-    .slice(0, 300)
-    .map((line) => {
-      const parts = line.split(',');
-      return {
-        value: (parts[0] || '').trim(),
-        type: 'ip',
-        source: 'sslbl',
-        confidence: 85,
-        tags: ['ssl', 'c2'],
-        first_seen: (parts[2] || '').trim() || now,
-      };
-    })
-    .filter((i) => i.value);
-}
-
 async function fetchOpenPhish(): Promise<CollectedIoc[]> {
   const res = await safeFetch('https://openphish.com/feed.txt');
   if (!res) return [];
@@ -563,8 +520,11 @@ export async function runFullCollection(
     ['threatfox', () => fetchThreatFox(abuseChKey)],
     ['urlhaus', () => fetchUrlhaus(abuseChKey)],
     ['malwarebazaar', () => fetchMalwareBazaar(abuseChKey)],
-    ['feodo_tracker', fetchFeodoTracker],
-    ['sslbl', fetchSslbl],
+    // Feodo Tracker and SSLBL are deliberately absent: RETIRED_FEEDS records
+    // Feodo as negligible-volume (5 rows, last updated 2026-03-04) and SSLBL's
+    // IP list as an empty stub (banner only). They still cost two Workerd
+    // subrequests and two `sources_attempted` slots while contributing zero
+    // indicators. ThreatFox covers abuse.ch C2 data. See issue #978.
     ['openphish', fetchOpenPhish],
     ['cisa_kev', fetchCisaKev],
   ];

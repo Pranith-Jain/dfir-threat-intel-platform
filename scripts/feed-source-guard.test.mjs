@@ -146,6 +146,18 @@ test('the BleepingComputer mirror is Bing, in both routes', () => {
   }
 });
 
+test('cti-collector does not fetch feeds marked retired in feed-curation', () => {
+  // Issue #978: the collector kept calling Feodo Tracker (5 rows) and SSLBL
+  // (an empty banner-only stub) long after RETIRED_FEEDS recorded both as
+  // unusable — two Workerd subrequests per sweep for zero indicators. Guard
+  // the collector directly, including URL variants (.json, _recommended.json)
+  // that the registry-level retired-URL guard does not cover.
+  const src = stripComments(read(join(ROOT, 'api/src/lib/cti-collector.ts')));
+  for (const marker of ['feodotracker.abuse.ch', 'sslbl.abuse.ch/blacklist/sslipblacklist']) {
+    assert.equal(src.includes(marker), false, `retired feed host is back in cti-collector: ${marker}`);
+  }
+});
+
 test('the Bing click redirector is unwrapped wherever feeds are parsed', () => {
   // A silent regression here is invisible: items still render, they just link
   // through Bing's tracker instead of the publisher.
