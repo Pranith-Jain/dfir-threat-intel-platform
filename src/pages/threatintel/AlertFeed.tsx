@@ -85,21 +85,35 @@ export default function AlertFeed() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filter]);
 
+  // Only update local state after the server accepted the write. Optimistically
+  // decrementing unread on a rejected POST (expired Turnstile token, 401/403,
+  // network error) left the UI disagreeing with the server until a reload —
+  // and the promise rejection was unhandled.
   const markRead = async (id: string) => {
-    await fetch(`/api/v1/estate/alerts/${id}/read`, {
-      method: 'POST',
-      headers: await turnstileHeaders('estate-alert-read'),
-    });
-    setAlerts((prev) => prev.map((a) => (a.id === id ? { ...a, read: 1 } : a)));
-    setStats((prev) => ({ ...prev, unread: Math.max(0, prev.unread - 1) }));
+    try {
+      const res = await fetch(`/api/v1/estate/alerts/${id}/read`, {
+        method: 'POST',
+        headers: await turnstileHeaders('estate-alert-read'),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setAlerts((prev) => prev.map((a) => (a.id === id ? { ...a, read: 1 } : a)));
+      setStats((prev) => ({ ...prev, unread: Math.max(0, prev.unread - 1) }));
+    } catch (e) {
+      setError(errMessage(e, 'Could not mark alert as read'));
+    }
   };
 
   const dismiss = async (id: string) => {
-    await fetch(`/api/v1/estate/alerts/${id}/dismiss`, {
-      method: 'POST',
-      headers: await turnstileHeaders('estate-alert-dismiss'),
-    });
-    setAlerts((prev) => prev.filter((a) => a.id !== id));
+    try {
+      const res = await fetch(`/api/v1/estate/alerts/${id}/dismiss`, {
+        method: 'POST',
+        headers: await turnstileHeaders('estate-alert-dismiss'),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setAlerts((prev) => prev.filter((a) => a.id !== id));
+    } catch (e) {
+      setError(errMessage(e, 'Could not dismiss alert'));
+    }
   };
 
   const severityCount = (sev: string) => stats.bySeverity.find((s) => s.severity === sev)?.count ?? 0;

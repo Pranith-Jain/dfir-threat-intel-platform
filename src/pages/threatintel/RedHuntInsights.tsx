@@ -322,12 +322,13 @@ export default function RedHuntInsights(): JSX.Element {
 
   // (Date.now() is read directly in helpers; no reactive clock needed.)
 
-  // Recompute "X minutes ago" every 30s without a refetch.
+  // Recompute "X minutes ago" every 30s without a refetch. A dedicated tick is
+  // required: setRefreshKey((k) => k) returns the same value, so React bails
+  // out and no re-render happens (and bumping refreshKey would refetch).
+  const [, setClockTick] = useState(0);
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const i = window.setInterval(() => {
-      /* trigger re-render via refreshKey so relative timestamps update */ setRefreshKey((k) => k);
-    }, REFRESH_MS);
+    const i = window.setInterval(() => setClockTick((k) => k + 1), REFRESH_MS);
     return () => clearInterval(i);
   }, []);
 
