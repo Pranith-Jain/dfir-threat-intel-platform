@@ -16,6 +16,7 @@ import {
   victimMatchesDomain,
   type Watch,
 } from '../../src/lib/watch-engine';
+import { CVE_RECENT_CACHE_KEY } from '../../src/routes/cve-recent';
 import { RANSOMWARE_RECENT_CACHE_KEY } from '../../src/routes/ransomware-recent';
 import { LIVE_IOCS_CACHE_KEY } from '../../src/routes/live-iocs';
 
@@ -42,7 +43,7 @@ async function seedCaches(): Promise<void> {
     )
   );
   await cache.put(
-    new Request('https://cve-recent-cache.internal/v10-750-paged'),
+    new Request(CVE_RECENT_CACHE_KEY),
     new Response(JSON.stringify({ cves: [{ id: 'CVE-2026-1234', description: 'SharePoint remote code execution' }] }), {
       status: 200,
       headers,

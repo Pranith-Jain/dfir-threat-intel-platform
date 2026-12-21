@@ -1,7 +1,10 @@
 import { env } from 'cloudflare:test';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { buildGlobalPulseSync } from '../../src/routes/global-pulse/handler';
-import { GP_FEEDS, gpWarmKey } from '../../src/routes/global-pulse/config';
+import { GP_FEED_CACHE_KEYS, GP_FEEDS, gpWarmKey } from '../../src/routes/global-pulse/config';
+import { CVE_RECENT_CACHE_KEY } from '../../src/routes/cve-recent';
+import { RANSOMWARE_RECENT_CACHE_KEY } from '../../src/routes/ransomware-recent';
+import { THREAT_MAP_CACHE_KEY } from '../../src/routes/threat-map';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -53,6 +56,16 @@ const GHSA = {
     },
   ],
 };
+
+describe('live cache key registry', () => {
+  it('uses each producer canonical key instead of a versioned copy that can drift', () => {
+    // These three were hardcoded at v10/v11/v5 while producers moved to
+    // v16/v12/v7, so the layers silently fell back to hour-old warm slices.
+    expect(GP_FEED_CACHE_KEYS.cve).toBe(CVE_RECENT_CACHE_KEY);
+    expect(GP_FEED_CACHE_KEYS.ransom).toBe(RANSOMWARE_RECENT_CACHE_KEY);
+    expect(GP_FEED_CACHE_KEYS.tm).toBe(THREAT_MAP_CACHE_KEY);
+  });
+});
 
 describe('buildGlobalPulseSync warm-slice coverage', () => {
   it('turns every populated gp:warm slice into a non-zero layer', async () => {

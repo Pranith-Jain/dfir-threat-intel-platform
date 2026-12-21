@@ -312,6 +312,19 @@ export async function isOrgMember(db: D1Database, orgId: string, userId: string)
   return !!row;
 }
 
+/** Role a user holds in an org, or null when they are not a member. */
+export async function getOrgMemberRole(
+  db: D1Database,
+  orgId: string,
+  userId: string
+): Promise<OrgMember['role'] | null> {
+  const row = await db
+    .prepare('SELECT role FROM org_members WHERE org_id = ? AND user_id = ?')
+    .bind(orgId, userId)
+    .first<{ role: OrgMember['role'] }>();
+  return row?.role ?? null;
+}
+
 export async function addOrgMember(
   db: D1Database,
   orgId: string,

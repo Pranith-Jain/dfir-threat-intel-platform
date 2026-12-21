@@ -102,7 +102,14 @@ export function AiSummaryCard({
     if (inflightRef.current) inflightRef.current.abort();
     const ctrl = new AbortController();
     inflightRef.current = ctrl;
-    const timer = setTimeout(() => ctrl.abort(), 35_000);
+    // Distinguish our own timeout from a cancellation (unmount / a newer
+    // Summarize click). Both abort `ctrl`, but only the timeout should clear
+    // the spinner and show a Retry — otherwise the card spins forever.
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      ctrl.abort();
+    }, 35_000);
     setLoading(true);
     setError(null);
     try {
@@ -131,16 +138,23 @@ export function AiSummaryCard({
         throw new Error(`HTTP ${res.status}${detail ? ': ' + detail : ''}`);
       }
       const json = (await res.json()) as SummaryResponse;
-      if (ctrl.signal.aborted) return;
+      if (ctrl.signal.aborted) {
+        if (timedOut) setError('Summary timed out — try again.');
+        return;
+      }
       setData(json);
     } catch (err) {
-      if (ctrl.signal.aborted) return;
+      if (ctrl.signal.aborted) {
+        if (timedOut) setError('Summary timed out — try again.');
+        return;
+      }
       if (err instanceof DOMException && err.name === 'AbortError') return;
       setError(errMessage(err, 'Failed to load summary.'));
     } finally {
       clearTimeout(timer);
       if (inflightRef.current === ctrl) inflightRef.current = null;
-      if (!ctrl.signal.aborted) setLoading(false);
+      // A superseded/unmounted request must not setState; a timeout must.
+      if (!ctrl.signal.aborted || timedOut) setLoading(false);
     }
   }, [surface, date, items, endpoint, requireAdmin, extraBody]);
 

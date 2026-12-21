@@ -246,16 +246,21 @@ export async function iocLifecycleTrendingHandler(c: Context<{ Bindings: Env }>)
   const db = c.env.BRIEFINGS_DB;
   if (!db) return serviceUnavailable(c, 'database not configured');
 
-  const cache = (caches as unknown as { default: Cache }).default;
-  const cacheKey = new Request('https://ioc-lifecycle-cache.internal/v1/trending');
-  const cached = await cache.match(cacheKey);
-  if (cached) return cached;
-
   const VALID_TYPES = ['ipv4', 'ipv6', 'domain', 'url', 'hash', 'email'];
   const rawLimit = parseInt(c.req.query('limit') ?? '50', 10);
   const limit = Math.max(1, Math.min(isNaN(rawLimit) ? 50 : rawLimit, 200));
   const type = c.req.query('type');
   const validatedType = type && VALID_TYPES.includes(type) ? type : null;
+
+  // type filters the SQL WHERE and limit caps the rows — both must be part of
+  // the cache key, otherwise the first query's rows are served for every
+  // later query regardless of its filters.
+  const cache = (caches as unknown as { default: Cache }).default;
+  const cacheKey = new Request(
+    `https://ioc-lifecycle-cache.internal/v1/trending?type=${validatedType ?? ''}&limit=${limit}`
+  );
+  const cached = await cache.match(cacheKey);
+  if (cached) return cached;
 
   let query = `
     SELECT indicator, indicator_type, first_seen, last_seen, peak_score, current_score, observation_count, sources_seen, last_sources, decay_rate, tags, created_at, updated_at FROM ioc_lifecycle

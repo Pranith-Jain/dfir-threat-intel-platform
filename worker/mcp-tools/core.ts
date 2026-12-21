@@ -19,6 +19,8 @@ export const API_BASE_DEFAULT = 'https://pranithjain.qzz.io';
 export interface AdminFetchHost {
   env: { SELF?: Fetcher; INTERNAL_TOKEN_SECRET?: string };
   apiKey?: string;
+  /** Role of the authenticated key. Only `admin` may obtain an internal token. */
+  role?: 'admin' | 'readonly';
 }
 
 /**
@@ -28,17 +30,19 @@ export interface AdminFetchHost {
  * API-key role — so a registrar calling e.g. `/api/v1/rules/validate`,
  * `/api/v1/ct-monitor/watch`, `/api/v1/notebooks`, `/api/v1/report/parse` or
  * `/api/v1/velociraptor/*` with only `h.apiKey` received a 401 on every call.
- * These tools are an operator surface (the MCP client had to authenticate to
- * reach them at all), so sign an internal token and attach it, the same way the
- * tie-enrich SELF call and the investigator DO do.
+ * The internal token stands in for the operator, so it must only be minted for
+ * a session whose own key has the `admin` role. A readonly key is accepted by
+ * `onConnect` and can use the read-only MCP tools, but must NOT inherit admin
+ * authority here — otherwise a key whose role is `readonly` would be able to
+ * create Velociraptor hunts, write notebooks and add watchers over MCP while
+ * being denied the same writes over HTTP.
  *
- * If `INTERNAL_TOKEN_SECRET` is unset the header is simply omitted, so the call
- * degrades to the previous apiKey behaviour rather than throwing — the tools
- * keep their existing error shape.
+ * The header is also omitted when `INTERNAL_TOKEN_SECRET` is unset, so the call
+ * degrades to the plain apiKey behaviour rather than throwing.
  */
 export async function adminApiFetch<T>(h: AdminFetchHost, path: string, init?: RequestInit): Promise<T> {
   const secret = h.env.INTERNAL_TOKEN_SECRET;
-  const internalToken = secret ? await signInternalToken('mcp-server', secret) : undefined;
+  const internalToken = h.role === 'admin' && secret ? await signInternalToken('mcp-server', secret) : undefined;
   const headers: Record<string, string> = {
     ...((init?.headers as Record<string, string>) ?? {}),
     ...(internalToken ? { 'x-internal-token': internalToken } : {}),

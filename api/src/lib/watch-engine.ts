@@ -2,6 +2,7 @@ import type { D1Database } from '@cloudflare/workers-types';
 // Track the producers' canonical keys so a version bump can't silently strand
 // these reads (previously hardcoded v8/v11 while producers wrote v9/v13 → IOC
 // and ransomware-group watch alerts never fired on live indicators).
+import { CVE_RECENT_CACHE_KEY } from '../routes/cve-recent';
 import { LIVE_IOCS_CACHE_KEY } from '../routes/live-iocs';
 import { RANSOMWARE_RECENT_CACHE_KEY } from '../routes/ransomware-recent';
 import { pinnedFetch } from './ssrf-guard';
@@ -128,9 +129,7 @@ export async function checkWatches(db: D1Database, now: string): Promise<AlertEv
   // watch), so a large watchlist stays inside the subrequest budget.
   const [ransom, cves, iocs, actors] = await Promise.all([
     readCachedJson<{ victims: Array<{ victim: string; group: string }> }>(RANSOMWARE_RECENT_CACHE_KEY),
-    readCachedJson<{ cves: Array<{ id: string; description?: string }> }>(
-      'https://cve-recent-cache.internal/v10-750-paged'
-    ),
+    readCachedJson<{ cves: Array<{ id: string; description?: string }> }>(CVE_RECENT_CACHE_KEY),
     readCachedJson<{ items: Array<{ value: string; kind: string; source: string }> }>(LIVE_IOCS_CACHE_KEY),
     readCachedJson<{ groups: Array<{ display_name: string; slug: string; posts_in_window: number }> }>(
       'https://actor-timeline-cache.internal/v3-mti'

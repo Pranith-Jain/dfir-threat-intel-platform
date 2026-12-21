@@ -21,6 +21,7 @@ import {
   removeOrgMember,
   getUserOrgs,
   isOrgMember,
+  getOrgMemberRole,
   validateSession,
 } from '../lib/user-auth';
 
@@ -129,7 +130,8 @@ orgs.post('/:slug/members', async (c) => {
   if (!user) return unauthorized(c, 'Unauthorized');
 
   const slug = c.req.param('slug');
-  const body = await c.req.json<{ email: string; role?: 'admin' | 'member' | 'viewer' }>();
+  // Role is untrusted input: validate it before it reaches addOrgMember.
+  const body = await c.req.json<{ email: string; role?: string }>();
 
   const org = await c.env.BRIEFINGS_DB.prepare('SELECT id FROM organizations WHERE slug = ?')
     .bind(slug)
@@ -139,9 +141,17 @@ orgs.post('/:slug/members', async (c) => {
     return notFound(c, 'Organization not found');
   }
 
-  const isMember = await isOrgMember(c.env.BRIEFINGS_DB, org.id, user.id);
-  if (!isMember) {
+  // Membership alone is not authority: a viewer/member must not be able to
+  // install an admin (or escalate themselves) through this route.
+  const callerRole = await getOrgMemberRole(c.env.BRIEFINGS_DB, org.id, user.id);
+  if (callerRole !== 'owner' && callerRole !== 'admin') {
     return forbidden(c, 'Forbidden');
+  }
+  if (body.role === 'owner') {
+    return forbidden(c, 'Cannot assign the owner role');
+  }
+  if (body.role && body.role !== 'admin' && body.role !== 'member' && body.role !== 'viewer') {
+    return badRequest(c, 'Invalid role');
   }
 
   const targetUser = await c.env.BRIEFINGS_DB.prepare('SELECT id FROM users WHERE email = ?')
@@ -152,7 +162,12 @@ orgs.post('/:slug/members', async (c) => {
     return notFound(c, 'User not found');
   }
 
-  const result = await addOrgMember(c.env.BRIEFINGS_DB, org.id, targetUser.id, body.role || 'member');
+  const result = await addOrgMember(
+    c.env.BRIEFINGS_DB,
+    org.id,
+    targetUser.id,
+    (body.role ?? 'member') as 'admin' | 'member' | 'viewer'
+  );
 
   if ('error' in result) {
     return conflict(c, result.error);
@@ -176,9 +191,17 @@ orgs.delete('/:slug/members/:userId', async (c) => {
     return notFound(c, 'Organization not found');
   }
 
-  const isMember = await isOrgMember(c.env.BRIEFINGS_DB, org.id, user.id);
-  if (!isMember) {
+  const callerRole = await getOrgMemberRole(c.env.BRIEFINGS_DB, org.id, user.id);
+  if (callerRole !== 'owner' && callerRole !== 'admin') {
     return forbidden(c, 'Forbidden');
+  }
+
+  const targetRole = await getOrgMemberRole(c.env.BRIEFINGS_DB, org.id, userId);
+  if (!targetRole) {
+    return notFound(c, 'Member not found');
+  }
+  if (targetRole === 'owner') {
+    return forbidden(c, 'Cannot remove the organization owner');
   }
 
   await removeOrgMember(c.env.BRIEFINGS_DB, org.id, userId);

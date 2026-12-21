@@ -50,6 +50,7 @@ describe('adminApiFetch', () => {
     const host = {
       env: { SELF: fetcher, INTERNAL_TOKEN_SECRET: SECRET },
       apiKey: 'caller-api-key',
+      role: 'admin' as const,
     };
 
     await adminApiFetch(host, '/api/v1/velociraptor/clients', {
@@ -79,7 +80,7 @@ describe('adminApiFetch', () => {
 
   it('attaches a valid token on every call, whatever the path or method', async () => {
     const { fetcher, seen } = recordingFetcher();
-    const host = { env: { SELF: fetcher, INTERNAL_TOKEN_SECRET: SECRET }, apiKey: 'k' };
+    const host = { env: { SELF: fetcher, INTERNAL_TOKEN_SECRET: SECRET }, apiKey: 'k', role: 'admin' as const };
     // A token is only as good as its last call: one un-signed call would be a
     // silent 401 in the field. (Tokens are deterministic within a millisecond —
     // same caller, same expiry — so this asserts validity, not uniqueness.)
@@ -97,7 +98,7 @@ describe('adminApiFetch', () => {
 
   it('omits the header (rather than sending a broken one) when no secret is configured', async () => {
     const { fetcher, seen } = recordingFetcher();
-    const host = { env: { SELF: fetcher }, apiKey: 'k' };
+    const host = { env: { SELF: fetcher }, apiKey: 'k', role: 'admin' as const };
 
     await adminApiFetch(host, '/api/v1/notebooks');
 
@@ -108,11 +109,36 @@ describe('adminApiFetch', () => {
     expect(seen[0]!.headers.get('authorization')).toBe('Bearer k');
   });
 
+  it('does not mint an internal token for a readonly session (no admin escalation)', async () => {
+    const { fetcher, seen } = recordingFetcher();
+    const host = {
+      env: { SELF: fetcher, INTERNAL_TOKEN_SECRET: SECRET },
+      apiKey: 'readonly-key',
+      role: 'readonly' as const,
+    };
+
+    await adminApiFetch(host, '/api/v1/velociraptor/hunts/create', { method: 'POST' });
+
+    // The downstream admin gate only sees the readonly key's Bearer token and
+    // rejects it — the same outcome as calling the route over plain HTTP.
+    expect(seen[0]!.headers.get('x-internal-token')).toBeNull();
+    expect(seen[0]!.headers.get('authorization')).toBe('Bearer readonly-key');
+  });
+
+  it('does not mint a token when the session role is unknown', async () => {
+    const { fetcher, seen } = recordingFetcher();
+    const host = { env: { SELF: fetcher, INTERNAL_TOKEN_SECRET: SECRET }, apiKey: 'k' };
+
+    await adminApiFetch(host, '/api/v1/notebooks');
+
+    expect(seen[0]!.headers.get('x-internal-token')).toBeNull();
+  });
+
   it('surfaces a gate rejection as a normal API error', async () => {
     const fetcher = {
       fetch: async () => new Response('unauthorized', { status: 401 }),
     } as unknown as Fetcher;
-    const host = { env: { SELF: fetcher, INTERNAL_TOKEN_SECRET: SECRET }, apiKey: 'k' };
+    const host = { env: { SELF: fetcher, INTERNAL_TOKEN_SECRET: SECRET }, apiKey: 'k', role: 'admin' as const };
 
     await expect(adminApiFetch(host, '/api/v1/velociraptor/hunts')).rejects.toThrow(/API 401/);
   });

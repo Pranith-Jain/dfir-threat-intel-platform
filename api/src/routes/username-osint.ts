@@ -853,7 +853,12 @@ export async function usernameOsnitHandler(c: Context<{ Bindings: Env }>): Promi
 
   // Edge cache
   const edgeCache = (caches as unknown as { default: Cache }).default;
-  const cacheKey = new Request(`https://username-osint.internal/v1?u=${username.toLowerCase()}&p=${platforms.length}`);
+  // The platform IDs, not just their count, are part of the answer — two
+  // queries with the same count but different sites must not share a cache
+  // entry (they used to return the first query's results for the second).
+  const cacheKey = new Request(
+    `https://username-osint.internal/v1?u=${username.toLowerCase()}&p=${encodeURIComponent(platforms.map((p) => p.id).join(','))}`
+  );
   const cached = await edgeCache.match(cacheKey);
   if (cached) {
     const body = await cached.json();

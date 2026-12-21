@@ -81,6 +81,8 @@ export interface McpToolHost {
   readonly env: Env;
   /** Read live inside callbacks — assigned in `onConnect`, after registration. */
   readonly apiKey: string | undefined;
+  /** Role of the key that authenticated this session. Read live by `adminApiFetch`. */
+  readonly role: 'admin' | 'readonly' | undefined;
   /**
    * Registers a tool. Mirrors the class's own wrapper, which is what applies
    * the per-connection rate limit to every call.

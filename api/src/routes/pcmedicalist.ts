@@ -121,7 +121,9 @@ pcmedicalistRouter.get('/pcmedicalist/day/:date/search', async (c) => {
   const cached = await cache.match(cacheKey);
   if (cached) return new Response(cached.body, cached);
 
-  const kvKey = `pcmedicalist:search:${date}`;
+  // The last-good fallback must be keyed by the same filter tuple as the edge
+  // cache, or an upstream outage serves e.g. the `q=apt29` body for `q=ransomware`.
+  const kvKey = `pcmedicalist:search:${date}?layer=${layerRaw ?? ''}&q=${keyword ?? ''}&cve=${cve ?? ''}&limit=${limit}`;
   const kv = c.env.KV_CACHE;
 
   try {
@@ -237,7 +239,10 @@ pcmedicalistRouter.get('/pcmedicalist/digests/:date/analysis', async (c) => {
       analysis.ai_error = e instanceof Error ? e.message : String(e);
     }
     try {
-      trackEvent(c.env, 'digest_analysis', { blobs: ['pcm', analysis.ai ? 'ai' : 'deterministic'], doubles: [bullets.length] });
+      trackEvent(c.env, 'digest_analysis', {
+        blobs: ['pcm', analysis.ai ? 'ai' : 'deterministic'],
+        doubles: [bullets.length],
+      });
     } catch {
       /* analytics best-effort */
     }

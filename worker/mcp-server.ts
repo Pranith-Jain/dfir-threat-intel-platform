@@ -127,6 +127,15 @@ export class DfirMcpServer extends McpAgent<McpAgentEnv, Record<string, never>, 
   private apiKey: string | undefined;
 
   /**
+   * The role of the key that authenticated this session. `adminApiFetch` only
+   * self-signs an internal token for `admin` sessions — a readonly key must not
+   * be able to reach admin-gated routes (/velociraptor/*, /notebooks POST,
+   * /ct-monitor/watch, /report/parse) by borrowing the MCP server's identity.
+   * Set alongside `apiKey` in `onConnect`; same per-connection caveat applies.
+   */
+  private role: 'admin' | 'readonly' | undefined;
+
+  /**
    * Called when a new MCP client connects. Captures the caller's API key
    * from the initial request headers (the streamable-HTTP transport forwards
    * the original client headers on the internal connection request) so the
@@ -156,6 +165,7 @@ export class DfirMcpServer extends McpAgent<McpAgentEnv, Record<string, never>, 
       throw new Error('Invalid API key');
     }
     this.apiKey = rawKey;
+    this.role = user.role;
 
     // CRITICAL: delegate to the base McpAgent. Its onConnect wires the
     // streamable-HTTP transport (handlePostRequest / handleGetRequest) — i.e.

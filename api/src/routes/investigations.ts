@@ -123,7 +123,7 @@ function rowToInvestigation(row: Record<string, unknown>): Omit<Investigation, '
 async function loadFullInvestigation(db: D1Database, id: string): Promise<Investigation | null> {
   const row = await db
     .prepare(
-      'SELECT id, title, description, status, tlp, tags, created_at, updated_at FROM investigations WHERE id = ?'
+      'SELECT id, title, description, severity, status, tlp, tags, created_at, updated_at FROM investigations WHERE id = ?'
     )
     .bind(id)
     .first();
@@ -160,7 +160,7 @@ async function loadFullInvestigation(db: D1Database, id: string): Promise<Invest
 async function loadAllInvestigations(db: D1Database): Promise<Investigation[]> {
   const rows = await db
     .prepare(
-      'SELECT id, title, description, status, tlp, tags, created_at, updated_at FROM investigations ORDER BY updated_at DESC'
+      'SELECT id, title, description, severity, status, tlp, tags, created_at, updated_at FROM investigations ORDER BY updated_at DESC'
     )
     .all();
   if (!rows.results?.length) return [];
@@ -325,7 +325,7 @@ export async function updateInvestigationHandler(c: Context<{ Bindings: Env }>):
 
   const existing = await db
     .prepare(
-      'SELECT id, title, description, status, tlp, tags, created_at, updated_at FROM investigations WHERE id = ?'
+      'SELECT id, title, description, severity, status, tlp, tags, created_at, updated_at FROM investigations WHERE id = ?'
     )
     .bind(id)
     .first();

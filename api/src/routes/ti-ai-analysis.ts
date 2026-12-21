@@ -113,7 +113,10 @@ ai.post('/analyze', async (c) => {
     return badRequest(c, 'type must be a short string');
   }
 
-  const cacheKey = `ti:ai:analyze:${indicator}`;
+  // `type` changes the prompt and the returned analysis.type, so it must be
+  // part of the cache key — otherwise a domain analysis is served for a later
+  // IP lookup of the same string.
+  const cacheKey = `ti:ai:analyze:${indicator}:${type ?? ''}`;
   const cached = await routeCacheGet<object>(cacheKey);
   if (cached) return c.json(cached);
 

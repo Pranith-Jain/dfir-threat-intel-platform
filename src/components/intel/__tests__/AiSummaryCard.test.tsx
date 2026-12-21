@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent, act } from '@testing-library/react';
 import { AiSummaryCard } from '../AiSummaryCard';
 
 // Mock the admin-token module so requireAdmin gating is testable without the
@@ -76,6 +76,30 @@ describe('<AiSummaryCard>', () => {
     const [url, opts] = fetchMock.mock.calls[0]!;
     expect(String(url)).toContain('/api/v1/ai-summary');
     expect((opts as RequestInit).method).toBe('POST');
+  });
+
+  it('shows a timeout error + Retry instead of spinning forever', async () => {
+    vi.useFakeTimers();
+    try {
+      fetchMock.mockImplementation(
+        (_url, opts) =>
+          new Promise((_resolve, reject) => {
+            (opts as RequestInit).signal?.addEventListener('abort', () =>
+              reject(new DOMException('aborted', 'AbortError'))
+            );
+          })
+      );
+      renderCard();
+      await fireEvent.click(screen.getByText('Summarize'));
+      await act(async () => {
+        vi.advanceTimersByTime(35_000);
+      });
+      expect(screen.getByText(/timed out/i)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /retry/i })).toBeInTheDocument();
+      expect(screen.queryByText(/Generating AI summary/i)).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('shows an error + Retry on a 503', async () => {
