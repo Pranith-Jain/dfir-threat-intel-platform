@@ -279,7 +279,12 @@ export interface CuratedFeed {
  *
  * Selection criteria, applied in order:
  *  1. Returns real indicator rows on an unauthenticated GET (no key, no ToS,
- *     no HTML shell, no empty stub).
+ *     no HTML shell, no empty stub). The host's robots.txt must also allow the
+ *     path for general agents — a keyless 200 with real rows is still off-limits
+ *     if the host says Disallow. That is why netapi.com's compromised-IP list
+ *     (proposed in issue #978) is not onboarded: it is served under /api2/,
+ *     which `netapi.com/robots.txt` disallows for `*`. CC BY 4.0 licensing does
+ *     not override a crawl exclusion.
  *  2. Adds coverage the existing 29-source registry does not already have —
  *     mostly named C2 frameworks (Cobalt Strike), which the current roster has
  *     only as a single untyped C2IntelFeeds list.
