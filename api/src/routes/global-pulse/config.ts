@@ -1,8 +1,11 @@
 import type { FeedQueueMessage } from '../../lib/live-iocs-slices';
-import { CVE_DIGEST_CACHE_KEY } from '../cve-digest';
 import { AI_LLM_SLICE_KEY } from '../ai-llm-intel';
+import { CVE_DIGEST_CACHE_KEY } from '../cve-digest';
+import { CVE_RECENT_CACHE_KEY } from '../cve-recent';
 import { LIVE_IOCS_CACHE_KEY } from '../live-iocs';
+import { RANSOMWARE_RECENT_CACHE_KEY } from '../ransomware-recent';
 import { REDDIT_FEED_CACHE_KEY } from '../reddit-feed';
+import { THREAT_MAP_CACHE_KEY } from '../threat-map';
 import { X_FEED_CACHE_KEY } from '../x-feed';
 import { upstashConfigured, upstashGet, upstashSet, type UpstashEnv } from '../../lib/upstash-cache';
 
@@ -90,15 +93,15 @@ export const GP_FEED_CACHE_KEYS: Readonly<Record<string, string>> = {
   telegram: 'https://telegram-feed-cache.internal/v13-telegram-me',
   actor: 'https://actor-timeline-cache.internal/v3-mti',
   iocc: 'https://ioc-correlation-cache.internal/v6-mti-hashes',
-  cve: 'https://cve-recent-cache.internal/v10-750-paged',
-  ransom: 'https://ransomware-recent-cache.internal/v11-tz-abbrev-fix',
+  cve: CVE_RECENT_CACHE_KEY,
+  ransom: RANSOMWARE_RECENT_CACHE_KEY,
   cybercrime: 'https://cybercrime-cache.internal/v2-500',
   writeups: 'https://writeups-cache.internal/v22-simplified',
   malware: 'https://malware-samples-cache.internal/v3-500',
   phishing: 'https://phishing-urls-cache.internal/v11-500',
   scam: 'https://crypto-scam-feed-cache.internal/v1',
   breach: 'https://breach-cache.internal/v6-hibp-only',
-  tm: 'https://threat-map-cache.internal/v5-1k',
+  tm: THREAT_MAP_CACHE_KEY,
   // Imported, not hardcoded: this key is versioned by the live-iocs route and
   // was already stale once at v13 (the route had moved to v14) — see the
   // cvedigest comment for the same rationale.

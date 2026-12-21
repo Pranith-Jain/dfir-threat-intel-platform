@@ -4,8 +4,10 @@ import { logError } from '../lib/logger';
 import { badRequest, internalError } from '../lib/api-error';
 // Canonical producer keys — readers previously hardcoded stale v11/v8 and
 // returned a confident `no_data` for live indicators (see watch-engine).
+import { CVE_RECENT_CACHE_KEY } from './cve-recent';
 import { LIVE_IOCS_CACHE_KEY } from './live-iocs';
 import { RANSOMWARE_RECENT_CACHE_KEY } from './ransomware-recent';
+import { WRITEUPS_CACHE_KEY } from './writeups';
 
 type AutoTask =
   | { type: 'ip-lookup'; value: string }
@@ -76,7 +78,7 @@ async function lookupCve(
       kev?: boolean;
       published: string;
     }>;
-  }>('https://cve-recent-cache.internal/v10-750-paged');
+  }>(CVE_RECENT_CACHE_KEY);
   const match = (cveData?.cves ?? []).find((c) => c.id.toUpperCase() === cveId.toUpperCase());
   results.push({
     name: 'CVE Data',
@@ -87,7 +89,7 @@ async function lookupCve(
   // Check writeups
   const writeups = await readCache<{
     items: Array<{ title: string; url: string; source: string; published?: string; description?: string }>;
-  }>('https://writeups-cache.internal/v11-7d-window');
+  }>(WRITEUPS_CACHE_KEY);
   const relatedWriteups = (writeups?.items ?? []).filter(
     (w) => w.title?.includes(cveId.toUpperCase()) || w.description?.includes(cveId.toUpperCase())
   );
@@ -152,15 +154,13 @@ async function lookupActor(
 
   const writeups = await readCache<{
     items: Array<{ title: string; url: string; source: string; description?: string }>;
-  }>('https://writeups-cache.internal/v11-7d-window');
+  }>(WRITEUPS_CACHE_KEY);
   const wMatch = (writeups?.items ?? []).filter(
     (w) => w.title?.toLowerCase().includes(query) || w.description?.toLowerCase().includes(query)
   );
   if (wMatch.length > 0) results.push({ name: 'Analyst Writeups', status: 'ok', data: wMatch });
 
-  const cveData = await readCache<{ cves: Array<{ id: string; description?: string }> }>(
-    'https://cve-recent-cache.internal/v10-750-paged'
-  );
+  const cveData = await readCache<{ cves: Array<{ id: string; description?: string }> }>(CVE_RECENT_CACHE_KEY);
   const cMatch = (cveData?.cves ?? []).filter((c) => c.description?.toLowerCase().includes(query));
   if (cMatch.length > 0) results.push({ name: 'Related CVEs', status: 'ok', data: cMatch });
 
