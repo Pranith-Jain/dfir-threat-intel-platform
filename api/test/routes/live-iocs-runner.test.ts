@@ -78,11 +78,12 @@ describe('FEED_SOURCE_IDS', () => {
     // API key configured, so it reported ok:false on every build).
     // When adding or removing a feed, bump this number AND update the
     // assertions below.
-    // 45 → 44 on 2026-12-21: swiftioc retired after upstream removed its
-    // public feed storage (commit d06faa0c), leaving a permanent 404.
-    expect(FEED_SOURCE_IDS).toHaveLength(44);
+    // 45 → 44 → 61 on 2026-12-21: swiftioc retired after upstream removed its
+    // public feed storage (commit d06faa0c), then 17 verified feeds from the
+    // Bert-JanP catalog audit were added to CURATED_FEEDS.
+    expect(FEED_SOURCE_IDS).toHaveLength(61);
     expect(FEED_SOURCE_IDS[0]).toBe('tweetfeed');
-    expect(FEED_SOURCE_IDS[43]).toBe('phishunt');
+    expect(FEED_SOURCE_IDS.at(-1)).toBe('phishunt');
     expect(FEED_SOURCE_IDS).toContain('emerging-threats');
     expect(FEED_SOURCE_IDS).toContain('crypto-scam');
     // Dedicated AI / LLM threat intel.

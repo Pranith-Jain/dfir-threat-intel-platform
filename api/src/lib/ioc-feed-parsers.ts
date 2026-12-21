@@ -1203,6 +1203,24 @@ export function parseSslblJa3(body: string, cap: number = CAP): IocEntry[] {
   return entries;
 }
 
+/**
+ * Plain hash lists (MD5 / SHA-1 / SHA-256, one or more per line, optionally
+ * comma-separated with trailing metadata such as a MISP UUID). Splitting on
+ * whitespace and commas handles both the space-separated Threatview files and
+ * MISP CSV columns; any token that is not a bare hex digest is ignored.
+ */
+export function parsePlainHashList(body: string, cap: number = CAP): IocEntry[] {
+  const HASH_TOKEN_RE = /^(?:[a-f0-9]{32}|[a-f0-9]{40}|[a-f0-9]{64})$/i;
+  const entries: IocEntry[] = [];
+  for (const token of body.split(/[\s,]+/)) {
+    const value = token.trim().toLowerCase();
+    if (!HASH_TOKEN_RE.test(value)) continue;
+    entries.push({ type: 'hash', value });
+    if (entries.length >= cap) break;
+  }
+  return entries;
+}
+
 /** One bare domain per line (tsirolnik spam-domains, threatcluster domains…). */
 export function parsePlainDomainList(body: string, cap: number = CAP): IocEntry[] {
   const entries: IocEntry[] = [];

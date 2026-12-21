@@ -102,10 +102,14 @@ const categoryIndex = Object.entries(byCategory).map(([category, entries]) => {
 });
 
 // Write slim index (without full feed bodies to keep it small)
+// `url` is included: it is ~12KB across the whole catalog and lets the source
+// page link every row directly instead of loading a category body just to
+// resolve a URL.
 const feedIndex = feeds.map((f) => ({
   vendor: f.vendor,
   description: f.description.length > 120 ? f.description.slice(0, 117) + '…' : f.description,
   category: f.category,
+  url: f.url,
   feedStatus: f.feedStatus,
 }));
 

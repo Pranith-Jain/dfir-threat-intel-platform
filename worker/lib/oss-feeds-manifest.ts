@@ -18,6 +18,8 @@ export interface OssFeedIndexEntry {
   vendor: string;
   description: string;
   category: string;
+  /** Upstream feed URL, so the source page can link every row. */
+  url?: string;
   feedStatus: string;
 }
 

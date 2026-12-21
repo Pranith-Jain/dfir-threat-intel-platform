@@ -15,6 +15,7 @@ interface FeedEntry {
   vendor: string;
   description: string;
   category: string;
+  url?: string;
   feedStatus: string;
 }
 
@@ -135,19 +136,20 @@ export default function OssFeeds() {
             className="rounded-xl border border-line-2 bg-surface-100/60 px-3 py-2 text-sm"
           >
             <option value="">All Categories</option>
-            {index?.categories
-              .sort((a, b) => b.count - a.count)
-              .map((c) => (
-                <option key={c.category} value={c.category}>
-                  {c.category} ({c.count})
-                </option>
-              ))}
+            {index &&
+              [...index.categories]
+                .sort((a, b) => b.count - a.count)
+                .map((c) => (
+                  <option key={c.category} value={c.category}>
+                    {c.category} ({c.count})
+                  </option>
+                ))}
           </select>
         </div>
 
         {index && (
           <div className="flex flex-wrap gap-2">
-            {index.categories
+            {[...index.categories]
               .sort((a, b) => b.count - a.count)
               .map((cat) => (
                 <button
@@ -229,6 +231,17 @@ export default function OssFeeds() {
                   </span>
                 </div>
                 <p className="mt-0.5 text-xs text-muted line-clamp-2">{feed.description}</p>
+                {feed.url && (
+                  <a
+                    href={feed.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 inline-flex items-center gap-1 font-mono text-micro text-brand-600 dark:text-brand-400 hover:underline break-all transition-colors"
+                  >
+                    {feed.url}
+                    <ExternalLink size={10} />
+                  </a>
+                )}
               </div>
               <Activity
                 size={14}

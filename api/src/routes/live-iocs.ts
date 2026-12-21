@@ -14,6 +14,8 @@ import {
   parseUrlhaus,
   parseThreatfox,
   parsePlainTextIps,
+  parsePlainHashList,
+  parseUrlList,
   parseAlienVaultReputation,
   parsePhishingArmy,
   parseViriback,
@@ -951,6 +953,20 @@ const CURATED_PARSERS: Record<string, (body: string, cap: number) => ParsedEntry
   siberkapan: (body, cap) => parsePlainTextIps(body, cap),
   'bruteforce-login': (body, cap) => parsePlainTextIps(body, cap),
   'bl-de-ssh': (body, cap) => parsePlainTextIps(body, cap),
+  // Added 2026-12-21 (Bert-JanP catalog audit).
+  'honeylabs-infra': (body, cap) => parseUrlList(body, cap),
+  'honeylabs-samples': (body, cap) => parsePlainHashList(body, cap),
+  'offseq-mirage-urls': (body, cap) => parseUrlList(body, cap),
+  'smet-nrd-today': parsePlainDomainList,
+  'aad-domains': parsePlainDomainList,
+  'aad-urls': (body, cap) => parseUrlList(body, cap),
+  'aad-sha256': (body, cap) => parsePlainHashList(body, cap),
+  'phishing-army': parsePhishingArmy,
+  'acidripp-sha256': (body, cap) => parsePlainHashList(body, cap),
+  'certfr-misp-hashes': (body, cap) => parsePlainHashList(body, cap),
+  'threatview-md5': (body, cap) => parsePlainHashList(body, cap),
+  'threatview-sha1': (body, cap) => parsePlainHashList(body, cap),
+  'threatview-urls': (body, cap) => parseUrlList(body, cap),
 };
 
 /** Map a curated feed's declared kind onto the live-IOC kind union. */
