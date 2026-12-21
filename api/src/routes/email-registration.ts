@@ -1036,7 +1036,12 @@ export async function emailRegistrationHandler(c: Context<{ Bindings: Env }>): P
 
   // Edge cache
   const edgeCache = (caches as unknown as { default: Cache }).default;
-  const cacheKey = new Request(`https://email-reg.internal/v1?e=${email}&p=${platforms.length}`);
+  // The selected platforms change the result, so they belong in the key —
+  // encoding only the count made e.g. github+twitter and facebook+instagram
+  // share one entry.
+  const cacheKey = new Request(
+    `https://email-reg.internal/v1?e=${email}&p=${encodeURIComponent(platforms.map((p) => p.id).join(','))}`
+  );
   const cached = await edgeCache.match(cacheKey);
   if (cached) {
     const body = await cached.json();
