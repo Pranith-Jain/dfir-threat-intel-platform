@@ -147,10 +147,25 @@ jobs:
         continue-on-error: true
         run: node scripts/build-vulnology-manifest.mjs
 
+      - name: Sync ARTEX Intel IOC feed
+        # Raw CSV/JSON from intel-sauron-ai/artex_intel (MIT; Café Security
+        # Research indicators CC BY 4.0): 3,500+ exact indicators, source
+        # register, coverage and reports. Matches are leads, not a blocklist.
+        # Offline rebuild: --source <dir>.
+        continue-on-error: true
+        run: node scripts/sync-artex-intel.mjs
+
+      - name: Sync 1200km / AdversaryGraph metadata
+        # Public site-facts JSON + platform-capabilities JSON + cti.html from
+        # 1200km.com / anpa1200 (NO reuse licence — metadata + deep links only).
+        # Offline rebuild: --source <dir>.
+        continue-on-error: true
+        run: node scripts/sync-adversarygraph.mjs
+
       - name: Show diff stat
         run: |
           echo "=== public/data changed files ==="
-          git status --short public/data/cairn/ public/data/nova/ public/data/denali/ public/data/ai-playbook/ public/data/orca/ public/data/aad/ public/data/art/ public/data/hi/ public/data/oh/ public/data/kp/ public/data/cheyenne-tool/ public/data/prtf/ public/data/ai-cti-feed/ public/data/vulnology/ | head -60
+          git status --short public/data/cairn/ public/data/nova/ public/data/denali/ public/data/ai-playbook/ public/data/orca/ public/data/aad/ public/data/art/ public/data/hi/ public/data/oh/ public/data/kp/ public/data/cheyenne-tool/ public/data/prtf/ public/data/ai-cti-feed/ public/data/vulnology/ public/data/artex-intel/ public/data/adversarygraph/ | head -60
 
       - name: Open PR if data changed
         id: pr
@@ -179,6 +194,8 @@ jobs:
             - kitploit.com/en (robots.txt disallows /api/ — public HTML and RSS only)
             - MJCruickshank/cheyenne (no licence — re-implemented in-site; catalog + CelesTrak TLEs only)
             - chainreactors/vulnology (PolyForm Noncommercial — metadata + deep links; no Lean code or prose)
+            - intel-sauron-ai/artex_intel (MIT; Café Security Research indicators CC BY 4.0)
+            - 1200km.com / anpa1200 AdversaryGraph + Threat Matrix (NO reuse licence — metadata + deep links only)
 
             Trigger: `${{ github.event_name }}`
             Run:     `${{ github.run_id }}`
@@ -199,6 +216,8 @@ jobs:
             public/data/prtf/
             public/data/ai-cti-feed/
             public/data/vulnology/
+            public/data/artex-intel/
+            public/data/adversarygraph/
 
       - name: Auto-merge sync PR
         # Data-only output, main unprotected — merges itself (same pattern

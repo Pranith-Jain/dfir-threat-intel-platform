@@ -98,8 +98,52 @@ interface ExposureData {
   items: ExposureItem[];
 }
 
-const TABS = ['overview', 'timeline', 'iocs', 'exposure'] as const;
+interface ArtexIntelIoc {
+  indicator: string;
+  type: string;
+  priority: string;
+  context: string;
+  attack: string[];
+  sourceId: string;
+  sourceIds: string[];
+  sourceUrl: string;
+  reported: string;
+  reviewBy: string;
+  snapshot: string;
+}
+
+interface ArtexIntelIndex {
+  generatedAt: string;
+  upstream: {
+    repo: string;
+    repoUrl: string;
+    license: string;
+    caveat: string;
+    refresh: string;
+  };
+  stats: {
+    total: number;
+    byType: Record<string, number>;
+    byPriority: Record<string, number>;
+    bySource: Record<string, number>;
+    attackTechniques: string[];
+    latestSnapshot: string | null;
+    sourceCount: number;
+  };
+  sources: Array<{ id: string; description: string; url: string; lookupValues: number; contextValues: number }>;
+  reports: Record<string, string> | null;
+}
+
+const TABS = ['overview', 'timeline', 'iocs', 'exposure', 'sauron'] as const;
 type Tab = (typeof TABS)[number];
+
+const TAB_LABELS: Record<Tab, string> = {
+  overview: 'overview',
+  timeline: 'timeline',
+  iocs: 'IoCs',
+  exposure: 'exposure',
+  sauron: 'Sauron IOC (MIT)',
+};
 
 /** Upstream data-conf vocabulary, mapped to the tracker's own labels. */
 const CONFIDENCE_LABELS: Record<string, string> = {
@@ -151,6 +195,13 @@ export default function ArtexTracker(): JSX.Element {
   const [iocs, setIocs] = useState<ArtexIoc[] | null>(null);
   const [exposure, setExposure] = useState<ExposureData | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  // Sauron IOC feed (intel-sauron-ai/artex_intel, MIT)
+  const [intelIndex, setIntelIndex] = useState<ArtexIntelIndex | null>(null);
+  const [intelIocs, setIntelIocs] = useState<ArtexIntelIoc[] | null>(null);
+  const [intelQuery, setIntelQuery] = useState('');
+  const [intelType, setIntelType] = useState('all');
+  const [intelPriority, setIntelPriority] = useState('all');
+  const [intelPage, setIntelPage] = useState(0);
 
   // IoC tab controls
   const [iocType, setIocType] = useState<string>('all');
@@ -218,8 +269,32 @@ export default function ArtexTracker(): JSX.Element {
         cancelled = true;
       };
     }
+    if (tab === 'sauron' && !intelIndex && !error) {
+      let cancelled = false;
+      (async () => {
+        try {
+          const [idxRes, iocRes] = await Promise.all([
+            fetch('/data/artex-intel/index.json', { signal: AbortSignal.timeout(20000) }),
+            fetch('/data/artex-intel/iocs.json', { signal: AbortSignal.timeout(25000) }),
+          ]);
+          if (!idxRes.ok) throw new Error(`HTTP ${idxRes.status}`);
+          if (!iocRes.ok) throw new Error(`HTTP ${iocRes.status}`);
+          const idx = (await idxRes.json()) as ArtexIntelIndex;
+          const rows = (await iocRes.json()) as ArtexIntelIoc[];
+          if (!cancelled) {
+            setIntelIndex(idx);
+            setIntelIocs(Array.isArray(rows) ? rows : []);
+          }
+        } catch (e) {
+          if (!cancelled) setError(errMessage(e, 'Failed to load Sauron IOC dataset'));
+        }
+      })();
+      return () => {
+        cancelled = true;
+      };
+    }
     return undefined;
-  }, [tab, iocs, exposure, error]);
+  }, [tab, iocs, exposure, intelIndex, error]);
 
   const copy = async (text: string) => {
     await navigator.clipboard.writeText(text);
@@ -252,6 +327,18 @@ export default function ArtexTracker(): JSX.Element {
     const items = exposure?.items || [];
     return activeOnly ? items.filter((it) => it.active) : items;
   }, [exposure, activeOnly]);
+
+  const filteredIntel = useMemo(() => {
+    const q = intelQuery.trim().toLowerCase();
+    return (intelIocs || []).filter((row) => {
+      if (intelType !== 'all' && row.type !== intelType) return false;
+      if (intelPriority !== 'all' && row.priority !== intelPriority) return false;
+      if (!q) return true;
+      return `${row.indicator} ${row.context} ${row.sourceId} ${row.attack.join(' ')}`.toLowerCase().includes(q);
+    });
+  }, [intelIocs, intelQuery, intelType, intelPriority]);
+
+  const INTEL_PAGE_SIZE = 100;
 
   const expCountries = useMemo(() => {
     const counts = new Map<string, number>();
@@ -313,6 +400,7 @@ export default function ArtexTracker(): JSX.Element {
               setTab(t);
               setIocPage(0);
               setExpPage(0);
+              setIntelPage(0);
             }}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono capitalize transition-colors ${
               tab === t
@@ -320,7 +408,7 @@ export default function ArtexTracker(): JSX.Element {
                 : 'bg-surface-100 border border-line-1 text-muted hover:text-heading'
             }`}
           >
-            {t === 'iocs' ? 'IoCs' : t}
+            {TAB_LABELS[t]}
           </button>
         ))}
       </div>
@@ -760,6 +848,165 @@ export default function ArtexTracker(): JSX.Element {
               Exposure snapshot sourced from the upstream feed: {data.upstream.exposure_feed} (updated{' '}
               {data.upstream.exposure_feed_updated}).
             </p>
+          )}
+        </div>
+      )}
+
+      {tab === 'sauron' && (
+        <div className="space-y-4">
+          {!intelIndex && !error && (
+            <p className="text-sm text-muted font-mono">Loading Sauron IOC feed (3,500+ indicators)...</p>
+          )}
+          {intelIndex && (
+            <>
+              <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
+                {intelIndex.upstream.caveat}
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+                <StatTile label="INDICATORS" value={intelIndex.stats.total} icon={<Tag size={12} />} />
+                <StatTile label="P1 / P2" value={`${intelIndex.stats.byPriority.P1 ?? 0} / ${intelIndex.stats.byPriority.P2 ?? 0}`} icon={<ShieldAlert size={12} />} />
+                <StatTile label="SOURCES" value={intelIndex.stats.sourceCount} icon={<Globe size={12} />} />
+                <StatTile label="ATT&CK TECHS" value={intelIndex.stats.attackTechniques.length} icon={<Activity size={12} />} />
+                <StatTile label="LATEST SNAPSHOT" value={intelIndex.stats.latestSnapshot || '-'} icon={<Radar size={12} />} />
+                <StatTile label="LICENCE" value="MIT" icon={<Check size={12} />} />
+              </div>
+              <div className="flex flex-wrap gap-2 items-center">
+                <input
+                  value={intelQuery}
+                  onChange={(e) => {
+                    setIntelQuery(e.target.value);
+                    setIntelPage(0);
+                  }}
+                  placeholder="Search indicators, context, technique, source..."
+                  className="flex-1 min-w-56 px-3 py-2 rounded-lg bg-surface-100 border border-line-1 text-sm font-mono text-heading placeholder:text-muted/60"
+                />
+                <select
+                  value={intelType}
+                  onChange={(e) => {
+                    setIntelType(e.target.value);
+                    setIntelPage(0);
+                  }}
+                  className="px-3 py-2 rounded-lg bg-surface-100 border border-line-1 text-xs font-mono text-heading"
+                >
+                  <option value="all">All types ({intelIndex.stats.total})</option>
+                  {Object.entries(intelIndex.stats.byType).map(([type, count]) => (
+                    <option key={type} value={type}>
+                      {type} ({count})
+                    </option>
+                  ))}
+                </select>
+                <select
+                  value={intelPriority}
+                  onChange={(e) => {
+                    setIntelPriority(e.target.value);
+                    setIntelPage(0);
+                  }}
+                  className="px-3 py-2 rounded-lg bg-surface-100 border border-line-1 text-xs font-mono text-heading"
+                >
+                  <option value="all">All priorities</option>
+                  {['P1', 'P2', 'P3'].map((p) => (
+                    <option key={p} value={p}>
+                      {p} ({intelIndex.stats.byPriority[p] ?? 0})
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {intelIocs && (
+                <>
+                  <div className="text-xs font-mono text-muted">
+                    {filteredIntel.length} of {intelIocs.length} indicators
+                  </div>
+                  <div className="overflow-x-auto rounded-xl border border-line-1">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-surface-200/70 font-mono text-[10px] uppercase tracking-wider text-muted">
+                        <tr>
+                          <th className="px-3 py-2">Indicator</th>
+                          <th className="px-3 py-2">Type</th>
+                          <th className="px-3 py-2">Priority</th>
+                          <th className="px-3 py-2">Context</th>
+                          <th className="px-3 py-2">ATT&CK</th>
+                          <th className="px-3 py-2">Sources</th>
+                        </tr>
+                      </thead>
+                      <tbody className="font-mono text-muted">
+                        {filteredIntel
+                          .slice(intelPage * INTEL_PAGE_SIZE, (intelPage + 1) * INTEL_PAGE_SIZE)
+                          .map((row, idx) => (
+                            <tr key={`${row.indicator}-${idx}`} className="border-t border-line-1 hover:bg-surface-100">
+                              <td className="px-3 py-2 text-heading break-all max-w-xs">{row.indicator}</td>
+                              <td className="px-3 py-2 whitespace-nowrap">{row.type}</td>
+                              <td className="px-3 py-2 whitespace-nowrap">
+                                <span
+                                  className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                                    row.priority === 'P1'
+                                      ? 'bg-rose-500 text-on-fill'
+                                      : row.priority === 'P2'
+                                        ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30'
+                                        : 'bg-surface-300 border border-line-1 text-muted'
+                                  }`}
+                                >
+                                  {row.priority}
+                                </span>
+                              </td>
+                              <td className="px-3 py-2 max-w-md">{row.context}</td>
+                              <td className="px-3 py-2 whitespace-nowrap">{row.attack.join(' ') || '-'}</td>
+                              <td className="px-3 py-2 whitespace-nowrap">
+                                {row.sourceUrl ? (
+                                  <a
+                                    href={row.sourceUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="underline hover:text-sky-500"
+                                    title={row.sourceId}
+                                  >
+                                    {row.sourceIds.join(' ') || 'source'}
+                                  </a>
+                                ) : (
+                                  row.sourceIds.join(' ') || '-'
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {filteredIntel.length > INTEL_PAGE_SIZE && (
+                    <div className="flex items-center justify-between">
+                      <button
+                        onClick={() => setIntelPage((p) => Math.max(0, p - 1))}
+                        disabled={intelPage === 0}
+                        className="px-3 py-1.5 rounded-lg bg-surface-100 border border-line-1 text-xs font-mono text-muted disabled:opacity-40"
+                      >
+                        Prev
+                      </button>
+                      <span className="text-xs font-mono text-muted">
+                        page {intelPage + 1} / {Math.ceil(filteredIntel.length / INTEL_PAGE_SIZE)}
+                      </span>
+                      <button
+                        onClick={() => setIntelPage((p) => p + 1)}
+                        disabled={(intelPage + 1) * INTEL_PAGE_SIZE >= filteredIntel.length}
+                        className="px-3 py-1.5 rounded-lg bg-surface-100 border border-line-1 text-xs font-mono text-muted disabled:opacity-40"
+                      >
+                        Next
+                      </button>
+                    </div>
+                  )}
+                  <p className="text-[11px] font-mono text-muted leading-relaxed">
+                    Sauron IOC feed mirrored from{' '}
+                    <a
+                      href={intelIndex.upstream.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-sky-500"
+                    >
+                      {intelIndex.upstream.repo}
+                    </a>{' '}
+                    ({intelIndex.upstream.license}; refreshed {intelIndex.upstream.refresh}). Values are exact as published — do
+                    not treat this feed as a blocklist.
+                  </p>
+                </>
+              )}
+            </>
           )}
         </div>
       )}

@@ -1,6 +1,6 @@
 # DFIR-ThreatIntel MCP - tool catalog
 
-**504 tools** | live at `https://pranithjain.qzz.io/api/mcp` (streamable HTTP).
+**510 tools** | live at `https://pranithjain.qzz.io/api/mcp` (streamable HTTP).
 
 ## Quick start
 
@@ -14,13 +14,16 @@
 
 ## Tools by category
 
-### other (387)
+### other (393)
 
 - `aad_attack_coverage` - Return the consolidated ATT&CK Navigator layer: 124 techniques scored by how many rules name each one, with the rule descriptions in the comments. Identifies which attacker techniques are best covered by agentic attack detections.
 - `aad_get_framework` - Return one agentic attack framework: coverage counts, ATT&CK techniques with rule-count scores, sourced indicators (value, confidence, context, publication) and an upstream deep link. Use aad_list_frameworks first to discover slugs.
 - `aad_list_frameworks` - List AI-agent attack frameworks covered by ThreatDefence Agentic Attack Detections (MIT): 82 frameworks with KQL hunts, Sigma, Suricata, YARA, indicator counts and the reported in-the-wild use. Filter by keyword or minimum rule/indicator counts.
 - `aad_list_indicators` - Search the sourced indicator set (1,800+ values across 16 IOC types: user_agent, ipv4, domain, url, sha256, file_path, uri_string, docker_image, favicon_mmh3, etc). Each row carries confidence, context, source publication and the framework it belongs to.
 - `aad_stats` - Return Agentic Attack Detections corpus stats (frameworks, indicators by type, ATT&CK techniques, shared behavior/general rule inventory) and cache state.
+- `ag_profile` - Metadata-only profile of AdversaryGraph, Threat Matrix (AdversaryGraph Light) and the 1200km CTI research site: versions, licence, public vs self-hosted capability lists and canonical links. No upstream code or prose is reproduced.
+- `ag_research` - List or search the 1200km CTI research index: selected research cards, docs, repos and guide sections. Metadata and deep links only.
+- `ag_stats` - Counts and cache stats for the 1200km / AdversaryGraph metadata mirror plus the licence boundary.
 - `ai_advisories` - AI advisory firehose — per-package GHSA advisories, cvelistV5 CVE commits matched to known AI CVEs, tool release trains (garak, PyRIT, promptfoo, litellm, vllm, ollama, langchain, MCP SDK, MITRE ATLAS, OWASP GenAI), ExploitDB PoCs.
 - `ai_cti_list_actors` - List AI-threat actors from the OWASP GenAI Threat Intelligence Initiative STIX feed (162 actors). Category A = actors using AI to attack; Category B = actors attacking AI systems. Filter by category or name.
 - `ai_cti_stats` - Counts for the OWASP GenAI STIX 2.1 mirror: objects, actors, techniques, indicators, relationships and category split.
@@ -44,6 +47,9 @@
 - `art_get_technique` - Return one Atomic Red Team technique with its test metadata: test names, GUIDs, plain descriptions, supported platforms, executor type and elevation flag, input argument names and dependency counts. Raw commands are not vendored; every test deep-links upstream. Use art_list_techniques first to discover ids.
 - `art_list_techniques` - List Atomic Red Team ATT&CK techniques (353 techniques, ~1,950 tests) as presented by atomicredteam.io. Filter by platform (windows/linux/macos/...), executor type (powershell/sh/bash/command_prompt/manual), subtechnique flag, minimum test count or keyword.
 - `art_stats` - Return Atomic Red Team catalog stats: techniques, tests, platform and executor breakdowns, plus cache state.
+- `artex_intel_lookup` - Exact-value lookup in the ARTEX Intel IOC feed. Returns every matching indicator row with priority, context, ATT&CK techniques and source citations. A match is a lead, not a blocklist verdict.
+- `artex_intel_search` - Search the ARTEX Intel IOC feed (intel-sauron-ai/artex_intel, MIT): 3,500+ exact indicators from public ARTEX reporting. Filter by keyword, IOC type, priority (P1/P2/P3), source id or ATT&CK technique. A match is a lead for investigation, not a blocklist verdict.
+- `artex_intel_stats` - Corpus stats for the ARTEX Intel IOC feed: counts by type, priority and source, ATT&CK techniques covered, coverage snapshot, source register and upstream licence/refresh facts.
 - `bh_list_breaches` - List data breaches mirrored from breach.house public breach tracker (target, source, country, discovery date, leak status).
 - `bh_list_countries` - List countries with per-type attack counts mirrored from breach.house public country index. Use code= for one country report.
 - `bh_list_groups` - List ransomware threat-actor groups from the breach.house public group index with target counts and last-seen dates.

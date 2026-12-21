@@ -1822,4 +1822,24 @@ export const RESOURCES: ExternalResource[] = [
       'Demonstrates the Unicode tag-character vector: mapping each ASCII character to U+E0000+codePoint produces text that renders blank to a human but decodes back to the original instruction for any model or tokenizer reading it. Survives copy-paste through most editors, terminals and chat clients.',
     why: 'Not replicated as data — the technique is a published Unicode mechanism, so it is implemented locally instead. See src/lib/invisible-prompt.ts: decode/strip/scan for the U+E0000 block, zero-width characters and bidi overrides, with detection wired into the Web Server Log Analyzer. Use the live tool to confirm behaviour; use ours to defend.',
   },
+  {
+    id: 'adversarygraph-1200km',
+    name: 'AdversaryGraph / Threat Matrix (1200km)',
+    url: 'https://1200km.com/adversarygraph/',
+    kind: 'dashboard',
+    tags: ['threat-intel', 'threat-actors', 'dfir'],
+    description:
+      'Self-hosted CTI-to-detection workbench (AdversaryGraph) and a browser-only ATT&CK explorer across Enterprise, Mobile, ICS and ATLAS (Threat Matrix), plus Andrey Pautov CTI research index.',
+    why: 'No reuse licence upstream (site repo reports license: null; AdversaryGraph uses a Personal Use License), so /threatintel/adversarygraph mirrors factual metadata only — versions, capabilities, counts, link labels and deep links. The MIT-licensed intel-sauron-ai/artex_intel IOC feed is mirrored in full on /threatintel/artex (Sauron IOC tab).',
+  },
+  {
+    id: 'artex-intel-feed',
+    name: 'ARTEX Intel — Sauron IOC feed',
+    url: 'https://github.com/intel-sauron-ai/artex_intel',
+    kind: 'samples',
+    tags: ['ioc', 'threat-intel', 'ai-security'],
+    description:
+      'MIT-licensed public lookup of 3,500+ exact ARTEX-related indicators (IPv4/IPv6, domains, hashes, user agents, app ids) with priority, context, ATT&CK techniques and source citations. Refreshed every 6 hours.',
+    why: 'A match is a lead for investigation, not a blocklist verdict — some entries describe shared infrastructure, legitimate clients or historical addresses. Mirrored verbatim into public/data/artex-intel/ and exposed through /api/v1/artex-intel/*, the artex_intel_* MCP tools and the Sauron IOC tab on /threatintel/artex.',
+  },
 ];

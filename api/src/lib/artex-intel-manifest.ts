@@ -1,0 +1,1 @@
+../../../worker/lib/artex-intel-manifest.ts
