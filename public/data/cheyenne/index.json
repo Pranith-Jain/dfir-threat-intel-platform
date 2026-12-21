@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-14T20:05:25.208Z",
+  "generatedAt": "2026-12-21T11:16:17.827Z",
   "source": {
     "name": "cheyenne",
     "fullName": "MJCruickshank/cheyenne",
     "url": "https://github.com/MJCruickshank/cheyenne",
     "description": "OSINT dashboard for satellite imagery acquisition and social media intel geolocation",
-    "stars": 134,
-    "forks": 17,
-    "pushedAt": "2026-12-06T23:19:23Z",
+    "stars": 136,
+    "forks": 18,
+    "pushedAt": "2026-12-16T22:34:39Z",
     "license": "MIT",
     "readmeUrl": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/README.md",
     "catalogUrl": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/web/catalog.json"
   },
-  "overview": "*Runs as a desktop app or in a browser tab.* An OSINT tracking board for open-source investigators of conflict, humanitarian crises and natural disasters. An interactive globe shows where imaging satellites are right now, what they have already imaged over a place, and what they are scheduled to image next. - See the satellite imagery. Free scenes, from Sentinel and Landsat to sub-metre disaster releases, on the globe or as a time-lapse. - Cross-check it with live layers. Fires, ships, aircraft, earthquakes, weather, cameras and Telegram reports on the same map. - Analyse and share it. Find ships that were not broadcasting, map ground burnt by fires, and make a card to post on social media.",
+  "overview": "*Runs as a desktop app or in a browser tab.* An OSINT tracking board for open-source investigators of conflict, humanitarian crises and natural disasters. An interactive globe shows where imaging satellites are right now, what they have already imaged over a place, and what they are scheduled to image next. - See the satellite imagery. Free scenes, from Sentinel and Landsat to sub-metre disaster releases, on the globe or as a time-lapse. - Cross-check it with live layers. Fires, ships, aircraft, earthquakes, weather, cameras and Telegram reports on the same map. - Analyse and share it. Find ships that were not broadcasting, map ground burnt by fires, graph night lights and vegetation over years, and make a card to post on social media. - Build an investigation. Lay the cards and graphs out in order, from a question to your conclusions, and export them as a numbered series of images or a PDF.",
   "features": [],
   "screenshots": [
     {
@@ -68,6 +68,18 @@
       "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/card-light.png"
     },
     {
+      "alt": "An investigation of the explosion in Barič, Serbia: a Sentinel-2 before / after, NISAR coherent change and a night-lights graph on the line of inquiry between the question and the conclusions, with the tray of traces on the left",
+      "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/investigations.png"
+    },
+    {
+      "alt": "The Barič investigation exported as a single image: the question, three traces joined by arrows, and the conclusions, with the author's handle and picture",
+      "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/investigation-export.png"
+    },
+    {
+      "alt": "The Barič investigation as a series of five square images: the question, the three traces with their notes, and the conclusions",
+      "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/investigation-series.png"
+    },
+    {
       "alt": "Sentinel-1 ship detection in Suez Bay: 96 objects found in the anchorage; with no AIS recorded at the pass, open-water detections are marked not compared and those by the shore near shore",
       "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/ship-detection.png"
     },
@@ -78,6 +90,14 @@
     {
       "alt": "Map card of NISAR coherent change in Kyiv: coherence loss in red over part of the Ukrplastik factory between passes on 10 and 22 November 2026, which bracket the strike reported there on 17 November",
       "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/ccd-kyiv.png"
+    },
+    {
+      "alt": "Night lights over Khartoum: the Black Marble image for a night in July 2022 on the globe, and the mean radiance of a 50 km square from 2012 to 2026 in the VIIRS panel",
+      "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/night-lights.png"
+    },
+    {
+      "alt": "NDVI of a 100 km square in southern Zambia from 2022 to 2026 against its 2011 to 2020 normal, with the 2024 drought as a run of bars below normal, and the NDVI image for April 2024 on the globe",
+      "url": "https://raw.githubusercontent.com/MJCruickshank/cheyenne/main/docs/screenshots/ndvi-anomaly.png"
     },
     {
       "alt": "Live AIS positions off the Netherlands with one ship's details open",
@@ -478,6 +498,16 @@
       "url": null
     },
     {
+      "data": "Night lights (imagery and graphs)",
+      "source": "NASA Black Marble nightly radiance (VNP46A2, VJ146A2, VJ246A2) and the VIIRS Day/Night Band, as map tiles and colour maps from NASA GIBS (public, no key)",
+      "url": null
+    },
+    {
+      "data": "NDVI (imagery and graphs)",
+      "source": "NASA MODIS vegetation indices, 16-day 250 m (MOD13Q1 from Terra, MYD13Q1 from Aqua), as map tiles and colour maps from NASA GIBS (public, no key)",
+      "url": null
+    },
+    {
       "data": "Fire detections",
       "source": "NASA FIRMS near-real-time files (VIIRS on NOAA-20/21, MODIS on Terra/Aqua), cached for 20 minutes",
       "url": null
@@ -617,6 +647,18 @@
     "NISAR coherent change detection has been checked on real GSLC products over Kyiv (the example above) and on test files built to the same layout, but not yet over many tracks or product versions. If a product does not read, /api/nisar/inspect?url= lists its structure. Only UTM grids are supported (not the polar stereographic grids of Greenland and Antarctica). Coherence loss shows that the surface changed, not what changed it: construction, vehicles, ploughing, snow and strikes can all look alike. The change area quoted on a card covers the whole analysis area, not only the part of it in the picture.",
     "Ship detection runs in the browser on up to 40 × 40 km at a time, or a whole scene. It is a simple adaptive-threshold detector, not a trained model, and has not been validated against known ship positions. Dark candidates depend entirely on AIS recorded by this board at the time of the pass.",
     "Burn mapping uses a fixed dNBR rule, not a trained model, and has not been validated against official fire perimeters. Burns on land that was already bare, under thick smoke, or in areas under cloud on every date are missed, and flooding or clearing can look like burns.",
+    "Night-light and NDVI graphs are read back from NASA GIBS map tiles, not from the science files, which costs some precision:",
+    "A value is known to the width of one colour in the layer's colour map: 0.1 to 0.6 nW/cm²/sr for night lights, 0.005 to 0.01 for NDVI. Means over many pixels are finer than that.",
+    "Night lights stop at 38.2 nW/cm²/sr. Brighter pixels, the cores of large cities, are counted as 38.2, so the mean understates them and changes inside them. The board says what share of the area is at that top value; where it is more than a few percent, graph a darker district or use the Black Marble files themselves.",
+    "Black Marble fills cloudy nights from the last clear one, so the nightly line is smoother and later than events on the ground. A date with values for under half the area is left out.",
+    "NDVI at or below zero (water, some snow) is drawn transparent by GIBS and left out of the mean. The latest composite appears up to two weeks after its 16 days end.",
+    "A long night-lights period is sampled, not read in full, so a blackout shorter than the sampling step can be missed: graph a shorter period around it.",
+    "NASA's map service now and then answers \"not found\" for a tile it has. The board asks again, and leaves out any date it cannot read in full instead of averaging part of the area.",
+    "Investigations are kept in this browser's storage, with their pictures, and nowhere else. They are not shared between browsers or machines, a private window loses them when it closes, and clearing the site's data deletes them: export what you want to keep. Also:",
+    "A trace is a picture, not a link back to the board. It does not update when the data does, and it cannot be reopened as a map view.",
+    "A time-lapse is added as its first frame only; exports hold still images.",
+    "PDF pages are images, so their text cannot be selected or searched.",
+    "The series is saved as a ZIP of PNG files, which has to be unpacked before posting.",
     "Annotations live in this browser's storage, so they are not shared between browsers or machines; export them as GeoJSON to keep or move them.",
     "Local use. The server has no user accounts. It binds to 127.0.0.1 by default; do not expose it to the internet. It turns away other web pages that try to use it:",
     "It answers only to localhost, IP addresses and names given with --allow-host. This blocks DNS rebinding, where a site points its own name at your machine.",
