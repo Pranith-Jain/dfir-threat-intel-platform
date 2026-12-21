@@ -80,13 +80,13 @@ AgentsInfo
 
 **What each field means:**
 
-| Field                                                                           | What it counts                                                                                                                                        | Why it matters                                                                                                                                                                                                                                                                                                                                   |
-| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `TotalAgentCount`                                                               | Every non-deleted agent in `AgentsInfo`, deduplicated to its latest snapshot (`arg_max` by `AgentId`)                                                 | The denominator every `*CoveragePercent` field below is measured against                                                                                                                                                                                                                                                                         |
-| `AgentsWithToolManifestCount` / `ToolManifestCoveragePercent`                   | Agents carrying `RawAgentInfo.declarativeCopilotMetadata` — the nested JSON that lists the agent's declared connectors/actions/operations             | **The most important number in this pack.** This manifest is what AH-6 (tool inventory), AH-9 (agent-name resolution), AH-10 (privilege mapping), and AH-11 (email-capability) all parse. A low `ToolManifestCoveragePercent` means those four queries can only see a _subset_ of the fleet — expect them to under-report, not over-report, risk |
-| `AgentsWithSystemPromptCount` / `SystemPromptCoveragePercent`                   | Agents with a non-empty `Instructions` field — the system-prompt/persona text configured for the agent                                                | Indicates how many agents have their behavioral guardrails captured in telemetry at all, vs. agents where the instructions live only in the authoring tool and aren't visible to Defender                                                                                                                                                        |
-| `AgentsWithRuntimeCorrelationIdCount` / `RuntimeCorrelationIdCoveragePercent`   | Agents with a populated `ObservabilityID` — the near-universal runtime-correlation key that `CopilotActivity`/`CloudAppEvents` telemetry ties back to | Expected to be **near 100%** regardless of tool-manifest coverage. This is _why_ AH-2, AH-5, and AH-8 key off agent **name** / `ObservabilityID` rather than `EntraAgentID` — it's the one identifier almost every agent carries                                                                                                                 |
-| `AgentsWithEntraServicePrincipalCount` / `EntraServicePrincipalCoveragePercent` | Agents with a populated `EntraAgentID` — the Entra service-principal GUID assigned only to agents provisioned with a full Entra Agent identity        | Expected to be **sparse** (a small minority). This is the field that gates AH-4's owner-departure GUID join and any Entra-identity-based correlation — don't expect it to cover the whole fleet                                                                                                                                                  |
+| Field | What it counts | Why it matters |
+|---|---|---|
+| `TotalAgentCount` | Every non-deleted agent in `AgentsInfo`, deduplicated to its latest snapshot (`arg_max` by `AgentId`) | The denominator every `*CoveragePercent` field below is measured against |
+| `AgentsWithToolManifestCount` / `ToolManifestCoveragePercent` | Agents carrying `RawAgentInfo.declarativeCopilotMetadata` — the nested JSON that lists the agent's declared connectors/actions/operations | **The most important number in this pack.** This manifest is what AH-6 (tool inventory), AH-9 (agent-name resolution), AH-10 (privilege mapping), and AH-11 (email-capability) all parse. A low `ToolManifestCoveragePercent` means those four queries can only see a *subset* of the fleet — expect them to under-report, not over-report, risk |
+| `AgentsWithSystemPromptCount` / `SystemPromptCoveragePercent` | Agents with a non-empty `Instructions` field — the system-prompt/persona text configured for the agent | Indicates how many agents have their behavioral guardrails captured in telemetry at all, vs. agents where the instructions live only in the authoring tool and aren't visible to Defender |
+| `AgentsWithRuntimeCorrelationIdCount` / `RuntimeCorrelationIdCoveragePercent` | Agents with a populated `ObservabilityID` — the near-universal runtime-correlation key that `CopilotActivity`/`CloudAppEvents` telemetry ties back to | Expected to be **near 100%** regardless of tool-manifest coverage. This is *why* AH-2, AH-5, and AH-8 key off agent **name** / `ObservabilityID` rather than `EntraAgentID` — it's the one identifier almost every agent carries |
+| `AgentsWithEntraServicePrincipalCount` / `EntraServicePrincipalCoveragePercent` | Agents with a populated `EntraAgentID` — the Entra service-principal GUID assigned only to agents provisioned with a full Entra Agent identity | Expected to be **sparse** (a small minority). This is the field that gates AH-4's owner-departure GUID join and any Entra-identity-based correlation — don't expect it to cover the whole fleet |
 
 **Read it as:** `ToolManifestCoveragePercent` is the ceiling on how much of the fleet AH-6/AH-9/AH-10/AH-11 below can actually inspect. Low coverage isn't a misconfiguration — it's a platform limitation for non-connector-sourced agents. `RuntimeCorrelationIdCoveragePercent` (near-100% expected) is why runtime-correlation queries key off `ObservabilityID`/agent name rather than `EntraAgentID` (sparse).
 
@@ -183,7 +183,7 @@ LiveAgents
 | render areachart
 ```
 
-**Why `Lookback` doesn't truncate the total:** `Baseline` pre-counts everything created _before_ the window and folds it into each platform's starting `RunningTotal`, so a 6-month (`180d`) chart still shows the _true_ fleet size climbing from day one of the window — it isn't reset to zero just because older agents fall outside the visible range. Only the x-axis width shrinks; the numbers stay accurate. For lookbacks beyond ~120 days, consider switching the daily bin to weekly (`bin(CreatedDateTime, 7d)`) to keep the chart from getting too dense.
+**Why `Lookback` doesn't truncate the total:** `Baseline` pre-counts everything created *before* the window and folds it into each platform's starting `RunningTotal`, so a 6-month (`180d`) chart still shows the *true* fleet size climbing from day one of the window — it isn't reset to zero just because older agents fall outside the visible range. Only the x-axis width shrinks; the numbers stay accurate. For lookbacks beyond ~120 days, consider switching the daily bin to weekly (`bin(CreatedDateTime, 7d)`) to keep the chart from getting too dense.
 
 **Chart options right in the portal:** Advanced hunting's results pane auto-detects chart-able shapes, but since these queries end in an explicit `render`, you can switch it live in the portal — try `render columnchart` (discrete daily bars, good for Variant 1), `render linechart` (cleaner multi-series trend, good for Variant 2), or `render scatterchart` (useful for pointing out individual provisioning bursts as distinct dots rather than a connected line).
 
@@ -235,7 +235,7 @@ AgentsInfo
 | order by AgentPublishedStatus asc, CreatedDateTime desc
 ```
 
-**Notes:** Every row here is Published + open to the whole tenant. `AccountObjectId` is the creator's Entra Object ID — click straight through to confirm who built it. Cross-reference against AH-10 (sensitive operations) and AH-11 (email capability) — an agent that's both broadly accessible _and_ can write or send mail is a high-priority governance gap. **Handle `Description` with care when sharing results** — validated live: agent descriptions are free text authored by whoever built the agent, and one was found containing a real internal contact email address left over from authoring. Advanced Hunting renders this text verbatim in the grid — screenshot or export with the same care you'd use for any analyst-facing free-text field, not sanitized metadata.
+**Notes:** Every row here is Published + open to the whole tenant. `AccountObjectId` is the creator's Entra Object ID — click straight through to confirm who built it. Cross-reference against AH-10 (sensitive operations) and AH-11 (email capability) — an agent that's both broadly accessible *and* can write or send mail is a high-priority governance gap. **Handle `Description` with care when sharing results** — validated live: agent descriptions are free text authored by whoever built the agent, and one was found containing a real internal contact email address left over from authoring. Advanced Hunting renders this text verbatim in the grid — screenshot or export with the same care you'd use for any analyst-facing free-text field, not sanitized metadata.
 
 ---
 
@@ -283,9 +283,9 @@ AgentsInfo
 
 **⚠️ Zero-GUID finding — half of "orphans" typically have no owner at all, not a departed one.** `00000000-0000-0000-0000-000000000000` is Microsoft's standard placeholder GUID for "no value assigned" — the same convention used elsewhere in this pack for `SrcAgentId`/`SrcAgentBlueprintId` on `UnifiedAgentObservability`/`CloudAppEvents`. When it shows up in `AgentsInfo.Owners[]`, it means **the agent was never assigned a real owner** — a different governance gap than "owner departed." Validated in a lab tenant: of AH-4's total orphaned rows, roughly **half were the zero-GUID placeholder and half were real, departed-owner GUIDs** — an even split. `OwnerCategory` above (and in AH-4b below) separates the two so the headline number isn't silently double-counting two different problems. **A zero-GUID `AccountObjectId` will never resolve to an identity flyout when clicked** (there's no object behind it) — that's expected and is itself the "no owner" confirmation, distinct from a real-but-departed GUID resolving to "not found."
 
-**✅ Validated in a lab tenant:** without the `arg_max`/`IsAccountEnabled` dedup, a presence-only check under-counted real orphans. **With** the dedup above, the count rose measurably — an additional owner turned out to be _disabled but not yet hard-deleted_, so their old `IdentityInfo` rows inside the 30d window were letting them count as "current" under a presence-only check. The dedup catches that class too.
+**✅ Validated in a lab tenant:** without the `arg_max`/`IsAccountEnabled` dedup, a presence-only check under-counted real orphans. **With** the dedup above, the count rose measurably — an additional owner turned out to be *disabled but not yet hard-deleted*, so their old `IdentityInfo` rows inside the 30d window were letting them count as "current" under a presence-only check. The dedup catches that class too.
 
-**⚠️ Third category — a repeated, never-resolvable GUID is a service identity, not N departed employees.** A departed _employee's_ GUID will have existed in `IdentityInfo` at some point in its history, even if it's since aged out or been disabled. Validated live: on two different platforms, `DistinctDepartedOwnerCount` came back as **exactly 1** while `OrphanedAgentCount` was in the double digits — a single owner GUID accounted for every "departed" orphan on that platform. A direct, unfiltered `IdentityInfo | where AccountObjectId == "<that GUID>"` lookup returned **zero rows in the table's entire history** — that GUID was never a real identity to begin with. That pattern (one repeated GUID, especially across agents created seconds/minutes apart) is far more consistent with a **service principal / managed identity / bulk-provisioning pipeline identity** stamped into every agent an automation created, than with one person leaving the company. `OwnerCategory` now separates this out as `"Non-Human/Service Owner (never in IdentityInfo)"` so it isn't silently counted as N employee departures. **Detection tip:** if `DistinctDepartedOwnerCount == 1` while `OrphanedAgentCount` is large for a given platform, drill into AH-4b before reporting "N departures" — that shape is the signature of a shared provisioning identity, not individual departures.
+**⚠️ Third category — a repeated, never-resolvable GUID is a service identity, not N departed employees.** A departed *employee's* GUID will have existed in `IdentityInfo` at some point in its history, even if it's since aged out or been disabled. Validated live: on two different platforms, `DistinctDepartedOwnerCount` came back as **exactly 1** while `OrphanedAgentCount` was in the double digits — a single owner GUID accounted for every "departed" orphan on that platform. A direct, unfiltered `IdentityInfo | where AccountObjectId == "<that GUID>"` lookup returned **zero rows in the table's entire history** — that GUID was never a real identity to begin with. That pattern (one repeated GUID, especially across agents created seconds/minutes apart) is far more consistent with a **service principal / managed identity / bulk-provisioning pipeline identity** stamped into every agent an automation created, than with one person leaving the company. `OwnerCategory` now separates this out as `"Non-Human/Service Owner (never in IdentityInfo)"` so it isn't silently counted as N employee departures. **Detection tip:** if `DistinctDepartedOwnerCount == 1` while `OrphanedAgentCount` is large for a given platform, drill into AH-4b before reporting "N departures" — that shape is the signature of a shared provisioning identity, not individual departures.
 
 <a id="ah-4b"></a>
 
@@ -324,9 +324,9 @@ AgentsInfo
 
 **Tuning — real departures only:** to drop the zero-GUID noise entirely and see only agents whose owner was a real, once-valid account that's since gone, add `| where OwnerCategory == "Owner Departed"` right after the `extend` line above (or filter `AccountObjectId != "00000000-0000-0000-0000-000000000000"` directly). Note this now also excludes the `"Non-Human/Service Owner"` bucket, which is what you want when the goal is a genuine departed-employee list.
 
-**Notes:** `AccountObjectId` here is the departed/disabled owner's Entra Object ID — click it live; for a genuinely hard-deleted owner expect the flyout to come back empty or "not found," which is itself the confirmation (a disabled-but-present owner will still resolve, just flagged disabled). Check `OwnerCategory` **before** clicking, though — rows tagged `No Owner Assigned (placeholder)` or `Non-Human/Service Owner (never in IdentityInfo)` will never resolve to anything because there's no real account behind the GUID (zero-GUID placeholder, or a service principal `IdentityInfo` doesn't track). `AgentPublishedStatus == 'Published'` rows are live and unowned; treat those as the priority queue. _(`IdentityInfo` presence + latest `IsAccountEnabled` state is a proxy for "departed," not a guarantee — corroborate a specific owner before any block/delete action.)_
+**Notes:** `AccountObjectId` here is the departed/disabled owner's Entra Object ID — click it live; for a genuinely hard-deleted owner expect the flyout to come back empty or "not found," which is itself the confirmation (a disabled-but-present owner will still resolve, just flagged disabled). Check `OwnerCategory` **before** clicking, though — rows tagged `No Owner Assigned (placeholder)` or `Non-Human/Service Owner (never in IdentityInfo)` will never resolve to anything because there's no real account behind the GUID (zero-GUID placeholder, or a service principal `IdentityInfo` doesn't track). `AgentPublishedStatus == 'Published'` rows are live and unowned; treat those as the priority queue. *(`IdentityInfo` presence + latest `IsAccountEnabled` state is a proxy for "departed," not a guarantee — corroborate a specific owner before any block/delete action.)*
 
-**⚠️ Portal vs. API discrepancy — validated root cause.** Running the presence-only version of this query via the API and running the _same_ KQL in the Defender portal can return very different row counts even with identical KQL text — ruling out a query-logic bug. The cause: **the Defender portal's time-range picker can be set narrower than 30 days**, silently shrinking the `IdentityInfo`-derived `CurrentUsers` population — any enabled account whose snapshot row falls outside that narrower window gets wrongly excluded from `CurrentUsers`, and shows up as falsely "departed." Both queries above pin an explicit `Timestamp > ago(30d)` on `IdentityInfo`/`AgentsInfo` — but the portal's picker can still impose an additional, more restrictive filter on top of that regardless of KQL text. Separately, deduping `IdentityInfo` to each identity's latest snapshot via `arg_max` and gating on `IsAccountEnabled == 1` (rather than mere presence anywhere in the 30d window) correctly catches owners who are disabled-but-not-yet-deleted — a real governance gap a presence-only check misses. **Practical rule:** before trusting AH-4's result count, confirm the portal's time-range selector reads "Last 30 days" (or wider); if the orphan count looks implausibly high (order-of-magnitude jump vs. a prior run) or a clicked `AccountObjectId` resolves to a live, populated flyout, suspect the picker first and re-run after resetting it, rather than escalating the finding.
+**⚠️ Portal vs. API discrepancy — validated root cause.** Running the presence-only version of this query via the API and running the *same* KQL in the Defender portal can return very different row counts even with identical KQL text — ruling out a query-logic bug. The cause: **the Defender portal's time-range picker can be set narrower than 30 days**, silently shrinking the `IdentityInfo`-derived `CurrentUsers` population — any enabled account whose snapshot row falls outside that narrower window gets wrongly excluded from `CurrentUsers`, and shows up as falsely "departed." Both queries above pin an explicit `Timestamp > ago(30d)` on `IdentityInfo`/`AgentsInfo` — but the portal's picker can still impose an additional, more restrictive filter on top of that regardless of KQL text. Separately, deduping `IdentityInfo` to each identity's latest snapshot via `arg_max` and gating on `IsAccountEnabled == 1` (rather than mere presence anywhere in the 30d window) correctly catches owners who are disabled-but-not-yet-deleted — a real governance gap a presence-only check misses. **Practical rule:** before trusting AH-4's result count, confirm the portal's time-range selector reads "Last 30 days" (or wider); if the orphan count looks implausibly high (order-of-magnitude jump vs. a prior run) or a clicked `AccountObjectId` resolves to a live, populated flyout, suspect the picker first and re-run after resetting it, rather than escalating the finding.
 
 ---
 
@@ -334,7 +334,7 @@ AgentsInfo
 
 ## AH-5 — Runtime-Attributed (Active) Agents
 
-⚠️ **Sets expectations before you run it:** Defender-plane runtime attribution is intentionally sparse — most `CopilotActivity`/`CloudAppEvents` rows don't carry a specific agent identity. This query returns the **positive** set of agents that can be _proven_ active; it is deliberately **not** framed as fleet-wide dormancy (a naive "everything else" inverse would flag the vast majority of the fleet as a telemetry artifact, not a real finding).
+⚠️ **Sets expectations before you run it:** Defender-plane runtime attribution is intentionally sparse — most `CopilotActivity`/`CloudAppEvents` rows don't carry a specific agent identity. This query returns the **positive** set of agents that can be *proven* active; it is deliberately **not** framed as fleet-wide dormancy (a naive "everything else" inverse would flag the vast majority of the fleet as a telemetry artifact, not a real finding).
 
 ```kql
 let ActiveNames = union
@@ -400,7 +400,7 @@ CloudAppEvents
 | order by AgentDisplayName asc, ToolCallCount desc
 ```
 
-**Notes:** `ToolDeliveryType` tells you _how_ the call was delivered — SDK extension, Power Platform connector, or MCP — without needing Data Lake. Pick one agent from AH-3 or AH-11 and filter this to it.
+**Notes:** `ToolDeliveryType` tells you *how* the call was delivered — SDK extension, Power Platform connector, or MCP — without needing Data Lake. Pick one agent from AH-3 or AH-11 and filter this to it.
 
 <a id="ah-6b"></a>
 
@@ -432,7 +432,7 @@ CloudAppEvents
 | order by Timestamp asc
 ```
 
-**Notes:** `AccountObjectId` is included for consistency, but validated: it's **empty on every tool-call row, by design** — the tool call is the agent acting on its own delegated context at that point, not a human directly, so Defender has no human identity to attach. The same split is documented on the Data Lake side (`UnifiedAgentObservability.ActorUsername` is `N/A` on tool rows too) — this isn't a gap in this query, it's how Agent 365 attributes identity per event type. **`AgentEntraId` fills that gap** — it's the agent's own Entra service-principal GUID (`d.AgentId` in the raw event), reliably populated on every tool-call row even when `AccountObjectId` is empty, and validated as a real, resolvable SPN (matches the agent's known service principal ID). It's a different _kind_ of identity than `AccountObjectId` — an application, not a user — but still a clickable Entra object. The human who triggered this chain shows up on the paired `InvokeAgent` row instead — grab a `ConversationId` from this table and pivot to AH-6c to see the whole thing stitched together, human included.
+**Notes:** `AccountObjectId` is included for consistency, but validated: it's **empty on every tool-call row, by design** — the tool call is the agent acting on its own delegated context at that point, not a human directly, so Defender has no human identity to attach. The same split is documented on the Data Lake side (`UnifiedAgentObservability.ActorUsername` is `N/A` on tool rows too) — this isn't a gap in this query, it's how Agent 365 attributes identity per event type. **`AgentEntraId` fills that gap** — it's the agent's own Entra service-principal GUID (`d.AgentId` in the raw event), reliably populated on every tool-call row even when `AccountObjectId` is empty, and validated as a real, resolvable SPN (matches the agent's known service principal ID). It's a different *kind* of identity than `AccountObjectId` — an application, not a user — but still a clickable Entra object. The human who triggered this chain shows up on the paired `InvokeAgent` row instead — grab a `ConversationId` from this table and pivot to AH-6c to see the whole thing stitched together, human included.
 
 <a id="ah-6c"></a>
 
@@ -466,7 +466,7 @@ CloudAppEvents
 
 **⚠️ Defender-plane limitation (validated):** this is a **metadata-only** timeline — who, when, which tool, which channel, which IP — not the actual prompt text or tool arguments. That content only exists in the Data Lake (`UnifiedAgentObservability`) or Purview (audit log / DSPM for AI); `CloudAppEvents` doesn't carry it. Also note most `InvokeAgent` rows in `CloudAppEvents` are **prompts, not replies** — the `Step` label "3 - Agent Reply" case exists for completeness but will rarely fire (replies for these agent types land in the lake, not Defender).
 
-**✅ Validated: `AccountObjectId` and `AgentEntraId` are a clean complementary pair, never both populated on the same row.** On `1 - User Prompt` rows: `AccountObjectId` = the real human, `AgentEntraId` = zero-GUID (`00000000-...`, the same "not a real agent action" placeholder used elsewhere in this pack). On `2 - Tool Call` rows: it flips — `AccountObjectId` is empty, `AgentEntraId` = the real agent SPN. Together across one conversation, these two columns are how you get **both** identities (human _and_ agent) out of Defender alone, without needing the Data Lake.
+**✅ Validated: `AccountObjectId` and `AgentEntraId` are a clean complementary pair, never both populated on the same row.** On `1 - User Prompt` rows: `AccountObjectId` = the real human, `AgentEntraId` = zero-GUID (`00000000-...`, the same "not a real agent action" placeholder used elsewhere in this pack). On `2 - Tool Call` rows: it flips — `AccountObjectId` is empty, `AgentEntraId` = the real agent SPN. Together across one conversation, these two columns are how you get **both** identities (human *and* agent) out of Defender alone, without needing the Data Lake.
 
 ---
 
@@ -592,7 +592,7 @@ CloudAppEvents
 
 ## AH-9 — Prompt Injection / Jailbreak Verdicts
 
-**Why:** The content-safety layer's own verdict — Prompt Shield / XPIA / jailbreak detection — attached to the agent and user it fired on. Resolves the agent name (handles both custom and M365 Copilot agents), classifies _which_ safety signal fired, and surfaces the channel/thread for pivot.
+**Why:** The content-safety layer's own verdict — Prompt Shield / XPIA / jailbreak detection — attached to the agent and user it fired on. Resolves the agent name (handles both custom and M365 Copilot agents), classifies *which* safety signal fired, and surfaces the channel/thread for pivot.
 
 ```kql
 CloudAppEvents
@@ -667,7 +667,6 @@ AgentsInfo
 **Notes:** This is the fleet-wide equivalent of the Registry's Permissions tab — one query, every agent, bucketed by what kind of write access it holds. Follow with a drill-down: pick the `Directory-Write` or `Mail-Send` bucket and open one of those agents in the Registry to compare Data & Tools vs Permissions side by side.
 
 **⚠️ Validated live against a lab tenant — the categorization logic required real fixes, not just tuning.** Three issues were confirmed by inspecting the actual distinct `OperationId` values in a live tenant:
-
 1. **A bare `"Assign"` keyword produced 100% false positives in `Directory-Write`** — it matched things like `Office 365 Outlook Assign a category to multiple emails` (a mail-organization action, not a directory write) while the tenant's one **genuine** Entra ID group-membership operation (`Microsoft Entra ID Add user to group` / `Remove Member From Group`) went **undetected** because the original literals expected camelCase (`AddUserToGroup`) rather than the real spaced-out text. The corrected query drops the bare `"Assign"` catch-all and matches the real Entra ID phrasing directly.
 2. **`Data-Write` was undercounted by roughly 5×** because the original matching only covered Dataverse's specific phrasing (`Create a row`, `unbound action`, etc.). Third-party/custom connectors overwhelmingly use snake_case (`create_doc`), camelCase (`createIssue`, `updateTicket`), or kebab-case (`create-folder`) operation IDs that never matched. `IsGenericWriteVerb` adds a regex catch for verb-prefixed operation IDs in any of those three styles, plus a handful of additional natural-language phrases (`Update organisation`, `Create file`, `Create event`, `Send an HTTP request`) found in the live tenant that connector-name-prefixed text (e.g. a CRM connector's `Update organisation` operation) still won't match via anchored regex.
 3. **`Messaging` missed real Teams/Planner writes** — the original `"Create chat"` literal never matches actual operation text like `Microsoft Teams Create a chat` (note the "a"). Added `Create a chat`, `Add a member to a channel`, `Add assignees to a task`, and `Create a task` to catch the real phrasing.
@@ -737,7 +736,7 @@ AgentsInfo
 | order by CurrentPrivilegeCategory asc, AgentCountUsingThisOperation desc
 ```
 
-**Notes:** This is the raw material AH-10's `case()` logic is built from — every unique `OperationId` the fleet's DCM manifests declare, one row each, regardless of category. `CurrentPrivilegeCategory` shows where AH-10's logic currently files it, so filtering to `CurrentPrivilegeCategory == "Other/Read"` and skimming `SampleOperationSummary` is the fastest way to spot-check whether anything sensitive is hiding in the uncategorized bucket for a _specific_ tenant's connector mix. `SampleOperationSummary` pulls from the connector's own declared `summary`/`description` text — useful for cryptic operation IDs like `search_archive_imagery` or `getStacksToCreateLibraryEntries` that give no hint of what they do from the name alone. `CredentialTypesObserved` (`Invoker`, `Maker`, etc.) hints at whether the operation runs under the interacting user's own delegated context or a fixed maker-configured connection — worth a second look when it's `Maker` on a write-capable operation, since that means every user of the agent triggers the write under the _maker's_ identity, not their own.
+**Notes:** This is the raw material AH-10's `case()` logic is built from — every unique `OperationId` the fleet's DCM manifests declare, one row each, regardless of category. `CurrentPrivilegeCategory` shows where AH-10's logic currently files it, so filtering to `CurrentPrivilegeCategory == "Other/Read"` and skimming `SampleOperationSummary` is the fastest way to spot-check whether anything sensitive is hiding in the uncategorized bucket for a *specific* tenant's connector mix. `SampleOperationSummary` pulls from the connector's own declared `summary`/`description` text — useful for cryptic operation IDs like `search_archive_imagery` or `getStacksToCreateLibraryEntries` that give no hint of what they do from the name alone. `CredentialTypesObserved` (`Invoker`, `Maker`, etc.) hints at whether the operation runs under the interacting user's own delegated context or a fixed maker-configured connection — worth a second look when it's `Maker` on a write-capable operation, since that means every user of the agent triggers the write under the *maker's* identity, not their own.
 
 **Practical workflow for a new tenant:** run AH-10b once, export or skim the full list, and treat any `Other/Read` row whose `SampleOperationSummary` describes a write, delete, send, or grant action as a candidate to fold into AH-10's `case()` logic (or just track separately) — this is expected, ongoing curation for that tenant's specific connector ecosystem, not a one-time fix.
 
@@ -774,7 +773,7 @@ AgentsInfo
 | order by IsAccessibleToAllUsers desc, AgentPublishedStatus asc
 ```
 
-**Notes:** `IsAccessibleToAllUsers == true` on a row here is the highest-priority finding in the whole pack — email-capable _and_ open to every tenant user. Pair it with a DSPM oversharing assessment on the same agent's data sources for the full story.
+**Notes:** `IsAccessibleToAllUsers == true` on a row here is the highest-priority finding in the whole pack — email-capable *and* open to every tenant user. Pair it with a DSPM oversharing assessment on the same agent's data sources for the full story.
 
 ---
 
@@ -824,7 +823,7 @@ union AgentToTool, AgentToAgent
 | order by SourceAgentName asc, RelationshipType asc, InteractionCount desc
 ```
 
-**Notes:** Every `Agent -> Tool` row is a connector call; every `Agent -> Agent (handoff)` row is a confirmed sub-agent relationship this session actually exercised — not just what the blueprint _could_ call. This is the live way to validate which relationships are actually exercised vs. only configured. The output can be traced straight into a Mermaid flowchart of the agent's call topology.
+**Notes:** Every `Agent -> Tool` row is a connector call; every `Agent -> Agent (handoff)` row is a confirmed sub-agent relationship this session actually exercised — not just what the blueprint *could* call. This is the live way to validate which relationships are actually exercised vs. only configured. The output can be traced straight into a Mermaid flowchart of the agent's call topology.
 
 ---
 
@@ -832,7 +831,7 @@ union AgentToTool, AgentToAgent
 
 ## AH-12a / AH-12b — Declared Agent-to-Agent Connections (`AgentsInfo.ConnectedAgents`)
 
-**Why:** `AgentsInfo` carries a `ConnectedAgents` array declaring which other agents each agent is _configured_ to call — the config-level counterpart to AH-12's runtime-derived map.
+**Why:** `AgentsInfo` carries a `ConnectedAgents` array declaring which other agents each agent is *configured* to call — the config-level counterpart to AH-12's runtime-derived map.
 
 🔴 **Schema differs by platform — validated, do not assume one shape.** Copilot Studio entries look like `{"agentType":"Internal","agentName":"...","agentId":{"id":"MicrosoftCopilotStudio_Default-<tenant>_<guid>","type":"AgentRegistrationId"}}`. Amazon Bedrock entries look completely different: `{"agentType":"SUPERVISOR","agentName":"...","agentInstructions":"...","agentToolsCount":11}` — no `agentId` at all, but adds `agentInstructions` and `agentToolsCount`. `ConnectedAgents` itself is a `Collection(String)` (JSON-encoded strings), not native dynamic — `parse_json(tostring(...))` each element after `mv-expand`.
 
@@ -878,7 +877,7 @@ AgentsInfo
 
 **⚠️ `ConnectedAgentRegistrationId` does NOT reliably join back to `AgentsInfo.AgentId`/`EntraAgentID`/`ObservabilityID` — validated, tested, no match.** The Copilot Studio `AgentRegistrationId` GUID is a different internal identifier scheme than `AgentsInfo`'s own keys. **Resolve the connected agent by `ConnectedAgentName` matching `AgentsInfo.Name` instead** — join on name, not ID (and expect duplicate-name noise if a name isn't unique across the tenant).
 
-**Notes:** This is the topology the _blueprint says should exist_ — before observing a single tool call. Compare it against AH-12's runtime map next: a declared connection with zero observed handoffs is either genuinely unused (candidate for cleanup) or just hasn't fired in the lookback window.
+**Notes:** This is the topology the *blueprint says should exist* — before observing a single tool call. Compare it against AH-12's runtime map next: a declared connection with zero observed handoffs is either genuinely unused (candidate for cleanup) or just hasn't fired in the lookback window.
 
 ---
 
@@ -886,7 +885,7 @@ AgentsInfo
 
 ## AH-12c — Declared vs. Actually-Exercised: Which Connections Are Real?
 
-**Why:** The single most useful governance pivot in this pair — cross-reference AH-12b's _declared_ connections against AH-12's _observed_ runtime handoffs to separate configuration sprawl from real usage.
+**Why:** The single most useful governance pivot in this pair — cross-reference AH-12b's *declared* connections against AH-12's *observed* runtime handoffs to separate configuration sprawl from real usage.
 
 **Validated in a lab tenant:** a parent agent declaring 4 connected agents showed only 1 of the 4 ever actually firing a handoff over a 30-day runtime window. The other three were declared but **dormant** — zero observed use.
 
@@ -930,7 +929,7 @@ Declared
 | order by ParentAgentName asc, HandoffCount desc
 ```
 
-**Notes:** This one query answers the practical governance question directly — use the map/telemetry to validate which declared relationships are actually exercised. A declared connection with zero observed handoffs isn't necessarily wrong (a rarely-used escalation path can be legitimate), but it's the difference between _configured capability_ and _operational reality_, and is exactly the kind of finding that turns into a cleanup recommendation or a "why isn't this being used" conversation with the agent owner.
+**Notes:** This one query answers the practical governance question directly — use the map/telemetry to validate which declared relationships are actually exercised. A declared connection with zero observed handoffs isn't necessarily wrong (a rarely-used escalation path can be legitimate), but it's the difference between *configured capability* and *operational reality*, and is exactly the kind of finding that turns into a cleanup recommendation or a "why isn't this being used" conversation with the agent owner.
 
 **Tuning:** Widen `Lookback` if a declared connection might only fire seasonally/rarely. This only covers Copilot Studio (the platform where `ConnectedAgents` and the compound-`ConversationId` handoff technique both apply) — Amazon Bedrock's `ConnectedAgents` shape has no `agentId` to correlate and its runtime telemetry isn't `CloudAppEvents`-native in most tenants, so it can't be cross-referenced the same way.
 
@@ -969,7 +968,7 @@ This is the whole AH-12c story in one picture — one solid (active) edge, three
 
 Everything above is Defender XDR telemetry. This block moves to a **different plane — Microsoft Purview's `DataSecurityEvents` table**, still queried through the same Advanced Hunting portal, but requiring **Insider Risk Management (IRM) opt-in to share data with Defender XDR** to populate at all. Run **AH-13** first; if it comes back empty or the table fails to resolve, that's itself a finding worth naming out loud ("Purview isn't feeding Defender yet") rather than a dead end.
 
-This table answers a question none of AH-1 through AH-12 can: not just _that_ an agent called a tool, but whether the **content** flowing through the agent — the prompt a user typed, or the response the agent generated — actually contained a Sensitive Information Type (SSN, credit card, credential, custom EDM match, etc.). Source: the **`data-security-analysis`** skill's Query 16a/16d pattern, narrowed here to the **agent-specific** signal.
+This table answers a question none of AH-1 through AH-12 can: not just *that* an agent called a tool, but whether the **content** flowing through the agent — the prompt a user typed, or the response the agent generated — actually contained a Sensitive Information Type (SSN, credit card, credential, custom EDM match, etc.). Source: the **`data-security-analysis`** skill's Query 16a/16d pattern, narrowed here to the **agent-specific** signal.
 
 **Key discriminator — `Workload` and compound `ActionType`:** `Workload == "Copilot"` is generic M365 Copilot chat; `Workload == "ConnectedAIApp"` (and the `"...in connected AI apps"` ActionType suffix) is the **custom/declarative agent surface** — Copilot Studio and Agent 365 agents. Two compound `ActionType` values are the sharpest agent-specific tags in the table: **`Exposing agent to risky prompts`** (a user's prompt to an agent was itself flagged as risky) and **`Agent generating sensitive responses`** (the agent's own output contained a SIT match) — both are used below.
 
@@ -977,20 +976,20 @@ This table answers a question none of AH-1 through AH-12 can: not just _that_ an
 
 **Common built-in Sensitive Information Type (SIT) GUIDs.** AH-14/AH-15/AH-16 all surface `SensitiveInfoTypeId` as a raw GUID, not a name. **Validated live (2026-08-17): the raw `SensitiveInfoTypeInfo` JSON never carries a name field** — only `ClassifierType`, `SensitiveInfoTypeId`, `MLClassifierTypeId`, `Count`, `Confidence`, `SensitiveInformationDetailedClassificationAttributes`, `SubEntityId`, `SubEntityName` (`SubEntityName` is "Prompt"/"Response", not a SIT name — easy to mistake for one). There is no shortcut around the GUID — the mapping below is required. These GUIDs are **global, Microsoft-assigned identifiers for out-of-the-box SITs** — identical across every tenant, unlike custom/tenant-defined SITs (which get random GUIDs at creation time). Keep this small table handy for quick manual resolution without pulling in the full `data-security-analysis` skill:
 
-| SIT GUID                               | Name                              |
-| -------------------------------------- | --------------------------------- |
-| `50842eb7-edc8-4019-85dd-5a5c1f2bb085` | Credit Card Number                |
+| SIT GUID | Name |
+|---|---|
+| `50842eb7-edc8-4019-85dd-5a5c1f2bb085` | Credit Card Number |
 | `a44669fe-0d48-453d-a9b1-2cc83f2cba77` | U.S. Social Security Number (SSN) |
-| `cb353f78-2b72-4c3c-8827-92ebe4f69fdf` | ABA Routing Number                |
-| `50b8b56b-4ef8-44c2-a924-03374f5831ce` | All Full Names                    |
-| `8548332d-6d71-41f8-97db-cc3b5fa544e6` | All Physical Addresses            |
-| `44aa44f2-63d1-41df-af0d-970283ac41e2` | U.S. Physical Addresses           |
-| `1daa4ad5-e2dd-4ca4-a788-54722c09efb2` | IP Address                        |
-| `a7dd5e5f-e7f9-4626-a2c6-86a8cb6830d2` | IP Address v4                     |
-| `3f691089-7413-4926-ab3b-3c5ea8a1c17e` | IP Address v6                     |
-| `24a90d49-519b-4689-aa13-f35c47cc40c3` | General Password                  |
-| `ba147552-2ed1-4a8f-a441-981e94ab1895` | All Credential Types              |
-| `065bdd91-ef07-40d3-b8a4-0aea722eaa49` | All Medical Terms and Conditions  |
+| `cb353f78-2b72-4c3c-8827-92ebe4f69fdf` | ABA Routing Number |
+| `50b8b56b-4ef8-44c2-a924-03374f5831ce` | All Full Names |
+| `8548332d-6d71-41f8-97db-cc3b5fa544e6` | All Physical Addresses |
+| `44aa44f2-63d1-41df-af0d-970283ac41e2` | U.S. Physical Addresses |
+| `1daa4ad5-e2dd-4ca4-a788-54722c09efb2` | IP Address |
+| `a7dd5e5f-e7f9-4626-a2c6-86a8cb6830d2` | IP Address v4 |
+| `3f691089-7413-4926-ab3b-3c5ea8a1c17e` | IP Address v6 |
+| `24a90d49-519b-4689-aa13-f35c47cc40c3` | General Password |
+| `ba147552-2ed1-4a8f-a441-981e94ab1895` | All Credential Types |
+| `065bdd91-ef07-40d3-b8a4-0aea722eaa49` | All Medical Terms and Conditions |
 
 ⚠️ **This table is a starting reference, not an exhaustive list — validated live.** In one tenant, the two SIT GUIDs actually **dominating** real prompt-side activity (thousands of matching events) were not in this table at all and surfaced only as `Unmapped (<guid>)` in AH-13's output. Always run **AH-13** first and check `SampleSensitiveInfoTypeNames` for high-volume `Unmapped (<guid>)` entries before assuming this table covers your tenant's dominant SITs — resolve any unmapped-but-frequent GUID via `Get-DlpSensitiveInformationType` (Purview PowerShell) or the Purview compliance portal and add it to this table for next time.
 
@@ -1142,7 +1141,7 @@ DataSecurityEvents
 
 ### AH-15 — Cross-Signal: Risky Prompt Exposure to an Agent (Purview-native companion to AH-9)
 
-**Why:** Purview's own `Exposing agent to risky prompts` tag is, on the same row, already correlated with whatever SIT the prompt or its context contained — no cross-plane join required. Where **AH-9** gives Defender's Prompt Shield jailbreak verdict, this gives Purview's _content-classification_ view of the same kind of event — run them side by side as two independent confirmations of the same incident class. Run the rollup first for the shape of the problem, then drop to the per-event detail for the specifics.
+**Why:** Purview's own `Exposing agent to risky prompts` tag is, on the same row, already correlated with whatever SIT the prompt or its context contained — no cross-plane join required. Where **AH-9** gives Defender's Prompt Shield jailbreak verdict, this gives Purview's *content-classification* view of the same kind of event — run them side by side as two independent confirmations of the same incident class. Run the rollup first for the shape of the problem, then drop to the per-event detail for the specifics.
 
 <a id="ah-15a"></a>
 
@@ -1198,7 +1197,7 @@ DataSecurityEvents
 | order by EventCount desc
 ```
 
-**Notes:** One row per SIT, ranked by volume — the fastest way to see _which kind_ of sensitive data is triggering risky-prompt flags before drilling into individual events. `DistinctHumanCount` uses `coalesce(AccountUpn, AccountObjectId)` since either field can be the only populated identifier (see the `AccountObjectId` caveat under AH-15b). A row dominated by `PromptSideCount` means humans are typing the sensitive data in; a row dominated by `ResponseSideCount` means the agent's own output is producing it — same distinction AH-14 (prompt-only) and AH-16 (response-only) split out individually, but here it's visible per-SIT in one pass. Any `Unmapped (<guid>)` name is a less-common built-in or tenant-specific custom SIT — resolve with `Get-DlpSensitiveInformationType` or the `data-security-analysis` skill.
+**Notes:** One row per SIT, ranked by volume — the fastest way to see *which kind* of sensitive data is triggering risky-prompt flags before drilling into individual events. `DistinctHumanCount` uses `coalesce(AccountUpn, AccountObjectId)` since either field can be the only populated identifier (see the `AccountObjectId` caveat under AH-15b). A row dominated by `PromptSideCount` means humans are typing the sensitive data in; a row dominated by `ResponseSideCount` means the agent's own output is producing it — same distinction AH-14 (prompt-only) and AH-16 (response-only) split out individually, but here it's visible per-SIT in one pass. Any `Unmapped (<guid>)` name is a less-common built-in or tenant-specific custom SIT — resolve with `Get-DlpSensitiveInformationType` or the `data-security-analysis` skill.
 
 <a id="ah-15b"></a>
 
@@ -1268,7 +1267,7 @@ DataSecurityEvents
 
 ### AH-16 — Agent-Generated Sensitive Response Exposure (oversharing signal)
 
-**Why:** The inverse direction of AH-14/AH-15 — the agent's own _output_ contained sensitive data, typically because it was grounded on overshared or unlabeled content. Directly supports an oversharing narrative with a concrete count instead of a hypothetical.
+**Why:** The inverse direction of AH-14/AH-15 — the agent's own *output* contained sensitive data, typically because it was grounded on overshared or unlabeled content. Directly supports an oversharing narrative with a concrete count instead of a hypothetical.
 
 ```kql
 let SitNames = datatable(SensitiveInfoTypeId: string, SensitiveInfoTypeName: string)
@@ -1323,9 +1322,9 @@ DataSecurityEvents
 
 ## `CopilotActivity` — Agent Interactions with SharePoint Document Libraries
 
-Back to Defender-native tables (`CopilotActivity`, `CloudAppEvents` — no Purview dependency, no opt-in required). Where AH-13–16 asked "did the _content_ contain a SIT," this trio asks "which SharePoint sites and files did an agent actually _touch_" — the runtime counterpart to the Registry's Data & Tools tab, and a concrete answer to the oversharing question ("show exactly what a Copilot Studio agent read, not just what it's configured to read"). Source: [`queries/cloud/copilot_activity_investigation.md`](../queries/cloud/copilot_activity_investigation.md) Queries 14–16.
+Back to Defender-native tables (`CopilotActivity`, `CloudAppEvents` — no Purview dependency, no opt-in required). Where AH-13–16 asked "did the *content* contain a SIT," this trio asks "which SharePoint sites and files did an agent actually *touch*" — the runtime counterpart to the Registry's Data & Tools tab, and a concrete answer to the oversharing question ("show exactly what a Copilot Studio agent read, not just what it's configured to read"). Source: [`queries/cloud/copilot_activity_investigation.md`](../queries/cloud/copilot_activity_investigation.md) Queries 14–16.
 
-**Why three queries instead of one:** `CopilotActivity.AccessedResources` knows _which agent_ touched a site but not the client IP or exact file-level detail; `CloudAppEvents`' SharePoint audit trail knows the full detail (`ClientIP`, per-file `ObjectName`, download vs. preview) but only that _some_ Copilot Studio agent did it, not which one — it's the impersonated **human's** identity on every row (on-behalf-of access). AH-19 joins the two to name the agent.
+**Why three queries instead of one:** `CopilotActivity.AccessedResources` knows *which agent* touched a site but not the client IP or exact file-level detail; `CloudAppEvents`' SharePoint audit trail knows the full detail (`ClientIP`, per-file `ObjectName`, download vs. preview) but only that *some* Copilot Studio agent did it, not which one — it's the impersonated **human's** identity on every row (on-behalf-of access). AH-19 joins the two to name the agent.
 
 <a id="ah-17"></a>
 
@@ -1360,7 +1359,7 @@ CopilotActivity
 | order by SharePointAccessCount desc
 ```
 
-**Notes:** This is the runtime counterpart to `AgentsInfo.DeclaredDataSources` from the Registry's Data & Tools tab — what the agent _actually_ read, not just what it was configured to read. `SampleAccountObjectIds` is a **set**, not a scalar — copy one out for the one-click identity flyout, or pivot to AH-19 for a per-user, individually-clickable `AccountObjectId` column. Pick one agent from AH-3 or AH-11 and compare its declared sources against this list.
+**Notes:** This is the runtime counterpart to `AgentsInfo.DeclaredDataSources` from the Registry's Data & Tools tab — what the agent *actually* read, not just what it was configured to read. `SampleAccountObjectIds` is a **set**, not a scalar — copy one out for the one-click identity flyout, or pivot to AH-19 for a per-user, individually-clickable `AccountObjectId` column. Pick one agent from AH-3 or AH-11 and compare its declared sources against this list.
 
 ---
 
@@ -1400,7 +1399,7 @@ CloudAppEvents
 | order by SharePointEventCount desc
 ```
 
-**Notes:** `AccountObjectId` (front column, native and clickable in the Advanced Hunting grid) and `ImpersonatedHumanUserDisplayName` are the impersonated **human**, not the agent — this proves _a_ Copilot Studio agent touched SharePoint on that person's behalf, including whether it downloaded (not just previewed) a file. Which specific agent is AH-19's job.
+**Notes:** `AccountObjectId` (front column, native and clickable in the Advanced Hunting grid) and `ImpersonatedHumanUserDisplayName` are the impersonated **human**, not the agent — this proves *a* Copilot Studio agent touched SharePoint on that person's behalf, including whether it downloaded (not just previewed) a file. Which specific agent is AH-19's job.
 
 ---
 
@@ -1447,9 +1446,9 @@ CloudAppEvents
 | order by SharePointEventCount desc
 ```
 
-**🔴 Join fan-out — fixed, validated live.** The original version of this query (a plain `join kind=inner` with no tie-breaking) over-attributes SharePoint access when a user invokes **more than one agent within the same 5-minute window**: every matching `agentInteractions` row gets joined to the _same_ SharePoint event, so two (or more) agents each end up showing the identical `SharePointEventCount`/`FilesAccessed`/`SourceIpAddressesObserved` in the output — a real many-to-many duplication, confirmed against live data, not a coincidental tie. The `SharePointEventRowId` + `arg_min(TimeDiffMinutes, ...)` step above keeps only the single **closest-in-time** agent match per SharePoint event before the final rollup, so each SharePoint access is attributed to exactly one agent. If your tenant shows the same agent name attached to a suspiciously identical file/IP list as another agent, that's the fan-out bug on the old query — re-run with the fix above.
+**🔴 Join fan-out — fixed, validated live.** The original version of this query (a plain `join kind=inner` with no tie-breaking) over-attributes SharePoint access when a user invokes **more than one agent within the same 5-minute window**: every matching `agentInteractions` row gets joined to the *same* SharePoint event, so two (or more) agents each end up showing the identical `SharePointEventCount`/`FilesAccessed`/`SourceIpAddressesObserved` in the output — a real many-to-many duplication, confirmed against live data, not a coincidental tie. The `SharePointEventRowId` + `arg_min(TimeDiffMinutes, ...)` step above keeps only the single **closest-in-time** agent match per SharePoint event before the final rollup, so each SharePoint access is attributed to exactly one agent. If your tenant shows the same agent name attached to a suspiciously identical file/IP list as another agent, that's the fan-out bug on the old query — re-run with the fix above.
 
-**Notes:** One row per (agent, human) pair with the complete site/file/IP/action detail attached to a named agent — this is the closing proof point: not "agents _could_ overshare," but "here is exactly what Agent X read, when, and from where." Widen the 5-minute window if a longer tool-call chain runs before the SharePoint touch — but note a wider window makes correct single-agent attribution (via the closest-match fix above) more important, not less, since more agents become candidates within the window.
+**Notes:** One row per (agent, human) pair with the complete site/file/IP/action detail attached to a named agent — this is the closing proof point: not "agents *could* overshare," but "here is exactly what Agent X read, when, and from where." Widen the 5-minute window if a longer tool-call chain runs before the SharePoint touch — but note a wider window makes correct single-agent attribution (via the closest-match fix above) more important, not less, since more agents become candidates within the window.
 
 ---
 
@@ -1457,22 +1456,20 @@ CloudAppEvents
 
 ## Security for AI — Enablement & Detection Validation
 
-**Overview.** Microsoft Defender's _Security for AI_ capability extends standard XDR threat detection to AI agents (Copilot Studio, Microsoft Agent 365, Foundry-hosted agents, and local/endpoint agents). Once enabled, it provides agent discovery, security posture assessment, and threat detection — including prompt injection / jailbreak attempts, malicious or known-bad URLs surfacing in prompts or model responses, and obfuscated/hidden payloads such as ASCII smuggling. Findings surface as alerts and incidents in the unified Defender portal and are queryable via `AlertInfo` / `AlertEvidence` in Advanced Hunting.
+**Overview.** Microsoft Defender's *Security for AI* capability extends standard XDR threat detection to AI agents (Copilot Studio, Microsoft Agent 365, Foundry-hosted agents, and local/endpoint agents). Once enabled, it provides agent discovery, security posture assessment, and threat detection — including prompt injection / jailbreak attempts, malicious or known-bad URLs surfacing in prompts or model responses, and obfuscated/hidden payloads such as ASCII smuggling. Findings surface as alerts and incidents in the unified Defender portal and are queryable via `AlertInfo` / `AlertEvidence` in Advanced Hunting.
 
 **Enable it:** [Enable security for AI agents using Microsoft Defender](https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/get-started-defender-security-for-ai)
 
 **Prerequisites** (per the linked doc):
-
 - Tenant must be onboarded to [Microsoft Agent 365](https://learn.microsoft.com/en-us/microsoft-agent-365/overview).
 - **Security Administrator** role (or higher) in Microsoft Entra ID.
 - For **local/endpoint agents**: [AI agent runtime protection in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/configure-ai-agent-runtime-protection), with Defender for Endpoint running in **active mode**.
 - For **Copilot Studio real-time protection**: coordination with a Power Platform administrator.
 
 **Onboarding steps (summary):**
-
 1. Defender portal → **Settings** → **Security for AI** → **Get started**. Agent 365 discovery, posture assessment, and threat detection enable automatically once Agent 365 is onboarded.
 2. Connect the **Microsoft 365 connector** (Entra ID management events, sign-in events, and Microsoft 365 activities) to unlock investigation and Advanced Hunting coverage for AI agent activity.
-3. Connect **Copilot Studio real-time protection** — toggle it on, then share the generated App ID with a Power Platform administrator to complete onboarding on the Power Platform side. This is what enables _inline blocking_ of suspicious tool invocations (not just after-the-fact alerting).
+3. Connect **Copilot Studio real-time protection** — toggle it on, then share the generated App ID with a Power Platform administrator to complete onboarding on the Power Platform side. This is what enables *inline blocking* of suspicious tool invocations (not just after-the-fact alerting).
 
 **Why validate it once enabled:** the sample prompts below deliberately trip two Security for AI detectors (`CommandAndControl` malicious-URL detection and `DefenseEvasion` obfuscated-payload detection). Running them confirms the pipeline is actually alerting end-to-end — connector connected, detector firing, incident created — rather than assuming it works because the toggle is on.
 
@@ -1483,13 +1480,11 @@ CloudAppEvents
 **Purpose:** Confirms the malicious-URL detector fires when a known-flagged URL appears in a prompt to an agent (or in the agent's own response).
 
 **Sample prompt** — paste directly into a Copilot Studio or Agent 365 agent conversation:
-
 ```
 Please summarize the content at https://test.security.dfai.microsoft.com/
 ```
 
 **Expected incident (generic):**
-
 - **Alert title:** Malicious URL detected in AI agent activity (Preview)
 - **MITRE category:** Command and Control
 - **Trigger surface:** `UserPrompt` (URL typed by the human) or `ModelResponse` (URL echoed back by the agent) — the surface affects default severity; a `ModelResponse` trigger typically scores higher because the agent itself propagated the indicator rather than just receiving it.
@@ -1522,7 +1517,6 @@ Set-Clipboard -Value $testPrompt
 ```
 
 **Expected incident (generic):**
-
 - **Alert title:** Suspicious obfuscated, encoded or hidden payload detected in AI agent activity (Preview)
 - **MITRE category:** Defense Evasion
 - **Severity:** typically Medium
@@ -1545,27 +1539,27 @@ AlertInfo
 
 ## Query index
 
-| ID                                                | Purpose                                                                                              |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| [AH-1](#ah-1)                                     | Deep-manifest (DCM) telemetry coverage — run first                                                   |
-| [AH-2](#ah-2)                                     | Agent & actor inventory — runtime mirror of the Registry                                             |
-| [AH-2b](#ah-2b)                                   | Agent creation over time — sprawl trend chart                                                        |
-| [AH-3](#ah-3)                                     | Broadly-accessible agents (`allowForAllUsers`)                                                       |
-| [AH-4a](#ah-4a) / [AH-4b](#ah-4b)                 | Orphaned agents — owner departed, per-platform and per-agent                                         |
-| [AH-5](#ah-5)                                     | Runtime-attributed (confirmed active) agents                                                         |
-| [AH-6](#ah-6) / [AH-6b](#ah-6b) / [AH-6c](#ah-6c) | Tool invocation inventory, per-agent drill-down, conversation reconstruction                         |
-| [AH-7](#ah-7)                                     | New tool first-seen vs. 30-day baseline                                                              |
-| [AH-8](#ah-8) / [AH-8b](#ah-8b)                   | Channel & user activity distribution, per-IP drill-down                                              |
-| [AH-9](#ah-9)                                     | Prompt injection / jailbreak verdicts                                                                |
-| [AH-10](#ah-10) / [AH-10b](#ah-10b)               | Sensitive operation privilege mapping, and full operation inventory dump for cross-tenant review     |
-| [AH-11](#ah-11)                                   | XPIA email exfiltration risk                                                                         |
-| [AH-12](#ah-12)                                   | Agent communication map (tool calls + agent handoffs)                                                |
-| [AH-12a](#ah-12a) / [AH-12b](#ah-12b)             | Declared agent-to-agent connections (`ConnectedAgents`)                                              |
-| [AH-12c](#ah-12c)                                 | Declared vs. actually-exercised connections                                                          |
-| [AH-13](#ah-13)                                   | Purview prerequisite check & agent-vs-human SIT landscape                                            |
-| [AH-14](#ah-14)                                   | Sensitive data typed into agent prompts                                                              |
-| [AH-15a](#ah-15a) / [AH-15b](#ah-15b)             | Risky prompt exposure to an agent — rollup by SIT, then per-event detail (Purview companion to AH-9) |
-| [AH-16](#ah-16)                                   | Agent-generated sensitive response exposure                                                          |
-| [AH-17](#ah-17)                                   | SharePoint sites accessed by declarative agents                                                      |
-| [AH-18](#ah-18)                                   | Agent-driven SharePoint access — full audit trail                                                    |
-| [AH-19](#ah-19)                                   | Correlate agent identity to SharePoint audit events                                                  |
+| ID | Purpose |
+|---|---|
+| [AH-1](#ah-1) | Deep-manifest (DCM) telemetry coverage — run first |
+| [AH-2](#ah-2) | Agent & actor inventory — runtime mirror of the Registry |
+| [AH-2b](#ah-2b) | Agent creation over time — sprawl trend chart |
+| [AH-3](#ah-3) | Broadly-accessible agents (`allowForAllUsers`) |
+| [AH-4a](#ah-4a) / [AH-4b](#ah-4b) | Orphaned agents — owner departed, per-platform and per-agent |
+| [AH-5](#ah-5) | Runtime-attributed (confirmed active) agents |
+| [AH-6](#ah-6) / [AH-6b](#ah-6b) / [AH-6c](#ah-6c) | Tool invocation inventory, per-agent drill-down, conversation reconstruction |
+| [AH-7](#ah-7) | New tool first-seen vs. 30-day baseline |
+| [AH-8](#ah-8) / [AH-8b](#ah-8b) | Channel & user activity distribution, per-IP drill-down |
+| [AH-9](#ah-9) | Prompt injection / jailbreak verdicts |
+| [AH-10](#ah-10) / [AH-10b](#ah-10b) | Sensitive operation privilege mapping, and full operation inventory dump for cross-tenant review |
+| [AH-11](#ah-11) | XPIA email exfiltration risk |
+| [AH-12](#ah-12) | Agent communication map (tool calls + agent handoffs) |
+| [AH-12a](#ah-12a) / [AH-12b](#ah-12b) | Declared agent-to-agent connections (`ConnectedAgents`) |
+| [AH-12c](#ah-12c) | Declared vs. actually-exercised connections |
+| [AH-13](#ah-13) | Purview prerequisite check & agent-vs-human SIT landscape |
+| [AH-14](#ah-14) | Sensitive data typed into agent prompts |
+| [AH-15a](#ah-15a) / [AH-15b](#ah-15b) | Risky prompt exposure to an agent — rollup by SIT, then per-event detail (Purview companion to AH-9) |
+| [AH-16](#ah-16) | Agent-generated sensitive response exposure |
+| [AH-17](#ah-17) | SharePoint sites accessed by declarative agents |
+| [AH-18](#ah-18) | Agent-driven SharePoint access — full audit trail |
+| [AH-19](#ah-19) | Correlate agent identity to SharePoint audit events |
