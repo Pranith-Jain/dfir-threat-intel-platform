@@ -1,0 +1,102 @@
+{
+  "type": "cyber",
+  "date": "2026-12-22",
+  "threatLevel": "",
+  "executiveSummary": "Check exposed controllers and remote-access gateways first. An August joint advisory attributed to CISA and partner agencies reports reconnaissance targeting Siemens S7 controllers and alleges AI-assisted tool development. The supplied excerpt establishes neither successful controller compromise nor an outage or water-quality impact; current activity and the AI claim were not independently verified. Joint Advisory December reporting raises the urgency for exposed Cisco VPN gateways and Microsoft IIS/ASP.NET servers. JPCERT/CC relays Cisco exploitation reporting for ASA/FTD, while CERT-FR reports IIS exploitation and warns that stolen ASP.NET machine keys can leave systems at risk after patching. Neither excerpt documents compromise of a utility control system. Cisco Coverage · IIS Advisory Protect alarm visibility during remediation. The DPS Telecom NetGuardian832-G5 advisory excerpt reports end-of-life status and no planned fix. Restrict access and plan replacement without losing alarm coverage; verify conflicting reachability and vulnerability-count details before relying on them. ICS Advisory",
+  "keyFindings": [
+    {
+      "title": "Patch status is not compromise status. Barracuda ESG reporting describes persist",
+      "summary": "Patch status is not compromise status. Barracuda ESG reporting describes persistence and removed log entries; review off-appliance logs and appliance state even if the fix is installed. Supporting Report"
+    },
+    {
+      "title": "Application credentials can outlive vendor containment. In the Ivanti cloud ITSM",
+      "summary": "Application credentials can outlive vendor containment. In the Ivanti cloud ITSM incident, reporting describes unauthorized application sign-ins and Microsoft Graph activity. Initial access and exfiltration remain unresolved. Supporting Report"
+    },
+    {
+      "title": "Industrial endpoint detections are not confirmed compromises. Kaspersky ICS CERT",
+      "summary": "Industrial endpoint detections are not confirmed compromises. Kaspersky ICS CERT reports blocking malicious objects on 19.17% of monitored industrial automation computers in Q3 2026. XRed is a hunt lead for power and ICS engineering environments, not evidence of process disruption. Telemetry Report"
+    },
+    {
+      "title": "Water-sector boundary controls contained an exercise. In a CISA-authorized asses",
+      "summary": "Water-sector boundary controls contained an exercise. In a CISA-authorized assessment, traffic restrictions and isolation contained activity at an OT DMZ bastion; no controller access was reported. Exercise Report"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [
+      "Control, telemetry, and monitoring: Siemens S7-200/300/400/1200/1500, Inductive Automation Ignition, DPS Telecom NetGuardian, Lantronix EDS5000, Advantech WISE and EKI gateways, AVEVA Pipeline Integrity Monitor, and Eclipse Milo OPC UA. Perimeter and identity: Cisco Secure Firewall ASA/FTD and Secure Email Gateway, Palo Alto Networks PAN-OS, Fortinet FortiAnalyzer/FortiManager, SonicWall SMA 1000, F5 BIG-IP APM, Ping Identity PingAM, and Keycloak/Red Hat SSO. Check Tenda HG15 and Tozed 5G CPE where they support operational connectivity. Operational dependencies: Microsoft Windows/IIS, .NET Framework/ASP.NET, Exchange and Azure API Management; Broadcom VMware; Mitel MiCollab/MiVoice; Barracuda ESG; Acronis Backup; Ivanti cloud ITSM; and ServiceNow AI Platform. Portal and runtime exposures include Movable Type, Drupal, PHP, Apache Traffic Server, Node.js/V8, and Vite. Vendor mention does not establish local deployment or compromise."
+    ],
+    "sectors": [
+      "Water and wastewater: Named in Siemens targeting reporting and represented in a separate authorized exercise. Neither excerpt documents hostile controller compromise or loss of service. Joint Advisory",
+      "Exercise Report Energy and critical manufacturing: Industrial endpoint detections and control or manufacturing product disclosures warrant targeted asset checks. Industrial Telemetry",
+      "ICS Advisory Telecommunications and passenger rail: AT&T and Eurostar reporting concerns data exposure or supplier risk, not disruption of communications service, train operations, or signaling. Telecom Report",
+      "Rail Report Healthcare: Glucose monitor disclosures concern clinical data integrity, availability, and privacy. No exploitation or patient harm is reported in the supplied excerpts. Sibionics Advisory",
+      "Sinocare Advisory"
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "State-linked reporting: Joint advisories attribute router compromises to Russia's FSB Center 16 and separately describe China-linked actors enabled by Integrity Technology Group. The excerpts do not establish controller access. Router Advisory · Joint Advisory",
+        "Ransomware and extortion: The Gunra advisory reports edge-device exploitation and backup deletion in one case. Qilin victim figures are group claims as relayed by the article. ShinyHunters legal reporting does not establish a new OT incident. Gunra Advisory · Qilin Report",
+        "Keep attribution separate from exposure: TA393 reporting concerns identity phishing, including energy-sector targets. The separate suspected Iran-linked impersonation campaign targeted policy-facing personnel; its attribution is tentative and does not extend to water or other OT events. TA393 Report · Impersonation Report"
+      ]
+    }
+  ],
+  "relevance": "Direct operational exposure: Siemens S7 controllers, Ignition project data, industrial gateways, OPC UA dependencies, and alarm monitoring should be assessed by site and function. A vulnerability in an OT-facing product does not establish process impact. Ignition Advisory · OPC UA Coverage Indirect exposure: VPNs, firewalls, jump hosts, identity services, virtualization, messaging, and backups matter where they provide access to OT or sustain operations and recovery. Verify those dependencies rather than inferring an OT pathway from product presence alone. Boundary Exercise",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Ignition Gateway - CVE-2026-146833: Project database integrity risk. The advisory lists 8.3.0-8.3.10 as affected and 8.3.11 as fixed; its treatment of 8.1 is inconsistent. Confirm 8.1 separately. ICS Advisory",
+        "Lantronix EDS5000 - CVE-2026-147700: Reported firmware fix is 2.3.0.1R1. Test and schedule changes where the device supports operational communications. ICS Advisory",
+        "Tozed Kangwei ZLT X300/X300A - CVE-2026-147761; Tenda HG15 - CVE-2026-134905 and CVE-2026-146410: No fix listed in the supplied excerpts. Restrict management access and confirm vendor support options. Tozed Advisory · Tenda Advisory",
+        "Advantech and AVEVA: Older bulletins flag WISE-6610, EKI industrial gateways, and Pipeline Integrity Monitor. Verify the EKI model designation against primary records; the supplied model strings conflict. No active exploitation is documented in these excerpts. WISE/AVEVA Bulletin · EKI Bulletin",
+        "Manufacturing applications: CISA reports Crebri Technologies ERP account-takeover risk (CVE-2026-147536), with no planned fix listed. CERT Polska flags qcadoo MES; the supplied record lacks version and fix detail. Crebri Advisory · qcadoo Advisory"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Initial access: Exploitation of public-facing applications and remote-access appliances; monitor relevant gateway, WAF, and application logs. IIS Advisory",
+      "Credential access and persistence: Review unexpected application credentials, service-principal sign-ins, and appliance changes; preserve centralized logs where local records may have been removed. Identity Report · Gateway Report",
+      "OT reconnaissance and change monitoring: Baseline engineering connections and S7comm activity; treat unauthorized logic writes as an escalation trigger, not as an observed outcome of this campaign. Joint Advisory"
+    ],
+    "mitreIds": []
+  },
+  "outlook72h": "December 22-25, 2026: Focus on confirming exposure and detecting prior compromise. The collection does not support a prediction of imminent process disruption. 0-24 hours: Assign asset owners, validate advisories, and check public reachability for S7 controllers, remote-access gateways, IIS, and critical communications appliances. 24-48 hours: Review identity, gateway, and engineering telemetry; preserve evidence and implement verified changes with operations-approved windows and rollback plans. 48-72 hours: Verify running versions, boundary access, and alarm coverage. Document exceptions, compensating controls, owners, and deadlines. Reassess immediately on verified exploitation affecting an exposed critical asset, unauthorized controller or gateway changes, confirmed integration credential misuse, or unexplained loss of operational visibility.",
+  "relatedCves": [
+    "CVE-2026-131524",
+    "CVE-2026-146833",
+    "CVE-2026-147700",
+    "CVE-2026-147761",
+    "CVE-2026-134905",
+    "CVE-2026-146410",
+    "CVE-2026-147536",
+    "CVE-2026-141174",
+    "CVE-2026-142748",
+    "CVE-2026-105519",
+    "CVE-2026-127227",
+    "CVE-2026-123903",
+    "CVE-2026-142119",
+    "CVE-2026-154209",
+    "CVE-2026-154243",
+    "CVE-2026-0342",
+    "CVE-2026-147577",
+    "CVE-2026-134590",
+    "CVE-2026-139934",
+    "CVE-2026-145693",
+    "CVE-2026-152070",
+    "CVE-2026-152079",
+    "CVE-2026-125615",
+    "CVE-2026-143945",
+    "CVE-2026-132058",
+    "CVE-2026-133931",
+    "CVE-2026-151669",
+    "CVE-2026-147450"
+  ]
+}
