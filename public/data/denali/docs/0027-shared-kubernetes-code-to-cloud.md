@@ -45,11 +45,11 @@ runtime evidence and do not manufacture a source claim.
 
 The cloud cluster natural key is also validated against the declared provider scope:
 
-| Provider | Cluster natural key                                                  |
-| -------- | -------------------------------------------------------------------- |
-| EKS      | Exact cluster ARN                                                    |
-| GKE      | `//container.googleapis.com/projects/.../locations/.../clusters/...` |
-| AKS      | Exact, normalized Azure managed-cluster resource ID                  |
+| Provider | Cluster natural key |
+| --- | --- |
+| EKS | Exact cluster ARN |
+| GKE | `//container.googleapis.com/projects/.../locations/.../clusters/...` |
+| AKS | Exact, normalized Azure managed-cluster resource ID |
 
 ## Source declaration contract
 
@@ -64,9 +64,9 @@ metadata:
   name: model-api
   namespace: ai-prod
   annotations:
-    denali.ai/workload: 'true'
+    denali.ai/workload: "true"
     denali.ai/provider: aws
-    denali.ai/account-id: '123456789012'
+    denali.ai/account-id: "123456789012"
     denali.ai/region: us-east-1
     denali.ai/cluster-name: model-cluster
 spec:

@@ -33,3 +33,4 @@ inventory contracts, and findings must not become substitute inventory records.
   path logic are candidates for extraction after contract review.
 - Shasta is retired. Its relevant AI UX patterns may be reimplemented; its AWS SaaS,
   generic CSPM, SOC, mobile, and voice infrastructure are not carried forward.
+

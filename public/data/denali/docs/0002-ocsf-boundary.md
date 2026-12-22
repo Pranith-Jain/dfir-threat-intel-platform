@@ -10,12 +10,12 @@ or permission relationships into an OCSF Detection Finding.
 
 Every connector declares four independent capabilities:
 
-| Capability    | Meaning                                                     |
-| ------------- | ----------------------------------------------------------- |
-| Findings      | Detection, compliance, vulnerability, or related findings   |
-| Inventory     | Durable resources and lifecycle                             |
+| Capability | Meaning |
+| --- | --- |
+| Findings | Detection, compliance, vulnerability, or related findings |
+| Inventory | Durable resources and lifecycle |
 | Relationships | Hosting, identity, permission, code-to-cloud, or data edges |
-| Activity      | Runtime or control-plane events                             |
+| Activity | Runtime or control-plane events |
 
 A connector may implement any subset. Missing capability is presented as missing
 coverage, never as an empty result.

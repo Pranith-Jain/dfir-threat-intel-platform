@@ -53,9 +53,9 @@ ARNs; `regions` must contain exactly the Lambda ARN Region, equal to `deployment
 The generated reader has a different role name from the execution role, an external-ID
 trust, and only these exact-resource permissions:
 
-| Resource                 | Reads                                                                       |
-| ------------------------ | --------------------------------------------------------------------------- |
-| Exact Lambda ARN         | `lambda:GetFunctionConfiguration`, `lambda:ListTags`                        |
+| Resource | Reads |
+| --- | --- |
+| Exact Lambda ARN | `lambda:GetFunctionConfiguration`, `lambda:ListTags` |
 | Exact execution-role ARN | `iam:ListRolePolicies`, `iam:ListAttachedRolePolicies`, `iam:GetRolePolicy` |
 
 The server-resolved tenant reloads the stored plan before collection. STS account,
@@ -92,12 +92,12 @@ solely from this plan's template. Review the actual IAM grants at setup acceptan
 All new direct-inventory joins require exact account ID and Region plus one service-specific
 identifier:
 
-| Service             | Runtime kind          | Exact identifier |
-| ------------------- | --------------------- | ---------------- |
-| Lambda              | `serverless_function` | `function_name`  |
-| ECS task definition | `container_task`      | `task_family`    |
-| EKS cluster         | `kubernetes_cluster`  | `cluster_name`   |
-| SageMaker endpoint  | `model_endpoint`      | `endpoint_name`  |
+| Service | Runtime kind | Exact identifier |
+| --- | --- | --- |
+| Lambda | `serverless_function` | `function_name` |
+| ECS task definition | `container_task` | `task_family` |
+| EKS cluster | `kubernetes_cluster` | `cluster_name` |
+| SageMaker endpoint | `model_endpoint` | `endpoint_name` |
 
 The accepted CDK/CloudFormation Lambda and ECS join remains unchanged: it still requires the
 observed CloudFormation logical-ID prefix plus exact function or container name. Direct

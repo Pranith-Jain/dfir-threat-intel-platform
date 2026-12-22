@@ -41,7 +41,9 @@ five artifacts:
     "complete": true,
     "loss_signals": []
   },
-  "required_prover_domains": ["filesystem", "network_l4", "network_rest", "process", "landlock"],
+  "required_prover_domains": [
+    "filesystem", "network_l4", "network_rest", "process", "landlock"
+  ],
   "artifacts": {
     "ocsf": "events.jsonl",
     "declared_policy": "declared-policy.yaml",

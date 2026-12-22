@@ -21,10 +21,14 @@ assumption target.
 
 AWS connections default to the stable physical IAM role name `DenaliSecurityAuditRole` for
 compatibility with the operator role's least-privilege `sts:AssumeRole` policy. An AWS account
-can therefore have only one default Denali onboarding role at a time. Before replacing a
-connection for the same AWS account, the customer must delete the previous Denali CloudFormation
-stack (or otherwise remove its role) and wait for deletion to complete. Denali must surface an
-`AlreadyExists` stack failure rather than implying that validation can repair the conflict.
+can therefore have only one role with that default physical name. Denali never instructs a
+customer to delete or replace an existing stack merely to add another connection. A parallel
+connection uses its own connection-derived stack name and a customer-selected unique reader-role
+name. Before launch, the operator must extend the Denali principal policy with only that exact new
+role ARN as an `sts:AssumeRole` resource; a wildcard role resource is not an acceptable shortcut.
+If that explicit principal-policy update is not available, the customer must retain or reuse the
+original connection instead of disrupting it. Denali surfaces an `AlreadyExists` stack or role failure
+rather than implying that validation can repair a collision.
 
 The primary hosted onboarding path is CloudFormation Quick Create, not a shell installer.
 Denali renders the same connection-specific template as the download path, uploads it under

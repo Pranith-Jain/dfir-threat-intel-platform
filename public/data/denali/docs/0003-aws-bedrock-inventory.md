@@ -16,14 +16,14 @@ for another family that failed or was not scanned.
 
 ## Inventory contract
 
-| AWS fact                               | Denali representation | Identity rule                                     |
-| -------------------------------------- | --------------------- | ------------------------------------------------- |
-| Bedrock agent                          | `ai_agent`            | Full agent ARN                                    |
-| Agent foundation model                 | `ai_model`            | Exact model or inference-profile identifier       |
-| Agent resource role                    | `identity`            | Full IAM role ARN                                 |
-| Native Bedrock guardrail               | `ai_guardrail`        | Full guardrail ARN                                |
-| Action-group function or API operation | `ai_tool`             | Agent ARN + version + action-group ID + operation |
-| Associated knowledge base              | `ai_datastore`        | Account + region + knowledge-base ID              |
+| AWS fact | Denali representation | Identity rule |
+| --- | --- | --- |
+| Bedrock agent | `ai_agent` | Full agent ARN |
+| Agent foundation model | `ai_model` | Exact model or inference-profile identifier |
+| Agent resource role | `identity` | Full IAM role ARN |
+| Native Bedrock guardrail | `ai_guardrail` | Full guardrail ARN |
+| Action-group function or API operation | `ai_tool` | Agent ARN + version + action-group ID + operation |
+| Associated knowledge base | `ai_datastore` | Account + region + knowledge-base ID |
 
 An agent is one durable asset. DRAFT and every version reached by an alias are retained
 as version-specific configuration inside its source assertion; their roles, models,

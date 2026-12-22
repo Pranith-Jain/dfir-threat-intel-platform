@@ -2,7 +2,7 @@
   "source": "github.com/transilienceai/denali",
   "sourceUrl": "https://github.com/transilienceai/denali",
   "license": "Apache-2.0",
-  "replicatedAt": "2026-12-16",
+  "replicatedAt": "2026-12-22",
   "tagline": "Evidence-led, provider-neutral AI security platform.",
   "edgeNote": "Collectors, connectors, and snapshot evaluators require Postgres + provider credentials and are reference-only here. The edge evaluate surface covers the self-contained sliding-window rules.",
   "counts": {
@@ -10,7 +10,7 @@
     "issueRules": 3,
     "runtimeRules": 6,
     "assetKinds": 16,
-    "docs": 44
+    "docs": 50
   },
   "rules": [
     {
@@ -317,7 +317,7 @@
       "file": "0028-hosted-multi-tenant-runtime.md",
       "kind": "adr",
       "title": "ADR 0028: Hosted multi-tenant runtime uses Vercel, Clerk, Modal, and Neon",
-      "summary": "Status Accepted and deployed for the invitation-only pilot on 2026-09-01, with the current production schema and runtime updated through migration 020 on 2026-09-14. The web application, same-origin API proxy, Clerk Organization authorization, Modal API, durable connection-validation worker, durable provider-collection workers, and Neon schema are live. Provider integrations still require individu",
+      "summary": "Status Accepted and deployed for the invitation-only pilot on 2026-09-01. The last dated production migration record is through migration 020 on 2026-09-14; the repository's append-only schema now continues through migration 041. Capabilities backed by later migrations require the protected migration workflow and their own deployment and acceptance evidence before they are described as live. The w",
       "sourceUrl": "https://github.com/transilienceai/denali/blob/main/docs/architecture/0028-hosted-multi-tenant-runtime.md",
       "license": "Apache-2.0"
     },
@@ -448,11 +448,65 @@
       "license": "Apache-2.0"
     },
     {
+      "slug": "0043-runtime-sensors-and-governed-skills",
+      "file": "0043-runtime-sensors-and-governed-skills.md",
+      "kind": "adr",
+      "title": "ADR 0043: Runtime sensors and Skills are evidence planes, not inferred intent",
+      "summary": "Status Accepted. Context Cloud audit logs and agent traces do not describe every process, self-hosted model, MCP server, container, or network connection. Linux eBPF sensors and network-flow systems can close part of that gap, but encrypted traffic metadata cannot prove prompt content, response content, or the business intent of a connection. Treating a destination IP or TLS name as a model invoca",
+      "sourceUrl": "https://github.com/transilienceai/denali/blob/main/docs/architecture/0043-runtime-sensors-and-governed-skills.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "slug": "0044-behavioral-runtime-reasoning",
+      "file": "0044-behavioral-runtime-reasoning.md",
+      "kind": "adr",
+      "title": "ADR 0044: Behavioral AIDR is an anomaly-gated policy reasoner, not an autonomous judge",
+      "summary": "Status Accepted. Context Deterministic rules are strong when the unsafe boundary is explicit, but agents can deviate through novel sequences that no single event proves: repeated denials followed by another path, retrieval followed by a privileged mutation, a newly credentialed destination, or disagreement between an agent trace and independent process/network evidence. A language model can reason",
+      "sourceUrl": "https://github.com/transilienceai/denali/blob/main/docs/architecture/0044-behavioral-runtime-reasoning.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "slug": "0045-hosted-runtime-evidence-gateway",
+      "file": "0045-hosted-runtime-evidence-gateway.md",
+      "kind": "adr",
+      "title": "ADR 0045: Hosted runtime evidence uses tenant-bound sensor identity and durable receipts",
+      "summary": "Status Accepted design. The receiver, workers, evaluation chain, health surface, OpenShell reference sender and runtime-sensor reference sender are implemented incrementally under REG-002 through REG-009; hosted end-to-end acceptance remains separately gated by the AI runtime security execution plan../product/ai-runtime-security-execution-plan-2027.md. Context Denali can normalize bounded OpenShel",
+      "sourceUrl": "https://github.com/transilienceai/denali/blob/main/docs/architecture/0045-hosted-runtime-evidence-gateway.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "slug": "0046-otlp-genai-metadata-profile",
+      "file": "0046-otlp-genai-metadata-profile.md",
+      "kind": "adr",
+      "title": "ADR 0046: OTLP GenAI ingestion starts with a versioned metadata-only profile",
+      "summary": "Status Accepted, merged, and deployed executable MESH-001 profile through PR 181 at 91d5e142876dc00252de4d1f7fc4f3bb7cbe3f37. This decision does not implement or enable an OTLP endpoint. ADR 0047 defines the two-release MESH-002 rollout. The Release B receiver is implemented alongside a package-local metadata-recipe sender in the revision that updates this status, but protected deployment and host",
+      "sourceUrl": "https://github.com/transilienceai/denali/blob/main/docs/architecture/0046-otlp-genai-metadata-profile.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "slug": "0047-otlp-genai-receiver-rollout",
+      "file": "0047-otlp-genai-receiver-rollout.md",
+      "kind": "adr",
+      "title": "ADR 0047: OTLP GenAI receiver rolls out through a dark compatibility release",
+      "summary": "Status Accepted implementation boundary for MESH-002. Release A compatibility is merged. The Release B authenticated receiver is implemented in the revision that updates this status, but that revision is not by itself proof of protected deployment or hosted operation. A package-local metadata-recipe sender implements the deterministic positive transport path. A real isolated Eiger instrumentation ",
+      "sourceUrl": "https://github.com/transilienceai/denali/blob/main/docs/architecture/0047-otlp-genai-receiver-rollout.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "slug": "0048-agent-beacon-metadata-profile-and-rollout",
+      "file": "0048-agent-beacon-metadata-profile-and-rollout.md",
+      "kind": "adr",
+      "title": "ADR 0048: Agent Beacon ingestion starts with a metadata-only compatibility release",
+      "summary": "Status Accepted design boundary for MESH-003. Release A compatibility and migration 040 were deployed to production at b7643ca3a4095823c9a1d9714a71dcf5657e3e1d. Release B from PR 185 is included in the protected production deployment of bfa70721d8f521b114c94e8d5a9c148d7de5d902; see the activation deployment record../product/agent-beacon-activation-deployment-2026-12-21.md. Activation is not hosted",
+      "sourceUrl": "https://github.com/transilienceai/denali/blob/main/docs/architecture/0048-agent-beacon-metadata-profile-and-rollout.md",
+      "license": "Apache-2.0"
+    },
+    {
       "slug": "agent-security-roadmap",
       "file": "agent-security-roadmap.md",
       "kind": "guide",
       "title": "Denali agent security roadmap",
-      "summary": "Date: 2026-09-15 Last updated: 2026-09-17 Product direction Denali is the independent evidence, detection, and containment layer for autonomous AI activity across source, cloud, identity, workload, runtime, and response systems. It makes activity attributable, independently observable, coverage-aware, investigable, and containable without claiming to solve model alignment or prevent unknown vulner",
+      "summary": "Date: 2026-09-15 Last substantive update: 2026-09-17 Forward-roadmap pointer added: 2026-12-18 Forward roadmap: This document remains the historical P0 operating and provider-foundation record. The market-informed roadmap from 2026-12-18 onward is AI runtime security market survey and Denali product roadmapai-runtime-security-market-and-roadmap-2027.md. Product direction Denali is the independent ",
       "sourceUrl": "https://github.com/transilienceai/denali/blob/main/docs/product/agent-security-roadmap.md",
       "license": "Apache-2.0"
     },

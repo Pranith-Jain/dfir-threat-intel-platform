@@ -29,10 +29,10 @@ MCP / CLI → Platform OAuth gateway → Denali product capability
 
 ## Supported version-one actions
 
-| Action                              | Eligibility                                                                                                                                                       | Customer effect                                                                                                                                                                                                        |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `github.guardrail_draft_pr`         | Open failing `DENALI-REPO-AI-GRD-001`; current default-branch evidence; one supported JS/TS literal Bedrock SDK call; approved guardrail ID and published version | One deterministic commit on `transilience/remediation/<request-id>` and one **draft** PR. No merge, auto-merge, default-branch push, workflow edit, or arbitrary patch. Existing configured CI can run.                |
-| `aws.tighten_bedrock_inline_policy` | Open failing `DENALI-AWS-AI-IAM-001`; exact role and existing inline-policy evidence; approved model ARNs present as IDs/ARNs in finding evidence                 | Replaces only supported wildcard Bedrock invocation resources with narrower exact ARNs. Preserves unrelated statements/conditions. No managed/trust policies, identity creation, deletions, or arbitrary IAM document. |
+| Action | Eligibility | Customer effect |
+| --- | --- | --- |
+| `github.guardrail_draft_pr` | Open failing `DENALI-REPO-AI-GRD-001`; current default-branch evidence; one supported JS/TS literal Bedrock SDK call; approved guardrail ID and published version | One deterministic commit on `transilience/remediation/<request-id>` and one **draft** PR. No merge, auto-merge, default-branch push, workflow edit, or arbitrary patch. Existing configured CI can run. |
+| `aws.tighten_bedrock_inline_policy` | Open failing `DENALI-AWS-AI-IAM-001`; exact role and existing inline-policy evidence; approved model ARNs present as IDs/ARNs in finding evidence | Replaces only supported wildcard Bedrock invocation resources with narrower exact ARNs. Preserves unrelated statements/conditions. No managed/trust policies, identity creation, deletions, or arbitrary IAM document. |
 
 GitHub supports only unquoted ASCII `identifier: value` outer properties in eligible `src/`, `app/`, or `lib/` `.js`/`.ts` files. Computed, quoted, escaped, shorthand, spread, accessor/method, ambiguous, partially configured, regex/template-literal, generated/vendor/workflow paths, and recognized credential/private-key material fail closed. Preview diffs are still private code excerpts for authorized admins; pattern checks are not a general secret-classification guarantee. This is a conservative deterministic draft, not a general JavaScript semantic proof or automated deployment.
 
@@ -62,13 +62,13 @@ IAM [`PutRolePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_Pu
 
 ## Product API and worker
 
-| Endpoint                                                 | Operation                                                           |
-| -------------------------------------------------------- | ------------------------------------------------------------------- |
-| `POST /v1/resource-writes/previews`                      | Preview a named finding/grant with approved parameters              |
-| `POST /v1/resource-writes/requests`                      | Submit preview/hash for review; `Idempotency-Key` required          |
-| `POST /v1/resource-writes/requests/{id}/review`          | Independent admin approval/rejection; approval queues durable work  |
-| `GET /v1/resource-writes/requests/{id}`                  | Admin-only bounded job status                                       |
-| `POST /v1/resource-writes/requests/{id}/reconcile`       | Read-only verification of ambiguous/expired attempted work          |
+| Endpoint | Operation |
+| --- | --- |
+| `POST /v1/resource-writes/previews` | Preview a named finding/grant with approved parameters |
+| `POST /v1/resource-writes/requests` | Submit preview/hash for review; `Idempotency-Key` required |
+| `POST /v1/resource-writes/requests/{id}/review` | Independent admin approval/rejection; approval queues durable work |
+| `GET /v1/resource-writes/requests/{id}` | Admin-only bounded job status |
+| `POST /v1/resource-writes/requests/{id}/reconcile` | Read-only verification of ambiguous/expired attempted work |
 | `POST /internal/v1/capabilities/resource-writes/actions` | Exact purpose-bound Platform receiver; never an arbitrary URL proxy |
 
 `resource_write_worker` receives only a durable request UUID, reconstructs current service/membership/lease clients and claims PostgreSQL work. It has a 900-second hard timeout and a 1200-second persisted claim; stale claims cannot complete as current success.

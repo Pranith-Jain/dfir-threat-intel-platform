@@ -16,15 +16,15 @@ AgentCore control-plane observations.
 
 ## Phase-one inventory contract
 
-| AgentCore fact    | Denali representation  | Natural key             |
-| ----------------- | ---------------------- | ----------------------- |
-| Agent Runtime     | `ai_agent`             | Runtime ARN             |
-| Runtime endpoint  | `application_endpoint` | Endpoint ARN            |
-| Gateway           | `mcp_server`           | Gateway ARN             |
-| Gateway target    | `ai_tool`              | Gateway ARN + target ID |
-| Workload identity | `identity`             | Workload identity ARN   |
-| Execution role    | `identity`             | IAM role ARN            |
-| Memory            | `ai_datastore`         | Memory ARN              |
+| AgentCore fact | Denali representation | Natural key |
+| --- | --- | --- |
+| Agent Runtime | `ai_agent` | Runtime ARN |
+| Runtime endpoint | `application_endpoint` | Endpoint ARN |
+| Gateway | `mcp_server` | Gateway ARN |
+| Gateway target | `ai_tool` | Gateway ARN + target ID |
+| Workload identity | `identity` | Workload identity ARN |
+| Execution role | `identity` | IAM role ARN |
+| Memory | `ai_datastore` | Memory ARN |
 
 A gateway target is explicitly marked with `granularity=gateway_target`. It is the
 smallest target identity exposed by the control plane, not a claim that Denali has

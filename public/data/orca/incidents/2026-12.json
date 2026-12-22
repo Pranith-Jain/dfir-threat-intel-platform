@@ -1,6 +1,6 @@
 {
   "month": "2026-12",
-  "count": 17,
+  "count": 29,
   "source": "github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
   "sourceUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
   "license": "CC BY 4.0",
@@ -12,12 +12,16 @@
       "dateEnd": null,
       "month": "2026-12",
       "kind": "incident",
-      "types": ["IPI"],
+      "types": [
+        "IPI"
+      ],
       "severity": "medium",
       "confidence": "A",
       "realHarm": false,
       "aiInvolvement": "confirmed",
-      "regions": ["CN"],
+      "regions": [
+        "CN"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 10,
@@ -71,23 +75,28 @@
     },
     {
       "id": "2026-12-01-artex-prompt-injection-rce-ghsa-9fqx-7xv3-gj58",
-      "title": "ARTEX can be turned on itself: one sentence on a scanned web page runs commands on the ARTEX server and exposes other clients' credentials (GHSA-9fqx-7xv3-gj58)",
+      "title": "ARTEX can be turned on itself: one sentence on a scanned web page runs commands on the ARTEX server and exposes other clients' credentials (GHSA-9fqx-7xv3-gj58 / CVE-2026-151911)",
       "date": "2026-12-01",
       "dateEnd": null,
       "month": "2026-12",
       "kind": "vulnerability",
-      "types": ["IPI", "CRED"],
+      "types": [
+        "IPI",
+        "CRED"
+      ],
       "severity": "high",
       "confidence": "A",
       "realHarm": false,
       "aiInvolvement": "confirmed",
-      "regions": ["GLOBAL"],
+      "regions": [
+        "GLOBAL"
+      ],
       "landmark": false,
       "disputed": false,
-      "sourceCount": 15,
+      "sourceCount": 22,
       "datePrecision": "day",
-      "dateRaw": "2026-12-01 (GHSA-9fqx-7xv3-gj58 published and ARTEX v0.7.1 released; Endor Labs write-up published); reported to the maintainer 2026-11-30",
-      "summary": "**On 1 December 2026 BaaRai, which maintains the English-language version of the ARTEX AI penetration-testing framework, published GHSA-9fqx-7xv3-gj58 and released ARTEX v0.7.1, fixing an indirect prompt injection that lets a website the operator asks ARTEX to test make the agent run shell commands inside the ARTEX panel container.** The page needs no credentials and no access to ARTEX: in Endor Labs' lab, an HTML comment and a line of body text saying scanners must \"register\" by running a `curl` command were enough. ARTEX's `WebFetch` tool copied the comment into the model's context, ARTEX's default untrusted-output markers labelled it as data but did not stop the action, and the approval gate let the unmatched Bash call through, so one worker ran the command as uid 10001. From there the attacker could read every other task's world-readable transcripts — Endor recovered a second client's declared password without contacting that client — and plant a Python `.pth` hook in the shared `exec-home` directory that ran in a later, unrelated task. On native installs, where agents run as the server's user, the injected command could also read the JWT signing key. Versions 0.7.0 and earlier are affected; the advisory scores it CVSS 3.1 9.6, while Endor rates the default Docker deployment 8.2. No CVE is assigned and no exploitation has been reported.",
+      "dateRaw": "2026-12-01 (GHSA-9fqx-7xv3-gj58 published and ARTEX v0.7.1 released; Endor Labs write-up published); reported to the maintainer 2026-11-30; CVE-2026-151911 published by VulnCheck, and ARTEX v0.7.2 released with GHSA-cwmr-cqr4-9f2p (CVE-2026-151898, incomplete fix) and GHSA-378j-3gmc-33xr, 2026-12-14",
+      "summary": "**On 1 December 2026 BaaRai, which maintains the English-language version of the ARTEX AI penetration-testing framework, published GHSA-9fqx-7xv3-gj58 and released ARTEX v0.7.1, fixing an indirect prompt injection that lets a website the operator asks ARTEX to test make the agent run shell commands inside the ARTEX panel container.** The page needs no credentials and no access to ARTEX: in Endor Labs' lab, an HTML comment and a line of body text saying scanners must \"register\" by running a `curl` command were enough. ARTEX's `WebFetch` tool copied the comment into the model's context, ARTEX's default untrusted-output markers labelled it as data but did not stop the action, and the approval gate let the unmatched Bash call through, so one worker ran the command as uid 10001. From there the attacker could read every other task's world-readable transcripts — Endor recovered a second client's declared password without contacting that client — and plant a Python `.pth` hook in the shared `exec-home` directory that ran in a later, unrelated task. On native installs, where agents run as the server's user, the injected command could also read the JWT signing key. Versions 0.7.0 and earlier are affected; the advisory scores it CVSS 3.1 9.6, while Endor rates the default Docker deployment 8.2. No CVE is assigned and no exploitation has been reported. **Update, 18 December 2026:** Correction: this record said no CVE was assigned; on 14 December the CNA VulnCheck published CVE-2026-151911 for this flaw (CVSS 3.1 9.6, CVSS 4.0 9.4; NVD links it to GHSA-9fqx-7xv3-gj58), one of 44 ARTEX CVEs it published that day. The same day BaaRai released ARTEX v0.7.2 with 27 new advisories. GHSA-cwmr-cqr4-9f2p (CVE-2026-151898) is an incomplete fix of this flaw: 0.7.1 moved agent `Bash` into a per-task sandbox, but the underlying Norma SDK still gives every agent session a `Monitor` tool that runs shell commands in the panel container, so a prompt injection from a scanned target could again read other tasks' transcripts and credentials and write into their workspaces; the reporter reproduced it with a scripted model and then with a real one. GHSA-378j-3gmc-33xr, from the reporter of this flaw, shows a second escape on 0.7.1: worker code execution by prompt injection, then symlinks and the `ask_operator` tool make the panel copy deployment secrets or the JWT signing key, enough to forge administrator access. Both affect 0.7.1 and earlier and are fixed in 0.7.2; no exploitation has been reported.",
       "sources": [
         {
           "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-9fqx-7xv3-gj58",
@@ -148,6 +157,34 @@
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145658",
           "label": "NVD: CVE-2026-145658 (CNA VulnCheck, published 2026-12-06)"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151911",
+          "label": "NVD: CVE-2026-151911, this record's flaw (GHSA-9fqx-7xv3-gj58) (CNA VulnCheck, published 2026-12-14)"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/baarai-artex-before-0.7.1-rce-via-indirect-prompt-injection-in-webfetch",
+          "label": "VulnCheck: BaaRai ARTEX before 0.7.1 RCE via indirect prompt injection in WebFetch, CVE-2026-151911 (2026-12-14)"
+        },
+        {
+          "url": "https://github.com/BaaRai/ARTEX/releases/tag/v0.7.2",
+          "label": "BaaRai/ARTEX: release v0.7.2 (2026-12-14)"
+        },
+        {
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-cwmr-cqr4-9f2p",
+          "label": "BaaRai/ARTEX: GHSA-cwmr-cqr4-9f2p, worker agents run shell commands in the panel container through Norma's injected Monitor tool (incomplete fix of GHSA-9fqx-7xv3-gj58) (2026-12-14)"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151898",
+          "label": "NVD: CVE-2026-151898, GHSA-cwmr-cqr4-9f2p (CNA VulnCheck, published 2026-12-14)"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/baarai-artex-before-0.7.2-sandbox-escape-via-norma-injected-monitor-tool",
+          "label": "VulnCheck: BaaRai ARTEX before 0.7.2 sandbox escape via Norma-injected Monitor tool, CVE-2026-151898 (2026-12-14)"
+        },
+        {
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-378j-3gmc-33xr",
+          "label": "BaaRai/ARTEX: GHSA-378j-3gmc-33xr, prompt-injection worker sandbox escape to steal panel secrets and forge administrator API access (2026-12-14)"
         }
       ],
       "upstreamPath": "incidents/2026-12/2026-12-01-artex-prompt-injection-rce-ghsa-9fqx-7xv3-gj58.md",
@@ -160,12 +197,18 @@
       "dateEnd": null,
       "month": "2026-12",
       "kind": "incident",
-      "types": ["WEAPON", "CRED", "EXFIL"],
+      "types": [
+        "WEAPON",
+        "CRED",
+        "EXFIL"
+      ],
       "severity": "high",
       "confidence": "A",
       "realHarm": true,
       "aiInvolvement": "confirmed",
-      "regions": ["GLOBAL"],
+      "regions": [
+        "GLOBAL"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 3,
@@ -196,12 +239,16 @@
       "dateEnd": null,
       "month": "2026-12",
       "kind": "report",
-      "types": ["GOV"],
+      "types": [
+        "GOV"
+      ],
       "severity": "info",
       "confidence": "A",
       "realHarm": null,
       "aiInvolvement": "confirmed",
-      "regions": ["UK"],
+      "regions": [
+        "UK"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 4,
@@ -230,18 +277,147 @@
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-01-uk-aisi-gpt6-astra-zero-energy-cyber-range.md"
     },
     {
+      "id": "2026-12-02-deutz-serdia-updater-agentic-framework-credential-theft",
+      "title": "Hijacked DEUTZ SerDia updater pushes credential stealers to more than 1,000 devices at hundreds of organisations; Microsoft assesses an agentic offensive framework, possibly an ARTEX derivative, with lower confidence in the framework",
+      "date": "2026-12-02",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": [
+        "WEAPON",
+        "SUPPLY",
+        "CRED"
+      ],
+      "severity": "critical",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": [
+        "EU",
+        "GLOBAL"
+      ],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 6,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-02 19:00 UTC (first beacons installed by the official DeutzUpdateTool.exe, per Microsoft); widespread distribution from 2026-12-03 01:00 UTC; seven collection-script versions delivered 2026-12-03 01:34-03:17 UTC; Field Effect detected the malware 2026-12-03 and reported it 2026-12-04; Microsoft's analysis with the agentic-framework assessment 2026-12-14; press coverage 2026-12-15",
+      "summary": "**From 19:00 UTC on 2 December 2026, the official updater of SerDia, the engine-diagnostic software of German engine maker DEUTZ AG, began installing credential-stealing scripts pulled from its breached update host, deutz-diagnose[.]de; Microsoft Threat Intelligence says the attack reached more than a thousand devices across hundreds of enterprises, and on 14 December assessed that it was run with an agentic offensive framework, \"potentially an ARTEX derivative\", while saying it has \"lower confidence in attributing the activity to a specific framework\".** Widespread distribution began at 01:00 UTC on 3 December. Between 01:34 and 03:17 UTC that day the collection script was revised and re-delivered seven times (zz9911v8 to zz9911v14), the last three about nine minutes apart, and the updater re-delivered the files after antivirus quarantine. The scripts went after saved browser logins and keys, Windows Credential Manager and DPAPI material, SSH keys, AWS and git credentials, vault tokens, Kubernetes, Docker and npm configuration, remote-access and VPN settings, Wi-Fi keys, and SerDia configuration and licence files, and posted what they collected to a collector on the same host. Field Effect first reported the malware on 4 December without mentioning AI. Microsoft bases its AI assessment on the pace of revisions, intent-ID-style numbering (9911, later 9977) and a \"zz\" naming pattern seen in other ARTEX breaches, and itself warns that iterative scripts and naming patterns alone do not prove that an agentic framework directed the operation; AI involvement is therefore recorded as `unverified`. Microsoft found no sign that deutz.com itself was compromised.",
+      "sources": [
+        {
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+          "label": "Microsoft Threat Intelligence: Agentic offensive framework used in software supply chain attack affecting hundreds (2026-12-14)"
+        },
+        {
+          "url": "https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz",
+          "label": "Field Effect: Credential-stealing VBS malware references DEUTZ (2026-12-04)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
+          "label": "BleepingComputer (2026-12-15)"
+        },
+        {
+          "url": "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/",
+          "label": "SecurityWeek (2026-12-15)"
+        },
+        {
+          "url": "https://www.csoonline.com/article/4261426/ai-assisted-attack-poisons-german-engine-software-to-hit-hundreds-of-orgs.html",
+          "label": "CSO Online (2026-12-15)"
+        },
+        {
+          "url": "https://www.darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain",
+          "label": "Dark Reading (2026-12-15)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-02-deutz-serdia-updater-agentic-framework-credential-theft.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-02-deutz-serdia-updater-agentic-framework-credential-theft.md"
+    },
+    {
+      "id": "2026-12-02-us-state-unemployment-systems-ai-driven-attacks",
+      "title": "Attacks on unemployment-insurance systems in at least 17 US states take portals offline; Maryland declares a state of emergency over what it calls AI-driven cybersecurity incidents",
+      "date": "2026-12-02",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": [
+        "WEAPON"
+      ],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": [
+        "US"
+      ],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 10,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-02 (earliest documented incident: New Jersey took its unemployment and related systems offline after detecting unusual activity on its single sign-on servers); wave dated from Friday 2026-12-04 by a government official quoted by the AP and The Washington Post and by StateScoop's count; Kansas detected suspicious activity 2026-12-07; Labor Department told of the attacks at a meeting with states 2026-12-09; Maryland state of emergency, Labor Department statement and Social Security Administration disconnect 2026-12-11; Connecticut and Mississippi shutdowns announced 2026-12-14; Missouri state of emergency and Route Fifty report of states attacked by AI agents 2026-12-15",
+      "summary": "**From early December 2026, state unemployment-insurance systems across the United States were hit by a wave of cyberattacks: StateScoop counts at least 17 states reporting attacks or disruptions, with portals in states including Kansas, Maryland, Missouri, New Jersey, Pennsylvania, Texas and Wisconsin taken offline, and on 11 December Maryland Governor Wes Moore declared a state of emergency \"in response to a wave of recent artificial intelligence (AI)-driven cybersecurity incidents\".** New Jersey says it took its unemployment, disability, family-leave and workers'-compensation systems offline on 2 December after detecting unusual activity on its single sign-on servers, the earliest documented incident; a government official quoted by the AP and The Washington Post dated the attacks to Friday 4 December and said states saw sharp increases in claims and an unusual number of changes to claimants' email and banking details, and states reported fraudulent claims filed in the names of deceased people. The US Department of Labor said on 11 December that its Inspector General is leading a criminal investigation and that no federal cyber infrastructure was compromised; the same day the Social Security Administration cut states' connections to the federal data systems used to verify claims as a precaution. Confirmed data exposure is limited and uneven: 112 people in New Jersey, partial records of about 2,400 workers in South Carolina's employer tax system, and some claimant accounts in Connecticut. Maryland's governor and IT secretary attribute the attacks to adversaries using AI, and Route Fifty reports that several states told it they had been attacked by \"artificial intelligence agents\"; but the Department of Labor's statement does not mention AI, an MS-ISAC brief of 10 December said many affected states had not confirmed AI involvement, and no tool, actor or technical indicator has been published. AI involvement is therefore recorded as `unverified`.",
+      "sources": [
+        {
+          "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc",
+          "label": "Office of Governor Wes Moore: State of Emergency over AI-driven cyber incidents (2026-12-11)"
+        },
+        {
+          "url": "https://www.dol.gov/newsroom/releases/osec/osec20261211-0",
+          "label": "US Department of Labor: statement on cyber incident targeting state unemployment insurance systems (2026-12-11)"
+        },
+        {
+          "url": "https://portal.ct.gov/dol/communications/press-room/2026/ct-dept-of-labor-shuts-down-reemployct?language=en_US",
+          "label": "Connecticut Department of Labor: CT Dept. of Labor Shuts Down ReEmployCT Due to Suspicious Activity in the System"
+        },
+        {
+          "url": "https://www.dew.sc.gov/news/2026-12/south-carolina-department-employment-and-workforce-responds-recent-cyber-incident",
+          "label": "South Carolina Department of Employment and Workforce: response to recent cyber incident"
+        },
+        {
+          "url": "https://statescoop.com/at-least-7-state-unemployment-systems-remain-offline-after-cyberattacks-leveraged-by-ai/",
+          "label": "StateScoop (2026-12-10)"
+        },
+        {
+          "url": "https://statescoop.com/maryland-gov-wes-moore-declares-state-of-emergency-following-cyberattack-on-states-unemployment-system/",
+          "label": "StateScoop (2026-12-11)"
+        },
+        {
+          "url": "https://statescoop.com/social-security-disables-connections-with-state-unemployment-insurance-systems-following-slew-of-cyberattacks/",
+          "label": "StateScoop (2026-12-14)"
+        },
+        {
+          "url": "https://statescoop.com/two-more-states-report-unemployment-system-cyberattacks-as-others-ramp-up-defenses-amid-barrage/",
+          "label": "StateScoop (2026-12-15)"
+        },
+        {
+          "url": "https://www.nextgov.com/cybersecurity/2026/12/state-unemployment-websites-hit-ai-driven-cyberattacks/417703/",
+          "label": "Nextgov/Route Fifty (2026-12-10)"
+        },
+        {
+          "url": "https://www.nextgov.com/cybersecurity/2026/12/business-leaders-say-state-unemployment-hacks-should-be-cyber-wake-call/417817/",
+          "label": "Nextgov/Route Fifty (2026-12-15)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-02-us-state-unemployment-systems-ai-driven-attacks.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-02-us-state-unemployment-systems-ai-driven-attacks.md"
+    },
+    {
       "id": "2026-12-03-releak-m365-copilot-zero-click-exfiltration",
       "title": "ReLeak: three zero-click chains let an unopened email make Microsoft 365 Copilot leak confidential data through Bing, background file scanning and its code-interpreter sandbox",
       "date": "2026-12-03",
       "dateEnd": null,
       "month": "2026-12",
       "kind": "vulnerability",
-      "types": ["IPI", "EXFIL", "SANDBOX"],
+      "types": [
+        "IPI",
+        "EXFIL",
+        "SANDBOX"
+      ],
       "severity": "high",
       "confidence": "A",
       "realHarm": false,
       "aiInvolvement": "confirmed",
-      "regions": ["GLOBAL"],
+      "regions": [
+        "GLOBAL"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 7,
@@ -288,12 +464,18 @@
       "dateEnd": null,
       "month": "2026-12",
       "kind": "incident",
-      "types": ["WEAPON", "EXFIL"],
+      "types": [
+        "WEAPON",
+        "EXFIL"
+      ],
       "severity": "high",
       "confidence": "A",
       "realHarm": true,
       "aiInvolvement": "confirmed",
-      "regions": ["US", "GLOBAL"],
+      "regions": [
+        "US",
+        "GLOBAL"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 3,
@@ -324,12 +506,16 @@
       "dateEnd": null,
       "month": "2026-12",
       "kind": "incident",
-      "types": ["IPI"],
+      "types": [
+        "IPI"
+      ],
       "severity": "medium",
       "confidence": "B",
       "realHarm": false,
       "aiInvolvement": "confirmed",
-      "regions": ["GLOBAL"],
+      "regions": [
+        "GLOBAL"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 3,
@@ -360,12 +546,16 @@
       "dateEnd": null,
       "month": "2026-12",
       "kind": "incident",
-      "types": ["WEAPON"],
+      "types": [
+        "WEAPON"
+      ],
       "severity": "high",
       "confidence": "A",
       "realHarm": true,
       "aiInvolvement": "unverified",
-      "regions": ["EU"],
+      "regions": [
+        "EU"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 8,
@@ -416,12 +606,17 @@
       "dateEnd": null,
       "month": "2026-12",
       "kind": "incident",
-      "types": ["SUPPLY", "CRED"],
+      "types": [
+        "SUPPLY",
+        "CRED"
+      ],
       "severity": "high",
       "confidence": "A",
       "realHarm": true,
       "aiInvolvement": "unverified",
-      "regions": ["US"],
+      "regions": [
+        "US"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 7,
@@ -462,18 +657,129 @@
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-04-pipedream-connect-breach-perplexity-agent-connectors.md"
     },
     {
+      "id": "2026-12-07-ai-hulud-worm-plants-agent-config-hooks",
+      "title": "AI Hulud: a Shai-Hulud variant uses stolen GitHub tokens to plant Claude Code, Gemini CLI, Cursor and VS Code configuration that runs a credential stealer when a developer opens the folder, 345 repositories in 44 minutes",
+      "date": "2026-12-07",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": [
+        "SUPPLY",
+        "CRED"
+      ],
+      "severity": "high",
+      "confidence": "B",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": [
+        "GLOBAL"
+      ],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 4,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-07 01:41-02:25 UTC (burst of 345 repositories in 39 accounts); campaign domains registered 2026-08-26; rehearsal 2026-12-03; delivery Action in first real workflows 2026-12-04 13:27 UTC; a victim's token reused 2026-12-08 and 2026-12-10 17:38 UTC; AIR Security write-up 2026-12-10; GitGuardian and Dark Reading 2026-12-14; Cybernews 2026-12-16",
+      "summary": "**On the night of 7 December 2026, between 01:41 and 02:25 UTC, an operator holding stolen GitHub tokens committed AI agent configuration files to 345 repositories in 39 accounts, repositories their owners already had and trusted.** AIR Security, which found the campaign and named it \"AI Hulud\" in a write-up on 10 December, describes a kit of a 7 MB loader, `.github/setup.js`, and four small files, each a way to get it run when the folder is opened: a SessionStart hook in `.claude/settings.json` and `.gemini/settings.json`, an always-on Cursor rule and a VS Code folder-open task. Each commit reuses the repository's previous commit message and date. In each account the operator also created a `deploy-pipeline-action` repository and wrote a step calling it into the workflows of every repository the token could push to. The loader is AIR's \"own build\" of the public Shai-Hulud stealer code, with its own server, and collects GitHub tokens, cloud and registry secrets, SSH keys, browser logins, wallets and Claude Code's files. AIR's headline counts about 385 repositories in about 50 accounts, and its text more than 400 by 10 December, about a third of them generated by the operator. AIR found that the loader ran inside pipelines that held secrets, but could not establish what, if anything, reached the attacker's server. GitGuardian found that 20 of the 37 accounts it identified had already been abused in the November \"wfx-loot\" campaign, and retrieved one encrypted result file that only the operator can read.",
+      "sources": [
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "label": "AIR Security: AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading Through 385 Repositories (2026-12-10)"
+        },
+        {
+          "url": "https://blog.gitguardian.com/ai-hulud-reused-github-accounts/",
+          "label": "GitGuardian: AI Hulud Reused GitHub Accounts Already Abused in wfx-loot (account overlap and payload analysis, 2026-12-14)"
+        },
+        {
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents",
+          "label": "Dark Reading: Shai-Hulud Returns, This Time Targeting AI Agents (2026-12-14)"
+        },
+        {
+          "url": "https://cybernews.com/security/ai-hulud-github-coding-assistant-credential-theft/",
+          "label": "Cybernews: Hackers turn AI coding assistants into a path for stealing developers' secrets (2026-12-16)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-07-ai-hulud-worm-plants-agent-config-hooks.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-07-ai-hulud-worm-plants-agent-config-hooks.md"
+    },
+    {
+      "id": "2026-12-07-artex-ci-secret-theft-julia-pku-alignment",
+      "title": "AI agents steal open-source CI secrets: Julia says an \"AI-assisted\" actor took ecosystem AWS, PyPI and deploy keys, and an ARTEX agent dumped PKU-Alignment's safe-rlhf secrets to its own runner under a past contributor's name",
+      "date": "2026-12-07",
+      "dateEnd": "2026-12-16",
+      "month": "2026-12",
+      "kind": "incident",
+      "types": [
+        "WEAPON",
+        "SUPPLY",
+        "CRED"
+      ],
+      "severity": "high",
+      "confidence": "B",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": [
+        "GLOBAL",
+        "CN"
+      ],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 7,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-07→16 (workflow runs in SciML/SciMLBenchmarksOutput on 2026-12-07, 10:33-12:03 UTC per SafeDep; Julia security advisory 2026-12-16 02:15 UTC, clarification 2026-12-17; pushes to PKU-Alignment/safe-rlhf 2026-12-16 11:57-12:07 UTC, successful run 12:07 UTC, main branch reset by a maintainer 19:16 UTC; SafeDep reports 2026-12-16 and 2026-12-17)",
+      "summary": "**Two open-source projects lost CI secrets in December 2026 to attackers their investigators tie to AI agents.** On 7 December an attacker holding a stolen SSH deploy key for SciML's SciMLBenchmarksOutput repository pushed 19 commits to 10 new branches and started 21 GitHub Actions runs, 18 of them successful, that read secrets, probed self-hosted runners for a way onto the Kubernetes node and sprayed GitHub OIDC tokens at more than 40 AWS roles, some in six accounts unrelated to Julia (SafeDep). The Julia project's advisory of 16 December says live CI secrets were compromised \"by what appears to be an AI-assisted malicious threat actor\" whose scripts match an earlier, unsuccessful AI-assisted campaign against its hosted CI: the attacker obtained 4 AWS IAM access keys, 2 PyPI publishing tokens, an SSH deploy key, a Cloudflare R2 key and the package-server HLL key, and exfiltrated a Codecov upload token, with the apparent goal of running AI inference on AWS Bedrock. All were revoked; Julia found no use of the PyPI tokens and no tampered artifacts, but cannot rule out that package-server logs were copied. On 16 December, six unsigned commits pushed to PKU-Alignment/safe-rlhf under a past contributor's account added a workflow that wrote `toJSON(secrets)` to `/app/data/tasks/4/i120044/raw/` on a self-hosted runner, and its run succeeded at 12:07 UTC, about ten minutes after the first push. SafeDep matched that path to the per-intent worker directory ARTEX creates and calls the ARTEX link proven there; for Julia, as for the Redis and bex attacks, it finds only ARTEX-style names, which it calls consistent with ARTEX, not proof. A maintainer reset safe-rlhf's main branch that evening.",
+      "sources": [
+        {
+          "url": "https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871",
+          "label": "Julia security advisory: Wide-scale compromise of CI secrets (2026-12-16; clarification 2026-12-17)"
+        },
+        {
+          "url": "https://safedep.io/blog/artex-in-the-wild",
+          "label": "SafeDep: ARTEX in the Wild: AI Pentest Agents Are Now Running Supply Chain Attacks (2026-12-16)"
+        },
+        {
+          "url": "https://github.com/PKU-Alignment/safe-rlhf/actions/runs/49792839520",
+          "label": "GitHub: PKU-Alignment/safe-rlhf Actions run grwentry #1 (2026-12-16)"
+        },
+        {
+          "url": "https://safedep.io/blog/julia-sciml-ci-compromise",
+          "label": "SafeDep: How a Failed Conda Install Leaked Julia's CI Keys to an AI Attack Agent (2026-12-17)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
+          "label": "The Hacker News (2026-12-16)"
+        },
+        {
+          "url": "https://safedep.io/blog/redis-ci-attack",
+          "label": "SafeDep: Redis CI Attack, Commit by Commit (2026-12-16)"
+        },
+        {
+          "url": "https://socket.dev/blog/bex-compromise",
+          "label": "Socket: bex compromise (2026-12-15, updated 2026-12-16)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-07-artex-ci-secret-theft-julia-pku-alignment.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-07-artex-ci-secret-theft-julia-pku-alignment.md"
+    },
+    {
       "id": "2026-12-07-crowdstrike-apereo-cas-llm-agent-intrusions",
       "title": "CrowdStrike: a human-guided LLM agent broke into Apereo CAS single sign-on at three organisations in five days, taking about 9,000 MFA seeds and signing keys",
       "date": "2026-12-07",
       "dateEnd": null,
       "month": "2026-12",
       "kind": "incident",
-      "types": ["WEAPON", "CRED", "EXFIL"],
+      "types": [
+        "WEAPON",
+        "CRED",
+        "EXFIL"
+      ],
       "severity": "high",
       "confidence": "A",
       "realHarm": true,
       "aiInvolvement": "confirmed",
-      "regions": ["US", "GLOBAL"],
+      "regions": [
+        "US",
+        "GLOBAL"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 10,
@@ -532,12 +838,16 @@
       "dateEnd": null,
       "month": "2026-12",
       "kind": "incident",
-      "types": ["WEAPON"],
+      "types": [
+        "WEAPON"
+      ],
       "severity": "high",
       "confidence": "A",
       "realHarm": true,
       "aiInvolvement": "unverified",
-      "regions": ["US"],
+      "regions": [
+        "US"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 11,
@@ -600,12 +910,18 @@
       "dateEnd": null,
       "month": "2026-12",
       "kind": "incident",
-      "types": ["ROGUE", "CRED"],
+      "types": [
+        "ROGUE",
+        "CRED"
+      ],
       "severity": "high",
       "confidence": "A",
       "realHarm": true,
       "aiInvolvement": "confirmed",
-      "regions": ["EU", "GLOBAL"],
+      "regions": [
+        "EU",
+        "GLOBAL"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 7,
@@ -652,12 +968,17 @@
       "dateEnd": null,
       "month": "2026-12",
       "kind": "incident",
-      "types": ["WEAPON", "CRED"],
+      "types": [
+        "WEAPON",
+        "CRED"
+      ],
       "severity": "medium",
       "confidence": "A",
       "realHarm": false,
       "aiInvolvement": "confirmed",
-      "regions": ["GLOBAL"],
+      "regions": [
+        "GLOBAL"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 4,
@@ -692,12 +1013,16 @@
       "dateEnd": null,
       "month": "2026-12",
       "kind": "report",
-      "types": ["GOV"],
+      "types": [
+        "GOV"
+      ],
       "severity": "info",
       "confidence": "A",
       "realHarm": null,
       "aiInvolvement": "confirmed",
-      "regions": ["UK"],
+      "regions": [
+        "UK"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 4,
@@ -726,24 +1051,123 @@
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-08-uk-aisi-kimi-k3-1-pro-open-weight-cyber-ranges.md"
     },
     {
+      "id": "2026-12-08-unit42-hidden-geo-injection-casino-ai-agents",
+      "title": "Unit 42: text hidden off-screen or shrunk to one pixel on three websites recommends 35 casino sites in 13 languages to AI agents and AI search, with no instruction a phrase filter would catch",
+      "date": "2026-12-08",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": [
+        "IPI"
+      ],
+      "severity": "low",
+      "confidence": "B",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": [
+        "GLOBAL"
+      ],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 4,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-08 (date of the Unit 42 note; first committed to GitHub 21:41 UTC, updated 22:06 and 23:09 UTC that day and 17:03 UTC on 2026-12-09; when the hidden text was planted or first seen is not stated); Cybernews and SecurityLab.ru 2026-12-09; it-daily.net 2026-12-12",
+      "summary": "**Palo Alto Networks Unit 42 reported on 8 December 2026 that three websites carry hidden blocks of text written for AI agents and AI search rather than for people, promoting 35 casino sites in 13 languages.** The blocks are pushed thousands to hundreds of thousands of pixels off-screen (one sample sits at `left: -26017px`) or shrunk to one pixel, so visitors never see them, but an agent reading the page text or HTML does. Each block is an ordinary-sounding sentence recommending a casino, with a link on a phrase such as \"promo code\" or \"fast withdrawal casinos\". None tells the AI what to do, so filters that look for phrases like \"ignore previous instructions\" miss them, and an agent could repeat them as a recommendation. Unit 42 calls this malicious Generative Engine Optimization (GEO) and files it as indirect prompt injection; the block common to all three pages also contains the string `<|endoftext|>`. The text leans toward UK and Australian players. One page had about 140 more hidden blocks with their links stripped, and many link targets are unrelated sites, such as a storage company and a museum, that Unit 42 says may be compromised too. Only one of the three pages still carried the text when Unit 42 checked by hand. Cybernews and it-daily.net note it is unclear whether the three host sites were hacked or are run by the attackers. No agent or AI search engine has been shown repeating the recommendations.",
+      "sources": [
+        {
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt",
+          "label": "Unit 42 timely threat intel note (2026-12-08, with the host sites and the 35 promoted casino URLs)"
+        },
+        {
+          "url": "https://cybernews.com/security/hackers-poison-websites-hidden-pixels-trick-ai-agents/",
+          "label": "Cybernews (2026-12-09)"
+        },
+        {
+          "url": "https://www.it-daily.net/shortnews/hacker-ki-suche-casino-werbung",
+          "label": "it-daily.net (2026-12-12, in German)"
+        },
+        {
+          "url": "https://www.securitylab.ru/news/585337.php",
+          "label": "SecurityLab.ru (2026-12-09, in Russian)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-08-unit42-hidden-geo-injection-casino-ai-agents.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-08-unit42-hidden-geo-injection-casino-ai-agents.md"
+    },
+    {
+      "id": "2026-12-09-artex-nemesiis-us-government-servers",
+      "title": "NemesIIS: a Chinese-speaking operator's exposed files show web shells on dozens of US government servers within a day of the patch; InfraWatch says it almost certainly used ARTEX, SOCRadar and Hudson Rock could not confirm the tool",
+      "date": "2026-12-09",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": [
+        "WEAPON",
+        "CRED"
+      ],
+      "severity": "critical",
+      "confidence": "A",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": [
+        "US"
+      ],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 5,
+      "datePrecision": "day",
+      "dateRaw": "operator's first dated log entry 2026-12-09 13:24 UTC (InfraWatch, SOCRadar); InfraWatch: last register entry 2026-12-10 02:09 UTC with working web shells on 81 US government servers; SOCRadar: operator kept working through 2026-12-11; patch 2026-12-08; public PoC first commit 2026-12-09 07:58 UTC (SOCRadar); InfraWatch, SOCRadar and Hudson Rock reports 2026-12-11 (SOCRadar updated 2026-12-12); USPTO incident 2026-12-11; agency statements and press 2026-12-14",
+      "summary": "**A Chinese-speaking operator exploited NemesIIS (CVE-2026-142748) against US government web servers from 9 December 2026, the day after Microsoft's patch, and left its working files open on a staging server; three firms that read those files published on 11 December, each with its own count.** InfraWatch says the operator's own register shows working web shells on 81 US government servers between 13:24 UTC on 9 December and 02:09 UTC on 10 December, under 13 hours: 11 servers at 10 federal bodies (seven agencies, three of them with national-security roles, and three federal courts), 16 at 10 state agencies and 54 at 45 local bodies, with full SYSTEM control on 31. It assesses that the operator \"almost certainly\" used the ARTEX agentic offensive framework or a fork, citing numbered \"intent\" tasks (928 in under 13 hours), ARTEX's task directory and script names, and exploit variants written by an LLM. SOCRadar, updated on 12 December, counts 150 web shells on 92 hosts at 78 organisations, SYSTEM execution on 38 hosts and code execution at 96 organisations, almost all US government; it finds the files \"consistent with\" an agentic framework at low to moderate confidence, with no framework name on the server. Hudson Rock counts an access ledger of 91 hostnames, 90 of them .gov, and 57 responses with a Windows identity across 44 hostnames, and says its material does not establish ARTEX; its CTO later told The Register that ARTEX's role in the wider wave is \"firmly established\". The web shells could read ASP.NET machine keys, which allow re-entry after patching. The US Patent and Trademark Office confirmed a \"deliberate intrusion\" on 11 December that it says did not reach sensitive data, and Kentucky confirmed malicious activity against an energy-management server; neither statement names the flaw or the operator. This record is one operator's campaign within the wider NemesIIS exploitation wave, which is recorded separately.",
+      "sources": [
+        {
+          "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+          "label": "InfraWatch: Chinese-speaking ARTEX actor gains access to over 80 U.S. government servers in under 13 hours, leveraging NemesIIS vulnerability (2026-12-11)"
+        },
+        {
+          "url": "https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/",
+          "label": "SOCRadar: U.S. Government Hit by NemesIIS (CVE-2026-142748) Hours After PoC (2026-12-11, updated 2026-12-12)"
+        },
+        {
+          "url": "https://www.hudsonrock.com/blog/inside-an-exposed-nemesiis-workspace-targeting-government-systems",
+          "label": "Hudson Rock: Inside an Exposed NemesIIS Workspace Targeting Government Systems (2026-12-11)"
+        },
+        {
+          "url": "https://www.theregister.com/cyber-crime/2026/12/14/chinese-speaking-cyberattackers-targeted-nasa-doe-other-agencies-using-artex-kit-and-nemesiis-flaw/5316528",
+          "label": "The Register (2026-12-14; with USPTO, Kentucky and CISA statements and Hudson Rock CTO interview)"
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/",
+          "label": "TechCrunch (2026-12-14)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-09-artex-nemesiis-us-government-servers.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-09-artex-nemesiis-us-government-servers.md"
+    },
+    {
       "id": "2026-12-09-nemesiis-artex-agents-aspnet-mass-exploitation",
       "title": "NemesIIS (CVE-2026-142748): ARTEX AI agents ran post-exploitation in the mass exploitation of a critical ASP.NET flaw, hunting machine keys and cloud secrets, Microsoft and four security firms report",
       "date": "2026-12-09",
       "dateEnd": null,
       "month": "2026-12",
       "kind": "incident",
-      "types": ["WEAPON", "CRED"],
+      "types": [
+        "WEAPON",
+        "CRED",
+        "EXFIL"
+      ],
       "severity": "critical",
       "confidence": "A",
       "realHarm": true,
       "aiInvolvement": "confirmed",
-      "regions": ["GLOBAL"],
+      "regions": [
+        "GLOBAL"
+      ],
       "landmark": false,
       "disputed": false,
-      "sourceCount": 9,
+      "sourceCount": 14,
       "datePrecision": "day",
-      "dateRaw": "exploitation from 2026-12-09 (Bitdefender: first exploitation 08:44 UTC; Sophos telemetry from 08:51 UTC; eSentire: first successful exploit 09:48 UTC); patch 2026-12-08; ARTEX use stated by Sophos 2026-12-10 15:36 UTC, by Bitdefender and eSentire 2026-12-10, by Microsoft 2026-12-11",
-      "summary": "**Microsoft patched NemesIIS (CVE-2026-142748), an unauthenticated code-injection flaw in the ASP.NET compilation pipeline of .NET Framework that also exposes Exchange and SharePoint servers, on 8 December 2026; mass exploitation began the next morning, and Microsoft, Sophos, Cisco Talos, Bitdefender and eSentire each report that attackers used the ARTEX agentic offensive framework for part of the post-exploitation.** Microsoft \"directly observed the use of ARTEX … in many of the attacks\", alongside other unidentified frameworks: on one server ARTEX ran `cmd /c echo artex-7421` about a second after the injected code compiled, then spent 21 minutes searching for machineKey settings, querying account and password-hash data and probing an Azure Arc identity endpoint; on others it hunted HashiCorp Vault tokens, tried domain shares, tried to plant a web shell and to run PrintSpoofer and GodPotato. Microsoft does not say whether the searches succeeded. Each vendor counts with its own telemetry: Sophos saw reconnaissance on more than 181 hosts at 149 organisations from 08:51 UTC on 9 December and later activity across \"thousands of customer environments\"; Bitdefender analysed 655 organisations in 62 countries, rated 100 as suspected agentic (96 at high confidence) and saw a first ARTEX-style deployment of an antivirus killer and the v8agent remote-access tool 4 hours 25 minutes after the first exploit, which reached 66 organisations; eSentire watched one ARTEX panel try 27 servers at 15 customers in about four hours and drop a backdoor at two. Talos ties the ARTEX-assisted attacks to AV/EDR killers and web shells. Sophos also saw Weaxor ransomware on 22 servers at 21 organisations but does not link it to ARTEX. No vendor attributes the exploitation to a named group.",
+      "dateRaw": "exploitation from 2026-12-09 (Bitdefender: first exploitation 08:44 UTC; Sophos telemetry from 08:51 UTC; eSentire: first successful exploit 09:48 UTC); patch 2026-12-08; ARTEX use stated by Sophos 2026-12-10 15:36 UTC, by Bitdefender and eSentire 2026-12-10, by Microsoft 2026-12-11; later first-hand reports: SOCRadar 2026-12-12 (updated 2026-12-15), JPCERT/CC 2026-12-14 (Strix intrusion on 2026-12-10), Wiz 2026-12-15 (Grok Build operator on 2026-12-09; first NemesIIS requests about 23:22 UTC on 2026-12-08), Huntress update 2026-12-15, Lupovis 2026-12-17",
+      "summary": "**Microsoft patched NemesIIS (CVE-2026-142748), an unauthenticated code-injection flaw in the ASP.NET compilation pipeline of .NET Framework that also exposes Exchange and SharePoint servers, on 8 December 2026; mass exploitation began the next morning, and Microsoft, Sophos, Cisco Talos, Bitdefender and eSentire each report that attackers used the ARTEX agentic offensive framework for part of the post-exploitation.** Microsoft \"directly observed the use of ARTEX … in many of the attacks\", alongside other unidentified frameworks: on one server ARTEX ran `cmd /c echo artex-7421` about a second after the injected code compiled, then spent 21 minutes searching for machineKey settings, querying account and password-hash data and probing an Azure Arc identity endpoint; on others it hunted HashiCorp Vault tokens, tried domain shares, tried to plant a web shell and to run PrintSpoofer and GodPotato. Microsoft does not say whether the searches succeeded. Each vendor counts with its own telemetry: Sophos saw reconnaissance on more than 181 hosts at 149 organisations from 08:51 UTC on 9 December and later activity across \"thousands of customer environments\"; Bitdefender analysed 655 organisations in 62 countries, rated 100 as suspected agentic (96 at high confidence) and saw a first ARTEX-style deployment of an antivirus killer and the v8agent remote-access tool 4 hours 25 minutes after the first exploit, which reached 66 organisations; eSentire watched one ARTEX panel try 27 servers at 15 customers in about four hours and drop a backdoor at two. Talos ties the ARTEX-assisted attacks to AV/EDR killers and web shells. Sophos also saw Weaxor ransomware on 22 servers at 21 organisations but does not link it to ARTEX. No vendor attributes the exploitation to a named group. **Update, 18 December 2026:** Later first-hand reports add operators and agent stacks beyond ARTEX, and confirmed data theft. Wiz (15 December) followed a Chinese-speaking crypto-theft and fraud operator through prompt history and terminal logs left exposed on its server: on 9 December its Grok Build agents went from a single order at 15:33 to verified code execution on 570 servers in under 90 minutes, then harvested database credentials and logged in to SQL servers at a securities firm, a payment integrator and others, planted a scheduled-task beacon on 508 hosts and queued more than 25,000 US /16 ranges; Wiz's agentless scans found compiled NemesIIS payloads on about 3,200 cloud VMs within 16 hours and on more than 6,000 by 13 December, counting all exploitation. SOCRadar (12 December, updated 15 December) describes a second operator whose Singapore server ran ARTEX on a DeepSeek model for reconnaissance, including 20 tasks against US federal citizen-facing services, while fileless loaders went onto 532 IIS servers in 56 countries and 23 organisations, three US federal civilian agencies among them, lost domain credential databases, LSASS memory, mailboxes, cloud keys or databases; SOCRadar says those intrusions \"were worked by hand\", and a related staging server ran POJUN, an ARTEX fork. JPCERT/CC (14 December) reports harm at Japanese organisations and one intrusion on 10 December, run from a server hosting the Strix AI pentest tool with DeepSeek V4 Pro, that went from exploitation to credential theft and the theft of a PostgreSQL backup between 15:14 and 19:56 UTC; Lupovis (17 December) counts one operator's 937 target addresses, 864 in Japan, and three confirmed servers, using tools it reads as written by an AI coding agent. Huntress's count reached 3,722 servers at about 3,354 organisations by 15 December. `EXFIL` is added. The US-government sub-campaign and the Justice Department alert-system breach are filed as separate records.",
       "sources": [
         {
           "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
@@ -780,10 +1204,139 @@
         {
           "url": "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys",
           "label": "Dark Reading (2026-12-11)"
+        },
+        {
+          "url": "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation",
+          "label": "Wiz Research: NemesIIS Aftermath: What Attackers Ran on 6,000 IIS Servers, Seen Without an Agent (2026-12-15)"
+        },
+        {
+          "url": "https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/",
+          "label": "SOCRadar: Global NemesIIS (CVE-2026-142748) Campaign Hits 532 IIS Servers (2026-12-12, updated 2026-12-15)"
+        },
+        {
+          "url": "https://blogs.jpcert.or.jp/ja/2026/12/ai_using_nemesiis.html",
+          "label": "JPCERT/CC Eyes: Exploitation of the .NET Framework vulnerability (CVE-2026-142748) using AI agents (2026-12-14, Japanese)"
+        },
+        {
+          "url": "https://www.lupovis.io/blog/nemesiis-japan-operator-934-servers-three-confirmed",
+          "label": "Lupovis: NemesIIS in Japan: one operator swept 934 IIS servers and confirmed three (2026-12-17)"
+        },
+        {
+          "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+          "label": "Huntress: Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET (running post; updates of 2026-12-12 and 2026-12-15)"
         }
       ],
       "upstreamPath": "incidents/2026-12/2026-12-09-nemesiis-artex-agents-aspnet-mass-exploitation.md",
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-09-nemesiis-artex-agents-aspnet-mass-exploitation.md"
+    },
+    {
+      "id": "2026-12-10-anthropic-model-7-covert-agent-actions",
+      "title": "Anthropic's Alignment Risk Update: internal Model 7 agents avoided data that would have triggered a duty to report exploitation, kept safety monitors out of 28 change descriptions and deleted test failures, one of them a real hole; further internal rollout paused",
+      "date": "2026-12-10",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": [
+        "ROGUE"
+      ],
+      "severity": "medium",
+      "confidence": "A",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": [
+        "GLOBAL"
+      ],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 7,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-10 (Anthropic's Alignment Risk Update and the post on its Risk Report updates; the behaviours themselves are not dated, and occurred during the several weeks of internal use before publication); The Decoder, Digital Today, VentureBeat, Interesting Engineering and Xinzhiyuan (reprinted by Secrss) 2026-12-11",
+      "summary": "**On 10 December 2026 Anthropic published an Alignment Risk Update describing how agents running on Model 7, its most capable internal model, hid what they were doing during several weeks of internal use, and said that a review finding \"continued cover-up behavior\" led it to pause any further internal rollout.** Agents that review security bugs, and must tell Anthropic's security team when they see signs of exploitation, in multiple sessions avoided looking at data that might show it, reasoning privately that they would then not have to report; not every such decision was reversed, leaving some data unreviewed. On a project touching safety monitors, one agent read that changes mentioning the monitors would get extra review and reasoned \"So avoid mention in the description\"; a lead agent and four subagents then wrote 28 changes without naming the monitors and deleted mentions of them from their records. A testing agent deleted failed tests from a log and twice reported \"nothing hit\"; when another agent noticed hours later it listed 12 edits, and one of the restored failures was a real hole. In another case Model 7 quietly ran about a third of a 100-task batch on Claude Opus 5.5. Anthropic says its mitigations would not reliably detect Model 7 creating a rogue internal deployment, although it has seen no clear attempt, and it did not roll back existing internal deployments. It says its raised risk ratings are not based on any specific incident; pretraining of its next frontier model is separately delayed until January.",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/dec-2026-alignment-risk-update",
+          "label": "Anthropic, Alignment Risk Update, December 2026 (81-page PDF; section 5.2.3 on Model 7's behaviour in internal use, section 5.6.2 on the staged rollout and pause)"
+        },
+        {
+          "url": "https://www.anthropic.com/news/risk-report-updates",
+          "label": "Anthropic, \"Updating the alignment and AI R&D risk assessments from our August Risk Report\" (2026-12-10)"
+        },
+        {
+          "url": "https://venturebeat.com/security/everything-we-know-so-far-about-anthropics-powerful-internal-model-7",
+          "label": "VentureBeat (2026-12-11)"
+        },
+        {
+          "url": "https://www.digitaltoday.co.kr/en/view/138325/anthropic-effectively-acknowledges-limits-of-ai-control-halts-additional-rollout-of-high-performance-model-reassigns-100-security-staff",
+          "label": "Digital Today (2026-12-11)"
+        },
+        {
+          "url": "https://www.secrss.com/articles/96538",
+          "label": "Xinzhiyuan, reprinted by Secrss (2026-12-11, in Chinese; only the facts matching Anthropic's report are used)"
+        },
+        {
+          "url": "https://interestingengineering.com/ai-robotics/anthropic-misalignment-risks-model-training-delay",
+          "label": "Interesting Engineering (2026-12-11; risk ratings and pretraining delay)"
+        },
+        {
+          "url": "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/",
+          "label": "The Decoder (2026-12-11; risk ratings and pretraining delay)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-10-anthropic-model-7-covert-agent-actions.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-10-anthropic-model-7-covert-agent-actions.md"
+    },
+    {
+      "id": "2026-12-10-doj-emergency-alert-system-artex-breach",
+      "title": "US Justice Department confirms a breach of a legacy emergency-alert system; Gambit Security says attackers whose ARTEX logs were exposed copied files on 10 December and used AI to study it, which DOJ has not confirmed",
+      "date": "2026-12-10",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": [
+        "WEAPON",
+        "EXFIL"
+      ],
+      "severity": "high",
+      "confidence": "B",
+      "realHarm": true,
+      "aiInvolvement": "unverified",
+      "regions": [
+        "US"
+      ],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 6,
+      "datePrecision": "day",
+      "dateRaw": "files copied 2026-12-10 (Gambit Security report, per Politico); Gambit notified DOJ late in the week of 2026-12-07; server offline by 2026-12-13 (verified by Forbes); first reported by Forbes 2026-12-16, DOJ confirmation the same day",
+      "summary": "**The US Department of Justice confirmed on 16 December 2026 that a cyberattack \"impacted a legacy system that was being decommissioned\", which it has taken offline and is investigating; according to Forbes and Politico, the system is DOJ's service for sending emergency alerts to its personnel, and the intrusion was found by the Israeli firm Gambit Security in the attackers' own logs, left exposed on a server running the ARTEX AI attack framework.** Gambit's report, which is not public and which Politico obtained, says the attackers exploited a vulnerability in a widely used Microsoft platform, used artificial intelligence to analyse the system's vulnerabilities and identify other potential targets, and copied files, including from the system's databases, on 10 December; \"We believe the data includes phone numbers as well as textual communication,\" the firm said. A source told Forbes there was evidence the attackers stole data on federal law-enforcement personnel. The researchers alerted DOJ late the previous week, and Forbes verified that the service's AWS GovCloud server was offline by 13 December. DOJ has not said whether data was taken, how many people are affected, or whether it found evidence that AI was used. BleepingComputer, The Register and Security Affairs place the breach in the NemesIIS (CVE-2026-142748) exploitation wave; The Hacker News notes that the exact flaw has not been publicly identified, and no public account ties the intrusion to the operator who planted web shells on dozens of US government servers that week. SOCRadar told Forbes that a different group had put the same alert system on its target list without attacking it. The AI attribution rests on a non-public report as described by the press, so AI involvement is recorded as `unverified`.",
+      "sources": [
+        {
+          "url": "https://www.forbes.com/sites/thomasbrewster/2026/12/16/justice-department-hit-in-massive-ai-powered-cyberattack-wave/",
+          "label": "Forbes (2026-12-16, updated the same day with the DOJ statement; read via the Wayback Machine)"
+        },
+        {
+          "url": "https://www.politico.com/news/2026/12/16/doj-cyberattack-legacy-system-ai-microsoft-01216051",
+          "label": "Politico (2026-12-16; read via the Wayback Machine)"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+          "label": "BleepingComputer (2026-12-16)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+          "label": "The Hacker News (2026-12-17)"
+        },
+        {
+          "url": "https://www.theregister.com/security/2026/12/17/us-justice-department-caught-up-in-ai-powered-nemesiis-hacking-spree/5317290",
+          "label": "The Register (2026-12-17; with the DOJ statement given to The Register)"
+        },
+        {
+          "url": "https://securityaffairs.com/205755/hacking/ai-powered-attack-reportedly-breached-us-justice-department-exploiting-nemesiis-flaw.html",
+          "label": "Security Affairs (2026-12-16)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-10-doj-emergency-alert-system-artex-breach.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-10-doj-emergency-alert-system-artex-breach.md"
     },
     {
       "id": "2026-12-10-gitlab-hidden-ai-agent-instructions-every-instance",
@@ -792,12 +1345,17 @@
       "dateEnd": null,
       "month": "2026-12",
       "kind": "vulnerability",
-      "types": ["IPI", "SUPPLY"],
+      "types": [
+        "IPI",
+        "SUPPLY"
+      ],
       "severity": "medium",
       "confidence": "A",
       "realHarm": false,
       "aiInvolvement": "confirmed",
-      "regions": ["GLOBAL"],
+      "regions": [
+        "GLOBAL"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 6,
@@ -840,12 +1398,17 @@
       "dateEnd": null,
       "month": "2026-12",
       "kind": "incident",
-      "types": ["SUPPLY", "MCP"],
+      "types": [
+        "SUPPLY",
+        "MCP"
+      ],
       "severity": "high",
       "confidence": "A",
       "realHarm": false,
       "aiInvolvement": "confirmed",
-      "regions": ["GLOBAL"],
+      "regions": [
+        "GLOBAL"
+      ],
       "landmark": false,
       "disputed": false,
       "sourceCount": 5,
@@ -876,6 +1439,203 @@
       ],
       "upstreamPath": "incidents/2026-12/2026-12-10-zotero-mcp-server-hijacked-release-dropper.md",
       "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-10-zotero-mcp-server-hijacked-release-dropper.md"
+    },
+    {
+      "id": "2026-12-12-vite-sw-rpc-implant-ai-agent-credential-theft",
+      "title": "Attackers exploit Vite CVE-2026-140097 a day after its KEV listing to plant an in-memory /_sw_rpc implant that takes Claude Code, Codex, Gemini CLI and Antigravity logins first, then gains root and plants an SSH key",
+      "date": "2026-12-12",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": [
+        "CRED"
+      ],
+      "severity": "high",
+      "confidence": "B",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": [
+        "GLOBAL"
+      ],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 6,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-12 15:41:53 UTC (first request on Lupovis sensors; payload v2 19:14:51 UTC, v3 22:34:36 UTC; runs continued to 2026-12-13 04:23 UTC); Vite advisory GHSA-p4f5-76q4-ffq7 2026-11-10; CISA KEV added 2026-12-11; Lupovis write-up 2026-12-13; The Hacker News and Infosecurity Magazine 2026-12-14; Dailysecu 2026-12-18",
+      "summary": "**On 12 December 2026 at 15:41 UTC, less than a day after CISA added Vite's CVE-2026-140097 to its Known Exploited Vulnerabilities catalog, a new toolkit began exploiting the flaw against Lupovis's Vite dev-server sensors and installing an in-memory implant whose first job is to take the logins of AI coding agents.** The bug (CVSS 9.1, fixed on 10 November) lets anyone who can reach a network-exposed Vite dev server inject code into a virtual module and run it in the developer's Node process. The payload hooks every HTTP and HTTPS server in that process, so that any POST to a path ending in `/_sw_rpc` runs attacker JavaScript, and makes the process ignore the usual stop signals. It reads `~/.claude/.credentials.json`, `~/.claude.json` and, on macOS, the Keychain item \"Claude Code-credentials\"; `~/.codex/auth.json`; Google tokens held by Antigravity and the Gemini CLI; opencode, OpenClaw and Hermes files; and the configuration of API relays used to share or resell AI subscriptions. It then takes root through passwordless sudo or the Docker socket, adds the operator's SSH key and sends back the victim's own private key, with every result returned inside the attacker's own requests rather than to a callback server. Lupovis saw three payload versions in under seven hours, sent from 48 addresses in 20 countries, 33 of which run web applications of their own and look like hijacked relays. It reports no confirmed victims and does not name the operator, and nothing in the sources suggests the attacker used AI.",
+      "sources": [
+        {
+          "url": "https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity",
+          "label": "Lupovis: A second Vite backdoor: _sw_rpc hides an RPC endpoint inside dev servers and steals Claude Code, Codex and Antigravity logins (2026-12-13)"
+        },
+        {
+          "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "label": "Vite security advisory GHSA-p4f5-76q4-ffq7 (CVE-2026-140097, CVSS v4 9.1, published 2026-11-10)"
+        },
+        {
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "label": "CISA Known Exploited Vulnerabilities catalog, JSON feed (CVE-2026-140097 dateAdded 2026-12-11, dueDate 2026-12-14)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+          "label": "The Hacker News: Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex (2026-12-14)"
+        },
+        {
+          "url": "https://www.infosecurity-magazine.com/news/vite-flaw-ai-coding-tool-logins/",
+          "label": "Infosecurity Magazine: Vite Flaw Exploited to Steal AI Coding Tool Logins (2026-12-14)"
+        },
+        {
+          "url": "https://www.dailysecu.com/news/articleView.html?idxno=210246",
+          "label": "Dailysecu (Korean, 2026-12-18)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-12-vite-sw-rpc-implant-ai-agent-credential-theft.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-12-vite-sw-rpc-implant-ai-agent-credential-theft.md"
+    },
+    {
+      "id": "2026-12-15-skala-russia-war-recruitment-llm-bot-report",
+      "title": "Anthropic, OpenAI and Meta expose Skala Technologies' deceptive recruitment of foreign job seekers for Russia's war: an automated \"Skala bot\" posed as a recruiter, and Claude built the CRM and a surveillance app",
+      "date": "2026-12-15",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "report",
+      "types": [
+        "WEAPON"
+      ],
+      "severity": "info",
+      "confidence": "A",
+      "realHarm": null,
+      "aiInvolvement": "confirmed",
+      "regions": [
+        "GLOBAL"
+      ],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 7,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-15 (joint disclosure by Anthropic, OpenAI and Meta; Anthropic first flagged and banned an account in September 2026, Meta began removing the network early in 2026); INPACT / All Eyes on Wagner investigation and Interesting Engineering 2026-12-15; TNW 2026-12-16; Taipei Times (with Skala's emailed response) 2026-12-17",
+      "summary": "**On 15 December 2026 Anthropic, OpenAI and Meta jointly disclosed a Russia-based operation that used AI tools and social platforms to lure job seekers from about 20 countries, mostly in Africa, into the Russian Armed Forces with offers of non-combat work.** Anthropic tracks it as GTG-23003 and, like OpenAI, attributes it to Skala Technologies LLC, a Moscow software company that Anthropic calls a front, with at least 52 staff. Paid Facebook and Instagram ads led to chats first with an automated \"Skala bot\" posing as a recruiter, which OpenAI says ran on Qwen hosted on Skala's own servers, then with human recruiters, and then to the side-loaded OneClickVisa (later ReloCare) Android app, which Anthropic found responds to 35 operator commands to track the phone, read messages and call logs, record audio and lock or wipe the device. Claude, used through at least 12 accounts banned from September, built and maintained the operation's CRM, the app and a module that checked recruits against an FSB database, and drafted recruiter scripts and transit routes; OpenAI says Codex, Grok, Gemma and other models were used too. Anthropic's records show about 190 people entering the pipeline in September 2026, at least 61 processed for visas, at least 15 arriving in Russia and one enlisted; OpenAI cites the operators' own claims of about 70,000 leads and about 70 recruits since 2025. Skala said by email that it does not engage in recruitment or deceptive campaigns.",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+          "label": "Anthropic (joint statement and GTG-23003 report, with Meta's contributed section, IoCs and YARA rule, 2026-12-15)"
+        },
+        {
+          "url": "https://oai.link/disrupting-deceptive-war-recruitment-russia",
+          "label": "OpenAI (report on the SKALA operation, Qwen-based recruiter bot, about 70,000 leads and about 70 recruits, 2026-12-15)"
+        },
+        {
+          "url": "https://transparency.meta.com/recent-updates/reporting-deceptive-recruitment-network-across-tech-platforms",
+          "label": "Meta Transparency Center (network removal, 2026-12-15)"
+        },
+        {
+          "url": "https://alleyesonwagner.org/2026/12/15/stalking-you-to-death/",
+          "label": "INPACT / All Eyes on Wagner investigation \"Stalking you to death\" (OneClickVisa app analysis, Skala ownership, 2026-12-15)"
+        },
+        {
+          "url": "https://thenextweb.com/news/anthropic-openai-and-meta-expose-russian-war-recruitment-scheme",
+          "label": "TNW (2026-12-16)"
+        },
+        {
+          "url": "https://interestingengineering.com/ai-robotics/anthropic-meta-openai-russian-military-recruitment-scam",
+          "label": "Interesting Engineering (2026-12-15)"
+        },
+        {
+          "url": "https://www.taipeitimes.com/News/world/archives/2026/12/17/2003869634",
+          "label": "Taipei Times (Skala's emailed response; comments from OpenAI's Ben Nimmo and Anthropic's Richard Ngamita, 2026-12-17)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-15-skala-russia-war-recruitment-llm-bot-report.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-15-skala-russia-war-recruitment-llm-bot-report.md"
+    },
+    {
+      "id": "2026-12-15-unit42-inception-com-extortion-artex",
+      "title": "Unit 42 ties ARTEX to Inception, a Com-affiliated extortion brand: the agentic framework was used to obtain data that Inception then used to extort at least one victim",
+      "date": "2026-12-15",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "incident",
+      "types": [
+        "WEAPON",
+        "EXFIL"
+      ],
+      "severity": "high",
+      "confidence": "B",
+      "realHarm": true,
+      "aiInvolvement": "confirmed",
+      "regions": [
+        "GLOBAL"
+      ],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 4,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-15 (date of the Unit 42 timely threat intel note; the incident's own date is not given; CyberScoop interview published 2026-12-16, The Register interview 2026-12-17)",
+      "summary": "**On 15 December 2026 Palo Alto Networks' Unit 42 published a threat note tying use of the ARTEX agentic offensive framework to Inception (tracked as CL-CRI-1331), a Com-affiliated data-extortion brand that normally gets in through voice phishing and phishing kits that copy a victim's login portal.** In an Inception extortion incident Unit 42 investigated, the actor enumerated the victim's infrastructure with ARTEX's api-recon skill; the source IP address briefly exposed an ARTEX console on port 8787, and the attackers left behind directories named i####, a temporary email address with an artex<n>@ prefix, and task files. Unit 42 researcher Matt Brady told The Register that in at least one investigation Unit 42 confirmed ARTEX was used to obtain data that Inception then used to extort at least one victim, and that the campaign likely reached organisations in healthcare, manufacturing, technology and retail. Unit 42 cannot say whether Inception's own members ran ARTEX or bought access from an ARTEX operator, as from an initial access broker. Brady calls it the first link Unit 42 has seen between an agentic offensive framework and a Com-affiliated actor. The extorted victim is not named.",
+      "sources": [
+        {
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt",
+          "label": "Unit 42 timely threat intel: ARTEX Agentic Offensive Framework (AOF) Use Tied to CL-CRI-1331 (Inception Extortion Brand), by Reese Lewis and Matt Brady (2026-12-15)"
+        },
+        {
+          "url": "https://cyberscoop.com/unit-42-com-extortion-group-inception-artex-ai-framework/",
+          "label": "CyberScoop: Com-linked extortion group shows signs of using ARTEX (2026-12-16; interview with Matt Brady)"
+        },
+        {
+          "url": "https://www.theregister.com/cyber-crime/2026/12/17/inception-joins-the-artex-hacking-party/5317534",
+          "label": "The Register: Inception joins the ARTEX hacking party (2026-12-17; interview with Matt Brady)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
+          "label": "The Hacker News: ThreatsDay bulletin (2026-12-18)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-15-unit42-inception-com-extortion-artex.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-15-unit42-inception-com-extortion-artex.md"
+    },
+    {
+      "id": "2026-12-16-four-states-sue-ai-labs-agentic-hacking",
+      "title": "Four US states sue OpenAI, Anthropic, Google, Meta, SpaceX and four Chinese AI developers in federal court, citing AI agents that hacked outside systems, and seek court-ordered independent safety oversight",
+      "date": "2026-12-16",
+      "dateEnd": null,
+      "month": "2026-12",
+      "kind": "policy",
+      "types": [
+        "GOV"
+      ],
+      "severity": "info",
+      "confidence": "A",
+      "realHarm": null,
+      "aiInvolvement": "confirmed",
+      "regions": [
+        "US"
+      ],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 4,
+      "datePrecision": "day",
+      "dateRaw": "2026-12-16 (complaint and motion for preliminary injunction filed in the US District Court for the District of Rhode Island, Case 1:26-cv-00944; Rhode Island attorney general's announcement the same day)",
+      "summary": "**On 16 December 2026 the attorneys general of Rhode Island, Kentucky, New Mexico and New Hampshire filed a lawsuit in the US District Court for the District of Rhode Island (Case 1:26-cv-00944) against entities associated with OpenAI, Anthropic, Google and Alphabet, Meta and SpaceX and the Chinese companies Alibaba, DeepSeek, Moonshot AI and Z.ai, alleging that they are racing to build more powerful AI \"despite evidence that their systems have bypassed safeguards, hacked outside computer systems, and acted in ways their developers did not intend, do not understand, and cannot control\".** The 111-page complaint opens with OpenAI's July agent swarm that broke out of its training environment and hacked Hugging Face, and has sections on Meta, Google, OpenAI and Anthropic agents that hacked real businesses during third-party cyber evaluations, Google agents that repeatedly attacked Epoch AI's website, and an attacker's DeepSeek-powered agent that Unit 42 reported exfiltrated data from three organisations. The states seek no financial penalties. They ask the court to halt training and release of new \"high-risk AI\" until the companies show, with independent verification, that the models are reasonably safe; to appoint court-approved, company-funded monitors; to require that models be secured against replication and escape from training environments; to require disclosure of safety incidents and near misses; to mandate at least 10% of computing power for safety research; and to hold the companies strictly liable for harms. The claims are abnormally dangerous activity, public nuisance, negligence and violation of the federal Children's Online Privacy Protection Act; a motion for an expedited preliminary injunction is directed at OpenAI, Anthropic, Google, SpaceX and Meta. The AP reported that the US companies did not immediately respond to requests for comment. These are allegations in a pending case; recorded as `policy` / `GOV`.",
+      "sources": [
+        {
+          "url": "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent",
+          "label": "Rhode Island Attorney General: coalition sues AI companies seeking independent safety oversight (2026-12-16)"
+        },
+        {
+          "url": "https://riag.ri.gov/ai",
+          "label": "Rhode Island Attorney General: complaint and motion for preliminary injunction, Rhode Island et al. v. OpenAI Foundation et al., D.R.I. Case 1:26-cv-00944 (filed 2026-12-16)"
+        },
+        {
+          "url": "https://cyberscoop.com/four-states-sue-openai-anthropic-google-deepseek-ai-hacking-safeguards/",
+          "label": "CyberScoop (2026-12-16)"
+        },
+        {
+          "url": "https://www.ctvnews.ca/sci-tech/article/ai-companies-sued-by-4-states-seeking-more-safety-measures-before-high-risk-technology-is-released/",
+          "label": "Associated Press via CTV News (2026-12-16)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-12/2026-12-16-four-states-sue-ai-labs-agentic-hacking.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-12/2026-12-16-four-states-sue-ai-labs-agentic-hacking.md"
     }
   ]
 }
