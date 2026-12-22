@@ -15,14 +15,14 @@ the required join or authority is missing.
 
 Denali adds six deterministic runtime rules:
 
-| Rule                                      | Required evidence                                                                               | Conclusion                                                                                                    |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `DENALI-RUNTIME-OPENSHELL-BOUNDARY-001`   | Exact effective and boundary policy digests plus `exceeds_boundary` from the standalone prover  | Effective authority exceeds the approved boundary in the retained counterexample domain                       |
-| `DENALI-RUNTIME-OPENSHELL-PROVER-001`     | Versioned prover result, required domains, and observed `coverage.domains`                      | The required boundary conclusion is unsupported, inconclusive, errored, or missing modeled authority          |
-| `DENALI-RUNTIME-OPENSHELL-CREDENTIAL-001` | Exact declared/effective policy peers and normalized credential-bearing endpoints               | Effective composition adds a credentialed destination absent from the direct declaration                      |
-| `DENALI-RUNTIME-DENIAL-PATH-001`          | Exact workload-linked OpenShell events                                                          | Three denied access attempts followed inside five minutes by success on a changed process or destination path |
-| `DENALI-RUNTIME-TELEMETRY-INTEGRITY-001`  | Capture attestation/loss signals or one contradictory OCSF record                               | Runtime telemetry is explicitly interrupted or its action, disposition, status, and outcome disagree          |
-| `DENALI-RUNTIME-POLICY-MISMATCH-001`      | Exact workload, successful destination/process/method metadata, and exact effective policy peer | Observed runtime access is absent from the normalized effective enforcement surface                           |
+| Rule | Required evidence | Conclusion |
+|---|---|---|
+| `DENALI-RUNTIME-OPENSHELL-BOUNDARY-001` | Exact effective and boundary policy digests plus `exceeds_boundary` from the standalone prover | Effective authority exceeds the approved boundary in the retained counterexample domain |
+| `DENALI-RUNTIME-OPENSHELL-PROVER-001` | Versioned prover result, required domains, and observed `coverage.domains` | The required boundary conclusion is unsupported, inconclusive, errored, or missing modeled authority |
+| `DENALI-RUNTIME-OPENSHELL-CREDENTIAL-001` | Exact declared/effective policy peers and normalized credential-bearing endpoints | Effective composition adds a credentialed destination absent from the direct declaration |
+| `DENALI-RUNTIME-DENIAL-PATH-001` | Exact workload-linked OpenShell events | Three denied access attempts followed inside five minutes by success on a changed process or destination path |
+| `DENALI-RUNTIME-TELEMETRY-INTEGRITY-001` | Capture attestation/loss signals or one contradictory OCSF record | Runtime telemetry is explicitly interrupted or its action, disposition, status, and outcome disagree |
+| `DENALI-RUNTIME-POLICY-MISMATCH-001` | Exact workload, successful destination/process/method metadata, and exact effective policy peer | Observed runtime access is absent from the normalized effective enforcement surface |
 
 Rules do not parse free-form log messages, infer an asset from a runtime name, or treat missing
 evidence as a violation. Missing policy peers, destination identity, process identity, required

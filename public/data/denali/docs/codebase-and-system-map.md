@@ -84,24 +84,24 @@ provider integration secrets belong in Modal Secrets.
 
 ## Repository map
 
-| Path                           | Responsibility                                                                                                                                                                 |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/denali/domain/`           | Provider-neutral immutable contracts for inventory, findings, vulnerabilities, activity, detections, issues, and deployment identity.                                          |
-| `src/denali/connectors/`       | Bounded collectors and import adapters. Connectors normalize external observations into domain batches and explicit coverage.                                                  |
-| `src/denali/connections/`      | Self-service AWS, Azure, Microsoft Entra, GCP, Google Workspace, GitHub, and Azure Repos connection plans, validators, setup artifacts, and credential acquisition boundaries. |
-| `src/denali/store/`            | PostgreSQL migrations, ingestion, tenant-scoped queries, governance, issue/detection evaluation persistence, connections, setup state, and durable validation jobs.            |
-| `src/denali/api/`              | FastAPI routes, authentication/authorization, setup callbacks, validation orchestration, response contracts, and hosted/local mode selection.                                  |
-| `src/denali/issues/`           | Deterministic cross-evidence issue correlation.                                                                                                                                |
-| `src/denali/detections/`       | Deterministic runtime detection evaluation.                                                                                                                                    |
-| `src/denali/golden_path.py`    | Manifest loading, tenant reset preview/apply, and acceptance verification.                                                                                                     |
-| `web/src/`                     | React product, API client, URL-state navigation, presentation rules, types, and CSS.                                                                                           |
-| `src/denali/store/migrations/` | Append-only numbered PostgreSQL schema migrations.                                                                                                                             |
-| `tests/` and `web/tests/`      | Domain, connector, API, persistence, tenancy, durable-job, navigation, and presentation contracts.                                                                             |
-| `golden-paths/`                | Versioned local demonstration acceptance manifests.                                                                                                                            |
-| `docs/architecture/`           | Decisions and this living system map.                                                                                                                                          |
-| `docs/deployment/`             | Hosted deployment and provider operator runbooks.                                                                                                                              |
-| `docs/product/`                | Presenter guides, acceptance evidence, roadmap, and product semantics.                                                                                                         |
-| `docs/handoffs/`               | Time-bounded operational checkpoints for continuing work safely.                                                                                                               |
+| Path | Responsibility |
+| --- | --- |
+| `src/denali/domain/` | Provider-neutral immutable contracts for inventory, findings, vulnerabilities, activity, detections, issues, and deployment identity. |
+| `src/denali/connectors/` | Bounded collectors and import adapters. Connectors normalize external observations into domain batches and explicit coverage. |
+| `src/denali/connections/` | Self-service AWS, Azure, Microsoft Entra, GCP, Google Workspace, GitHub, and Azure Repos connection plans, validators, setup artifacts, and credential acquisition boundaries. |
+| `src/denali/store/` | PostgreSQL migrations, ingestion, tenant-scoped queries, governance, issue/detection evaluation persistence, connections, setup state, and durable validation jobs. |
+| `src/denali/api/` | FastAPI routes, authentication/authorization, setup callbacks, validation orchestration, response contracts, and hosted/local mode selection. |
+| `src/denali/issues/` | Deterministic cross-evidence issue correlation. |
+| `src/denali/detections/` | Deterministic runtime detection evaluation. |
+| `src/denali/golden_path.py` | Manifest loading, tenant reset preview/apply, and acceptance verification. |
+| `web/src/` | React product, API client, URL-state navigation, presentation rules, types, and CSS. |
+| `src/denali/store/migrations/` | Append-only numbered PostgreSQL schema migrations. |
+| `tests/` and `web/tests/` | Domain, connector, API, persistence, tenancy, durable-job, navigation, and presentation contracts. |
+| `golden-paths/` | Versioned local demonstration acceptance manifests. |
+| `docs/architecture/` | Decisions and this living system map. |
+| `docs/deployment/` | Hosted deployment and provider operator runbooks. |
+| `docs/product/` | Presenter guides, acceptance evidence, roadmap, and product semantics. |
+| `docs/handoffs/` | Time-bounded operational checkpoints for continuing work safely. |
 
 ## Backend request path
 
@@ -155,25 +155,74 @@ and Modal dispatch. All provider collection uses the same durable design through
 `src/denali/api/collection.py`, migration `013_connection_collection_jobs.sql`, and the provider
 kind expansion in migration `014_provider_collection_jobs.sql`.
 
+Hosted OpenShell and runtime-sensor receipts use the same durable boundary through
+`src/denali/api/runtime_evidence_worker.py` and migrations `034_runtime_evidence_gateway.sql` and
+`036_runtime_evidence_normalization_hardening.sql`. Only a job UUID crosses Modal dispatch;
+atomic generation-fenced publication, preflight-bounded ZIP extraction, exact binding and interval
+checks, authenticated sensor identity replacement, exact receipt provenance validation, monotonic
+out-of-order reconciliation, receipt-to-activity provenance, paced stale-lease recovery, and a
+separately leased object-cleanup job make normalization restart-safe without turning receipt into
+a detection or safety conclusion.
+
+`src/denali/runtime_evidence_sender.py` supplies the shared private identity, bounded spool,
+checkpoint, signed-control, checksum-upload, retry and loss transport used by the package-local
+OpenShell and runtime-sensor reference senders. Source-specific modules rebuild only their
+reviewed metadata profiles before bytes enter that spool. These reference utilities do not deploy
+a kernel sensor or establish hosted acceptance by themselves.
+
+`src/denali/otlp_genai_profile.py` is the executable MESH-001 privacy boundary for
+profile-conforming metadata-only OTLP GenAI/OpenInference ingestion. `otlp_genai_decoder.py`
+decodes bounded trace/log Protobuf in memory,
+`otlp_genai_bundle.py` packages only the deterministic sanitized projection, and
+`connectors/otlp_genai.py` normalizes that projection into canonical runtime activity without
+asserting inventory identity. Migration 038 makes readers and workers source-compatible. The
+Release B receiver in `api/runtime_evidence.py` adds exact Ed25519-authenticated trace/log routes,
+server-resolved tenant/source/epoch, bounded pre-persistence projection, and server-side sanitized
+object staging. Migration 039 adds durable rate, concurrency, replay, lease, retry, expiry and
+atomic receipt/projection/job provenance. Its wire-admission transaction commits nonce and
+request/byte accounting before replay/projection, while bounded scheduled purges remove expired
+nonce and rate-window state. Expired projection cleanup retains the locator until a generation
+starting after the immutable writer-expiry horizon has deleted and verified object absence. Raw
+OTLP is not persisted. This code path is implemented but is not production-accepted until the
+isolated hosted Eiger gates in ADR 0047 pass.
+
+`src/denali/eiger_otlp_sender.py` is the package-local reference metadata-recipe sender. It accepts
+only a closed, profile-valid JSON recipe into an owner-only bounded spool, shares one monotonic
+sequence across trace, log, and loss records, constructs Protobuf only in memory, signs each retry
+with a fresh nonce, and advances its durable checkpoint only after the receiver returns the exact
+receipt/job acknowledgement. It is not a generic OTLP exporter and requires a reviewed Eiger
+instrumentation bridge for hosted acceptance.
+
+`src/denali/agent_beacon_profile.py` is the MESH-003 metadata boundary for exact
+Agent Beacon `beacon`/`endpoint-agent` schema `1.0` JSONL. The package-local
+`agent_beacon_sender.py` reads customer-managed Beacon exports, removes content and arbitrary
+fields before transport, and records explicit upstream endpoint-agent/harness versions,
+known-unmapped fields, unknown/content/redaction counts, skipped records, and loss.
+`connectors/agent_beacon.py` validates the projection and maps it into the canonical runtime sensor
+and activity model. Migration 040 and Release A deployed the worker/health readers before Release B
+added `agent_beacon` to the administrator-only enrollment writer and browser. Activation does not
+make Agent Beacon an accepted production source; the isolated hosted matrix and rollback are in
+[ADR 0048](0048-agent-beacon-metadata-profile-and-rollout.md).
+
 ## Connector and importer inventory
 
 All connectors return one or more immutable domain batches with connector ID, connection ID,
 collection run ID, scope key, timestamp, observations, and coverage.
 
-| Area                  | Main modules                                                                                                                      | Current observations                                                                                                                                                                                                 |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Repository source     | `repository.py`, `github_repository.py`, `repository_posture.py`                                                                  | Immutable repository revision, bounded source tree, AI declarations, posture, deployment identifiers, model/tool/action declarations.                                                                                |
-| Code to cloud         | `code_to_cloud.py`, provider deployment modules                                                                                   | Exact source declaration to independently observed workload joins; unmatched and ambiguous candidates remain visible.                                                                                                |
-| AWS AI                | `aws_bedrock.py`, `aws_agentcore.py`, `aws_agent_runtime_activity.py`, `aws_stack.py`, `aws_deployments.py`                       | Bedrock, AgentCore, metadata-only ordered runtime spans, Lambda, ECS, EKS, SageMaker, CloudFormation topology and posture.                                                                                           |
-| Azure                 | `azure_deployments.py`, `azure_agent_runtime_activity.py`                                                                         | Container Apps, Function Apps, AKS, deployment identity and control-plane metadata, opt-in identifier-only Foundry agent configuration, plus metadata-only Foundry agent/model/tool spans from Application Insights. |
-| GCP                   | `gcp_deployments.py`, `gcp_vertex_activity.py`                                                                                    | Cloud Run, Cloud Run functions Gen2, GKE, Vertex model references, Cloud Audit Log runtime metadata.                                                                                                                 |
-| Microsoft Entra       | `entra_ai.py`                                                                                                                     | Catalog-matched AI enterprise apps, service principals, grants, app roles, sign-ins, and application-management audits.                                                                                              |
-| Runtime imports       | `activity_json.py`, `aws_bedrock_activity.py`, `aws_agent_runtime_activity.py`, `azure_agent_runtime_activity.py`, `openshell.py` | Provider-neutral Bedrock, Vertex, Workspace Gemini, and Entra activity; provider-native AgentCore and Azure Foundry spans; and loss-aware OpenShell OCSF, policy, and prover evidence bundles.                       |
-| Software supply chain | `syft_json.py`, `grype_json.py`                                                                                                   | Component occurrences, scan subject identity, vulnerabilities, fixes, and exact component correlation.                                                                                                               |
-| External findings     | `ocsf_findings.py`                                                                                                                | Scanner-neutral finding import without invented graph identity.                                                                                                                                                      |
-| Kubernetes            | `kubernetes.py`                                                                                                                   | Bounded workload identity import shared across EKS, GKE, and AKS.                                                                                                                                                    |
-| MCP                   | `mcp_http.py`                                                                                                                     | Initialization and paginated `tools/list`; no tool invocation.                                                                                                                                                       |
-| Fixture               | `demo.py`                                                                                                                         | Explicitly labelled demonstration data only; forbidden by the Golden Path manifest.                                                                                                                                  |
+| Area | Main modules | Current observations |
+| --- | --- | --- |
+| Repository source | `repository.py`, `github_repository.py`, `repository_posture.py` | Immutable repository revision, bounded source tree, AI declarations, posture, deployment identifiers, model/tool/action declarations, and digest-only governed Skill manifests. |
+| Code to cloud | `code_to_cloud.py`, provider deployment modules | Exact source declaration to independently observed workload joins; unmatched and ambiguous candidates remain visible. |
+| AWS AI | `aws_bedrock.py`, `aws_agentcore.py`, `aws_agent_runtime_activity.py`, `aws_stack.py`, `aws_deployments.py` | Bedrock, AgentCore, metadata-only ordered runtime spans, Lambda, ECS, EKS, SageMaker, CloudFormation topology and posture. |
+| Azure | `azure_deployments.py`, `azure_agent_runtime_activity.py` | Container Apps, Function Apps, AKS, deployment identity and control-plane metadata, opt-in identifier-only Foundry agent configuration, plus metadata-only Foundry agent/model/tool spans from Application Insights. |
+| GCP | `gcp_deployments.py`, `gcp_vertex_activity.py` | Cloud Run, Cloud Run functions Gen2, GKE, Vertex model references, Cloud Audit Log runtime metadata. |
+| Microsoft Entra | `entra_ai.py` | Catalog-matched AI enterprise apps, service principals, grants, app roles, sign-ins, and application-management audits. |
+| Runtime imports | `activity_json.py`, `aws_bedrock_activity.py`, `aws_agent_runtime_activity.py`, `azure_agent_runtime_activity.py`, `openshell.py`, `runtime_sensor.py`, `agent_beacon.py` | Provider-neutral Bedrock, Vertex, Workspace Gemini, and Entra activity; provider-native AgentCore and Azure Foundry spans; loss-aware OpenShell OCSF, policy, and prover evidence; metadata-only OCSF process/network sensor bundles; and the metadata-only Agent Beacon harness projection activated by Release B. |
+| Software supply chain | `syft_json.py`, `grype_json.py` | Component occurrences, scan subject identity, vulnerabilities, fixes, and exact component correlation. |
+| External findings | `ocsf_findings.py` | Scanner-neutral finding import without invented graph identity. |
+| Kubernetes | `kubernetes.py` | Bounded workload identity import shared across EKS, GKE, and AKS. |
+| MCP | `mcp_http.py` | Initialization and paginated `tools/list`; no tool invocation. |
+| Fixture | `demo.py` | Explicitly labelled demonstration data only; forbidden by the Golden Path manifest. |
 
 Collectors must bound pagination, record counts, file/tree bytes, time windows, and selected
 provider scope. Error details are sanitized. Raw prompts, responses, tokens, credentials, secret
@@ -210,17 +259,28 @@ accepts the server-resolved Denali tenant UUID and every SQL path must retain th
 
 The migration sequence is append-only:
 
-| Migrations  | Capability                                                                                               |
-| ----------- | -------------------------------------------------------------------------------------------------------- |
-| `001`–`003` | Inventory, findings, issues.                                                                             |
-| `004`–`006` | Vulnerabilities, scan subjects, component correlation.                                                   |
-| `007`–`009` | Runtime activity, detections, runtime issue evidence.                                                    |
-| `010`       | Provider connections and setup lifecycle.                                                                |
-| `011`–`012` | Hosted tenant mapping, durable validation jobs, and tenant/connection constraints.                       |
-| `013`–`018` | Durable provider collection, vulnerability evidence, Google Workspace, and Azure Repos jobs.             |
-| `019`       | AWS AgentCore span/session fields, runtime collection jobs, and approval-gated manual response requests. |
-| `020`       | Azure Foundry runtime scope and durable collection-job kind.                                             |
-| `021`       | Deferred same-tenant runtime-entity links after authoritative inventory arrives.                         |
+| Migrations | Capability |
+| --- | --- |
+| `001`–`003` | Inventory, findings, issues. |
+| `004`–`006` | Vulnerabilities, scan subjects, component correlation. |
+| `007`–`009` | Runtime activity, detections, runtime issue evidence. |
+| `010` | Provider connections and setup lifecycle. |
+| `011`–`012` | Hosted tenant mapping, durable validation jobs, and tenant/connection constraints. |
+| `013`–`018` | Durable provider collection, vulnerability evidence, Google Workspace, and Azure Repos jobs. |
+| `019` | AWS AgentCore span/session fields, runtime collection jobs, and approval-gated manual response requests. |
+| `020` | Azure Foundry runtime scope and durable collection-job kind. |
+| `021`–`025` | Named capability-gateway governance, runtime-response, connection-job, connection-action, and vulnerability-import actions. |
+| `026` | Grant-bounded, two-admin resource-write remediation previews, execution, and reconciliation. |
+| `027`–`029` | Durable connection-onboarding workflows, repository onboarding context, and GitHub collection continuations. |
+| `030` | Deferred same-tenant runtime-entity links after authoritative inventory arrives. |
+| `031` | Azure Foundry project-scoped model references. |
+| `032` | Persistent runtime investigation cases, detection links, comments, and append-only history. |
+| `033` | Durable behavioral-runtime reasoning jobs, append-only evaluations, and exact activity/asset provenance. |
+| `034`–`036` | Hosted runtime sensor enrollment, immutable receipts, durable normalization/cleanup, ordering/loss evidence, paced retries, and exact receipt-to-activity provenance. |
+| `037` | Durable receipt-bound evaluation jobs, atomic detection/issue publication, and exact source-bound behavioral retry state. |
+| `038` | Dark OTLP GenAI source/transport compatibility, ingress-attempt provenance, append-only sanitized projection, health and bounded retention. |
+| `039` | Authenticated OTLP receiver leases, fenced retries, active-attempt bounds, server-projection staging and exact atomic receipt/projection/job acceptance. |
+| `040` | Dark Agent Beacon source, signed-archive transport, receipt and digest-index compatibility; no enrollment activation. |
 
 Never edit an applied migration. Add a new numbered migration. `src/denali/store/db.py` runs each
 migration once under a transaction-scoped PostgreSQL advisory lock. Hosted API startup never
@@ -241,6 +301,13 @@ results:
 Evaluations retain coverage, incomplete candidates, ambiguous references, correlation keys,
 evidence links, first/last seen times, and resolution state. An expiring observation window alone
 does not prove remediation.
+
+Successful hosted normalization commits one durable evaluation intent in the same transaction as
+canonical evidence. A separately leased worker evaluates detections before dependent issues on one
+connection under the tenant evidence lock; all derived rows and job completion commit or roll back
+together. The optional behavioral reasoner is a later, source-bound durable stage, so inference
+unavailability cannot block deterministic conclusions or silently consume a newer receipt under an
+older tenant job.
 
 ## Code-to-cloud path
 
@@ -380,20 +447,20 @@ separately.
 
 ## Documentation routing
 
-| Question                                                  | Authoritative document                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Hosted tenancy, Clerk, Modal, Neon, secrets, durable work | [ADR 0028](0028-hosted-multi-tenant-runtime.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Inventory and standalone product boundary                 | [ADR 0001](0001-standalone-product.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| OCSF interchange boundary                                 | [ADR 0002](0002-ocsf-boundary.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Evidence-bearing issues                                   | [ADR 0005](0005-evidence-bearing-issues.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Vulnerabilities and component identity                    | [ADR 0006](0006-sbom-first-vulnerability-model.md), [0013](0013-artifact-vulnerability-correlation.md), [0014](0014-package-occurrence-identity.md)                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Code-to-cloud semantics                                   | [ADR 0010](0010-evidence-led-code-to-cloud.md), [0023](0023-provider-neutral-deployment-identity.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Provider-specific code to cloud                           | [GCP 0024](0024-gcp-code-to-cloud.md), [Azure 0025](0025-azure-code-to-cloud.md), [AWS 0026](0026-aws-deployment-code-to-cloud.md), [Kubernetes 0027](0027-shared-kubernetes-code-to-cloud.md)                                                                                                                                                                                                                                                                                                                                                                                 |
-| Runtime activity and detections                           | [ADR 0015](0015-provider-neutral-runtime-activity.md), [0017](0017-evidence-led-runtime-detections.md), [AWS AgentCore AIDR 0035](0035-aws-agentcore-runtime-detection-and-response.md), [Azure Foundry AIDR 0036](0036-azure-foundry-runtime-detection-and-response.md), [Azure exact identity 0037](0037-azure-foundry-exact-runtime-identity.md), [OpenShell evidence boundary 0039](0039-openshell-evidence-boundary.md), [cross-system detections 0040](0040-cross-system-runtime-detections.md), [investigation workbench 0041](0041-runtime-investigation-workbench.md) |
-| Entra application discovery                               | [ADR 0016](0016-entra-shadow-ai-and-runtime.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Provider onboarding                                       | [AWS 0018](0018-self-service-aws-connections.md), [Azure 0019](0019-self-service-azure-connections.md), [GCP 0020](0020-self-service-gcp-connections.md), [GitHub 0021](0021-self-service-github-connections.md), [Entra 0029](0029-self-service-entra-connections.md)                                                                                                                                                                                                                                                                                                         |
-| Hosted deployment status and next actions                 | [Pilot checklist](../deployment/pilot-launch-checklist.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Golden Path operator/presenter sequence                   | [Golden Path guide](../product/golden-path-demo.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Question | Authoritative document |
+| --- | --- |
+| Hosted tenancy, Clerk, Modal, Neon, secrets, durable work | [ADR 0028](0028-hosted-multi-tenant-runtime.md) |
+| Inventory and standalone product boundary | [ADR 0001](0001-standalone-product.md) |
+| OCSF interchange boundary | [ADR 0002](0002-ocsf-boundary.md) |
+| Evidence-bearing issues | [ADR 0005](0005-evidence-bearing-issues.md) |
+| Vulnerabilities and component identity | [ADR 0006](0006-sbom-first-vulnerability-model.md), [0013](0013-artifact-vulnerability-correlation.md), [0014](0014-package-occurrence-identity.md) |
+| Code-to-cloud semantics | [ADR 0010](0010-evidence-led-code-to-cloud.md), [0023](0023-provider-neutral-deployment-identity.md) |
+| Provider-specific code to cloud | [GCP 0024](0024-gcp-code-to-cloud.md), [Azure 0025](0025-azure-code-to-cloud.md), [AWS 0026](0026-aws-deployment-code-to-cloud.md), [Kubernetes 0027](0027-shared-kubernetes-code-to-cloud.md) |
+| Runtime activity and detections | [ADR 0015](0015-provider-neutral-runtime-activity.md), [0017](0017-evidence-led-runtime-detections.md), [AWS AgentCore AIDR 0035](0035-aws-agentcore-runtime-detection-and-response.md), [Azure Foundry AIDR 0036](0036-azure-foundry-runtime-detection-and-response.md), [Azure exact identity 0037](0037-azure-foundry-exact-runtime-identity.md), [OpenShell evidence boundary 0039](0039-openshell-evidence-boundary.md), [cross-system detections 0040](0040-cross-system-runtime-detections.md), [investigation workbench 0041](0041-runtime-investigation-workbench.md), [runtime sensors and governed Skills 0043](0043-runtime-sensors-and-governed-skills.md), [OTLP metadata profile 0046](0046-otlp-genai-metadata-profile.md), [OTLP receiver rollout 0047](0047-otlp-genai-receiver-rollout.md), [Agent Beacon profile and rollout 0048](0048-agent-beacon-metadata-profile-and-rollout.md) |
+| Entra application discovery | [ADR 0016](0016-entra-shadow-ai-and-runtime.md) |
+| Provider onboarding | [AWS 0018](0018-self-service-aws-connections.md), [Azure 0019](0019-self-service-azure-connections.md), [GCP 0020](0020-self-service-gcp-connections.md), [GitHub 0021](0021-self-service-github-connections.md), [Entra 0029](0029-self-service-entra-connections.md) |
+| Hosted deployment status and next actions | [Pilot checklist](../deployment/pilot-launch-checklist.md) |
+| Golden Path operator/presenter sequence | [Golden Path guide](../product/golden-path-demo.md) |
 
 ## Known architectural gaps
 
@@ -402,7 +469,10 @@ separately.
 - Azure Foundry runtime collection is production accepted. Exact project, agent, model-deployment,
   and declared-tool inventory is implemented but still needs hosted lifecycle acceptance; runtime
   execution identity remains dependent on a provider-native identifier being present in telemetry.
-- The Neon runtime role is not yet split to least privilege and restore operations are untested.
+- The Neon runtime and migration roles are split and the obsolete owner CRUD compatibility grant
+  has been removed. Managed backup/PITR inspection and a restore drill remain untested because the
+  current operator account lacks production-project access; see the
+  [P0 closeout](../product/p0-closeout-2026-09-17.md).
 - Entra sign-in logs depend on tenant licensing and retention; coverage must remain explicit.
 - The local Golden Path is reproducible by manifest and documented collection order, but not yet a
   one-command, secret-free hosted demo snapshot.

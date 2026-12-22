@@ -36,7 +36,7 @@ Microsoft separately defines the read data action
 6. Agent-to-project `hosted_on` and agent-to-model/tool `uses` relationships are observed
    configuration evidence. Missing, malformed, truncated, or failed project reads produce explicit
    partial or failed coverage and never withdraw previously observed inventory.
-7. Runtime events that arrive before inventory keep their exact provider keys. Migration 021 and
+7. Runtime events that arrive before inventory keep their exact provider keys. Migration 030 and
    the inventory transaction resolve those references only after same-tenant authoritative
    inventory exists.
 

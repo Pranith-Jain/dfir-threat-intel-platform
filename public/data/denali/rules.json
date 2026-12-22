@@ -2,7 +2,7 @@
   "source": "github.com/transilienceai/denali",
   "sourceUrl": "https://github.com/transilienceai/denali",
   "license": "Apache-2.0",
-  "replicatedAt": "2026-12-16",
+  "replicatedAt": "2026-12-22",
   "total": 9,
   "kinds": {
     "issue": 3,
@@ -146,11 +146,17 @@
       "title": "Agent sensitive-data write path",
       "description": "Correlate independently supported agent-to-sensitive-data write paths.",
       "inputs": {
-        "signals": ["identity.overprivileged", "tool.write_without_confirmation"]
+        "signals": [
+          "identity.overprivileged",
+          "tool.write_without_confirmation"
+        ]
       },
       "thresholds": {
         "minConfidence": 0.8,
-        "eligibleAssertions": ["observed", "externally_verified"]
+        "eligibleAssertions": [
+          "observed",
+          "externally_verified"
+        ]
       },
       "evidenceSemantics": "Finding references select already-observed assets by kind + exact natural key — they never add nodes or edges. Only observed/externally-verified capability relationships at >=0.8 confidence participate.",
       "source": "github.com/transilienceai/denali",
@@ -181,7 +187,10 @@
       "title": "Deployed Bedrock governance gap",
       "description": "Correlate an included unguarded Bedrock call with broad runtime authority.",
       "inputs": {
-        "signals": ["repository.bedrock_managed_guardrail_not_requested", "identity.bedrock_model_family_wildcard"],
+        "signals": [
+          "repository.bedrock_managed_guardrail_not_requested",
+          "identity.bedrock_model_family_wildcard"
+        ],
         "deploymentJoin": {
           "kind": "deployed_by",
           "assertion": "inferred",

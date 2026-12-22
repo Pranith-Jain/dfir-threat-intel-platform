@@ -66,7 +66,6 @@ and the CloudWatch [`aws/spans` transaction store](https://docs.aws.amazon.com/A
    Evaluation snapshots are capped at 50,000 recent activity records and 100,000 active assets;
    reaching either bound makes every otherwise-complete rule evaluation partial while retaining
    exact positive evidence.
-
 8. A Modal schedule runs every five minutes but performs no provider reads itself. It selects a
    bounded identifier-only set of healthy, active, opted-in AWS connections and creates the same
    PostgreSQL collection jobs used by manual and onboarding flows. Active-job uniqueness, worker

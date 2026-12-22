@@ -2,7 +2,13 @@
 
 Date: 2026-09-15
 
-Last updated: 2026-09-17
+Last substantive update: 2026-09-17
+
+Forward-roadmap pointer added: 2026-12-18
+
+> **Forward roadmap:** This document remains the historical P0 operating and provider-foundation
+> record. The market-informed roadmap from 2026-12-18 onward is
+> [AI runtime security market survey and Denali product roadmap](ai-runtime-security-market-and-roadmap-2027.md).
 
 ## Product direction
 
@@ -67,15 +73,15 @@ so every provider is judged against the same evidence contract.
 
 Provider-specific acceptance must additionally prove:
 
-| Provider         | Required scope evidence                                                                                                                                                                      |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AWS              | Exact account binding, enabled-Region discovery, every declared plane, keyless assume-role and external-ID boundary, deployment collection, and AgentCore runtime collection when selected   |
-| Azure            | Exact tenant and selected-subscription binding, unselected-subscription exclusion, per-subscription partial state, deployment collection, and metadata-only Foundry collection when selected |
-| Google Cloud     | Unique per-connection principal, exact selected-project binding, workload identity federation, per-project partial state, and deployment collection                                          |
-| Microsoft Entra  | Exact customer tenant from one-time admin-consent state, disclosed fixed Graph application permissions, independent application/sign-in/audit planes, and evidence collection                |
-| Google Workspace | Exact domain and delegated administrator, fixed disclosed read-only scope, independent Gemini and OAuth-report planes, and evidence collection without retained delegated tokens             |
-| GitHub           | Verified App installation owner, exact repository selection, bounded immutable-revision source collection, and no retained installer or repository token                                     |
-| Azure Repos      | Exact Entra tenant, DevOps organization, project and repository UUIDs, transient delegated proof, app-only validation, and bounded immutable-revision source collection                      |
+| Provider | Required scope evidence |
+| --- | --- |
+| AWS | Exact account binding, enabled-Region discovery, every declared plane, keyless assume-role and external-ID boundary, deployment collection, and AgentCore runtime collection when selected |
+| Azure | Exact tenant and selected-subscription binding, unselected-subscription exclusion, per-subscription partial state, deployment collection, and metadata-only Foundry collection when selected |
+| Google Cloud | Unique per-connection principal, exact selected-project binding, workload identity federation, per-project partial state, and deployment collection |
+| Microsoft Entra | Exact customer tenant from one-time admin-consent state, disclosed fixed Graph application permissions, independent application/sign-in/audit planes, and evidence collection |
+| Google Workspace | Exact domain and delegated administrator, fixed disclosed read-only scope, independent Gemini and OAuth-report planes, and evidence collection without retained delegated tokens |
+| GitHub | Verified App installation owner, exact repository selection, bounded immutable-revision source collection, and no retained installer or repository token |
+| Azure Repos | Exact Entra tenant, DevOps organization, project and repository UUIDs, transient delegated proof, app-only validation, and bounded immutable-revision source collection |
 
 ### Shared operating exit contract
 
@@ -102,18 +108,18 @@ P0 is complete only when all of the following are evidenced:
 This table is a planning snapshot. The linked dated acceptance records and launch checklist remain
 authoritative.
 
-| Boundary           | Current evidence                                                                                                                                                                                  | P0 gap                                                                                                                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AWS                | The dated AgentCore record retains hosted create/update/invoke, five-plane validation, durable collection, investigation/export, privacy inspection, disable, and post-disable retention evidence | Prove delete and post-delete retention on a different disposable connection; the accepted fixture remains disabled by operator decision                                       |
-| Azure              | Production setup and healthy validation were observed; Foundry metadata-only AIDR is production accepted                                                                                          | Retain unselected-subscription, partial-state, disable, and delete evidence in a complete lifecycle record                                                                    |
-| Google Cloud       | Production onboarding was reported working and live local project acceptance exists                                                                                                               | Retain a complete hosted lifecycle and collection record                                                                                                                      |
-| Microsoft Entra    | Production consent and validation were observed                                                                                                                                                   | Retain a complete hosted lifecycle and collection record                                                                                                                      |
-| Google Workspace   | Implementation, durable jobs, fixed-scope validation, and automated contracts exist                                                                                                               | Complete and retain the first hosted production lifecycle and collection record                                                                                               |
-| GitHub             | Production installation is healthy across five exact repositories and all 15 validation planes; a 2026-09-17 collection completed source, inventory, and posture for all five                     | Retain a complete hosted lifecycle record; Shasta code-to-cloud coverage remains explicitly partial because one Terraform deployment name is computed rather than one literal |
-| Azure Repos        | Hosted lifecycle and code-to-cloud acceptance passed on 2026-09-10                                                                                                                                | Preserve a dedicated dated acceptance record with the complete evidence fields above                                                                                          |
-| Tenancy            | Two real non-empty Clerk Organizations now contain separately scoped evidence; hosted switching and UI read isolation passed in both directions                                                   | Complete direct API read/mutation and member/admin outcomes in both directions                                                                                                |
-| Neon operations    | Runtime and migration roles are split, the rotated runtime is active, and the obsolete owner CRUD compatibility grant has been removed                                                            | Project control-plane access is absent from the signed-in Neon identity; enable managed alerts/backups and complete a restore drill after the owner grants access             |
-| Runtime operations | Modal timeout alerting passed; privacy-safe Vercel Web Analytics code is merged and deployed; protected production and Vercel deployment checks are succeeding                                    | The GitHub identity is not linked to the existing Vercel account; log in with that account, link GitHub, then enable Web Analytics and exercise the dashboard/runtime path    |
+| Boundary | Current evidence | P0 gap |
+| --- | --- | --- |
+| AWS | The dated AgentCore record retains hosted create/update/invoke, five-plane validation, durable collection, investigation/export, privacy inspection, disable, and post-disable retention evidence | Prove delete and post-delete retention on a different disposable connection; the accepted fixture remains disabled by operator decision |
+| Azure | Production setup and healthy validation were observed; Foundry metadata-only AIDR is production accepted | Retain unselected-subscription, partial-state, disable, and delete evidence in a complete lifecycle record |
+| Google Cloud | Production onboarding was reported working and live local project acceptance exists | Retain a complete hosted lifecycle and collection record |
+| Microsoft Entra | Production consent and validation were observed | Retain a complete hosted lifecycle and collection record |
+| Google Workspace | Implementation, durable jobs, fixed-scope validation, and automated contracts exist | Complete and retain the first hosted production lifecycle and collection record |
+| GitHub | Production installation is healthy across five exact repositories and all 15 validation planes; a 2026-09-17 collection completed source, inventory, and posture for all five | Retain a complete hosted lifecycle record; Shasta code-to-cloud coverage remains explicitly partial because one Terraform deployment name is computed rather than one literal |
+| Azure Repos | Hosted lifecycle and code-to-cloud acceptance passed on 2026-09-10 | Preserve a dedicated dated acceptance record with the complete evidence fields above |
+| Tenancy | Two real non-empty Clerk Organizations now contain separately scoped evidence; hosted switching and UI read isolation passed in both directions | Complete direct API read/mutation and member/admin outcomes in both directions |
+| Neon operations | Runtime and migration roles are split, the rotated runtime is active, and the obsolete owner CRUD compatibility grant has been removed | Project control-plane access is absent from the signed-in Neon identity; enable managed alerts/backups and complete a restore drill after the owner grants access |
+| Runtime operations | Modal timeout alerting passed; privacy-safe Vercel Web Analytics code is merged and deployed; protected production and Vercel deployment checks are succeeding | The GitHub identity is not linked to the existing Vercel account; log in with that account, link GitHub, then enable Web Analytics and exercise the dashboard/runtime path |
 
 On 2026-09-15, the deployed identifier-only status function reported 20 active connections across
 seven Denali tenants and included every P0 provider. Thirteen connections were healthy, three were

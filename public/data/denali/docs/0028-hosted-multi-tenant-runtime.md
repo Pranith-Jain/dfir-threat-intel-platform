@@ -2,11 +2,14 @@
 
 ## Status
 
-Accepted and deployed for the invitation-only pilot on 2026-09-01, with the current production
-schema and runtime updated through migration 020 on 2026-09-14. The web application,
-same-origin API proxy, Clerk Organization authorization, Modal API, durable connection-validation
-worker, durable provider-collection workers, and Neon schema are live. Provider integrations still
-require individual production configuration and hosted acceptance.
+Accepted and deployed for the invitation-only pilot on 2026-09-01. The last dated production
+migration record is through migration 020 on 2026-09-14; the repository's append-only schema now
+continues through migration 041. Capabilities backed by later migrations require the protected
+migration workflow and their own deployment and acceptance evidence before they are described as
+live. The web application, same-origin API proxy, Clerk Organization authorization, Modal API,
+durable connection-validation worker, durable provider-collection workers, and Neon system of
+record are live. Provider integrations still require individual production configuration and
+hosted acceptance.
 
 ## Decision
 
@@ -148,20 +151,27 @@ authenticated, tenant-scoped API. Azure's metadata-only contract and production 
 - `DENALI_DSN` is the pooled Neon endpoint used by the API and workers.
 - `DENALI_MIGRATION_DSN` is the direct Neon endpoint used only by explicit migration and database
   administration operations.
-- Production runtime roles should be least privilege; the migration role owns the schema while the
-  runtime role receives required DML and sequence privileges.
+- Production uses separate least-privilege runtime and migration roles. The migration role owns
+  the schema while the runtime role receives required DML and sequence privileges; the dated
+  [role-split record](../product/neon-role-split-2026-09-15.md) is the acceptance evidence.
 - A schema change always adds a new numbered SQL migration. Applied migrations are immutable.
 - Tenant-owned tables, jobs, connections, inventory, findings, and governance records must retain
   database-enforced tenant relationships where practical and tenant predicates in every query.
+- Migration 041 replaces the remaining reviewed legacy ID-only evidence relationships with
+  validated `(tenant_id, id)` foreign keys while preserving their original delete behavior. It
+  aborts atomically when historical rows disagree about tenant ownership; it does not move,
+  repair, delete, or reassign evidence. Defensive repository joins also qualify both tenant and
+  identifier so a malformed pre-migration row cannot disclose or influence another tenant's
+  inventory, runtime correlation, or issue graph while an operator investigates it.
 
 ## Configuration and secret ownership
 
 Hosted preview and production are isolated security environments:
 
-| Vercel target | Clerk instance | Modal environment | Modal app/Secret    | Neon environment             |
-| ------------- | -------------- | ----------------- | ------------------- | ---------------------------- |
-| Production    | Production     | `denali-prod`     | `denali-production` | Production                   |
-| Preview       | Development    | `denali-dev`      | `denali-dev`        | `denali-dev` branch/database |
+| Vercel target | Clerk instance | Modal environment | Modal app/Secret | Neon environment |
+| --- | --- | --- | --- | --- |
+| Production | Production | `denali-prod` | `denali-production` | Production |
+| Preview | Development | `denali-dev` | `denali-dev` | `denali-dev` branch/database |
 
 A default `*.vercel.app` preview uses the Clerk development publishable key and proxies `/api/*`
 to the `denali-dev` Modal origin. That Modal deployment verifies with the matching development
@@ -183,12 +193,12 @@ development instance.
 
 Vercel receives the following public configuration:
 
-| Variable                     | Purpose                                    | Secret                   |
-| ---------------------------- | ------------------------------------------ | ------------------------ |
-| `VITE_CLERK_PUBLISHABLE_KEY` | Initialize Clerk in the browser            | No                       |
-| `MODAL_API_ORIGIN`           | Server-side rewrite target                 | No                       |
+| Variable | Purpose | Secret |
+| --- | --- | --- |
+| `VITE_CLERK_PUBLISHABLE_KEY` | Initialize Clerk in the browser | No |
+| `MODAL_API_ORIGIN` | Server-side rewrite target | No |
 | `VITE_POSTHOG_PROJECT_TOKEN` | Optional anonymous browser event ingestion | No; public project token |
-| `VITE_POSTHOG_HOST`          | Optional PostHog ingestion origin          | No                       |
+| `VITE_POSTHOG_HOST` | Optional PostHog ingestion origin | No |
 
 The approved server-only exception is `DENALI_MODAL_API_PROXY_KEY` and
 `DENALI_MODAL_API_PROXY_SECRET`. Vercel resolves these only in the outbound
@@ -209,14 +219,13 @@ change the same-origin Denali API request path or backend secret ownership.
 
 Modal receives core backend configuration:
 
-| Variable                                | Purpose                                          | Secret                            |
-| --------------------------------------- | ------------------------------------------------ | --------------------------------- |
-| `DENALI_DSN`                            | Pooled Neon runtime connection                   | Yes                               |
-| `DENALI_MIGRATION_DSN`                  | Direct Neon migration connection                 | Yes, privileged                   |
-| `CLERK_SECRET_KEY`                      | Clerk backend operations                         | Yes                               |
-| `CLERK_JWT_KEY`                         | Offline Clerk JWT verification key               | Public key material, backend-only |
-| `CLERK_AUTHORIZED_PARTIES`              | Allowed production browser origins               | No                                |
-| `DENALI_WEB_URL`, `DENALI_CORS_ORIGINS` | Canonical web and controlled direct-call origins | No                                |
+| Variable | Purpose | Secret |
+| --- | --- | --- |
+| `DENALI_DSN` | Pooled Neon runtime connection | Yes |
+| `DENALI_MIGRATION_DSN` | Direct Neon migration connection | Yes, privileged |
+| `CLERK_SECRET_KEY` | Clerk backend operations and instance JWKS lookup | Yes |
+| `CLERK_AUTHORIZED_PARTIES` | Allowed production browser origins | No |
+| `DENALI_WEB_URL`, `DENALI_CORS_ORIGINS` | Canonical web and controlled direct-call origins | No |
 
 Provider values in Modal describe Denali-operated integrations: the GitHub App, Azure multi-tenant
 application, GCP operator project, private setup-artifact locations, and Modal's AWS OIDC role.
