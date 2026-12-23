@@ -1,0 +1,101 @@
+{
+  "type": "cyber",
+  "date": "2026-12-23",
+  "threatLevel": "",
+  "executiveSummary": "Bottom line: Check whether controllers, remote-access appliances, and OT-supporting servers are reachable from untrusted networks. The supplied reporting does not confirm a hostile water or wastewater compromise, controller manipulation, or industrial process disruption. The most directly relevant OT item is an August CISA-attributed advisory reporting reconnaissance targeting Siemens S7 PLCs and AI-assisted tool development. It warrants a current exposure check, but it does not establish that the activity is ongoing in December or that attackers successfully accessed a controller. Security Advisory Cisco ASA/FTD and Microsoft IIS/.NET merit immediate asset matching and compromise review where exposed: the supplied advisories report exploitation. Cisco reporting IIS reporting Mitel exploitation could threaten essential communications; SonicWall SMA 1000 attempts are suspected, not confirmed. Mitel reporting SonicWall reporting An authorized CISA exercise reached a water utility's OT DMZ bastion; egress filtering blocked the callback and defenders isolated the host. The exercise validates the defensive value of those controls, not a hostile water-sector intrusion. Exercise Report",
+  "keyFindings": [
+    {
+      "title": "Direct OT exposure",
+      "summary": "Siemens S7 operators should check controller reachability and reconcile programming changes with approved work orders. For unsupported DPS Telecom NetGuardian832-G5 alarms, verify isolation and plan replacement; no exploitation is reported for that product. S7 Advisory NetGuardian Advisory"
+    },
+    {
+      "title": "Patching is not incident closure",
+      "summary": "Reported IIS activity includes web shells and attempted key theft. Review retained telemetry and assess credential and key exposure before closing an affected case. Security Advisory"
+    },
+    {
+      "title": "Supplier credentials can reach downstream tenants",
+      "summary": "Ivanti ITSM and ClickDimensions reporting describes application credential misuse. Determine whether affected identities can reach operational support services; no OT access is documented. Ivanti Report ClickDimensions Report"
+    },
+    {
+      "title": "Endpoint blocks are not compromises",
+      "summary": "Kaspersky ICS CERT reports malicious-object blocks on 19.17% of monitored industrial automation computers in Q3, with XRed contributing to increased detections in East Asian electric power and ICS integration. This is vendor telemetry, not a sector-wide incident rate. Telemetry Report"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [
+      "Control and field connectivity: Siemens S7 PLC families and their TIA Portal/STEP 7 engineering environments; Inductive Automation Ignition Gateway and Vision; FUXA; Eclipse Milo OPC UA; Advantech WISE-6610; Lantronix EDS5000; Tenda HG15; DPS Telecom NetGuardian832-G5. Access and identity: Cisco Secure Firewall ASA/FTD, SonicWall SMA 1000, Fortinet and Palo Alto Networks products, Ivanti hosted ITSM, ClickDimensions integration identities, Microsoft Entra ID, and PingAM. Availability and recovery: Mitel MiCollab and MiVoice Business Solution Virtual Instance; Acronis Backup plug-in for cPanel/WHM; Broadcom VMware vCenter and virtualization hosts; AVEVA Pipeline Integrity Monitor; qcadoo MES and Crebri ERP. Enterprise and engineering support: Microsoft IIS/.NET, Exchange and Azure API Management; ServiceNow AI Platform; Node.js/V8; Apache Traffic Server; PHP; Movable Type; managed Apple and Android devices; coding-agent skills and CI/CD packages. Engineering tools and integration platforms are included as dependencies where relevant, not as independently confirmed vulnerable products. Validate model, branch, deployment type, and fixed build with the vendor."
+    ],
+    "sectors": [
+      "Control and field connectivity: Siemens S7 PLC families and their TIA Portal/STEP 7 engineering environments; Inductive Automation Ignition Gateway and Vision; FUXA; Eclipse Milo OPC UA; Advantech WISE-6610; Lantronix EDS5000; Tenda HG15; DPS Telecom NetGuardian832-G5. Access and identity: Cisco Secure Firewall ASA/FTD, SonicWall SMA 1000, Fortinet and Palo Alto Networks products, Ivanti hosted ITSM, ClickDimensions integration identities, Microsoft Entra ID, and PingAM. Availability and recovery: Mitel MiCollab and MiVoice Business Solution Virtual Instance; Acronis Backup plug-in for cPanel/WHM; Broadcom VMware vCenter and virtualization hosts; AVEVA Pipeline Integrity Monitor; qcadoo MES and Crebri ERP. Enterprise and engineering support: Microsoft IIS/.NET, Exchange and Azure API Management; ServiceNow AI Platform; Node.js/V8; Apache Traffic Server; PHP; Movable Type; managed Apple and Android devices; coding-agent skills and CI/CD packages. Engineering tools and integration platforms are included as dependencies where relevant, not as independently confirmed vulnerable products. Validate model, branch, deployment type, and fixed build with the vendor."
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "China-linked actors: A CISA-led joint advisory, drawing on FBI investigations, reports enterprise targeting across critical manufacturing, healthcare, government services, and IT. Integrity Technology Group is described as an enabler; the excerpt does not establish OT access. Joint Advisory",
+        "Storm-3429: Microsoft reportedly tracks the Ivanti ITSM integration credential abuse under this name. Sign-in geography does not establish operator origin. View Article",
+        "SafePay, Gunra, and Qilin: Separate ransomware reports support reviews of remote access, lateral movement, and recovery readiness. Victim counts and individual attribution claims should not be treated as verified in this brief. SafePay Gunra Qilin",
+        "Other actor leads: Silver Fox attribution for the Belarus ValleyRAT activity is qualified. TraderTraitor recruitment lures target technical staff. The reported Iranian link in the policy-sector impersonation activity is unconfirmed; it does not establish an Iran-linked water or OT campaign. ValleyRAT Research Recruitment Lures Espionage Report"
+      ]
+    }
+  ],
+  "relevance": "Direct OT: S7 controllers, Ignition SCADA, FUXA HMI/SCADA, and Eclipse Milo OPC UA deployments warrant asset and connectivity checks. Product disclosure alone is not incident evidence. Ignition Advisory FUXA Bulletin Milo Bulletin OT access and dependencies: VPNs, identity integrations, virtualization, alarms, voice, and backups can affect industrial operations without a controller compromise. Confirm the actual access path or service dependency before assigning site-level impact. Affected Sectors Water and wastewater: Named in S7 targeting reporting and represented in the authorized CISA assessment; neither source establishes a hostile water-system compromise. S7 Advisory Exercise Report Energy, pipelines, and critical manufacturing: Industrial endpoint detections, gateway and pipeline software disclosures, and MES exposures merit inventory checks; they are not evidence of a common campaign. Industrial Telemetry Pipeline and Gateway Bulletin MES Advisory Telecommunications, rail, healthcare, and government: Reports concern enterprise data, supplier apps, connected devices, or enterprise targeting. They do not establish control-system compromise or a critical-service outage. Rail Report Medical Device Advisory Joint Advisory",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Ignition Gateway, CVE-2026-146833: Authorization flaw affecting project database integrity. The supplied advisory lists 8.3.0-8.3.10 as affected and 8.3.11 as fixed; reporting on 8.1 is inconsistent. Security Advisory",
+        "Lantronix EDS5000, CVE-2026-147700: Confirm applicability of firmware 2.3.0.1R1 and schedule a tested update. Tenda HG15, CVE-2026-134905 and CVE-2026-146410: No vendor remediation listed; check management exposure and critical-site dependencies. Lantronix Advisory Tenda Advisory",
+        "FUXA, CVE-2026-47719: Check SCADA/HMI reachability and confirm the reported 1.3.2 fix. The same bulletin flags utility metering, datalogging, and rail products for inventory review. CISA Bulletin",
+        "Manufacturing dependencies: qcadoo MES before 3.2.3 risks production record integrity and availability. Crebri ERP CVE-2026-147536 has no planned fix in the supplied advisory; restrict access and review account activity. Neither source documents exploitation. qcadoo Advisory Crebri Advisory"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Reconnaissance and control-system integrity: The S7 advisory references ATT&CK T1588.007 for reported AI assistance in tool development. Alert on unexpected controller communications, writes, or operating logic changes; verify against engineering records. S7 Advisory",
+      "Initial access and persistence: Review exposed appliance and web-server telemetry for unusual administration, web shells, and unauthorized credentials. Patch completion does not invalidate credentials already stolen. IIS Advisory Mitel Advisory",
+      "Valid accounts and collection: Correlate supplier application sign-ins, credential additions, mailbox activity, and bulk downloads. Unusual activity is an investigation lead, not proof of token theft. Ivanti Report SharePoint Report",
+      "Impact and recovery: SafePay and Gunra reporting includes encryption and backup destruction. Check for unexpected changes to backup jobs, permissions, and retention; verify restorability independently of production identity. Gunra Advisory"
+    ],
+    "mitreIds": [
+      "T1588.007"
+    ]
+  },
+  "outlook72h": "0-24 hours: Verify priority advisories and match them to internet-facing assets, vendor access paths, and critical dependencies. Preserve logs for confirmed or suspected exposure. Assign an owner to every affected critical asset. 24-48 hours: Apply confirmed fixes or approved interim access restrictions. Prioritize exposed critical assets, check for pre-patch compromise, and coordinate reboots, failover, and isolation with operations. 48-72 hours: Confirm running versions and credential revocations, validate jump-host and alarm visibility, and document deferred fixes with owners and compensating controls. Escalation triggers: A verified exploited flaw on an exposed OT access path; unauthorized administrative activity; unexplained controller writes or logic changes; or loss of alarm, communications, or recovery capability. Use site incident procedures and involve operations before any containment that could affect a process. This is a defensive planning window, not a forecast of imminent attacks.",
+  "relatedCves": [
+    "CVE-2026-131524",
+    "CVE-2026-142748",
+    "CVE-2026-105519",
+    "CVE-2026-152654",
+    "CVE-2026-141174",
+    "CVE-2026-154209",
+    "CVE-2026-138442",
+    "CVE-2026-145459",
+    "CVE-2026-133146",
+    "CVE-2026-151754",
+    "CVE-2026-154269",
+    "CVE-2026-146833",
+    "CVE-2026-147700",
+    "CVE-2026-134905",
+    "CVE-2026-146410",
+    "CVE-2026-47719",
+    "CVE-2026-147536",
+    "CVE-2026-152070",
+    "CVE-2026-152079",
+    "CVE-2026-147577",
+    "CVE-2026-125615",
+    "CVE-2026-144980",
+    "CVE-2026-143945",
+    "CVE-2026-132058",
+    "CVE-2026-150101",
+    "CVE-2026-144751",
+    "CVE-2026-133931",
+    "CVE-2026-154243"
+  ]
+}
