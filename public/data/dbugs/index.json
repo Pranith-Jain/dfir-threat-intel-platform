@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T02:56:45.350Z",
+  "generatedAt": "2026-12-24T09:58:05.337Z",
   "upstream": {
     "site": "https://dbu.gs",
     "home": "https://dbu.gs/",
@@ -9,7 +9,7 @@
   "stats": {
     "vulnerabilities": 50,
     "trends": 30,
-    "withExploits": 18,
+    "withExploits": 0,
     "withFix": 50
   },
   "trends": [
@@ -27,12 +27,12 @@
         },
         {
           "url": "https://t.me/aptreports/35825",
-          "text": "#ParsedReport #CompletenessMedium\n17-12-2026\n\nDOJ alert system breached: NemesIIS RCE, AI framework ARTEX\n\nhttps://zerohunt.ai/blog/doj-emergency-alert-breach-artex-ai-nemesiis/\n\nReport completeness: Medium\n\nThreats:\nNemesiis_vuln\nArtex_tool\nSupply_chain_technique\nNemesiis_autohunt\n\nVictims:\nGovernment\n\nIndustry:\nGovernment\n\nCVEs:\nCVE-2026-142748  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - microsoft .net_framework (3.5)\n\nCVE-2026-105519  [Vulners]\n    CVSS V3.1: 8.1, \n    Vulners: Exploitation: Unknown\n\n\nTTPs:\nTactics: 2\nTechnics: 4\n\nIOCs:\nFile: 5\nUrl: 1\nDomain: 1\n\nSoft:\nNET Framework, Microsoft Defender\n\nFunctions:\nIntelligence\n\nWin API:\nNET\n\nWin Services:\niisadmin",
+          "text": "#ParsedReport #ChatGPT #Translated\nAutotext: (TI Report Analyser + ChatGPT + Auto Translate)\n\n------\nNemesIIS (CVE-2026-142748) — это уязвимость RCE, exploitable до прохождения процедуры аутентификации, в ASP.NET, размещённом на IIS; её можно использовать с помощью одного неаутентифицированного GET-запроса при определённых конфигурациях и соответствующих путях к файлам. Злоумышленники применяли её для выполнения команд, развёртывания веб-оболочек, загрузчиков и майнеров криптовалют, а также для попыток кражи ключа машины. В одной из наблюдавшихся цепочек загружалась полезная нагрузка, похожая на Gh0st RAT, с выполнением в оперативной памяти и возможностями закрепления.\n-----\n\nNemesIIS (CVE-2026-142748) — уязвимость удаленного выполнения кода, возникающая до прохождения аутентификации в .NET Framework, которую можно использовать через IIS и классический ASP.NET. Microsoft выпустила исправление 8 декабря, в день публичного раскрытия уязвимости. Для реализации атаки может потребоваться всего один HTTP-запрос GET без аутентификации, однако это зависит от конфигурации целевой системы и от того, сможет ли злоумышленник определить правильный путь к файлу на диске.\n\nЭксплойт объединяет несколько компонентов. Устаревшая обработка путей в ASP.NET, включённая по умолчанию для приложений, ориентированных на версии фреймворков ниже 4.6.2, может позволять длинным URL, содержащим сегменты с тройной точкой, выходить за пределы корневого каталога веб-сайта. Уязвимость в генераторе URL для сессий без использования куки позволяет внедрять в путь последовательности обхода каталогов и прочие ограниченные символы, при этом обходя ограничения на длину URL. Во время компиляции страниц ASP.NET может записывать контролируемый злоумышленником путь в генерируемый исходный код VB.NET без его экранирования. После этого фигурные кавычки и символы-разделители строк или абзацев в Юникоде могут замкнуть строку и обеспечить внедрение кода VB.NET.\n\nНаблюдаемая активность включала зондирующие запросы, в ответах на которые возвращались выбранные атакующим маркеры, вычисленные значения, имена хостов или сведения о системе. Более продвинутые попытки включали выполнение команд, веб-оболочки, управляемые заголовками HTTP, загрузчики, майнеры криптовалют, а также попытки кражи ключа машины. В одной из наблюдаемых цепочек загружался компактный стейджер, который связывался с подконтрольным атакующему сервером и ожидал полезную нагрузку типа Gh0st RAT, с такими возможностями, как отражённая загрузка в оперативную память, внедрение в пустой процесс, закрепление через механизмы реестра или служб Windows, повышение привилегий и определение параметров средств защиты информации. Иная активность использовала mshta.exe и PowerShell для загрузки и запуска майнера криптовалют XMRig.\n\nУспешная эксплуатация зависит от конфигурации: приложение должно использовать устаревшую обработку путей, целевая страница должна компилироваться как VB.NET, а в эксплойте должен быть указан соответствующий путь к файлу, часто в каталоге WinSxS. Наблюдались атаки, при которых злоумышленники перебирали множество возможных путей, повышая вероятность успеха. Хотя в первые часы успешными были лишь около 3% зафиксированных попыток, впоследствии активность эксплуатации и диапазон проверявшихся путей возросли. В журналах IIS сохраняется декодированный путь, включая специальные символы, но префикс cookieless-сессии, удаляемый перед записью в журнал, в них отсутствует.",
           "published": "2026-12-21 20:45:12"
         },
         {
           "url": "https://t.me/aptreports/35823",
-          "text": "#ParsedReport #CompletenessMedium\n17-12-2026\n\nDOJ alert system breached: NemesIIS RCE, AI framework ARTEX\n\nhttps://zerohunt.ai/blog/doj-emergency-alert-breach-artex-ai-nemesiis/\n\nReport completeness: Medium\n\nThreats:\nNemesiis_vuln\nArtex_tool\nSupply_chain_technique\nNemesiis_autohunt\n\nVictims:\nGovernment\n\nIndustry:\nGovernment\n\nCVEs:\nCVE-2026-142748  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - microsoft .net_framework (3.5)\n\nCVE-2026-105519  [Vulners]\n    CVSS V3.1: 8.1, \n    Vulners: Exploitation: Unknown\n\n\nTTPs:\nTactics: 2\nTechnics: 4\n\nIOCs:\nFile: 5\nUrl: 1\nDomain: 1\n\nSoft:\nNET Framework, Microsoft Defender\n\nFunctions:\nIntelligence\n\nWin API:\nNET\n\nWin Services:\niisadmin",
+          "text": "#ParsedReport #ChatGPT #Translated\nAutotext: (TI Report Analyser + ChatGPT + Auto Translate)\n\n------\nNemesIIS (CVE-2026-142748) — это уязвимость RCE, exploitable до прохождения процедуры аутентификации, в ASP.NET, размещённом на IIS; её можно использовать с помощью одного неаутентифицированного GET-запроса при определённых конфигурациях и соответствующих путях к файлам. Злоумышленники применяли её для выполнения команд, развёртывания веб-оболочек, загрузчиков и майнеров криптовалют, а также для попыток кражи ключа машины. В одной из наблюдавшихся цепочек загружалась полезная нагрузка, похожая на Gh0st RAT, с выполнением в оперативной памяти и возможностями закрепления.\n-----\n\nNemesIIS (CVE-2026-142748) — уязвимость удаленного выполнения кода, возникающая до прохождения аутентификации в .NET Framework, которую можно использовать через IIS и классический ASP.NET. Microsoft выпустила исправление 8 декабря, в день публичного раскрытия уязвимости. Для реализации атаки может потребоваться всего один HTTP-запрос GET без аутентификации, однако это зависит от конфигурации целевой системы и от того, сможет ли злоумышленник определить правильный путь к файлу на диске.\n\nЭксплойт объединяет несколько компонентов. Устаревшая обработка путей в ASP.NET, включённая по умолчанию для приложений, ориентированных на версии фреймворков ниже 4.6.2, может позволять длинным URL, содержащим сегменты с тройной точкой, выходить за пределы корневого каталога веб-сайта. Уязвимость в генераторе URL для сессий без использования куки позволяет внедрять в путь последовательности обхода каталогов и прочие ограниченные символы, при этом обходя ограничения на длину URL. Во время компиляции страниц ASP.NET может записывать контролируемый злоумышленником путь в генерируемый исходный код VB.NET без его экранирования. После этого фигурные кавычки и символы-разделители строк или абзацев в Юникоде могут замкнуть строку и обеспечить внедрение кода VB.NET.\n\nНаблюдаемая активность включала зондирующие запросы, в ответах на которые возвращались выбранные атакующим маркеры, вычисленные значения, имена хостов или сведения о системе. Более продвинутые попытки включали выполнение команд, веб-оболочки, управляемые заголовками HTTP, загрузчики, майнеры криптовалют, а также попытки кражи ключа машины. В одной из наблюдаемых цепочек загружался компактный стейджер, который связывался с подконтрольным атакующему сервером и ожидал полезную нагрузку типа Gh0st RAT, с такими возможностями, как отражённая загрузка в оперативную память, внедрение в пустой процесс, закрепление через механизмы реестра или служб Windows, повышение привилегий и определение параметров средств защиты информации. Иная активность использовала mshta.exe и PowerShell для загрузки и запуска майнера криптовалют XMRig.\n\nУспешная эксплуатация зависит от конфигурации: приложение должно использовать устаревшую обработку путей, целевая страница должна компилироваться как VB.NET, а в эксплойте должен быть указан соответствующий путь к файлу, часто в каталоге WinSxS. Наблюдались атаки, при которых злоумышленники перебирали множество возможных путей, повышая вероятность успеха. Хотя в первые часы успешными были лишь около 3% зафиксированных попыток, впоследствии активность эксплуатации и диапазон проверявшихся путей возросли. В журналах IIS сохраняется декодированный путь, включая специальные символы, но префикс cookieless-сессии, удаляемый перед записью в журнал, в них отсутствует.",
           "published": "2026-12-21 20:45:08"
         }
       ],
@@ -54,8 +54,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "LPE",
           "RCE",
+          "LPE",
           "Code Injection"
         ],
         "cwe": [],
@@ -111,8 +111,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "LPE",
           "DoS",
+          "LPE",
           "RCE",
           "Use After Free"
         ],
@@ -212,8 +212,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "DoS",
           "RCE",
+          "DoS",
           "Out of bounds Read"
         ],
         "cwe": [],
@@ -263,8 +263,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "DoS",
           "RCE",
+          "DoS",
           "Heap Based Buffer Overflow"
         ],
         "cwe": [],
@@ -313,8 +313,8 @@
         "hasExploits": false,
         "impacts": [
           "RCE",
-          "OS Command Injection",
-          "Missing Authentication"
+          "Missing Authentication",
+          "OS Command Injection"
         ],
         "cwe": [],
         "description": "",
@@ -418,8 +418,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "DoS",
           "RCE",
+          "DoS",
           "Use After Free"
         ],
         "cwe": [],
@@ -471,9 +471,9 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
+          "RCE",
           "LPE",
           "DoS",
-          "RCE",
           "Use After Free"
         ],
         "cwe": [],
@@ -540,7 +540,7 @@
     },
     {
       "rank": 11,
-      "postsCount": 30,
+      "postsCount": 31,
       "tweets": 56,
       "audience": 40271,
       "retweets": 40,
@@ -625,8 +625,8 @@
         "hasExploits": false,
         "impacts": [
           "RCE",
-          "Deserialization of Untrusted Data",
-          "Insufficient Verification of Data Authenticity"
+          "Insufficient Verification of Data Authenticity",
+          "Deserialization of Untrusted Data"
         ],
         "cwe": [],
         "description": "",
@@ -723,9 +723,9 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "Incorrect Authorization",
           "Missing Authorization",
-          "Improper Access Control"
+          "Improper Access Control",
+          "Incorrect Authorization"
         ],
         "cwe": [],
         "description": "",
@@ -819,10 +819,10 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "DoS",
           "RCE",
-          "Integer Overflow",
-          "Heap Based Buffer Overflow"
+          "DoS",
+          "Heap Based Buffer Overflow",
+          "Integer Overflow"
         ],
         "cwe": [],
         "description": "",
@@ -1016,11 +1016,11 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "DoS",
           "RCE",
+          "DoS",
+          "Link Following",
           "Path traversal",
-          "Integer Overflow",
-          "Link Following"
+          "Integer Overflow"
         ],
         "cwe": [],
         "description": "",
@@ -1238,6 +1238,54 @@
           "published": "2026-12-21 18:27:00"
         },
         {
+          "url": "https://twitter.com/the_incidentguy/status/2133886671565254760",
+          "text": "Technical details and advisories for the newly exploited bugs.\n\nPing Identity PingAM (CVE-2026-133146, CVSS 9.5) lets an attacker escalate privileges through self-service registration on unhardened self-hosted setups running 7.0.0 to 8.1.1. CISA added it to KEV on Dec 17 with a Dec 20 deadline.\nhttps://t.co/0x9JxBXxh1\n\nRegular Labs Library for Joomla 3 (CVE-2026-149344, CVSS 9.2) has an unauthenticated local file inclusion bug in versions 1.0.0 to 23.9.3039 that can lead to code execution and is already being exploited. Since Joomla 3 is end of life, migrating to Joomla 5 or 6 is the only fix.\nhttps://t.co/hSlzEPDIcX\n\nAcronis Backup plugin for cPanel and WHM on Linux has two exploited local privilege escalation bugs (CVE-2026-152070 and CVE-2026-152079, CVSS 8.8) in builds before 1.9.3.1039, flagged by the Canadian Centre for Cyber Security.\nhttps://t.co/HWbBzUl42A",
+          "published": "2026-12-18 11:26:42"
+        },
+        {
+          "url": "https://twitter.com/GFLourenco/status/2133883253962723391",
+          "text": "Update on Acronis cPanel: the fixed build is now 1.9.3.1039, not 1.9.3.1036. Both exploited flaws now have CVEs, CVE-2026-152070 and CVE-2026-152079. On 1.9.4, downgrade to 1.9.3.1039.\nhttps://t.co/lWMzivDVTM",
+          "published": "2026-12-18 11:13:08"
+        }
+      ],
+      "vulnerability": {
+        "id": "PT-2026-184200",
+        "cveId": "CVE-2026-152079",
+        "score": null,
+        "severity": "",
+        "created": "2026-12-17",
+        "updated": "2026-12-21",
+        "vendors": [
+          "Acronis"
+        ],
+        "products": [
+          "Acronis Backup Plugin For Cpanel & Whm"
+        ],
+        "hasFix": true,
+        "hasExploits": true,
+        "impacts": [
+          "LPE",
+          "OS Command Injection"
+        ],
+        "cwe": [],
+        "description": "",
+        "references": [],
+        "url": "https://dbu.gs/vulnerability/PT-2026-184200"
+      }
+    },
+    {
+      "rank": 26,
+      "postsCount": 14,
+      "tweets": 12,
+      "audience": 421,
+      "retweets": 0,
+      "lastTweets": [
+        {
+          "url": "https://t.me/poxek/6498",
+          "text": "Топ-5 уязвимостей за 18–21 декабря: что уже атакуют и что срочно закрывать\n\nКороткая сводка по критическим багам последних дней, где уже есть подтверждённая эксплуатация, рабочий эксплойт или массовый прод-стек.\n\n1. Barracuda ESG — CVE-2026-151754 (CVSS 4.0: 9.2, CISA KEV, реальные атаки)\nPre-auth OS Command Injection в веб-интерфейсе Barracuda Email Security Gateway. Атакующий без учётных данных кладёт подготовленные метаданные письма в лог и дёргает неаутентифицированный эндпоинт его обработки (CWE-306 + CWE-78), получая команды ОС и эскалацию до root. Barracuda и Mandiant фиксируют персистентность и зачистку логов.\nPoC: проверенного публичного PoC пока нет (репозиторий-агрегатор из выдачи отброшен как подозрительный).\nПатч: BNSF-40690 (ветки 9.2.x–9.4.x) или 9.4.0.033; для 9.1.x и ниже исправлений не будет. Закрыть веб-интерфейс от интернета и проверить хост на бэкдоры — обновление их не удаляет.\nИсточники: Barracuda · Mandiant\n\n2. Acronis Backup для cPanel/WHM — CVE-2026-152070 и CVE-2026-152079 (CVSS 8.8, CISA KEV, реальные атаки)\nДве локальные эскалации привилегий в плагине для Linux: ошибка авторизации при сборе логов (CWE-863) и OS Command Injection (CWE-78). Вендор подтверждает ограниченную целевую эксплуатацию, CISA внесла обе записи в KEV 18 декабря. Компрометация даёт root на ноде, доступ к планам бэкапов и API-ключам.\nPoC: Christbowel/CVE-2026-152070-152079-POC (цепочка обеих уязвимостей до root).\nПатч: 1.9.3.1039 (HF5/HF6). Для ветки 1.9.4 фикс ещё готовится — временно рекомендуют даунгрейд на 1.9.3-1039, аудит pre/post-commands и перевыпуск API-клиента.\nИсточники: SEC-12765 · SEC-12778\n\n3. Keycloak — CVE-2026-127227 (CVSS 9.6, публичный PoC)\nЗахват любого аккаунта в realm (включая realm-admin) через Identity Brokering без пароля и MFA жертвы. ResetCredentialChooseUser чистит пользователя, но не сбрасывает заметку PBL_AUTH_STATE.<idp> в сессии аутентификации, поэтому повторный запрос /after-post-broker-login выдаёт код уже на подставленную учётку. Профильные СМИ 21 декабря сообщили о возможных попытках эксплуатации (официального подтверждения атак пока нет).\nPoC: dinosn/CVE-2026-127227.\nПатч: Keycloak 26.8.3, Red Hat Build of Keycloak 26.4.19, RH-SSO 7.6.15. Официального обходного решения нет.\nИсточники: Red Hat · Keycloak 26.8.3\n\n4. Canonical LXD — CVE-2026-153034 (CVSS 9.9)\nИнъекция команд в драйвере фаервола xtables (4.0.x, 5.0.x, 5.21.x, 6.10.x). Оператор проекта с правом CanCreateInstances задаёт имя интерфейса host_name с шелл-метасимволами и включает security.ipv6_filtering=true. При остановке или удалении контейнера iptablesClear передаёт неэкранированный вывод ip6tables --list-rules в sh -c от root хоста.\nPoC: отдельного публичного репозитория пока нет, описание механики и условий есть в официальном GHSA-9423-rjr5-j2vw.\nПатч: 4.0.18, 5.0.14, 5.21.12, 6.10.4. Установки на nftables без отката на xtables не затронуты.\n\n5. PHP mod_php — CVE-2026-151113 и CVE-2026-150630 (CVSS 9.2)\nДве критические Use-After-Free в модуле Apache (apache2handler), жившие в коде почти 20 лет. При внутреннем редиректе на PHP-обработчик ошибок (ErrorDocument 400/500) или обрыве virtual()/SSI второй запрос освобождает память первого; в контролируемых условиях доказан RCE. PHP-FPM и PHP-CGI не затронуты.\nPoC: для CVE-2026-151113 есть исследовательский стенд и PoC краша воркера CyberTuz/CVE-2026-151113 (автор предупреждает, что собран с помощью ИИ и проверен в Docker). Для CVE-2026-150630 проверенного PoC пока нет.\nПатч: PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1. Временно помогают ErrorDocument 400 default / 500 default или переход на PHP-FPM.\nИсточники: GHSA-6mvj-rw88-vq2q · GHSA-q3c8-9r63-7m6r\n\n🌚 @poxek | 🌚 @poxek_ai | 📲MAX | ❤️merch.shop",
+          "published": "2026-12-21 18:27:00"
+        },
+        {
           "url": "https://t.me/cveNotify/527646",
           "text": "🚨 CVE-2026-152070\nLocal privilege escalation due to improper authorization in system log collection. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039.\n\n🎖@cveNotify",
           "published": "2026-12-18 21:22:58"
@@ -1272,54 +1320,6 @@
         "description": "",
         "references": [],
         "url": "https://dbu.gs/vulnerability/PT-2026-184192"
-      }
-    },
-    {
-      "rank": 26,
-      "postsCount": 11,
-      "tweets": 12,
-      "audience": 421,
-      "retweets": 0,
-      "lastTweets": [
-        {
-          "url": "https://t.me/poxek/6498",
-          "text": "Топ-5 уязвимостей за 18–21 декабря: что уже атакуют и что срочно закрывать\n\nКороткая сводка по критическим багам последних дней, где уже есть подтверждённая эксплуатация, рабочий эксплойт или массовый прод-стек.\n\n1. Barracuda ESG — CVE-2026-151754 (CVSS 4.0: 9.2, CISA KEV, реальные атаки)\nPre-auth OS Command Injection в веб-интерфейсе Barracuda Email Security Gateway. Атакующий без учётных данных кладёт подготовленные метаданные письма в лог и дёргает неаутентифицированный эндпоинт его обработки (CWE-306 + CWE-78), получая команды ОС и эскалацию до root. Barracuda и Mandiant фиксируют персистентность и зачистку логов.\nPoC: проверенного публичного PoC пока нет (репозиторий-агрегатор из выдачи отброшен как подозрительный).\nПатч: BNSF-40690 (ветки 9.2.x–9.4.x) или 9.4.0.033; для 9.1.x и ниже исправлений не будет. Закрыть веб-интерфейс от интернета и проверить хост на бэкдоры — обновление их не удаляет.\nИсточники: Barracuda · Mandiant\n\n2. Acronis Backup для cPanel/WHM — CVE-2026-152070 и CVE-2026-152079 (CVSS 8.8, CISA KEV, реальные атаки)\nДве локальные эскалации привилегий в плагине для Linux: ошибка авторизации при сборе логов (CWE-863) и OS Command Injection (CWE-78). Вендор подтверждает ограниченную целевую эксплуатацию, CISA внесла обе записи в KEV 18 декабря. Компрометация даёт root на ноде, доступ к планам бэкапов и API-ключам.\nPoC: Christbowel/CVE-2026-152070-152079-POC (цепочка обеих уязвимостей до root).\nПатч: 1.9.3.1039 (HF5/HF6). Для ветки 1.9.4 фикс ещё готовится — временно рекомендуют даунгрейд на 1.9.3-1039, аудит pre/post-commands и перевыпуск API-клиента.\nИсточники: SEC-12765 · SEC-12778\n\n3. Keycloak — CVE-2026-127227 (CVSS 9.6, публичный PoC)\nЗахват любого аккаунта в realm (включая realm-admin) через Identity Brokering без пароля и MFA жертвы. ResetCredentialChooseUser чистит пользователя, но не сбрасывает заметку PBL_AUTH_STATE.<idp> в сессии аутентификации, поэтому повторный запрос /after-post-broker-login выдаёт код уже на подставленную учётку. Профильные СМИ 21 декабря сообщили о возможных попытках эксплуатации (официального подтверждения атак пока нет).\nPoC: dinosn/CVE-2026-127227.\nПатч: Keycloak 26.8.3, Red Hat Build of Keycloak 26.4.19, RH-SSO 7.6.15. Официального обходного решения нет.\nИсточники: Red Hat · Keycloak 26.8.3\n\n4. Canonical LXD — CVE-2026-153034 (CVSS 9.9)\nИнъекция команд в драйвере фаервола xtables (4.0.x, 5.0.x, 5.21.x, 6.10.x). Оператор проекта с правом CanCreateInstances задаёт имя интерфейса host_name с шелл-метасимволами и включает security.ipv6_filtering=true. При остановке или удалении контейнера iptablesClear передаёт неэкранированный вывод ip6tables --list-rules в sh -c от root хоста.\nPoC: отдельного публичного репозитория пока нет, описание механики и условий есть в официальном GHSA-9423-rjr5-j2vw.\nПатч: 4.0.18, 5.0.14, 5.21.12, 6.10.4. Установки на nftables без отката на xtables не затронуты.\n\n5. PHP mod_php — CVE-2026-151113 и CVE-2026-150630 (CVSS 9.2)\nДве критические Use-After-Free в модуле Apache (apache2handler), жившие в коде почти 20 лет. При внутреннем редиректе на PHP-обработчик ошибок (ErrorDocument 400/500) или обрыве virtual()/SSI второй запрос освобождает память первого; в контролируемых условиях доказан RCE. PHP-FPM и PHP-CGI не затронуты.\nPoC: для CVE-2026-151113 есть исследовательский стенд и PoC краша воркера CyberTuz/CVE-2026-151113 (автор предупреждает, что собран с помощью ИИ и проверен в Docker). Для CVE-2026-150630 проверенного PoC пока нет.\nПатч: PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1. Временно помогают ErrorDocument 400 default / 500 default или переход на PHP-FPM.\nИсточники: GHSA-6mvj-rw88-vq2q · GHSA-q3c8-9r63-7m6r\n\n🌚 @poxek | 🌚 @poxek_ai | 📲MAX | ❤️merch.shop",
-          "published": "2026-12-21 18:27:00"
-        },
-        {
-          "url": "https://twitter.com/the_incidentguy/status/2133886671565254760",
-          "text": "Technical details and advisories for the newly exploited bugs.\n\nPing Identity PingAM (CVE-2026-133146, CVSS 9.5) lets an attacker escalate privileges through self-service registration on unhardened self-hosted setups running 7.0.0 to 8.1.1. CISA added it to KEV on Dec 17 with a Dec 20 deadline.\nhttps://t.co/0x9JxBXxh1\n\nRegular Labs Library for Joomla 3 (CVE-2026-149344, CVSS 9.2) has an unauthenticated local file inclusion bug in versions 1.0.0 to 23.9.3039 that can lead to code execution and is already being exploited. Since Joomla 3 is end of life, migrating to Joomla 5 or 6 is the only fix.\nhttps://t.co/hSlzEPDIcX\n\nAcronis Backup plugin for cPanel and WHM on Linux has two exploited local privilege escalation bugs (CVE-2026-152070 and CVE-2026-152079, CVSS 8.8) in builds before 1.9.3.1039, flagged by the Canadian Centre for Cyber Security.\nhttps://t.co/HWbBzUl42A",
-          "published": "2026-12-18 11:26:42"
-        },
-        {
-          "url": "https://twitter.com/GFLourenco/status/2133883253962723391",
-          "text": "Update on Acronis cPanel: the fixed build is now 1.9.3.1039, not 1.9.3.1036. Both exploited flaws now have CVEs, CVE-2026-152070 and CVE-2026-152079. On 1.9.4, downgrade to 1.9.3.1039.\nhttps://t.co/lWMzivDVTM",
-          "published": "2026-12-18 11:13:08"
-        }
-      ],
-      "vulnerability": {
-        "id": "PT-2026-184200",
-        "cveId": "CVE-2026-152079",
-        "score": null,
-        "severity": "",
-        "created": "2026-12-17",
-        "updated": "2026-12-21",
-        "vendors": [
-          "Acronis"
-        ],
-        "products": [
-          "Acronis Backup Plugin For Cpanel & Whm"
-        ],
-        "hasFix": true,
-        "hasExploits": true,
-        "impacts": [
-          "LPE",
-          "OS Command Injection"
-        ],
-        "cwe": [],
-        "description": "",
-        "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2026-184200"
       }
     },
     {
@@ -1425,6 +1425,57 @@
     },
     {
       "rank": 29,
+      "postsCount": 5,
+      "tweets": 12,
+      "audience": 668,
+      "retweets": 4,
+      "lastTweets": [
+        {
+          "url": "https://t.me/thehackernews/11018",
+          "text": "‼️ BREAKING - Microsoft warns of an UNPATCHED SMB flaw in Windows 11 and Windows Server.\n\nAttackers who intercept AES-GMAC-signed traffic could read, modify or delete files without a server account.\n\nNo Windows patch yet for CVE-2026-126983.\n\nDetails and 3 mitigations → https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+          "published": "2026-12-24 06:35:57"
+        },
+        {
+          "url": "https://twitter.com/vulnipulse/status/2132919634861166604",
+          "text": "5 more CVEs in this batch:\nCVE-2026-109411 (HIGH) Samba Vulnerability in NetApp Products\nCVE-2026-110538 (HIGH) Samba Vulnerability in NetApp Products\nCVE-2026-126983 (HIGH) Samba Vulnerability in NetApp Products",
+          "published": "2026-12-15 19:24:03"
+        },
+        {
+          "url": "https://twitter.com/HashgraphOnline/status/2132475781456834736",
+          "text": "Two smaller fixes ride along. AES-128-GMAC signing is removed after a nonce-reuse flaw (CVE-2026-126983). A winbindd crash is closed too (CVE-2026-120378). Watch one trap in the GMAC change. A server that lists AES-128-GMAC as its only signing algorithm ends up with an empty list after the update. No SMB2 or SMB3 connection works until the setting changes.\n\nWrite-up: https://t.co/aaqiCWLNF7",
+          "published": "2026-12-14 14:00:20"
+        }
+      ],
+      "vulnerability": {
+        "id": "PT-2026-177575",
+        "cveId": "CVE-2026-126983",
+        "score": null,
+        "severity": "",
+        "created": "2026-12-10",
+        "updated": "2026-12-24",
+        "vendors": [
+          "Linux Mint",
+          "Rocky Linux",
+          "Samba",
+          "Canonical"
+        ],
+        "products": [
+          "Linuxmint",
+          "Rocky Linux",
+          "Samba",
+          "Ubuntu"
+        ],
+        "hasFix": false,
+        "hasExploits": true,
+        "impacts": [],
+        "cwe": [],
+        "description": "",
+        "references": [],
+        "url": "https://dbu.gs/vulnerability/PT-2026-177575"
+      }
+    },
+    {
+      "rank": 30,
       "postsCount": 4,
       "tweets": 10,
       "audience": 22058,
@@ -1473,57 +1524,943 @@
         "references": [],
         "url": "https://dbu.gs/vulnerability/PT-2026-180552"
       }
-    },
-    {
-      "rank": 30,
-      "postsCount": 17,
-      "tweets": 192,
-      "audience": 109445,
-      "retweets": 26,
-      "lastTweets": [
-        {
-          "url": "https://t.me/CSIRT_italia/4739",
-          "text": "‼️ #NextGenHealthcare: rilevato lo sfruttamento attivo in rete della CVE-2026-128050\n\nRischio: 🔴\n\n⚠ Ove non provveduto, si raccomanda l’aggiornamento tempestivo del software interessato\n\n👉 link al post principale: https://t.me/CSIRT_italia/4592",
-          "published": "2026-12-23 08:33:30"
-        },
-        {
-          "url": "https://twitter.com/latenightfoundr/status/2129533565910335981",
-          "text": "Your healthcare integration engine still has the default admin password. That's the real bug.\n\nCVE-2026-128050 in Mirth Connect, critical per CISA: that password and a reachable API port let anyone run scripts on the host. Upgrade to 4.7.0, change it, close the port. https://t.co/0eVo2LILM1",
-          "published": "2026-12-06 11:09:01"
-        },
-        {
-          "url": "https://twitter.com/JeffLiford/status/2129235160713347319",
-          "text": "CISA ICS Advisory Report\n\nAdvisory: ICSMA-26-335-01\nVendor: Innovar Healthcare\nProduct: BridgeLink\nCVSS: 9.8\nCVE: CVE-2026-128050, CVE-2026-128061, CVE-2026-128062\nPublished: December 1, 2026, 1:00:00 AM EST\nUpdated: December 1, 2026, 1:00:00 AM EST\n\nNextgen Healthcare Mirth Connect\n\n𝗦𝘂𝗰𝗰𝗲𝘀𝘀𝗳𝘂𝗹 𝗲𝘅𝗽𝗹𝗼𝗶𝘁𝗮𝘁𝗶𝗼𝗻 𝗼𝗳 𝘁𝗵𝗲𝘀𝗲 𝘃𝘂𝗹𝗻𝗲𝗿𝗮𝗯𝗶𝗹𝗶𝘁𝗶𝗲𝘀 𝗰𝗼𝘂𝗹𝗱 𝗮𝗹𝗹𝗼𝘄 𝗮𝗻 𝗮𝘁𝘁𝗮𝗰𝗸𝗲𝗿 𝘁𝗼 𝗲𝘅𝗲𝗰𝘂𝘁𝗲 𝗮𝗿𝗯𝗶𝘁𝗿𝗮𝗿𝘆 𝘀𝗰𝗿𝗶𝗽𝘁𝘀, 𝗼𝗯𝘁𝗮𝗶𝗻 𝗰𝗿𝗲𝗱𝗲𝗻𝘁𝗶𝗮𝗹𝘀, 𝗮𝗻𝗱 𝗶𝗺𝗽𝗲𝗿𝘀𝗼𝗻𝗮𝘁𝗲 𝗮 𝘀𝗲𝗿𝘃𝗲𝗿, 𝘄𝗵𝗶𝗰𝗵 𝘄𝗼𝘂𝗹𝗱 𝗿𝗲𝘀𝘂𝗹𝘁 𝗶𝗻 𝗮 𝗺𝗮𝗻-𝗶𝗻-𝘁𝗵𝗲-𝗺𝗶𝗱𝗱𝗹𝗲 𝗮𝘁𝘁𝗮𝗰𝗸.\n\nSources: 1\nhttps://t.co/MQ0a4KEKQI",
-          "published": "2026-12-05 15:23:16"
-        }
-      ],
-      "vulnerability": {
-        "id": "PT-2026-165086",
-        "cveId": "CVE-2026-128050",
-        "score": null,
-        "severity": "",
-        "created": "2026-12-01",
-        "updated": "2026-12-23",
-        "vendors": [
-          "Unknown",
-          "Nextgen Healthcare"
-        ],
-        "products": [
-          "Bridgelink",
-          "Mirth Connect",
-          "Open Integration Engine"
-        ],
-        "hasFix": true,
-        "hasExploits": false,
-        "impacts": [],
-        "cwe": [],
-        "description": "",
-        "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2026-165086"
-      }
     }
   ],
   "vulnerabilities": [
+    {
+      "id": "PT-2026-192119",
+      "cveId": "CVE-2026-152345",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Themegrill"
+      ],
+      "products": [
+        "Masteriyo - Lms"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Missing Authorization"
+      ],
+      "cwe": [
+        "CWE-862"
+      ],
+      "description": "Missing Authorization vulnerability in ThemeGrill Masteriyo - LMS learning-management-system allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Masteriyo - LMS: from n/a before 3.5.3.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152345",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/learning-management-system/vulnerability/wordpress-masteriyo-lms-plugin-3-5-3-broken-access-control-vulnerability?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192119"
+    },
+    {
+      "id": "PT-2026-192123",
+      "cveId": "CVE-2026-159262",
+      "score": 8.7,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Lookyloo"
+      ],
+      "products": [
+        "Lookyloo-Models"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "SSRF"
+      ],
+      "cwe": [
+        "CWE-918"
+      ],
+      "description": "The ProxySettings Pydantic model in lookyloo-models accepted a user-supplied 'bypass' field that was passed through to Playwright's browser context as a list of hosts to access without the configured proxy. Lookyloo's only global lookups setting (enabled by default) is intended to prevent capture of URLs pointing to private or internal IP addresses such as 127.0.0.1. However, this validation is skipped when a proxy is provided in the capture request. An unauthenticated remote attacker could exploit this by submitting a capture request to the /submit endpoint with a proxy configuration that includes a 'bypass' value set to an internal hostname or IP address (e.g., 127.0.0.1). This causes Playwright to connect directly to the internal service without routing through the proxy, bypassing the private-IP restriction. The attacker can then retrieve the response content, HAR data, and screenshots of the internal page via the /bin/<uuid>/export endpoint. This allows reading pages from services that are only reachable from the Lookyloo server or its internal network, including cloud metadata endpoints and unauthenticated admin interfaces. The vulnerability affects Lookyloo v1.43.2 with LacusCore 1.28.4 and the develop branch at commit 4173b6e with LacusCore 1.28.8, using default settings.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159262",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://github.com/Lookyloo/lookyloo-models/commit/4b8e3a321492cbab10bf6d064310413ff430fefe",
+          "source": "Patch",
+          "domain": "github.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192123"
+    },
+    {
+      "id": "PT-2026-192107",
+      "cveId": "CVE-2026-107872",
+      "score": 7.8,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Nextgen Healthcare"
+      ],
+      "products": [
+        "Mirth Connect Administrator Launcher"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Argument Injection"
+      ],
+      "cwe": [
+        "CWE-88"
+      ],
+      "description": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 does not neutralize line breaks in the SSL protocols setting of a saved connection before passing it to the script that starts the Administrator. A local attacker who can modify the launcher's saved connections file can add arbitrary Java Virtual Machine options, which can lead to code execution as the user who launches that connection. The same value supplied by a server in a JNLP file is not affected.",
+      "references": [
+        {
+          "url": "https://successcommunity.nextgen.com/s/article/Mirth-Plug-In-Central",
+          "source": "Note",
+          "domain": "successcommunity.nextgen.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107872",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192107"
+    },
+    {
+      "id": "PT-2026-192108",
+      "cveId": "CVE-2026-107873",
+      "score": 3.1,
+      "severity": "LOW",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Nextgen Healthcare"
+      ],
+      "products": [
+        "Mirth Connect Administrator Launcher"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Special Elements Injection"
+      ],
+      "cwe": [
+        "CWE-74"
+      ],
+      "description": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.0 performs a JNDI LDAP lookup, with referral following enabled, to the address given in the CRL distribution point of a code-signing certificate. An attacker who gets the launcher to validate a JAR file signed with a crafted certificate can make it connect to an LDAP server of the attacker's choice. The outbound LDAP request was demonstrated; code execution was not demonstrated.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107873",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://successcommunity.nextgen.com/s/article/Mirth-Plug-In-Central",
+          "source": "Note",
+          "domain": "successcommunity.nextgen.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192108"
+    },
+    {
+      "id": "PT-2026-192110",
+      "cveId": "CVE-2026-107876",
+      "score": 8.3,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Nextgen Healthcare"
+      ],
+      "products": [
+        "Mirth Connect Administrator Launcher"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Argument Injection"
+      ],
+      "cwe": [
+        "CWE-88"
+      ],
+      "description": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 on macOS writes the title element of a server-supplied JNLP file to a JVM options file without neutralizing line breaks. A malicious server, or an attacker able to modify the JNLP response, can add arbitrary Java Virtual Machine options, which can lead to code execution as the user who launches the connection. Writing the added options to the file was demonstrated; code execution on macOS was not demonstrated.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107876",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://successcommunity.nextgen.com/s/article/Mirth-Plug-In-Central",
+          "source": "Note",
+          "domain": "successcommunity.nextgen.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192110"
+    },
+    {
+      "id": "PT-2026-192114",
+      "cveId": "CVE-2026-107882",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Nextgen Healthcare"
+      ],
+      "products": [
+        "Mirth Connect Administrator Launcher"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [],
+      "cwe": [
+        "CWE-357"
+      ],
+      "description": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 gives no warning when it is started with the allow-incorrect-digest command-line option, which is intended only for development and testing. A user who starts the launcher with this option is not told that JAR files that fail digest verification will be accepted.",
+      "references": [
+        {
+          "url": "https://successcommunity.nextgen.com/s/article/Mirth-Plug-In-Central",
+          "source": "Note",
+          "domain": "successcommunity.nextgen.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107882",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192114"
+    },
+    {
+      "id": "PT-2026-192115",
+      "cveId": "CVE-2026-107883",
+      "score": 3.3,
+      "severity": "LOW",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Nextgen Healthcare"
+      ],
+      "products": [
+        "Mirth Connect Administrator Launcher"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Incorrect Permission"
+      ],
+      "cwe": [
+        "CWE-732"
+      ],
+      "description": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 stores its user truststore at a path relative to the working directory, typically the installation directory, and does not restrict the file's permissions. On a shared system where other local users can write to that directory, a local attacker can replace the truststore that other users of the launcher rely on.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107883",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://successcommunity.nextgen.com/s/article/Mirth-Plug-In-Central",
+          "source": "Note",
+          "domain": "successcommunity.nextgen.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192115"
+    },
+    {
+      "id": "PT-2026-192112",
+      "cveId": "CVE-2026-107880",
+      "score": 5.9,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Nextgen Healthcare"
+      ],
+      "products": [
+        "Mirth Connect Administrator Launcher"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Improper Certificate Validation"
+      ],
+      "cwe": [
+        "CWE-295"
+      ],
+      "description": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 ignores certificate path validation errors for one third-party JAR file signed with an Eviware certificate that expired in 2012, when the server reports certain old Mirth Connect versions. An attacker who holds the private key of that certificate and can supply JAR files to the launcher could have a malicious file accepted. The issue was identified by code review; exploitation was not demonstrated because it requires that private key.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107880",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://successcommunity.nextgen.com/s/article/Mirth-Plug-In-Central",
+          "source": "Note",
+          "domain": "successcommunity.nextgen.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192112"
+    },
+    {
+      "id": "PT-2026-192109",
+      "cveId": "CVE-2026-107874",
+      "score": 7.4,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Nextgen Healthcare"
+      ],
+      "products": [
+        "Mirth Connect Administrator Launcher"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "XXE"
+      ],
+      "cwe": [
+        "CWE-611"
+      ],
+      "description": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 parses JNLP files with external entity processing enabled. A malicious server, or an attacker able to modify the JNLP response, can cause the launcher to read local files that the user can access when the user launches a connection to that server. Reading local files into the parsed document was demonstrated.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107874",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://successcommunity.nextgen.com/s/article/Mirth-Plug-In-Central",
+          "source": "Note",
+          "domain": "successcommunity.nextgen.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192109"
+    },
+    {
+      "id": "PT-2026-192113",
+      "cveId": "CVE-2026-107881",
+      "score": 5.6,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Nextgen Healthcare"
+      ],
+      "products": [
+        "Mirth Connect Administrator Launcher"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [],
+      "cwe": [
+        "CWE-1188"
+      ],
+      "description": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 accepts JAR files signed with self-signed certificates whenever the allow-self-signed Java system property exists, whatever its value, including false, and shows no warning. A local attacker who can influence the launcher's Java system properties can weaken its code-signing checks without the user noticing.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107881",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://successcommunity.nextgen.com/s/article/Mirth-Plug-In-Central",
+          "source": "Note",
+          "domain": "successcommunity.nextgen.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192113"
+    },
+    {
+      "id": "PT-2026-192111",
+      "cveId": "CVE-2026-107879",
+      "score": 7.1,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Nextgen Healthcare"
+      ],
+      "products": [
+        "Mirth Connect Administrator Launcher"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [],
+      "cwe": [
+        "CWE-321"
+      ],
+      "description": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 loads and saves its user truststore with a fixed empty password, so the integrity check of the file gives no protection. A local attacker who can write to the truststore file can replace it with one that contains certificates of the attacker's choice, and the launcher loads it without an error.",
+      "references": [
+        {
+          "url": "https://successcommunity.nextgen.com/s/article/Mirth-Plug-In-Central",
+          "source": "Note",
+          "domain": "successcommunity.nextgen.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107879",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192111"
+    },
+    {
+      "id": "PT-2026-192122",
+      "cveId": "CVE-2026-159260",
+      "score": 6.9,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Lookyloo"
+      ],
+      "products": [
+        "Lookyloo"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Resource Exhaustion",
+        "Infinite Loop"
+      ],
+      "cwe": [
+        "CWE-400",
+        "CWE-835"
+      ],
+      "description": "Lookyloo's CapturesIndex. build cname chain function in lookyloo/capturecache.py resolves CNAME chains by iterating over a dictionary of known CNAME mappings using an unbounded while True loop. The loop lacks both a visited-hostname set and a maximum chain length cap. When DNS responses produce a cycle — for example, when A-record and AAAA-record lookups for two hostnames yield mutual CNAME targets (a.example.test CNAME b.example.test and b.example.test CNAME a.example.test) — the loop never terminates. Because build cname chain is called after the SIGALRM-based timeout context has already exited, the capture timeout does not interrupt the infinite loop. The result is unbounded memory growth until the process is terminated by the OOM killer. The background capture-indexing worker repeatedly crashes when processing the affected capture, causing a persistent denial of service. The vulnerability is reachable through unauthenticated capture submission endpoints when the attacker controls DNS for domains included in submitted captures.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159260",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://github.com/Lookyloo/lookyloo/commit/69be2abc21629dcb1050cb9c458f1b37630459e7",
+          "source": "Patch",
+          "domain": "github.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192122"
+    },
+    {
+      "id": "PT-2026-192118",
+      "cveId": "CVE-2026-146423",
+      "score": 7.4,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "D Link"
+      ],
+      "products": [
+        "Dir-825"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [],
+      "cwe": [
+        "CWE-321"
+      ],
+      "description": "D-Link DIR-825M firmware IQ V1.1.4 and IQ V1.1.6 contains a hard-coded TLS private key for the HTTPS administration interface (/etc/privateKey.key), which is the same on every device that runs the same firmware image. An attacker who extracts the key from the firmware and can intercept network traffic can impersonate the administration interface and read or change administrator traffic. The two firmware versions contain different keys, but each key is static. The product is no longer supported by the vendor.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146423",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://support.dlink.com/resource/SECURITY_ADVISEMENTS/DIR-825M/DIR-825M_REVAx_FIRMWARE_v1.1.6_20261130163758.zip",
+          "source": "Note",
+          "domain": "support.dlink.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192118"
+    },
+    {
+      "id": "PT-2026-192120",
+      "cveId": "CVE-2026-159107",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Cool Plugins"
+      ],
+      "products": [
+        "Linguator Ai"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "XSS"
+      ],
+      "cwe": [
+        "CWE-80"
+      ],
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Cool Plugins Linguator AI translate-words allows Code Injection.This issue affects Linguator AI: from n/a before 2.3.1.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159107",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/translate-words/vulnerability/wordpress-linguator-ai-plugin-2-3-1-content-injection-vulnerability?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192120"
+    },
+    {
+      "id": "PT-2026-192121",
+      "cveId": "CVE-2026-159259",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Misp"
+      ],
+      "products": [
+        "Misp"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "XSS"
+      ],
+      "cwe": [
+        "CWE-79"
+      ],
+      "description": "MISP is vulnerable to a reflected cross-site scripting (XSS) attack through the request path in its page layout templates. The default and dashboard layout files (app/View/Layouts/default.ctp and app/View/Layouts/dashboard.ctp) construct a JavaScript variable named \"here\" from the current request's base URL, controller, and action parameters, and embed it into an inline <script> block using PHP's json encode() with the JSON UNESCAPED SLASHES flag. This flag suppresses forward-slash escaping but does not escape the \"<\" and \">\" characters. When a request is made with a crafted URL path containing HTML/JavaScript metacharacters (such as \"</script>\"), the value can terminate the inline script block, allowing an attacker to inject arbitrary HTML and execute JavaScript in the context of the victim's browser. The commit message indicates this can be triggered on a 404 (not found) page, where the controller and action parameters reflect the requested path. The vulnerability is reflected because the payload is contained in the request URL and rendered back in the HTTP response. An attacker can exploit this by crafting a malicious URL and persuading a victim to visit it. Successful exploitation allows execution of arbitrary JavaScript in the victim's browser context, potentially leading to session hijacking, unauthorized actions performed on behalf of the victim, and theft of sensitive data. The actual impact depends on the privileges of the victim who visits the crafted URL.",
+      "references": [
+        {
+          "url": "https://github.com/MISP/MISP/commit/999eced6b7ab5d47e1e744e3efaf16d8f7075441",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159259",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192121"
+    },
+    {
+      "id": "PT-2026-192117",
+      "cveId": "CVE-2026-146422",
+      "score": 7.2,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "D Link"
+      ],
+      "products": [
+        "Dir-825"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "OS Command Injection"
+      ],
+      "cwe": [
+        "CWE-78"
+      ],
+      "description": "An OS command injection vulnerability in the traceroute diagnostic handler of the Boa web server in D-Link DIR-825M hardware revision B2 with firmware IQ V1.1.4 allows a remote attacker with administrator credentials to run arbitrary commands as root by sending a crafted ipVer parameter to /boafrm/formTracerouteDiagnosticRun. The value is inserted into a shell command without validation. Firmware IQ V1.1.6 (build 20261130163758) no longer builds a shell command from this parameter. The product is no longer supported by the vendor.",
+      "references": [
+        {
+          "url": "https://support.dlink.com/resource/SECURITY_ADVISEMENTS/DIR-825M/DIR-825M_REVAx_FIRMWARE_v1.1.6_20261130163758.zip",
+          "source": "Patch",
+          "domain": "support.dlink.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146422",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192117"
+    },
+    {
+      "id": "PT-2026-192116",
+      "cveId": "CVE-2026-146421",
+      "score": 7.2,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "D Link"
+      ],
+      "products": [
+        "Dir-825"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "OS Command Injection"
+      ],
+      "cwe": [
+        "CWE-78"
+      ],
+      "description": "An OS command injection vulnerability in the ping diagnostic handler of the Boa web server in D-Link DIR-825M hardware revision B2 with firmware IQ V1.1.4 allows a remote attacker with administrator credentials to run arbitrary commands as root by sending a crafted ipVer parameter to /boafrm/formPingDiagnosticRun. The value is inserted into a shell command without validation. Firmware IQ V1.1.6 (build 20261130163758) no longer builds a shell command from this parameter. The product is no longer supported by the vendor.",
+      "references": [
+        {
+          "url": "https://support.dlink.com/resource/SECURITY_ADVISEMENTS/DIR-825M/DIR-825M_REVAx_FIRMWARE_v1.1.6_20261130163758.zip",
+          "source": "Patch",
+          "domain": "support.dlink.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146421",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192116"
+    },
+    {
+      "id": "PT-2026-192106",
+      "cveId": "CVE-2026-154842",
+      "score": 8.3,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Fujifilm Business Innovation Korea"
+      ],
+      "products": [
+        "Simple Scanner Utility"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Path traversal"
+      ],
+      "cwe": [
+        "CWE-22"
+      ],
+      "description": "A path traversal vulnerability exists in Simple Scanner Utility v1.0.3.1 and earlier, which allows an attacker to write arbitrary data to folders for which the executing user has permissions.",
+      "references": [
+        {
+          "url": "https://fujifilm.com/fbkr/ko/news/important-news/support-notice/2026/12/simple-scanner-utility-vulnerability",
+          "source": "Note",
+          "domain": "fujifilm.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154842",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192106"
+    },
+    {
+      "id": "PT-2026-192105",
+      "cveId": "CVE-2026-159231",
+      "score": 8.7,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Osmocom"
+      ],
+      "products": [
+        "Libosmo-Sigtran"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Stack Overflow"
+      ],
+      "cwe": [
+        "CWE-121"
+      ],
+      "description": "Osmocom libosmo-sigtran before 2.3.0 has an osmo isup party parse stack-based buffer overflow. NOTE: ANT-2026-CGDTNDZ9 was a separate discovery of this issue.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159231",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://gitea.osmocom.org/osmocom/libosmo-sigtran/commit/a3420f745dd3b5375c6fe74fbf13317f2837eea0",
+          "source": "Patch",
+          "domain": "gitea.osmocom.org"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192105"
+    },
+    {
+      "id": "PT-2026-192104",
+      "cveId": "CVE-2026-149253",
+      "score": 4.6,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Digijapan"
+      ],
+      "products": [
+        "ポニークリーニング For Android",
+        "ポニークリーニング For Ios"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Insufficiently Protected Credentials"
+      ],
+      "cwe": [
+        "CWE-522"
+      ],
+      "description": "A vulnerability exists in ASTEMPO SMART plus and in the ポニークリーニング applications for Android and iOS based on it, where credentials are insufficiently protected, and an attacker may be able to obtain credentials stored within the application.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149253",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://digi-cleaning.com/product/astempo-smart-plus",
+          "source": "Note",
+          "domain": "digi-cleaning.com"
+        },
+        {
+          "url": "https://play.google.com/store/apps/details?id=jp.digijapan.android.cl_smart.pony0418&hl=en",
+          "source": "Note",
+          "domain": "play.google.com"
+        },
+        {
+          "url": "https://apps.apple.com/jp/app/id1490806839",
+          "source": "Note",
+          "domain": "apps.apple.com"
+        },
+        {
+          "url": "https://jvn.jp/en/jp/JVN57662308",
+          "source": "Note",
+          "domain": "jvn.jp"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192104"
+    },
+    {
+      "id": "PT-2026-192102",
+      "cveId": "CVE-2026-159219",
+      "score": 8.1,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Dtsearch"
+      ],
+      "products": [
+        "Dtsearch Desktop",
+        "Dtsearch Engine",
+        "Dtsearch Network",
+        "Dtsearch Publish",
+        "Dtsearch Web"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Memory Corruption"
+      ],
+      "cwe": [
+        "CWE-787"
+      ],
+      "description": "dtSearch Engine before 2026.02 mishandles document parsing, aka a \"potentially critical issue.\" This is used in the dtSearch Engine developer SDK, dtSearch Desktop, dtSearch Network, dtSearch Web, and dtSearch Publish before 2026.02 (build 8873). It allows an attacker who can supply a document for indexing or conversion to cause a denial of service (process crash) or possibly execute arbitrary code.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159219",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://dtsearch.com/ReleaseNotes.html",
+          "source": "Note",
+          "domain": "dtsearch.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192102"
+    },
+    {
+      "id": "PT-2026-192103",
+      "cveId": "CVE-2026-159220",
+      "score": 5.9,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Tuxera"
+      ],
+      "products": [
+        "Ntfs-3G"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Infinite Loop"
+      ],
+      "cwe": [
+        "CWE-835"
+      ],
+      "description": "In NTFS-3G before 2026.9.18, there is an infinite loop in ntfs inode attach all extents() and ntfs attrlist need() when a crafted image is mounted. Walking the attribute list of an inode continues forever when there is an entry with a zero length.",
+      "references": [
+        {
+          "url": "https://github.com/tuxera/ntfs-3g/security/advisories/GHSA-jcjj-9262-6j6p",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159220",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://github.com/tuxera/ntfs-3g/commit/1b938f54f731ba5046ed0a4439c666d7b11150eb",
+          "source": "Note",
+          "domain": "github.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192103"
+    },
+    {
+      "id": "PT-2026-192024",
+      "cveId": "CVE-2026-159095",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Themefic"
+      ],
+      "products": [
+        "Hydra Booking"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Missing Authorization"
+      ],
+      "cwe": [
+        "CWE-862"
+      ],
+      "description": "Missing Authorization vulnerability in Themefic Hydra Booking hydra-booking allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Hydra Booking: from n/a before 1.2.13.",
+      "references": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159095",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/hydra-booking/vulnerability/wordpress-hydra-booking-plugin-1-2-13-broken-access-control-vulnerability?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192024"
+    },
+    {
+      "id": "PT-2026-192023",
+      "cveId": "CVE-2026-159094",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Themefic"
+      ],
+      "products": [
+        "Hydra Booking"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "XSS"
+      ],
+      "cwe": [
+        "CWE-79"
+      ],
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Themefic Hydra Booking hydra-booking allows Stored XSS.This issue affects Hydra Booking: from n/a before 1.2.13.",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/hydra-booking/vulnerability/wordpress-hydra-booking-plugin-1-2-13-cross-site-scripting-xss-vulnerability?_s_id=cve",
+          "source": "Note",
+          "domain": "patchstack.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159094",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192023"
+    },
+    {
+      "id": "PT-2026-191872",
+      "cveId": "CVE-2026-83604",
+      "score": 5.8,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Consol Monitoring"
+      ],
+      "products": [
+        "Sn Client"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [],
+      "cwe": [
+        "CWE-379",
+        "CWE-377",
+        "CWE-829"
+      ],
+      "description": "SNClient (Secure Naemon Client) is a general-purpose monitoring agent designed as an alternative to NRPE and NSClient++. In versions 0.44 and earlier, a low-privileged local user who can identify SNClient's predictable HTTP configuration cache file can poison it. On reload or restart, SNClient accepts the existing cached contents if it cannot refresh the shared file, letting the user change effective monitoring configuration or prevent startup. Network listeners, authentication settings, and module settings can be changed through the injected configuration. Version 0.45 fixes the issue.",
+      "references": [
+        {
+          "url": "https://github.com/ConSol-Monitoring/snclient/commit/b081be73a6f4",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/ConSol-Monitoring/snclient/security/advisories/GHSA-7hr2-76v9-99cg",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/ConSol-Monitoring/snclient/commit/6bed91aaa0b2",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/ConSol-Monitoring/snclient/releases/tag/v0.45",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-83604",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-191872"
+    },
     {
       "id": "PT-2026-191860",
       "cveId": "CVE-2026-154788",
@@ -1617,6 +2554,196 @@
         }
       ],
       "url": "https://dbu.gs/vulnerability/PT-2026-191864"
+    },
+    {
+      "id": "PT-2026-191868",
+      "cveId": "CVE-2026-159194",
+      "score": 9.9,
+      "severity": "CRITICAL",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Forgejo"
+      ],
+      "products": [
+        "Forgejo"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Type Confusion"
+      ],
+      "cwe": [
+        "CWE-843"
+      ],
+      "description": "Forgejo before 15.0.15 and 16.x before 17.0.5 allows execution of an attacker-supplied workflow with a pull request target event (with access to repository secrets) because a pull request can be created with an unintended Git reference as a base branch, as exploited in the wild in December 2026.",
+      "references": [
+        {
+          "url": "https://floss.social/@forgejo/117831604053194879",
+          "source": "Note",
+          "domain": "floss.social"
+        },
+        {
+          "url": "https://social.anoxinon.de/@Codeberg/117831508891479730",
+          "source": "Note",
+          "domain": "social.anoxinon.de"
+        },
+        {
+          "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/15.0.15.md",
+          "source": "Note",
+          "domain": "codeberg.org"
+        },
+        {
+          "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md",
+          "source": "Note",
+          "domain": "codeberg.org"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159194",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-191868"
+    },
+    {
+      "id": "PT-2026-191870",
+      "cveId": "CVE-2026-159196",
+      "score": 3.7,
+      "severity": "LOW",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Forgejo"
+      ],
+      "products": [
+        "Forgejo"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Type Confusion"
+      ],
+      "cwe": [
+        "CWE-843"
+      ],
+      "description": "In Forgejo before 15.0.15 and 16.x before 17.0.5, the search implementation (for bleve, elasticsearch, and meilisearch) allows information to be revealed about an issue in a public repository with a private owner.",
+      "references": [
+        {
+          "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md",
+          "source": "Note",
+          "domain": "codeberg.org"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159196",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/15.0.15.md",
+          "source": "Note",
+          "domain": "codeberg.org"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-191870"
+    },
+    {
+      "id": "PT-2026-191858",
+      "cveId": "CVE-2026-154786",
+      "score": 9.6,
+      "severity": "CRITICAL",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Openwebui"
+      ],
+      "products": [
+        "Open-Webui"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Path traversal"
+      ],
+      "cwe": [
+        "CWE-22"
+      ],
+      "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.13.0 and prior to version 0.13.5, the Browser tab's terminal preview proxy normalizes the page path only after adding the preview-session prefix. With Tool Servers enabled, a page controlled by an attacker and opened by a user with access to a configured terminal server can escape the preview path and reach non-administrative terminal API operations using the connection's credentials. The resulting access includes file operations and code execution with the terminal service account's privileges, not access to the Open WebUI parent page or the terminal administrator API. Preview authorization has no expiry and survives preview closure, sign-out, and restart unless the user's terminal connection access or account is removed. This issue is fixed in 0.13.5.",
+      "references": [
+        {
+          "url": "https://github.com/open-webui/open-webui/releases/tag/v0.13.5",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/open-webui/open-webui/commit/a548e9d75",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154786",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-191858"
+    },
+    {
+      "id": "PT-2026-191843",
+      "cveId": "CVE-2026-102883",
+      "score": 9.2,
+      "severity": "CRITICAL",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Esm Dev"
+      ],
+      "products": [
+        "Esm.Sh"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Path traversal"
+      ],
+      "cwe": [
+        "CWE-22",
+        "CWE-829"
+      ],
+      "description": "esm.sh is a no-build content delivery network (CDN) for web development. In versions 137 4 and earlier, when esm.sh builds a malicious npm package, its JSON-module resolver can use an unchecked package entry path to read outside the package directory. The server can return readable JSON files in the generated module, disclosing host data such as configuration secrets if present. The vulnerable branch embeds the file contents in its served module. This issue has been fixed in version 138.",
+      "references": [
+        {
+          "url": "https://github.com/esm-dev/esm.sh/security/advisories/GHSA-qcj6-wfc2-w359",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/esm-dev/esm.sh/commit/acf7f6d070506e3fb2072378eb8c0ccccb601060",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/esm-dev/esm.sh/releases/tag/v138",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/esm-dev/esm.sh/pull/1377",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102883",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-191843"
     },
     {
       "id": "PT-2026-191785",
@@ -2362,6 +3489,70 @@
       "url": "https://dbu.gs/vulnerability/PT-2026-191853"
     },
     {
+      "id": "PT-2026-191873",
+      "cveId": "CVE-2026-159204",
+      "score": 6.5,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "N8N Io"
+      ],
+      "products": [
+        "N8N"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [],
+      "cwe": [
+        "CWE-201"
+      ],
+      "description": "n8n 2.22.0 before 2.50.19, 3.x before 3.7.5 and 3.8.0 before 3.8.1 contains an information disclosure vulnerability in the NVIDIA, Azure AI Foundry, Custom Endpoint and Custom Model Endpoint nodes, which skip the withoutHostEnvHeaders and getOpenAiClientIdentity guards. Authenticated users who can create credentials and run workflows can point the base URL at a server they control to receive host OPENAI CUSTOM HEADERS secrets and OpenAI organization and project identifiers.",
+      "references": [
+        {
+          "url": "https://github.com/n8n-io/n8n/commit/ab285fe421b077ccb75c144a0cd2d638d03cc4dc",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/n8n-io/n8n/blob/n8n%403.7.4/packages/%40n8n/nodes-langchain/nodes/llms/LmChatNvidia/LmChatNvidia.node.ts#L249-L266",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.19",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.5",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/n8n-io/n8n/commit/27b938d9cc4cf552249ec58d93d15e11b0c61c12",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.1",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/n8n-io/n8n/commit/5f2846c6e54388d9734411702b6cfb26b9b19a26",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/n8n-io/n8n/blob/n8n%403.7.4/packages/%40n8n/nodes-langchain/utils/custom-model-endpoint/auth-fetch.ts#L44-L57",
+          "source": "Note",
+          "domain": "github.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-191873"
+    },
+    {
       "id": "PT-2026-191871",
       "cveId": "CVE-2026-159197",
       "score": 4.2,
@@ -2403,1819 +3594,50 @@
       "url": "https://dbu.gs/vulnerability/PT-2026-191871"
     },
     {
-      "id": "PT-2026-191872",
-      "cveId": "CVE-2026-83604",
-      "score": 5.8,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Consol Monitoring"
-      ],
-      "products": [
-        "Sn Client"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [],
-      "cwe": [
-        "CWE-829",
-        "CWE-377",
-        "CWE-379"
-      ],
-      "description": "SNClient (Secure Naemon Client) is a general-purpose monitoring agent designed as an alternative to NRPE and NSClient++. In versions 0.44 and earlier, a low-privileged local user who can identify SNClient's predictable HTTP configuration cache file can poison it. On reload or restart, SNClient accepts the existing cached contents if it cannot refresh the shared file, letting the user change effective monitoring configuration or prevent startup. Network listeners, authentication settings, and module settings can be changed through the injected configuration. Version 0.45 fixes the issue.",
-      "references": [
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-83604",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://github.com/ConSol-Monitoring/snclient/commit/b081be73a6f4",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/ConSol-Monitoring/snclient/releases/tag/v0.45",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/ConSol-Monitoring/snclient/commit/6bed91aaa0b2",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/ConSol-Monitoring/snclient/security/advisories/GHSA-7hr2-76v9-99cg",
-          "source": "Note",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191872"
-    },
-    {
-      "id": "PT-2026-191873",
-      "cveId": "CVE-2026-159204",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "N8N Io"
-      ],
-      "products": [
-        "N8N"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [],
-      "cwe": [
-        "CWE-201"
-      ],
-      "description": "n8n 2.22.0 before 2.50.19, 3.x before 3.7.5 and 3.8.0 before 3.8.1 contains an information disclosure vulnerability in the NVIDIA, Azure AI Foundry, Custom Endpoint and Custom Model Endpoint nodes, which skip the withoutHostEnvHeaders and getOpenAiClientIdentity guards. Authenticated users who can create credentials and run workflows can point the base URL at a server they control to receive host OPENAI CUSTOM HEADERS secrets and OpenAI organization and project identifiers.",
-      "references": [
-        {
-          "url": "https://github.com/n8n-io/n8n/commit/ab285fe421b077ccb75c144a0cd2d638d03cc4dc",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/n8n-io/n8n/commit/5f2846c6e54388d9734411702b6cfb26b9b19a26",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.19",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.5",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/n8n-io/n8n/blob/n8n%403.7.4/packages/%40n8n/nodes-langchain/nodes/llms/LmChatNvidia/LmChatNvidia.node.ts#L249-L266",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159204",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://github.com/n8n-io/n8n/blob/n8n%403.7.4/packages/%40n8n/nodes-langchain/utils/custom-model-endpoint/auth-fetch.ts#L44-L57",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/n8n-io/n8n/blob/n8n%403.7.4/packages/%40n8n/nodes-langchain/nodes/llms/LmChatAzureOpenAi/LmChatAzureOpenAi.node.ts#L257-L261",
-          "source": "Note",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191873"
-    },
-    {
-      "id": "PT-2026-191869",
-      "cveId": "CVE-2026-159195",
-      "score": 6.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Forgejo"
-      ],
-      "products": [
-        "Forgejo"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [],
-      "cwe": [
-        "CWE-61"
-      ],
-      "description": "orgejo before 15.0.15 and 16.x before 17.0.5 does not prevent symlink attacks that are associated with writes inside a temporary directory during repository initialization.",
-      "references": [
-        {
-          "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md",
-          "source": "Note",
-          "domain": "codeberg.org"
-        },
-        {
-          "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/15.0.15.md",
-          "source": "Note",
-          "domain": "codeberg.org"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159195",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191869"
-    },
-    {
-      "id": "PT-2026-191870",
-      "cveId": "CVE-2026-159196",
-      "score": 3.7,
-      "severity": "LOW",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Forgejo"
-      ],
-      "products": [
-        "Forgejo"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Type Confusion"
-      ],
-      "cwe": [
-        "CWE-843"
-      ],
-      "description": "In Forgejo before 15.0.15 and 16.x before 17.0.5, the search implementation (for bleve, elasticsearch, and meilisearch) allows information to be revealed about an issue in a public repository with a private owner.",
-      "references": [
-        {
-          "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md",
-          "source": "Note",
-          "domain": "codeberg.org"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159196",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/15.0.15.md",
-          "source": "Note",
-          "domain": "codeberg.org"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191870"
-    },
-    {
-      "id": "PT-2026-191868",
-      "cveId": "CVE-2026-159194",
-      "score": 9.9,
-      "severity": "CRITICAL",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Forgejo"
-      ],
-      "products": [
-        "Forgejo"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Type Confusion"
-      ],
-      "cwe": [
-        "CWE-843"
-      ],
-      "description": "Forgejo before 15.0.15 and 16.x before 17.0.5 allows execution of an attacker-supplied workflow with a pull request target event (with access to repository secrets) because a pull request can be created with an unintended Git reference as a base branch, as exploited in the wild in December 2026.",
-      "references": [
-        {
-          "url": "https://floss.social/@forgejo/117831604053194879",
-          "source": "Note",
-          "domain": "floss.social"
-        },
-        {
-          "url": "https://social.anoxinon.de/@Codeberg/117831508891479730",
-          "source": "Note",
-          "domain": "social.anoxinon.de"
-        },
-        {
-          "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/15.0.15.md",
-          "source": "Note",
-          "domain": "codeberg.org"
-        },
-        {
-          "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md",
-          "source": "Note",
-          "domain": "codeberg.org"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159194",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191868"
-    },
-    {
-      "id": "PT-2026-191843",
-      "cveId": "CVE-2026-102883",
+      "id": "PT-2026-192124",
+      "cveId": "CVE-2026-159263",
       "score": 9.2,
       "severity": "CRITICAL",
       "created": "2026-12-24",
       "updated": "2026-12-24",
       "vendors": [
-        "Esm Dev"
+        "Ail"
       ],
       "products": [
-        "Esm.Sh"
+        "Lacuscore"
       ],
       "hasFix": true,
       "hasExploits": false,
       "impacts": [
-        "Path traversal"
+        "SSRF"
       ],
       "cwe": [
-        "CWE-22",
-        "CWE-829"
+        "CWE-918"
       ],
-      "description": "esm.sh is a no-build content delivery network (CDN) for web development. In versions 137 4 and earlier, when esm.sh builds a malicious npm package, its JSON-module resolver can use an unchecked package entry path to read outside the package directory. The server can return readable JSON files in the generated module, disclosing host data such as configuration secrets if present. The vulnerable branch embeds the file contents in its served module. This issue has been fixed in version 138.",
+      "description": "LacusCore, the capture engine used by Lacus and Lookyloo, includes an 'only global lookups' setting (enabled by default) that is intended to prevent server-side captures of private or loopback IP addresses. In affected versions the guard that enforces this setting is conditioned on the absence of a user-supplied proxy: the private-IP check is skipped entirely whenever a proxy object is present in the capture request. An unauthenticated remote attacker who can submit a capture job (e.g. via the /submit endpoint) can therefore supply a proxy whose server address resolves to a loopback or private-range host, or supply a proxy object with a 'bypass' entry naming an internal host so that the headless browser connects to it directly. The capture engine then fetches the internal resource on the attacker's behalf and returns the resulting page content, HAR archive, and screenshot through the normal export endpoints. This constitutes a Server-Side Request Forgery that allows anonymous disclosure of services reachable only from the Lookyloo server or its internal network, such as unauthenticated admin interfaces or cloud instance-metadata endpoints. No authentication, special configuration changes, or user interaction are required; the default configuration is sufficient. The vulnerability affects LacusCore prior to 1.28.10 and the dependent Lacus and Lookyloo applications that bundle it.",
       "references": [
         {
-          "url": "https://github.com/esm-dev/esm.sh/security/advisories/GHSA-qcj6-wfc2-w359",
-          "source": "Note",
+          "url": "https://github.com/ail-project/LacusCore/commit/ef30ddfd18c3a5a16649a32752eac4326813bbc2",
+          "source": "Patch",
           "domain": "github.com"
         },
         {
-          "url": "https://github.com/esm-dev/esm.sh/commit/acf7f6d070506e3fb2072378eb8c0ccccb601060",
-          "source": "Note",
+          "url": "https://github.com/Lookyloo/lookyloo/commit/0cbe2db1624c350f2cba47ee575fc0be5c81ed66",
+          "source": "Patch",
           "domain": "github.com"
         },
         {
-          "url": "https://github.com/esm-dev/esm.sh/releases/tag/v138",
-          "source": "Note",
+          "url": "https://github.com/ail-project/lacus/commit/97dad2b777b462f91282dfa548c20d3c5018c99c",
+          "source": "Patch",
           "domain": "github.com"
         },
         {
-          "url": "https://github.com/esm-dev/esm.sh/pull/1377",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102883",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159263",
           "source": "Security Note",
           "domain": "nvd.nist.gov"
         }
       ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191843"
-    },
-    {
-      "id": "PT-2026-191858",
-      "cveId": "CVE-2026-154786",
-      "score": 9.6,
-      "severity": "CRITICAL",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Openwebui"
-      ],
-      "products": [
-        "Open-Webui"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Path traversal"
-      ],
-      "cwe": [
-        "CWE-22"
-      ],
-      "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.13.0 and prior to version 0.13.5, the Browser tab's terminal preview proxy normalizes the page path only after adding the preview-session prefix. With Tool Servers enabled, a page controlled by an attacker and opened by a user with access to a configured terminal server can escape the preview path and reach non-administrative terminal API operations using the connection's credentials. The resulting access includes file operations and code execution with the terminal service account's privileges, not access to the Open WebUI parent page or the terminal administrator API. Preview authorization has no expiry and survives preview closure, sign-out, and restart unless the user's terminal connection access or account is removed. This issue is fixed in 0.13.5.",
-      "references": [
-        {
-          "url": "https://github.com/open-webui/open-webui/releases/tag/v0.13.5",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/open-webui/open-webui/commit/a548e9d75",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154786",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191858"
-    },
-    {
-      "id": "PT-2026-191665",
-      "cveId": "CVE-2026-155829",
-      "score": 7.5,
-      "severity": "HIGH",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Goblinmine"
-      ],
-      "products": [
-        "Homelab-Diagram"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "Missing Authentication"
-      ],
-      "cwe": [
-        "CWE-306"
-      ],
-      "description": "homelab-diagram prior to 0.6.1 contains a missing authentication vulnerability in the /ws/lifetime WebSocket endpoint, which exists for the local-mode auto-stop feature but is also mapped in hosted mode, where UseMcpGuard applies no Host, Origin or token check to it. Opening and closing a single WebSocket connection to this endpoint arms TabTracker, whose last-tab-closed timer calls IHostApplicationLifetime.StopApplication(), so unauthenticated remote attackers who can reach a hosted instance, including the default Docker deployment, can stop the server and repeat the attack after each restart.",
-      "references": [
-        {
-          "url": "https://github.com/Goblinmine/homelab-diagram/commit/fc5bd4126e479445efae9c741c80752b6519c8bd",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/Goblinmine/homelab-diagram/security/advisories/GHSA-g894-f4p4-jvx5",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/Goblinmine/homelab-diagram/releases/tag/v0.6.1",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://osv.dev/vulnerability/CVE-2026-155829",
-          "source": "Vendor Advisory",
-          "domain": "osv.dev"
-        },
-        {
-          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/155xxx/CVE-2026-155829.json",
-          "source": "Exploit",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://vulncheck.com/advisories/homelab-diagram-prior-to-0.6.1-missing-authentication-on-ws-lifetime-websocket-endpoint-allows-unauthenticated-shutdown",
-          "source": "Note",
-          "domain": "vulncheck.com"
-        },
-        {
-          "url": "https://github.com/Goblinmine/homelab-diagram",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155829",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191665"
-    },
-    {
-      "id": "PT-2026-191733",
-      "cveId": "CVE-2026-159040",
-      "score": 6.8,
-      "severity": "MEDIUM",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Hdf"
-      ],
-      "products": [
-        "Hdf5"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "Integer Underflow",
-        "Assertion Failure",
-        "Divide By Zero"
-      ],
-      "cwe": [
-        "CWE-191",
-        "CWE-617",
-        "CWE-369"
-      ],
-      "description": "A divide-by-zero and integer underflow in the H5B2 hdr init() function in src/H5B2hdr.c in HDF5 through 2.3.0 allows attackers to cause a denial of service (process crash or hang) via a crafted HDF5 file whose version 2 B-tree header contains a record size of zero or a node size smaller than the node prefix. The header's record size, node size, split percent and merge percent are read from the file in H5B2 cache hdr deserialize() and checked only by assert() statements, which are removed in release builds. A zero record size causes an integer divide by zero (SIGFPE). A node size below the prefix size makes an unsigned subtraction wrap, which produces a huge per-node record capacity and leads to an out-of-bounds read or an unbounded loop. Any operation that opens the B-tree triggers it, including opening dense groups or dense attribute storage, chunked datasets with a v2 B-tree index, and fractal-heap huge objects.",
-      "references": [
-        {
-          "url": "https://github.com/HDFGroup/hdf5/security/advisories/GHSA-crrr-vwhm-46x4",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HDFGroup/hdf5/security/advisories/GHSA-94rm-5gh9-v94p",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HDFGroup/hdf5/pull/6935",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HDFGroup/hdf5/security/advisories/GHSA-phv5-35fr-v4cm",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HDFGroup/hdf5/security/advisories/GHSA-8h8j-9622-mr46",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HDFGroup/hdf5/commit/6ce446909857bf73a5e3f695523fbd17a93aae65",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://osv.dev/vulnerability/CVE-2026-159040",
-          "source": "Vendor Advisory",
-          "domain": "osv.dev"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159040",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191733"
-    },
-    {
-      "id": "PT-2026-191725",
-      "cveId": "CVE-2026-158226",
-      "score": 8.6,
-      "severity": "HIGH",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Google"
-      ],
-      "products": [
-        "Agent Mesh"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "Authentication Bypass by Spoofing"
-      ],
-      "cwe": [
-        "CWE-807",
-        "CWE-290"
-      ],
-      "description": "Authentication Bypass by Spoofing and Reliance on Untrusted Inputs in Envoy ext authz and ext proc policy enforcement points (internal/envoy/server.go) in Google Agent Mesh (github.com/google/agentmesh) versions v0.1.0-rc.9 through v0.2.0 (fixed in v0.3.0). If a request includes a non-empty X-Mesh-Mcp-Tool HTTP header, the node skips inspecting the JSON-RPC request body and evaluates allowed tools against the header value. Because the node did not strip or authenticate this header on Envoy endpoints, a caller holding a task-attenuated Biscuit restricted by allowed tools can set X-Mesh-Mcp-Tool to an allowed tool while invoking a disallowed tool in the JSON-RPC body. An ext authz check without a request body also bypassed allowed tools enforcement. Fixed in v0.3.0 by ignoring X-Mesh-Mcp-Tool, reading the MCP tool exclusively from the request body, and denying POST requests to MCP services when no body is provided under an allowed tools task rule.",
-      "references": [
-        {
-          "url": "https://github.com/google/agentmesh/releases/tag/v0.3.0",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/google/agentmesh/security/advisories/GHSA-qp8f-gxq7-x6h9",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/google/agentmesh/commit/b99139647852d013fe91a7b83653978264fb15d8",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/158xxx/CVE-2026-158226.json",
-          "source": "Exploit",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158226",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://github.com/google/agentmesh",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://osv.dev/vulnerability/CVE-2026-158226",
-          "source": "Vendor Advisory",
-          "domain": "osv.dev"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191725"
-    },
-    {
-      "id": "PT-2026-191576",
-      "cveId": "CVE-2026-102749",
-      "score": 8.4,
-      "severity": "HIGH",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Appneta"
-      ],
-      "products": [
-        "Tcpreplay"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "Memory Corruption"
-      ],
-      "cwe": [
-        "CWE-787"
-      ],
-      "description": "Tcpreplay is a suite of pcap tools for *NIX and Windows. In versions 4.5.3 and earlier, and version 4.6.0-beta1, the ip6 opt Fragroute module grows IPv6 packets to insert extension headers without checking the packet buffer's remaining capacity. A Fragroute-enabled build processing IPv6 input under an affected rule can write past the heap allocation, corrupting process memory and potentially crashing. The packet may have insufficient spare capacity even when it fits the interface MTU before rewriting. Versions 4.5.4 and 4.6.0-beta2 fix the issue.",
-      "references": [
-        {
-          "url": "https://github.com/appneta/tcpreplay/commit/80262a8bc23ad37024f41d4e68d5cbbaf6fb1fcf",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/appneta/tcpreplay/commit/c87e796a2a3a0743d332624861fb6c6b42dffce1",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/appneta/tcpreplay/security/advisories/GHSA-2wmf-4p77-784q",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/appneta/tcpreplay/releases/tag/v4.6.0-beta2",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/appneta/tcpreplay/releases/tag/v4.5.4",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://osv.dev/vulnerability/CVE-2026-102749",
-          "source": "Vendor Advisory",
-          "domain": "osv.dev"
-        },
-        {
-          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/102xxx/CVE-2026-102749.json",
-          "source": "Exploit",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102749",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191576"
-    },
-    {
-      "id": "PT-2026-191698",
-      "cveId": "CVE-2026-102838",
-      "score": 7.1,
-      "severity": "HIGH",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Versatica"
-      ],
-      "products": [
-        "Mediasoup",
-        "Mediasoup-Sys"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "Memory Corruption"
-      ],
-      "cwe": [
-        "CWE-787",
-        "CWE-1284"
-      ],
-      "description": "mediasoup is a WebRTC video conferencing system. In the npm package mediasoup before 3.23.0, the Rust crate mediasoup before 0.24.0, and the Rust crate mediasoup-sys before 0.14.0, a Producer publishing AV1 scalable video can cause an out-of-bounds write when mediasoup updates an RTP dependency descriptor. Rewriting a delta frame's descriptor can make it larger than the one received, and the worker copies it into the original extension slot without checking its capacity. This can corrupt forwarded packet data or crash the worker, interrupting other sessions on it. Versions 3.23.0 of the npm package, 0.24.0 of the mediasoup crate, and 0.14.0 of the mediasoup-sys crate fix the issue.",
-      "references": [
-        {
-          "url": "https://github.com/versatica/mediasoup/commit/6f478f140ccf",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/versatica/mediasoup/security/advisories/GHSA-jhm4-v227-4375",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/versatica/mediasoup/issues/1868",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/102xxx/CVE-2026-102838.json",
-          "source": "Exploit",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://osv.dev/vulnerability/CVE-2026-102838",
-          "source": "Vendor Advisory",
-          "domain": "osv.dev"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102838",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191698"
-    },
-    {
-      "id": "PT-2026-191577",
-      "cveId": "CVE-2026-102753",
-      "score": 4.6,
-      "severity": "MEDIUM",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Appneta"
-      ],
-      "products": [
-        "Tcpreplay"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "Out of bounds Read"
-      ],
-      "cwe": [
-        "CWE-125"
-      ],
-      "description": "Tcpreplay is a suite of pcap tools for *NIX and Windows. In versions 4.5.4 and earlier, and version 4.6.0-beta1, Tcpreplay misjudges IPv6 header boundaries while locating the transport-layer header. Processing a capture containing malformed IPv6 packets can cause a heap out-of-bounds read and crash the program. The read occurs in get layer4 v6 during parsing of captured traffic. Versions 4.5.5 and 4.6.0-beta2 fix the issue.",
-      "references": [
-        {
-          "url": "https://github.com/appneta/tcpreplay/releases/tag/v4.6.0-beta2",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/appneta/tcpreplay/security/advisories/GHSA-jj65-mrgg-f5fx",
-          "source": "Exploit",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/appneta/tcpreplay/commit/9d291ec9855fbb08271a59c3463ca4dc60787ad6",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/appneta/tcpreplay/commit/fb18948ecdfefd30ec1e9add25437094fd45ebb6",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/appneta/tcpreplay/releases/tag/v4.5.5",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/102xxx/CVE-2026-102753.json",
-          "source": "Exploit",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102753",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://osv.dev/vulnerability/CVE-2026-102753",
-          "source": "Vendor Advisory",
-          "domain": "osv.dev"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191577"
-    },
-    {
-      "id": "PT-2026-191560",
-      "cveId": "CVE-2026-158955",
-      "score": 4.7,
-      "severity": "MEDIUM",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Holyarrs"
-      ],
-      "products": [
-        "Holyarrs"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "Improper Privilege Management"
-      ],
-      "cwe": [
-        "CWE-269"
-      ],
-      "description": "HolyArrs before 1.3.20 contains an improper privilege management vulnerability that allows admin-scoped API key holders to create browser sign-in credentials through the password and two-factor setup routes. Attackers can set a first password on passwordless accounts or enroll their own two-factor secret to gain full browser sessions and lock out owners.",
-      "references": [
-        {
-          "url": "https://github.com/HolyArrs/HolyArrs/security/advisories/GHSA-jrcp-34mp-h878",
-          "source": "Exploit",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HolyArrs/HolyArrs/blob/1.3.19/app/backend/internal/accounts/scope_routes.go#L133-L135",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HolyArrs/HolyArrs/blob/1.1.3/app/backend/internal/accounts/users.go#L460-L461",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HolyArrs/HolyArrs/commit/dc18c5ab9b0cb1e10803af0bdc375bb2d270994d",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HolyArrs/HolyArrs/blob/1.3.19/app/backend/internal/accounts/two_factor.go#L257-L335",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HolyArrs/HolyArrs/releases/tag/1.3.20",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HolyArrs/HolyArrs/commit/002c6808fafee262cbc9f70e5d76fa276cd38314",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/158xxx/CVE-2026-158955.json",
-          "source": "Exploit",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191560"
-    },
-    {
-      "id": "PT-2026-191562",
-      "cveId": "CVE-2026-158957",
-      "score": 5.4,
-      "severity": "MEDIUM",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Holyarrs"
-      ],
-      "products": [
-        "Holyarrs"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [],
-      "cwe": [
-        "CWE-441"
-      ],
-      "description": "HolyArrs before 1.3.19 contains an allow-list bypass vulnerability in the plugin egress proxy that allows malicious plugins to reach unapproved hosts by abusing (*ProxyHandle).handle in netproxy.go, which checks only the first host name per connection. Attackers can tunnel via CONNECT to port 80, pipeline requests after Upgrade headers, or use unchecked SNI on CONNECT :443 to exchange data with unapproved sites sharing the same IP.",
-      "references": [
-        {
-          "url": "https://github.com/HolyArrs/HolyArrs/releases/tag/1.3.19",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HolyArrs/HolyArrs/security/advisories/GHSA-5g2f-xq98-wmqm",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HolyArrs/HolyArrs/commit/7119d17f18b305b94eb154c4f090e75c745d56e5",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HolyArrs/HolyArrs/commit/c698c3be851cc39909e0e90d41496eb1ff7d5ae9",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HolyArrs/HolyArrs/blob/1.3.18/app/backend/internal/plugins/netproxy.go#L274-L348",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158957",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://osv.dev/vulnerability/CVE-2026-158957",
-          "source": "Vendor Advisory",
-          "domain": "osv.dev"
-        },
-        {
-          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/158xxx/CVE-2026-158957.json",
-          "source": "Exploit",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191562"
-    },
-    {
-      "id": "PT-2026-191723",
-      "cveId": "CVE-2026-156869",
-      "score": 8.4,
-      "severity": "HIGH",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Chainguard"
-      ],
-      "products": [
-        "Melange"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "OS Command Injection"
-      ],
-      "cwe": [
-        "CWE-78"
-      ],
-      "description": "Chainguard melange through version 0.59.0 allows an attacker to execute arbitrary commands on the host when a user or automated job runs melange license-check on a crafted .melange.yaml file or an APK containing one. During source extraction, melange inserts unescaped values from fetch and git-checkout steps into a shell script and executes it outside the build sandbox. The commands run with the privileges of the account invoking melange. Version 0.59.1 fixes this issue.",
-      "references": [
-        {
-          "url": "https://github.com/chainguard-dev/melange/security/advisories/GHSA-w4g6-4fqv-mh9x",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/156xxx/CVE-2026-156869.json",
-          "source": "Exploit",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://osv.dev/vulnerability/CVE-2026-156869",
-          "source": "Vendor Advisory",
-          "domain": "osv.dev"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156869",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191723"
-    },
-    {
-      "id": "PT-2026-191523",
-      "cveId": "CVE-2026-158321",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Mealie Recipes"
-      ],
-      "products": [
-        "Mealie"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "IDOR"
-      ],
-      "cwe": [
-        "CWE-639"
-      ],
-      "description": "Mealie is a self-hosted recipe manager and meal planner. Before 3.31.0, partial recipe updates resolve an ingredient’s referencedRecipe without checking group membership. An authenticated user with permission to edit a recipe can receive the contents of a private recipe from another group in the update response, including ingredients and instructions, even though direct access to that recipe is denied. Version 3.31.0 fixes the issue.",
-      "references": [
-        {
-          "url": "https://github.com/mealie-recipes/mealie/pull/8972",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-j9x8-cw6m-x8q8",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://osv.dev/vulnerability/CVE-2026-158321",
-          "source": "Vendor Advisory",
-          "domain": "osv.dev"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158321",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/158xxx/CVE-2026-158321.json",
-          "source": "Exploit",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191523"
-    },
-    {
-      "id": "PT-2026-191728",
-      "cveId": "CVE-2026-158229",
-      "score": 8.6,
-      "severity": "HIGH",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Google"
-      ],
-      "products": [
-        "Agent Mesh"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "Incorrect Authorization"
-      ],
-      "cwe": [
-        "CWE-863"
-      ],
-      "description": "Incorrect Authorization in the control plane POST /sts/token handler (HandleSTSToken and resolveEgressAudience in internal/controlplane/sts.go) in Google Agent Mesh (github.com/google/agentmesh) versions v0.1.0-rc.9 through v0.2.0 (fixed in v0.3.0). When an egress destination pinned no audience, resolveEgressAudience accepted the caller-supplied audience verbatim, including an audience pinned for a different brokered destination (such as a GCP Workload Identity Pool provider or sts.amazonaws.com). An enrolled node authorized for a broker-less destination could mint a signed border JWT accepted by another destination's cloud IAM trust policy, bypassing served by, task attenuation, and standing policy for that destination. Fixed in v0.3.0 by deriving the border JWT audience exclusively from egress policy and rejecting any request whose requested or default audience conflicts with another destination's pinned audience.",
-      "references": [
-        {
-          "url": "https://github.com/google/agentmesh/releases/tag/v0.3.0",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/google/agentmesh/commit/3e0ef50f74d088dbc4f787948a1ca08beec8a252",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/google/agentmesh/security/advisories/GHSA-gwq9-733j-cg85",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158229",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://osv.dev/vulnerability/CVE-2026-158229",
-          "source": "Vendor Advisory",
-          "domain": "osv.dev"
-        },
-        {
-          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/158xxx/CVE-2026-158229.json",
-          "source": "Exploit",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/google/agentmesh",
-          "source": "Note",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191728"
-    },
-    {
-      "id": "PT-2026-191591",
-      "cveId": "CVE-2026-158989",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Gnu"
-      ],
-      "products": [
-        "Libredwg"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "Use After Free"
-      ],
-      "cwe": [
-        "CWE-416"
-      ],
-      "description": "GNU LibreDWG 0.12 before 0.15 contains a heap use-after-free vulnerability in dwg add POLYLINE 2D, dwg add POLYLINE 3D, dwg add POLYLINE PFACE and dwg add POLYLINE MESH in src/dwg api.c, where a stale Dwg Object pointer is used after the object array is reallocated. Attackers can supply a polyline with enough vertices to a program using the add API, triggering realloc during vertex insertion, to crash the application or corrupt freed heap memory.",
-      "references": [
-        {
-          "url": "https://github.com/LibreDWG/libredwg/blob/0.14/src/dwg_api.c#L26225-L26290",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/LibreDWG/libredwg/commit/3e7b37bcfc1344a2d3c29c94ddd23472dc32f3c8",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/LibreDWG/libredwg/security/advisories/GHSA-vj62-wp5x-vw7v",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/LibreDWG/libredwg/security/advisories/GHSA-c5qq-r34g-qgpc",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/LibreDWG/libredwg",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/LibreDWG/libredwg/releases/tag/0.15",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://osv.dev/vulnerability/CVE-2026-158989",
-          "source": "Vendor Advisory",
-          "domain": "osv.dev"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158989",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191591"
-    },
-    {
-      "id": "PT-2026-191652",
-      "cveId": "CVE-2026-120759",
-      "score": 6.8,
-      "severity": "MEDIUM",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Hdf"
-      ],
-      "products": [
-        "Hdf5"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "Out of bounds Read",
-        "Untrusted Pointer Dereference",
-        "NULL Pointer Dereference"
-      ],
-      "cwe": [
-        "CWE-125",
-        "CWE-822",
-        "CWE-476"
-      ],
-      "description": "An out-of-bounds read in the h5str render bin output() function in java/src-jni/jni/h5util.c of the Java Native Interface (JNI) library in HDF5 versions 1.10.0 through 2.3.0 allows attackers to cause a denial of service (JVM crash), or possibly to disclose process memory into the exported output, via a crafted HDF5 file containing a dataset, attribute, array, or sequence with more than one variable-length string. The file must be exported in binary form with H5.H5export dataset() or H5.H5export attribute(). When it writes a variable-length string, the function replaces the element size used to step through the data buffer with the string's length, so the next string pointer is read from the wrong offset and then dereferenced. A NULL variable-length string causes a NULL pointer dereference in the same code.",
-      "references": [
-        {
-          "url": "https://github.com/HDFGroup/hdf5/commit/c8cc1110e7",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HDFGroup/hdf5/security/advisories/GHSA-q4jg-m58m-r8c6",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HDFGroup/hdf5/pull/6882",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120759",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://osv.dev/vulnerability/CVE-2026-120759",
-          "source": "Vendor Advisory",
-          "domain": "osv.dev"
-        },
-        {
-          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/120xxx/CVE-2026-120759.json",
-          "source": "Exploit",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191652"
-    },
-    {
-      "id": "PT-2026-191735",
-      "cveId": "CVE-2026-159042",
-      "score": 8.5,
-      "severity": "HIGH",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Hdf"
-      ],
-      "products": [
-        "Hdf5"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "Integer Overflow",
-        "Memory Corruption"
-      ],
-      "cwe": [
-        "CWE-190",
-        "CWE-787",
-        "CWE-1284"
-      ],
-      "description": "A heap buffer overflow in H5G dense build table() in src/H5Gdense.c and H5A dense build table() in src/H5Aint.c in HDF5 through 2.3.0 allows attackers to cause a denial of service, and possibly to execute arbitrary code, via a crafted HDF5 file whose version 2 B-tree header records a total record count that does not match the records in the tree. The total is read from the file in H5B2 cache hdr deserialize(), and nothing checks it against the root node's record count, the tree's maximum capacity, or the totals in the child nodes. It sizes the link or attribute table built when a dense group's links or a dense object's attributes are iterated or accessed by index. A total smaller than the actual number of records makes the build callbacks write pointers past the end of the table. A large total makes the size calculation wrap or request an excessive allocation. Index lookups based on the total also read past the end of a node's records.",
-      "references": [
-        {
-          "url": "https://github.com/HDFGroup/hdf5/pull/6935",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HDFGroup/hdf5/security/advisories/GHSA-568g-43wh-xm7g",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HDFGroup/hdf5/security/advisories/GHSA-wv3h-fwx2-9qcr",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HDFGroup/hdf5/security/advisories/GHSA-qpf2-q3g7-qxh3",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/HDFGroup/hdf5/commit/6ce446909857bf73a5e3f695523fbd17a93aae65",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159042",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/159xxx/CVE-2026-159042.json",
-          "source": "Exploit",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://osv.dev/vulnerability/CVE-2026-159042",
-          "source": "Vendor Advisory",
-          "domain": "osv.dev"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191735"
-    },
-    {
-      "id": "PT-2026-191590",
-      "cveId": "CVE-2026-158988",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Requarks"
-      ],
-      "products": [
-        "Wiki.Js"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "Incorrect Authorization"
-      ],
-      "cwe": [
-        "CWE-863"
-      ],
-      "description": "Wiki.js 3.0.0 before 3.7.0 contains an incorrect authorization vulnerability in the GET / api/sites/:siteId/watching route that checks read access only when a watch is created. Authenticated users who watched a page before losing read access, or before it returned to draft, can keep retrieving its current title, description, path, locale and update time.",
-      "references": [
-        {
-          "url": "https://github.com/requarks/wiki/releases/tag/3.7.0",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/requarks/wiki/commit/454ff6f4b5a6385865ab49f74223906d400e68a7",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/requarks/wiki/blob/3.6.1/backend/api/watching.ts#L169-L204",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/requarks/wiki/blob/3.6.1/backend/models/pageWatching.ts#L82-L99",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/requarks/wiki/security/advisories/GHSA-p7g3-8mjh-gp8m",
-          "source": "Exploit",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/requarks/wiki",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158988",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://osv.dev/vulnerability/CVE-2026-158988",
-          "source": "Vendor Advisory",
-          "domain": "osv.dev"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191590"
-    },
-    {
-      "id": "PT-2026-191814",
-      "cveId": "CVE-2026-159159",
-      "score": 9.1,
-      "severity": "CRITICAL",
-      "created": "2026-12-23",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Pb33F"
-      ],
-      "products": [
-        "Libopenapi-Validator"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [],
-      "cwe": [
-        "CWE-436"
-      ],
-      "description": "libopenapi-validator before 0.16.3 contains an authentication bypass vulnerability in ValidateHttpRequest path matching because the radix tree lookupRecursive() compares escaped path segments without percent-decoding. Unauthenticated attackers can send percent-encoded paths that validate against public parameterized operations while Go routers dispatch them to handlers requiring authentication.",
-      "references": [
-        {
-          "url": "https://github.com/pb33f/libopenapi-validator/commit/70dff799906e8a22774d756e0974e2a67b15a419",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/pb33f/libopenapi-validator/releases/tag/v0.16.3",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/pb33f/libopenapi-validator/blob/v0.16.2/radix/tree.go#L137-L159",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/pb33f/libopenapi-validator/security/advisories/GHSA-jqw8-43g9-626f",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159159",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://vulncheck.com/advisories/libopenapi-validator-before-0.16.3-security-requirement-bypass-via-percent-encoded-path-segments",
-          "source": "Note",
-          "domain": "vulncheck.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191814"
-    },
-    {
-      "id": "PT-2026-191827",
-      "cveId": "CVE-2026-159172",
-      "score": 7.1,
-      "severity": "HIGH",
-      "created": "2026-12-23",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Jovandeginste"
-      ],
-      "products": [
-        "Workout-Tracker"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [],
-      "cwe": [
-        "CWE-73"
-      ],
-      "description": "Workout-tracker before 3.1.0 contains a path traversal vulnerability that allows authenticated low-privileged users to import files from arbitrary directories by setting the auto import directory profile field. Attackers can point the field at another user's import folder via POST /user/profile to obtain their GPS workout tracks and move the files away.",
-      "references": [
-        {
-          "url": "https://github.com/jovandeginste/workout-tracker/releases/tag/v3.1.0",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/jovandeginste/workout-tracker/blob/v3.0.3/pkg/database/profile.go#L23",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/jovandeginste/workout-tracker/blob/v3.0.3/pkg/app/background.go#L105-L156",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/jovandeginste/workout-tracker/pull/989",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/jovandeginste/workout-tracker/commit/b73170912343acb52d8f97dc0d887227c9feacde",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159172",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://vulncheck.com/advisories/workout-tracker-before-3.1.0-arbitrary-directory-import-via-auto-import-directory",
-          "source": "Note",
-          "domain": "vulncheck.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191827"
-    },
-    {
-      "id": "PT-2026-191558",
-      "cveId": "CVE-2026-158953",
-      "score": 7.8,
-      "severity": "HIGH",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Bufbuild"
-      ],
-      "products": [
-        "Protoc-Gen-Validate"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "Eval Injection"
-      ],
-      "cwe": [
-        "CWE-95"
-      ],
-      "description": "protoc-gen-validate before 1.3.4 contains a code injection vulnerability in its Python runtime validator that allows attackers to execute Python code via unquoted schema rule values passed to exec(). Attackers can supply a crafted .proto schema with malicious byte rule values or Any type URLs to run injected expressions when validate() is called.",
-      "references": [
-        {
-          "url": "https://github.com/bufbuild/protoc-gen-validate/blob/v1.3.3/python/protoc_gen_validate/validator.py#L62-L69",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/bufbuild/protoc-gen-validate/releases/tag/v1.3.4",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/bufbuild/protoc-gen-validate/security/advisories/GHSA-qv5c-686g-cpjg",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/bufbuild/protoc-gen-validate/commit/3b9f21bb5c827b2984018bbe2a2cb32c14b0f6d9",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/bufbuild/protoc-gen-validate/blob/v1.3.3/python/protoc_gen_validate/validator.py#L948-L961",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://vulncheck.com/advisories/protoc-gen-validate-before-1.3.4-code-injection-via-python-validator-byte-rules",
-          "source": "Note",
-          "domain": "vulncheck.com"
-        },
-        {
-          "url": "https://github.com/bufbuild/protoc-gen-validate",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/158xxx/CVE-2026-158953.json",
-          "source": "Exploit",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191558"
-    },
-    {
-      "id": "PT-2026-191495",
-      "cveId": "CVE-2026-158886",
-      "score": 7.5,
-      "severity": "HIGH",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Osmocom"
-      ],
-      "products": [
-        "Libosmocore"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "NULL Pointer Dereference"
-      ],
-      "cwe": [
-        "CWE-476"
-      ],
-      "description": "Osmocom libosmocore 1.13.0 through 1.14.2 contains a NULL pointer dereference vulnerability in iofd handle segmented read() in src/core/osmo io.c that passes a NULL message buffer to read callbacks. Remote unauthenticated attackers can crash osmo-bsc by sending a 3-octet IPA header declaring an oversized payload to its Abis/IP OML or RSL port.",
-      "references": [
-        {
-          "url": "https://github.com/osmocom/libosmocore/blob/1.14.2/src/core/osmo_io.c#L465-L472",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/osmocom/libosmocore/commit/ef43797722b4e3c436502e0d663e593d1b9da3bc",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://vulncheck.com/advisories/osmocom-libosmocore-1.13.0-through-1.14.2-null-pointer-dereference-via-iofd-handle-segmented-read",
-          "source": "Note",
-          "domain": "vulncheck.com"
-        },
-        {
-          "url": "https://osmocom.org/issues/7144",
-          "source": "Exploit",
-          "domain": "osmocom.org"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158886",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191495"
-    },
-    {
-      "id": "PT-2026-191541",
-      "cveId": "CVE-2026-158936",
-      "score": 5.4,
-      "severity": "MEDIUM",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Gravitee"
-      ],
-      "products": [
-        "Gravitee Api Management"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "IDOR"
-      ],
-      "cwe": [
-        "CWE-639"
-      ],
-      "description": "Gravitee API Management 4.9.0 before 4.9.38, 4.10.0 before 4.10.34, 4.11.0 before 4.11.31, and 4.12.0 before 4.12.24 contains an authorization bypass vulnerability in the Automation API subscription import endpoint that allows authenticated users to subscribe to other APIs' plans. Attackers with API SUBSCRIPTION rights on one API can supply another API's plan id as planHrid to create auto-accepted subscriptions with chosen API keys, bypassing manual approval and accessing that API through the Gateway.",
-      "references": [
-        {
-          "url": "https://github.com/gravitee-io/gravitee-api-management/commit/7fb26c5bc7489dd2274a1d6e10fffc4cd9d559e5",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/gravitee-io/gravitee-api-management/commit/36d09e7f6f93cda80c29cbe351189b95a21f6418",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/gravitee-io/gravitee-api-management/commit/94338115a14cecbcfb1a55f887a1acdca39b1a92",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/gravitee-io/gravitee-api-management/blob/4.12.20/gravitee-apim-rest-api/gravitee-apim-rest-api-automation/gravitee-apim-rest-api-automation-rest/src/main/java/io/gravitee/apim/rest/api/automation/resource/ApiSubscriptionsResource.java#L66-L110",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/gravitee-io/gravitee-api-management/commit/a7313dec9561bb01eee9bb65c0520e1c0a60761e",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/gravitee-io/gravitee-api-management/commit/d80c1294240863f27f76d6f5a34818a092210796",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/gravitee-io/gravitee-api-management/blob/4.12.20/gravitee-apim-rest-api/gravitee-apim-rest-api-service/src/main/java/io/gravitee/apim/infra/domain_service/subscription/SubscriptionCRDDomainServiceImpl.java#L78-L116",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/gravitee-io/gravitee-api-management/pull/21601",
-          "source": "Patch",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191541"
-    },
-    {
-      "id": "PT-2026-191502",
-      "cveId": "CVE-2026-158897",
-      "score": 9.8,
-      "severity": "CRITICAL",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Shy3130"
-      ],
-      "products": [
-        "Tick-Stock-Panel"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Code Injection"
-      ],
-      "cwe": [
-        "CWE-94"
-      ],
-      "description": "tick-stock-panel before 0.1.86 contains a code injection vulnerability that allows unauthenticated attackers to bypass strategy code safety checks by sending a client-controlled strict flag set to false. Attackers can save Python strategies through POST /api/strategies/code/save, or use dunder attribute chains to evade the AST denylist, and the code runs via exec module on the host.",
-      "references": [
-        {
-          "url": "https://github.com/shy3130/tick-stock-panel/blob/v0.1.85/backend/app/strategy/engine.py#L171-L178",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/shy3130/tick-stock-panel/blob/v0.1.85/backend/app/strategy/ai_generator.py#L123-L144",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/shy3130/tick-stock-panel/pull/122",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/shy3130/tick-stock-panel/blob/v0.1.85/backend/app/api/strategy.py#L428-L448",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/shy3130/tick-stock-panel/commit/f470e46f2b1097bf5e8af999d06d9f1a360a2458",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/shy3130/tick-stock-panel/blob/v0.1.85/backend/app/api/strategy.py#L665-L670",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158897",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://vulncheck.com/advisories/tick-stock-panel-before-0.1.86-code-injection-via-strategy-code-save-endpoint",
-          "source": "Note",
-          "domain": "vulncheck.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191502"
-    },
-    {
-      "id": "PT-2026-191520",
-      "cveId": "CVE-2026-151656",
-      "score": 7.8,
-      "severity": "HIGH",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Red Hat"
-      ],
-      "products": [
-        "Red Hat Enterprise Linux 10",
-        "Red Hat Enterprise Linux 6",
-        "Red Hat Enterprise Linux 7",
-        "Red Hat Enterprise Linux 8",
-        "Red Hat Enterprise Linux 9"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [],
-      "cwe": [
-        "CWE-73"
-      ],
-      "description": "A flaw was found in rsyslog. A local user can exploit this vulnerability to achieve privilege escalation and gain full administrative control of the system. By redirecting their session terminal path to point to an arbitrary file, an attacker causes the root-privileged logging service to overwrite that file when emergency messages are issued. This unauthorized file modification allows the local user to execute arbitrary code as the root user.",
-      "references": [
-        {
-          "url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-2vfx-pj53-8x2c",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151656",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://access.redhat.com/security/cve/CVE-2026-151656",
-          "source": "Note",
-          "domain": "access.redhat.com"
-        },
-        {
-          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2598171",
-          "source": "Note",
-          "domain": "bugzilla.redhat.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191520"
-    },
-    {
-      "id": "PT-2026-191559",
-      "cveId": "CVE-2026-158954",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Violentmonkey"
-      ],
-      "products": [
-        "Violentmonkey"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Incorrect Authorization"
-      ],
-      "cwe": [
-        "CWE-863"
-      ],
-      "description": "Violentmonkey 2.35.1 before 2.50.7 contains an incorrect authorization vulnerability in the CookieList handler that allows userscripts to read subdomain cookies by checking only the requested domain. A malicious userscript granted GM cookie and matched on a parent domain can call GM cookie.list to read cookies of subdomains it cannot run on.",
-      "references": [
-        {
-          "url": "https://github.com/violentmonkey/violentmonkey/releases/tag/v2.50.7",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/violentmonkey/violentmonkey/pull/2781",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/violentmonkey/violentmonkey/commit/df332759604d07c1e073509e6fe5db03397ea4e9",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/violentmonkey/violentmonkey/blob/v2.50.6/src/background/utils/cookies.js#L75-L80",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/violentmonkey/violentmonkey/blob/v2.50.6/src/background/utils/cookies.js#L18-L24",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158954",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://vulncheck.com/advisories/violentmonkey-2.35.1-before-2.50.7-incorrect-authorization-via-gm-cookie-list",
-          "source": "Note",
-          "domain": "vulncheck.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191559"
-    },
-    {
-      "id": "PT-2026-191678",
-      "cveId": "CVE-2026-158559",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "vendors": [
-        "Defaultfuction"
-      ],
-      "products": [
-        "Sales/Inventory System"
-      ],
-      "hasFix": true,
-      "hasExploits": true,
-      "impacts": [
-        "SQL injection",
-        "Special Elements Injection"
-      ],
-      "cwe": [
-        "CWE-89",
-        "CWE-74"
-      ],
-      "description": "A vulnerability has been found in DefaultFuction Sales-and-Inventory-System up to 999bfdb3e1fec809e2db9d511cad13183ce04c94. Affected by this issue is some unknown functionality of the file /pages/inv edit1.php. Such manipulation of the argument idd leads to sql injection. It is possible to launch the attack remotely. The exploit has been disclosed to the public and may be used. This product takes the approach of rolling releases to provide continious delivery. Therefore, version details for affected and updated releases are not available. The project was informed of the problem early through an issue report but has not responded yet.",
-      "references": [
-        {
-          "url": "https://github.com/DefaultFuction/Sales-and-Inventory-System/issues/8",
-          "source": "Exploit",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://vuldb.com/cve/CVE-2026-158559",
-          "source": "Note",
-          "domain": "vuldb.com"
-        },
-        {
-          "url": "https://vuldb.com/vuln/464301",
-          "source": "Note",
-          "domain": "vuldb.com"
-        },
-        {
-          "url": "https://vuldb.com/submit/1155017",
-          "source": "Note",
-          "domain": "vuldb.com"
-        },
-        {
-          "url": "https://github.com/DefaultFuction/Sales-and-Inventory-System",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158559",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://vuldb.com/vuln/464301/cti",
-          "source": "Note",
-          "domain": "vuldb.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-191678"
+      "url": "https://dbu.gs/vulnerability/PT-2026-192124"
     }
   ]
 }
