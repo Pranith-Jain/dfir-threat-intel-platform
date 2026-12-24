@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T17:10:02.120Z",
+  "generatedAt": "2026-12-24T22:11:11.963Z",
   "upstream": {
     "site": "https://dbu.gs",
     "home": "https://dbu.gs/",
@@ -9,7 +9,7 @@
   "stats": {
     "vulnerabilities": 50,
     "trends": 30,
-    "withExploits": 0,
+    "withExploits": 4,
     "withFix": 50
   },
   "trends": [
@@ -162,8 +162,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
-          "DoS"
+          "DoS",
+          "RCE"
         ],
         "cwe": [],
         "description": "",
@@ -212,8 +212,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "Out of bounds Read"
         ],
         "cwe": [],
@@ -263,8 +263,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "Heap Based Buffer Overflow"
         ],
         "cwe": [],
@@ -313,8 +313,8 @@
         "hasExploits": false,
         "impacts": [
           "RCE",
-          "OS Command Injection",
-          "Missing Authentication"
+          "Missing Authentication",
+          "OS Command Injection"
         ],
         "cwe": [],
         "description": "",
@@ -418,8 +418,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "Use After Free"
         ],
         "cwe": [],
@@ -471,8 +471,8 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
           "LPE",
           "Use After Free"
         ],
@@ -686,6 +686,59 @@
     },
     {
       "rank": 14,
+      "postsCount": 7,
+      "tweets": 12,
+      "audience": 668,
+      "retweets": 4,
+      "lastTweets": [
+        {
+          "url": "https://t.me/securixy_kz/1477",
+          "text": "🚨 Windows SMB - обход криптографической защиты, патча пока нет CVE-2026-126983 | CVSS 7.4 (HIGH)\n\nНа фоне последних критических уязвимостей эта новость особенно интересна с точки зрения безопасности корпоративной инфраструктуры.\n\nMicrosoft предупредила об уязвимости в SMB 3.1.1, позволяющей подделывать криптографические подписи запросов и ответов из-за повторного использования nonce в алгоритме AES-GMAC.\nЗлоумышленник, способный перехватывать сетевой трафик (MitM), потенциально может читать, изменять и удалять файлы с привилегиями авторизованного пользователя.\nСамое неприятное, что даже обязательный SMB Signing в данном сценарии не гарантирует защиту от подмены трафика.\nЭто не RCE и не классический Auth Bypass. Однако, учитывая повсеместное использование SMB в корпоративных сетях и доверие к механизму SMB Signing, уязвимость определенно заслуживает внимания.\n\n📌 Затронуты: Windows 11, Windows Server 2022/2025 и ряд версий Samba начиная с 4.15.0.\nДля Samba исправления уже доступны, а Microsoft пока предлагает временные меры защиты.\n\n🛡 Рекомендации:\n1. Принудительно включить SMB Encryption.\n2. Исключить AES-GMAC в пользу AES-CMAC.\n3. Отключить SMB Multichannel.\n4. Ограничить доступ к TCP/445 доверенными сетевыми сегментами.\n\n⚠️ Для систем с SMB over RDMA Microsoft рекомендует использовать SMB Encryption, поскольку изменение алгоритма подписи может привести к BSOD.\nПо состоянию на 24 декабря 2026 года патч для Windows отсутствует. Подтвержденных случаев эксплуатации в реальных атаках пока нет.\n\n🔗 Microsoft Security Advisory:\nhttps://msrc.microsoft.com/update-guide/vulnerability/ADV260003\n🔗 Samba Security Advisory:\nhttps://www.samba.org/samba/security/CVE-2026-126983.html\n#Microsoft #Windows #SMB #Samba #CVE #MitM #Cryptography #Pentest #BlueTeam #ИБ",
+          "published": "2026-12-24 12:20:36"
+        },
+        {
+          "url": "https://t.me/thehackernews/11018",
+          "text": "‼️ BREAKING - Microsoft warns of an UNPATCHED SMB flaw in Windows 11 and Windows Server.\n\nAttackers who intercept AES-GMAC-signed traffic could read, modify or delete files without a server account.\n\nNo Windows patch yet for CVE-2026-126983.\n\nDetails and 3 mitigations → https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+          "published": "2026-12-24 06:35:57"
+        },
+        {
+          "url": "https://t.me/cveNotify/530830",
+          "text": "🚨 CVE-2026-126983\nA **nonce reuse** flaw has been found in the smb2_signing_calc_signature() function in libcli/smb/smb2_signing.c of SMB3 signing in the **Samba** package. AES-128-GMAC builds its signature nonce from the SMB message id. Those ids are unique on one connection and start again when the session is bound to another connection, while the binding exchange stays on the existing session's signing key. The server also signs the error reply to a session-setup request that carries an invalid signature, using the signing key of the session named in the request and the message id from that request. A network attacker or user who can intercept the traffic can collect two signatures under the same key and nonce, then forge signed requests and responses for that session. The attacker can read the files available to that user, which discloses those files, and can change them.\n\n🎖@cveNotify",
+          "published": "2026-12-21 18:23:08"
+        }
+      ],
+      "vulnerability": {
+        "id": "PT-2026-177575",
+        "cveId": "CVE-2026-126983",
+        "score": null,
+        "severity": "",
+        "created": "2026-12-10",
+        "updated": "2026-12-24",
+        "vendors": [
+          "Linux Mint",
+          "Rocky Linux",
+          "Samba",
+          "Canonical"
+        ],
+        "products": [
+          "Linuxmint",
+          "Rocky Linux",
+          "Samba",
+          "Ubuntu"
+        ],
+        "hasFix": false,
+        "hasExploits": true,
+        "impacts": [
+          "RCE"
+        ],
+        "cwe": [],
+        "description": "",
+        "references": [],
+        "url": "https://dbu.gs/vulnerability/PT-2026-177575"
+      }
+    },
+    {
+      "rank": 15,
       "postsCount": 91,
       "tweets": 145,
       "audience": 102253,
@@ -723,67 +776,14 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "Improper Access Control",
           "Missing Authorization",
-          "Incorrect Authorization"
+          "Incorrect Authorization",
+          "Improper Access Control"
         ],
         "cwe": [],
         "description": "",
         "references": [],
         "url": "https://dbu.gs/vulnerability/PT-2026-183648"
-      }
-    },
-    {
-      "rank": 15,
-      "postsCount": 6,
-      "tweets": 12,
-      "audience": 668,
-      "retweets": 4,
-      "lastTweets": [
-        {
-          "url": "https://t.me/securixy_kz/1477",
-          "text": "🚨 Windows SMB - обход криптографической защиты, патча пока нет CVE-2026-126983 | CVSS 7.4 (HIGH)\n\nНа фоне последних критических уязвимостей эта новость особенно интересна с точки зрения безопасности корпоративной инфраструктуры.\n\nMicrosoft предупредила об уязвимости в SMB 3.1.1, позволяющей подделывать криптографические подписи запросов и ответов из-за повторного использования nonce в алгоритме AES-GMAC.\nЗлоумышленник, способный перехватывать сетевой трафик (MitM), потенциально может читать, изменять и удалять файлы с привилегиями авторизованного пользователя.\nСамое неприятное, что даже обязательный SMB Signing в данном сценарии не гарантирует защиту от подмены трафика.\nЭто не RCE и не классический Auth Bypass. Однако, учитывая повсеместное использование SMB в корпоративных сетях и доверие к механизму SMB Signing, уязвимость определенно заслуживает внимания.\n\n📌 Затронуты: Windows 11, Windows Server 2022/2025 и ряд версий Samba начиная с 4.15.0.\nДля Samba исправления уже доступны, а Microsoft пока предлагает временные меры защиты.\n\n🛡 Рекомендации:\n1. Принудительно включить SMB Encryption.\n2. Исключить AES-GMAC в пользу AES-CMAC.\n3. Отключить SMB Multichannel.\n4. Ограничить доступ к TCP/445 доверенными сетевыми сегментами.\n\n⚠️ Для систем с SMB over RDMA Microsoft рекомендует использовать SMB Encryption, поскольку изменение алгоритма подписи может привести к BSOD.\nПо состоянию на 24 декабря 2026 года патч для Windows отсутствует. Подтвержденных случаев эксплуатации в реальных атаках пока нет.\n\n🔗 Microsoft Security Advisory:\nhttps://msrc.microsoft.com/update-guide/vulnerability/ADV260003\n🔗 Samba Security Advisory:\nhttps://www.samba.org/samba/security/CVE-2026-126983.html\n#Microsoft #Windows #SMB #Samba #CVE #MitM #Cryptography #Pentest #BlueTeam #ИБ",
-          "published": "2026-12-24 12:20:36"
-        },
-        {
-          "url": "https://t.me/thehackernews/11018",
-          "text": "‼️ BREAKING - Microsoft warns of an UNPATCHED SMB flaw in Windows 11 and Windows Server.\n\nAttackers who intercept AES-GMAC-signed traffic could read, modify or delete files without a server account.\n\nNo Windows patch yet for CVE-2026-126983.\n\nDetails and 3 mitigations → https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
-          "published": "2026-12-24 06:35:57"
-        },
-        {
-          "url": "https://twitter.com/vulnipulse/status/2132919634861166604",
-          "text": "5 more CVEs in this batch:\nCVE-2026-109411 (HIGH) Samba Vulnerability in NetApp Products\nCVE-2026-110538 (HIGH) Samba Vulnerability in NetApp Products\nCVE-2026-126983 (HIGH) Samba Vulnerability in NetApp Products",
-          "published": "2026-12-15 19:24:03"
-        }
-      ],
-      "vulnerability": {
-        "id": "PT-2026-177575",
-        "cveId": "CVE-2026-126983",
-        "score": null,
-        "severity": "",
-        "created": "2026-12-10",
-        "updated": "2026-12-24",
-        "vendors": [
-          "Linux Mint",
-          "Rocky Linux",
-          "Samba",
-          "Canonical"
-        ],
-        "products": [
-          "Linuxmint",
-          "Rocky Linux",
-          "Samba",
-          "Ubuntu"
-        ],
-        "hasFix": false,
-        "hasExploits": true,
-        "impacts": [
-          "RCE"
-        ],
-        "cwe": [],
-        "description": "",
-        "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2026-177575"
       }
     },
     {
@@ -835,56 +835,6 @@
     },
     {
       "rank": 17,
-      "postsCount": 62,
-      "tweets": 1458,
-      "audience": 16092964,
-      "retweets": 14458,
-      "lastTweets": [
-        {
-          "url": "https://twitter.com/secdim/status/2127678681908973670",
-          "text": "OpenSSL CVE-2026-121481 (CVSS 9.8): an integer overflow in EVP_EncodeBlock() leads to a heap buffer overflow, potentially crashing the application. Explore both in our C challenges Heap Buffer Overflow.c and Integer Overflow.c. Can you fix the security bugs?\n\n#OpenSSL #AppSec https://t.co/NIdrPnazp4",
-          "published": "2026-12-01 08:18:22"
-        },
-        {
-          "url": "https://twitter.com/flexdinesh/status/2126089192203800925",
-          "text": "OpenSSL: Buffer overflow in EVP_EncodeBlock() (CVE-2026-121481, CVSS 9.8)\n\nhttps://t.co/S2vBupNf04",
-          "published": "2026-11-26 23:02:18"
-        },
-        {
-          "url": "https://t.me/cveNotify/482942",
-          "text": "🚨 CVE-2026-121481\nIssue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that passes an input length near INT_MAX to\nEVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting\nits own memory, but it must itself supply such a length.\n\nCWE: CWE-190: Integer Overflow or Wraparound\n\nDescription: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied\nlength into an output buffer that the caller allocates. The caller is expected\nto reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the\narithmetic that computes the encoded length overflows a signed integer, so the\nfunction writes more data than the documented output size. The result is a\nheap buffer overflow in the calling process.\n\nReaching this requires an application to pass an input length near INT_MAX to\nEVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode\nbuffers of that size, and the command line tools cannot practically be made to\ndo so: the limits on reading a proxy password from a file and on bignum sizes\nprevent it. An application that accepts an attacker-controlled length and\nforwards it to EVP_EncodeBlock() without its own bound check is exposed.\n\nThe severity is Low because no attacker-controlled path to the overflow is\nknown. The caller must already hold a buffer of about two gigabytes before the\ndefect can be reached.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.\n\n🎖@cveNotify",
-          "published": "2026-11-25 20:20:56"
-        }
-      ],
-      "vulnerability": {
-        "id": "PT-2026-150387",
-        "cveId": "CVE-2026-121481",
-        "score": null,
-        "severity": "",
-        "created": "2026-11-11",
-        "updated": "2026-12-22",
-        "vendors": [
-          "Openssl"
-        ],
-        "products": [
-          "Openssl"
-        ],
-        "hasFix": true,
-        "hasExploits": true,
-        "impacts": [
-          "RCE",
-          "DoS",
-          "Heap Based Buffer Overflow",
-          "Integer Overflow"
-        ],
-        "cwe": [],
-        "description": "",
-        "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2026-150387"
-      }
-    },
-    {
-      "rank": 18,
       "postsCount": 30,
       "tweets": 27,
       "audience": 7408,
@@ -928,6 +878,56 @@
         "description": "",
         "references": [],
         "url": "https://dbu.gs/vulnerability/PT-2026-184937"
+      }
+    },
+    {
+      "rank": 18,
+      "postsCount": 62,
+      "tweets": 1458,
+      "audience": 16092964,
+      "retweets": 14458,
+      "lastTweets": [
+        {
+          "url": "https://twitter.com/secdim/status/2127678681908973670",
+          "text": "OpenSSL CVE-2026-121481 (CVSS 9.8): an integer overflow in EVP_EncodeBlock() leads to a heap buffer overflow, potentially crashing the application. Explore both in our C challenges Heap Buffer Overflow.c and Integer Overflow.c. Can you fix the security bugs?\n\n#OpenSSL #AppSec https://t.co/NIdrPnazp4",
+          "published": "2026-12-01 08:18:22"
+        },
+        {
+          "url": "https://twitter.com/flexdinesh/status/2126089192203800925",
+          "text": "OpenSSL: Buffer overflow in EVP_EncodeBlock() (CVE-2026-121481, CVSS 9.8)\n\nhttps://t.co/S2vBupNf04",
+          "published": "2026-11-26 23:02:18"
+        },
+        {
+          "url": "https://t.me/cveNotify/482942",
+          "text": "🚨 CVE-2026-121481\nIssue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that passes an input length near INT_MAX to\nEVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting\nits own memory, but it must itself supply such a length.\n\nCWE: CWE-190: Integer Overflow or Wraparound\n\nDescription: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied\nlength into an output buffer that the caller allocates. The caller is expected\nto reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the\narithmetic that computes the encoded length overflows a signed integer, so the\nfunction writes more data than the documented output size. The result is a\nheap buffer overflow in the calling process.\n\nReaching this requires an application to pass an input length near INT_MAX to\nEVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode\nbuffers of that size, and the command line tools cannot practically be made to\ndo so: the limits on reading a proxy password from a file and on bignum sizes\nprevent it. An application that accepts an attacker-controlled length and\nforwards it to EVP_EncodeBlock() without its own bound check is exposed.\n\nThe severity is Low because no attacker-controlled path to the overflow is\nknown. The caller must already hold a buffer of about two gigabytes before the\ndefect can be reached.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.\n\n🎖@cveNotify",
+          "published": "2026-11-25 20:20:56"
+        }
+      ],
+      "vulnerability": {
+        "id": "PT-2026-150387",
+        "cveId": "CVE-2026-121481",
+        "score": null,
+        "severity": "",
+        "created": "2026-11-11",
+        "updated": "2026-12-22",
+        "vendors": [
+          "Openssl"
+        ],
+        "products": [
+          "Openssl"
+        ],
+        "hasFix": true,
+        "hasExploits": true,
+        "impacts": [
+          "DoS",
+          "RCE",
+          "Heap Based Buffer Overflow",
+          "Integer Overflow"
+        ],
+        "cwe": [],
+        "description": "",
+        "references": [],
+        "url": "https://dbu.gs/vulnerability/PT-2026-150387"
       }
     },
     {
@@ -1069,11 +1069,11 @@
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "RCE",
           "DoS",
+          "RCE",
+          "Path traversal",
           "Link Following",
-          "Integer Overflow",
-          "Path traversal"
+          "Integer Overflow"
         ],
         "cwe": [],
         "description": "",
@@ -1131,6 +1131,53 @@
     },
     {
       "rank": 23,
+      "postsCount": 33,
+      "tweets": 33,
+      "audience": 8787,
+      "retweets": 4,
+      "lastTweets": [
+        {
+          "url": "https://t.me/CSIRT_italia/4747",
+          "text": "‼️ #Exploited #ServiceNow: rilevato sfruttamento attivo in rete della CVE-2026-138442\n\nRischio: 🔴\n\n⚠️ Ove non provveduto, si raccomanda l’aggiornamento tempestivo del software interessato\n\n👉 link al post principale: https://t.me/CSIRT_italia/4716",
+          "published": "2026-12-24 11:07:33"
+        },
+        {
+          "url": "https://t.me/ZerodayAlert/1035",
+          "text": "9.3 по CVSS и за пределами песочницы. Критическую брешь в ServiceNow начали использовать ещё до выхода патча\n\nУязвимость CVE-2026-138442 получила оценку 9,3 балла из 10 по шкале CVSS 4.0. Разработчик подтвердил факты ограниченной эксплуатации проблемы и уведомил пострадавших клиентов напрямую. При этом точное количество затронутых организаций и степень компрометации инфраструктуры не раскрываются.\n\nПричина кроется в небезопасной рефлексии, позволяющей внешним данным влиять на выбор исполняемого кода. Злоумышленник может выйти за пределы изолирующей песочницы без необходимости предварительной авторизации. Точный технический механизм обхода ограничений безопасности пока не опубликован для широкой общественности.\n\nВ официальных документах компании обнаружено противоречие относительно фактов вредоносной активности. Канадский центр кибербезопасности также предупредил об эксплуатации уязвимости, сославшись на открытые источники. Пользователям облачных и локальных версий платформы рекомендовано срочно установить доступные обновления.\n\n#servicenow #уязвимость #кибербезопасность @ZerodayAlert\n\nhttps://www.securitylab.ru/news/585748.php",
+          "published": "2026-12-19 12:12:30"
+        },
+        {
+          "url": "https://twitter.com/JohnWPellew/status/2133891037949022295",
+          "text": "Sandbox escape in the ServiceNow AI Platform: CVE-2026-138442, CVSS 9.3. Limited exploitation was detected before remediation. Have you patched yet, and did it go clean?\nhttps://t.co/bpFnDFaVMi",
+          "published": "2026-12-18 11:44:03"
+        }
+      ],
+      "vulnerability": {
+        "id": "PT-2026-184932",
+        "cveId": "CVE-2026-138442",
+        "score": null,
+        "severity": "",
+        "created": "2026-12-17",
+        "updated": "2026-12-24",
+        "vendors": [
+          "Servicenow"
+        ],
+        "products": [
+          "Servicenow Ai Platform"
+        ],
+        "hasFix": true,
+        "hasExploits": false,
+        "impacts": [
+          "RCE"
+        ],
+        "cwe": [],
+        "description": "",
+        "references": [],
+        "url": "https://dbu.gs/vulnerability/PT-2026-184932"
+      }
+    },
+    {
+      "rank": 24,
       "postsCount": 43,
       "tweets": 587,
       "audience": 203626,
@@ -1175,53 +1222,6 @@
         "description": "",
         "references": [],
         "url": "https://dbu.gs/vulnerability/PT-2026-164543"
-      }
-    },
-    {
-      "rank": 24,
-      "postsCount": 33,
-      "tweets": 33,
-      "audience": 8787,
-      "retweets": 4,
-      "lastTweets": [
-        {
-          "url": "https://t.me/CSIRT_italia/4747",
-          "text": "‼️ #Exploited #ServiceNow: rilevato sfruttamento attivo in rete della CVE-2026-138442\n\nRischio: 🔴\n\n⚠️ Ove non provveduto, si raccomanda l’aggiornamento tempestivo del software interessato\n\n👉 link al post principale: https://t.me/CSIRT_italia/4716",
-          "published": "2026-12-24 11:07:33"
-        },
-        {
-          "url": "https://t.me/ZerodayAlert/1035",
-          "text": "9.3 по CVSS и за пределами песочницы. Критическую брешь в ServiceNow начали использовать ещё до выхода патча\n\nУязвимость CVE-2026-138442 получила оценку 9,3 балла из 10 по шкале CVSS 4.0. Разработчик подтвердил факты ограниченной эксплуатации проблемы и уведомил пострадавших клиентов напрямую. При этом точное количество затронутых организаций и степень компрометации инфраструктуры не раскрываются.\n\nПричина кроется в небезопасной рефлексии, позволяющей внешним данным влиять на выбор исполняемого кода. Злоумышленник может выйти за пределы изолирующей песочницы без необходимости предварительной авторизации. Точный технический механизм обхода ограничений безопасности пока не опубликован для широкой общественности.\n\nВ официальных документах компании обнаружено противоречие относительно фактов вредоносной активности. Канадский центр кибербезопасности также предупредил об эксплуатации уязвимости, сославшись на открытые источники. Пользователям облачных и локальных версий платформы рекомендовано срочно установить доступные обновления.\n\n#servicenow #уязвимость #кибербезопасность @ZerodayAlert\n\nhttps://www.securitylab.ru/news/585748.php",
-          "published": "2026-12-19 12:12:30"
-        },
-        {
-          "url": "https://twitter.com/JohnWPellew/status/2133891037949022295",
-          "text": "Sandbox escape in the ServiceNow AI Platform: CVE-2026-138442, CVSS 9.3. Limited exploitation was detected before remediation. Have you patched yet, and did it go clean?\nhttps://t.co/bpFnDFaVMi",
-          "published": "2026-12-18 11:44:03"
-        }
-      ],
-      "vulnerability": {
-        "id": "PT-2026-184932",
-        "cveId": "CVE-2026-138442",
-        "score": null,
-        "severity": "",
-        "created": "2026-12-17",
-        "updated": "2026-12-24",
-        "vendors": [
-          "Servicenow"
-        ],
-        "products": [
-          "Servicenow Ai Platform"
-        ],
-        "hasFix": true,
-        "hasExploits": false,
-        "impacts": [
-          "RCE"
-        ],
-        "cwe": [],
-        "description": "",
-        "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2026-184932"
       }
     },
     {
@@ -1566,42 +1566,6 @@
       "url": "https://dbu.gs/vulnerability/PT-2026-192119"
     },
     {
-      "id": "PT-2026-192123",
-      "cveId": "CVE-2026-159262",
-      "score": 8.7,
-      "severity": "HIGH",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Lookyloo"
-      ],
-      "products": [
-        "Lookyloo-Models"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "SSRF"
-      ],
-      "cwe": [
-        "CWE-918"
-      ],
-      "description": "The ProxySettings Pydantic model in lookyloo-models accepted a user-supplied 'bypass' field that was passed through to Playwright's browser context as a list of hosts to access without the configured proxy. Lookyloo's only global lookups setting (enabled by default) is intended to prevent capture of URLs pointing to private or internal IP addresses such as 127.0.0.1. However, this validation is skipped when a proxy is provided in the capture request. An unauthenticated remote attacker could exploit this by submitting a capture request to the /submit endpoint with a proxy configuration that includes a 'bypass' value set to an internal hostname or IP address (e.g., 127.0.0.1). This causes Playwright to connect directly to the internal service without routing through the proxy, bypassing the private-IP restriction. The attacker can then retrieve the response content, HAR data, and screenshots of the internal page via the /bin/<uuid>/export endpoint. This allows reading pages from services that are only reachable from the Lookyloo server or its internal network, including cloud metadata endpoints and unauthenticated admin interfaces. The vulnerability affects Lookyloo v1.43.2 with LacusCore 1.28.4 and the develop branch at commit 4173b6e with LacusCore 1.28.8, using default settings.",
-      "references": [
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159262",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://github.com/Lookyloo/lookyloo-models/commit/4b8e3a321492cbab10bf6d064310413ff430fefe",
-          "source": "Patch",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192123"
-    },
-    {
       "id": "PT-2026-192107",
       "cveId": "CVE-2026-107872",
       "score": 7.8,
@@ -1935,24 +1899,24 @@
       "hasFix": true,
       "hasExploits": false,
       "impacts": [
-        "Resource Exhaustion",
-        "Infinite Loop"
+        "Infinite Loop",
+        "Resource Exhaustion"
       ],
       "cwe": [
-        "CWE-400",
-        "CWE-835"
+        "CWE-835",
+        "CWE-400"
       ],
       "description": "Lookyloo's CapturesIndex. build cname chain function in lookyloo/capturecache.py resolves CNAME chains by iterating over a dictionary of known CNAME mappings using an unbounded while True loop. The loop lacks both a visited-hostname set and a maximum chain length cap. When DNS responses produce a cycle — for example, when A-record and AAAA-record lookups for two hostnames yield mutual CNAME targets (a.example.test CNAME b.example.test and b.example.test CNAME a.example.test) — the loop never terminates. Because build cname chain is called after the SIGALRM-based timeout context has already exited, the capture timeout does not interrupt the infinite loop. The result is unbounded memory growth until the process is terminated by the OOM killer. The background capture-indexing worker repeatedly crashes when processing the affected capture, causing a persistent denial of service. The vulnerability is reachable through unauthenticated capture submission endpoints when the attacker controls DNS for domains included in submitted captures.",
       "references": [
         {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159260",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
           "url": "https://github.com/Lookyloo/lookyloo/commit/69be2abc21629dcb1050cb9c458f1b37630459e7",
           "source": "Patch",
           "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159260",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
         }
       ],
       "url": "https://dbu.gs/vulnerability/PT-2026-192122"
@@ -2028,42 +1992,6 @@
       "url": "https://dbu.gs/vulnerability/PT-2026-192120"
     },
     {
-      "id": "PT-2026-192121",
-      "cveId": "CVE-2026-159259",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Misp"
-      ],
-      "products": [
-        "Misp"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "XSS"
-      ],
-      "cwe": [
-        "CWE-79"
-      ],
-      "description": "MISP is vulnerable to a reflected cross-site scripting (XSS) attack through the request path in its page layout templates. The default and dashboard layout files (app/View/Layouts/default.ctp and app/View/Layouts/dashboard.ctp) construct a JavaScript variable named \"here\" from the current request's base URL, controller, and action parameters, and embed it into an inline <script> block using PHP's json encode() with the JSON UNESCAPED SLASHES flag. This flag suppresses forward-slash escaping but does not escape the \"<\" and \">\" characters. When a request is made with a crafted URL path containing HTML/JavaScript metacharacters (such as \"</script>\"), the value can terminate the inline script block, allowing an attacker to inject arbitrary HTML and execute JavaScript in the context of the victim's browser. The commit message indicates this can be triggered on a 404 (not found) page, where the controller and action parameters reflect the requested path. The vulnerability is reflected because the payload is contained in the request URL and rendered back in the HTTP response. An attacker can exploit this by crafting a malicious URL and persuading a victim to visit it. Successful exploitation allows execution of arbitrary JavaScript in the victim's browser context, potentially leading to session hijacking, unauthorized actions performed on behalf of the victim, and theft of sensitive data. The actual impact depends on the privileges of the victim who visits the crafted URL.",
-      "references": [
-        {
-          "url": "https://github.com/MISP/MISP/commit/999eced6b7ab5d47e1e744e3efaf16d8f7075441",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159259",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192121"
-    },
-    {
       "id": "PT-2026-192117",
       "cveId": "CVE-2026-146422",
       "score": 7.2,
@@ -2098,6 +2026,42 @@
         }
       ],
       "url": "https://dbu.gs/vulnerability/PT-2026-192117"
+    },
+    {
+      "id": "PT-2026-192121",
+      "cveId": "CVE-2026-159259",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Misp"
+      ],
+      "products": [
+        "Misp"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "XSS"
+      ],
+      "cwe": [
+        "CWE-79"
+      ],
+      "description": "MISP is vulnerable to a reflected cross-site scripting (XSS) attack through the request path in its page layout templates. The default and dashboard layout files (app/View/Layouts/default.ctp and app/View/Layouts/dashboard.ctp) construct a JavaScript variable named \"here\" from the current request's base URL, controller, and action parameters, and embed it into an inline <script> block using PHP's json encode() with the JSON UNESCAPED SLASHES flag. This flag suppresses forward-slash escaping but does not escape the \"<\" and \">\" characters. When a request is made with a crafted URL path containing HTML/JavaScript metacharacters (such as \"</script>\"), the value can terminate the inline script block, allowing an attacker to inject arbitrary HTML and execute JavaScript in the context of the victim's browser. The commit message indicates this can be triggered on a 404 (not found) page, where the controller and action parameters reflect the requested path. The vulnerability is reflected because the payload is contained in the request URL and rendered back in the HTTP response. An attacker can exploit this by crafting a malicious URL and persuading a victim to visit it. Successful exploitation allows execution of arbitrary JavaScript in the victim's browser context, potentially leading to session hijacking, unauthorized actions performed on behalf of the victim, and theft of sensitive data. The actual impact depends on the privileges of the victim who visits the crafted URL.",
+      "references": [
+        {
+          "url": "https://github.com/MISP/MISP/commit/999eced6b7ab5d47e1e744e3efaf16d8f7075441",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159259",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192121"
     },
     {
       "id": "PT-2026-192116",
@@ -2503,63 +2467,17 @@
       "url": "https://dbu.gs/vulnerability/PT-2026-191869"
     },
     {
-      "id": "PT-2026-192124",
-      "cveId": "CVE-2026-159263",
-      "score": 9.2,
-      "severity": "CRITICAL",
+      "id": "PT-2026-192281",
+      "cveId": "CVE-2026-159444",
+      "score": 8.8,
+      "severity": "HIGH",
       "created": "2026-12-24",
       "updated": "2026-12-24",
       "vendors": [
-        "Ail"
+        "Blacklight"
       ],
       "products": [
-        "Lacuscore"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "SSRF"
-      ],
-      "cwe": [
-        "CWE-918"
-      ],
-      "description": "LacusCore, the capture engine used by Lacus and Lookyloo, includes an 'only global lookups' setting (enabled by default) that is intended to prevent server-side captures of private or loopback IP addresses. In affected versions the guard that enforces this setting is conditioned on the absence of a user-supplied proxy: the private-IP check is skipped entirely whenever a proxy object is present in the capture request. An unauthenticated remote attacker who can submit a capture job (e.g. via the /submit endpoint) can therefore supply a proxy whose server address resolves to a loopback or private-range host, or supply a proxy object with a 'bypass' entry naming an internal host so that the headless browser connects to it directly. The capture engine then fetches the internal resource on the attacker's behalf and returns the resulting page content, HAR archive, and screenshot through the normal export endpoints. This constitutes a Server-Side Request Forgery that allows anonymous disclosure of services reachable only from the Lookyloo server or its internal network, such as unauthenticated admin interfaces or cloud instance-metadata endpoints. No authentication, special configuration changes, or user interaction are required; the default configuration is sufficient. The vulnerability affects LacusCore prior to 1.28.10 and the dependent Lacus and Lookyloo applications that bundle it.",
-      "references": [
-        {
-          "url": "https://github.com/ail-project/LacusCore/commit/ef30ddfd18c3a5a16649a32752eac4326813bbc2",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/Lookyloo/lookyloo/commit/0cbe2db1624c350f2cba47ee575fc0be5c81ed66",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/ail-project/lacus/commit/97dad2b777b462f91282dfa548c20d3c5018c99c",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159263",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192124"
-    },
-    {
-      "id": "PT-2026-192319",
-      "cveId": "CVE-2026-159506",
-      "score": 4.7,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Grunfink"
-      ],
-      "products": [
-        "Snac2"
+        "Platypush"
       ],
       "hasFix": true,
       "hasExploits": false,
@@ -2569,45 +2487,1183 @@
       "cwe": [
         "CWE-79"
       ],
-      "description": "snac2 through 2.97 contains an HTML injection vulnerability in html entry() and html notifications() that renders unsanitized EmojiReact shortnames as raw HTML. Attackers controlling a federated ActivityPub server can react with shortnames containing HTML such as meta refresh tags to redirect viewers to attacker-chosen pages.",
+      "description": "Platypush before 1.4.2 contains a stored cross-site scripting vulnerability that allows unauthenticated attackers to inject script by embedding HTML in track artist and title metadata rendered with v-html in Music notifications. Attackers controlling stream metadata or an unauthenticated MPD instance can run script in the owner's panel and call /execute with shell.exec to run host commands.",
       "references": [
         {
-          "url": "https://codeberg.org/grunfink/snac2/src/tag/2.97/html.c#L4496",
-          "source": "Note",
-          "domain": "codeberg.org"
+          "url": "https://github.com/blacklight/platypush/commit/4b234a653b38d452e2397abfd6d58b3826fae454",
+          "source": "Patch",
+          "domain": "github.com"
         },
         {
-          "url": "https://codeberg.org/grunfink/snac2/src/commit/0d7dc85c6fec80420d20cccad3c8956906cde847/RELEASE_NOTES.md",
-          "source": "Note",
-          "domain": "codeberg.org"
+          "url": "https://github.com/blacklight/platypush/security/advisories/GHSA-xrj5-87ch-4xjm",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
         },
         {
-          "url": "https://vulncheck.com/advisories/snac2-through-2.97-html-injection-via-emojireact-shortnames",
+          "url": "https://github.com/blacklight/platypush/releases/tag/v1.4.2",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/blacklight/platypush/blob/v1.4.1/platypush/backend/http/webapp/src/components/Notification.vue#L18-L20",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/blacklight/platypush/blob/v1.4.1/platypush/backend/http/webapp/src/components/widgets/Music/Index.vue#L231-L235",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/blacklight/platypush/blob/v1.4.1/platypush/backend/http/webapp/src/components/panels/Music/Index.vue#L370-L374",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vulncheck.com/advisories/platypush-before-1.4.2-stored-xss-via-track-metadata-in-music-notifications",
           "source": "Note",
           "domain": "vulncheck.com"
         },
         {
-          "url": "https://codeberg.org/grunfink/snac2/src/tag/2.97/html.c#L2735-L2752",
-          "source": "Note",
-          "domain": "codeberg.org"
-        },
-        {
-          "url": "https://codeberg.org/grunfink/snac2/commit/9dc6cb8621bfa1ea0f63828a08c35c952f33bffd",
-          "source": "Patch",
-          "domain": "codeberg.org"
-        },
-        {
-          "url": "https://codeberg.org/grunfink/snac2/commit/dc83327eb9325de1e31f66a3e2778c62183c3171",
-          "source": "Patch",
-          "domain": "codeberg.org"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159506",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159444",
           "source": "Security Note",
           "domain": "nvd.nist.gov"
         }
       ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192319"
+      "url": "https://dbu.gs/vulnerability/PT-2026-192281"
+    },
+    {
+      "id": "PT-2026-192280",
+      "cveId": "CVE-2026-159443",
+      "score": 10,
+      "severity": "CRITICAL",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "File Manager"
+      ],
+      "products": [
+        "File Manager"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "SQL injection"
+      ],
+      "cwe": [
+        "CWE-89"
+      ],
+      "description": "facileManager before 6.0.11 contains an sql injection vulnerability that allows unauthenticated attackers to inject SQL through POST parameter names in admin-servers.php client registration. Attackers can use the default account key with addserial and update from client to read password hashes and SSH private keys via buildconf.php and activate unapproved servers.",
+      "references": [
+        {
+          "url": "https://github.com/facileManager/facileManager/blob/v6.0.10-complete/server/fm-modules/fmDNS/classes/class_servers.php#L275-L311",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/facileManager/facileManager/releases/tag/v6.0.11-complete",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/facileManager/facileManager/commit/57e43f91ce3bd6d29495e61176c72c9887f1ea6d",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/facileManager/facileManager/blob/v6.0.10-complete/server/fm-modules/facileManager/pages/admin-servers.php#L25-L63",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5qxh-hgqp-268p",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://cwasecurity.com/research/facilemanager-ghsa-5qxh-hgqp-268p",
+          "source": "Note",
+          "domain": "cwasecurity.com"
+        },
+        {
+          "url": "https://vulncheck.com/advisories/facilemanager-before-6.0.11-unauthenticated-sql-injection-via-admin-servers-php",
+          "source": "Note",
+          "domain": "vulncheck.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159443",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192280"
+    },
+    {
+      "id": "PT-2026-192254",
+      "cveId": "CVE-2026-159417",
+      "score": 9.1,
+      "severity": "CRITICAL",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Convex"
+      ],
+      "products": [
+        "Convex-Auth"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Improper Authentication"
+      ],
+      "cwe": [
+        "CWE-287"
+      ],
+      "description": "Convex Auth before 0.0.99 contains an improper authentication vulnerability in createVerificationCodeImpl() that lets unauthenticated attackers take over accounts by supplying an email parameter to phone providers. Attackers can submit a victim's email alongside their own phone number to sign in as the victim, or mark arbitrary phone numbers as verified on their own account.",
+      "references": [
+        {
+          "url": "https://github.com/convex/convex-auth/security/advisories/GHSA-v5f6-vr9p-5pr6",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/convex/convex-auth/blob/v0.0.98/src/server/implementation/mutations/createVerificationCode.ts#L40-L74",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/convex/convex-auth/commit/a0474d3b8fa2757fb2c24915603e65aaea94c88a",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159417",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://vulncheck.com/advisories/convex-auth-before-0.0.99-account-takeover-via-phone-sign-in-provider",
+          "source": "Note",
+          "domain": "vulncheck.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192254"
+    },
+    {
+      "id": "PT-2026-192269",
+      "cveId": "CVE-2026-159432",
+      "score": 7.2,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Izhaorui"
+      ],
+      "products": [
+        "Zr.Admin.Net"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "IDOR"
+      ],
+      "cwe": [
+        "CWE-639"
+      ],
+      "description": "Zr.Admin.NET through 4.0.0 contains an authorization bypass vulnerability that allows authenticated operators to modify users outside their department data scope by supplying arbitrary UserId values. Attackers with restricted user-management permissions can send resetPwd, edit, changeStatus or delete requests targeting other users, including resetting the super administrator password for account takeover.",
+      "references": [
+        {
+          "url": "https://github.com/izhaorui/Zr.Admin.NET/blob/v4.0.0/ZR.Admin.WebApi/Controllers/System/SysUserController.cs#L188-L211",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/izhaorui/Zr.Admin.NET/commit/6c2921cec53ad611a55b815ef2c7053f6aaf7b5d",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/izhaorui/Zr.Admin.NET/security/advisories/GHSA-r433-q5pp-vpf5",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/izhaorui/Zr.Admin.NET/blob/v4.0.0/ZR.ServiceCore/Services/SysUserService.cs#L501-L503",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/izhaorui/Zr.Admin.NET/blob/v4.0.0/ZR.ServiceCore/Services/SysUserService.cs#L297-L307",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vulncheck.com/advisories/zr-admin-net-through-4.0.0-authorization-bypass-via-userid-in-sysuserservice",
+          "source": "Note",
+          "domain": "vulncheck.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159432",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192269"
+    },
+    {
+      "id": "PT-2026-192268",
+      "cveId": "CVE-2026-159431",
+      "score": 7.2,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Izhaorui"
+      ],
+      "products": [
+        "Zr.Admin.Net"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "SQL injection"
+      ],
+      "cwe": [
+        "CWE-89"
+      ],
+      "description": "Zr.Admin.NET through 4.0.0 contains an SQL injection vulnerability in the scheduled-task stored-procedure path that bypasses the SqlTaskGuard keyword check for schema.procedure-shaped SqlText. Authenticated users with monitor:job:add and monitor:job:run permissions can create a task invoking sys.sp executesql and run it via /system/Tasks/run to execute DDL and multi-statement SQL, potentially enabling xp cmdshell under sysadmin logins.",
+      "references": [
+        {
+          "url": "https://github.com/izhaorui/Zr.Admin.NET/blob/v4.0.0/ZR.Admin.WebApi/Controllers/System/TasksController.cs#L211-L220",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/izhaorui/Zr.Admin.NET/security/advisories/GHSA-f4f5-5j5f-hqjw",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/izhaorui/Zr.Admin.NET/blob/v4.0.0/ZR.Tasks/TaskScheduler/StoredProcedureTaskExecutor.cs#L19-L56",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/izhaorui/Zr.Admin.NET/commit/f497e1421f43b9aec2b1672d6a902f403b75b209",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159431",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://vulncheck.com/advisories/zr-admin-net-through-4.0.0-sql-injection-via-stored-procedure-scheduled-tasks",
+          "source": "Note",
+          "domain": "vulncheck.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192268"
+    },
+    {
+      "id": "PT-2026-192136",
+      "cveId": "CVE-2026-152706",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Cvat Ai"
+      ],
+      "products": [
+        "Cvat"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "SSRF"
+      ],
+      "cwe": [
+        "CWE-918"
+      ],
+      "description": "A vulnerability was found in cvat-ai cvat up to 2.86.0. This impacts the function GcsCloudStorageClient. init of the file cvat/apps/engine/cloud provider.py of the component Google Cloud Storage Integration. Performing a manipulation of the argument token uri results in server-side request forgery. The attack may be initiated remotely. The exploit has been made public and could be used. Upgrading to version 2.87.0 will fix this issue. The patch is named 95ab42c2bdb00fa455f508df413b5b9b0106ab91. It is advisable to upgrade the affected component. The vendor was contacted early, responded in a very professional manner and quickly released a fixed version of the affected product.",
+      "references": [
+        {
+          "url": "https://github.com/cvat-ai/cvat/releases/tag/v2.87.0",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/cvat-ai/cvat/security/advisories/GHSA-h9qq-p49c-26p6",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/cvat-ai/cvat/commit/95ab42c2bdb00fa455f508df413b5b9b0106ab91",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1124068",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/cvat-ai/cvat",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/464914/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152706",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://vuldb.com/vuln/464914",
+          "source": "Note",
+          "domain": "vuldb.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192136"
+    },
+    {
+      "id": "PT-2026-192257",
+      "cveId": "CVE-2026-159420",
+      "score": 7.4,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Convex"
+      ],
+      "products": [
+        "Convex-Auth"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Improper Restriction of Excessive Authentication Attempts"
+      ],
+      "cwe": [
+        "CWE-307"
+      ],
+      "description": "Convex Auth before 0.0.100 contains an improper restriction of excessive authentication attempts in verifyCodeAndSignInImpl() that keys failed-attempt limits on the client-supplied email param. Unauthenticated attackers can submit trimmed or case-varied email variants, each with separate counters, to brute-force emailed verify or reset codes and sign in as the user.",
+      "references": [
+        {
+          "url": "https://github.com/convex/convex-auth/commit/7a5faf91323a411acb3cfea4faa96c74cc480769",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/convex/convex-auth/blob/v0.0.99/src/server/implementation/mutations/verifyCodeAndSignIn.ts#L41-L56",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/convex/convex-auth/security/advisories/GHSA-2rvq-qw9x-f762",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vulncheck.com/advisories/convex-auth-before-0.0.100-sign-in-rate-limit-bypass-via-password-email-codes",
+          "source": "Note",
+          "domain": "vulncheck.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159420",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192257"
+    },
+    {
+      "id": "PT-2026-192276",
+      "cveId": "CVE-2026-159439",
+      "score": 2.7,
+      "severity": "LOW",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Intermesh"
+      ],
+      "products": [
+        "Group-Office"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "SSRF"
+      ],
+      "cwe": [
+        "CWE-918"
+      ],
+      "description": "Group-Office 26.0.x before 26.0.52 contains a server-side request forgery vulnerability in Service::discover() that allows authenticated administrators to make the server request internal addresses by setting a WOPI service URL. Attackers can create or update WOPI service configuration through Service/set to target loopback, private and link-local addresses and probe internal hosts and ports via discovery results.",
+      "references": [
+        {
+          "url": "https://github.com/Intermesh/groupoffice/blob/v26.0.51/www/go/modules/community/wopi/model/Service.php#L71-L76",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/Intermesh/groupoffice/blob/v26.0.51/www/go/modules/community/wopi/model/Service.php#L127-L132",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/Intermesh/groupoffice/security/advisories/GHSA-8cwm-q857-8cr5",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/Intermesh/groupoffice/commit/a519b2fd238fa628712f38378c77fdce108690b7",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/Intermesh/groupoffice/releases/tag/v26.0.52",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159439",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://vulncheck.com/advisories/group-office-26.0-x-before-26.0.52-ssrf-via-wopi-service-discovery-url",
+          "source": "Note",
+          "domain": "vulncheck.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192276"
+    },
+    {
+      "id": "PT-2026-192264",
+      "cveId": "CVE-2026-159427",
+      "score": 7.5,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Elpheria"
+      ],
+      "products": [
+        "Rpc-Websocket"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [],
+      "cwe": [
+        "CWE-248"
+      ],
+      "description": "rpc-websockets before 10.0.5 contains an uncaught exception vulnerability in Server. runMethod() that allows unauthenticated WebSocket clients to crash the server via non-iterable params. Attackers can send rpc.on or rpc.off with a number or object as params, triggering an unhandled TypeError that terminates the Node.js process and disconnects all clients.",
+      "references": [
+        {
+          "url": "https://github.com/elpheria/rpc-websockets/blob/v10.0.4/src/lib/server.ts#L621-L634",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/elpheria/rpc-websockets/security/advisories/GHSA-m2gg-g8mw-c5vh",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/elpheria/rpc-websockets/commit/5729d75c373beee47d118eefcd0868d596c42bbb",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/elpheria/rpc-websockets/blob/v10.0.4/src/lib/server.ts#L676-L687",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/elpheria/rpc-websockets/releases/tag/v10.0.5",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vulncheck.com/advisories/rpc-websockets-before-10.0.5-denial-of-service-via-rpc-on-and-rpc-off-params",
+          "source": "Note",
+          "domain": "vulncheck.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159427",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192264"
+    },
+    {
+      "id": "PT-2026-192335",
+      "cveId": "CVE-2026-158907",
+      "score": 5.9,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Red Hat"
+      ],
+      "products": [
+        "Red Hat Enterprise Linux 10",
+        "Red Hat Enterprise Linux 6",
+        "Red Hat Enterprise Linux 7",
+        "Red Hat Enterprise Linux 8",
+        "Red Hat Enterprise Linux 9"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Use After Free"
+      ],
+      "cwe": [
+        "CWE-416"
+      ],
+      "description": "A use-after-free flaw was discovered in the RainerScript code of rsyslog package. When rsyslog is loading its configuration it removes statements that have no effects, but if such statement was the first one on a given rule set a received message that leads to the removed rule set to be called can trigger a use-after-free leading the rsyslogd to crash.",
+      "references": [
+        {
+          "url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-4r6j-94jf-j2j3",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2606181",
+          "source": "Note",
+          "domain": "bugzilla.redhat.com"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-158907",
+          "source": "Note",
+          "domain": "access.redhat.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158907",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192335"
+    },
+    {
+      "id": "PT-2026-192336",
+      "cveId": "CVE-2026-159271",
+      "score": 7.5,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Book Group Admin"
+      ],
+      "products": [
+        "Edu Mall Java Api"
+      ],
+      "hasFix": true,
+      "hasExploits": true,
+      "impacts": [
+        "SQL injection",
+        "Special Elements Injection"
+      ],
+      "cwe": [
+        "CWE-89",
+        "CWE-74"
+      ],
+      "description": "A weakness has been identified in the-book-group admin edu mall java api up to 20261211. This issue affects some unknown processing of the file edu-mall orderField-sql-injection EN.md. Executing a manipulation of the argument orderField can lead to sql injection. The attack may be performed from remote. The exploit has been made available to the public and could be used for attacks.",
+      "references": [
+        {
+          "url": "https://vuldb.com/vuln/464909",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159271",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://vuldb.com/vuln/464909/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/sikii7/CVE-md/blob/main/edu_mall_java_api-master/edu-mall_orderField-sql-injection_EN.md",
+          "source": "Exploit",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1159189",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-159271",
+          "source": "Note",
+          "domain": "vuldb.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192336"
+    },
+    {
+      "id": "PT-2026-192339",
+      "cveId": "CVE-2026-159549",
+      "score": 3.1,
+      "severity": "LOW",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Proftpd"
+      ],
+      "products": [
+        "Proftpd"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Infinite Loop"
+      ],
+      "cwe": [
+        "CWE-835"
+      ],
+      "description": "In ProFTPD through 1.3.9g and 1.3.10rc1 through 1.3.10rc7, mod sftp's SCP download (send data() in contrib/mod sftp/scp.c) loops forever when the file being sent is truncated during the transfer: the read returns 0 at the new end of the file, the sent length never reaches the size taken when the transfer started, and each iteration resets the NoTransfer and Stalled timers. An authenticated SCP user who downloads a file that they (or another process) truncate during the transfer makes the session process spin without handling client packets until TimeoutIdle or TimeoutSession ends it (denial of service).",
+      "references": [
+        {
+          "url": "https://github.com/proftpd/proftpd/pull/2597",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/proftpd/proftpd/commit/1694ab31264b037fcade10e326658289525cb34a",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159549",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192339"
+    },
+    {
+      "id": "PT-2026-192338",
+      "cveId": "CVE-2026-159548",
+      "score": 8.8,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Red Hat"
+      ],
+      "products": [
+        "Red Hat Openshift Container Platform 4",
+        "Red Hat Openshift Container Platform 5"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Incorrect Privilege Assignment"
+      ],
+      "cwe": [
+        "CWE-266"
+      ],
+      "description": "A flaw was found in the OpenShift PTP Operator. When OLMv0 role aggregation is enabled, a user with namespace edit or admin can create or update PTP custom resources that the operator reconciles with elevated privileges. On affected OpenShift 4.12 through 4.15 streams, those resources can be acted on outside the intended administrative boundary.",
+      "references": [
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2606207",
+          "source": "Note",
+          "domain": "bugzilla.redhat.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159548",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-159548",
+          "source": "Note",
+          "domain": "access.redhat.com"
+        },
+        {
+          "url": "https://access.redhat.com/kb/7151225",
+          "source": "Note",
+          "domain": "access.redhat.com"
+        },
+        {
+          "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
+          "source": "Note",
+          "domain": "access.redhat.com"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-133354",
+          "source": "Note",
+          "domain": "access.redhat.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192338"
+    },
+    {
+      "id": "PT-2026-192342",
+      "cveId": "CVE-2026-159552",
+      "score": 7.5,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Proftpd"
+      ],
+      "products": [
+        "Proftpd"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Infinite Loop"
+      ],
+      "cwe": [
+        "CWE-835"
+      ],
+      "description": "In ProFTPD through 1.3.9g and 1.3.10rc1 through 1.3.10rc7, unauthenticated clients can cause a service outage related to a loop. mod ban (contrib/mod ban.c) does not detect that its ban list or ban event list (512 entries each) is full: ban list add() and ban event list add() compare the scanned slot index with a starting index read before wrapping, which the wrapped index never takes again, so adding an entry to a full list loops until a session timer ends the session. ban event list add() spins while holding the shared-memory write lock of the ban table, which blocks other sessions. With BanOnEvent rules such as MaxLoginAttemptsFromUser configured, an unauthenticated remote client can fill the event list (e.g. 512 failed logins as different users) and trigger the loop repeatedly (denial of service).",
+      "references": [
+        {
+          "url": "https://github.com/proftpd/proftpd/pull/2599",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/proftpd/proftpd/commit/b037e9c3adf30df0ced04de46849b134e694ddda",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159552",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192342"
+    },
+    {
+      "id": "PT-2026-192332",
+      "cveId": "CVE-2026-158906",
+      "score": 5.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Red Hat"
+      ],
+      "products": [
+        "Red Hat Enterprise Linux 10",
+        "Red Hat Enterprise Linux 6",
+        "Red Hat Enterprise Linux 7",
+        "Red Hat Enterprise Linux 8",
+        "Red Hat Enterprise Linux 9"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Missing Authorization"
+      ],
+      "cwe": [
+        "CWE-862"
+      ],
+      "description": "A flaw was found in the imptcp module from the rsyslog package. The imptcp ignores the legacy `$AllowedSender` directive allowing peers that were unauthorized to send messages to the rsyslog server to connect to it and get its messages processed and stored, configuring an authorization by-pass.",
+      "references": [
+        {
+          "url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-w4vm-9m2m-m27j",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158906",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-158906",
+          "source": "Note",
+          "domain": "access.redhat.com"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2606180",
+          "source": "Note",
+          "domain": "bugzilla.redhat.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192332"
+    },
+    {
+      "id": "PT-2026-192340",
+      "cveId": "CVE-2026-159550",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Proftpd"
+      ],
+      "products": [
+        "Proftpd"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Uncontrolled Recursion"
+      ],
+      "cwe": [
+        "CWE-674"
+      ],
+      "description": "In ProFTPD through 1.3.9g and 1.3.10rc1 through 1.3.10rc7, unbounded recursion occurs: a recursive directory listing (LIST -R or STAT -R) in mod ls (modules/mod ls.c, listdir()) that follows symlinks (with the -L option, or with ShowSymlinks off) recurses without bound into a symlink to one of the directory's own parents given by absolute path; is safe symlink() only rejects relative targets such as . or .., and the ListOptions maxdepth, maxdirs, and maxfiles limits are unlimited by default. A logged-in FTP user with such a symlink in a directory they can list (for example, one they created through SFTP or a shell) makes their session process overflow its stack or exhaust its memory (denial of service).",
+      "references": [
+        {
+          "url": "https://github.com/proftpd/proftpd/commit/05e3b6b56b2179ede2b144481519c2fdc4cb94c8",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/proftpd/proftpd/pull/2596",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159550",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192340"
+    },
+    {
+      "id": "PT-2026-192337",
+      "cveId": "CVE-2026-159272",
+      "score": 7.5,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Bensonarts"
+      ],
+      "products": [
+        "Gallerycms"
+      ],
+      "hasFix": true,
+      "hasExploits": true,
+      "impacts": [],
+      "cwe": [
+        "CWE-320",
+        "CWE-321"
+      ],
+      "description": "A security vulnerability has been detected in bensonarts GalleryCMS 2.0. Impacted is an unknown function of the file application/config/config.php of the component Session Authentication. The manipulation leads to use of hard-coded cryptographic key\r . It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "references": [
+        {
+          "url": "https://github.com/bensonarts/GalleryCMS/issues/21",
+          "source": "Exploit",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-159272",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/bensonarts/GalleryCMS",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159272",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://vuldb.com/vuln/464910/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1159190",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/464910",
+          "source": "Note",
+          "domain": "vuldb.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192337"
+    },
+    {
+      "id": "PT-2026-192341",
+      "cveId": "CVE-2026-159551",
+      "score": 4.3,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Proftpd"
+      ],
+      "products": [
+        "Proftpd"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Infinite Loop"
+      ],
+      "cwe": [
+        "CWE-835"
+      ],
+      "description": "In ProFTPD through 1.3.9g and 1.3.10rc1 through 1.3.10rc7, pr netio write() (src/netio.c) loops without progress when it writes to a data stream after the transfer has been aborted: pr netio poll() reports the abort only once, the data stream case then skips the write because of XFER ABORTED, and the remaining length never decreases. A logged-in FTP user (including an anonymous user, if anonymous logins are allowed) who sends ABOR during a NLST or LIST of a large directory makes their session process spin until TimeoutStalled (default 3600 seconds, never if 0) ends it; repeated sessions consume the server's CPU (denial of service).",
+      "references": [
+        {
+          "url": "https://github.com/proftpd/proftpd/pull/2598",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/proftpd/proftpd/commit/f3945760bdad6cf0c19ce8f12a376f26605d81ad",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159551",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192341"
+    },
+    {
+      "id": "PT-2026-192326",
+      "cveId": "CVE-2026-157059",
+      "score": 5.9,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Pydantic"
+      ],
+      "products": [
+        "Httpx2"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "Allocation of Resources Without Limits"
+      ],
+      "cwe": [
+        "CWE-770"
+      ],
+      "description": "### Summary\n\nAn untrusted server can exhaust client resources when an application accepts the response charset and streams lines or server-sent events (SSE).\n\n### Details\n\nThe incremental UTF-7 decoder can retain input without emitting text. The `max line length` and `max event size` checks run on decoded text, so neither limit bounds the bytes retained by the decoder.\n\n### Impact\n\nA response can consume excessive memory and CPU before the line or event size check can reject it. HTTPX2 2.18.2 requires explicit opt-in for UTF-7 response decoding.\n\n### Patches\n\nUpgrade to `httpx2` 2.18.2 or later.",
+      "references": [
+        {
+          "url": "https://github.com/pydantic/httpx2/security/advisories/GHSA-h5wf-h55x-73m2",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157059",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192326"
+    },
+    {
+      "id": "PT-2026-192329",
+      "cveId": "CVE-2026-159269",
+      "score": 7.5,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Sepinetam"
+      ],
+      "products": [
+        "Mcp-For-Stata"
+      ],
+      "hasFix": true,
+      "hasExploits": true,
+      "impacts": [
+        "OS Command Injection",
+        "Command Injection"
+      ],
+      "cwe": [
+        "CWE-78",
+        "CWE-77"
+      ],
+      "description": "A vulnerability was identified in SepineTam mcp-for-stata up to 1.22.0. This affects the function execute windows/ execute windows with monitors of the file src/stata mcp/stata/stata do/do.py of the component stata do. Such manipulation of the argument dofile path leads to os command injection. The attack can be executed remotely. The exploit is publicly available and might be used. Upgrading to version 1.23.0 is able to mitigate this issue. The name of the patch is ac3b6f6aff4192b70bc3e00914a3dcce47ba1825. It is advisable to upgrade the affected component.",
+      "references": [
+        {
+          "url": "https://github.com/SepineTam/mcp-for-stata/pull/101",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/SepineTam/mcp-for-stata/releases/tag/v1.23.0",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/SepineTam/mcp-for-stata/commit/ac3b6f6aff4192b70bc3e00914a3dcce47ba1825",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-159269",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1159056",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://github.com/SepineTam/mcp-for-stata",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/464907",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/464907/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192329"
+    },
+    {
+      "id": "PT-2026-192318",
+      "cveId": "CVE-2026-159505",
+      "score": 3.7,
+      "severity": "LOW",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Teableio"
+      ],
+      "products": [
+        "Tenable"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [
+        "IDOR"
+      ],
+      "cwe": [
+        "CWE-639"
+      ],
+      "description": "Teable before 2026-12-08T14-03-22Z.4257 contains an authorization bypass vulnerability in ShareSocketService.validRecordSnapshotPermission() that checks record ids only against the undefined view filter. Unauthenticated attackers with a publicly shared link field can POST out-of-scope record ids to the snapshot-bulk endpoint to read link-visible fields of restricted linked-table records.",
+      "references": [
+        {
+          "url": "https://github.com/teableio/teable/security/advisories/GHSA-q969-q3gr-6qjr",
+          "source": "Vendor Advisory",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/teableio/teable/commit/dac0cb23208e2015dd819a081794966c956f1b85",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/teableio/teable/blob/release.2026-12-06T21-15-34Z.4209/apps/nestjs-backend/src/features/share/share-socket.service.ts#L305-L323",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/teableio/teable/releases/tag/release.2026-12-08T14-03-22Z.4257",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159505",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://vulncheck.com/advisories/teable-before-2026-12-08t14-03-22z-4257-authorization-bypass-via-link-field-share-snapshot-bulk",
+          "source": "Note",
+          "domain": "vulncheck.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192318"
+    },
+    {
+      "id": "PT-2026-192333",
+      "cveId": "CVE-2026-159270",
+      "score": 7.5,
+      "severity": "HIGH",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Alldatacenter"
+      ],
+      "products": [
+        "Alldata"
+      ],
+      "hasFix": true,
+      "hasExploits": true,
+      "impacts": [
+        "OS Command Injection",
+        "Command Injection"
+      ],
+      "cwe": [
+        "CWE-78",
+        "CWE-77"
+      ],
+      "description": "A security flaw has been discovered in alldatacenter alldata up to 0.7.1. This vulnerability affects the function add/execute of the file JobInfoController.java of the component service-data-dts. Performing a manipulation of the argument glueType/glueSource results in os command injection. The attack is possible to be carried out remotely. The exploit has been released to the public and may be used for attacks. The vendor's founder & CTO closed the researcher's report as \"Not Planned\" without stating technical grounds.",
+      "references": [
+        {
+          "url": "https://github.com/alldatacenter/alldata/issues/840",
+          "source": "Exploit",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/alldatacenter/alldata",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/464908/cti",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/vuln/464908",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159270",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-159270",
+          "source": "Note",
+          "domain": "vuldb.com"
+        },
+        {
+          "url": "https://vuldb.com/submit/1159068",
+          "source": "Note",
+          "domain": "vuldb.com"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192333"
     },
     {
       "id": "PT-2026-192320",
@@ -2631,9 +3687,9 @@
       "description": "thc-ipv6 through 3.8 contains a buffer underwrite vulnerability in check packets() in trace6.c that allows remote attackers to write before the rmtu array by supplying a zero hop position. Attackers can answer trace6 probes in tunnel detection mode with a crafted ICMPv6 Packet Too Big message to write a chosen four-byte value, corrupting memory and crashing trace6.",
       "references": [
         {
-          "url": "https://vulncheck.com/advisories/thc-ipv6-through-3.8-buffer-underwrite-via-trace6-check-packets",
-          "source": "Note",
-          "domain": "vulncheck.com"
+          "url": "https://github.com/vanhauser-thc/thc-ipv6/commit/477fa5b9fba07c30310e3d8bd9b059ff88e23e61",
+          "source": "Patch",
+          "domain": "github.com"
         },
         {
           "url": "https://github.com/vanhauser-thc/thc-ipv6/blob/v3.8/trace6.c#L87-L106",
@@ -2641,9 +3697,9 @@
           "domain": "github.com"
         },
         {
-          "url": "https://github.com/vanhauser-thc/thc-ipv6/commit/477fa5b9fba07c30310e3d8bd9b059ff88e23e61",
-          "source": "Patch",
-          "domain": "github.com"
+          "url": "https://vulncheck.com/advisories/thc-ipv6-through-3.8-buffer-underwrite-via-trace6-check-packets",
+          "source": "Note",
+          "domain": "vulncheck.com"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159507",
@@ -2652,6 +3708,54 @@
         }
       ],
       "url": "https://dbu.gs/vulnerability/PT-2026-192320"
+    },
+    {
+      "id": "PT-2026-192328",
+      "cveId": "CVE-2026-158905",
+      "score": 4.8,
+      "severity": "MEDIUM",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "vendors": [
+        "Red Hat"
+      ],
+      "products": [
+        "Red Hat Enterprise Linux 10",
+        "Red Hat Enterprise Linux 6",
+        "Red Hat Enterprise Linux 7",
+        "Red Hat Enterprise Linux 8",
+        "Red Hat Enterprise Linux 9"
+      ],
+      "hasFix": true,
+      "hasExploits": false,
+      "impacts": [],
+      "cwe": [
+        "CWE-117"
+      ],
+      "description": "A vulnerability was found in rsyslog package. When handling a received timestamp rsyslog doesn't limit the fractional seconds of the given timestamp, allowing a malicious actor to send a crafted log message with a overly long timestamp, leading an internal counter to overflow and resulting in one character chosen by the attacker to be included in the formatted timestamp. When rsyslog is running with `ommongodb` module load, a crafted message with a shorter number of digits may lead to a division-by-zero exception and cause the rsyslog process to crash.",
+      "references": [
+        {
+          "url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-mmhq-m3r7-g5fm",
+          "source": "Note",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2606179",
+          "source": "Note",
+          "domain": "bugzilla.redhat.com"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-158905",
+          "source": "Note",
+          "domain": "access.redhat.com"
+        },
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158905",
+          "source": "Security Note",
+          "domain": "nvd.nist.gov"
+        }
+      ],
+      "url": "https://dbu.gs/vulnerability/PT-2026-192328"
     },
     {
       "id": "PT-2026-192322",
@@ -2682,8 +3786,8 @@
           "domain": "github.com"
         },
         {
-          "url": "https://github.com/yc-software/qm/blob/v0.1.14/src/api/routes/admin/scope-config.ts#L180-L213",
-          "source": "Note",
+          "url": "https://github.com/yc-software/qm/pull/2208",
+          "source": "Patch",
           "domain": "github.com"
         },
         {
@@ -2692,9 +3796,14 @@
           "domain": "github.com"
         },
         {
-          "url": "https://vulncheck.com/advisories/qm-0.1.2-before-0.1.15-incorrect-authorization-via-get-v1-admin-scopes",
+          "url": "https://github.com/yc-software/qm/commit/e652241b70063087a8aa720b04917e4c59144af5",
+          "source": "Patch",
+          "domain": "github.com"
+        },
+        {
+          "url": "https://github.com/yc-software/qm/blob/v0.1.14/src/api/routes/admin/scope-config.ts#L180-L213",
           "source": "Note",
-          "domain": "vulncheck.com"
+          "domain": "github.com"
         },
         {
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159509",
@@ -2702,1026 +3811,12 @@
           "domain": "nvd.nist.gov"
         },
         {
-          "url": "https://github.com/yc-software/qm/commit/e652241b70063087a8aa720b04917e4c59144af5",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/yc-software/qm/pull/2208",
-          "source": "Patch",
-          "domain": "github.com"
+          "url": "https://vulncheck.com/advisories/qm-0.1.2-before-0.1.15-incorrect-authorization-via-get-v1-admin-scopes",
+          "source": "Note",
+          "domain": "vulncheck.com"
         }
       ],
       "url": "https://dbu.gs/vulnerability/PT-2026-192322"
-    },
-    {
-      "id": "PT-2026-192321",
-      "cveId": "CVE-2026-159508",
-      "score": 7.5,
-      "severity": "HIGH",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Ruvnet"
-      ],
-      "products": [
-        "Ruview"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Missing Authentication"
-      ],
-      "cwe": [
-        "CWE-306"
-      ],
-      "description": "RuView wifi-densepose-sensing-server 0.3.1 through 0.3.4 contains a missing authentication vulnerability in the require bearer() middleware that leaves streaming endpoints unprotected when RUVIEW API TOKEN is set. Unauthenticated network attackers can connect to /ws/sensing or the exempted /api/v1/stream/pose endpoint to read live presence, pose and vital-sign streams.",
-      "references": [
-        {
-          "url": "https://github.com/ruvnet/RuView/releases/tag/v2010",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/ruvnet/RuView/commit/99700c7851388b7e5f14c9684455626934557090",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://aeon.fun/security/advisories/ruview-unauthenticated-sensing-streams-homecore-api",
-          "source": "Note",
-          "domain": "aeon.fun"
-        },
-        {
-          "url": "https://github.com/ruvnet/RuView/blob/544b74689501769ea3d3108ada208f69e7328950/v2/crates/wifi-densepose-sensing-server/src/bearer_auth.rs#L35-L44",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://vulncheck.com/advisories/ruview-wifi-densepose-sensing-server-0.3.1-through-0.3.4-missing-authentication-via-ws-sensing",
-          "source": "Note",
-          "domain": "vulncheck.com"
-        },
-        {
-          "url": "https://github.com/ruvnet/RuView/blob/544b74689501769ea3d3108ada208f69e7328950/v2/crates/wifi-densepose-sensing-server/src/main.rs#L8008-L8021",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159508",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://github.com/ruvnet/RuView/pull/1397",
-          "source": "Patch",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192321"
-    },
-    {
-      "id": "PT-2026-192323",
-      "cveId": "CVE-2026-159510",
-      "score": 8.8,
-      "severity": "HIGH",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Superdesigndev"
-      ],
-      "products": [
-        "Treg"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Argument Injection"
-      ],
-      "cwe": [
-        "CWE-88"
-      ],
-      "description": "treg (tools-registry) 0.1.0 before 0.28.0 contains an argument injection vulnerability in run tool server() that allows authenticated org members to execute commands by bypassing catalog deny patterns. Attackers with tool-registration rights can send POST /run with subcommands like doppler run to an allow-listed CLI, launching arbitrary programs as the treg server user.",
-      "references": [
-        {
-          "url": "https://github.com/superdesigndev/treg/commit/54403b193591e8d28bddab057d88d7379b3a7733",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://vulncheck.com/advisories/treg-tools-registry-0.1.0-before-0.28.0-argument-injection-via-post-run",
-          "source": "Note",
-          "domain": "vulncheck.com"
-        },
-        {
-          "url": "https://aeon.fun/security/advisories/treg-server-side-run-command-execution",
-          "source": "Note",
-          "domain": "aeon.fun"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159510",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://github.com/superdesigndev/treg/blob/1fa6365a17a0d92539307a332faa3453250c3dce/src/treg/runner.py#L215-L240",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/superdesigndev/treg/commit/21b7189c1b08daee487cab814655672cf380c54e",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/superdesigndev/treg/blob/1fa6365a17a0d92539307a332faa3453250c3dce/src/treg/api.py#L879-L916",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://pypi.org/project/tools-registry/0.28.0",
-          "source": "Note",
-          "domain": "pypi.org"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192323"
-    },
-    {
-      "id": "PT-2026-192324",
-      "cveId": "CVE-2026-159511",
-      "score": 7.1,
-      "severity": "HIGH",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Kaishuu0123"
-      ],
-      "products": [
-        "Rebacklogs"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Missing Authorization"
-      ],
-      "cwe": [
-        "CWE-862"
-      ],
-      "description": "Rebacklogs before 4.3.5 contains a missing authorization vulnerability in TicketsController, SprintsController, ProjectTicketStatusesController and ProjectTicketCategoriesController that allows authenticated non-members to access private projects by supplying record or project ids. Attackers can read private tickets, comments and history, list open sprints and backlog stories, and delete ticket statuses and categories.",
-      "references": [
-        {
-          "url": "https://github.com/kaishuu0123/rebacklogs/blob/v4.3.4/app/controllers/tickets_controller.rb#L1-L13",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159511",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://vulncheck.com/advisories/rebacklogs-before-4.3.5-missing-authorization-in-ticket-sprint-status-controllers",
-          "source": "Note",
-          "domain": "vulncheck.com"
-        },
-        {
-          "url": "https://github.com/kaishuu0123/rebacklogs/commit/4bd18ce6f10daeef847d841e09cfc5131ca30bff",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/kaishuu0123/rebacklogs/releases/tag/v4.3.5",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/kaishuu0123/rebacklogs/blob/v4.3.4/app/controllers/project_ticket_statuses_controller.rb#L40-L45",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/kaishuu0123/rebacklogs/issues/343",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/kaishuu0123/rebacklogs/blob/v4.3.4/app/controllers/project_ticket_categories_controller.rb#L40-L45",
-          "source": "Note",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192324"
-    },
-    {
-      "id": "PT-2026-192315",
-      "cveId": "CVE-2026-159502",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Sqlite"
-      ],
-      "products": [
-        "Sqlite"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Uncontrolled Recursion"
-      ],
-      "cwe": [
-        "CWE-674"
-      ],
-      "description": "SQLite before 3.55.0 contains a stack exhaustion vulnerability in selectExpander() because FROM-clause subqueries within view definitions bypass the SQLITE LIMIT EXPR DEPTH nesting limit. Attackers can supply a crafted database file containing chained views with deeply nested FROM subqueries to crash applications querying the outermost view.",
-      "references": [
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159502",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://sqlite.org/releaselog/3_55_0.html",
-          "source": "Note",
-          "domain": "sqlite.org"
-        },
-        {
-          "url": "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/select.c#L6132-L6142",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://sqlite.org/bugs/forumpost/4be583383b",
-          "source": "Note",
-          "domain": "sqlite.org"
-        },
-        {
-          "url": "https://github.com/sqlite/sqlite/commit/bb144c77ba6af174b41eff9bce8c804f9dda9aa3",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://sqlite.org/src/info/1ee4f33ae8abb95",
-          "source": "Patch",
-          "domain": "sqlite.org"
-        },
-        {
-          "url": "https://vulncheck.com/advisories/sqlite-before-3.55.0-stack-exhaustion-via-nested-view-subqueries-in-selectexpander",
-          "source": "Note",
-          "domain": "vulncheck.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192315"
-    },
-    {
-      "id": "PT-2026-192317",
-      "cveId": "CVE-2026-159504",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Sqlite"
-      ],
-      "products": [
-        "Sqlite"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Out of bounds Read"
-      ],
-      "cwe": [
-        "CWE-125"
-      ],
-      "description": "SQLite before 3.55.0 built with FTS5 contains an out-of-bounds read vulnerability that allows attackers able to execute SQL to read past position-list bounds by triggering a truncated blob in fts5PoslistBlob(). Attackers can lower PRAGMA hard heap limit, configure an FTS5 rank function, and run a MATCH query with ORDER BY rank and snippet() to crash the host process.",
-      "references": [
-        {
-          "url": "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts5/fts5_main.c#L2993-L3044",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://vulncheck.com/advisories/sqlite-before-3.55.0-out-of-bounds-read-via-fts5-fts5poslistblob",
-          "source": "Note",
-          "domain": "vulncheck.com"
-        },
-        {
-          "url": "https://sqlite.org/src/info/89be7c6f64daacf6b",
-          "source": "Patch",
-          "domain": "sqlite.org"
-        },
-        {
-          "url": "https://sqlite.org/bugs/forumpost/af308aeff6",
-          "source": "Note",
-          "domain": "sqlite.org"
-        },
-        {
-          "url": "https://sqlite.org/releaselog/3_55_0.html",
-          "source": "Note",
-          "domain": "sqlite.org"
-        },
-        {
-          "url": "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts5/fts5_main.c#L3074-L3080",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159504",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://github.com/sqlite/sqlite/commit/8f1b2bcb9a13fd602ace80a8f256c7ce74b40dd5",
-          "source": "Patch",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192317"
-    },
-    {
-      "id": "PT-2026-192318",
-      "cveId": "CVE-2026-159505",
-      "score": 3.7,
-      "severity": "LOW",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Teableio"
-      ],
-      "products": [
-        "Tenable"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "IDOR"
-      ],
-      "cwe": [
-        "CWE-639"
-      ],
-      "description": "Teable before 2026-12-08T14-03-22Z.4257 contains an authorization bypass vulnerability in ShareSocketService.validRecordSnapshotPermission() that checks record ids only against the undefined view filter. Unauthenticated attackers with a publicly shared link field can POST out-of-scope record ids to the snapshot-bulk endpoint to read link-visible fields of restricted linked-table records.",
-      "references": [
-        {
-          "url": "https://github.com/teableio/teable/releases/tag/release.2026-12-08T14-03-22Z.4257",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/teableio/teable/security/advisories/GHSA-q969-q3gr-6qjr",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://github.com/teableio/teable/commit/dac0cb23208e2015dd819a081794966c956f1b85",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://vulncheck.com/advisories/teable-before-2026-12-08t14-03-22z-4257-authorization-bypass-via-link-field-share-snapshot-bulk",
-          "source": "Note",
-          "domain": "vulncheck.com"
-        },
-        {
-          "url": "https://github.com/teableio/teable/blob/release.2026-12-06T21-15-34Z.4209/apps/nestjs-backend/src/features/share/share-socket.service.ts#L305-L323",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159505",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192318"
-    },
-    {
-      "id": "PT-2026-192313",
-      "cveId": "CVE-2026-159267",
-      "score": 6.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Grommunio"
-      ],
-      "products": [
-        "Admin-Api"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Improper Authorization",
-        "Incorrect Authorization"
-      ],
-      "cwe": [
-        "CWE-285",
-        "CWE-863"
-      ],
-      "description": "A vulnerability has been found in grommunio admin-api up to 1.20. Affected is the function resetPasswd of the file endpoints/domain/users.py of the component Password Reset Endpoint. The manipulation leads to incorrect authorization. The attack may be initiated remotely. The identifier of the patch is 226317b89e6f4302e955ec55447d67d0faf91425. It is recommended to apply a patch to fix this issue.",
-      "references": [
-        {
-          "url": "https://vuldb.com/submit/1158674",
-          "source": "Note",
-          "domain": "vuldb.com"
-        },
-        {
-          "url": "https://vuldb.com/cve/CVE-2026-159267",
-          "source": "Note",
-          "domain": "vuldb.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159267",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://vuldb.com/vuln/464904/cti",
-          "source": "Note",
-          "domain": "vuldb.com"
-        },
-        {
-          "url": "https://github.com/grommunio/grommunio-admin-api/commit/f07239128f25e6cff476b1449eac310a866f1995",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://vuldb.com/vuln/464904",
-          "source": "Note",
-          "domain": "vuldb.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192313"
-    },
-    {
-      "id": "PT-2026-192316",
-      "cveId": "CVE-2026-159503",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Sqlite"
-      ],
-      "products": [
-        "Sqlite"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Out of bounds Read"
-      ],
-      "cwe": [
-        "CWE-125"
-      ],
-      "description": "SQLite 3.13.0 before 3.55.0 built with the session extension contains a heap buffer over-read in sqlite3changeset finalize() caused by a stale column count after allocation failure. Attackers can supply a changeset whose second table header declares more columns than the first to crash the process or free invalid pointers under memory pressure.",
-      "references": [
-        {
-          "url": "https://github.com/sqlite/sqlite/commit/5e030c441d3597354f053180532a46970a401b77",
-          "source": "Patch",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://sqlite.org/src/info/3852d2d597",
-          "source": "Patch",
-          "domain": "sqlite.org"
-        },
-        {
-          "url": "https://vulncheck.com/advisories/sqlite-3.13.0-before-3.55.0-heap-buffer-over-read-via-sqlite3changeset-finalize",
-          "source": "Note",
-          "domain": "vulncheck.com"
-        },
-        {
-          "url": "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/session/sqlite3session.c#L3777-L3812",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://sqlite.org/bugs/forumpost/368e249e56",
-          "source": "Note",
-          "domain": "sqlite.org"
-        },
-        {
-          "url": "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/session/sqlite3session.c#L4155-L4168",
-          "source": "Note",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://sqlite.org/releaselog/3_55_0.html",
-          "source": "Note",
-          "domain": "sqlite.org"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159503",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192316"
-    },
-    {
-      "id": "PT-2026-192314",
-      "cveId": "CVE-2026-159397",
-      "score": 4.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Relywp"
-      ],
-      "products": [
-        "Simple Points/Rewards"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Missing Authorization"
-      ],
-      "cwe": [
-        "CWE-862"
-      ],
-      "description": "Missing Authorization vulnerability in RelyWP Simple Points and Rewards simple-points-and-rewards allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Simple Points and Rewards: from n/a before 3.1.4.",
-      "references": [
-        {
-          "url": "https://patchstack.com/database/wordpress/plugin/simple-points-and-rewards/vulnerability/wordpress-simple-points-and-rewards-plugin-3-1-4-broken-access-control-vulnerability?_s_id=cve",
-          "source": "Note",
-          "domain": "patchstack.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159397",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192314"
-    },
-    {
-      "id": "PT-2026-192312",
-      "cveId": "CVE-2026-159266",
-      "score": 5.3,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Grommunio"
-      ],
-      "products": [
-        "Grommunio-Archive"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "RCE"
-      ],
-      "cwe": [
-        "CWE-20"
-      ],
-      "description": "A flaw has been found in grommunio grommunio-archive 1.4.9-lp160.5.14. This impacts the function parse line of the file src/parser.c of the component envelope-recipient Parsing. Executing a manipulation can lead to improper input validation. The attack can be launched remotely. Upgrading to version 1.4.9-7 will fix this issue. It is suggested to upgrade the affected component.",
-      "references": [
-        {
-          "url": "https://vuldb.com/vuln/464903",
-          "source": "Note",
-          "domain": "vuldb.com"
-        },
-        {
-          "url": "https://download.grommunio.com/community/openSUSE_Leap_16.0",
-          "source": "Patch",
-          "domain": "download.grommunio.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159266",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://vuldb.com/vuln/464903/cti",
-          "source": "Note",
-          "domain": "vuldb.com"
-        },
-        {
-          "url": "https://vuldb.com/submit/1158673",
-          "source": "Note",
-          "domain": "vuldb.com"
-        },
-        {
-          "url": "https://vuldb.com/cve/CVE-2026-159266",
-          "source": "Note",
-          "domain": "vuldb.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192312"
-    },
-    {
-      "id": "PT-2026-192310",
-      "cveId": "CVE-2026-111512",
-      "score": 5.5,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Dell"
-      ],
-      "products": [
-        "Openmanage Ansible Modules"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Insertion into Log File"
-      ],
-      "cwe": [
-        "CWE-532"
-      ],
-      "description": "Dell OpenManage Ansible Modules  version prior to 11.0.0, contains an Insertion of Sensitive Information into Log File vulnerability . The module logs the invocation attributes dictionary, including the plaintext password, to the Ansible controller's syslog/journald on every create/modify operation; a separate code path can also echo the plaintext password into the task result if the OME API's error response reflects submitted fields. A local attacker able to read the controller's logs can recover a working OME account password.",
-      "references": [
-        {
-          "url": "https://dell.com/support/kbdoc/en-us/000545483/dsa-2026-543-security-update-for-dell-ansible-server-vulnerabilities",
-          "source": "Vendor Advisory",
-          "domain": "dell.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111512",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192310"
-    },
-    {
-      "id": "PT-2026-192311",
-      "cveId": "CVE-2026-157950",
-      "score": 8.8,
-      "severity": "HIGH",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Red Hat"
-      ],
-      "products": [
-        "Red Hat Build Of Apicurio Registry 3"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [],
-      "cwe": [
-        "CWE-340"
-      ],
-      "description": "A flaw was found in the Model Context Protocol (MCP) server implementation within the Quarkus MCP extension. The issue occurs because transient notification connections use predictable sequential identifiers and lack proper ownership validation. An authenticated attacker can exploit this to intercept, modify, or terminate notification streams belonging to other users.",
-      "references": [
-        {
-          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2605087",
-          "source": "Note",
-          "domain": "bugzilla.redhat.com"
-        },
-        {
-          "url": "https://access.redhat.com/security/cve/CVE-2026-157950",
-          "source": "Note",
-          "domain": "access.redhat.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157950",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192311"
-    },
-    {
-      "id": "PT-2026-192300",
-      "cveId": "CVE-2026-152239",
-      "score": 7.6,
-      "severity": "HIGH",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Dell"
-      ],
-      "products": [
-        "System Update"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "OS Command Injection"
-      ],
-      "cwe": [
-        "CWE-78"
-      ],
-      "description": "Dell System Update, versions prior to 2.3.0.2, contains an Improper Neutralization of Special Elements used in an OS Command vulnerability. A high privileged attacker with remote access could potentially exploit this vulnerability to execute arbitrary commands.",
-      "references": [
-        {
-          "url": "https://dell.com/support/kbdoc/en-us/000543474/dsa-2026-553-security-update-for-dell-system-update-dsu-vulnerabilities",
-          "source": "Vendor Advisory",
-          "domain": "dell.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152239",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192300"
-    },
-    {
-      "id": "PT-2026-192309",
-      "cveId": "CVE-2026-159039",
-      "score": 8.1,
-      "severity": "HIGH",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Postgresql"
-      ],
-      "products": [
-        "Psqlodbc"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Use After Free",
-        "Double Free",
-        "Memory Corruption",
-        "Out of bounds Read"
-      ],
-      "cwe": [
-        "CWE-416",
-        "CWE-415",
-        "CWE-787",
-        "CWE-125"
-      ],
-      "description": "The driver keeps the rows and the keys of a scrollable or updatable cursor in caches of its own. In the cases below it read or wrote outside those caches, freed one of them twice, or used one after it was freed. The application can crash, its memory can be changed, and a fetch can return other memory of the process as column data. Some cases need a hostile server, or someone on the network who poses as the server on a connection without sslmode=verify-full. Others need only a database user who can change the tables that the application reads.\n\nA forged row count for a backward scroll. With UseDeclareFetch=1, the driver accepted a reply in which the cursor had moved more rows than the driver asked for. A hostile server could make SQLFetchScroll return wrong rows or other memory of the process as column data, or crash the application.\n\nA failed move to the end of a result. With UseDeclareFetch=1, when the move that finds the end of a result failed, the driver continued as if it had succeeded. A hostile server could make the driver write past its row cache or free it twice. Without a hostile server, a query that failed at a later row returned the last row read so far as the last row of the result.\n\nGoing back to the first rowset of a keyset-driven cursor. After an update or delete through the cursor was rolled back, a fetch of the first rowset could write before the start of the driver's row cache and free a value it read from there. This needs a table whose rows the driver caches only in part: one with an int4 serial or identity key, with OIDs, or with an inheritance child.\n\nA cursor that a rollback closed after rows were added through it. With UseDeclareFetch=1, the driver could keep using a cursor that a rollback of the whole transaction had closed. A later SQL ADD wrote past the end of the driver's keyset, and SQL UPDATE or SQL DELETE changed a different row from the one the application showed.\n\nA result without data columns. When the result of a keyset-driven cursor had only the key columns that the driver adds, a fetch freed the row cache twice and aborted the application. Another session can cause this by dropping all columns of a table with an inheritance child, and so can a hostile server.\n\nSQLSetPos after a change of the rowset size. When the application changed the rowset size after a fetch, SQLSetPos used the new size. SQL REFRESH wrote past the application's bound arrays, and SQL UPDATE and SQL DELETE changed rows outside the rowset.\n\nSQLBulkOperations on a read-only cursor. SQL ADD and SQL UPDATE BY BOOKMARK on a cursor that the driver had made read-only, such as one for a query that starts with WITH, could crash the application, or could send the INSERT or UPDATE before they failed.\n\nA failed reload of the rows of a keyset-driven cursor. When the driver failed to read some rows again, the cursor was left with only the rows of the failed reply. Positioned operations then acted on rows other than the ones the application had been shown, and a later fetch could read past the driver's keyset and crash the application. A database user who can insert a row that makes an expression of the query fail could cause this.\n\nThis is fixed in psqlODBC 18.00.0010.",
-      "references": [
-        {
-          "url": "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-f5r8-8qp3-3jpr",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://odbc.postgresql.org/changelog",
-          "source": "Note",
-          "domain": "odbc.postgresql.org"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159039",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192309"
-    },
-    {
-      "id": "PT-2026-192304",
-      "cveId": "CVE-2026-159034",
-      "score": 6.8,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Postgresql"
-      ],
-      "products": [
-        "Psqlodbc"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Use of Uninitialized Resource"
-      ],
-      "cwe": [
-        "CWE-908",
-        "CWE-706"
-      ],
-      "description": "In the cases below a row referred to a large object other than the one the application sent, or a large object was read in place of a column's value, while every call reported success. In an application that serves several users, one user's document could be stored in another user's row or returned to another user.\n\nA 4-byte binary value stored as the OID of an existing large object. A binary parameter for an lo column was sent as bytea, and the server read a value of 4 bytes as the OID of an existing large object. The new row then referred to that large object, which could be another user's document. This happened in two ways. After the application dropped or changed the parameters of a prepared statement, for example with SQLFreeStmt(SQL RESET PARAMS), a SQL LONGVARBINARY value was sent this way. With UseServerSidePrepare=1, the default, the first execution of a prepared statement sent a SQL BINARY or SQL VARBINARY value this way.\n\nSQL NULL DATA for a large object sent as hexadecimal text. When the application sent SQL NULL DATA with SQLPutData for such a parameter, the row got the large object of an earlier execution on the same statement handle, or of an earlier row of the same parameter array. A user of an application that shares one statement handle between users could then read the previous user's document.\n\nLarge objects of two statements on one connection. In autocommit mode the driver kept a large-object descriptor across calls. But the descriptor belongs to a transaction, and the transaction belongs to the connection. When another statement ended that transaction, the data of a later piece went into, or came from, another large object. An application that transfers large objects in pieces for several users over one connection could mix their documents.\n\nA type named lo in another user's schema. The driver took the first type named lo in the catalog, from any schema, including the temporary schema of another session, where any database user can create one. Such a type could make the driver store the OID of a new large object in place of text, or read a large object in place of a column's value, with the application's privileges.\n\nA large-object column with OID 0 and without an indicator. A fetch reported success and left the application's buffer unchanged. With a server that reports a version before 8.1, SQLForeignKeys then sent bytes of its own uninitialized buffer in its next query, so a hostile server, or someone on the network who poses as the server on a connection without sslmode=verify-full, could read bytes of the application's stack. This has happened since 08.04.0200.\n\nThis is fixed in psqlODBC 18.00.0010.",
-      "references": [
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159034",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://odbc.postgresql.org/changelog",
-          "source": "Note",
-          "domain": "odbc.postgresql.org"
-        },
-        {
-          "url": "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-mp53-gcm5-x82x",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192304"
-    },
-    {
-      "id": "PT-2026-192302",
-      "cveId": "CVE-2026-159032",
-      "score": 4.8,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Postgresql"
-      ],
-      "products": [
-        "Psqlodbc"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [],
-      "cwe": [
-        "CWE-706"
-      ],
-      "description": "SQLSetPos and SQLBulkOperations update or delete the row that the application shows at a given position in its rowset. In the cases below they changed or deleted another row and returned success, or kept a change that the call had reported as failed. The other row can belong to another user, and it can be a row that the cursor's query does not select.\n\nThe driver finds a row by its ctid alone unless the table has OIDs or an int4 serial or identity column. Several of the cases need VACUUM to have given the ctid of a deleted or aborted row version to a new row.\n\nA second write to a row deleted through the cursor. A deleted row keeps its place in the rowset. A second update or delete of it changed or deleted the row that had taken its ctid.\n\nSQLSetPos after a failed fetch. A fetch that failed while it read the rows had already moved the cursor to the new rowset. The application still showed the rows of the previous rowset. When it then called SQLSetPos with the row number of one of those rows, the call changed the row with that number in the new rowset. Another database user who can change a value in the table, so that the fetch fails, could cause this.\n\nRollbacks in a cursor with UseDeclareFetch=1. After a rollback to a savepoint, or a failed transaction that followed a committed one, the cursor could show a row with the ctid of an old row version. A later positioned update or delete of that row changed or deleted another row.\n\nA column indicator bound apart from the length. SQLSetPos and SQLBulkOperations read only the length. For a column whose indicator held SQL NULL DATA they wrote what the column's buffer held, such as the value of a row fetched earlier, in place of NULL. An application that writes back a rowset could put another row's value into a row whose column was NULL.\n\nA positioned statement that changes several rows. When the cursor reads a view whose ctid column is the same for several rows, such as a view over a partitioned table, a positioned update or delete changed all of them. The call failed, but the change stayed and was committed. A user who deleted their own row through such a view also deleted other users' rows.\n\nOther statements in the transaction of a positioned operation. In autocommit mode, a statement on another statement handle could join the transaction that SQLSetPos or SQLBulkOperations had begun. It was rolled back with that transaction although it had returned success. After SQLBulkOperations failed because a bookmark column was missing, autocommit stayed off, and later statements were not committed.\n\nA crash at rollback after SQLMoreResults. After SQLSetPos changed a row of one result of a batch and SQLMoreResults moved to the next result, a rollback in the same transaction crashed the application.\n\nThis is fixed in psqlODBC 18.00.0010.",
-      "references": [
-        {
-          "url": "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-6w5r-hr79-gjj9",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://odbc.postgresql.org/changelog",
-          "source": "Note",
-          "domain": "odbc.postgresql.org"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159032",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192302"
-    },
-    {
-      "id": "PT-2026-192303",
-      "cveId": "CVE-2026-159033",
-      "score": 6.8,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Postgresql"
-      ],
-      "products": [
-        "Psqlodbc"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Cleartext Transmission of Sensitive Information",
-        "Insertion into Log File",
-        "Argument Injection"
-      ],
-      "cwe": [
-        "CWE-319",
-        "CWE-532",
-        "CWE-88"
-      ],
-      "description": "In the cases below the driver dropped or cut a connection setting without an error, or wrote a secret into its debug log. A connection that was meant to verify the server could be made without TLS, so that someone on the network who poses as the server can ask for the password in clear text. A connection could also go to a host that an end user chose.\n\nThe TLS mode of a libpq service. For a connection without SSLmode, the driver passed sslmode=disable to libpq. libpq uses that value in place of the sslmode of a service and of PGSSLMODE. A service with sslmode=verify-full, named as pqopt={service=name}, connected without TLS and without an error. On Windows, the connections that MSDTC opens for a connection enlisted in a distributed transaction were made without TLS in the same way.\n\nA data source name in braces. With DSN={name} the driver searched for a data source whose name includes the braces and did not find one. It connected without any of the data source's settings, such as SSLmode=verify-full, and without an error.\n\nBlanks around a keyword. A setting written with a blank before or after its keyword, as in DSN=prod; SSLmode=verify-full, was dropped without an error.\n\n%00 in a percent-encoded value. The driver decoded %00 to a NUL byte and kept only the part of the value before it. In an application that puts an end user's text into pqopt before its own libpq options, such as channel binding=require, the end user could remove those options.\n\nSettings longer than 255 bytes. The driver cut off the end of a server name, port, database, user name or data source name that was too long, and connected with the part it kept. An application may build the server name from an end user's text and a suffix of its own. When the text was long enough, the driver cut the suffix off. The connection then went to a host the end user chose, with the application's password.\n\nPasswords in the debug log (since 18.00.0007). With debug logging on, the code that masks a logged connection string ended a value in braces at the first } byte, even when that byte was inside a multibyte character, and logged the rest. A password could appear in the log this way.\n\nSecrets in pqopt in the debug log. With debug logging on, a password in pqopt was logged in clear text when pqopt was percent-encoded without braces or held a postgresql:// URI. The fix for CVE-2026-138405 in 18.00.0008 did not cover these forms.\n\nThis is fixed in psqlODBC 18.00.0010.",
-      "references": [
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159033",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-5xx6-75h6-rwr2",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://odbc.postgresql.org/changelog",
-          "source": "Note",
-          "domain": "odbc.postgresql.org"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192303"
-    },
-    {
-      "id": "PT-2026-192305",
-      "cveId": "CVE-2026-159035",
-      "score": 6.4,
-      "severity": "MEDIUM",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Postgresql"
-      ],
-      "products": [
-        "Psqlodbc"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "NULL Pointer Dereference",
-        "Integer Overflow",
-        "Resource Exhaustion",
-        "Memory Corruption"
-      ],
-      "cwe": [
-        "CWE-476",
-        "CWE-190",
-        "CWE-400",
-        "CWE-787"
-      ],
-      "description": "In the cases below a very long or an unexpected input crashed the application, made it hang, filled the disk that holds the debug log, or made the driver read or write outside a buffer. Several cases need a value of 1 GiB or more, or a hostile server, or someone on the network who poses as the server on a connection without sslmode=verify-full.\n\nSearch patterns of 1 GiB or more. SQLTables, SQLColumns, SQLColumnPrivileges, SQLProcedures, SQLProcedureColumns and SQLTablePrivileges overflowed a heap buffer for some pattern lengths from 1 GiB up, and ignored the pattern for others, so that they listed every object.\n\nWide parameters of 1 GiB or more. On a connection whose client encoding is not UTF-8, the Unicode driver wrote zero bytes outside its copy of a SQL C WCHAR parameter for some lengths from about 1 GiB up, and crashed the application.\n\nText of 2 GiB from a hostile server. With LFConversion=1, the Unicode driver crashed when it read a text value that converts to 2^31 or more UTF-16 code units. A PostgreSQL server cannot store such a value.\n\nCalls that hang. SQLStatisticsW with some table names longer than 32767 bytes reported success without a result, and a following SQLNumResultCols, SQLDescribeCol or SQLColAttribute did not return and used a full CPU core.\n\nMany notices. The client CPU time for a statement grew with the square of the number of notices it raised: 40000 notices of 1000 bytes took over 10 seconds.\n\nThe size of the debug log. With Debug=1, the log grew with the square of the length of a long value read in pieces, or of a long diagnostic message. One 500,000-byte value read in 4 KB pieces wrote about 247 MB of log. A user who can store a long value or raise a long notice could fill the file system that holds the log.\n\nMemory after a buffer in the debug log. With Debug=1, the log held the bytes that follow an application buffer without a terminator.\n\nA lost connection in SQLForeignKeys. Against a server that reports a version before 8.1, SQLForeignKeys crashed when the connection was lost while it looked up a key column name with a non-ASCII character.\n\nA failed column followed by a truncated one. A fetch of a row in which one bound column fails to convert and a later one is truncated returned SQL SUCCESS WITH INFO. The buffer of the failed column kept the value of the previous row, or uninitialized memory.\n\nMessage text that is not valid UTF-8 (Linux). In a single-byte locale, the Unicode driver crashed in SQLGetDiagFieldW when the buffer was null. It also left a message text or a column name that filled the buffer without a terminator.\n\nA parameter name of length 0. SQLSetDescField with SQL DESC NAME and a BufferLength of 0 read the buffer up to the next zero byte and sent those bytes to the server as the parameter name.\n\nThis is fixed in psqlODBC 18.00.0010.",
-      "references": [
-        {
-          "url": "https://odbc.postgresql.org/changelog",
-          "source": "Note",
-          "domain": "odbc.postgresql.org"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159035",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        },
-        {
-          "url": "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-7f4h-7w7f-mqgr",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192305"
-    },
-    {
-      "id": "PT-2026-192301",
-      "cveId": "CVE-2026-155451",
-      "score": 8.3,
-      "severity": "HIGH",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Netskope"
-      ],
-      "products": [
-        "Netskope Private Access"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "IDOR"
-      ],
-      "cwe": [
-        "CWE-639"
-      ],
-      "description": "Netskope is notified about the Broken Object Level Authorization (BOLA) issue on Netskope Private Access (NPA) enrollment endpoint in which JWT claims are not validated properly for the requested user. A successful exploit can potentially result in providing access to the NPA user certificates for a user in the tenant and may result in the establishment of new NPA tunnels. The issue impact NPA version before R143",
-      "references": [
-        {
-          "url": "https://netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2026-009",
-          "source": "Note",
-          "domain": "netskope.com"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155451",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192301"
-    },
-    {
-      "id": "PT-2026-192308",
-      "cveId": "CVE-2026-159038",
-      "score": 7.5,
-      "severity": "HIGH",
-      "created": "2026-12-24",
-      "updated": "2026-12-24",
-      "vendors": [
-        "Postgresql"
-      ],
-      "products": [
-        "Psqlodbc"
-      ],
-      "hasFix": true,
-      "hasExploits": false,
-      "impacts": [
-        "Use After Free",
-        "Race Condition",
-        "Double Free"
-      ],
-      "cwe": [
-        "CWE-416",
-        "CWE-362",
-        "CWE-415"
-      ],
-      "description": "An application may use one connection from several threads, each with its own statement handle. In the cases below the driver did not lock the data that the threads share. Two threads could free the same memory, or one could read memory that the other had freed, so the application could crash or have its memory changed. In two cases rows were lost while every call and the commit reported success. These cases need a driver manager that does not serialize the calls on a connection, such as unixODBC without Threading=2.\n\nAnother thread's rollback state. A call that does not send a query, such as SQLGetData on a row already fetched, took the rollback state of the statement another thread was executing. When the call failed, it could roll back the other thread's transaction while that thread's calls and its commit returned success, or send its rollback while the other thread was using the connection.\n\nDiagnostics after a lost connection. After the connection was lost, SQLCancel and other statement functions replaced a statement's diagnostics without the statement's lock, and two threads could free the same message. A server or a network peer that closes the connection could cause this in an application that calls SQLCancel from another thread.\n\nThe cached column list of a table. With Parse=1, the driver replaced its cached column list for a table while statements on other threads read it. A statement on another thread could then write past the memory it had allocated for its columns. The owner of such a table could cause this by adding columns to it.\n\nSettings that the server reports. A statement was scanned for parameter markers while another thread's query could receive a new value of a reported setting, which freed the memory being read. A view or function that changes such a setting could cause this.\n\nClosing cursors at the end of a transaction. A commit or rollback closes the cursors of every statement of the connection, while the thread that owns a statement could be closing the same cursor. Both threads then freed the cursor's name, which could fail the commit and crash the application.\n\nThe connection's error message. A statement's diagnostics copied the connection's error message while another thread freed it. SQLGetDiagRec could return text from another use of that memory, such as the SQL of another thread's statement.\n\nA parameter array interleaved with another thread's statement. With autocommit off, SQLExecute released the connection while its savepoint stayed in use. A statement on another thread could run between two rows of a parameter array. When it failed, its rollback removed the rows inserted so far, although SQLExecute reported every row as inserted and the commit succeeded.\n\nThe table name kept for SELECT @@IDENTITY. Two threads that inserted at the same time could free the same memory twice.\n\nThe XA library for MSDTC (Windows). pgxalib searched its table of resource managers without the lock that guards it, and could read freed memory or crash the MSDTC process. xa close could also free the entry of a resource manager while a call on another thread was using it.\n\nThis is fixed in psqlODBC 18.00.0010.",
-      "references": [
-        {
-          "url": "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-rjwj-v59p-8x69",
-          "source": "Vendor Advisory",
-          "domain": "github.com"
-        },
-        {
-          "url": "https://odbc.postgresql.org/changelog",
-          "source": "Note",
-          "domain": "odbc.postgresql.org"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159038",
-          "source": "Security Note",
-          "domain": "nvd.nist.gov"
-        }
-      ],
-      "url": "https://dbu.gs/vulnerability/PT-2026-192308"
     }
   ]
 }
