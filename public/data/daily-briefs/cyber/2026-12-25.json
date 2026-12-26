@@ -1,0 +1,87 @@
+{
+  "type": "cyber",
+  "date": "2026-12-25",
+  "threatLevel": "",
+  "executiveSummary": "Verify exposed remote-access and security-management systems first. Reported exploitation of Cisco Secure Firewall ASA/FTD and Trellix HX warrants immediate checks where those products protect OT access or provide endpoint visibility. Cisco Advisory Coverage Trellix Report Treat Ivanti ITSM Cloud credential exposure as a containment issue, not a patching issue. Microsoft reportedly observed sign-ins using credentials attackers had added to customer applications; rotating the original secrets alone may leave access in place. Supporting Report Protect alarm continuity on unsupported equipment. CISA's supplied NetGuardian advisory reports no known public exploitation and no planned fix. Where these devices carry critical alarms, isolate management access and validate replacement coverage before cutover. ICS Advisory The supplied reporting does not document a water or wastewater incident, compromised industrial controls, or AI-assisted disruption of an industrial process. That finding is limited to the material reviewed; it is not a guarantee of local safety.",
+  "keyFindings": [
+    {
+      "title": "Router management is an operational boundary. A joint advisory attributes contin",
+      "summary": "Router management is an operational boundary. A joint advisory attributes continuing compromises of vulnerable or poorly configured routers to Russia's FSB Center 16 and reports theft of configurations that can expose credentials and topology. Joint Advisory"
+    },
+    {
+      "title": "Voice systems warrant a continuity check. Starface root compromise and Mitel MiC",
+      "summary": "Voice systems warrant a continuity check. Starface root compromise and Mitel MiCollab compromises are source-reported. Dispatch or incident coordination could be affected where sites depend on these products; no such industrial disruption is documented. Starface Report Mitel Alert"
+    },
+    {
+      "title": "Production software needs planned remediation. Ignition's reported authorization",
+      "summary": "Production software needs planned remediation. Ignition's reported authorization flaw threatens database integrity; qcadoo MES flaws could affect production-support workflows. Neither source reports active exploitation. Ignition Advisory MES Advisory"
+    },
+    {
+      "title": "Exposed Windows web servers need compromise review as well as updates. JPCERT/CC",
+      "summary": "Exposed Windows web servers need compromise review as well as updates. JPCERT/CC reports web shells, attempted key theft and attempted ransomware deployment; a French alert separately reports worm activity and persistence. JPCERT/CC Advisory French Alert"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [],
+    "sectors": []
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "FSB Center 16 and LAUNDRY BEAR: separate government-attributed router and Zimbra campaigns. Industry tracking labels may not map one-to-one. Router Advisory Zimbra Advisory",
+        "Storm-3429 and Silver Fox: Microsoft's reported Ivanti attribution is distinct from Kaspersky's medium-confidence attribution of the Belarus ValleyRAT activity to Silver Fox. Ivanti Reporting Kaspersky Research",
+        "Financially motivated activity: SafePay reporting emphasizes remote access and backup interference; Qilin reporting describes double extortion. ShinyHunters-related prosecutions concern allegations, not findings of guilt. SafePay Advisory Related Events",
+        "Initial access and persistence: reported exploitation of public-facing services, IIS web shells, and unauthorized additions to cloud application identities. Review web-server process and file telemetry, Entra application changes, and correlated sign-ins. IIS Advisory Identity Report",
+        "Collection and impact: reported router configuration theft, mailbox collection, and ransomware interference with backups. Review anomalous configuration exports and authentication artifacts, and verify restoration from isolated backups. The Zimbra advisory maps suspected AI assistance in backend development to T1588.007; this is not evidence of AI-directed intrusion. Zimbra Advisory SafePay Advisory"
+      ]
+    }
+  ],
+  "relevance": "Direct relevance: Ignition supports industrial applications; NetGuardian and Lantronix EDS5000 can support telemetry and communications. Danfoss iC7 drives affect equipment control where deployed. These disclosures are asset-matching priorities, not evidence that a process was manipulated. Lantronix Advisory Danfoss Bulletin Indirect relevance: Enterprise compromise matters most where accounts, gateways, hypervisors, backups, or support hosts can reach operational networks or where their loss would interrupt safe staffing, communications, monitoring, or recovery. Affected Sectors Energy, government and defense industrial base: named in the Zimbra espionage advisory. Joint Advisory Communications, energy, critical manufacturing and IT: named across the ICS advisories; these are product-use sectors, not a list of victims. Water and wastewater: assess local dependencies; no incident is documented in the supplied material. Affected Vendors and Technologies Boundary and visibility: Cisco ASA/FTD and routers, Trellix HX/HX-DMZ, DPS Telecom NetGuardian, Lantronix EDS5000, Tenda HG15, Grafana and Malcolm. Industrial and production systems: Inductive Automation Ignition Gateway, Qcadoo MES and Danfoss iC7 drives. Enterprise dependencies: Ivanti ITSM Cloud and Microsoft Entra/Graph; Microsoft IIS/.NET, Exchange and Azure API Management; Starface and Mitel telephony; Synacor Zimbra; ServiceNow AI Platform; Apple iOS/iPadOS; Broadcom VMware vCenter; Acronis Backup. Match products and versions to the applicable advisory before treating a deployment as affected.",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Ignition Gateway · CVE-2026-146833: affected 8.3 builds are reported as 8.3.0-8.3.10; upgrade to 8.3.11 or later as applicable. The advisory is inconsistent about 8.1; confirm with the vendor. ICS Advisory",
+        "Lantronix EDS5000 · CVE-2026-147700: reported fix is firmware 2.3.0.1R1. Restrict device reachability pending a tested upgrade. ICS Advisory",
+        "Tenda HG15 · CVE-2026-134905 and CVE-2026-146410: firmware through 4.0.0-260302 is listed; no vendor remediation is listed. Restrict management access. ICS Advisory",
+        "qcadoo MES and Danfoss iC7: qcadoo 3.2.3 reportedly addresses all seven findings. For Danfoss CVE-2026-15203, verify affected firmware and approved remediation with the vendor; the excerpt specifies neither. MES Advisory Danfoss Bulletin",
+        "Grafana · CVE-2026-142621: verify feature exposure, anonymous Viewer access and vendor-fixed builds. Check dashboard and alarm dependencies before disabling SQL Expressions. View Article"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [],
+    "mitreIds": []
+  },
+  "outlook72h": "0-24 hours: Assign asset owners to the five priorities. Verify applicable fixes and any reported federal deadlines directly; do not apply federal deadlines to other operators by default. Preserve short-retention evidence and contain confirmed unauthorized access. 24-48 hours: Patch or isolate verified exposures through change control. Confirm that fallback communications, telemetry and remote-support paths work after changes. Review shared cloud identities and pre-patch compromise findings. 48-72 hours: Recheck PaperCut's reported December 28 release target and confirm availability before deployment. Escalate any credible local compromise, exposed affected system at a critical boundary, or loss of operational visibility. Otherwise retain the MODERATE baseline and carry unresolved matches into the next shift. PaperCut Reporting",
+  "relatedCves": [
+    "CVE-2026-141174",
+    "CVE-2026-131524",
+    "CVE-2026-146833",
+    "CVE-2026-147700",
+    "CVE-2026-134905",
+    "CVE-2026-146410",
+    "CVE-2026-15203",
+    "CVE-2026-142621",
+    "CVE-2026-142748",
+    "CVE-2026-105519",
+    "CVE-2026-138442",
+    "CVE-2026-145459",
+    "CVE-2025-66376",
+    "CVE-2026-156442",
+    "CVE-2026-125615",
+    "CVE-2026-144980",
+    "CVE-2026-123821",
+    "CVE-2026-132058",
+    "CVE-2026-133931",
+    "CVE-2026-150101",
+    "CVE-2026-154209",
+    "CVE-2026-154243",
+    "CVE-2026-144751"
+  ]
+}
