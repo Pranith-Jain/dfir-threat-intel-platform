@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-26T02:33:36.442Z",
+  "generatedAt": "2026-12-26T09:32:00.632Z",
   "source": "VulnSocial",
   "sourceUrl": "https://vulnsocial.com",
   "note": "Factual triage metadata parsed from public server-rendered pages. No upstream code, CSS, images or article bodies vendored. Content signals: ai-train=no, search=yes, ai-input=yes. Every record deep-links upstream.",
   "counts": {
-    "cves": 231,
-    "bodies": 163,
+    "cves": 233,
+    "bodies": 165,
     "withPlainEnglish": 21,
     "catalog": 55700,
     "briefs": 150,
@@ -21,12 +21,12 @@
     "poc": {
       "label": "poc",
       "path": "/poc",
-      "count": 59
+      "count": 65
     },
     "exploited": {
       "label": "exploited",
       "path": "/exploited",
-      "count": 64
+      "count": 67
     }
   },
   "cves": [
@@ -355,8 +355,8 @@
       "weaponized": true,
       "poc": true,
       "patch": true,
-      "mentions": 466,
-      "days": 166,
+      "mentions": 471,
+      "days": 169,
       "percentile": null,
       "classification": "Active Exploitation",
       "description": null,
@@ -1751,12 +1751,14 @@
       "mentions": 97,
       "days": 5,
       "percentile": 49.25,
-      "classification": "Active Exploitation",
+      "classification": "Patch",
       "description": "A certificate validation issue was addressed with improved certificate validation. This issue is fixed in HomePod Software Version 27.3.1, HomeView Software Version 27.3.1, Safari 27.3.1, iOS 18.7.13 and iPadOS 18.7.13, iOS 27.3.1 and iPadOS 27.3.1, iPadOS 17.7.12, iPadOS 26.7.5, macOS Golden Gate 27.3.1, macOS Sequoia 15.8.5, macOS Sonoma 14.8.10, macOS Tahoe 26.7.5, tvOS 27.3.1, visionOS 27.3.1, watchOS 26.6.2, watchOS 27.3.1. An attacker in a privileged network position may be able to intercept network traffic.",
       "vendors": [],
       "lastSeen": "2026-12-25T13:25:19",
       "hubs": [
-        "radar"
+        "radar",
+        "poc",
+        "exploited"
       ],
       "brief": null,
       "directive": "Verify version impact across your CPE inventory and schedule remediation within the next planned patch window."
@@ -2029,13 +2031,14 @@
       "mentions": 85,
       "days": 5,
       "percentile": 22.39,
-      "classification": null,
+      "classification": "Active Exploitation",
       "description": "The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.",
       "vendors": [
         "apple"
       ],
       "lastSeen": "2026-12-25T09:22:03",
       "hubs": [
+        "poc",
         "exploited"
       ],
       "brief": null,
@@ -3617,6 +3620,7 @@
       ],
       "lastSeen": "2026-12-25T06:49:29",
       "hubs": [
+        "poc",
         "exploited"
       ],
       "brief": null,
@@ -3855,7 +3859,7 @@
       "days": 10,
       "percentile": 55.22,
       "classification": "Active Exploitation",
-      "description": "$3c",
+      "description": "$3d",
       "vendors": [
         "paloaltonetworks"
       ],
@@ -4303,7 +4307,7 @@
       "mentions": 30,
       "days": 4,
       "percentile": 11.94,
-      "classification": "Patch",
+      "classification": "Disclosure",
       "description": "pnpm from 12.0.0 before 12.10.0 contains a path traversal vulnerability that allows malicious dependencies to write files outside the store via a crafted manifest version string. When enable-global-virtual-store is enabled, fresh or resolving installs build slot paths from the unvalidated version, letting attackers overwrite files such as git hooks for code execution.",
       "vendors": [],
       "lastSeen": "2026-12-22T23:36:06",
@@ -4408,6 +4412,37 @@
         "exploited"
       ],
       "brief": "cve-2026-120705-geoserver-unauthenticated-rce-chain",
+      "directive": "Apply vendor patch or virtual patch immediately, verify exposed assets, and run SOC compromise hunts."
+    },
+    {
+      "id": "CVE-2026-126983",
+      "url": "https://vulnsocial.com/cve/CVE-2026-126983",
+      "mirrored": true,
+      "urgency": "Emergency",
+      "sla": "< 24 hours",
+      "cvssScore": 7.4,
+      "cvssSeverity": "HIGH",
+      "cvssSource": "Red Hat",
+      "cvssVersion": "3.1",
+      "kev": false,
+      "kevName": null,
+      "kevDueDate": null,
+      "exploitation": true,
+      "weaponized": false,
+      "poc": true,
+      "patch": true,
+      "mentions": 28,
+      "days": 2,
+      "percentile": 19.4,
+      "classification": "Patch",
+      "description": "A **nonce reuse** flaw has been found in the smb2_signing_calc_signature() function in libcli/smb/smb2_signing.c of SMB3 signing in the **Samba** package. AES-128-GMAC builds its signature nonce from the SMB message id. Those ids are unique on one connection and start again when the session is bound to another connection, while the binding exchange stays on the existing session's signing key. The server also signs the error reply to a session-setup request that carries an invalid signature, using the signing key of the session named in the request and the message id from that request. A network attacker or user who can intercept the traffic can collect two signatures under the same key and nonce, then forge signed requests and responses for that session. The attacker can read the files available to that user, which discloses those files, and can change them.",
+      "vendors": [],
+      "lastSeen": "2026-12-25T10:01:38",
+      "hubs": [
+        "poc",
+        "exploited"
+      ],
+      "brief": null,
       "directive": "Apply vendor patch or virtual patch immediately, verify exposed assets, and run SOC compromise hunts."
     },
     {
@@ -4908,6 +4943,37 @@
       "directive": "Apply vendor patch or virtual patch immediately, verify exposed assets, and run SOC compromise hunts."
     },
     {
+      "id": "CVE-2026-142621",
+      "url": "https://vulnsocial.com/cve/CVE-2026-142621",
+      "mirrored": true,
+      "urgency": "Emergency",
+      "sla": "< 24 hours",
+      "cvssScore": 9.2,
+      "cvssSeverity": "CRITICAL",
+      "cvssSource": "Grafana",
+      "cvssVersion": "4.0",
+      "kev": false,
+      "kevName": null,
+      "kevDueDate": null,
+      "exploitation": true,
+      "weaponized": true,
+      "poc": true,
+      "patch": true,
+      "mentions": 21,
+      "days": 4,
+      "percentile": 11.94,
+      "classification": "Patch",
+      "description": "A race condition in Grafana's SQL expressions feature could corrupt memory in the Grafana server. A user with the Viewer role, or an anonymous visitor where anonymous access with the Viewer role is enabled, could submit a crafted SQL expression using a recursive common table expression in a grouped query, which could crash the Grafana server and could be used to execute arbitrary code as the Grafana process.\n\nSQL expressions are enabled by default from Grafana 13.1.0. Earlier affected versions are vulnerable only when the sqlExpressions feature toggle is enabled. Disabling the sqlExpressions feature toggle prevents the issue.",
+      "vendors": [],
+      "lastSeen": "2026-12-25T11:37:41",
+      "hubs": [
+        "poc",
+        "exploited"
+      ],
+      "brief": null,
+      "directive": "Apply vendor patch or virtual patch immediately, verify exposed assets, and run SOC compromise hunts."
+    },
+    {
       "id": "CVE-2026-152070",
       "url": "https://vulnsocial.com/cve/CVE-2026-152070",
       "mirrored": true,
@@ -4935,6 +5001,7 @@
       ],
       "lastSeen": "2026-12-24T09:40:45",
       "hubs": [
+        "poc",
         "exploited"
       ],
       "brief": null,
@@ -5044,8 +5111,8 @@
       "weaponized": false,
       "poc": true,
       "patch": true,
-      "mentions": 11,
-      "days": 7,
+      "mentions": 12,
+      "days": 8,
       "percentile": null,
       "classification": "Active Exploitation",
       "description": null,
