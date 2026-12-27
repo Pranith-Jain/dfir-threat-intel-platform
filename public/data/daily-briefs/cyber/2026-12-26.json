@@ -1,0 +1,102 @@
+{
+  "type": "cyber",
+  "date": "2026-12-26",
+  "threatLevel": "",
+  "executiveSummary": "Verify exposure at the controller and remote-access boundary first. A supplied joint advisory reports reconnaissance against Siemens S7 PLCs used in water, energy, and manufacturing; it does not document a successful water-system compromise or outage. Separately, JPCERT/CC attributes active exploitation of a Cisco ASA/FTD VPN flaw to Cisco, making affected gateways that serve OT a priority for patching and compromise review. Siemens advisory · Cisco advisory Protect alarm visibility and contain enterprise credential exposure. End-of-life DPS Telecom NetGuardian832-G5 units have no planned fixes, according to the supplied CISA advisory. Separately, the Ivanti hosted ITSM suspension and reported reuse of customer integration credentials warrant immediate action where those credentials reach sensitive or OT-supporting systems. DPS advisory · Ivanti report AI involvement remains qualified. The Siemens advisory attributes some tooling development to AI assistance but supplies no underlying telemetry in the excerpt. Reporting on Ivanti describes suspected agentic assistance in an enterprise campaign, not verified autonomous execution or an AI-caused industrial disruption. Joint advisory · Supporting report",
+  "keyFindings": [
+    {
+      "title": "Controller integrity is the highest-consequence risk. Investigate Siemens S7 log",
+      "summary": "Controller integrity is the highest-consequence risk. Investigate Siemens S7 logic or configuration changes that do not match approved work orders. Security advisory"
+    },
+    {
+      "title": "OT boundary controls can stop an enterprise compromise from going further. In an",
+      "summary": "OT boundary controls can stop an enterprise compromise from going further. In an authorized water-utility exercise, assessors reached an OT DMZ jump server after being granted a foothold; outbound filtering blocked the callback, and defenders isolated the server. No control-system access was reported. Exercise report"
+    },
+    {
+      "title": "Patching is not proof of containment. Scylla Cloud reporting says stolen credent",
+      "summary": "Patching is not proof of containment. Scylla Cloud reporting says stolen credentials still worked after removal from Jenkins. Revoke exposed secrets at the issuing service and verify that the old credentials no longer authenticate. Source"
+    },
+    {
+      "title": "Enterprise support systems need immediate checks where deployed. Reported PaperC",
+      "summary": "Enterprise support systems need immediate checks where deployed. Reported PaperCut NG/MF exploitation warrants removing public access; reported Starface compromises warrant a separate review of telephony credentials and continuity arrangements. PaperCut report · Starface report"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [
+      "Control, production, and monitoring: Siemens S7, TIA Portal and STEP 7; Inductive Automation Ignition Gateway and Vision; DPS Telecom NetGuardian832-G5; Lantronix EDS5000; qcadoo MES; Crebri ERP; Grafana where it supports operational monitoring. Network and communications: Cisco ASA/FTD and legacy router management; Palo Alto PAN-OS; Fortinet FortiManager and FortiAnalyzer; SonicWall SMA 1000; OpenWrt LuCI/uhttpd; Tenda HG15; Starface; Mitel MiCollab and MiVoice. Shared enterprise infrastructure: Broadcom VMware vCenter; Microsoft Exchange, IIS/.NET, Azure API Management and Entra; Ivanti ITSM; Zimbra; ServiceNow AI Platform; PaperCut NG/MF; Apple managed devices; Linux packages, storage services, and build dependencies."
+    ],
+    "sectors": [
+      "Water and wastewater: The Siemens advisory names the sector in its targeting context. The CISA red-team exercise provides a separate defensive example, not evidence of a live utility breach. Utility billing exposure in PartyLine reporting is a payment-security issue. Siemens advisory",
+      "Billing exposure report Energy, manufacturing, communications, and IT: The industrial disclosures identify deployments or dependencies in these sectors; affected-product scope does not establish victimization. Ignition advisory",
+      "Lantronix advisory Government and defense: Named in Zimbra espionage reporting. Healthcare: Glucose-monitor disclosures raise patient-safety and privacy concerns, not evidence of industrial OT targeting. Zimbra advisory",
+      "Clinical-device advisory"
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "State-linked: Joint advisory reporting attributes router targeting to Russia's FSB Center 16 and Zimbra espionage to Russian state-supported LAUNDRY BEAR. Treat these as separate activities; tracking aliases are not necessarily interchangeable. Router advisory · Zimbra advisory",
+        "Enterprise intrusion: Microsoft reportedly tracks Ivanti credential abuse as Storm-3429. Gen Digital's reported Lazarus attribution for recent BLINDINGCAN activity and Kaspersky's medium-confidence Silver Fox attribution are distinct leads. No industrial foothold is established. BLINDINGCAN report · ValleyRAT report",
+        "Extortion: SafePay and Qilin reporting underscores the risk of losing enterprise services and backups. ShinyHunters reporting concerns alleged data theft, extortion, and personnel threats; charges are not findings of guilt."
+      ]
+    }
+  ],
+  "relevance": "Direct OT relevance: Siemens PLC targeting and the Ignition Gateway authorization flaw concern control assets or supervisory data integrity. The Ignition advisory reports no known public exploitation. Siemens advisory · Ignition advisory Operational dependencies: Gateways, jump hosts, alarm transport, virtualization, storage, identity, and dispatch telephony matter when they support an industrial process or provide access to one. Prioritize them by actual reachability, privileges, and the consequence of losing the service. Enterprise or sector-adjacent: Utility payment portals, managed mobile devices, cloud data services, and clinical devices can carry serious data, continuity, or patient-safety risks without establishing an industrial control incident.",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Inductive Automation Ignition Gateway - CVE-2026-146833: Upgrade affected 8.3.0-8.3.10 deployments to 8.3.11 or later. The advisory summary mentions 8.1 but the detailed affected-product entry does not; verify with the vendor. ICS advisory",
+        "Lantronix EDS5000 - CVE-2026-147700: Limit reachability and update affected firmware to 2.3.0.1R1 through OT change control. ICS advisory",
+        "Tenda HG15 - CVE-2026-134905 and CVE-2026-146410: Firmware 4.0.0-260302 and earlier is listed; no fix is supplied. Restrict management access and contact the vendor. ICS advisory",
+        "Crebri ERP and qcadoo MES: No planned fix is listed for Crebri ERP CVE-2026-147536 . CERT Polska identifies qcadoo MES 3.2.3 as fixing all seven reported flaws. Neither report documents active exploitation. Crebri advisory · qcadoo advisory",
+        "Apple identifier conflict: The supplied CISA-attributed record describes CVE-2026-145459 as SQL injection; trade reporting describes it as a MobileBackup code-execution flaw. Verify the component, affected builds, and applicable fix before setting fleet deadlines. Catalog notice · Apple coverage"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Initial access - exploitation of public-facing applications (T1190): Review exposed gateway and web-service logs for unusual requests, administrative sessions, or service changes. Gateway advisory",
+      "Valid accounts (T1078) and additional cloud credentials (T1098.001): Correlate unexpected application credentials or consent changes with Entra sign-ins and downstream activity. Identity incident report",
+      "Persistence - web shells (T1505.003) and Windows services (T1543.003): Hunt for unexpected web files, worker-process activity, and unexpected service creation. These observations come from separate enterprise reports. IIS advisory · Endpoint report",
+      "ICS detection priority: Correlate unexpected controller sessions, writes, and logic changes with approved engineering workstations and work orders. These are detection leads, not claims that unauthorized writes were observed in a utility. Joint advisory"
+    ],
+    "mitreIds": [
+      "T1190",
+      "T1078",
+      "T1098.001",
+      "T1505.003",
+      "T1543.003"
+    ]
+  },
+  "outlook72h": "December 26-29: Prioritize local exposure and compromise checks over predictions about new campaigns. In the first shift, assign owners to verify S7 reachability, OT-facing ASA/FTD builds, and public PaperCut or Starface exposure. Within 24 hours, confirm Ivanti secret revocation where applicable and document alternate alarm and dispatch paths. Within 72 hours, review exceptions and verify that containment has not interrupted essential operations. Watch for: Confirmed vendor fixes and revised affected-version guidance. The PaperCut article cites a tentative release time of December 28 at 23:00 UTC; verify with PaperCut and keep public access blocked rather than waiting for that time. Source Escalate locally on: An unexpected controller write or logic change, evidence of unauthorized access at a critical gateway, successful reuse of a secret believed revoked, or loss of alarm or dispatch visibility that may be cyber-related. Coordinate containment with the control room.",
+  "relatedCves": [
+    "CVE-2026-131524",
+    "CVE-2025-66376",
+    "CVE-2026-142748",
+    "CVE-2026-105519",
+    "CVE-2026-146833",
+    "CVE-2026-147700",
+    "CVE-2026-134905",
+    "CVE-2026-146410",
+    "CVE-2026-147536",
+    "CVE-2026-141174",
+    "CVE-2026-145459",
+    "CVE-2026-154209",
+    "CVE-2026-138442",
+    "CVE-2026-125615",
+    "CVE-2026-144980",
+    "CVE-2026-132058",
+    "CVE-2026-123821",
+    "CVE-2026-133931",
+    "CVE-2026-150101",
+    "CVE-2026-155101",
+    "CVE-2026-154243",
+    "CVE-2026-144751"
+  ]
+}
