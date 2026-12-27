@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T23:32:13.993Z",
+  "generatedAt": "2026-12-27T02:49:25.809Z",
   "upstream": {
     "site": "https://radar.cloudflare.com/zero-wire",
     "cvesPage": "https://radar.cloudflare.com/zero-wire/cves",
@@ -17,10 +17,10 @@
     "briefings": 20,
     "cves": 100,
     "bySeverity": {
-      "MEDIUM": 44,
-      "HIGH": 30,
+      "MEDIUM": 50,
+      "HIGH": 28,
       "LOW": 2,
-      "UNKNOWN": 20,
+      "UNKNOWN": 16,
       "CRITICAL": 4
     }
   },
@@ -3681,99 +3681,171 @@
   ],
   "cves": [
     {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-154051",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-154051",
-      "title": "CVE-2026-154051: AshJsonApi related and relationship routes apply client filters as trusted input, disclosing private and policy-hidden data",
-      "summary": "Incorrect Authorization vulnerability in ash-project ash_json_api lets an API client filter the records of related and relationship routes on data hidden from them, and learn its value from which records come back. AshJsonApi.Controllers.Helpers.fetch_related/2 applied the request's filter parameter with Ash.Query.filter/2, which treats a filter as trusted code, instead of Ash.Query.filter_input/3. The filter could therefore reference attributes with public?: false, attributes forbidden by field policies (which input filters replace with nil), and relationships to records hidden by read policies. Probes such as contains recover a hidden value one character at a time, for example another user's API token. Before 1.6.0 the index route had the same flaw. The fix applies the filter with Ash.Query.filter_input/3 and the API's field-name transformer, as the index route does. This issue affects ash_json_api: from 0.1.2 before 1.9.0.",
-      "contentText": "Incorrect Authorization vulnerability in ash-project ash_json_api lets an API client filter the records of related and relationship routes on data hidden from them, and learn its value from which records come back. AshJsonApi.Controllers.Helpers.fetch_related/2 applied the request's filter parameter with Ash.Query.filter/2, which treats a filter as trusted code, instead of Ash.Query.filter_input/3. The filter could therefore reference attributes with public?: false, attributes forbidden by field policies (which input filters replace with nil), and relationships to records hidden by read policies. Probes such as contains recover a hidden value one character at a time, for example another user's API token. Before 1.6.0 the index route had the same flaw. The fix applies the filter with Ash.Query.filter_input/3 and the API's field-name transformer, as the index route does. This issue affects ash_json_api: from 0.1.2 before 1.9.0.\n\nCVSS 4.0 score: 6 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-154051",
-      "published": "2026-12-26T22:31:48.921Z",
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160139",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160139",
+      "title": "CVE-2026-160139: Chartbrew Variable Substitution sql.variables.js processVariablesInString redos",
+      "summary": "A vulnerability was identified in Chartbrew up to 6.0.2. This vulnerability affects the function applySqlVariables/processVariablesInString of the file server/sources/shared/sql/sql.variables.js of the component Variable Substitution. Such manipulation leads to inefficient regular expression complexity. The attack can be executed remotely. The name of the patch is 8b0784d68d25c9a8dd4ddd5f22f27eea3a2f092a. It is best practice to apply a patch to resolve this issue. The vendor confirms, that \"[he] replaced the affected regular expressions with a single-pass scanner and added regression tests to prevent this issue from recurring.\"",
+      "contentText": "A vulnerability was identified in Chartbrew up to 6.0.2. This vulnerability affects the function applySqlVariables/processVariablesInString of the file server/sources/shared/sql/sql.variables.js of the component Variable Substitution. Such manipulation leads to inefficient regular expression complexity. The attack can be executed remotely. The name of the patch is 8b0784d68d25c9a8dd4ddd5f22f27eea3a2f092a. It is best practice to apply a patch to resolve this issue. The vendor confirms, that \"[he] replaced the affected regular expressions with a single-pass scanner and added regression tests to prevent this issue from recurring.\"\n\nCVSS 4.0 score: 5.3 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160139",
+      "published": "2026-12-27T02:00:14.419Z",
       "modified": null,
       "tags": [
         "Medium"
       ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-154051",
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-160139",
       "ext": {
         "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-154051",
+        "id": "CVE-2026-160139",
         "severity": "MEDIUM",
-        "score": 6,
+        "score": 5.3,
         "cvss_version": "4.0"
       },
-      "cveId": "CVE-2026-154051",
+      "cveId": "CVE-2026-160139",
       "severity": "MEDIUM",
-      "score": 6,
+      "score": 5.3,
       "cvssVersion": "4.0"
     },
     {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-133554",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-133554",
-      "title": "CVE-2026-133554: ash: nil actor short-circuit in Ash.Policy.FilterCheck allows anonymous access that forbid_if and authorize_unless policies forbid",
-      "summary": "Incorrect Authorization vulnerability in Ash.Policy.FilterCheck in ash-project ash allows an attacker who reaches an action without an actor to read, update and destroy records that a forbid_if or authorize_unless policy forbids. Ash.Policy.FilterCheck.__using__/1 (lib/ash/policy/filter_check.ex) generates a strict_check/3 clause for a nil actor that returns {:ok, false} whenever the check's expression references ^actor. Under authorize_if that result refuses, as intended. Under forbid_if a false check does not forbid, and under authorize_unless it authorizes. A policy such as forbid_if expr(owner_id != ^actor(:id)) followed by authorize_if always() therefore stops every actor that is not the owner except a missing one. An actor that is present with a nil id is decided by a filter and is refused. Every expr(...) check and every custom filter check is affected. This issue affects ash: from 2.0.0-rc.3 before 3.43.0.",
-      "contentText": "Incorrect Authorization vulnerability in Ash.Policy.FilterCheck in ash-project ash allows an attacker who reaches an action without an actor to read, update and destroy records that a forbid_if or authorize_unless policy forbids. Ash.Policy.FilterCheck.__using__/1 (lib/ash/policy/filter_check.ex) generates a strict_check/3 clause for a nil actor that returns {:ok, false} whenever the check's expression references ^actor. Under authorize_if that result refuses, as intended. Under forbid_if a false check does not forbid, and under authorize_unless it authorizes. A policy such as forbid_if expr(owner_id != ^actor(:id)) followed by authorize_if always() therefore stops every actor that is not the owner except a missing one. An actor that is present with a nil id is decided by a filter and is refused. Every expr(...) check and every custom filter check is affected. This issue affects ash: from 2.0.0-rc.3 before 3.43.0.\n\nCVSS 4.0 score: 7.4 (High)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-133554",
-      "published": "2026-12-26T22:31:20.706Z",
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160138",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160138",
+      "title": "CVE-2026-160138: Lightdash Query Builder utils.ts removeComments redos",
+      "summary": "A vulnerability was determined in Lightdash up to 3.518.2. This affects the function removeComments of the file packages/backend/src/utils/QueryBuilder/utils.ts of the component Query Builder. This manipulation causes inefficient regular expression complexity. Remote exploitation of the attack is possible. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "contentText": "A vulnerability was determined in Lightdash up to 3.518.2. This affects the function removeComments of the file packages/backend/src/utils/QueryBuilder/utils.ts of the component Query Builder. This manipulation causes inefficient regular expression complexity. Remote exploitation of the attack is possible. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.\n\nCVSS 4.0 score: 5.3 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160138",
+      "published": "2026-12-27T01:45:09.131Z",
+      "modified": null,
+      "tags": [
+        "Medium"
+      ],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-160138",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-160138",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "4.0"
+      },
+      "cveId": "CVE-2026-160138",
+      "severity": "MEDIUM",
+      "score": 5.3,
+      "cvssVersion": "4.0"
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160137",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160137",
+      "title": "CVE-2026-160137: simalexan api-lambda-stripe-charge API Gateway Endpoint charge.js missing authentication",
+      "summary": "A vulnerability has been found in simalexan api-lambda-stripe-charge up to 29589e2196922c2b520a26f3b3b5055d37110e8b. Affected by this vulnerability is an unknown functionality of the file charge.js of the component API Gateway Endpoint. The manipulation leads to missing authentication. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "contentText": "A vulnerability has been found in simalexan api-lambda-stripe-charge up to 29589e2196922c2b520a26f3b3b5055d37110e8b. Affected by this vulnerability is an unknown functionality of the file charge.js of the component API Gateway Endpoint. The manipulation leads to missing authentication. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.\n\nCVSS 4.0 score: 6.9 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160137",
+      "published": "2026-12-27T01:30:13.824Z",
+      "modified": null,
+      "tags": [
+        "Medium"
+      ],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-160137",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-160137",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "4.0"
+      },
+      "cveId": "CVE-2026-160137",
+      "severity": "MEDIUM",
+      "score": 6.9,
+      "cvssVersion": "4.0"
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160136",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160136",
+      "title": "CVE-2026-160136: heshengtao super-agent-party Extension Management API extensions.py missing authentication",
+      "summary": "A vulnerability was found in heshengtao super-agent-party up to 0.4.3. Affected by this issue is some unknown functionality of the file py/extensions.py of the component Extension Management API. The manipulation results in missing authentication. The attack may be launched remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "contentText": "A vulnerability was found in heshengtao super-agent-party up to 0.4.3. Affected by this issue is some unknown functionality of the file py/extensions.py of the component Extension Management API. The manipulation results in missing authentication. The attack may be launched remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.\n\nCVSS 3.1 score: 7.3 (High)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160136",
+      "published": "2026-12-27T01:18:01.763Z",
       "modified": null,
       "tags": [
         "High"
       ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-133554",
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-160136",
       "ext": {
         "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-133554",
+        "id": "CVE-2026-160136",
         "severity": "HIGH",
-        "score": 7.4,
-        "cvss_version": "4.0"
+        "score": 7.3,
+        "cvss_version": "3.1"
       },
-      "cveId": "CVE-2026-133554",
+      "cveId": "CVE-2026-160136",
       "severity": "HIGH",
-      "score": 7.4,
-      "cvssVersion": "4.0"
+      "score": 7.3,
+      "cvssVersion": "3.1"
     },
     {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-147603",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-147603",
-      "title": "CVE-2026-147603: ash: keyset cursors built before field policies in Ash.Actions.Read allow disclosure of protected field values",
-      "summary": "Improper Removal of Sensitive Information Before Storage or Transfer vulnerability in Ash.Actions.Read in ash-project ash allows an actor who may read records, but not a field that a field policy protects, to read the values of that field via keyset pagination cursors. When a keyset-paginated read sorts by a protected attribute, Ash.Actions.Read builds each record's keyset with Ash.Page.Keyset.data_with_keyset/3 before it applies field policies. The cursor in __metadata__.keyset holds the real value, while the record shows %Ash.ForbiddenField{}. Sorts set by the action, a preparation or Ash.Query.sort/3 are affected. Sorts from Ash.Query.sort_input/3 are not, because the authorizer rewrites them. Only field policies that are decided per record leak values. This issue affects ash: from 2.19.0 before 3.43.0.",
-      "contentText": "Improper Removal of Sensitive Information Before Storage or Transfer vulnerability in Ash.Actions.Read in ash-project ash allows an actor who may read records, but not a field that a field policy protects, to read the values of that field via keyset pagination cursors. When a keyset-paginated read sorts by a protected attribute, Ash.Actions.Read builds each record's keyset with Ash.Page.Keyset.data_with_keyset/3 before it applies field policies. The cursor in __metadata__.keyset holds the real value, while the record shows %Ash.ForbiddenField{}. Sorts set by the action, a preparation or Ash.Query.sort/3 are affected. Sorts from Ash.Query.sort_input/3 are not, because the authorizer rewrites them. Only field policies that are decided per record leak values. This issue affects ash: from 2.19.0 before 3.43.0.\n\nCVSS 4.0 score: 5.9 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-147603",
-      "published": "2026-12-26T22:30:54.840Z",
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160135",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160135",
+      "title": "CVE-2026-160135: Flowable flowable-app-rest flowable-ldap LDAPQueryBuilder.java buildQueryByUserId ldap injection",
+      "summary": "A flaw has been found in Flowable flowable-app-rest up to 8.0.0. Affected is the function buildQueryByUserId of the file modules/flowable-ldap/src/main/java/org/flowable/ldap/LDAPQueryBuilder.java of the component flowable-ldap. Executing a manipulation of the argument userId can lead to ldap injection. The attack can be launched remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "contentText": "A flaw has been found in Flowable flowable-app-rest up to 8.0.0. Affected is the function buildQueryByUserId of the file modules/flowable-ldap/src/main/java/org/flowable/ldap/LDAPQueryBuilder.java of the component flowable-ldap. Executing a manipulation of the argument userId can lead to ldap injection. The attack can be launched remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.\n\nCVSS 3.1 score: 6.3 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160135",
+      "published": "2026-12-27T01:18:01.487Z",
       "modified": null,
       "tags": [
         "Medium"
       ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-147603",
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-160135",
       "ext": {
         "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-147603",
+        "id": "CVE-2026-160135",
         "severity": "MEDIUM",
-        "score": 5.9,
-        "cvss_version": "4.0"
+        "score": 6.3,
+        "cvss_version": "3.1"
       },
-      "cveId": "CVE-2026-147603",
+      "cveId": "CVE-2026-160135",
       "severity": "MEDIUM",
-      "score": 5.9,
-      "cvssVersion": "4.0"
+      "score": 6.3,
+      "cvssVersion": "3.1"
     },
     {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-147785",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-147785",
-      "title": "CVE-2026-147785: ash: unchecked at_path in Ash.Filter input parsing allows disclosure of private embedded attributes",
-      "summary": "Incorrect Authorization vulnerability in Ash.Filter in ash-project ash allows an attacker who can pass a filter to Ash.Query.filter_input/2 to read attributes declared with public?: false inside an embedded resource via the at_path option of a filter predicate. Ash.Filter.parse_input/2 accepts only public attributes, and it checks the attribute that a predicate names. parse_predicates/3 in lib/ash/filter/filter.ex takes the at_path list from the input and wraps that attribute in a get_path call. It does not check that the keys in the path are public attributes of the embedded resource. A predicate such as eq, string_starts_with or greater_than on a private key then decides which records the read returns, which reveals the private value one comparison at a time. A filter that names the private key directly is rejected. This issue affects ash: from 2.19.0 before 3.43.0.",
-      "contentText": "Incorrect Authorization vulnerability in Ash.Filter in ash-project ash allows an attacker who can pass a filter to Ash.Query.filter_input/2 to read attributes declared with public?: false inside an embedded resource via the at_path option of a filter predicate. Ash.Filter.parse_input/2 accepts only public attributes, and it checks the attribute that a predicate names. parse_predicates/3 in lib/ash/filter/filter.ex takes the at_path list from the input and wraps that attribute in a get_path call. It does not check that the keys in the path are public attributes of the embedded resource. A predicate such as eq, string_starts_with or greater_than on a private key then decides which records the read returns, which reveals the private value one comparison at a time. A filter that names the private key directly is rejected. This issue affects ash: from 2.19.0 before 3.43.0.\n\nCVSS 4.0 score: 5.9 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-147785",
-      "published": "2026-12-26T22:30:29.174Z",
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160134",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160134",
+      "title": "CVE-2026-160134: simalexan api-lambda-get-one-dynamodb index.js handler missing authentication",
+      "summary": "A vulnerability was detected in simalexan api-lambda-get-one-dynamodb up to 7e3f4f854019ad731a5d0956075054b39653a944. This impacts the function handler of the file index.js. Performing a manipulation of the argument ID results in missing authentication. The attack can be initiated remotely. The exploit is now public and may be used. Continious delivery with rolling releases is used by this product. Therefore, no version details of affected nor updated releases are available. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "contentText": "A vulnerability was detected in simalexan api-lambda-get-one-dynamodb up to 7e3f4f854019ad731a5d0956075054b39653a944. This impacts the function handler of the file index.js. Performing a manipulation of the argument ID results in missing authentication. The attack can be initiated remotely. The exploit is now public and may be used. Continious delivery with rolling releases is used by this product. Therefore, no version details of affected nor updated releases are available. The vendor was contacted early about this disclosure but did not respond in any way.\n\nCVSS 3.1 score: 5.3 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160134",
+      "published": "2026-12-27T01:18:01.197Z",
       "modified": null,
       "tags": [
         "Medium"
       ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-147785",
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-160134",
       "ext": {
         "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-147785",
+        "id": "CVE-2026-160134",
         "severity": "MEDIUM",
-        "score": 5.9,
+        "score": 5.3,
+        "cvss_version": "3.1"
+      },
+      "cveId": "CVE-2026-160134",
+      "severity": "MEDIUM",
+      "score": 5.3,
+      "cvssVersion": "3.1"
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-138229",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-138229",
+      "title": "CVE-2026-138229: RapidChat 1.0.0 – Unauthenticated Exposure of Staff-Only Private Notes via Guest Conversation Preview",
+      "summary": "The RapidChat plugin for WordPress is vulnerable to information disclosure due to the rapidchat_guest_conversations() function failing to exclude private operator notes (msg_type = 'note') when retrieving the latest message for a conversation. This makes it possible for unauthenticated attackers to view up to 60 characters of the latest staff-only private note associated with their own conversations through the guest-visible conversation preview rendered by the rapidchat_render_guest_conversations() function, resulting in the disclosure of potentially sensitive information intended exclusively for staff.",
+      "contentText": "The RapidChat plugin for WordPress is vulnerable to information disclosure due to the rapidchat_guest_conversations() function failing to exclude private operator notes (msg_type = 'note') when retrieving the latest message for a conversation. This makes it possible for unauthenticated attackers to view up to 60 characters of the latest staff-only private note associated with their own conversations through the guest-visible conversation preview rendered by the rapidchat_render_guest_conversations() function, resulting in the disclosure of potentially sensitive information intended exclusively for staff.\n\nCVSS 4.0 score: 6.3 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-138229",
+      "published": "2026-12-27T01:18:00.423Z",
+      "modified": null,
+      "tags": [
+        "Medium"
+      ],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-138229",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-138229",
+        "severity": "MEDIUM",
+        "score": 6.3,
         "cvss_version": "4.0"
       },
-      "cveId": "CVE-2026-147785",
+      "cveId": "CVE-2026-138229",
       "severity": "MEDIUM",
-      "score": 5.9,
+      "score": 6.3,
       "cvssVersion": "4.0"
     },
     {
@@ -3782,7 +3854,7 @@
       "title": "CVE-2026-155842: ash: missing load of records returned by atomic Ash.update_many allows disclosure of fields hidden by field policies",
       "summary": "Incorrect Authorization vulnerability in Ash.Actions.Update.UpdateMany in ash-project ash allows an actor who may update records to read fields of those records that field policies hide from them. The atomic strategies of Ash.update_many/4 and Ash.update_many!/4 (:atomic and the default :atomic_batches) returned the rows the data layer wrote without loading them through Ash. Loading is the step where field policies replace hidden fields with %Ash.ForbiddenField{}, so with return_records?: true every protected field came back in plaintext. Policies that decide which rows may be updated still applied. The :stream strategy, Ash.bulk_update, Ash.bulk_destroy and Ash.bulk_create load their results and are not affected. This issue affects ash: from 3.29.0 before 3.43.0.",
       "contentText": "Incorrect Authorization vulnerability in Ash.Actions.Update.UpdateMany in ash-project ash allows an actor who may update records to read fields of those records that field policies hide from them. The atomic strategies of Ash.update_many/4 and Ash.update_many!/4 (:atomic and the default :atomic_batches) returned the rows the data layer wrote without loading them through Ash. Loading is the step where field policies replace hidden fields with %Ash.ForbiddenField{}, so with return_records?: true every protected field came back in plaintext. Policies that decide which rows may be updated still applied. The :stream strategy, Ash.bulk_update, Ash.bulk_destroy and Ash.bulk_create load their results and are not affected. This issue affects ash: from 3.29.0 before 3.43.0.\n\nCVSS 4.0 score: 5.9 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-155842",
-      "published": "2026-12-26T22:29:45.858Z",
+      "published": "2026-12-26T23:18:02.113Z",
       "modified": null,
       "tags": [
         "Medium"
@@ -3801,36 +3873,12 @@
       "cvssVersion": "4.0"
     },
     {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-140865",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-140865",
-      "title": "CVE-2026-140865: ash: incomplete field-policy check of records returned by bulk actions allows disclosure of private attributes not selected by default",
-      "summary": "Incorrect Authorization vulnerability in the bulk create, update and destroy actions in ash-project ash allows an actor who receives the records a bulk action wrote to read public?: false attributes that field policies hide from them. After a bulk write, Ash loaded the returned records with the select, or the public attributes, plus the attributes selected by default, and field policies only checked those. A data layer can return other attributes, such as a private attribute with select_by_default?: false: data layers without the :action_select capability return every attribute, and others return an attribute an action names in action_select. On resources with private_fields :hide or :include, such an attribute reached the actor unchecked. Private attributes selected by default were checked. Ash.bulk_create, Ash.bulk_update and Ash.bulk_destroy with return_records?: true and single-record atomic Ash.update are affected. This issue affects ash: from 3.4.9 before 3.43.0.",
-      "contentText": "Incorrect Authorization vulnerability in the bulk create, update and destroy actions in ash-project ash allows an actor who receives the records a bulk action wrote to read public?: false attributes that field policies hide from them. After a bulk write, Ash loaded the returned records with the select, or the public attributes, plus the attributes selected by default, and field policies only checked those. A data layer can return other attributes, such as a private attribute with select_by_default?: false: data layers without the :action_select capability return every attribute, and others return an attribute an action names in action_select. On resources with private_fields :hide or :include, such an attribute reached the actor unchecked. Private attributes selected by default were checked. Ash.bulk_create, Ash.bulk_update and Ash.bulk_destroy with return_records?: true and single-record atomic Ash.update are affected. This issue affects ash: from 3.4.9 before 3.43.0.\n\nCVSS 4.0 score: 5.9 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-140865",
-      "published": "2026-12-26T22:29:31.479Z",
-      "modified": null,
-      "tags": [
-        "Medium"
-      ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-140865",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-140865",
-        "severity": "MEDIUM",
-        "score": 5.9,
-        "cvss_version": "4.0"
-      },
-      "cveId": "CVE-2026-140865",
-      "severity": "MEDIUM",
-      "score": 5.9,
-      "cvssVersion": "4.0"
-    },
-    {
       "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-154312",
       "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-154312",
       "title": "CVE-2026-154312: ash: public-only field selection in Ash.Type.Struct allows disclosure of private fields hidden by field policies",
       "summary": "Incorrect Authorization vulnerability in Ash.Type.Struct in ash-project ash allows an actor who runs a generic action, calculation or load that returns resource records to read private fields of those records that field policies hide from them. When records are returned through the :struct type with instance_of, Ash.Type.Struct.load/4 applies field policies to the fields already populated on them. It limited those fields to public ones, so on resources whose field policies cover private fields with private_fields :hide or :include, populated private fields came back to the actor in plaintext, although a normal read hides them. This issue affects ash: from 3.27.0 before 3.43.0.",
       "contentText": "Incorrect Authorization vulnerability in Ash.Type.Struct in ash-project ash allows an actor who runs a generic action, calculation or load that returns resource records to read private fields of those records that field policies hide from them. When records are returned through the :struct type with instance_of, Ash.Type.Struct.load/4 applies field policies to the fields already populated on them. It limited those fields to public ones, so on resources whose field policies cover private fields with private_fields :hide or :include, populated private fields came back to the actor in plaintext, although a normal read hides them. This issue affects ash: from 3.27.0 before 3.43.0.\n\nCVSS 4.0 score: 2.1 (Low)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-154312",
-      "published": "2026-12-26T22:29:04.887Z",
+      "published": "2026-12-26T23:18:01.930Z",
       "modified": null,
       "tags": [
         "Low"
@@ -3849,12 +3897,132 @@
       "cvssVersion": "4.0"
     },
     {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-154051",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-154051",
+      "title": "CVE-2026-154051: AshJsonApi related and relationship routes apply client filters as trusted input, disclosing private and policy-hidden data",
+      "summary": "Incorrect Authorization vulnerability in ash-project ash_json_api lets an API client filter the records of related and relationship routes on data hidden from them, and learn its value from which records come back. AshJsonApi.Controllers.Helpers.fetch_related/2 applied the request's filter parameter with Ash.Query.filter/2, which treats a filter as trusted code, instead of Ash.Query.filter_input/3. The filter could therefore reference attributes with public?: false, attributes forbidden by field policies (which input filters replace with nil), and relationships to records hidden by read policies. Probes such as contains recover a hidden value one character at a time, for example another user's API token. Before 1.6.0 the index route had the same flaw. The fix applies the filter with Ash.Query.filter_input/3 and the API's field-name transformer, as the index route does. This issue affects ash_json_api: from 0.1.2 before 1.9.0.",
+      "contentText": "Incorrect Authorization vulnerability in ash-project ash_json_api lets an API client filter the records of related and relationship routes on data hidden from them, and learn its value from which records come back. AshJsonApi.Controllers.Helpers.fetch_related/2 applied the request's filter parameter with Ash.Query.filter/2, which treats a filter as trusted code, instead of Ash.Query.filter_input/3. The filter could therefore reference attributes with public?: false, attributes forbidden by field policies (which input filters replace with nil), and relationships to records hidden by read policies. Probes such as contains recover a hidden value one character at a time, for example another user's API token. Before 1.6.0 the index route had the same flaw. The fix applies the filter with Ash.Query.filter_input/3 and the API's field-name transformer, as the index route does. This issue affects ash_json_api: from 0.1.2 before 1.9.0.\n\nCVSS 4.0 score: 6 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-154051",
+      "published": "2026-12-26T23:18:01.737Z",
+      "modified": null,
+      "tags": [
+        "Medium"
+      ],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-154051",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-154051",
+        "severity": "MEDIUM",
+        "score": 6,
+        "cvss_version": "4.0"
+      },
+      "cveId": "CVE-2026-154051",
+      "severity": "MEDIUM",
+      "score": 6,
+      "cvssVersion": "4.0"
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-147785",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-147785",
+      "title": "CVE-2026-147785: ash: unchecked at_path in Ash.Filter input parsing allows disclosure of private embedded attributes",
+      "summary": "Incorrect Authorization vulnerability in Ash.Filter in ash-project ash allows an attacker who can pass a filter to Ash.Query.filter_input/2 to read attributes declared with public?: false inside an embedded resource via the at_path option of a filter predicate. Ash.Filter.parse_input/2 accepts only public attributes, and it checks the attribute that a predicate names. parse_predicates/3 in lib/ash/filter/filter.ex takes the at_path list from the input and wraps that attribute in a get_path call. It does not check that the keys in the path are public attributes of the embedded resource. A predicate such as eq, string_starts_with or greater_than on a private key then decides which records the read returns, which reveals the private value one comparison at a time. A filter that names the private key directly is rejected. This issue affects ash: from 2.19.0 before 3.43.0.",
+      "contentText": "Incorrect Authorization vulnerability in Ash.Filter in ash-project ash allows an attacker who can pass a filter to Ash.Query.filter_input/2 to read attributes declared with public?: false inside an embedded resource via the at_path option of a filter predicate. Ash.Filter.parse_input/2 accepts only public attributes, and it checks the attribute that a predicate names. parse_predicates/3 in lib/ash/filter/filter.ex takes the at_path list from the input and wraps that attribute in a get_path call. It does not check that the keys in the path are public attributes of the embedded resource. A predicate such as eq, string_starts_with or greater_than on a private key then decides which records the read returns, which reveals the private value one comparison at a time. A filter that names the private key directly is rejected. This issue affects ash: from 2.19.0 before 3.43.0.\n\nCVSS 4.0 score: 5.9 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-147785",
+      "published": "2026-12-26T23:18:01.453Z",
+      "modified": null,
+      "tags": [
+        "Medium"
+      ],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-147785",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-147785",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "4.0"
+      },
+      "cveId": "CVE-2026-147785",
+      "severity": "MEDIUM",
+      "score": 5.9,
+      "cvssVersion": "4.0"
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-147603",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-147603",
+      "title": "CVE-2026-147603: ash: keyset cursors built before field policies in Ash.Actions.Read allow disclosure of protected field values",
+      "summary": "Improper Removal of Sensitive Information Before Storage or Transfer vulnerability in Ash.Actions.Read in ash-project ash allows an actor who may read records, but not a field that a field policy protects, to read the values of that field via keyset pagination cursors. When a keyset-paginated read sorts by a protected attribute, Ash.Actions.Read builds each record's keyset with Ash.Page.Keyset.data_with_keyset/3 before it applies field policies. The cursor in __metadata__.keyset holds the real value, while the record shows %Ash.ForbiddenField{}. Sorts set by the action, a preparation or Ash.Query.sort/3 are affected. Sorts from Ash.Query.sort_input/3 are not, because the authorizer rewrites them. Only field policies that are decided per record leak values. This issue affects ash: from 2.19.0 before 3.43.0.",
+      "contentText": "Improper Removal of Sensitive Information Before Storage or Transfer vulnerability in Ash.Actions.Read in ash-project ash allows an actor who may read records, but not a field that a field policy protects, to read the values of that field via keyset pagination cursors. When a keyset-paginated read sorts by a protected attribute, Ash.Actions.Read builds each record's keyset with Ash.Page.Keyset.data_with_keyset/3 before it applies field policies. The cursor in __metadata__.keyset holds the real value, while the record shows %Ash.ForbiddenField{}. Sorts set by the action, a preparation or Ash.Query.sort/3 are affected. Sorts from Ash.Query.sort_input/3 are not, because the authorizer rewrites them. Only field policies that are decided per record leak values. This issue affects ash: from 2.19.0 before 3.43.0.\n\nCVSS 4.0 score: 5.9 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-147603",
+      "published": "2026-12-26T23:18:01.167Z",
+      "modified": null,
+      "tags": [
+        "Medium"
+      ],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-147603",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-147603",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "4.0"
+      },
+      "cveId": "CVE-2026-147603",
+      "severity": "MEDIUM",
+      "score": 5.9,
+      "cvssVersion": "4.0"
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-140865",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-140865",
+      "title": "CVE-2026-140865: ash: incomplete field-policy check of records returned by bulk actions allows disclosure of private attributes not selected by default",
+      "summary": "Incorrect Authorization vulnerability in the bulk create, update and destroy actions in ash-project ash allows an actor who receives the records a bulk action wrote to read public?: false attributes that field policies hide from them. After a bulk write, Ash loaded the returned records with the select, or the public attributes, plus the attributes selected by default, and field policies only checked those. A data layer can return other attributes, such as a private attribute with select_by_default?: false: data layers without the :action_select capability return every attribute, and others return an attribute an action names in action_select. On resources with private_fields :hide or :include, such an attribute reached the actor unchecked. Private attributes selected by default were checked. Ash.bulk_create, Ash.bulk_update and Ash.bulk_destroy with return_records?: true and single-record atomic Ash.update are affected. This issue affects ash: from 3.4.9 before 3.43.0.",
+      "contentText": "Incorrect Authorization vulnerability in the bulk create, update and destroy actions in ash-project ash allows an actor who receives the records a bulk action wrote to read public?: false attributes that field policies hide from them. After a bulk write, Ash loaded the returned records with the select, or the public attributes, plus the attributes selected by default, and field policies only checked those. A data layer can return other attributes, such as a private attribute with select_by_default?: false: data layers without the :action_select capability return every attribute, and others return an attribute an action names in action_select. On resources with private_fields :hide or :include, such an attribute reached the actor unchecked. Private attributes selected by default were checked. Ash.bulk_create, Ash.bulk_update and Ash.bulk_destroy with return_records?: true and single-record atomic Ash.update are affected. This issue affects ash: from 3.4.9 before 3.43.0.\n\nCVSS 4.0 score: 5.9 (Medium)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-140865",
+      "published": "2026-12-26T23:18:00.950Z",
+      "modified": null,
+      "tags": [
+        "Medium"
+      ],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-140865",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-140865",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "4.0"
+      },
+      "cveId": "CVE-2026-140865",
+      "severity": "MEDIUM",
+      "score": 5.9,
+      "cvssVersion": "4.0"
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-133554",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-133554",
+      "title": "CVE-2026-133554: ash: nil actor short-circuit in Ash.Policy.FilterCheck allows anonymous access that forbid_if and authorize_unless policies forbid",
+      "summary": "Incorrect Authorization vulnerability in Ash.Policy.FilterCheck in ash-project ash allows an attacker who reaches an action without an actor to read, update and destroy records that a forbid_if or authorize_unless policy forbids. Ash.Policy.FilterCheck.__using__/1 (lib/ash/policy/filter_check.ex) generates a strict_check/3 clause for a nil actor that returns {:ok, false} whenever the check's expression references ^actor. Under authorize_if that result refuses, as intended. Under forbid_if a false check does not forbid, and under authorize_unless it authorizes. A policy such as forbid_if expr(owner_id != ^actor(:id)) followed by authorize_if always() therefore stops every actor that is not the owner except a missing one. An actor that is present with a nil id is decided by a filter and is refused. Every expr(...) check and every custom filter check is affected. This issue affects ash: from 2.0.0-rc.3 before 3.43.0.",
+      "contentText": "Incorrect Authorization vulnerability in Ash.Policy.FilterCheck in ash-project ash allows an attacker who reaches an action without an actor to read, update and destroy records that a forbid_if or authorize_unless policy forbids. Ash.Policy.FilterCheck.__using__/1 (lib/ash/policy/filter_check.ex) generates a strict_check/3 clause for a nil actor that returns {:ok, false} whenever the check's expression references ^actor. Under authorize_if that result refuses, as intended. Under forbid_if a false check does not forbid, and under authorize_unless it authorizes. A policy such as forbid_if expr(owner_id != ^actor(:id)) followed by authorize_if always() therefore stops every actor that is not the owner except a missing one. An actor that is present with a nil id is decided by a filter and is refused. Every expr(...) check and every custom filter check is affected. This issue affects ash: from 2.0.0-rc.3 before 3.43.0.\n\nCVSS 4.0 score: 7.4 (High)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-133554",
+      "published": "2026-12-26T23:18:00.593Z",
+      "modified": null,
+      "tags": [
+        "High"
+      ],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-133554",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-133554",
+        "severity": "HIGH",
+        "score": 7.4,
+        "cvss_version": "4.0"
+      },
+      "cveId": "CVE-2026-133554",
+      "severity": "HIGH",
+      "score": 7.4,
+      "cvssVersion": "4.0"
+    },
+    {
       "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120617",
       "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120617",
       "title": "CVE-2026-120617: Email::MIME::ContentType versions before 1.029 for Perl allow CPU exhaustion via headers with many parameters",
       "summary": "Email::MIME::ContentType versions before 1.029 for Perl allow CPU exhaustion via headers with many parameters. Email::MIME::ContentType parses and builds MIME Content-Type and Content-Disposition headers. Email::MIME uses it to parse every part of a message. Each parameter is removed from the front of the header value after it has been parsed, and the rest of the value is copied. The time taken is quadratic in the number of parameters. An attacker can keep an application that parses a message busy for seconds with a message of less than 1 MB.",
       "contentText": "Email::MIME::ContentType versions before 1.029 for Perl allow CPU exhaustion via headers with many parameters. Email::MIME::ContentType parses and builds MIME Content-Type and Content-Disposition headers. Email::MIME uses it to parse every part of a message. Each parameter is removed from the front of the header value after it has been parsed, and the rest of the value is copied. The time taken is quadratic in the number of parameters. An attacker can keep an application that parses a message busy for seconds with a message of less than 1 MB.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120617",
-      "published": "2026-12-26T22:20:13.063Z",
+      "published": "2026-12-26T23:18:00.470Z",
       "modified": null,
       "tags": [],
       "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120617",
@@ -3873,7 +4041,7 @@
       "title": "CVE-2026-120616: Email::MIME versions from 1.954 before 1.955 for Perl do not apply the MAX_PARTS limit to the whole message, allowing memory exhaustion via nested multipart messages",
       "summary": "Email::MIME versions from 1.954 before 1.955 for Perl do not apply the MAX_PARTS limit to the whole message, allowing memory exhaustion via nested multipart messages. Email::MIME parses, builds and modifies MIME messages. The number of parts is counted separately for each branch of nested parts, so a message with several parts at every level can have far more parts in total than the limit allows. This is an incomplete fix for CVE-2024-4140. An attacker can exhaust the memory and CPU time of an application with a message of about 1 MB.",
       "contentText": "Email::MIME versions from 1.954 before 1.955 for Perl do not apply the MAX_PARTS limit to the whole message, allowing memory exhaustion via nested multipart messages. Email::MIME parses, builds and modifies MIME messages. The number of parts is counted separately for each branch of nested parts, so a message with several parts at every level can have far more parts in total than the limit allows. This is an incomplete fix for CVE-2024-4140. An attacker can exhaust the memory and CPU time of an application with a message of about 1 MB.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120616",
-      "published": "2026-12-26T22:20:00.358Z",
+      "published": "2026-12-26T23:18:00.353Z",
       "modified": null,
       "tags": [],
       "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120616",
@@ -3892,7 +4060,7 @@
       "title": "CVE-2026-120615: Email::MIME versions before 1.955 for Perl do not recognise multipart delimiters after a bare carriage return, hiding message parts from filters",
       "summary": "Email::MIME versions before 1.955 for Perl do not recognise multipart delimiters after a bare carriage return, hiding message parts from filters. Email::MIME parses, builds and modifies MIME messages. A bare carriage return is accepted as a line ending in headers, but a multipart delimiter is only found after a line feed. Other mail software may split a message at a delimiter that follows a bare carriage return. An attacker can send a message in which a filter based on Email::MIME does not see an attachment that the recipient's mail software may show.",
       "contentText": "Email::MIME versions before 1.955 for Perl do not recognise multipart delimiters after a bare carriage return, hiding message parts from filters. Email::MIME parses, builds and modifies MIME messages. A bare carriage return is accepted as a line ending in headers, but a multipart delimiter is only found after a line feed. Other mail software may split a message at a delimiter that follows a bare carriage return. An attacker can send a message in which a filter based on Email::MIME does not see an attachment that the recipient's mail software may show.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120615",
-      "published": "2026-12-26T22:19:47.878Z",
+      "published": "2026-12-26T23:18:00.247Z",
       "modified": null,
       "tags": [],
       "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120615",
@@ -3911,7 +4079,7 @@
       "title": "CVE-2026-120614: Email::MIME::ContentType versions from 1.023 before 1.029 for Perl allow CPU exhaustion via long parameter values when building headers",
       "summary": "Email::MIME::ContentType versions from 1.023 before 1.029 for Perl allow CPU exhaustion via long parameter values when building headers. Email::MIME::ContentType parses and builds MIME Content-Type and Content-Disposition headers. Values are checked for characters that need quoting with a pattern that has nested repetition. For a long value with such a character at the end, the check takes time quadratic in its length. An attacker who controls the name of a file that an application attaches to a message can keep the process busy for seconds with a name of tens of kilobytes.",
       "contentText": "Email::MIME::ContentType versions from 1.023 before 1.029 for Perl allow CPU exhaustion via long parameter values when building headers. Email::MIME::ContentType parses and builds MIME Content-Type and Content-Disposition headers. Values are checked for characters that need quoting with a pattern that has nested repetition. For a long value with such a character at the end, the check takes time quadratic in its length. An attacker who controls the name of a file that an application attaches to a message can keep the process busy for seconds with a name of tens of kilobytes.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120614",
-      "published": "2026-12-26T22:19:31.932Z",
+      "published": "2026-12-26T23:18:00.133Z",
       "modified": null,
       "tags": [],
       "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120614",
@@ -3930,7 +4098,7 @@
       "title": "CVE-2026-120610: Email::MIME versions before 1.955 for Perl allow memory exhaustion via large message parts in nested multipart messages",
       "summary": "Email::MIME versions before 1.955 for Perl allow memory exhaustion via large message parts in nested multipart messages. Email::MIME parses, builds and modifies MIME messages. While a multipart message is parsed, several copies of the text of each part are kept at every level of nesting. The memory used grows with the size of the message multiplied by the nesting depth. An attacker can make an application that parses a message use more than 50 times the size of the message in memory.",
       "contentText": "Email::MIME versions before 1.955 for Perl allow memory exhaustion via large message parts in nested multipart messages. Email::MIME parses, builds and modifies MIME messages. While a multipart message is parsed, several copies of the text of each part are kept at every level of nesting. The memory used grows with the size of the message multiplied by the nesting depth. An attacker can make an application that parses a message use more than 50 times the size of the message in memory.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120610",
-      "published": "2026-12-26T22:19:02.377Z",
+      "published": "2026-12-26T23:18:00.020Z",
       "modified": null,
       "tags": [],
       "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120610",
@@ -3949,7 +4117,7 @@
       "title": "CVE-2026-120609: Email::MIME versions before 1.955 for Perl accept any whitespace after a multipart boundary, hiding the content of message parts from filters",
       "summary": "Email::MIME versions before 1.955 for Perl accept any whitespace after a multipart boundary, hiding the content of message parts from filters. Email::MIME parses, builds and modifies MIME messages. Only spaces and tabs may follow the boundary on a delimiter line. Email::MIME also accepts characters such as form feed and vertical tab, and splits a part at a line that other mail software treats as content. An attacker can send a message in which a filter based on Email::MIME does not see the content of an attachment that the recipient's mail software shows.",
       "contentText": "Email::MIME versions before 1.955 for Perl accept any whitespace after a multipart boundary, hiding the content of message parts from filters. Email::MIME parses, builds and modifies MIME messages. Only spaces and tabs may follow the boundary on a delimiter line. Email::MIME also accepts characters such as form feed and vertical tab, and splits a part at a line that other mail software treats as content. An attacker can send a message in which a filter based on Email::MIME does not see the content of an attachment that the recipient's mail software shows.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120609",
-      "published": "2026-12-26T22:18:45.148Z",
+      "published": "2026-12-26T23:17:59.910Z",
       "modified": null,
       "tags": [],
       "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120609",
@@ -3958,6 +4126,139 @@
         "id": "CVE-2026-120609"
       },
       "cveId": "CVE-2026-120609",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120608",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120608",
+      "title": "CVE-2026-120608: Email::MIME versions before 1.955 for Perl decode RFC 2047 encoded words in Content-Type and Content-Transfer-Encoding headers, allowing hidden content to pass filters",
+      "summary": "Email::MIME versions before 1.955 for Perl decode RFC 2047 encoded words in Content-Type and Content-Transfer-Encoding headers, allowing hidden content to pass filters. Email::MIME parses, builds and modifies MIME messages. Encoded words are not allowed in these headers. A message is split with the boundary as written, but when a part is modified the message is rebuilt with the decoded boundary, and text that was not a delimiter before can become one. An encoded transfer encoding is also applied to the body, which other mail software does not do. An attacker can send a message that contains an additional part after a filter using walk_parts has modified it.",
+      "contentText": "Email::MIME versions before 1.955 for Perl decode RFC 2047 encoded words in Content-Type and Content-Transfer-Encoding headers, allowing hidden content to pass filters. Email::MIME parses, builds and modifies MIME messages. Encoded words are not allowed in these headers. A message is split with the boundary as written, but when a part is modified the message is rebuilt with the decoded boundary, and text that was not a delimiter before can become one. An encoded transfer encoding is also applied to the body, which other mail software does not do. An attacker can send a message that contains an additional part after a filter using walk_parts has modified it.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120608",
+      "published": "2026-12-26T23:17:59.803Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120608",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-120608"
+      },
+      "cveId": "CVE-2026-120608",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120607",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120607",
+      "title": "CVE-2026-120607: Email::MIME versions before 1.955 for Perl return a file name invented for an earlier message part from the filename method",
+      "summary": "Email::MIME versions before 1.955 for Perl return a file name invented for an earlier message part from the filename method. Email::MIME parses, builds and modifies MIME messages. Names invented by filename(1) are cached under the memory address of the part and never removed. A later part allocated at the same address gets the cached name, even if its own headers give a different one. An attacker can send messages to a long-running filter so that an attachment is reported with a harmless name instead of its own, for example with the extension .txt instead of .exe.",
+      "contentText": "Email::MIME versions before 1.955 for Perl return a file name invented for an earlier message part from the filename method. Email::MIME parses, builds and modifies MIME messages. Names invented by filename(1) are cached under the memory address of the part and never removed. A later part allocated at the same address gets the cached name, even if its own headers give a different one. An attacker can send messages to a long-running filter so that an attachment is reported with a harmless name instead of its own, for example with the extension .txt instead of .exe.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120607",
+      "published": "2026-12-26T23:17:59.670Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120607",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-120607"
+      },
+      "cveId": "CVE-2026-120607",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120606",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120606",
+      "title": "CVE-2026-120606: Email::MIME versions before 1.955 for Perl allow CPU exhaustion via long runs of whitespace in header values",
+      "summary": "Email::MIME versions before 1.955 for Perl allow CPU exhaustion via long runs of whitespace in header values. Email::MIME parses, builds and modifies MIME messages. Values passed to header_str_set, or to create as header_str, are checked for trailing whitespace with a pattern that is tried again from every position in a run of whitespace, in time quadratic in the length of the run. An attacker who controls a header value, such as the subject of a message an application sends or forwards, can keep the process busy for seconds with tens of kilobytes of spaces.",
+      "contentText": "Email::MIME versions before 1.955 for Perl allow CPU exhaustion via long runs of whitespace in header values. Email::MIME parses, builds and modifies MIME messages. Values passed to header_str_set, or to create as header_str, are checked for trailing whitespace with a pattern that is tried again from every position in a run of whitespace, in time quadratic in the length of the run. An attacker who controls a header value, such as the subject of a message an application sends or forwards, can keep the process busy for seconds with tens of kilobytes of spaces.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120606",
+      "published": "2026-12-26T23:17:59.527Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120606",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-120606"
+      },
+      "cveId": "CVE-2026-120606",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120605",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120605",
+      "title": "CVE-2026-120605: Email::MIME versions from 1.943 before 1.955 for Perl report malformed addresses as valid when the display name is encoded",
+      "summary": "Email::MIME versions from 1.943 before 1.955 for Perl report malformed addresses as valid when the display name is encoded. Email::MIME parses, builds and modifies MIME messages. Email::Address::XS marks an address that it could not parse cleanly as invalid. When Email::MIME decodes the display name or comment of the address and stores the result, the mark is cleared. An attacker can encode the display name in a malformed From header, such as one with two addresses, to pass an application's is_valid check.",
+      "contentText": "Email::MIME versions from 1.943 before 1.955 for Perl report malformed addresses as valid when the display name is encoded. Email::MIME parses, builds and modifies MIME messages. Email::Address::XS marks an address that it could not parse cleanly as invalid. When Email::MIME decodes the display name or comment of the address and stores the result, the mark is cleared. An attacker can encode the display name in a malformed From header, such as one with two addresses, to pass an application's is_valid check.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120605",
+      "published": "2026-12-26T23:17:59.413Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120605",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-120605"
+      },
+      "cveId": "CVE-2026-120605",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120604",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120604",
+      "title": "CVE-2026-120604: Email::MIME versions before 1.955 for Perl do not return the content of message parts without headers, hiding it from filters",
+      "summary": "Email::MIME versions before 1.955 for Perl do not return the content of message parts without headers, hiding it from filters. Email::MIME parses, builds and modifies MIME messages. A part that has no headers begins with a blank line. That line is removed before the part is parsed, so its content is taken for a header and the body is empty. as_string still returns the original text of the message. An attacker can send a message with text that a filter using walk_parts does not see and that is still passed on to the recipient.",
+      "contentText": "Email::MIME versions before 1.955 for Perl do not return the content of message parts without headers, hiding it from filters. Email::MIME parses, builds and modifies MIME messages. A part that has no headers begins with a blank line. That line is removed before the part is parsed, so its content is taken for a header and the body is empty. as_string still returns the original text of the message. An attacker can send a message with text that a filter using walk_parts does not see and that is still passed on to the recipient.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120604",
+      "published": "2026-12-26T23:17:59.310Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120604",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-120604"
+      },
+      "cveId": "CVE-2026-120604",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120603",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120603",
+      "title": "CVE-2026-120603: Email::MIME versions before 1.955 for Perl collapse whitespace in folded Content-Type and Content-Disposition headers, hiding message parts from filters",
+      "summary": "Email::MIME versions before 1.955 for Perl collapse whitespace in folded Content-Type and Content-Disposition headers, hiding message parts from filters. Email::MIME parses, builds and modifies MIME messages. When a header value continues on a new line, the line break and the whitespace after it are replaced with one space. Only the line break should be removed, so a quoted boundary folded at several spaces is read differently by other mail software. An attacker can send a message in which a filter based on Email::MIME does not see an attachment that the recipient's mail software shows.",
+      "contentText": "Email::MIME versions before 1.955 for Perl collapse whitespace in folded Content-Type and Content-Disposition headers, hiding message parts from filters. Email::MIME parses, builds and modifies MIME messages. When a header value continues on a new line, the line break and the whitespace after it are replaced with one space. Only the line break should be removed, so a quoted boundary folded at several spaces is read differently by other mail software. An attacker can send a message in which a filter based on Email::MIME does not see an attachment that the recipient's mail software shows.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120603",
+      "published": "2026-12-26T23:17:59.200Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120603",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-120603"
+      },
+      "cveId": "CVE-2026-120603",
+      "severity": "UNKNOWN",
+      "score": null,
+      "cvssVersion": ""
+    },
+    {
+      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120363",
+      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120363",
+      "title": "CVE-2026-120363: Email::MIME versions from 1.943 before 1.955 for Perl return extra addresses from header_str for an encoded display name that contains \"=?\"",
+      "summary": "Email::MIME versions from 1.943 before 1.955 for Perl return extra addresses from header_str for an encoded display name that contains \"=?\". Email::MIME parses, builds and modifies MIME messages. For an address header, header_str decodes the display names and formats the addresses again with Email::Address::XS. Versions of that module before 1.06 do not quote a name that contains \"=?\", so a decoded name such as \"=? <admin@example.com>, x\" becomes part of the address list. An attacker who sends a message can add a recipient to a reply or forwarded message that an application addresses with the returned value.",
+      "contentText": "Email::MIME versions from 1.943 before 1.955 for Perl return extra addresses from header_str for an encoded display name that contains \"=?\". Email::MIME parses, builds and modifies MIME messages. For an address header, header_str decodes the display names and formats the addresses again with Email::Address::XS. Versions of that module before 1.06 do not quote a name that contains \"=?\", so a decoded name such as \"=? <admin@example.com>, x\" becomes part of the address list. An attacker who sends a message can add a recipient to a reply or forwarded message that an application addresses with the returned value.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120363",
+      "published": "2026-12-26T23:17:58.073Z",
+      "modified": null,
+      "tags": [],
+      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120363",
+      "ext": {
+        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
+        "id": "CVE-2026-120363"
+      },
+      "cveId": "CVE-2026-120363",
       "severity": "UNKNOWN",
       "score": null,
       "cvssVersion": ""
@@ -4764,139 +5065,6 @@
         "id": "CVE-2026-160349"
       },
       "cveId": "CVE-2026-160349",
-      "severity": "UNKNOWN",
-      "score": null,
-      "cvssVersion": ""
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120608",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120608",
-      "title": "CVE-2026-120608: Email::MIME versions before 1.955 for Perl decode RFC 2047 encoded words in Content-Type and Content-Transfer-Encoding headers, allowing hidden content to pass filters",
-      "summary": "Email::MIME versions before 1.955 for Perl decode RFC 2047 encoded words in Content-Type and Content-Transfer-Encoding headers, allowing hidden content to pass filters. Email::MIME parses, builds and modifies MIME messages. Encoded words are not allowed in these headers. A message is split with the boundary as written, but when a part is modified the message is rebuilt with the decoded boundary, and text that was not a delimiter before can become one. An encoded transfer encoding is also applied to the body, which other mail software does not do. An attacker can send a message that contains an additional part after a filter using walk_parts has modified it.",
-      "contentText": "Email::MIME versions before 1.955 for Perl decode RFC 2047 encoded words in Content-Type and Content-Transfer-Encoding headers, allowing hidden content to pass filters. Email::MIME parses, builds and modifies MIME messages. Encoded words are not allowed in these headers. A message is split with the boundary as written, but when a part is modified the message is rebuilt with the decoded boundary, and text that was not a delimiter before can become one. An encoded transfer encoding is also applied to the body, which other mail software does not do. An attacker can send a message that contains an additional part after a filter using walk_parts has modified it.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120608",
-      "published": "2026-12-26T22:18:30.850Z",
-      "modified": null,
-      "tags": [],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120608",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-120608"
-      },
-      "cveId": "CVE-2026-120608",
-      "severity": "UNKNOWN",
-      "score": null,
-      "cvssVersion": ""
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120607",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120607",
-      "title": "CVE-2026-120607: Email::MIME versions before 1.955 for Perl return a file name invented for an earlier message part from the filename method",
-      "summary": "Email::MIME versions before 1.955 for Perl return a file name invented for an earlier message part from the filename method. Email::MIME parses, builds and modifies MIME messages. Names invented by filename(1) are cached under the memory address of the part and never removed. A later part allocated at the same address gets the cached name, even if its own headers give a different one. An attacker can send messages to a long-running filter so that an attachment is reported with a harmless name instead of its own, for example with the extension .txt instead of .exe.",
-      "contentText": "Email::MIME versions before 1.955 for Perl return a file name invented for an earlier message part from the filename method. Email::MIME parses, builds and modifies MIME messages. Names invented by filename(1) are cached under the memory address of the part and never removed. A later part allocated at the same address gets the cached name, even if its own headers give a different one. An attacker can send messages to a long-running filter so that an attachment is reported with a harmless name instead of its own, for example with the extension .txt instead of .exe.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120607",
-      "published": "2026-12-26T22:18:18.446Z",
-      "modified": null,
-      "tags": [],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120607",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-120607"
-      },
-      "cveId": "CVE-2026-120607",
-      "severity": "UNKNOWN",
-      "score": null,
-      "cvssVersion": ""
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120606",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120606",
-      "title": "CVE-2026-120606: Email::MIME versions before 1.955 for Perl allow CPU exhaustion via long runs of whitespace in header values",
-      "summary": "Email::MIME versions before 1.955 for Perl allow CPU exhaustion via long runs of whitespace in header values. Email::MIME parses, builds and modifies MIME messages. Values passed to header_str_set, or to create as header_str, are checked for trailing whitespace with a pattern that is tried again from every position in a run of whitespace, in time quadratic in the length of the run. An attacker who controls a header value, such as the subject of a message an application sends or forwards, can keep the process busy for seconds with tens of kilobytes of spaces.",
-      "contentText": "Email::MIME versions before 1.955 for Perl allow CPU exhaustion via long runs of whitespace in header values. Email::MIME parses, builds and modifies MIME messages. Values passed to header_str_set, or to create as header_str, are checked for trailing whitespace with a pattern that is tried again from every position in a run of whitespace, in time quadratic in the length of the run. An attacker who controls a header value, such as the subject of a message an application sends or forwards, can keep the process busy for seconds with tens of kilobytes of spaces.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120606",
-      "published": "2026-12-26T22:18:04.108Z",
-      "modified": null,
-      "tags": [],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120606",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-120606"
-      },
-      "cveId": "CVE-2026-120606",
-      "severity": "UNKNOWN",
-      "score": null,
-      "cvssVersion": ""
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120605",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120605",
-      "title": "CVE-2026-120605: Email::MIME versions from 1.943 before 1.955 for Perl report malformed addresses as valid when the display name is encoded",
-      "summary": "Email::MIME versions from 1.943 before 1.955 for Perl report malformed addresses as valid when the display name is encoded. Email::MIME parses, builds and modifies MIME messages. Email::Address::XS marks an address that it could not parse cleanly as invalid. When Email::MIME decodes the display name or comment of the address and stores the result, the mark is cleared. An attacker can encode the display name in a malformed From header, such as one with two addresses, to pass an application's is_valid check.",
-      "contentText": "Email::MIME versions from 1.943 before 1.955 for Perl report malformed addresses as valid when the display name is encoded. Email::MIME parses, builds and modifies MIME messages. Email::Address::XS marks an address that it could not parse cleanly as invalid. When Email::MIME decodes the display name or comment of the address and stores the result, the mark is cleared. An attacker can encode the display name in a malformed From header, such as one with two addresses, to pass an application's is_valid check.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120605",
-      "published": "2026-12-26T22:17:49.823Z",
-      "modified": null,
-      "tags": [],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120605",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-120605"
-      },
-      "cveId": "CVE-2026-120605",
-      "severity": "UNKNOWN",
-      "score": null,
-      "cvssVersion": ""
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120604",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120604",
-      "title": "CVE-2026-120604: Email::MIME versions before 1.955 for Perl do not return the content of message parts without headers, hiding it from filters",
-      "summary": "Email::MIME versions before 1.955 for Perl do not return the content of message parts without headers, hiding it from filters. Email::MIME parses, builds and modifies MIME messages. A part that has no headers begins with a blank line. That line is removed before the part is parsed, so its content is taken for a header and the body is empty. as_string still returns the original text of the message. An attacker can send a message with text that a filter using walk_parts does not see and that is still passed on to the recipient.",
-      "contentText": "Email::MIME versions before 1.955 for Perl do not return the content of message parts without headers, hiding it from filters. Email::MIME parses, builds and modifies MIME messages. A part that has no headers begins with a blank line. That line is removed before the part is parsed, so its content is taken for a header and the body is empty. as_string still returns the original text of the message. An attacker can send a message with text that a filter using walk_parts does not see and that is still passed on to the recipient.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120604",
-      "published": "2026-12-26T22:17:20.555Z",
-      "modified": null,
-      "tags": [],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120604",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-120604"
-      },
-      "cveId": "CVE-2026-120604",
-      "severity": "UNKNOWN",
-      "score": null,
-      "cvssVersion": ""
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120603",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120603",
-      "title": "CVE-2026-120603: Email::MIME versions before 1.955 for Perl collapse whitespace in folded Content-Type and Content-Disposition headers, hiding message parts from filters",
-      "summary": "Email::MIME versions before 1.955 for Perl collapse whitespace in folded Content-Type and Content-Disposition headers, hiding message parts from filters. Email::MIME parses, builds and modifies MIME messages. When a header value continues on a new line, the line break and the whitespace after it are replaced with one space. Only the line break should be removed, so a quoted boundary folded at several spaces is read differently by other mail software. An attacker can send a message in which a filter based on Email::MIME does not see an attachment that the recipient's mail software shows.",
-      "contentText": "Email::MIME versions before 1.955 for Perl collapse whitespace in folded Content-Type and Content-Disposition headers, hiding message parts from filters. Email::MIME parses, builds and modifies MIME messages. When a header value continues on a new line, the line break and the whitespace after it are replaced with one space. Only the line break should be removed, so a quoted boundary folded at several spaces is read differently by other mail software. An attacker can send a message in which a filter based on Email::MIME does not see an attachment that the recipient's mail software shows.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120603",
-      "published": "2026-12-26T22:17:06.401Z",
-      "modified": null,
-      "tags": [],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120603",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-120603"
-      },
-      "cveId": "CVE-2026-120603",
-      "severity": "UNKNOWN",
-      "score": null,
-      "cvssVersion": ""
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120363",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120363",
-      "title": "CVE-2026-120363: Email::MIME versions from 1.943 before 1.955 for Perl return extra addresses from header_str for an encoded display name that contains \"=?\"",
-      "summary": "Email::MIME versions from 1.943 before 1.955 for Perl return extra addresses from header_str for an encoded display name that contains \"=?\". Email::MIME parses, builds and modifies MIME messages. For an address header, header_str decodes the display names and formats the addresses again with Email::Address::XS. Versions of that module before 1.06 do not quote a name that contains \"=?\", so a decoded name such as \"=? <admin@example.com>, x\" becomes part of the address list. An attacker who sends a message can add a recipient to a reply or forwarded message that an application addresses with the returned value.",
-      "contentText": "Email::MIME versions from 1.943 before 1.955 for Perl return extra addresses from header_str for an encoded display name that contains \"=?\". Email::MIME parses, builds and modifies MIME messages. For an address header, header_str decodes the display names and formats the addresses again with Email::Address::XS. Versions of that module before 1.06 do not quote a name that contains \"=?\", so a decoded name such as \"=? <admin@example.com>, x\" becomes part of the address list. An attacker who sends a message can add a recipient to a reply or forwarded message that an application addresses with the returned value.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-120363",
-      "published": "2026-12-26T22:16:36.053Z",
-      "modified": null,
-      "tags": [],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-120363",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-120363"
-      },
-      "cveId": "CVE-2026-120363",
       "severity": "UNKNOWN",
       "score": null,
       "cvssVersion": ""
@@ -5831,154 +5999,6 @@
       "severity": "MEDIUM",
       "score": 5.1,
       "cvssVersion": "4.0"
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-118509",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-118509",
-      "title": "CVE-2026-118509: MIME::Lite versions before 3.039 for Perl send mail to an address hidden in a quoted display name when Mail::Address is not used",
-      "summary": "MIME::Lite versions before 3.039 for Perl send mail to an address hidden in a quoted display name when Mail::Address is not used. MIME::Lite is a low-calorie MIME generator. When Mail::Address is not installed or $MIME::Lite::PARANOID is set, a built-in parser extracts the envelope addresses for send_by_smtp and send_by_smtp_simple, and the sender for sendmail -f. It takes the first <...> in each address, including one inside a quoted display name. A header such as \"<attacker@example.com>\" <alice@example.org> names alice@example.org, but the message is sent to attacker@example.com. An attacker who chooses the display name of an address, such as in a sign-up form, can receive mail meant for that address. Mail clients show only the intended recipient.",
-      "contentText": "MIME::Lite versions before 3.039 for Perl send mail to an address hidden in a quoted display name when Mail::Address is not used. MIME::Lite is a low-calorie MIME generator. When Mail::Address is not installed or $MIME::Lite::PARANOID is set, a built-in parser extracts the envelope addresses for send_by_smtp and send_by_smtp_simple, and the sender for sendmail -f. It takes the first <...> in each address, including one inside a quoted display name. A header such as \"<attacker@example.com>\" <alice@example.org> names alice@example.org, but the message is sent to attacker@example.com. An attacker who chooses the display name of an address, such as in a sign-up form, can receive mail meant for that address. Mail clients show only the intended recipient.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-118509",
-      "published": "2026-12-26T16:19:26.370Z",
-      "modified": null,
-      "tags": [],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-118509",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-118509"
-      },
-      "cveId": "CVE-2026-118509",
-      "severity": "UNKNOWN",
-      "score": null,
-      "cvssVersion": ""
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-118508",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-118508",
-      "title": "CVE-2026-118508: MIME::Lite versions before 3.039 for Perl allow CPU exhaustion via a Type without a slash matched as a regular expression",
-      "summary": "MIME::Lite versions before 3.039 for Perl allow CPU exhaustion via a Type without a slash matched as a regular expression. MIME::Lite is a low-calorie MIME generator. When MIME::Types is installed and a message or part has no Encoding, suggest_encoding passes its Type to MIME::Types::by_mediatype, which matches a value without \"/\" as a regular expression against every known type. A 15-byte Type such as (.*.*.*.*)\\d{9} backtracks for seconds, and an invalid one such as x( fails to compile. A remote attacker can exhaust CPU, or make new and attach die, in any application that passes an untrusted content type as Type.",
-      "contentText": "MIME::Lite versions before 3.039 for Perl allow CPU exhaustion via a Type without a slash matched as a regular expression. MIME::Lite is a low-calorie MIME generator. When MIME::Types is installed and a message or part has no Encoding, suggest_encoding passes its Type to MIME::Types::by_mediatype, which matches a value without \"/\" as a regular expression against every known type. A 15-byte Type such as (.*.*.*.*)\\d{9} backtracks for seconds, and an invalid one such as x( fails to compile. A remote attacker can exhaust CPU, or make new and attach die, in any application that passes an untrusted content type as Type.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-118508",
-      "published": "2026-12-26T16:19:26.257Z",
-      "modified": null,
-      "tags": [],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-118508",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-118508"
-      },
-      "cveId": "CVE-2026-118508",
-      "severity": "UNKNOWN",
-      "score": null,
-      "cvssVersion": ""
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-118507",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-118507",
-      "title": "CVE-2026-118507: MIME::Lite versions before 3.039 for Perl allow header injection via line breaks in MIME attributes such as Filename and Type",
-      "summary": "MIME::Lite versions before 3.039 for Perl allow header injection via line breaks in MIME attributes such as Filename and Type. MIME::Lite is a low-calorie MIME generator. The CR and LF strip in fields is tr/\\r\\n// without the d modifier, which counts the characters and removes none. A line break in the Filename, Type, Id or Disposition of a message or part starts a new header line, and a blank line ends the header. An attacker who chooses one of these values, such as the name of an uploaded file, can add headers to the message. With sendmail -t, the default on Unix, an injected Bcc header adds a recipient.",
-      "contentText": "MIME::Lite versions before 3.039 for Perl allow header injection via line breaks in MIME attributes such as Filename and Type. MIME::Lite is a low-calorie MIME generator. The CR and LF strip in fields is tr/\\r\\n// without the d modifier, which counts the characters and removes none. A line break in the Filename, Type, Id or Disposition of a message or part starts a new header line, and a blank line ends the header. An attacker who chooses one of these values, such as the name of an uploaded file, can add headers to the message. With sendmail -t, the default on Unix, an injected Bcc header adds a recipient.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-118507",
-      "published": "2026-12-26T16:19:26.140Z",
-      "modified": null,
-      "tags": [],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-118507",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-118507"
-      },
-      "cveId": "CVE-2026-118507",
-      "severity": "UNKNOWN",
-      "score": null,
-      "cvssVersion": ""
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-118506",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-118506",
-      "title": "CVE-2026-118506: MIME::Lite versions before 3.039 for Perl allow text in a message part to add MIME parts via a predictable multipart boundary",
-      "summary": "MIME::Lite versions before 3.039 for Perl allow text in a message part to add MIME parts via a predictable multipart boundary. MIME::Lite is a low-calorie MIME generator. gen_boundary builds the boundary from the time in seconds, the process id and a counter, so each message from a process that sends several reveals the boundaries of the next ones. A text/plain part with no Encoding is written unencoded, and nothing checks its content for the boundary. An attacker who supplies the text of a part, such as through a contact form, and has seen an earlier message from the application can end that part and add parts of their own, such as an HTML body or an attachment.",
-      "contentText": "MIME::Lite versions before 3.039 for Perl allow text in a message part to add MIME parts via a predictable multipart boundary. MIME::Lite is a low-calorie MIME generator. gen_boundary builds the boundary from the time in seconds, the process id and a counter, so each message from a process that sends several reveals the boundaries of the next ones. A text/plain part with no Encoding is written unencoded, and nothing checks its content for the boundary. An attacker who supplies the text of a part, such as through a contact form, and has seen an earlier message from the application can end that part and add parts of their own, such as an HTML body or an attachment.\n\nNot scored\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-118506",
-      "published": "2026-12-26T16:19:26.013Z",
-      "modified": null,
-      "tags": [],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-118506",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-118506"
-      },
-      "cveId": "CVE-2026-118506",
-      "severity": "UNKNOWN",
-      "score": null,
-      "cvssVersion": ""
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160240",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160240",
-      "title": "CVE-2026-160240: rustguac 1.14.0 before 1.15.5 Privilege Escalation via POST /api/admin/user-tokens",
-      "summary": "rustguac 1.14.0 before 1.15.5 contains an incorrect authorization vulnerability in the admin_create_user_token handler that allows users with admin.users permission to mint administrator tokens. Attackers can create an uncapped API token for an administrator account and assign themselves the admin role, with audit logs attributing the change to the administrator.",
-      "contentText": "rustguac 1.14.0 before 1.15.5 contains an incorrect authorization vulnerability in the admin_create_user_token handler that allows users with admin.users permission to mint administrator tokens. Attackers can create an uncapped API token for an administrator account and assign themselves the admin role, with audit logs attributing the change to the administrator.\n\nCVSS 3.1 score: 7.2 (High)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160240",
-      "published": "2026-12-26T14:19:14.430Z",
-      "modified": null,
-      "tags": [
-        "High"
-      ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-160240",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-160240",
-        "severity": "HIGH",
-        "score": 7.2,
-        "cvss_version": "3.1"
-      },
-      "cveId": "CVE-2026-160240",
-      "severity": "HIGH",
-      "score": 7.2,
-      "cvssVersion": "3.1"
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160239",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160239",
-      "title": "CVE-2026-160239: rustguac 0.2.0 before 1.15.5 Privilege Escalation via POST /api/me/tokens",
-      "summary": "rustguac 0.2.0 before 1.15.5 contains a privilege escalation vulnerability in the create_my_token handler that lets capped API token holders bypass max_role limits. Attackers can omit max_role and expires_at to mint a non-expiring token with the owner's full permissions, gaining full gateway control when the owner is an administrator.",
-      "contentText": "rustguac 0.2.0 before 1.15.5 contains a privilege escalation vulnerability in the create_my_token handler that lets capped API token holders bypass max_role limits. Attackers can omit max_role and expires_at to mint a non-expiring token with the owner's full permissions, gaining full gateway control when the owner is an administrator.\n\nCVSS 3.1 score: 8.8 (High)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160239",
-      "published": "2026-12-26T14:19:13.840Z",
-      "modified": null,
-      "tags": [
-        "High"
-      ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-160239",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-160239",
-        "severity": "HIGH",
-        "score": 8.8,
-        "cvss_version": "3.1"
-      },
-      "cveId": "CVE-2026-160239",
-      "severity": "HIGH",
-      "score": 8.8,
-      "cvssVersion": "3.1"
-    },
-    {
-      "id": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160238",
-      "url": "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160238",
-      "title": "CVE-2026-160238: fused-render before 0.9.62 RCE via DNS Rebinding of Terminal API",
-      "summary": "fused-render before 0.9.62 contains an origin validation error in its local server that allows remote attackers to execute commands because it never validates the Host header. Attackers can lure users to a web page that uses DNS rebinding and the X-Fused header to create pty sessions via POST /api/terminal and execute commands as the user.",
-      "contentText": "fused-render before 0.9.62 contains an origin validation error in its local server that allows remote attackers to execute commands because it never validates the Host header. Attackers can lure users to a web page that uses DNS rebinding and the X-Fused header to create pty sessions via POST /api/terminal and execute commands as the user.\n\nCVSS 3.1 score: 7.5 (High)\n\nDetails on Cloudflare Radar: https://radar.cloudflare.com/zero-wire/cves/CVE-2026-160238",
-      "published": "2026-12-26T14:19:13.623Z",
-      "modified": null,
-      "tags": [
-        "High"
-      ],
-      "image": "https://radar.cloudflare.com/api/og/zero-wire/cves/CVE-2026-160238",
-      "ext": {
-        "about": "https://radar.cloudflare.com/zero-wire/cves/feed/schema.json",
-        "id": "CVE-2026-160238",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "3.1"
-      },
-      "cveId": "CVE-2026-160238",
-      "severity": "HIGH",
-      "score": 7.5,
-      "cvssVersion": "3.1"
     }
   ]
 }
