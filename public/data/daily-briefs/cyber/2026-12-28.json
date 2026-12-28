@@ -1,0 +1,95 @@
+{
+  "type": "cyber",
+  "date": "2026-12-28",
+  "threatLevel": "",
+  "executiveSummary": "Verify exposed controllers and the systems that protect access to them first. An August joint advisory attributed to CISA reports reconnaissance targeting Siemens S7 PLCs across U.S. critical infrastructure, including water and wastewater. The supplied material does not establish a facility compromise, process interruption, or that the activity remains current. Joint Advisory Cisco ASA/FTD VPN services and Trellix HX consoles are immediate exposure checks because the supplied reporting describes active exploitation. The operational risk depends on whether affected deployments are reachable and protect or manage critical systems. Cisco Supporting Advisory · Trellix Supporting Report For sites using end-of-life DPS Telecom NetGuardian832-G5 devices, reduce exposure and plan replacement without losing alarm coverage. The advisory reports no known public exploitation and no planned fix. ICS Advisory The strongest supplied evidence for attacker AI assistance concerns enterprise website compromises, not industrial control. Censys researchers reportedly reviewed operator records consistent with AI-assisted activity; the records do not establish fully autonomous execution. Supporting Report",
+  "keyFindings": [
+    {
+      "title": "Router management is a priority hunt surface. A multinational advisory attribute",
+      "summary": "Router management is a priority hunt surface. A multinational advisory attributes compromises of critical-infrastructure routers to Russia's FSB Center 16. Check for unauthorized configuration exports and management changes; the excerpt does not substantiate PLC or SCADA compromise. Joint Advisory"
+    },
+    {
+      "title": "Field-device and application fixes require different responses. Ignition Gateway",
+      "summary": "Field-device and application fixes require different responses. Ignition Gateway has a reported fix for its 8.3 line, but the supplied text is inconsistent about 8.1. Lantronix EDS5000 has a reported firmware fix; the NetGuardian G5 instead needs compensating controls and a replacement plan. Ignition Advisory · Lantronix Advisory · NetGuardian Advisory"
+    },
+    {
+      "title": "An authorized water-sector exercise showed the value of OT DMZ controls. During ",
+      "summary": "An authorized water-sector exercise showed the value of OT DMZ controls. During a phase with deliberately granted access, the red team reached a bastion host. Egress controls blocked its callback and defenders quarantined the host. No control-system access or service interruption was reported. Exercise Advisory"
+    },
+    {
+      "title": "Rotating the original secret may not remove cloud access. Microsoft reportedly o",
+      "summary": "Rotating the original secret may not remove cloud access. Microsoft reportedly observed attackers using application credentials they added after the Ivanti cloud service desk breach. Review application identities, not just the original integrations. Supporting Report"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [
+      "Control and field connectivity: Siemens SIMATIC S7 and engineering software; Inductive Automation Ignition Gateway; Advantech WISE and EKI gateways; Lantronix EDS5000; DPS Telecom NetGuardian832-G5; Danfoss iC7 drives. Production and operator visibility: qcadoo MES, Crebri ERP, AVEVA Pipeline Integrity Monitor, Grafana, Cacti, Malcolm, and Basekick Labs Arc Enterprise. Perimeter and privileged management: Cisco ASA/FTD and routers; Trellix HX; Palo Alto Networks PAN-OS; Fortinet FortiAnalyzer/FortiManager; SonicWall SMA; Microsoft Windows/IIS/.NET, Exchange, and Entra ID; Broadcom VMware vCenter. Continuity and third-party operations: Mitel MiCollab and MiVoice, Acronis Backup, HaloPSA, Ivanti cloud ITSM, Barracuda Email Security Gateway, and ServiceNow. Confirm versions and operational dependencies before assigning remediation priority."
+    ],
+    "sectors": [
+      "Control and field connectivity: Siemens SIMATIC S7 and engineering software; Inductive Automation Ignition Gateway; Advantech WISE and EKI gateways; Lantronix EDS5000; DPS Telecom NetGuardian832-G5; Danfoss iC7 drives. Production and operator visibility: qcadoo MES, Crebri ERP, AVEVA Pipeline Integrity Monitor, Grafana, Cacti, Malcolm, and Basekick Labs Arc Enterprise. Perimeter and privileged management: Cisco ASA/FTD and routers; Trellix HX; Palo Alto Networks PAN-OS; Fortinet FortiAnalyzer/FortiManager; SonicWall SMA; Microsoft Windows/IIS/.NET, Exchange, and Entra ID; Broadcom VMware vCenter. Continuity and third-party operations: Mitel MiCollab and MiVoice, Acronis Backup, HaloPSA, Ivanti cloud ITSM, Barracuda Email Security Gateway, and ServiceNow. Confirm versions and operational dependencies before assigning remediation priority."
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "State-linked reporting: the joint router advisory attributes activity to FSB Center 16 and cautions that commercial group names do not map exactly to its observations. A separate joint advisory describes China-linked enterprise espionage associated with Integrity Technology Group; it documents data theft, not industrial process disruption. Router Advisory · Enterprise Advisory",
+        "Endpoint campaigns: Kaspersky assesses Silver Fox involvement in ValleyRAT activity with medium confidence. Gen Digital reporting relayed by The Hacker News attributes BLINDINGCAN activity to Lazarus. Neither excerpt identifies an affected OT deployment. Silver Fox Report · Lazarus Report",
+        "Financially motivated threats: Gunra and SafePay reporting emphasizes exposed edge devices, credential abuse, and impaired recovery. Track these as enterprise-to-operations continuity risks, not as confirmed industrial intrusions. Gunra Advisory · SafePay Advisory"
+      ]
+    }
+  ],
+  "relevance": "Direct operational exposure: Siemens PLCs, Ignition Gateway, industrial gateways and device servers, Danfoss drives, and NetGuardian alarm devices warrant asset-specific checks. Potential effects include unauthorized changes to controller logic or operator data, or loss of telemetry and alarms. These are potential effects, not documented process incidents. OT access and continuity dependencies: VPNs, routers, virtualization, identity, service desks, messaging, and backup platforms can affect OT access or recovery. Prioritize actual trust relationships and dependencies rather than product names alone. Enterprise and public-facing exposure: Payment portals, publishing systems, and model-processing services generally call for action by their service owners. Bring OT into the response when a verified dependency, credential, trust relationship, or network path puts operations at risk. Affected Sectors Water and wastewater: named in the S7 targeting advisory and represented in an authorized exercise; neither record documents a malicious water-utility breach. PLC Advisory · Exercise Advisory Energy, critical manufacturing, communications, and IT: the reporting identifies these as relevant deployment sectors for industrial, network, or monitoring products. Kaspersky's industrial telemetry also describes detections in electric power, ICS engineering and integration, and building automation. ICS Advisory · Industrial Telemetry Government, healthcare, and payments: reporting includes enterprise targeting, potential medical-device data and reading-integrity issues, and payment-page skimming. Those are distinct from industrial process compromise. Joint Advisory · Payment Report",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Ignition Gateway - CVE-2026-146833: authenticated data-integrity risk. The advisory lists 8.3.0-8.3.10 as affected and recommends 8.3.11 or later; confirm 8.1 separately. ICS Advisory",
+        "Lantronix EDS5000 - CVE-2026-147700: integrity and availability risk in firmware before 2.3.0.1R1; assess operational impact before upgrading. ICS Advisory",
+        "Advantech WISE-6610 and EKI gateways: verify the listed WISE-6610 firmware fix for CVE-2026-79697 and CVE-2026-79698. A separate EKI bulletin alternates between EKI-1242IEIMS and EKI-1242EIMS and lists no fixed gateway firmware; confirm the exact model before acting. WISE-6610 Bulletin · EKI Bulletin",
+        "Danfoss iC7 drives - CVE-2026-15203; qcadoo MES: verify drive applicability with the vendor. For affected qcadoo MES installations, CERT Polska reports that 3.2.3 fixes all seven issues. Neither excerpt reports active exploitation. Drive Bulletin · MES Advisory",
+        "Crebri ERP - CVE-2026-147536; Tenda HG15 - CVE-2026-134905 and CVE-2026-146410: the excerpts list no available fix and report no known public exploitation. Restrict reachability, confirm current vendor guidance, and verify these assets cannot provide unmanaged access to control networks. ERP Advisory · Gateway Advisory"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Initial access - exploitation of public-facing applications: correlate appliance authentication, configuration, and network telemetry around the exposure and patch windows. Cisco Advisory",
+      "Persistence - account and application credential changes: alert on unauthorized application secrets, certificates, owners, and permissions, and correlate changes with subsequent sign-ins. Ivanti Follow-up",
+      "Collection - network configuration access: investigate unexpected router exports and unapproved management changes. Router Advisory",
+      "Potential ICS impact - unauthorized program or configuration changes: match controller writes and engineering sessions to approved work orders. Treat an unexpected change as an investigation trigger, not as a confirmed attack. PLC Advisory",
+      "Impact - impaired recovery: monitor backup deletion, retention changes, and unusual privileged access to recovery infrastructure. Gunra Advisory"
+    ],
+    "mitreIds": []
+  },
+  "outlook72h": "The most actionable developments will be verified local exposure, evidence of pre-patch compromise, and changes in vendor fix status. The supplied reporting does not support a forecast of imminent industrial disruption. 0-24 hours: check S7 internet reachability and third-party access; identify exposed Cisco, Trellix, Mitel, and HaloPSA deployments. Preserve relevant management and identity logs and assign an owner to each confirmed match. 24-48 hours: confirm fixes, mitigations, and service status with vendors. Verify whether the announced PaperCut releases are actually available before scheduling deployment; maintain public-access restrictions in the meantime. PaperCut Report 48-72 hours: review segmentation and hunt results with operations staff. Validate alarm and backup continuity. Escalate unauthorized controller changes, unapproved OT DMZ traffic, and evidence of compromise on a critical access path through local incident procedures.",
+  "relatedCves": [
+    "CVE-2026-131524",
+    "CVE-2026-142748",
+    "CVE-2026-105519",
+    "CVE-2026-146833",
+    "CVE-2026-147700",
+    "CVE-2026-79697",
+    "CVE-2026-79698",
+    "CVE-2026-15203",
+    "CVE-2026-141174",
+    "CVE-2026-147536",
+    "CVE-2026-134905",
+    "CVE-2026-146410",
+    "CVE-2026-156442",
+    "CVE-2026-125615",
+    "CVE-2026-144980",
+    "CVE-2026-132058",
+    "CVE-2026-133931",
+    "CVE-2026-150101",
+    "CVE-2026-123821",
+    "CVE-2026-154212",
+    "CVE-2026-154243",
+    "CVE-2026-154209",
+    "CVE-2026-144751"
+  ]
+}
