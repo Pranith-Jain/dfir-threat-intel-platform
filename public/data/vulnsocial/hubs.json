@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T19:51:23.453Z",
+  "generatedAt": "2026-12-29T02:50:34.427Z",
   "sourceUrl": "https://vulnsocial.com",
   "note": "Full public radar rows per hub, parsed from server-rendered RSC payloads.",
   "radar": [
@@ -68,7 +68,7 @@
     },
     {
       "cve": "CVE-2026-0342",
-      "description": "$3d",
+      "description": "$3c",
       "count": 37,
       "count_percentile": 47.14,
       "rolling_window_percentile": 42.86,
@@ -153,7 +153,7 @@
     {
       "cve": "CVE-2026-125812",
       "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP Rocket: from n/a before 3.24.2.",
-      "count": 149,
+      "count": 148,
       "count_percentile": 92.86,
       "rolling_window_percentile": 14.29,
       "last_seen": "2026-12-24T12:00:06",
@@ -363,7 +363,7 @@
     {
       "cve": "CVE-2026-123903",
       "description": "VMware vCenter contains an authentication bypass vulnerability in the VMware Directory Service. Broadcom has evaluated the severity of this issue to be in the Critical severity range with a maximum CVSSv3 base score of 9.8.\nAffected versions:\nVMware vCenter Server 9.1.x.x: fixed in 9.1.2\nVMware vCenter Server 9.0.x.x: fixed in 9.0.2.0300\nVMware vCenter Server 8.0: fixed in 8.0 U3m\nVMware Cloud Foundation 5.x: fixed in 5.2.5\nVMware Telco Cloud Platform 3.0: fixed in KB463501\nVMware Telco Cloud Platform 4.x: fixed in KB463501\nVMware Telco Cloud Platform 5.0.x: fixed in KB463501\nVMware Telco Cloud Platform 5.1.x: fixed in KB463501\nVMware Telco Cloud Platform 5.2: fixed in KB463501\nVMware Telco Cloud Infrastructure 3.0: fixed in KB463501",
-      "count": 66,
+      "count": 65,
       "count_percentile": 70,
       "rolling_window_percentile": 68.57,
       "last_seen": "2026-12-27T11:50:26",
@@ -746,7 +746,7 @@
       "rolling_window_percentile": 68.57
     },
     {
-      "count": 66,
+      "count": 65,
       "count_percentile": 70,
       "cve": "CVE-2026-123903",
       "cvss_score": 9.8,
@@ -846,8 +846,8 @@
       "rolling_window_percentile": 60
     },
     {
-      "count": 25,
-      "count_percentile": 18.57,
+      "count": 24,
+      "count_percentile": 14.29,
       "cve": "CVE-2026-136716",
       "cvss_score": 9.8,
       "cvss_severity": "CRITICAL",
@@ -1226,7 +1226,27 @@
       "rolling_window_percentile": 17.14
     },
     {
-      "count": 149,
+      "count": 22,
+      "count_percentile": 7.14,
+      "cve": "CVE-2026-143204",
+      "cvss_score": 7.8,
+      "cvss_severity": "HIGH",
+      "cvss_source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+      "cvss_source_type": "CNA",
+      "cvss_version": "3.1",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: Do not allow buggy transitions between ehash and lhash2.\n\nThe following state transitions have long been a playground for\nsyzbot, and recently AI joined in, reporting a lot more bugs.\n\n  * listen() + shutdown() + connect()\n  * connect() + connect(AF_UNSPEC) + listen()\n\nAll the fix attempts would add more code to the fast path, which\nis not worth it.\n\nInstead of playing whack-a-mole with these edge-case bugs,\nlet's disallow these transitions.\n\nNote that unhashed_state is placed in the 4-byte hole after\nicsk_pmtu_cookie.\n\n  $ pahole -C inet_connection_sock vmlinux\n  struct inet_connection_sock {\n  ...\n\t__u32                      icsk_pmtu_cookie;     /*  1208     4 */\n\tunsigned char              unhashed_state;       /*  1212     1 */\n\n\t/* XXX 3 bytes hole, try to pack */",
+      "dominant_classification_label": "Active Exploitation",
+      "has_active_exploitation_signal": true,
+      "has_exploit_code_signal": true,
+      "has_patch_signal": true,
+      "has_poc_signal": true,
+      "in_cisa_kev": false,
+      "kev_vuln_name": null,
+      "last_seen": "2026-12-27T23:51:26",
+      "rolling_window_percentile": 17.14
+    },
+    {
+      "count": 148,
       "count_percentile": 92.86,
       "cve": "CVE-2026-125812",
       "cvss_score": 9.8,
@@ -1707,7 +1727,7 @@
     },
     {
       "count": 24,
-      "count_percentile": 12.86,
+      "count_percentile": 14.29,
       "cve": "CVE-2026-126124",
       "cvss_score": 10,
       "cvss_severity": "CRITICAL",
@@ -1726,28 +1746,8 @@
       "rolling_window_percentile": 24.29
     },
     {
-      "count": 22,
-      "count_percentile": 7.14,
-      "cve": "CVE-2026-143204",
-      "cvss_score": 7.8,
-      "cvss_severity": "HIGH",
-      "cvss_source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
-      "cvss_source_type": "CNA",
-      "cvss_version": "3.1",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: Do not allow buggy transitions between ehash and lhash2.\n\nThe following state transitions have long been a playground for\nsyzbot, and recently AI joined in, reporting a lot more bugs.\n\n  * listen() + shutdown() + connect()\n  * connect() + connect(AF_UNSPEC) + listen()\n\nAll the fix attempts would add more code to the fast path, which\nis not worth it.\n\nInstead of playing whack-a-mole with these edge-case bugs,\nlet's disallow these transitions.\n\nNote that unhashed_state is placed in the 4-byte hole after\nicsk_pmtu_cookie.\n\n  $ pahole -C inet_connection_sock vmlinux\n  struct inet_connection_sock {\n  ...\n\t__u32                      icsk_pmtu_cookie;     /*  1208     4 */\n\tunsigned char              unhashed_state;       /*  1212     1 */\n\n\t/* XXX 3 bytes hole, try to pack */",
-      "dominant_classification_label": "Active Exploitation",
-      "has_active_exploitation_signal": true,
-      "has_exploit_code_signal": false,
-      "has_patch_signal": true,
-      "has_poc_signal": true,
-      "in_cisa_kev": false,
-      "kev_vuln_name": null,
-      "last_seen": "2026-12-27T23:51:26",
-      "rolling_window_percentile": 17.14
-    },
-    {
       "count": 24,
-      "count_percentile": 12.86,
+      "count_percentile": 14.29,
       "cve": "CVE-2026-159651",
       "cvss_score": 7,
       "cvss_severity": "HIGH",
@@ -1888,7 +1888,7 @@
       "rolling_window_percentile": 88.57
     },
     {
-      "count": 66,
+      "count": 65,
       "count_percentile": 70,
       "cve": "CVE-2026-123903",
       "cvss_score": 9.8,
@@ -2228,8 +2228,8 @@
       "rolling_window_percentile": 37.14
     },
     {
-      "count": 25,
-      "count_percentile": 18.57,
+      "count": 24,
+      "count_percentile": 14.29,
       "cve": "CVE-2026-136716",
       "cvss_score": 9.8,
       "cvss_severity": "CRITICAL",
@@ -2608,7 +2608,7 @@
       "rolling_window_percentile": 91.43
     },
     {
-      "count": 149,
+      "count": 148,
       "count_percentile": 92.86,
       "cve": "CVE-2026-125812",
       "cvss_score": 9.8,
@@ -3049,7 +3049,7 @@
     },
     {
       "count": 24,
-      "count_percentile": 12.86,
+      "count_percentile": 14.29,
       "cve": "CVE-2026-126124",
       "cvss_score": 10,
       "cvss_severity": "CRITICAL",
@@ -3069,7 +3069,7 @@
     },
     {
       "count": 24,
-      "count_percentile": 12.86,
+      "count_percentile": 14.29,
       "cve": "CVE-2026-159651",
       "cvss_score": 7,
       "cvss_severity": "HIGH",
@@ -3119,7 +3119,7 @@
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: Do not allow buggy transitions between ehash and lhash2.\n\nThe following state transitions have long been a playground for\nsyzbot, and recently AI joined in, reporting a lot more bugs.\n\n  * listen() + shutdown() + connect()\n  * connect() + connect(AF_UNSPEC) + listen()\n\nAll the fix attempts would add more code to the fast path, which\nis not worth it.\n\nInstead of playing whack-a-mole with these edge-case bugs,\nlet's disallow these transitions.\n\nNote that unhashed_state is placed in the 4-byte hole after\nicsk_pmtu_cookie.\n\n  $ pahole -C inet_connection_sock vmlinux\n  struct inet_connection_sock {\n  ...\n\t__u32                      icsk_pmtu_cookie;     /*  1208     4 */\n\tunsigned char              unhashed_state;       /*  1212     1 */\n\n\t/* XXX 3 bytes hole, try to pack */",
       "dominant_classification_label": "Active Exploitation",
       "has_active_exploitation_signal": true,
-      "has_exploit_code_signal": false,
+      "has_exploit_code_signal": true,
       "has_patch_signal": true,
       "has_poc_signal": true,
       "in_cisa_kev": false,
