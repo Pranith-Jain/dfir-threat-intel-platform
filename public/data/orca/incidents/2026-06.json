@@ -1,10 +1,68 @@
 {
   "month": "2026-06",
-  "count": 32,
+  "count": 33,
   "source": "github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
   "sourceUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive",
   "license": "CC BY 4.0",
   "incidents": [
+    {
+      "id": "2026-06-01-flatt-claude-code-action-bot-bypass",
+      "title": "One GitHub issue could take over repositories running Anthropic's Claude Code GitHub Action: its permission check trusted any actor name ending in [bot]",
+      "date": "2026-06-01",
+      "dateEnd": null,
+      "month": "2026-06",
+      "kind": "vulnerability",
+      "types": [
+        "IPI",
+        "CRED",
+        "SUPPLY"
+      ],
+      "severity": "high",
+      "confidence": "A",
+      "realHarm": false,
+      "aiInvolvement": "confirmed",
+      "regions": [
+        "GLOBAL"
+      ],
+      "landmark": false,
+      "disputed": false,
+      "sourceCount": 7,
+      "datePrecision": "day",
+      "dateRaw": "2026-06-01 (publication; reported to Anthropic 2026-01-12, bypass fixed 2026-01-16; later advisory GHSA-3p87-cmgv-85j2 on 2026-12-16)",
+      "summary": "**On 1 June 2026 RyotaK of GMO Flatt Security described how an outsider could take over public repositories that run Anthropic's Claude Code GitHub Action, starting from one GitHub issue.** The action's permission check let through every actor whose name ends in `[bot]`, and anyone can register a GitHub App and use it to open an issue in a public repository. In agent mode, which lacked a second check, a prompt injection in the issue could make Claude read the workflow's environment variables and write them back into the issue. They include credentials that can be exchanged for a Claude GitHub App token with write access to the repository. Anthropic's own action repository ran a similar workflow, so its downstream users were in reach too. Anthropic fixed the bypass within four days of the 12 January report; RyotaK gives v1.0.94 as the version with all fixes. The attack was shown only in RyotaK's test repositories, but Flatt says variants of the related misconfigurations were exploited in the wild. On 16 December Anthropic published another advisory for the action, GHSA-3p87-cmgv-85j2; it does not say whether the issues are related.",
+      "sources": [
+        {
+          "url": "https://flatt.tech/research/posts/poisoning-claude-code-one-github-issue-to-break-the-supply-chain/",
+          "label": "GMO Flatt Security (RyotaK): Poisoning Claude Code: One GitHub Issue to Break the Supply Chain (2026-06-01)"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code-action/commit/1bbc9e7ff7d48e1299f7fa9698273d248e0cafea",
+          "label": "GitHub: anthropics/claude-code-action commit 1bbc9e7, human-actor check added to agent mode (2026-01-15)"
+        },
+        {
+          "url": "https://thehackernews.com/2026/06/claude-code-github-action-flaw-let-one.html",
+          "label": "The Hacker News: Claude Code GitHub Action Flaw Let One Malicious Issue Hijack Repositories (2026-06-04)"
+        },
+        {
+          "url": "https://thenextweb.com/news/claude-code-github-action-prompt-injection-flaw",
+          "label": "TNW: A single GitHub issue could have hijacked Anthropic's own Claude Code action (2026-06-04)"
+        },
+        {
+          "url": "https://www.ithome.com.tw/news/176319",
+          "label": "iThome (Taiwan): Anthropic fixes permission bypass in Claude Code Actions (in Chinese, 2026-06-03)"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/",
+          "label": "Microsoft: Securing CI/CD in an agentic world: Claude Code Github action case (2026-06-05)"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code-action/security/advisories/GHSA-3p87-cmgv-85j2",
+          "label": "Anthropic: GHSA-3p87-cmgv-85j2, Claude Code Action untrusted content handling: multiple issues (2026-12-16)"
+        }
+      ],
+      "upstreamPath": "incidents/2026-06/2026-06-01-flatt-claude-code-action-bot-bypass.md",
+      "upstreamUrl": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/blob/main/incidents/2026-06/2026-06-01-flatt-claude-code-action-bot-bypass.md"
+    },
     {
       "id": "2026-06-01-meta-ai-support-bot-hands-over-instagram",
       "title": "Attackers simply ask Meta's AI support bot for Instagram accounts",
