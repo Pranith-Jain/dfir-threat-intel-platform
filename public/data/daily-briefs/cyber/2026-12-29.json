@@ -1,0 +1,98 @@
+{
+  "type": "cyber",
+  "date": "2026-12-29",
+  "threatLevel": "",
+  "executiveSummary": "Overall OT cyber threat level: MODERATE . Start with exposed remote-access gateways and enterprise services that can reach OT. Cisco reportedly observed exploitation of an ASA/FTD remote-access flaw; CERT-FR separately reports exploitation and worm activity affecting IIS-hosted ASP.NET systems. Cisco advisory coverage · CERT-FR alert Protect alarm and telemetry visibility. CISA's supplied advisory identifies severe flaws in end-of-life DPS Telecom NetGuardian832-G5 equipment, with no update planned and no known public exploitation reported. Confirm local exposure, restrict access, and plan replacement without interrupting monitoring. ICS Advisory Do not treat the water-sector exercise as an incident. In an authorized CISA assessment, testers reached a water operator's OT demilitarized-zone jump host under an assume-breach scenario; outbound controls blocked their connection and defenders quarantined the host. No controller access or water-service interruption was reported. Assessment AI assistance is reported in enterprise activity, not established in OT. JPCERT/CC references an AI-agent-assisted .NET intrusion in Japan, and Censys findings reported by The Hacker News describe AI assistance in a software-download compromise campaign. Neither source establishes an industrial link or the degree of autonomy. JPCERT/CC bulletin · Campaign report",
+  "keyFindings": [
+    {
+      "title": "Remote access is the first exposure check. Prioritize affected Cisco ASA/FTD gat",
+      "summary": "Remote access is the first exposure check. Prioritize affected Cisco ASA/FTD gateways that provide access to OT support networks. Check SonicWall SMA1000 separately against the reported KEV entry; the JPCERT/CC digest describes possible attempts rather than the same level of confirmation. Cisco coverage · KEV notice"
+    },
+    {
+      "title": "HaloPSA reporting changed. Initial coverage described a precautionary hosted shu",
+      "summary": "HaloPSA reporting changed. Initial coverage described a precautionary hosted shutdown and no observed exploitation in the telemetry reviewed. Later coverage cites Halo confirming limited exploitation of unpatched self-hosted servers. Patching does not resolve possible pre-patch compromise. Follow-up report"
+    },
+    {
+      "title": "Industrial endpoint detections are not incident counts. Kaspersky ICS CERT repor",
+      "summary": "Industrial endpoint detections are not incident counts. Kaspersky ICS CERT reported blocking malicious objects on 19.17% of monitored ICS computers in Q3 2026. It attributed much of East Asia's 5.37-percentage-point increase to XRed detections, including in electric power and ICS engineering and integration environments. These are vendor-specific endpoint observations, not evidence of successful compromise or process disruption. Telemetry report"
+    },
+    {
+      "title": "Incident communications and security monitoring are dependencies. Reported explo",
+      "summary": "Incident communications and security monitoring are dependencies. Reported exploitation affecting Mitel collaboration services and Trellix HX warrants priority checks where those products support incident coordination or endpoint response. Neither source documents an OT outage. CERT-FR alert · Trellix coverage"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [
+      "Industrial and production systems: DPS Telecom NetGuardian832-G5; Lantronix EDS5000; Inductive Automation Ignition Gateway/Vision; Baylan smart-meter management; FUXA SCADA/HMI; FAYDAM Datalogger; Frauscher FDS 102; qcadoo MES; Crebri ERP. Boundary, communications, and operations support: Cisco ASA/FTD, SonicWall SMA1000, Citrix XenMobile and Endpoint Management Cloud, Trellix HX, Mitel MiCollab/MiVoice, HaloPSA, Ivanti ITSM, VMware vCenter, Grafana, and Cacti. Relevance depends on deployment and connectivity. Platforms and software supply chain: Microsoft Windows/IIS/.NET and identity services; Debian and Ubuntu Anacron; Ansible Galaxy; Eclipse Temurin; AdalFlow; and Lantern. A named supplier, integration, or dependency is not necessarily a vulnerable product."
+    ],
+    "sectors": [
+      "Documented contexts: Electric power and ICS engineering/integration in endpoint telemetry; energy and communications in the NetGuardian advisory; communications, critical manufacturing, and IT in the Lantronix advisory; energy, critical manufacturing, and IT in the Ignition advisory. Water and wastewater and government services appear in an authorized assessment, not a reported attack. Healthcare, freight, higher education, payments, and publishing appear in enterprise reporting without a demonstrated industrial control impact."
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "Ransomware: SafePay and Gunra advisories describe credential abuse, edge exposure, and threats to recovery. Qilin reporting describes double extortion; actor-claimed victim totals and the reported administrator identity are not official determinations. SafePay advisory · Gunra advisory",
+        "State-linked reporting: A joint advisory attributes enterprise data theft to China-linked actors supported by Integrity Technology Group. Separate Gen Digital reporting attributes Windows backdoor activity to Lazarus. Kaspersky's historical APT31 association with Rekoobe does not attribute the newly reported incident. Joint advisory · Lazarus coverage",
+        "No substantiated Iran-linked OT activity. Reported payment flows involving Iran and weak geographic clues in enterprise reporting do not establish actor identity, sponsorship, or industrial targeting."
+      ]
+    }
+  ],
+  "relevance": "Direct exposure: NetGuardian remote monitoring, Lantronix device servers, and Ignition Gateway can affect visibility, communications, or database integrity in deployed environments. Confirm which assets support essential functions before changing access or firmware. Indirect exposure: VPNs, jump hosts, security consoles, virtualization, build systems, identities, and backups can affect operations without an attacker reaching a controller. The water-sector exercise illustrates why teams should verify both access into the OT boundary and outbound restrictions from it. CISA assessment",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "NetGuardian832-G5: Affected firmware is reported as v5.0B through v5.6I.0093. The excerpt lists 16 CVEs under a heading indicating 12 vulnerabilities; reconcile the count against the advisory before tracking individual entries. No update planned. ICS Advisory",
+        "Lantronix EDS5000 - CVE-2026-147700: Device integrity and availability risk; verify and update affected firmware to 2.3.0.1R1. No known public exploitation reported. ICS Advisory",
+        "Inductive Automation Ignition Gateway: Authorization flaw affects listed 8.3.0-8.3.10 builds; 8.3.11 is the first fixed 8.3 release. Confirm 8.1 status with the vendor; the supplied summary and detailed product entry do not resolve it. ICS Advisory",
+        "qcadoo MES and Crebri ERP: Upgrade affected qcadoo releases to 3.2.3 or later. For Crebri CVE-2026-147536, the advisory lists all versions as affected and no fix planned; restrict access and review password resets and sign-ins. Neither source reports active exploitation. MES advisory · ERP advisory",
+        "Earlier industrial disclosures: Verify Baylan BMS (CVE-2026-15706), FUXA SCADA/HMI (CVE-2026-47719), FAYDAM Datalogger (CVE-2026-16019), and Frauscher FDS 102 against deployed inventories and vendor guidance. The digest does not report exploitation of these OT entries. Vulnerability bulletin"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Initial Access / Valid Accounts: Correlate unusual VPN and identity events with appliance alerts, newly granted privileges, and unexpected access to jump hosts. Ransomware advisory",
+      "Persistence / Credential Access: Review unexpected Windows service creation and unauthorized LSA security package changes (T1543.003 and T1547.005); correlate with endpoint evidence before isolating systems. Lazarus coverage",
+      "Command and Control / Lateral Movement: Correlate denied OT jump-host egress, unusual internal connections, and endpoint or DNS anomalies. Periodic traffic alone is not proof of compromise. CISA assessment · Detection context",
+      "Impact / Inhibit System Recovery: Review backup deletions and administrative changes; test restoration from isolated, immutable copies. No industrial process manipulation is established in the supplied reporting. Gunra advisory"
+    ],
+    "mitreIds": [
+      "T1543.003",
+      "T1547.005"
+    ]
+  },
+  "outlook72h": "0-24 hours: Assign owners and confirm external exposure for priority gateways, IIS/.NET, HaloPSA, Mitel, and Trellix HX. Preserve logs before maintenance where prior compromise is plausible. 24-48 hours: Complete validated edge remediation or document interim restrictions. Check NetGuardian and Ignition inventories, alarm continuity, emergency communications, and the ability to restore essential services. 48-72 hours: Recheck fixed builds, closures, and credential rotations. For sites using Belgian egress, test DNS refusal and fallback in a controlled environment ahead of the reported January 9 cutoff, which is outside this 72-hour window. SANS ISC diary Escalation triggers: A confirmed exploitable public exposure on a gateway into OT, evidence that a compromised identity or artifact reached operational systems, or loss of operator visibility or control. The supplied reporting does not support forecasting a sector-wide incident.",
+  "relatedCves": [
+    "CVE-2026-131524",
+    "CVE-2026-142748",
+    "CVE-2026-105519",
+    "CVE-2026-152654",
+    "CVE-2026-155261",
+    "CVE-2026-123903",
+    "CVE-2026-147700",
+    "CVE-2026-147536",
+    "CVE-2026-141174",
+    "CVE-2026-15706",
+    "CVE-2026-47719",
+    "CVE-2026-16019",
+    "CVE-2026-144980",
+    "CVE-2026-125615",
+    "CVE-2026-139968",
+    "CVE-2026-156442",
+    "CVE-2026-132058",
+    "CVE-2026-133931",
+    "CVE-2026-150101",
+    "CVE-2026-123821",
+    "CVE-2026-153756",
+    "CVE-2026-144751",
+    "CVE-2026-143945",
+    "CVE-2026-149663"
+  ]
+}
