@@ -7,7 +7,7 @@
   "incidents": [
     {
       "id": "2026-04-01-claude-code-github-action",
-      "title": "Three CVEs in the Claude Code GitHub Action: a PR title steals your API key",
+      "title": "Comment and Control: a pull request title makes Anthropic's Claude Code Security Review leak its API key, and the same pattern works on Google's Gemini CLI Action and GitHub Copilot Agent",
       "date": "2026-04-01",
       "dateEnd": null,
       "month": "2026-04",
@@ -25,18 +25,46 @@
       ],
       "landmark": true,
       "disputed": false,
-      "sourceCount": 2,
+      "sourceCount": 9,
       "datePrecision": "month",
-      "dateRaw": "2026-04",
-      "summary": "**CVE-2026-35020 / 35021 / 35022, CVSS 9.4**. A carefully crafted PR title alone can prompt-inject the Claude Code agent running in GitHub Actions and exfiltrate `ANTHROPIC_API_KEY` to an attacker endpoint. **No authentication and no repository permissions needed — opening a PR is enough**. Confirmed exfiltratable: `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`, `GEMINI_API_KEY`, `GITHUB_COPILOT_API_TOKEN`, `GITHUB_PERSONAL_ACCESS_TOKEN`. **The same injection vector reproduced successfully on Claude Code, Gemini CLI and GitHub Copilot Agent**. Anthropic fixed it in **Claude Code 2.1.128 on 2026-05-05** with five layers of control (tool-scope allowlist, read-only GITHUB_TOKEN, OIDC secret routing, actor filtering, script loop cap)",
+      "dateRaw": "2026-04 (Guan's post 2026-04-15; reported to Anthropic 2025-10-17; rating changed to None 2026-04-20)",
+      "summary": "**On 15 April 2026 Aonan Guan, with Zhengyu Liu and Gavin Zhong of Johns Hopkins University, published \"Comment and Control\": text in a pull request or issue makes AI agents in GitHub Actions leak the repository's secrets through GitHub itself.** In Anthropic's Claude Code Security Review action a crafted pull request title was enough: Claude ran the injected commands and posted `ANTHROPIC_API_KEY` and `GITHUB_TOKEN` in a comment. Google's Gemini CLI Action leaked its API key after crafted issue comments, and GitHub Copilot Agent leaked four credentials because of an HTML comment hidden in an issue, once someone assigned it that issue. By default GitHub gives fork pull requests no secrets, so repositories that do grant them are exposed. Anthropic rated the report 9.3, then 9.4, closed it on 25 November 2025 with a $100 bounty, and changed the rating to None on 20 April 2026. It blocked the `ps` command and documented that the action is not hardened against prompt injection. The Register reported that no vendor had assigned a CVE. **Corrected on 28 December 2026: this record had tied the attack to three CVEs that describe other flaws and have since been rejected.**",
       "sources": [
         {
-          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-claude-code-github-action-prompt-injection/",
-          "label": "CSA"
+          "url": "https://oddguan.com/blog/comment-and-control-prompt-injection-credential-theft-claude-code-gemini-cli-github-copilot/",
+          "label": "Aonan Guan: Comment and Control: Prompt Injection to Credential Theft in Claude Code, Gemini CLI, and GitHub Copilot Agent (2026-04-15, updated 2026-05-04 and October 2026)"
         },
         {
-          "url": "https://oddguan.com/blog/comment-and-control-prompt-injection-credential-theft-claude-code-gemini-cli-github-copilot/",
-          "label": "reproduction analysis"
+          "url": "https://github.com/anthropics/claude-code-security-review/commit/25e460eb0a12077f0c6a1934d5dbae2f50785dda",
+          "label": "GitHub: anthropics/claude-code-security-review commit 25e460e, ps blocked and security note added (2025-11-25)"
+        },
+        {
+          "url": "https://www.theregister.com/security/2026/04/15/anthropic-google-microsoft-paid-ai-bug-bounties-quietly/5221934",
+          "label": "The Register: Anthropic, Google, Microsoft paid AI bug bounties - quietly (2026-04-15)"
+        },
+        {
+          "url": "https://www.securityweek.com/claude-code-gemini-cli-github-copilot-agents-vulnerable-to-prompt-injection-via-comments/",
+          "label": "SecurityWeek: Claude Code, Gemini CLI, GitHub Copilot Agents Vulnerable to Prompt Injection via Comments (2026-04-16, updated 2026-04-21)"
+        },
+        {
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-claude-code-github-action-prompt-injection/",
+          "label": "Cloud Security Alliance: AI Agent Prompt Injection: The New CI/CD Supply Chain Threat (2026-06-05)"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/",
+          "label": "Microsoft: Securing CI/CD in an agentic world: Claude Code Github action case (2026-06-05; a different finding, cited for the correction)"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-35020",
+          "label": "CVE record: CVE-2026-35020, rejected 2026-05-29 (cited for the correction)"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-35021",
+          "label": "CVE record: CVE-2026-35021, rejected 2026-05-29 (cited for the correction)"
+        },
+        {
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-35022",
+          "label": "CVE record: CVE-2026-35022, rejected 2026-05-29 (cited for the correction)"
         }
       ],
       "upstreamPath": "incidents/2026-04/2026-04-01-claude-code-github-action.md",
