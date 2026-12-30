@@ -1,0 +1,103 @@
+{
+  "type": "cyber",
+  "date": "2026-12-30",
+  "threatLevel": "",
+  "executiveSummary": "Run two checks in parallel today: verify that controllers and facility supervisors are not publicly reachable, and identify exposed VPN appliances that provide access to OT. An August joint advisory reports reconnaissance against Siemens S7-series PLCs, including technology used in water and wastewater. A December CISA-attributed notice reports active exploitation of a weakness in CAREL boss refrigeration and HVAC supervisors. Neither source documents a facility compromise or physical disruption. Joint advisory · CISA notice Reported exploitation of Cisco ASA/FTD and SonicWall SMA1000 raises the most immediate concern for enterprise systems that control remote access to OT. Confirm affected builds, preserve evidence, and check for compromise rather than treating patch completion as incident closure. JPCERT/CC advisory · CISA notice Ivanti's reported cloud ITSM suspension and attempted credential reuse warrant escalation for customers with affected integrations, particularly those supporting operations. The reported attempts do not establish successful access across all targeted environments. Supporting report",
+  "keyFindings": [
+    {
+      "title": "Prioritize VPN appliances that enforce the OT boundary. Cisco reportedly observe",
+      "summary": "Prioritize VPN appliances that enforce the OT boundary. Cisco reportedly observed exploitation; the SonicWall finding is separately attributed to a CISA Known Exploited Vulnerabilities (KEV) notice. Local exposure and access paths determine urgency. Security advisory · KEV notice"
+    },
+    {
+      "title": "Unsupported alarm equipment needs a replacement decision. The DPS Telecom NetGua",
+      "summary": "Unsupported alarm equipment needs a replacement decision. The DPS Telecom NetGuardian832-G5 advisory reports no planned fix and no known public exploitation. Confirm compensating controls and test alarm visibility after changes. ICS advisory"
+    },
+    {
+      "title": "Validate OT bastion egress controls. In a CISA-authorized water-sector exercise,",
+      "summary": "Validate OT bastion egress controls. In a CISA-authorized water-sector exercise, outbound restrictions stopped a callback from an OT DMZ bastion; no access to control systems was reported. This was an exercise, not a live intrusion. Exercise report"
+    },
+    {
+      "title": "Check voice and backup dependencies separately. Reported Mitel compromises matte",
+      "summary": "Check voice and backup dependencies separately. Reported Mitel compromises matter where dispatch and incident coordination depend on the platforms. A separate CISA-attributed notice also identifies Acronis Backup, but the excerpt does not list the applicable CVEs or versions. Mitel alert · KEV notice"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [
+      "Control, supervision, and telemetry: Siemens S7-200/300/400/1200/1500, TIA Portal and STEP 7; CAREL boss; Inductive Automation Ignition; Lantronix EDS5000; DPS Telecom NetGuardian; Advantech WISE-6610; AVEVA Pipeline Integrity Monitor; Eclipse Milo OPC UA. Perimeter and hosting: Cisco Secure Firewall ASA/FTD, SonicWall SMA1000, Broadcom VMware vCenter, Citrix Endpoint Management Cloud and XenMobile, NetScaler, Forcepoint, Brocade SANnav, Ciena Navigator, QEMU, and Apache ActiveMQ Classic. Service continuity and identity: Ivanti cloud ITSM, Microsoft Entra and Exchange, HaloPSA, Mitel MiCollab and MiVoice, Acronis Backup, SpaceX Starlink terminals, ServiceNow AI Platform, and PaperCut NG/MF. Software and AI supply chains: AdalFlow/PyPI, Eclipse Temurin and CI infrastructure, Debian and Ubuntu Anacron packages, Lantern distributions, Mistral Vibe, LiteLLM, and ByteDance UI-TARS. Providers whose credentials were targeted are not necessarily affected by a product vulnerability."
+    ],
+    "sectors": [
+      "Water and wastewater: The supplied material identifies Siemens S7 as a targeting concern and documents a separate authorized assessment of an anonymized utility. It does not document a live compromise or treatment disruption. Energy and critical manufacturing: Relevant to controllers, device servers, remote alarms, and engineering endpoints; blocked malware detections are not confirmed breaches. Communications and IT: Review voice, remote-access, edge, hosting, and monitoring dependencies. Healthcare, research, education, and government: Reported incidents or disclosures concern enterprise access, sensitive data, or service continuity, not demonstrated process compromise. Payments and retail: Review checkout and supplier exposure through fraud and application-security teams, not through OT incident escalation alone."
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "China-linked activity: A joint advisory attributes data-theft activity to China-linked actors supported by Integrity Technology Group. Reported U.S. targets include critical manufacturing, healthcare, government services, and IT. No process-system compromise is documented. Joint advisory",
+        "SafePay: The advisory describes credential abuse, enterprise intrusion, encryption, and interference with backups. Critical-infrastructure operators are reported among victims, but no water victim or process outage is identified. Ransomware advisory",
+        "Lazarus and ShinyHunters: Gen Digital-attributed reporting links Lazarus to Windows persistence and browser credential exposure in Japan and the Philippines. Separate reporting on alleged ShinyHunters members concerns cloud access, extortion, and threats to personnel. Neither establishes OT targeting. Lazarus report · ShinyHunters report"
+      ]
+    }
+  ],
+  "relevance": "Direct relevance: Siemens S7 controllers, CAREL boss supervisors, Ignition Gateway, Lantronix EDS5000, DPS Telecom NetGuardian, and product deployments embedding Advantech industrial gateways or Eclipse Milo OPC UA. The potential impacts differ: unauthorized process changes, loss of supervision, operational data integrity loss, or reduced visibility into remote-site alarms. Dependency risk: VPNs, jump hosts, virtualization, identity, backup, voice, messaging brokers, satellite connectivity, and MSP integrations warrant priority when they support essential operations or cross trust boundaries. A public website, billing portal, or corporate endpoint incident is not by itself evidence of access to process networks.",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "Lantronix EDS5000 - CVE-2026-147700: Firmware below 2.3.0.1R1 is reported affected. Test the listed update and prioritize exposure reduction on reachable devices. No known public exploitation was reported. ICS advisory",
+        "Inductive Automation Ignition: The excerpt lists Gateway 8.3.0-8.3.10 as affected and 8.3.11 as fixed. Reporting is inconsistent on 8.1; verify that branch with the vendor. Review datasource write privileges. No known public exploitation is reported. ICS advisory",
+        "DPS Telecom NetGuardian832-G5: The excerpt header and body disagree on the number of vulnerabilities. Reconcile the list before importing it into tracking tools. Isolate unsupported devices and plan replacement; no vendor fix is reported. ICS advisory",
+        "Advantech WISE-6610, AVEVA Pipeline Integrity Monitor, and Eclipse Milo: Verify affected builds and embedded components against vendor guidance. Start with reachable WISE-6610 gateways and OPC UA services that support critical operations. The excerpts do not establish observed exploitation. September roundup · August roundup",
+        "Control-adjacent services: Check vCenter where it manages operational workloads. For ActiveMQ Classic CVE-2026-149118, verify actual broker exposure and the reported fixed branch releases; no exploitation was reported in the supplied article. vCenter notice · Broker report"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Initial access: Exploitation of public-facing applications (T1190), external remote services (T1133), and valid accounts (T1078) are relevant patterns in the perimeter and ransomware reporting. Correlate VPN, identity, EDR, and bastion records. SafePay advisory",
+      "Impact: Data encrypted for impact (T1486) and inhibit system recovery (T1490) are consistent with the supplied SafePay description. Check backup administration activity and validate restoration independently of production identity services.",
+      "Control integrity: Treat unexpected controller writes or changes outside approved work orders as investigative leads, not evidence that changes occurred in the Siemens case. T1588.007 is the supplied advisory's mapping for reported AI-assisted tooling development, not independent evidence of AI use. Siemens advisory",
+      "Command and control: Correlate recurring outbound traffic with process, DNS, and session evidence. Periodicity alone does not establish compromise. Detection reference"
+    ],
+    "mitreIds": [
+      "T1190",
+      "T1133",
+      "T1078",
+      "T1486",
+      "T1490",
+      "T1588.007"
+    ]
+  },
+  "outlook72h": "0-24 hours: Assign owners for Siemens, CAREL, Cisco, SonicWall, and Ivanti checks. Record the deployed build, reachability, critical dependency, and whether relevant logs are retained. Confirm after-hours contacts and the authority to isolate systems safely. 24-48 hours: Use verified guidance to patch or restrict confirmed exposures. Review privileged sign-ins, new application grants, unexpected controller or supervisor changes, and unusual bastion egress. Preserve logs and configuration snapshots where compromise is suspected. 48-72 hours: Verify running versions, reconfirm segmentation and restored service paths, and test alarms, dispatch, and recovery functions. Document exceptions with an owner, compensating control, and review date. Escalation triggers: A confirmed affected and reachable industrial asset or privileged OT gateway; credible unauthorized writes or administrative changes; unapproved service-principal access that can reach operations; or loss of critical visibility, communications, or recovery capability. These are response thresholds, not a prediction of disruption.",
+  "relatedCves": [
+    "CVE-2026-131524",
+    "CVE-2026-149358",
+    "CVE-2026-152654",
+    "CVE-2026-147700",
+    "CVE-2026-149118",
+    "CVE-2026-155261",
+    "CVE-2026-139968",
+    "CVE-2026-125615",
+    "CVE-2026-144980",
+    "CVE-2026-145693",
+    "CVE-2026-139934",
+    "CVE-2026-142748",
+    "CVE-2026-105519",
+    "CVE-2026-113586",
+    "CVE-2026-138442",
+    "CVE-2026-145459",
+    "CVE-2026-156442",
+    "CVE-2026-137688",
+    "CVE-2026-149663",
+    "CVE-2026-133670",
+    "CVE-2026-150101",
+    "CVE-2026-123821",
+    "CVE-2026-144751",
+    "CVE-2026-153756",
+    "CVE-2026-139821"
+  ]
+}
