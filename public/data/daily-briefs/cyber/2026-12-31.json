@@ -1,0 +1,113 @@
+{
+  "type": "cyber",
+  "date": "2026-12-31",
+  "threatLevel": "",
+  "executiveSummary": "Verify exposed supervisory systems and remote-access firewalls first. The supplied CISA notice reports active exploitation of a flaw in CAREL boss Supervisors that could expose refrigeration and HVAC monitoring or control. JPCERT/CC separately attributes exploitation of a Cisco Secure Firewall ASA/FTD vulnerability to Cisco reporting. Neither excerpt documents a water-sector victim or industrial process disruption. CISA notice · Security Advisory Inspect boundary devices and hunt before closing patch tickets. A joint advisory attributes continuing router compromises to Russia's FSB Center 16. Separately, PaperCut reporting warrants immediate exposure review and compromise checks, including on already-patched servers. Neither source establishes direct control-system compromise. Joint Advisory · Supporting Report Reported AI assistance is an enterprise signal, not evidence of an industrial incident. JPCERT/CC's digest cites an AI-agent-assisted intrusion against a Japanese organization; the excerpt does not establish what the agent did autonomously or identify an OT connection. Supporting Report",
+  "keyFindings": [
+    {
+      "title": "CAREL is the clearest direct OT exploitation lead. Verify CVE-2026-149358 agains",
+      "summary": "CAREL is the clearest direct OT exploitation lead. Verify CVE-2026-149358 against the catalog and vendor guidance; check for unexpected privileged access and changes to setpoints, schedules, or alarms. No such changes are documented in the supplied reporting. CISA notice"
+    },
+    {
+      "title": "Remote-access appliances are the highest-priority enterprise-to-OT dependency to",
+      "summary": "Remote-access appliances are the highest-priority enterprise-to-OT dependency to check. The Cisco advisory cites vendor-observed exploitation. SonicWall SMA1000 appears in a supplied KEV notice, while the JPCERT/CC digest describes possible attempts; those statements do not establish a customer compromise. Cisco coverage · Perimeter digest"
+    },
+    {
+      "title": "Updates alone may not end an intrusion. The IIS/ASP.NET advisories describe repo",
+      "summary": "Updates alone may not end an intrusion. The IIS/ASP.NET advisories describe reported exploitation and possible persistence involving exposed application secrets. Review for pre-patch compromise and coordinate key rotation if exposure or compromise warrants it. Security Advisory"
+    },
+    {
+      "title": "Water-sector exercise evidence supports testing the OT DMZ. In an authorized ass",
+      "summary": "Water-sector exercise evidence supports testing the OT DMZ. In an authorized assume-breach exercise, a red team reached an OT DMZ jump server; egress filtering blocked the callback, and defenders isolated the server. No access to control systems was reported. Exercise Advisory"
+    },
+    {
+      "title": "Industrial detections are not incident counts. Kaspersky ICS CERT reported malic",
+      "summary": "Industrial detections are not incident counts. Kaspersky ICS CERT reported malicious-object blocks on 19.17% of its monitored industrial automation computers in Q3 2026. That figure describes vendor coverage and blocked detections, not successful compromises or a sector-wide rate. Research Report"
+    }
+  ],
+  "dashboard": {
+    "kpis": [],
+    "activelyExploited": [],
+    "vendors": [
+      "Control and supervision: CAREL boss Supervisors, Inductive Automation Ignition Gateway, Danfoss iC7 drives, Advantech WISE-6610, AVEVA Pipeline Integrity Monitor, Lantronix EDS5000, Baylan BMS, FUXA, Frauscher FDS 102, and Eclipse Milo OPC UA. Access and shared services: Cisco ASA/FTD, SonicWall SMA1000, Citrix NetScaler and CEM/XenMobile, Ubiquiti UniFi OS, Microsoft IIS/.NET/Exchange, Broadcom VMware vCenter, Mitel MiCollab/MiVoice, and Acronis Backup. Operational support and automation: PaperCut NG/MF, ServiceNow AI Platform, Ivanti cloud ITSM, Ansible Galaxy, AdalFlow/PyPI, Apache ActiveMQ Classic, Cacti, and Wing FTP Server. OT relevance depends on product use and access paths, not the vendor name alone."
+    ],
+    "sectors": [
+      "Water and wastewater: Authorized exercise evidence and historical sensor-network reporting; no confirmed hostile compromise of water control systems or process outage in the supplied material. Building services, energy, manufacturing, marine, and rail: Potential exposure through refrigeration/HVAC supervision, industrial drives, gateways, pipeline monitoring, and rail diagnostics. Product applicability is not evidence of a sector incident. Communications, defense, government, finance, healthcare, and IT: Identified in router targeting, enterprise reporting, or product advisories. REDCap is a healthcare and research data risk; telecom data exposure and government website defacement do not establish disruption of industrial operations."
+    ]
+  },
+  "topThreats": [],
+  "threatActors": [
+    {
+      "category": "Activity",
+      "items": [
+        "FSB Center 16: Joint government attribution for router compromise and configuration collection. Industry aliases overlap but should not be treated as exact equivalents. Joint Advisory",
+        "China-linked activity: A separate joint advisory describes enterprise intrusions and data theft involving actors reportedly supported by Integrity Technology Group. Hunt on enterprise systems with OT reach; the excerpt does not document industrial control compromise. Joint Advisory",
+        "SafePay and Gunra: Separate ransomware advisories support checks for edge compromise, abnormal remote administration, and backup tampering. Neither excerpt establishes a water-system incident. SafePay advisory · Gunra advisory",
+        "Attribution limits: The ShinyHunters reporting distinguishes alleged LLM-assisted extortion drafting from intrusion execution. Cryptomus reporting references Iran-origin payment flows, not attribution of an attack on infrastructure. ShinyHunters report · Cryptomus report"
+      ]
+    }
+  ],
+  "relevance": "Direct: CAREL supervisors, Ignition Gateway, Lantronix device servers, and the industrial products listed below merit an asset match against plant inventories. Indirect: firewalls, VPNs, jump hosts, identity services, management consoles, backup platforms, and automation registries matter when they share credentials, administer operational workloads, or can reach OT. Establish those dependencies before assigning incident scope. Water and wastewater: Use the CISA exercise to validate jump-host isolation, egress controls, and who can authorize containment. Separate conference reporting on historical wipers mentions a sewer sensor network but does not establish an interruption of wastewater service. Exercise Advisory · Conference coverage",
+  "cveWatch": [
+    {
+      "category": "Vulnerability and CVE Watch",
+      "items": [
+        "CAREL boss Supervisors - CVE-2026-149358: Reported weak-credential issue and KEV entry. Confirm applicable service packs and hotfixes directly with CAREL. CISA notice",
+        "Inductive Automation Ignition Gateway - CVE-2026-146833: Reported authorization flaw affecting database integrity through an authenticated Vision client. The detailed entry lists 8.3.0-8.3.10 and fixes the issue in 8.3.11; 8.1 applicability is unclear. ICS Advisory",
+        "Lantronix EDS5000 - CVE-2026-147700: Reported device integrity and availability risk; fixed firmware listed as 2.3.0.1R1. Check devices reachable from untrusted networks first. ICS Advisory",
+        "Danfoss iC7 - CVE-2026-15203: Verify firmware applicability and restrict engineering and service access. The supplied bulletin does not specify a fixed build. CISA bulletin",
+        "Baylan BMS and FUXA - CVE-2026-15706 and CVE-2026-47719: Review metering and supervisory deployments. The excerpt lists Baylan BMS versions before v1.1.10.142 and FUXA versions before 1.3.2; verify supported targets. The same bulletin flags Frauscher FDS 102 rail diagnostics. CISA bulletin",
+        "Advantech WISE-6610, AVEVA Pipeline Integrity Monitor, and Eclipse Milo: Verify gateway firmware, pipeline application exposure, and OPC UA server applicability with maintainers. The roundups do not establish exploitation or process disruption. Gateway and pipeline bulletin · OPC UA bulletin"
+      ]
+    }
+  ],
+  "events": [],
+  "ttps": {
+    "descriptions": [
+      "Initial access and valid accounts: Monitor exposed gateways and unexpected VPN sessions, OAuth grants, application credentials, or administrative sign-ins. SafePay advisory",
+      "Persistence and credential access: Review unauthorized IIS file changes, abnormal worker-process activity, and suspicious access to application configuration. Treat scans by themselves as triage leads, not proof of execution. Security Advisory · Honeypot Report",
+      "Collection and recovery interference: Investigate unexpected router configuration transfers, local accounts, backup deletion, or changes to backup access. Router advisory · Gunra advisory"
+    ],
+    "mitreIds": []
+  },
+  "outlook72h": "0-24 hours: Assign owners for the five priority checks. Confirm exposure and running versions against current primary publications. Preserve logs for affected systems that were exposed before remediation and confirm holiday responder coverage. 24-48 hours: Restrict unnecessary remote access, start approved updates, and correlate gateway, identity, endpoint, and application telemetry. Where compromise is suspected, coordinate containment and credential rotation rather than closing the ticket on a successful update. 48-72 hours: Verify fixed builds and normal operational behavior, review jump-host paths and egress, and track unresolved exceptions. Raise the local posture if trusted advisories and inventory confirm critical exposure, or if telemetry shows unauthorized sessions, suspicious changes, or impact on operational visibility or control. This is a defensive planning window, not a forecast of a specific attack. The reported January 9 Belgian resolver change falls outside the window, but dependency testing can begin now. SANS ISC report",
+  "relatedCves": [
+    "CVE-2026-149358",
+    "CVE-2026-131524",
+    "CVE-2026-142748",
+    "CVE-2026-146833",
+    "CVE-2026-147700",
+    "CVE-2026-15203",
+    "CVE-2026-15706",
+    "CVE-2026-47719",
+    "CVE-2026-152654",
+    "CVE-2026-105519",
+    "CVE-2026-138442",
+    "CVE-2020-15175",
+    "CVE-2026-52728",
+    "CVE-2026-161211",
+    "CVE-2026-113586",
+    "CVE-2026-90436",
+    "CVE-2026-139968",
+    "CVE-2026-155261",
+    "CVE-2026-144980",
+    "CVE-2026-125615",
+    "CVE-2026-133146",
+    "CVE-2026-151754",
+    "CVE-2026-154269",
+    "CVE-2026-145459",
+    "CVE-2026-156442",
+    "CVE-2026-156502",
+    "CVE-2026-157642",
+    "CVE-2026-139281",
+    "CVE-2026-160591",
+    "CVE-2026-149663",
+    "CVE-2026-143945",
+    "CVE-2026-133670",
+    "CVE-2026-123821",
+    "CVE-2026-81735",
+    "CVE-2026-139821",
+    "CVE-2026-144751",
+    "CVE-2026-153756"
+  ]
+}
