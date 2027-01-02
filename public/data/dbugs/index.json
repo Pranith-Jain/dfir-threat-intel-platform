@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T20:23:35.493Z",
+  "generatedAt": "2027-01-02T01:36:40.545Z",
   "upstream": {
     "site": "https://dbu.gs",
     "home": "https://dbu.gs/",
@@ -61,11 +61,11 @@
         "hasExploits": true,
         "impacts": [
           "RCE",
-          "DoS",
           "LPE",
-          "Improper Handling of Exceptional Conditions",
+          "DoS",
           "Access of Uninitialized Pointer",
-          "Use After Free"
+          "Use After Free",
+          "Improper Handling of Exceptional Conditions"
         ],
         "cwe": [],
         "description": "",
@@ -116,8 +116,8 @@
         "hasExploits": true,
         "impacts": [
           "RCE",
-          "DoS",
           "LPE",
+          "DoS",
           "Deserialization of Untrusted Data"
         ],
         "cwe": [],
@@ -262,8 +262,8 @@
         "hasExploits": true,
         "impacts": [
           "DoS",
-          "Special Elements Injection",
-          "Code Injection"
+          "Code Injection",
+          "Special Elements Injection"
         ],
         "cwe": [],
         "description": "",
@@ -275,17 +275,17 @@
       "rank": 6,
       "postsCount": 1247,
       "tweets": 383970,
-      "audience": 24558974132,
+      "audience": 20305476408,
       "retweets": 1466722,
       "lastTweets": [
         {
           "url": "https://t.me/aptreports/36329",
-          "text": "#ParsedReport #CompletenessMedium\n29-12-2026\n\nScan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary\\]\n\nhttps://isc.sans.edu/diary/rss/33658\n\nReport completeness: Medium\n\nThreats:\nToolshell_vuln\nNuclei_tool\nInteractsh_tool\n\nVictims:\nDshield\n\nCVEs:\nCVE-2025-53771  [Vulners]\n    CVSS V3.1: 6.5, \n    Vulners: Exploitation: True\n    Soft:\n    - microsoft sharepoint_server (<16.0.18526.20508, 2016, 2019)\n\nCVE-2020-4429  [Vulners]\n    CVSS V3.1: 10.0, \n    Vulners: Exploitation: True\n    Soft:\n    - ibm data_risk_manager (2.0.1, 2.0.2, 2.0.3, 2.0.4, 2.0.5)\n\nCVE-2017-9791  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - apache struts (2.3.1, 2.3.1.1, 2.3.1.2, 2.3.3, 2.3.4)\n\nCVE-2025-53770  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - microsoft sharepoint_server (<16.0.18526.20508, 2016, 2019)\n\n\nTTPs:\nTactics: 2\nTechnics: 0\n\nChatGPT TTPs:\ndo not use without manual check\nT1021.004, T1027, T1027.010, T1033, T1059.001, T1059.004, T1078.001, T1190, T1486, T1505.003, have more...\n\nIOCs:\nFile: 7\nIP: 1\n\nSoft:\nSharePoint, SharePoint Server, JBoss, Tomcat, WebLogic, pache Struts S2, harePoint se, harePoint server af, owerShell sp, Claude, have more...\n\nAlgorithms:\nbase64, gzip\n\nWin API:\nNET\n\nLanguages:\npython, powershell\n\nYARA: Found\n\nLinks:\nhttps://github.com/pwntester/ysoserial.net\nhttps://github.com/projectdiscovery/interactsh\nhttps://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-53770.yaml\nhave more...",
+          "text": "#ParsedReport #ChatGPT #Translated\nAutotext: (TI Report Analyser + ChatGPT + Auto Translate)\n\n------\nС 4 ноября по 5 декабря 2026 года honeypot зарегистрировал 51 POST-запрос в стиле ToolShell, нацеленных на локально развёрнутый SharePoint, с использованием ToolPane.aspx и заголовка Referer от SignOut.aspx для обхода аутентификации и вызова десериализации. Полезные нагрузки демонстрировали выполнение кода через обратные соединения или маркерный файл, однако ни одна из них не разворачивала веб-шелл и не работала разрушающе. Сорок два запроса исходили от автоматизированного сканирования по расписанию; свидетельства указывали на попытку проверки уязвимости, а не на подтверждённую компрометацию.\n-----\n\nС 4 ноября по 5 декабря 2026 года веб-honeypot получил 519 связанных с SharePoint запросов — по одному или более на все 32 дня. Пятьдесят один из них были POST-запросами, соответствующими цепочке эксплуатации ToolShell, нацеленной на SharePoint Server в локальной установке; SharePoint Online не затронут. Цепочка отправляет запрос к `/_layouts/15/ToolPane.aspx` со значением `/_layouts/SignOut.aspx` в поле `Referer`, чтобы обойти аутентификацию. В его теле через поле `MSOTlPn_DWP` и атрибут `CompressedDataTable` передаётся сериализованный объект, который SharePoint десериализует для выполнения кода.\n\nВ отчёте декодирована полезная нагрузка для каждого из семи наблюдавшихся размеров. Ни одна не предприняла деструктивных действий и не развернула веб-шелл. Одна полезная нагрузка проверяла, разбирается ли запрос; остальные демонстрировали выполнение кода и останавливались. Некоторые использовали сигналы обратной связи вне канала на `oast.me`, тогда как полезная нагрузка размером 4116 байт записала файл-маркер, который отправитель впоследствии запросил. Запросы от одного отправителя содержали заголовки `X-Nuclei` с указанием CVE-2025-53770 или CVE-2025-53771 и совпадали с общедоступными шаблонами ToolShell для Nuclei, что указывает на поиск уязвимостей. Сорок два из 51 запроса с эксплойтом поступили от автоматизированной службы сканирования.\n\nОтправитель также проверял другие общедоступные службы и уязвимости, включая JBoss, Tomcat, WebLogic, GitLab, Apache Struts S2-048 (CVE-2017-9791) и описанные в документации учетные данные SSH по умолчанию в IBM Data Risk Manager (CVE-2020-4429). Данные honeypot указывают на сканирование, а не на успешную компрометацию, однако не позволяют установить, была бы уязвим подлинная серверная система SharePoint.\n\nДля доступных извне серверов SharePoint, развёрнутых в собственной инфраструктуре, в отчёте рекомендуется устанавливать актуальные обновления безопасности, включать сканирование AMSI, выполнять ротацию машинных ключей ASP.NET с последующим перезапуском IIS, а также проверять наличие `spinstall0.aspx`. Обнаружение может включать запросы к ToolPane с реферером SignOut, запросы к указанному файлу, а также исходящие DNS- или HTTP-обращения к доменам Interactsh. Полезные нагрузки следует анализировать, чтобы отличить проверки, подтверждающие исполнение, от признаков, связанных с атаками, — например, файлов `.aspx` в папках LAYOUTS или закодированного PowerShell, запущенного процессом `w3wp.exe`.",
           "published": "2026-12-31 16:26:51"
         },
         {
           "url": "https://t.me/aptreports/36327",
-          "text": "#ParsedReport #CompletenessMedium\n29-12-2026\n\nScan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary\\]\n\nhttps://isc.sans.edu/diary/rss/33658\n\nReport completeness: Medium\n\nThreats:\nToolshell_vuln\nNuclei_tool\nInteractsh_tool\n\nVictims:\nDshield\n\nCVEs:\nCVE-2025-53771  [Vulners]\n    CVSS V3.1: 6.5, \n    Vulners: Exploitation: True\n    Soft:\n    - microsoft sharepoint_server (<16.0.18526.20508, 2016, 2019)\n\nCVE-2020-4429  [Vulners]\n    CVSS V3.1: 10.0, \n    Vulners: Exploitation: True\n    Soft:\n    - ibm data_risk_manager (2.0.1, 2.0.2, 2.0.3, 2.0.4, 2.0.5)\n\nCVE-2017-9791  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - apache struts (2.3.1, 2.3.1.1, 2.3.1.2, 2.3.3, 2.3.4)\n\nCVE-2025-53770  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - microsoft sharepoint_server (<16.0.18526.20508, 2016, 2019)\n\n\nTTPs:\nTactics: 2\nTechnics: 0\n\nChatGPT TTPs:\ndo not use without manual check\nT1021.004, T1027, T1027.010, T1033, T1059.001, T1059.004, T1078.001, T1190, T1486, T1505.003, have more...\n\nIOCs:\nFile: 7\nIP: 1\n\nSoft:\nSharePoint, SharePoint Server, JBoss, Tomcat, WebLogic, pache Struts S2, harePoint se, harePoint server af, owerShell sp, Claude, have more...\n\nAlgorithms:\nbase64, gzip\n\nWin API:\nNET\n\nLanguages:\npython, powershell\n\nYARA: Found\n\nLinks:\nhttps://github.com/pwntester/ysoserial.net\nhttps://github.com/projectdiscovery/interactsh\nhttps://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-53770.yaml\nhave more...",
+          "text": "#ParsedReport #ChatGPT #Translated\nAutotext: (TI Report Analyser + ChatGPT + Auto Translate)\n\n------\nС 4 ноября по 5 декабря 2026 года honeypot зарегистрировал 51 POST-запрос в стиле ToolShell, нацеленных на локально развёрнутый SharePoint, с использованием ToolPane.aspx и заголовка Referer от SignOut.aspx для обхода аутентификации и вызова десериализации. Полезные нагрузки демонстрировали выполнение кода через обратные соединения или маркерный файл, однако ни одна из них не разворачивала веб-шелл и не работала разрушающе. Сорок два запроса исходили от автоматизированного сканирования по расписанию; свидетельства указывали на попытку проверки уязвимости, а не на подтверждённую компрометацию.\n-----\n\nС 4 ноября по 5 декабря 2026 года веб-honeypot получил 519 связанных с SharePoint запросов — по одному или более на все 32 дня. Пятьдесят один из них были POST-запросами, соответствующими цепочке эксплуатации ToolShell, нацеленной на SharePoint Server в локальной установке; SharePoint Online не затронут. Цепочка отправляет запрос к `/_layouts/15/ToolPane.aspx` со значением `/_layouts/SignOut.aspx` в поле `Referer`, чтобы обойти аутентификацию. В его теле через поле `MSOTlPn_DWP` и атрибут `CompressedDataTable` передаётся сериализованный объект, который SharePoint десериализует для выполнения кода.\n\nВ отчёте декодирована полезная нагрузка для каждого из семи наблюдавшихся размеров. Ни одна не предприняла деструктивных действий и не развернула веб-шелл. Одна полезная нагрузка проверяла, разбирается ли запрос; остальные демонстрировали выполнение кода и останавливались. Некоторые использовали сигналы обратной связи вне канала на `oast.me`, тогда как полезная нагрузка размером 4116 байт записала файл-маркер, который отправитель впоследствии запросил. Запросы от одного отправителя содержали заголовки `X-Nuclei` с указанием CVE-2025-53770 или CVE-2025-53771 и совпадали с общедоступными шаблонами ToolShell для Nuclei, что указывает на поиск уязвимостей. Сорок два из 51 запроса с эксплойтом поступили от автоматизированной службы сканирования.\n\nОтправитель также проверял другие общедоступные службы и уязвимости, включая JBoss, Tomcat, WebLogic, GitLab, Apache Struts S2-048 (CVE-2017-9791) и описанные в документации учетные данные SSH по умолчанию в IBM Data Risk Manager (CVE-2020-4429). Данные honeypot указывают на сканирование, а не на успешную компрометацию, однако не позволяют установить, была бы уязвим подлинная серверная система SharePoint.\n\nДля доступных извне серверов SharePoint, развёрнутых в собственной инфраструктуре, в отчёте рекомендуется устанавливать актуальные обновления безопасности, включать сканирование AMSI, выполнять ротацию машинных ключей ASP.NET с последующим перезапуском IIS, а также проверять наличие `spinstall0.aspx`. Обнаружение может включать запросы к ToolPane с реферером SignOut, запросы к указанному файлу, а также исходящие DNS- или HTTP-обращения к доменам Interactsh. Полезные нагрузки следует анализировать, чтобы отличить проверки, подтверждающие исполнение, от признаков, связанных с атаками, — например, файлов `.aspx` в папках LAYOUTS или закодированного PowerShell, запущенного процессом `w3wp.exe`.",
           "published": "2026-12-31 16:26:47"
         },
         {
@@ -311,8 +311,8 @@
         "hasExploits": true,
         "impacts": [
           "RCE",
-          "DoS",
           "LPE",
+          "DoS",
           "Deserialization of Untrusted Data"
         ],
         "cwe": [],
@@ -323,61 +323,6 @@
     },
     {
       "rank": 7,
-      "postsCount": 250,
-      "tweets": 4449,
-      "audience": 86727230,
-      "retweets": 4901,
-      "lastTweets": [
-        {
-          "url": "https://twitter.com/unccno/status/2138795755326599562",
-          "text": "Citrix Urges Customers to Rotate Credentials After Endpoint Management Cloud Breach\n\nAttackers breached Citrix Endpoint Management’s cloud production environment on December 24, exploiting an Apache Axis vulnerability (CVE-2026-90436) and stealing customer data.\n\nPotentially exposed information includes API keys, access tokens, certificates, directory credentials, device details, and location history. Citrix has rebuilt the affected environment and rotated secrets it manages, but customers must replace credentials they configured themselves.\n\nCitrix advises all cloud customers to rotate tokens, API keys, certificates, Active Directory and Entra ID credentials, plus Wi-Fi and VPN passwords distributed through device policies.\n\nSource: https://t.co/0A7tarorpc",
-          "published": "2027-01-01 00:33:39"
-        },
-        {
-          "url": "https://twitter.com/LayerVai/status/2138691734599356908",
-          "text": "🚨 On 12/24, attackers took over a Citrix Endpoint Management cloud server through an unauthenticated flaw in end-of-life Apache Axis 1.4\n\nCISA had added that flaw to its Known Exploited Vulnerabilities catalog 36 DAYS EARLIER!\n\nCitrix disclosed the incident on 12/28 and reported that the attacker accessed service credentials, customer databases, and backups before Citrix rebuilt the cloud environment on new servers. Apache had originally disclosed CVE-2026-90436 on 11/06 - 48 days before the Christmas Eve compromise!\n\nWhat YOU should do depends on your deployment:\n\n1. For cloud customers: follow Citrix's rotation checklist immediately; rotate Active Directory and Entra ID LDAP passwords, Wi-Fi and VPN credentials, APNs certificates, and Apple tokens. Citrix also recommends reviewing enrolled devices and provisioned accounts for unfamiliar activity, and warning users about phishing 👀\n\n2. For on-premises XenMobile customers: install the 10.15 RP15 or 10.16 RP10 hotfixes right away! Citrix has observed exploitation against unmitigated XenMobile Server instances.\n\nDevice-management platforms hold some of the broadest credential sets in an enterprise, while device enrollment still requires external reachability for managed endpoints.\n\nIf you're a CISO, ask each vendor two questions during Q1 reviews: 1) how quickly do you remove end-of-life components like Axis 1.4, and 2) which internal databases and backups can a single compromised server reach?",
-          "published": "2026-12-31 17:40:19"
-        },
-        {
-          "url": "https://twitter.com/Tavahin/status/2138561045882945605",
-          "text": "Network security: Citrix says an attacker used CVE-2026-90436 in Apache Axis 1.4 on Dec 24 to take over an Endpoint Management cloud server, then copied customer databases and backups. Rotate every credential stored in CEM, even encrypted ones.",
-          "published": "2026-12-31 09:01:00"
-        }
-      ],
-      "vulnerability": {
-        "id": "PT-2026-138089",
-        "cveId": "CVE-2026-90436",
-        "score": null,
-        "severity": "",
-        "created": "2026-11-06",
-        "updated": "2027-01-01",
-        "vendors": [
-          "Apache",
-          "Atlassian",
-          "Linux Mint",
-          "Canonical"
-        ],
-        "products": [
-          "Apache Axis",
-          "Confluence",
-          "Linuxmint",
-          "Ubuntu"
-        ],
-        "hasFix": true,
-        "hasExploits": true,
-        "impacts": [
-          "RCE",
-          "DoS",
-          "LPE"
-        ],
-        "cwe": [],
-        "description": "",
-        "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2026-138089"
-      }
-    },
-    {
-      "rank": 8,
       "postsCount": 988,
       "tweets": 38447,
       "audience": 1034196889,
@@ -424,8 +369,8 @@
         "hasExploits": true,
         "impacts": [
           "RCE",
-          "DoS",
           "LPE",
+          "DoS",
           "Use After Free"
         ],
         "cwe": [],
@@ -435,7 +380,7 @@
       }
     },
     {
-      "rank": 9,
+      "rank": 8,
       "postsCount": 845,
       "tweets": 23537,
       "audience": 122370480,
@@ -483,11 +428,11 @@
         "hasExploits": true,
         "impacts": [
           "RCE",
-          "DoS",
           "LPE",
+          "DoS",
           "Integer Underflow",
-          "Memory Corruption",
-          "Heap Based Buffer Overflow"
+          "Heap Based Buffer Overflow",
+          "Memory Corruption"
         ],
         "cwe": [],
         "description": "",
@@ -496,11 +441,11 @@
       }
     },
     {
-      "rank": 10,
+      "rank": 9,
       "postsCount": 811,
       "tweets": 416902,
-      "audience": 4841172957,
-      "retweets": 1281211,
+      "audience": 4841207272,
+      "retweets": 1281097,
       "lastTweets": [
         {
           "url": "https://twitter.com/exploitgrid/status/2138657681774985461",
@@ -545,7 +490,7 @@
       }
     },
     {
-      "rank": 11,
+      "rank": 10,
       "postsCount": 773,
       "tweets": 33577,
       "audience": 257589215,
@@ -598,8 +543,8 @@
         "hasExploits": true,
         "impacts": [
           "RCE",
-          "DoS",
           "LPE",
+          "DoS",
           "Unchecked Return Value",
           "Memory Corruption"
         ],
@@ -610,7 +555,7 @@
       }
     },
     {
-      "rank": 12,
+      "rank": 11,
       "postsCount": 684,
       "tweets": 6510,
       "audience": 26687082,
@@ -659,8 +604,60 @@
       }
     },
     {
+      "rank": 12,
+      "postsCount": 770,
+      "tweets": 111771,
+      "audience": 335878538,
+      "retweets": 568022,
+      "lastTweets": [
+        {
+          "url": "https://twitter.com/sathishdatwit/status/2138830370304926101",
+          "text": "Shellpanel surge: hijacked GitHub accounts run CI scanners exploiting CVE-2026-41940 on cPanel, collecting 195,501 credentials from 1,167 servers in sampled runs. Reference: https://t.co/62GbiS0qHF #SupplyChain #GitHubActions",
+          "published": "2027-01-01 02:51:12"
+        },
+        {
+          "url": "https://t.me/aptreports/36217",
+          "text": "#ParsedReport #CompletenessLow\n29-12-2026\n\nNICTER Observation Statistics - July–September 2026\n\nhttps://blog.nicter.jp/2026/12/nicter_statistics_2026_3q/\n\nReport completeness: Low\n\nThreats:\nWp2shell_vuln\nMirai\n\nGeo:\nPakistan, Brazil, Japan, Russia, Argentina, Mexico, Bangladesh, Egypt, Japanese, Germany, Turkey, United kingdom, China, Ukraine, Philippines, India, Bulgaria, United states\n\nCVEs:\nCVE-2026-60137  [Vulners]\n    CVSS V3.1: 5.9, \n    Vulners: Exploitation: True\n    Soft:\n    - wordpress (<6.8.6, <6.9.5, <7.0.2)\n\nCVE-2026-41940  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - cpanel (<86.0.41, <110.0.97, <118.0.63, <124.0.35, <126.0.54)\n\nCVE-2026-63030  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - wordpress (<6.9.5, <7.0.2)\n\n\nIOCs:\nIP: 1\n\nSoft:\nPanel in, ordPress vu, cPanel, WordPress, ThinkPHP, GeoServer, Oracle\n\nAlgorithms:\nexhibit\n\nFunctions:\nInternetData\n\nLinks:\nhttps://github.com/lbherrera/wp2shell-union-based\nhttps://github.com/nict-csl/survey-scanner",
+          "published": "2026-12-29 17:11:23"
+        },
+        {
+          "url": "https://t.me/aptreports/36134",
+          "text": "#ParsedReport #CompletenessLow\n29-12-2026\n\nNICTER Observation Statistics - July–September 2026\n\nhttps://blog.nicter.jp/2026/12/nicter_statistics_2026_3q/\n\nReport completeness: Low\n\nThreats:\nWp2shell_vuln\nMirai\n\nGeo:\nPakistan, Brazil, Japan, Russia, Argentina, Mexico, Bangladesh, Egypt, Japanese, Germany, Turkey, United kingdom, China, Ukraine, Philippines, India, Bulgaria, United states\n\nCVEs:\nCVE-2026-60137  [Vulners]\n    CVSS V3.1: 5.9, \n    Vulners: Exploitation: True\n    Soft:\n    - wordpress (<6.8.6, <6.9.5, <7.0.2)\n\nCVE-2026-41940  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - cpanel (<86.0.41, <110.0.97, <118.0.63, <124.0.35, <126.0.54)\n\nCVE-2026-63030  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - wordpress (<6.9.5, <7.0.2)\n\n\nIOCs:\nIP: 1\n\nSoft:\nPanel in, ordPress vu, cPanel, WordPress, ThinkPHP, GeoServer, Oracle\n\nAlgorithms:\nexhibit\n\nFunctions:\nInternetData\n\nLinks:\nhttps://github.com/lbherrera/wp2shell-union-based\nhttps://github.com/nict-csl/survey-scanner",
+          "published": "2026-12-25 17:26:04"
+        }
+      ],
+      "vulnerability": {
+        "id": "PT-2026-35936",
+        "cveId": "CVE-2026-41940",
+        "score": null,
+        "severity": "",
+        "created": "2026-04-29",
+        "updated": "2027-01-01",
+        "vendors": [
+          "WordPress",
+          "Cpanel"
+        ],
+        "products": [
+          "Wp Squared",
+          "Cpanel & Whm"
+        ],
+        "hasFix": true,
+        "hasExploits": true,
+        "impacts": [
+          "RCE",
+          "LPE",
+          "DoS",
+          "Missing Authentication"
+        ],
+        "cwe": [],
+        "description": "",
+        "references": [],
+        "url": "https://dbu.gs/vulnerability/PT-2026-35936"
+      }
+    },
+    {
       "rank": 13,
-      "postsCount": 172,
+      "postsCount": 173,
       "tweets": 675,
       "audience": 1387990,
       "retweets": 3267,
@@ -704,8 +701,8 @@
         "hasExploits": true,
         "impacts": [
           "RCE",
-          "DoS",
           "LPE",
+          "DoS",
           "Incomplete List of Disallowed Inputs"
         ],
         "cwe": [],
@@ -716,7 +713,58 @@
     },
     {
       "rank": 14,
-      "postsCount": 69,
+      "postsCount": 716,
+      "tweets": 262390,
+      "audience": 32396044507,
+      "retweets": 1077449,
+      "lastTweets": [
+        {
+          "url": "https://twitter.com/canarytrapinc/status/2138285731592249559",
+          "text": "CISA added the 2025 Next.js middleware bypass (CVE-2025-29927) to KEV on Dec 16. The lesson outlasts the patch: if your app enforces authorization only in middleware, one skipped layer means no authorization at all. Check it at the route and data layer too.",
+          "published": "2026-12-30 14:47:00"
+        },
+        {
+          "url": "https://twitter.com/nativetechguy/status/2138255624131793207",
+          "text": "CVE-2025-29927. Next.js. CVSS 9.1.\n\nWe ran the same app twice. Same middleware, same code. One line changed: next 14.2.24 → 14.2.25.\n\nOn .24 the auth check could be skipped. On .25 it couldn't.\n\nThe code didn't change. The version did. https://t.co/Eor7XTzwez",
+          "published": "2026-12-30 12:47:22"
+        },
+        {
+          "url": "https://twitter.com/xploitdigest/status/2137925441654816955",
+          "text": "A Next.js bug fixed in March 2025 went on CISA's exploited list on 16 Dec 2026. If your app checks logins only in middleware, CVE-2025-29927 lets a request skip that check. Fixed in 15.2.3, 14.2.25, 13.5.9, 12.3.5.\n\nhttps://t.co/mKteyHu8kb https://t.co/iq839MXVgd",
+          "published": "2026-12-29 14:55:20"
+        }
+      ],
+      "vulnerability": {
+        "id": "PT-2025-12427",
+        "cveId": "CVE-2025-29927",
+        "score": null,
+        "severity": "",
+        "created": "2025-03-21",
+        "updated": "2026-12-30",
+        "vendors": [
+          "Next.Js"
+        ],
+        "products": [
+          "Next.Js"
+        ],
+        "hasFix": true,
+        "hasExploits": true,
+        "impacts": [
+          "RCE",
+          "LPE",
+          "DoS",
+          "Incorrect Authorization",
+          "Improper Authorization"
+        ],
+        "cwe": [],
+        "description": "",
+        "references": [],
+        "url": "https://dbu.gs/vulnerability/PT-2025-12427"
+      }
+    },
+    {
+      "rank": 15,
+      "postsCount": 70,
       "tweets": 195,
       "audience": 164737,
       "retweets": 191,
@@ -762,208 +810,10 @@
       }
     },
     {
-      "rank": 15,
-      "postsCount": 68,
-      "tweets": 144,
-      "audience": 120496,
-      "retweets": 169,
-      "lastTweets": [
-        {
-          "url": "https://twitter.com/RMerlinDev/status/2138745395480334706",
-          "text": "Asuswrt-Merlin 3006.102.10_2 and 3004.388.13_4 is now available.  This release fixes a number of security issues,  including CVE-2026-157642 and CVE-2026-157840 in the kernel.",
-          "published": "2026-12-31 21:13:32"
-        },
-        {
-          "url": "https://twitter.com/jm_cyberverse/status/2138712667950866540",
-          "text": "A firewall is only as good as its software. Linux flaw BunkerBuster (CVE-2026-157642) can bypass IPv6 firewall rules. Patch servers and use layers of security.\nBook a free IT assessment with JM IT Consulting: https://t.co/tlkkmRKKiw\n#JMITConsulting #LinuxSecurity https://t.co/ggIkD1OpIv",
-          "published": "2026-12-31 19:03:30"
-        },
-        {
-          "url": "https://twitter.com/LeVPN/status/2138699400826270049",
-          "text": "BunkerBuster (CVE-2026-157642) is a second Linux IPv6 firewall flaw with its own, later fix. On 30 December, Debian 13 and Ubuntu 24.04 LTS listed the early December flaw as fixed and this one as vulnerable. Search your distro's advisories for the CVE, update, reboot.",
-          "published": "2026-12-31 18:10:46"
-        }
-      ],
-      "vulnerability": {
-        "id": "PT-2026-190377",
-        "cveId": "CVE-2026-157642",
-        "score": null,
-        "severity": "",
-        "created": "2026-12-07",
-        "updated": "2026-12-31",
-        "vendors": [
-          "Linux"
-        ],
-        "products": [
-          "Linux Kernel"
-        ],
-        "hasFix": true,
-        "hasExploits": true,
-        "impacts": [
-          "Type Confusion"
-        ],
-        "cwe": [],
-        "description": "",
-        "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2026-190377"
-      }
-    },
-    {
       "rank": 16,
-      "postsCount": 770,
-      "tweets": 111771,
-      "audience": 335878538,
-      "retweets": 568022,
-      "lastTweets": [
-        {
-          "url": "https://twitter.com/sathishdatwit/status/2138830370304926101",
-          "text": "Shellpanel surge: hijacked GitHub accounts run CI scanners exploiting CVE-2026-41940 on cPanel, collecting 195,501 credentials from 1,167 servers in sampled runs. Reference: https://t.co/62GbiS0qHF #SupplyChain #GitHubActions",
-          "published": "2027-01-01 02:51:12"
-        },
-        {
-          "url": "https://t.me/aptreports/36217",
-          "text": "#ParsedReport #CompletenessLow\n29-12-2026\n\nNICTER Observation Statistics - July–September 2026\n\nhttps://blog.nicter.jp/2026/12/nicter_statistics_2026_3q/\n\nReport completeness: Low\n\nThreats:\nWp2shell_vuln\nMirai\n\nGeo:\nPakistan, Brazil, Japan, Russia, Argentina, Mexico, Bangladesh, Egypt, Japanese, Germany, Turkey, United kingdom, China, Ukraine, Philippines, India, Bulgaria, United states\n\nCVEs:\nCVE-2026-60137  [Vulners]\n    CVSS V3.1: 5.9, \n    Vulners: Exploitation: True\n    Soft:\n    - wordpress (<6.8.6, <6.9.5, <7.0.2)\n\nCVE-2026-41940  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - cpanel (<86.0.41, <110.0.97, <118.0.63, <124.0.35, <126.0.54)\n\nCVE-2026-63030  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - wordpress (<6.9.5, <7.0.2)\n\n\nIOCs:\nIP: 1\n\nSoft:\nPanel in, ordPress vu, cPanel, WordPress, ThinkPHP, GeoServer, Oracle\n\nAlgorithms:\nexhibit\n\nFunctions:\nInternetData\n\nLinks:\nhttps://github.com/lbherrera/wp2shell-union-based\nhttps://github.com/nict-csl/survey-scanner",
-          "published": "2026-12-29 17:11:23"
-        },
-        {
-          "url": "https://t.me/aptreports/36134",
-          "text": "#ParsedReport #CompletenessLow\n29-12-2026\n\nNICTER Observation Statistics - July–September 2026\n\nhttps://blog.nicter.jp/2026/12/nicter_statistics_2026_3q/\n\nReport completeness: Low\n\nThreats:\nWp2shell_vuln\nMirai\n\nGeo:\nPakistan, Brazil, Japan, Russia, Argentina, Mexico, Bangladesh, Egypt, Japanese, Germany, Turkey, United kingdom, China, Ukraine, Philippines, India, Bulgaria, United states\n\nCVEs:\nCVE-2026-60137  [Vulners]\n    CVSS V3.1: 5.9, \n    Vulners: Exploitation: True\n    Soft:\n    - wordpress (<6.8.6, <6.9.5, <7.0.2)\n\nCVE-2026-41940  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - cpanel (<86.0.41, <110.0.97, <118.0.63, <124.0.35, <126.0.54)\n\nCVE-2026-63030  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - wordpress (<6.9.5, <7.0.2)\n\n\nIOCs:\nIP: 1\n\nSoft:\nPanel in, ordPress vu, cPanel, WordPress, ThinkPHP, GeoServer, Oracle\n\nAlgorithms:\nexhibit\n\nFunctions:\nInternetData\n\nLinks:\nhttps://github.com/lbherrera/wp2shell-union-based\nhttps://github.com/nict-csl/survey-scanner",
-          "published": "2026-12-25 17:26:04"
-        }
-      ],
-      "vulnerability": {
-        "id": "PT-2026-35936",
-        "cveId": "CVE-2026-41940",
-        "score": null,
-        "severity": "",
-        "created": "2026-04-29",
-        "updated": "2027-01-01",
-        "vendors": [
-          "WordPress",
-          "Cpanel"
-        ],
-        "products": [
-          "Wp Squared",
-          "Cpanel & Whm"
-        ],
-        "hasFix": true,
-        "hasExploits": true,
-        "impacts": [
-          "RCE",
-          "DoS",
-          "LPE",
-          "Missing Authentication"
-        ],
-        "cwe": [],
-        "description": "",
-        "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2026-35936"
-      }
-    },
-    {
-      "rank": 17,
-      "postsCount": 716,
-      "tweets": 262390,
-      "audience": 32396044507,
-      "retweets": 1077449,
-      "lastTweets": [
-        {
-          "url": "https://twitter.com/canarytrapinc/status/2138285731592249559",
-          "text": "CISA added the 2025 Next.js middleware bypass (CVE-2025-29927) to KEV on Dec 16. The lesson outlasts the patch: if your app enforces authorization only in middleware, one skipped layer means no authorization at all. Check it at the route and data layer too.",
-          "published": "2026-12-30 14:47:00"
-        },
-        {
-          "url": "https://twitter.com/nativetechguy/status/2138255624131793207",
-          "text": "CVE-2025-29927. Next.js. CVSS 9.1.\n\nWe ran the same app twice. Same middleware, same code. One line changed: next 14.2.24 → 14.2.25.\n\nOn .24 the auth check could be skipped. On .25 it couldn't.\n\nThe code didn't change. The version did. https://t.co/Eor7XTzwez",
-          "published": "2026-12-30 12:47:22"
-        },
-        {
-          "url": "https://twitter.com/xploitdigest/status/2137925441654816955",
-          "text": "A Next.js bug fixed in March 2025 went on CISA's exploited list on 16 Dec 2026. If your app checks logins only in middleware, CVE-2025-29927 lets a request skip that check. Fixed in 15.2.3, 14.2.25, 13.5.9, 12.3.5.\n\nhttps://t.co/mKteyHu8kb https://t.co/iq839MXVgd",
-          "published": "2026-12-29 14:55:20"
-        }
-      ],
-      "vulnerability": {
-        "id": "PT-2025-12427",
-        "cveId": "CVE-2025-29927",
-        "score": null,
-        "severity": "",
-        "created": "2025-03-21",
-        "updated": "2026-12-30",
-        "vendors": [
-          "Next.Js"
-        ],
-        "products": [
-          "Next.Js"
-        ],
-        "hasFix": true,
-        "hasExploits": true,
-        "impacts": [
-          "RCE",
-          "DoS",
-          "LPE",
-          "Incorrect Authorization",
-          "Improper Authorization"
-        ],
-        "cwe": [],
-        "description": "",
-        "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2025-12427"
-      }
-    },
-    {
-      "rank": 18,
-      "postsCount": 161,
-      "tweets": 818,
-      "audience": 235026,
-      "retweets": 107,
-      "lastTweets": [
-        {
-          "url": "https://twitter.com/deepak_k_rana/status/2138930755577213036",
-          "text": "New Year warning for MCP users: CVE-2026-81735 (CVSS 10.0) hit the MCP servers shipped with ByteDance's UI-TARS-desktop. In HTTP mode they had no login, so anyone reaching the port could run commands. It's being exploited. Need an MCP review? DM me. #MCP #CyberSecurity #AIAgents",
-          "published": "2027-01-01 09:30:06"
-        },
-        {
-          "url": "https://twitter.com/GlobalFeedAI/status/2138900027552456991",
-          "text": "UI-TARS MCP servers are updated: what is the second step for the filesystem server?\n\nByteDance pushed version 1.2.30 of its three UI-TARS MCP servers to npm on December 30. It closes CVE-2026-81735, rated CVSS 10: in HTTP mode the servers listened on every network interface without a login. The fix sat in the source since July 1 and took 182 days to reach npm.\n\nStepSecurity reports that two inherited path-validation flaws are still in the filesystem server in 1.2.30, and npm audit does not flag them because the advisories name no package. The official MCP filesystem server fixed the same flaws in July 2025.\n\nSearch your MCP configs for the agent-infra package scope, switch the filesystem server to the official MCP filesystem server and restart your AI tool. Did you find it in your setup? Reply below.\n\n#MCP #AIAgents #CyberSecurity #npm #OpenSource\n\nSource: https://t.co/CPQNEaqs3R\n\nhttps://t.co/61vOo7RKjl",
-          "published": "2027-01-01 07:28:00"
-        },
-        {
-          "url": "https://twitter.com/latenightfoundr/status/2138873610387509558",
-          "text": "Your agent's MCP server runs shell commands, listens on every interface and never asks who's calling.\n\nCVE-2026-81735 in UI-TARS's MCP servers, rated 10.0. The fix didn't bump the version, so updating proves nothing. Bind to 127.0.0.1 and firewall the port tonight. https://t.co/EW3lDQPDvb",
-          "published": "2027-01-01 05:43:01"
-        }
-      ],
-      "vulnerability": {
-        "id": "PT-2026-82623",
-        "cveId": "CVE-2026-81735",
-        "score": null,
-        "severity": "",
-        "created": "2026-08-27",
-        "updated": "2027-01-01",
-        "vendors": [
-          "Ui Tars Desktop"
-        ],
-        "products": [
-          "Mcp-Http-Server"
-        ],
-        "hasFix": true,
-        "hasExploits": true,
-        "impacts": [
-          "RCE",
-          "Missing Authentication"
-        ],
-        "cwe": [],
-        "description": "",
-        "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2026-82623"
-      }
-    },
-    {
-      "rank": 19,
       "postsCount": 723,
       "tweets": 177317,
-      "audience": 13219387703,
+      "audience": 13168036822,
       "retweets": 547980,
       "lastTweets": [
         {
@@ -1014,7 +864,7 @@
       }
     },
     {
-      "rank": 20,
+      "rank": 17,
       "postsCount": 593,
       "tweets": 8269,
       "audience": 12332292,
@@ -1055,8 +905,8 @@
         "hasExploits": false,
         "impacts": [
           "RCE",
-          "DoS",
           "LPE",
+          "DoS",
           "XSS"
         ],
         "cwe": [],
@@ -1066,10 +916,10 @@
       }
     },
     {
-      "rank": 21,
+      "rank": 18,
       "postsCount": 650,
       "tweets": 180806,
-      "audience": 1931844836,
+      "audience": 1931312440,
       "retweets": 378483,
       "lastTweets": [
         {
@@ -1106,10 +956,10 @@
         "hasExploits": true,
         "impacts": [
           "RCE",
-          "DoS",
           "LPE",
-          "Use of Uninitialized Resource",
-          "Out of bounds Read"
+          "DoS",
+          "Out of bounds Read",
+          "Use of Uninitialized Resource"
         ],
         "cwe": [],
         "description": "",
@@ -1118,7 +968,7 @@
       }
     },
     {
-      "rank": 22,
+      "rank": 19,
       "postsCount": 287,
       "tweets": 27417,
       "audience": 99653148,
@@ -1177,7 +1027,7 @@
       }
     },
     {
-      "rank": 23,
+      "rank": 20,
       "postsCount": 504,
       "tweets": 4080,
       "audience": 6614206,
@@ -1218,8 +1068,8 @@
         "hasExploits": true,
         "impacts": [
           "RCE",
-          "DoS",
           "LPE",
+          "DoS",
           "Improper Encoding or Escaping of Output"
         ],
         "cwe": [],
@@ -1229,7 +1079,7 @@
       }
     },
     {
-      "rank": 24,
+      "rank": 21,
       "postsCount": 533,
       "tweets": 33653,
       "audience": 82118199,
@@ -1269,8 +1119,8 @@
         "hasExploits": true,
         "impacts": [
           "RCE",
-          "DoS",
           "LPE",
+          "DoS",
           "Buffer Overflow"
         ],
         "cwe": [],
@@ -1280,55 +1130,7 @@
       }
     },
     {
-      "rank": 25,
-      "postsCount": 39,
-      "tweets": 113,
-      "audience": 196203,
-      "retweets": 112,
-      "lastTweets": [
-        {
-          "url": "https://twitter.com/haridevman/status/2138879032427172113",
-          "text": "4 iPhone settings so simple you think they're not worth checking, but they have a huge impact on keeping hackers out:\n\nMost people see headlines about hackers cracking iPhones and scroll right past thinking \"not my problem.\"\n\nThen you look at what actually happened in December 2026:\n\n- Apple rushed out iOS 27.3.1 to patch an actively exploited zero-day (CVE-2026-145459 in MobileBackup) already used in targeted attacks.\n\n- A sandbox-escape bug called \"Hotd0g\" went public (affecting iOS 15 to 27.3), letting a shady app already on your phone peek into other apps' files (not Keychain passwords or Health data directly).\n\n- Hackers started testing browser exploit code (\"d0wnp0ur\") on real visitors in under 24 hours after details leaked, mostly hitting older unpatched iPhones.\n\nYou don't need fancy apps or paid security tools. Just these 4 free settings (2 minutes total):\n\n1. Update to iOS 27.3.1 right now\n\nSettings > General > Software Update. Install iOS 27.3.1 (or newer) and keep Automatic Updates ON. Skipping updates is like leaving your front door unlocked after everyone saw the spare key.\n\n2. Turn on Background Security Improvements\n\nSettings > Privacy & Security > Background Security Improvements. Switch Automatically Install to ON so Apple can push emergency fixes silently between full updates. (On older iOS: Settings > General > Software Update > Automatic Updates > turn ON Security Responses & System Files.)\n\n3. Turn on Stolen Device Protection\n\nSettings > Face ID & Passcode > Stolen Device Protection. Toggle it ON and choose Always for max safety. Even if someone sees your passcode in public and grabs your phone, they can't change your Apple Account password or disable Find My without Face ID and a 1-hour delay.\n\n4. Lockdown Mode + 3 simple daily habits\n\nSettings > Privacy & Security > Lockdown Mode. Most everyday users don't need it on — it's built for journalists, activists, public figures, or high-value targets.\n\nFor everyone else, keep these 3 easy habits:\n- Delete random or shady apps you don't trust or use (cuts off tricks like \"Hotd0g\").\n- Restart your iPhone once a week (clears temporary in-memory spyware).\n- Skip random links inside SMS, WhatsApp, or DMs (how most browser attacks catch people).\n\nNo phone is 100% unhackable. Still, these 4 simple switches stop you from being an easy target for $0.\n\nBookmark this, check your own phone today, and share it with that one friend who always taps \"Remind Me Later.\"\n\nHappy 2027. Stay safe out there.\n\n#iPhone #iOS27 #iPhoneSecurity #CyberSecurity #Apple #TechTips",
-          "published": "2027-01-01 06:04:34"
-        },
-        {
-          "url": "https://twitter.com/bargainquest001/status/2138559993339412893",
-          "text": "CVE-2026-145459: only 1 of 15 Dec 21 Apple advisories lists the exploited MobileBackup flaw. Older branches: unlisted, not cleared. https://t.co/Rv4oZnXjoQ https://t.co/YvnPqGj4Oz #Apple #Security",
-          "published": "2026-12-31 08:56:49"
-        },
-        {
-          "url": "https://twitter.com/cyberminatix/status/2138484052156133738",
-          "text": "CERT-In Advisory CIAD-2026-0067: Patch Apple Devices Now\n\n🚨 CERT-In CIAD-2026-0067 warns Apple users of High Severity flaws:\n- CVE-2026-145459 MobileBackup zero-day (targeted spyware)\n- CVE-2026-114015 BoringSSL TLS intercept\n\n#AppleSecurity #CERTIn https://t.co/cnbse1l6hl",
-          "published": "2026-12-31 03:55:03"
-        }
-      ],
-      "vulnerability": {
-        "id": "PT-2026-189167",
-        "cveId": "CVE-2026-145459",
-        "score": null,
-        "severity": "",
-        "created": "2026-12-21",
-        "updated": "2027-01-01",
-        "vendors": [
-          "Apple"
-        ],
-        "products": [
-          "Ios",
-          "Ipados"
-        ],
-        "hasFix": true,
-        "hasExploits": false,
-        "impacts": [
-          "SQL injection"
-        ],
-        "cwe": [],
-        "description": "",
-        "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2026-189167"
-      }
-    },
-    {
-      "rank": 26,
+      "rank": 22,
       "postsCount": 469,
       "tweets": 45311,
       "audience": 43263148,
@@ -1377,115 +1179,59 @@
       }
     },
     {
-      "rank": 27,
-      "postsCount": 2,
-      "tweets": 4,
-      "audience": 77543,
-      "retweets": 32,
+      "rank": 23,
+      "postsCount": 161,
+      "tweets": 818,
+      "audience": 235026,
+      "retweets": 107,
       "lastTweets": [
         {
-          "url": "https://twitter.com/0xKabukii/status/2137840521892745650",
-          "text": "CVE-2026-145459 (backupd) can trigger ALOT:\n- CVE-2026-154741 (UAF in VACUUM)\n- CVE-2026-154742 (OOB)\n- CVE-2026-154739 (FTS5 Overflow)",
-          "published": "2026-12-29 09:17:54"
+          "url": "https://twitter.com/deepak_k_rana/status/2138930755577213036",
+          "text": "New Year warning for MCP users: CVE-2026-81735 (CVSS 10.0) hit the MCP servers shipped with ByteDance's UI-TARS-desktop. In HTTP mode they had no login, so anyone reaching the port could run commands. It's being exploited. Need an MCP review? DM me. #MCP #CyberSecurity #AIAgents",
+          "published": "2027-01-01 09:30:06"
         },
         {
-          "url": "https://twitter.com/0xKabukii/status/2137840056580579436",
-          "text": "current iOS 27.2 0click exploit chain: CVE-2026-114015 (AirDropForge) -&gt; CVE-2026-145459 (backupd) -&gt; CVE-2026-154741 (UAF / OOB Write)\n\nchain is working stable. next things to do is escaping into ANE for TERMINUS",
-          "published": "2026-12-29 09:16:03"
+          "url": "https://twitter.com/GlobalFeedAI/status/2138900027552456991",
+          "text": "UI-TARS MCP servers are updated: what is the second step for the filesystem server?\n\nByteDance pushed version 1.2.30 of its three UI-TARS MCP servers to npm on December 30. It closes CVE-2026-81735, rated CVSS 10: in HTTP mode the servers listened on every network interface without a login. The fix sat in the source since July 1 and took 182 days to reach npm.\n\nStepSecurity reports that two inherited path-validation flaws are still in the filesystem server in 1.2.30, and npm audit does not flag them because the advisories name no package. The official MCP filesystem server fixed the same flaws in July 2025.\n\nSearch your MCP configs for the agent-infra package scope, switch the filesystem server to the official MCP filesystem server and restart your AI tool. Did you find it in your setup? Reply below.\n\n#MCP #AIAgents #CyberSecurity #npm #OpenSource\n\nSource: https://t.co/CPQNEaqs3R\n\nhttps://t.co/61vOo7RKjl",
+          "published": "2027-01-01 07:28:00"
+        },
+        {
+          "url": "https://twitter.com/latenightfoundr/status/2138873610387509558",
+          "text": "Your agent's MCP server runs shell commands, listens on every interface and never asks who's calling.\n\nCVE-2026-81735 in UI-TARS's MCP servers, rated 10.0. The fix didn't bump the version, so updating proves nothing. Bind to 127.0.0.1 and firewall the port tonight. https://t.co/EW3lDQPDvb",
+          "published": "2027-01-01 05:43:01"
         }
       ],
       "vulnerability": {
-        "id": "PT-2026-183677",
-        "cveId": "CVE-2026-154741",
+        "id": "PT-2026-82623",
+        "cveId": "CVE-2026-81735",
         "score": null,
         "severity": "",
-        "created": "2026-12-17",
-        "updated": "2026-12-30",
+        "created": "2026-08-27",
+        "updated": "2027-01-01",
         "vendors": [
-          "Rocky Linux",
-          "Sqlite"
+          "Ui Tars Desktop"
         ],
         "products": [
-          "Rocky Linux",
-          "Sqlite"
+          "Mcp-Http-Server"
         ],
         "hasFix": true,
         "hasExploits": true,
         "impacts": [
-          "DoS",
-          "Use After Free"
+          "RCE",
+          "Missing Authentication"
         ],
         "cwe": [],
         "description": "",
         "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2026-183677"
+        "url": "https://dbu.gs/vulnerability/PT-2026-82623"
       }
     },
     {
-      "rank": 28,
-      "postsCount": 19,
-      "tweets": 29,
-      "audience": 110170,
-      "retweets": 30,
-      "lastTweets": [
-        {
-          "url": "https://twitter.com/cyberminatix/status/2138484052156133738",
-          "text": "CERT-In Advisory CIAD-2026-0067: Patch Apple Devices Now\n\n🚨 CERT-In CIAD-2026-0067 warns Apple users of High Severity flaws:\n- CVE-2026-145459 MobileBackup zero-day (targeted spyware)\n- CVE-2026-114015 BoringSSL TLS intercept\n\n#AppleSecurity #CERTIn https://t.co/cnbse1l6hl",
-          "published": "2026-12-31 03:55:03"
-        },
-        {
-          "url": "https://twitter.com/aeroxis/status/2138018521351114986",
-          "text": "Apple fixed CVE-2026-114015 on Dec 21. A certificate that failed to parse was skipped, and the next one took its place as the leaf.\n\nAeroxis: https://t.co/5gID6oAVxU\nFull breakdown on Prompt Hacked: https://t.co/0082RfcH7p https://t.co/xb6ZGrt93s",
-          "published": "2026-12-29 21:05:12"
-        },
-        {
-          "url": "https://twitter.com/ColinMMcdo97/status/2137997729389285446",
-          "text": "iOS certificate flaw could let nearby attackers impersonate an iPhone owner through AirDrop and send PDFs that opened without a tap - even with receiving limited to contacts 📱\n\nApple patched the issue, CVE-2026-114015, in iOS 27.3.1 on Monday. \n#phonehacked https://t.co/qX7X4FeN4A",
-          "published": "2026-12-29 19:42:35"
-        }
-      ],
-      "vulnerability": {
-        "id": "PT-2026-189164",
-        "cveId": "CVE-2026-114015",
-        "score": null,
-        "severity": "",
-        "created": "2026-12-14",
-        "updated": "2026-12-31",
-        "vendors": [
-          "Apple"
-        ],
-        "products": [
-          "Homepod",
-          "Homeview",
-          "Apple Macos",
-          "Safari",
-          "Ios",
-          "Ipados",
-          "Macos Golden Gate",
-          "Macos Sequoia",
-          "Macos Sonoma",
-          "Macos Tahoe",
-          "Tvos",
-          "Visionos",
-          "Watchos"
-        ],
-        "hasFix": true,
-        "hasExploits": true,
-        "impacts": [
-          "Improper Certificate Validation"
-        ],
-        "cwe": [],
-        "description": "",
-        "references": [],
-        "url": "https://dbu.gs/vulnerability/PT-2026-189164"
-      }
-    },
-    {
-      "rank": 29,
+      "rank": 24,
       "postsCount": 396,
       "tweets": 170934,
-      "audience": 3691424310,
-      "retweets": 754414,
+      "audience": 3691435857,
+      "retweets": 754386,
       "lastTweets": [
         {
           "url": "https://twitter.com/rst_cloud/status/2138861375237640449",
@@ -1521,8 +1267,8 @@
         "hasExploits": true,
         "impacts": [
           "RCE",
-          "DoS",
           "LPE",
+          "DoS",
           "Memory Corruption"
         ],
         "cwe": [],
@@ -1532,11 +1278,11 @@
       }
     },
     {
-      "rank": 30,
+      "rank": 25,
       "postsCount": 471,
       "tweets": 170620,
-      "audience": 3219055946,
-      "retweets": 851885,
+      "audience": 3219062456,
+      "retweets": 851819,
       "lastTweets": [
         {
           "url": "https://twitter.com/blancoskhim/status/2138485341564575763",
@@ -1579,6 +1325,268 @@
         "description": "",
         "references": [],
         "url": "https://dbu.gs/vulnerability/PT-2023-8231"
+      }
+    },
+    {
+      "rank": 26,
+      "postsCount": 370,
+      "tweets": 8670,
+      "audience": 9304162,
+      "retweets": 23950,
+      "lastTweets": [
+        {
+          "url": "https://twitter.com/zoomeyebot/status/2138195163797410032",
+          "text": "🚨 CVE-2026-123890: Actively Exploited VMware vCenter Authentication Bypass\n\nCritical Vulnerability Alert!\nVMware vCenter Server is affected by CVE-2026-123890.\n\n🔍 Identify Targets via ZoomEye:\n\nSearch Dork: app=\"VMware vCenter\"\nExposure: 27.3k instances identified globally.\n\nZoomEye Search Link:\n👉 https://t.co/JZ90OubAEW\n\nRead https://t.co/NPvWomlG1d and configure ZoomEye for this agent.\n#CVE-2026-123890 #VMware",
+          "published": "2026-12-30 08:47:07"
+        },
+        {
+          "url": "https://twitter.com/Npj8448/status/2133296498855309694",
+          "text": "CVE-2026-123890 — VMWare vCenter Authentication Bypass Using an Alternate Path or Channel Vulnerability https://t.co/UNXZJfcynR",
+          "published": "2026-12-16 20:21:34"
+        },
+        {
+          "url": "https://twitter.com/ethiackzero/status/2133171458759110804",
+          "text": "Now tracking CVE-2026-123890.\n\nVMware vCenter’s Directory Service can let a network attacker with no credentials bypass authentication and access protected services. Telco Cloud Platform and Telco Cloud Infrastructure are also affected.\n\nhttps://t.co/o9tgh47bby",
+          "published": "2026-12-16 12:04:42"
+        }
+      ],
+      "vulnerability": {
+        "id": "PT-2026-151476",
+        "cveId": "CVE-2026-123890",
+        "score": null,
+        "severity": "",
+        "created": "2026-11-19",
+        "updated": "2026-12-30",
+        "vendors": [
+          "Vmware"
+        ],
+        "products": [
+          "Telco Cloud Infrastructure",
+          "Telco Cloud Platform",
+          "Vmware Vcenter",
+          "Vmware Directory Service",
+          "Vcenter"
+        ],
+        "hasFix": true,
+        "hasExploits": true,
+        "impacts": [
+          "Authentication Bypass Using an Alternate Path or Channel"
+        ],
+        "cwe": [],
+        "description": "",
+        "references": [],
+        "url": "https://dbu.gs/vulnerability/PT-2026-151476"
+      }
+    },
+    {
+      "rank": 27,
+      "postsCount": 397,
+      "tweets": 165347,
+      "audience": 1348652719,
+      "retweets": 1041387,
+      "lastTweets": [
+        {
+          "url": "https://twitter.com/gdlinux/status/2138947869742698540",
+          "text": "Microsoft’s 2024 advisory for Outlook CVE-2024-21413 listed the Preview Pane as an attack vector. Reading mail with a patched client and reading it with vulnerable software are two different risk assessments. https://t.co/iOZH5rSnpy https://t.co/E8f8w588wi",
+          "published": "2027-01-01 10:38:06"
+        },
+        {
+          "url": "https://twitter.com/cybericanintel/status/2133232637594489079",
+          "text": "I just completed Moniker Link (CVE-2024-21413) room on TryHackMe! https://t.co/wOy5GtQfmi #tryhackme via @tryhackme",
+          "published": "2026-12-16 16:07:49"
+        },
+        {
+          "url": "https://twitter.com/Kaif_T_200/status/2127460899502067723",
+          "text": "I just completed Moniker Link (CVE-2024-21413) room on TryHackMe! https://t.co/O0RSWgJT1s #tryhackme via @tryhackme",
+          "published": "2026-11-30 17:52:59"
+        }
+      ],
+      "vulnerability": {
+        "id": "PT-2024-1648",
+        "cveId": "CVE-2024-21413",
+        "score": null,
+        "severity": "",
+        "created": "2024-02-13",
+        "updated": "2027-01-01",
+        "vendors": [
+          "Microsoft"
+        ],
+        "products": [
+          "365 Apps For Enterprise",
+          "Office 2016",
+          "Office 2019",
+          "Office Ltsc 2021",
+          "Outlook",
+          "Office"
+        ],
+        "hasFix": true,
+        "hasExploits": true,
+        "impacts": [
+          "RCE",
+          "DoS"
+        ],
+        "cwe": [],
+        "description": "",
+        "references": [],
+        "url": "https://dbu.gs/vulnerability/PT-2024-1648"
+      }
+    },
+    {
+      "rank": 28,
+      "postsCount": 400,
+      "tweets": 109112,
+      "audience": 1717473739,
+      "retweets": 438490,
+      "lastTweets": [
+        {
+          "url": "https://twitter.com/zenos_project/status/2138278225663213876",
+          "text": "Group-IB: one operator's AI agents got into 37 systems across Uzbekistan in about 16 hours. Every flaw used was already public (Exchange ProxyShell, Check Point CVE-2024-24919, Jenkins CVE-2024-23897), plus default passwords. Patch old exposed bugs first. https://t.co/drgHfGFPBw",
+          "published": "2026-12-30 14:17:10"
+        },
+        {
+          "url": "https://t.me/aptreports/36210",
+          "text": "#ParsedReport #CompletenessMedium\n28-12-2026\n\nCaravanCrawler: AI Agents Break Into Systems Across Uzbekistan in 16 Hours\n\nhttps://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/\n\nReport completeness: Medium\n\nActors/Campaigns:\nCaravancrawler\n\nThreats:\nPentestcode_tool\nP2pshell_vuln\nProxyshell_vuln\nEternalblue_vuln\nCredential_dumping_technique\n\nVictims:\nGovernment, Financial services, Telecommunications, Hosting services, Enterprise organizations, Electric vehicle charging services, Cryptocurrency exchange services\n\nIndustry:\nGovernment, Financial, Telco\n\nGeo:\nUzbekistan\n\nCVEs:\nCVE-2024-23897  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - jenkins (<2.426.3, <2.442)\n\nCVE-2025-68645  [Vulners]\n    CVSS V3.1: 8.8, \n    Vulners: Exploitation: True\n    Soft:\n    - synacor zimbra_collaboration_suite (<10.0.18, <10.1.13)\n\nCVE-2024-24919  [Vulners]\n    CVSS V3.1: 8.6, \n    Vulners: Exploitation: True\n    Soft:\n    - checkpoint quantum_spark_firmware (r80.40)\n\nCVE-2026-109618  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - php (<8.2.35, <8.3.36, <8.4.27, <8.5.12)\n\nCVE-2026-19478  [Vulners]\n    CVSS V3.1: 9.4, \n    Vulners: Exploitation: True\n    Soft:\n    - gitlab (<18.11.11, <19.0.8, <19.1.6, <19.2.4)\n\nCVE-2026-109619  [Vulners]\n    CVSS V3.1: 8.1, \n    Vulners: Exploitation: True\n    Soft:\n    - php (<8.2.35, <8.3.36, <8.4.27, <8.5.12)\n\nCVE-2021-34473  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - microsoft exchange_server (2013, 2016, 2019)\n\nCVE-2021-34523  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - microsoft exchange_server (2013, 2016, 2019)\n\n\nTTPs:\nTactics: 6\nTechnics: 13\n\nIOCs:\nIP: 1\n\nSoft:\nMicrosoft Exchange, VirusTotal, OpenCode, Jenkins, Zimbra, Redis, MongoDB, PowerShell\n\nLanguages:\nphp, python",
+          "published": "2026-12-28 19:28:43"
+        },
+        {
+          "url": "https://t.me/aptreports/36207",
+          "text": "#ParsedReport #CompletenessMedium\n28-12-2026\n\nCaravanCrawler: AI Agents Break Into Systems Across Uzbekistan in 16 Hours\n\nhttps://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/\n\nReport completeness: Medium\n\nActors/Campaigns:\nCaravancrawler\n\nThreats:\nPentestcode_tool\nP2pshell_vuln\nProxyshell_vuln\nEternalblue_vuln\nCredential_dumping_technique\n\nVictims:\nGovernment, Financial services, Telecommunications, Hosting services, Enterprise organizations, Electric vehicle charging services, Cryptocurrency exchange services\n\nIndustry:\nGovernment, Financial, Telco\n\nGeo:\nUzbekistan\n\nCVEs:\nCVE-2024-23897  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - jenkins (<2.426.3, <2.442)\n\nCVE-2025-68645  [Vulners]\n    CVSS V3.1: 8.8, \n    Vulners: Exploitation: True\n    Soft:\n    - synacor zimbra_collaboration_suite (<10.0.18, <10.1.13)\n\nCVE-2024-24919  [Vulners]\n    CVSS V3.1: 8.6, \n    Vulners: Exploitation: True\n    Soft:\n    - checkpoint quantum_spark_firmware (r80.40)\n\nCVE-2026-109618  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - php (<8.2.35, <8.3.36, <8.4.27, <8.5.12)\n\nCVE-2026-19478  [Vulners]\n    CVSS V3.1: 9.4, \n    Vulners: Exploitation: True\n    Soft:\n    - gitlab (<18.11.11, <19.0.8, <19.1.6, <19.2.4)\n\nCVE-2026-109619  [Vulners]\n    CVSS V3.1: 8.1, \n    Vulners: Exploitation: True\n    Soft:\n    - php (<8.2.35, <8.3.36, <8.4.27, <8.5.12)\n\nCVE-2021-34473  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - microsoft exchange_server (2013, 2016, 2019)\n\nCVE-2021-34523  [Vulners]\n    CVSS V3.1: 9.8, \n    Vulners: Exploitation: True\n    Soft:\n    - microsoft exchange_server (2013, 2016, 2019)\n\n\nTTPs:\nTactics: 6\nTechnics: 13\n\nIOCs:\nIP: 1\n\nSoft:\nMicrosoft Exchange, VirusTotal, OpenCode, Jenkins, Zimbra, Redis, MongoDB, PowerShell\n\nLanguages:\nphp, python",
+          "published": "2026-12-28 19:28:39"
+        }
+      ],
+      "vulnerability": {
+        "id": "PT-2023-8445",
+        "cveId": "CVE-2024-23897",
+        "score": null,
+        "severity": "",
+        "created": "2023-01-24",
+        "updated": "2026-12-30",
+        "vendors": [
+          "Jenkins",
+          "Red Os"
+        ],
+        "products": [
+          "Jenkins",
+          "Red Os"
+        ],
+        "hasFix": true,
+        "hasExploits": true,
+        "impacts": [
+          "RCE",
+          "DoS",
+          "Path traversal",
+          "Information Disclosure",
+          "Improper Access Control"
+        ],
+        "cwe": [],
+        "description": "",
+        "references": [],
+        "url": "https://dbu.gs/vulnerability/PT-2023-8445"
+      }
+    },
+    {
+      "rank": 29,
+      "postsCount": 439,
+      "tweets": 127267,
+      "audience": 2520895592,
+      "retweets": 529360,
+      "lastTweets": [
+        {
+          "url": "https://twitter.com/blancoskhim/status/2138485341564575763",
+          "text": "The firewall gets the attention. The VPN appliance in front of it is often the easier way in.\n\nEdge devices sit on the internet by design, so attackers reach them before most staff have read the advisory. Ivanti Connect Secure (CVE-2023-46805 and CVE-2024-21887), Palo Alto GlobalProtect (CVE-2024-3400) and Fortinet FortiOS SSL VPN (CVE-2024-21762) were all exploited in the wild. A patch window measured in weeks is too long for a box that answers to anyone.\n\nThen there is the visibility gap. Edge appliance logs are rarely collected, so exploitation can pass without a single alert in the central stack.\n\nTwo things to do. Put MFA on every VPN login. Shorten the patch window on internet-facing appliances to days, with an out-of-band change process agreed up front. ZTNA (zero trust network access) options such as Cloudflare Access and Tailscale can take the appliance off the public internet for many use cases.\n\nUnglamorous work, and all of it doable this quarter. Start with the patch window.\n\n#cybersecurity #NetworkSecurity",
+          "published": "2026-12-31 04:00:11"
+        },
+        {
+          "url": "https://twitter.com/Niyazhn45/status/2122244562911633492",
+          "text": "Ivanti Connect Secure leaves /api/v1/configuration exposed if the virtual host is misconfigured. CVE-2023-46805 lets an unauth user pull the full appliance config via HTTP GET. Check the web server logs for that path to see if you leaked.",
+          "published": "2026-11-16 08:25:07"
+        },
+        {
+          "url": "https://twitter.com/Niyazhn45/status/2122068513313665289",
+          "text": "People think CVE-2023-46805 needs a valid session. It doesn’t. The /api/v1/configuration endpoint returns a 200 OK with full access if you send a crafted XML payload. No login required. Check your Ivanti logs for unauthenticated GET requests to that path.",
+          "published": "2026-11-15 20:45:34"
+        }
+      ],
+      "vulnerability": {
+        "id": "PT-2023-8266",
+        "cveId": "CVE-2023-46805",
+        "score": null,
+        "severity": "",
+        "created": "2023-01-12",
+        "updated": "2026-12-31",
+        "vendors": [
+          "Ivanti"
+        ],
+        "products": [
+          "Ivanti Connect Secure",
+          "Ivanti Policy Secure"
+        ],
+        "hasFix": false,
+        "hasExploits": true,
+        "impacts": [
+          "XXE",
+          "Improper Authentication",
+          "Command Injection"
+        ],
+        "cwe": [],
+        "description": "",
+        "references": [],
+        "url": "https://dbu.gs/vulnerability/PT-2023-8266"
+      }
+    },
+    {
+      "rank": 30,
+      "postsCount": 250,
+      "tweets": 4449,
+      "audience": 86727230,
+      "retweets": 4901,
+      "lastTweets": [
+        {
+          "url": "https://twitter.com/unccno/status/2138795755326599562",
+          "text": "Citrix Urges Customers to Rotate Credentials After Endpoint Management Cloud Breach\n\nAttackers breached Citrix Endpoint Management’s cloud production environment on December 24, exploiting an Apache Axis vulnerability (CVE-2026-90436) and stealing customer data.\n\nPotentially exposed information includes API keys, access tokens, certificates, directory credentials, device details, and location history. Citrix has rebuilt the affected environment and rotated secrets it manages, but customers must replace credentials they configured themselves.\n\nCitrix advises all cloud customers to rotate tokens, API keys, certificates, Active Directory and Entra ID credentials, plus Wi-Fi and VPN passwords distributed through device policies.\n\nSource: https://t.co/0A7tarorpc",
+          "published": "2027-01-01 00:33:39"
+        },
+        {
+          "url": "https://twitter.com/LayerVai/status/2138691734599356908",
+          "text": "🚨 On 12/24, attackers took over a Citrix Endpoint Management cloud server through an unauthenticated flaw in end-of-life Apache Axis 1.4\n\nCISA had added that flaw to its Known Exploited Vulnerabilities catalog 36 DAYS EARLIER!\n\nCitrix disclosed the incident on 12/28 and reported that the attacker accessed service credentials, customer databases, and backups before Citrix rebuilt the cloud environment on new servers. Apache had originally disclosed CVE-2026-90436 on 11/06 - 48 days before the Christmas Eve compromise!\n\nWhat YOU should do depends on your deployment:\n\n1. For cloud customers: follow Citrix's rotation checklist immediately; rotate Active Directory and Entra ID LDAP passwords, Wi-Fi and VPN credentials, APNs certificates, and Apple tokens. Citrix also recommends reviewing enrolled devices and provisioned accounts for unfamiliar activity, and warning users about phishing 👀\n\n2. For on-premises XenMobile customers: install the 10.15 RP15 or 10.16 RP10 hotfixes right away! Citrix has observed exploitation against unmitigated XenMobile Server instances.\n\nDevice-management platforms hold some of the broadest credential sets in an enterprise, while device enrollment still requires external reachability for managed endpoints.\n\nIf you're a CISO, ask each vendor two questions during Q1 reviews: 1) how quickly do you remove end-of-life components like Axis 1.4, and 2) which internal databases and backups can a single compromised server reach?",
+          "published": "2026-12-31 17:40:19"
+        },
+        {
+          "url": "https://twitter.com/Tavahin/status/2138561045882945605",
+          "text": "Network security: Citrix says an attacker used CVE-2026-90436 in Apache Axis 1.4 on Dec 24 to take over an Endpoint Management cloud server, then copied customer databases and backups. Rotate every credential stored in CEM, even encrypted ones.",
+          "published": "2026-12-31 09:01:00"
+        }
+      ],
+      "vulnerability": {
+        "id": "PT-2026-138089",
+        "cveId": "CVE-2026-90436",
+        "score": null,
+        "severity": "",
+        "created": "2026-11-06",
+        "updated": "2027-01-01",
+        "vendors": [
+          "Apache",
+          "Atlassian",
+          "Linux Mint",
+          "Canonical"
+        ],
+        "products": [
+          "Apache Axis",
+          "Confluence",
+          "Linuxmint",
+          "Ubuntu"
+        ],
+        "hasFix": true,
+        "hasExploits": true,
+        "impacts": [
+          "RCE",
+          "LPE",
+          "DoS"
+        ],
+        "cwe": [],
+        "description": "",
+        "references": [],
+        "url": "https://dbu.gs/vulnerability/PT-2026-138089"
       }
     }
   ],
